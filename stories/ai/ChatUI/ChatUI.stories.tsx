@@ -67,7 +67,8 @@ function useChatT() {
         return `Attached: ${opts?.fileName ?? "file"}`;
       }
       return VRT_CHAT[key] ?? key;
-    }) as typeof t;
+      // i18next 27 の TFunction は型の印（$TFunctionBrand）を持つので、素の関数から直接は変換できない
+    }) as unknown as typeof t;
   }
   return t;
 }

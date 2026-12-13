@@ -430,9 +430,5 @@ export const MobileCard: Story = {
       </Table>
     );
   },
-  parameters: {
-    viewport: {
-      defaultViewport: "mobile1",
-    },
-  },
+  globals: { viewport: { value: "mobile1" } },
 };
