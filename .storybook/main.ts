@@ -45,13 +45,6 @@ const config: StorybookConfig = {
       resolve: {
         alias: [
           {
-            find: "storybook/theming",
-            replacement: path.resolve(
-              process.cwd(),
-              "node_modules/storybook/dist/theming",
-            ),
-          },
-          {
             find: "wimui",
             replacement: path.resolve(process.cwd(), "src"),
           },
@@ -61,13 +54,16 @@ const config: StorybookConfig = {
         i18nAutoNamespacePlugin(),
         docgenPlugin(),
         {
-          name: 'force-resolve-storybook-blocks',
-          enforce: 'pre',
+          name: "force-resolve-storybook-blocks",
+          enforce: "pre",
           resolveId(id: string) {
-            if (id === '@storybook/blocks') {
-              return path.resolve(process.cwd(), 'node_modules/@storybook/blocks/dist/index.mjs');
+            if (id === "@storybook/blocks") {
+              return path.resolve(
+                process.cwd(),
+                "node_modules/@storybook/blocks/dist/index.mjs",
+              );
             }
-          }
+          },
         },
         {
           name: "fix-vitest-path",
@@ -132,7 +128,112 @@ const config: StorybookConfig = {
       },
     });
   },
-
+  storySorts: [
+    {
+      order: [
+        "Getting Started",
+        ["Installation", "Registry", "Using with AI", "Playground"],
+        "Foundation",
+        ["Philosophy", "Accessibility", "Voice & Tone", "*"],
+        "Token",
+        [
+          "Overview",
+          "Colors",
+          "Typography Tokens",
+          "Spacings & Radius",
+          "Density",
+          "Presets",
+          "Effects",
+          "Breakpoints",
+          "PCCS",
+          "*",
+        ],
+        "Standardization",
+        [
+          "Overview",
+          "Styling Standardization",
+          "Labeling Standardization",
+          "Action Standardization",
+          "Input Area Standardization",
+          "Numeric Input Standardization",
+          "Text Area Standardization",
+          "Selection Group Standardization",
+          "Range Selection Standardization",
+          "Data Display Standardization",
+          "Data Indicator Standardization",
+          "List Item Standardization",
+          "Table Standardization",
+          "State Area Standardization",
+          "Sequence Standardization",
+          "Feedback Standardization",
+          "Progress Indicator Standardization",
+          "Overlay Standardization",
+          "Navigation Standardization",
+          "App Layout",
+          "QA & Standardization Summary",
+          "*",
+        ],
+        "Architecture",
+        [
+          "Internal Core Components",
+          "CSS Strategy",
+          "Z-Index System",
+          "Unit Selection",
+          "*",
+        ],
+        "Components",
+        [
+          "Typography & Icons",
+          ["Overview", "*"],
+          "Layout",
+          ["Overview", "*"],
+          "App Shell",
+          ["Overview", "*"],
+          "Buttons",
+          ["Overview", "*"],
+          "Basic Inputs",
+          ["Overview", "*"],
+          "Advanced Inputs",
+          ["Overview", "*"],
+          "Selection Controls",
+          ["Overview", "*"],
+          "Pickers & Sliders",
+          ["Overview", "*"],
+          "Form Layout",
+          ["Overview", "*"],
+          "Data Containers",
+          ["Overview", "*"],
+          "Data Indicators",
+          ["Overview", "*"],
+          "Data Structures",
+          ["Overview", "*"],
+          "Alerts & Notifications",
+          ["Overview", "*"],
+          "Overlays",
+          ["Overview", "*"],
+          "Loading States",
+          ["Overview", "*"],
+          "Navigation Elements",
+          ["Overview", "*"],
+          "Navigation Utilities",
+          ["Overview", "*"],
+          "Media",
+          ["Overview", "*"],
+          "Visualization",
+          ["Overview", "*"],
+          "Utilities",
+          ["Overview", "*"],
+          "Internal",
+          ["Overview", "*"],
+          "*",
+        ],
+        "Patterns",
+        ["Recipes", "*"],
+        "ToDo",
+        "*",
+      ],
+    },
+  ],
 };
 
 export default config;

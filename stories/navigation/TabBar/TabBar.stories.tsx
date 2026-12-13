@@ -11,9 +11,6 @@ const meta: Meta<typeof TabBar> = {
   component: TabBar,
   parameters: {
     layout: "fullscreen",
-    viewport: {
-      defaultViewport: "mobile1",
-    },
   },
 
   argTypes: {
@@ -21,6 +18,7 @@ const meta: Meta<typeof TabBar> = {
     bordered: { control: "boolean" },
     glass: { control: "boolean" },
   },
+  globals: { viewport: { value: "mobile1" } },
 };
 
 export default meta;
