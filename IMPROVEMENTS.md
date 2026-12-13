@@ -134,6 +134,7 @@ CI・テスト・監査体制は堅い（typecheck / coverage 80% / axe-core WCA
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
+| T451 | **ScheduleView を FullCalendar 7 で作り直す** | 2026-12-13 起票（ユーザー判断: 7 へ進める。作業は別の日）。v6 は今も動くので急がない。<br>**v7 で変わること**（移行ガイド https://fullcalendar.io/docs/upgrading-from-v6 ）: ①**peer が入れ替わる** ── `@fullcalendar/core` / `daygrid` / `timegrid` / `interaction` は v6 限りで、`@fullcalendar/react` 1 つ（プラグインは `@fullcalendar/react/daygrid` などのサブパス）と `temporal-polyfill` に。wimui の peer 5 つが変わるので**利用者に入れ直しを頼む破壊的変更**（changeset は minor）。ロケールの置き場所も変わる ②**CSS を自分で読み込む** ── `skeleton.css` とテーマの `theme.css` / `palette.css`、テーマはプラグイン、`themeSystem` は廃止。骨組みは table から flexbox に ③**既定では `.fc-*` のクラスが付かない** ── `schedule-view.module.scss` は `.fc-*` / `--fc-*` を 32 か所で上書きしているので、ほぼ書き直し（`eventClass` などのクラスの差し口を使う）。VRT は撮り直し ④コードは小さい ── `eventTextColor` → `eventContrastColor`、`useRef<FullCalendar>` の型（`CalendarRef` が公開された）、ESM のみ。<br>**規模**: 中くらいの部品を 1 つ作り直すくらい。TSX の差し替えは小さく、**大半は ④ の見た目の作り直しと VRT・a11y の確認**（見た目は自己申告せず、VRT に載せて人に見せる）。<br>**着手前に読むもの**: 移行ガイドの CSS 編（`upgrading-from-v6-css.md`。CSS 変数の対応表は未読）。テーマは既定の 5 つ（Classic ほか）に頼らず、`--wim-*` で skeleton の上に面を作る方針で考える（トークン以外の色を持ち込まない）。<br>**終わりの条件**: peer の更新と `check:peer-majors` / `check:peer-floors`、ScheduleView の VRT・a11y・390px（T325 の判断「狭い幅では日の表示か一覧」）を通す、`docs/rules/build.md` と MDX の導入手順を更新、Dependabot の `@fullcalendar/*` の major を閉じる | 未完了（P3・未着手。着手日未定） |
 
 ### llms.txt / AI 合成可能性（2026-07-23 起票）
 
