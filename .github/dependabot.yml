@@ -51,10 +51,10 @@ updates:
       # 上げるときは **cli 3 + action v2 + release.yml の入力名**を同時に変えること。
       - dependency-name: "@changesets/cli"
         update-types: ["version-update:semver-major"]
-      # FullCalendar 7 は core / react のみ stable（7.0.1）で、ScheduleView が依存する
-      # plugin（timegrid / daygrid / interaction）は 7.0.0-rc.0 までしか無い（latest は 6.1.21）。
-      # core/react だけ 7 に上げると plugin 6 と型不整合で壊れる（#56/#58 で確認・クローズ）。
-      # plugin ラインが stable 化したら本 ignore を外し、5パッケージ一括で v7 へ移行する。
+      # FullCalendar 7 は **Dependabot の bump では上がらない**。v7 は core / daygrid / timegrid / interaction を
+      # @fullcalendar/react 1 つ（プラグインはサブパス）に畳んだので、別パッケージのプラグイン 3 つは 6.1.x のまま
+      # 7 が出ない（core / react だけ 7 にすると plugin 6 と型不整合で壊れる。#56/#58 で確認・クローズ）。
+      # 移行は peer の入れ替えと ScheduleView の作り直しで、IMPROVEMENTS.md の T451。T451 の PR で本 ignore を外す。
       - dependency-name: "@fullcalendar/*"
         update-types: ["version-update:semver-major"]
       # marked 18 は **@tiptap/markdown が追随するまで上げられない**（2026-10-07・#883）。
@@ -66,17 +66,6 @@ updates:
       # @tiptap/markdown が marked 18 を受けたら本 ignore を外し、
       # **marked（devDependencies と peerDependencies の範囲）と @tiptap/markdown を 1 PR で**上げること。
       - dependency-name: "marked"
-        update-types: ["version-update:semver-major"]
-      # i18next 27 は **storybook-react-i18next が追随するまで上げられない**（2026-11-11・#1100）。
-      # storybook-react-i18next@10.1.4（現行 latest）の peer が i18next "^22 || … || ^26" までで、
-      # npm ci が ERESOLVE で止まり CI が全滅する。i18next は devDependencies だけ（peer には無い）なので利用者には影響しない。
-      # storybook-react-i18next の peer が ^27 を含んだら本 ignore を外す。
-      - dependency-name: "i18next"
-        update-types: ["version-update:semver-major"]
-      # react-i18next 18 は peer に i18next ">= 27.0.0" を要るので、上の i18next と同じ壁で止まる（2026-11-12・#1106）。
-      # storybook-react-i18next@10.1.4 は react-i18next も "^12 || … || ^17" まで。react-i18next も devDependencies だけ。
-      # storybook-react-i18next が i18next ^27 と react-i18next ^18 を受けたら、**i18next と react-i18next を 1 PR で**上げ、両方の ignore を外す。
-      - dependency-name: "react-i18next"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
