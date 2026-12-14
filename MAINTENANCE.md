@@ -625,6 +625,7 @@ npm run check:readme && npm run check:examples && npm run check:llms && npm run 
 |---|---|---|
 | 1.62.1 | 151.0.7922.34 | 20 failed / 12 passed（T238 の起票時） |
 | 1.63.0 | 153.0.8010.12 | **20 failed / 12 passed**（2026-09-12・#594 で実測。落ちた 10 ストーリーの内訳も一致） |
+| 1.66.0 | 160.0.8195.19 | **24 failed / 12 passed**（2026-12-14・#1370 で実測。DataGrid のストーリーが 18 本に増えていて、変化したのは 12 本 × 2 テーマ。24 件とも画素の差で落ちた ── 例: Default は 75 px。静的確認も通った: `expect.js` の `_comparator` → `comparator` の写し替えと、`coreBundle.js` の `ssim-cie94`）。1.65.2（Chromium 159.0.8154.6）からの更新で、Kbd / CommandPalette / KeyboardShortcuts の `⌘` の字形と、DataGrid の右固定列の縁の 1px が変わった（fontsource 3 つも同じ PR で上がったが、woff2 は 1 バイトも変わっていない） |
 
 **先に静的確認をしておくと、対照が空振りしたときの切り分けが早い**（ただし**これで代用はしない**）:
 
