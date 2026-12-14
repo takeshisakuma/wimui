@@ -3604,8 +3604,7 @@
     },
     "DataGrid.rowKey": {
       "required": false,
-      "type": "string | ((record: T) => string)",
-      "resolvedType": "string | unknown"
+      "type": "string | ((record: T) => string)"
     },
     "DataGrid.selectedRowKeys": {
       "required": true,
@@ -4176,7 +4175,7 @@
     },
     "ErrorBoundary.fallback": {
       "type": "| ReactNode | ((error: Error, errorInfo: ErrorInfo | null, reset: () => void) => ReactNode)",
-      "resolvedType": "ReactNode | unknown"
+      "resolvedType": "ReactNode | ((error: Error, errorInfo: ErrorInfo | null, reset: () => void) => ReactNode)"
     },
     "ErrorBoundary.labels": {
       "required": false,
@@ -6271,8 +6270,7 @@
       "type": "(path: (string | number)[], val: unknown) => void"
     },
     "JsonNode.path": {
-      "type": "(string | number)[]",
-      "resolvedType": "unknown[]"
+      "type": "(string | number)[]"
     },
     "JsonNode.value": {
       "type": "unknown"
@@ -13735,7 +13733,8 @@
     },
     "VoiceVisualizer.data": {
       "required": false,
-      "type": "unknown"
+      "type": "readonly number[]",
+      "resolvedType": "number[]"
     },
     "VoiceVisualizer.disabled": {
       "required": false,

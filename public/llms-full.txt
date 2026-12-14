@@ -2026,7 +2026,7 @@ section of the page.
     - `className: string` — Additional CSS class name
     - `children: React.ReactNode` — Content of the banner
 - **ErrorBoundary** — Runtime error fallback
-    - `fallback: ReactNode | unknown` — Component or element displayed when an error occurs.
+    - `fallback: ReactNode | ((error: Error, errorInfo: ErrorInfo | null, reset: () => void) => ReactNode)` — Component or element displayed when an error occurs.
 When a function is passed, it is called as (error, errorInfo, reset) => ReactNode.
     - `onError: (error: Error, errorInfo: ErrorInfo) => void` — Called when an error occurs.
     - `onReset: () => void` — Called when the error is reset.
@@ -3703,7 +3703,7 @@ page: under an `h1` use `2`, under an `h3` use `4`. Has no effect when
     - `className: string` — Additional class names
 - **VoiceVisualizer** — Animated voice-level indicator (bars / waveform)
     - `mode: "bars" | "waveform"` = "bars" — Visualization style
-    - `data: unknown` — Normalized amplitude values (0–1) per slot.
+    - `data: readonly number[]` — Normalized amplitude values (0–1) per slot.
 When omitted, a looping idle animation plays.
 For bars: one value per bar (with `barCount="auto"` the values are resampled to the bar count).
 For waveform: time-domain samples.

@@ -97,9 +97,11 @@ The list is checked on every build — see `npm run check:licenses`. It fails in
 both directions: a package that appears in `dist/node_modules/` without being
 listed here, and an entry here that is no longer bundled.
 
-  - @radix-ui/react-slot 1.3.3 — MIT — dist/node_modules/@radix-ui/react-slot/
-  - @radix-ui/react-compose-refs 1.1.5 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
-  - @fullcalendar/core 6.1.21 — MIT — dist/node_modules/@fullcalendar/core/locales/
+  - @radix-ui/react-slot 1.5.3 — MIT — dist/node_modules/@radix-ui/react-slot/
+  - @radix-ui/react-compose-refs 1.1.7 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
+  - @radix-ui/utils 0.0.5 — MIT — dist/node_modules/@radix-ui/utils/
+    (only the react and type-checking entry points, used by @radix-ui/react-slot)
+  - @fullcalendar/core 6.1.22 — MIT — dist/node_modules/@fullcalendar/core/locales/
     (only the ja, pt and pt-br locale files; the library itself is a peer
     dependency and is not bundled)
 
@@ -107,7 +109,8 @@ MIT License
 
 Copyright (c) 2022 WorkOS
 
-  (applies to @radix-ui/react-slot and @radix-ui/react-compose-refs)
+  (applies to @radix-ui/react-slot, @radix-ui/react-compose-refs and
+  @radix-ui/utils)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

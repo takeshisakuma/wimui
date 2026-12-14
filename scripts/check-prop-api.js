@@ -197,11 +197,25 @@ function resolvedType(tsType, depth = 0) {
   if (!tsType || depth > 3) return null;
   if (tsType.name === 'Array' && tsType.elements?.length === 1) {
     const inner = resolvedType(tsType.elements[0], depth + 1);
-    return inner ? `${inner}[]` : null;
+    if (!inner) return null;
+    // 要素が union / 関数なら括弧が要る。`(string | number)[]` を `string | number[]`
+    // と書くと別の型になる（react-docgen 8.0.5 で要素の union が解けるようになって表に出た）。
+    const el = tsType.elements[0];
+    const needsParens = el.name === 'union' || (el.name === 'signature' && el.type === 'function');
+    return needsParens ? `(${inner})[]` : `${inner}[]`;
   }
   if (tsType.name === 'union' && tsType.elements?.length) {
-    const parts = tsType.elements.map((e) => resolvedType(e, depth + 1));
+    const parts = tsType.elements.map((e) => {
+      const s = resolvedType(e, depth + 1);
+      // union の枝の関数は括弧で囲む（`string | (x: T) => string` は戻り値の union と読める）。
+      return s && e.name === 'signature' && e.type === 'function' ? `(${s})` : s;
+    });
     return parts.every(Boolean) ? parts.join(' | ') : null;
+  }
+  // 関数の型は raw をそのまま持つ（8.0.5 から union の枝の関数が signature として返る。
+  // 以前は解けずに `unknown` になっていた）。オブジェクトの形は下の `shape` の担当。
+  if (tsType.name === 'signature' && tsType.type === 'function') {
+    return tsType.raw ? tsType.raw.replace(/\s+/g, ' ').trim() : null;
   }
   // **リテラルはこの軸の担当ではない。** `keyof typeof ALL_ICONS` のような型は
   // literal の union として返るが、これを文字列にすると「値が 1 つ増えただけ」で
