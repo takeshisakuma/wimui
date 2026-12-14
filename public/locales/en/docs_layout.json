@@ -419,6 +419,8 @@
     "skeleton_usage_example": "Usage Example",
     "skeleton_usage_example_desc": "You can combine multiple skeletons to create placeholders such as actual card layouts.",
     "stack_a11y_desc": "This is a thin wrapper around Box: it adds layout and styling and no ARIA of its own, so the roles, the accessible name and the keyboard behaviour all come from Box. Read that component's accessibility notes — anything required there is required here, and props you pass through reach it unchanged.",
+    "stack_align_desc": "`align` sets where children sit on the cross axis. With `direction=\"row\"`, items of different heights line up at the top (`start`), the middle (`center`) or the bottom (`end`).",
+    "stack_align_title": "Cross-Axis Alignment (align)",
     "stack_anatomy_content": "The sequence of elements being arranged with uniform gaps along the stack direction.",
     "stack_anatomy_content_label": "Stacked items",
     "stack_anatomy_root": "The layout container that enforces a vertical (or horizontal) stack formatting context for its children.",

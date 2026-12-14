@@ -103,6 +103,7 @@
     "splitter_right": "Right Panel",
     "splitter_sidebar": "Sidebar",
     "splitter_top": "Top Panel",
+    "stack_align": "Align: ",
     "stack_gap": "Gap: ",
     "stack_item_1": "Build",
     "stack_item_2": "Tests",

@@ -484,6 +484,8 @@
     "skeleton_usage_example": "Exemplo de Uso",
     "skeleton_usage_example_desc": "Você pode combinar vários skeletons para criar espaços reservados, como layouts de cartão reais.",
     "stack_a11y_desc": "Este é um invólucro fino em torno de Box: acrescenta layout e estilo e nenhum ARIA próprio, então os papéis, o nome acessível e o comportamento de teclado vêm todos de Box. Leia as notas de acessibilidade daquele componente — o que é obrigatório lá é obrigatório aqui, e as props que você repassa chegam inalteradas.",
+    "stack_align_desc": "`align` define onde os filhos ficam no eixo cruzado. Com `direction=\"row\"`, itens de alturas diferentes se alinham no topo (`start`), no meio (`center`) ou na base (`end`).",
+    "stack_align_title": "Alinhamento no Eixo Cruzado (align)",
     "stack_anatomy_content": "Sequência de elementos sendo organizados com lacunas uniformes ao longo da direção da pilha.",
     "stack_anatomy_content_label": "Itens Empilhados",
     "stack_anatomy_root": "Contêiner de layout que impõe um contexto de formatação de pilha vertical (ou horizontal) para seus filhos.",
