@@ -181,7 +181,7 @@
     "promptinput_anatomy_textarea_label": "テキストエリア",
     "promptinput_best_attach": "onAttach を実装する場合は、ファイル選択ダイアログの制御は親側で行ってください。",
     "promptinput_best_controlled": "制御コンポーネントとして使用する場合は、常に value と onChange を組み合わせてください。",
-    "promptinput_best_loading": "loading プロップを true に設定すると、入力と送信が無効になります。",
+    "promptinput_best_loading": "loading プロップを true にすると、入力欄が読み取り専用になり、送信が止まります。フォーカスはその場に残るので、キーボードで操作している人は、応答が終わるまで読み続け、そのまま続きを打てます。",
     "promptinput_choice_ai": "AI チャットの入力欄",
     "promptinput_choice_input": "単一ラインのテキスト入力",
     "promptinput_choice_rte": "リッチテキスト編集",

@@ -30,7 +30,10 @@ export type ButtonProps = React.ComponentPropsWithoutRef<"button"> & {
   icon?: React.ComponentProps<typeof Icon>["name"] | React.ReactNode;
   /** Position of the icon relative to the label */
   iconPosition?: "left" | "right";
-  /** Whether to show a loading indicator and disable interaction */
+  /**
+   * Whether to show a loading indicator and block presses. The button stays focusable and is marked
+   * `aria-disabled` instead of `disabled`, so keyboard focus is not lost when loading starts.
+   */
   loading?: boolean;
   /** Horizontal alignment of the button content */
   justify?: "start" | "center" | "end" | "between";
@@ -181,6 +184,9 @@ export const Button = React.forwardRef<
     const loadingText = loading && children ? <>{" "}<VisuallyHidden>{t("a11y.loading")}</VisuallyHidden></> : null;
 
     const Root = asChild ? Slot : "button";
+    // 押せない間（読み込み中）に Enter / Space で押されても、onClick を呼ばず、type="submit" の送信も止める
+    const blockWhileLoading = loading && !isDisabled && !asChild;
+    const preventWhileLoading = (e: React.MouseEvent<HTMLButtonElement>) => e.preventDefault();
 
     return (
       <Root
@@ -198,10 +204,14 @@ export const Button = React.forwardRef<
           className,
           stylesProp?.root,
         )}
-        disabled={(isDisabled || loading) && !asChild ? true : undefined}
+        // 読み込み中は disabled 属性を付けない（T452）。付けると、キーボードで押した直後にフォーカスが body へ
+        // 落ちる。押下は aria-disabled と、下の onClick で止める（pointer-events は .loading が止める）。
+        disabled={isDisabled && !asChild ? true : undefined}
         aria-label={resolvedAriaLabel}
         aria-busy={loading || undefined}
         {...(asChild ? props : { ...props })}
+        aria-disabled={blockWhileLoading ? true : props["aria-disabled"]}
+        onClick={blockWhileLoading ? preventWhileLoading : props.onClick}
         // style は、props を広げたあとに置く。先に置くと、広げた props の中の style（利用者が渡したもの）が、
         // ここで組んだ style を丸ごと置き換える（部品が入れた値が消える）。
         style={{

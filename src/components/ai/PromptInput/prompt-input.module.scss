@@ -120,23 +120,23 @@
     transition: background var(--wim-duration-fast) var(--wim-easing-standard),
       color var(--wim-duration-fast) var(--wim-easing-standard);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
       color: var(--wim-color-text-primary);
       background: var(--wim-color-ghost-bg-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
       @include pressed.ghost;
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       cursor: not-allowed;
       opacity: var(--wim-opacity-disabled);
     }
   }
 
   .sendButton {
-    &:not(:disabled) {
+    &:not(:disabled, [aria-disabled="true"]) {
       color: var(--wim-color-text-accent);
 
       &:hover {

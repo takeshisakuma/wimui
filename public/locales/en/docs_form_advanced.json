@@ -142,7 +142,7 @@
     "promptinput_scenario_review_desc": "Attaching files to provide context along with the prompt.",
     "promptinput_scenario_docs": "Doc Generation Tool",
     "promptinput_scenario_docs_desc": "Inputting long prompts paragraph by paragraph to control generation.",
-    "promptinput_best_loading": "Setting the loading prop to true disables input and submission.",
+    "promptinput_best_loading": "Setting the loading prop to true makes the text box read-only and blocks sending. Focus stays where it is, so a keyboard user can keep reading and continue once the response is done.",
     "promptinput_best_controlled": "Always use value and onChange together when using as a controlled component.",
     "promptinput_best_attach": "When implementing onAttach, control the file selection dialog from the parent side.",
     "promptinput_keyboard_enter": "Submit the prompt",

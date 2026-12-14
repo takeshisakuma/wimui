@@ -42,7 +42,7 @@
       width: 100%;
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .loading) {
       transform: var(--wim-button-transform-active, scale(var(--wim-scale-active)) translateZ(0));
       transition: transform var(--wim-duration-ultra-fast) var(--wim-easing-standard);
     }
@@ -141,7 +141,7 @@
       background-color: var(--solid-bg);
     }
 
-    &:disabled {
+    &:is(:disabled, .loading) {
       --solid-bg: var(--wim-color-disabled);
 
       color: var(--wim-color-text-on-disabled);
@@ -150,7 +150,7 @@
       box-shadow: none;
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .loading) {
       /* T272: 暗くする割合は 0.85（以前は 0.9 で、静止時との面どうしの比が約 1.2 と見分けにくかった。
          0.85 で約 1.3）。変えたら check-contrast-scene の実測台帳（鍵に割合が入る）を測り直すこと。 */
       background-color: oklch(from var(--solid-bg) calc(l * 0.85) c h);
@@ -164,7 +164,7 @@
         box-shadow var(--wim-duration-fast) var(--wim-easing-standard);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .loading) {
       box-shadow: var(--wim-shadow-xs), var(--wim-shadow-inset);
       transform: translateY(var(--wim-lift-none)) scale(var(--wim-scale-active)) translateZ(0);
       transition: transform var(--wim-duration-ultra-fast) var(--wim-easing-standard);
@@ -194,19 +194,19 @@
       border-color: var(--wim-color-success);
     }
 
-    &:disabled {
+    &:is(:disabled, .loading) {
       color: var(--wim-color-text-disabled);
       background-color: transparent;
       border-color: var(--wim-color-disabled);
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .loading) {
       /* T267-②: outline は地色が変わらないので、影を合図として残す（浮き上がりと弾みは外した）。 */
       box-shadow: var(--wim-shadow-md);
       transition: box-shadow var(--wim-duration-fast) var(--wim-easing-standard);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .loading) {
       box-shadow: var(--wim-shadow-inset);
       transform: translateY(var(--wim-lift-none)) scale(var(--wim-scale-active)) translateZ(0);
       transition: transform var(--wim-duration-ultra-fast) var(--wim-easing-standard);
@@ -238,13 +238,13 @@
       color: var(--wim-color-text-success);
     }
 
-    &:disabled {
+    &:is(:disabled, .loading) {
       color: var(--wim-color-text-disabled);
       background-color: transparent;
       border-color: transparent;
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .loading) {
       background-color: var(--wim-color-surface-hover);
       border-color: var(--wim-color-ghost-border-hover);
 
@@ -257,12 +257,12 @@
     /* T132: 破壊的な操作の ghost は、hover の面だけ部品ごとに手作りされ、
        枠は primary 基準のまま残っていた（赤い面に青い枠）。同じ形の danger 版を
        トークンに置き、`intent` で切り替わるようにする。 */
-    &.danger:hover:not(:disabled) {
+    &.danger:hover:not(:disabled, .loading) {
       background-color: var(--wim-color-danger-surface-hover);
       border-color: var(--wim-color-danger-border-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, .loading) {
       background-color: var(--wim-color-ghost-bg-active);
       border-color: var(--wim-color-ghost-border-active);
       box-shadow: var(--wim-shadow-inset);
