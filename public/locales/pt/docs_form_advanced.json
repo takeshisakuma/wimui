@@ -181,7 +181,7 @@
     "promptinput_anatomy_textarea_label": "Área de Texto",
     "promptinput_best_attach": "Ao implementar onAttach, controle o diálogo de seleção de arquivo pelo lado pai.",
     "promptinput_best_controlled": "Sempre use value e onChange juntos ao usar como um componente controlado.",
-    "promptinput_best_loading": "Definir a prop loading como true desativa a entrada e o envio.",
+    "promptinput_best_loading": "Definir a prop loading como true torna a caixa de texto somente leitura e bloqueia o envio. O foco permanece onde está, então quem usa o teclado pode continuar lendo e seguir digitando quando a resposta terminar.",
     "promptinput_choice_ai": "Entrada de chat de IA",
     "promptinput_choice_input": "Entrada de texto de linha única",
     "promptinput_choice_rte": "Edição de texto rico",

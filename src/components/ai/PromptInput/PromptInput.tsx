@@ -24,7 +24,10 @@ export interface PromptInputProps extends Omit<React.ComponentPropsWithoutRef<"d
   maxLength?: number;
   /** Whether the input is disabled */
   disabled?: boolean;
-  /** Whether the input is in a loading state */
+  /**
+   * Whether a response is in progress. The text box becomes read-only and sending is blocked; focus stays
+   * where it is (nothing is set to `disabled`).
+   */
   loading?: boolean;
   /** Whether to show the attachment button */
   showAttach?: boolean;
@@ -153,9 +156,10 @@ export const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProp
               <button
                 type="button"
                 className={styles.actionButton}
-                onClick={onAttach}
+                onClick={loading ? undefined : onAttach}
                 aria-label={t("prompt_input.attach_label")}
-                disabled={disabled || loading}
+                disabled={disabled}
+                aria-disabled={loading && !disabled ? true : undefined}
               >
                 <Icon component={PaperclipIcon} size="md" />
               </button>
@@ -170,7 +174,10 @@ export const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProp
               onKeyDown={handleKeyDown}
               placeholder={placeholderText}
               rows={1}
-              disabled={disabled || loading}
+              // 読み込み中は disabled ではなく readOnly にする（T452）。disabled にすると、Enter で送った直後に
+              // 入力欄からフォーカスが body へ落ちる。送信は handleSubmit が止める
+              disabled={disabled}
+              readOnly={loading && !disabled ? true : undefined}
               maxLength={maxLength}
               aria-invalid={!!error}
               aria-describedby={[ariaDescribedBy, errorId].filter(Boolean).join(" ") || undefined}
@@ -184,7 +191,10 @@ export const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProp
               type="button"
               className={classNames(styles.actionButton, styles.sendButton)}
               onClick={handleSubmit}
-              disabled={!canSubmit}
+              // 押せないこと（空・読み込み中）は aria-disabled で伝える。disabled 属性にすると、押して送った
+              // 直後（値が空に戻る・読み込み中になる）にフォーカスが落ちる（T452）。押下は handleSubmit が止める
+              disabled={disabled}
+              aria-disabled={!canSubmit && !disabled ? true : undefined}
               aria-label={t("prompt_input.send_label")}
             >
               <Icon component={SendIcon} size="md" />

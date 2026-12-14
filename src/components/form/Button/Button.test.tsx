@@ -84,7 +84,29 @@ describe("Button", () => {
     // 見えている文字を名前に残し、読み込み中は後ろに足す（WCAG 2.5.3）
     expect(button).not.toHaveAttribute("aria-label");
     expect(button).toHaveAccessibleName("Load Loading");
-    expect(button).toBeDisabled();
+    // T452: disabled 属性を付けるとフォーカスが落ちるので、押せないことは aria-disabled で伝える
+    expect(button).not.toBeDisabled();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+  });
+
+  // T452: キーボードで押して読み込み中になっても、フォーカスはボタンに残り、続けて押しても onClick は呼ばれない
+  it("keeps focus and blocks clicks while loading", () => {
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+    const { container, rerender } = render(
+      <form onSubmit={onSubmit}><Button type="submit" onClick={onClick}>Save</Button></form>,
+    );
+    const button = container.querySelector("button")!;
+    button.focus();
+    rerender(<form onSubmit={onSubmit}><Button type="submit" onClick={onClick} loading>Save</Button></form>);
+    expect(document.activeElement).toBe(button);
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+    rerender(<form onSubmit={onSubmit}><Button type="submit" onClick={onClick}>Save</Button></form>);
+    expect(button).not.toHaveAttribute("aria-disabled");
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   // T446: スピナーを文字の横に足すと幅が伸びた。中身は場所を残して隠し、スピナーは中身の外に重ねる

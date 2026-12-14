@@ -41,9 +41,28 @@ describe("PromptInput", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it("disables send button when input is empty", () => {
-    render(<PromptInput defaultValue="" />);
-    expect(screen.getByLabelText("Send")).toBeDisabled();
+  // T452: 押せないことは aria-disabled で伝える。disabled 属性だと、送った直後にフォーカスが落ちる
+  it("marks the send button as unavailable when input is empty", () => {
+    const onSubmit = vi.fn();
+    render(<PromptInput defaultValue="" onSubmit={onSubmit} />);
+    const send = screen.getByLabelText("Send");
+    expect(send).not.toBeDisabled();
+    expect(send).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(send);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("keeps the text box focusable but read-only while loading", () => {
+    const onSubmit = vi.fn();
+    render(<PromptInput defaultValue="hello" loading showAttach onSubmit={onSubmit} />);
+    const box = screen.getByRole("textbox");
+    expect(box).not.toBeDisabled();
+    expect(box).toHaveAttribute("readonly");
+    expect(screen.getByLabelText("Send")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByLabelText("Attach file")).toHaveAttribute("aria-disabled", "true");
+    fireEvent.keyDown(box, { key: "Enter" });
+    fireEvent.click(screen.getByLabelText("Send"));
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it("shows char count when maxLength is set", () => {
