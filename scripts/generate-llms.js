@@ -98,7 +98,14 @@ const typeStrRaw = (t) => {
   if (raw && raw.length <= 80) return raw;
   if (t.name === 'union' && Array.isArray(t.elements)) {
     const parts = t.elements
-      .map((e) => (e.name === 'signature' ? 'object' : (e.value ?? e.name ?? '?')))
+      .map((e) => {
+        // 関数の枝はシグネチャのまま出す（react-docgen 8.0.5 から union の中の関数が
+        // signature として返る。`object` と書くと、関数を渡す prop だと読めない）。
+        if (e.name === 'signature' && e.type === 'function') {
+          return e.raw ? `(${e.raw.replace(/\s+/g, ' ').trim()})` : 'function';
+        }
+        return e.name === 'signature' ? 'object' : (e.value ?? e.name ?? '?');
+      })
       .filter((v, i, a) => a.indexOf(v) === i);
     return parts.join(' | ');
   }
