@@ -484,6 +484,8 @@
     "skeleton_usage_example": "使用例",
     "skeleton_usage_example_desc": "複数のスケルトンを組み合わせて、実際のカードレイアウトなどのプレースホルダーを作成できます。",
     "stack_a11y_desc": "これは Box の薄いラッパーです。レイアウトとスタイルを足すだけで ARIA は自分では付けないので、ロールもアクセシブル名もキーボードの挙動もすべて Box 側が持ちます。そちらのアクセシビリティの記述を読んでください ── あちらで必須のものはここでも必須で、渡した props はそのまま届きます。",
+    "stack_align_desc": "`align` は、子要素を交差軸のどこに置くかを決めます。`direction=\"row\"` のとき、高さの違う要素を上（`start`）・中央（`center`）・下（`end`）に揃えます。",
+    "stack_align_title": "交差軸の揃え (align)",
     "stack_anatomy_content": "スタック方向に沿って均一なギャップを持って配置される、一連の要素シーケンス。",
     "stack_anatomy_content_label": "スタックされた項目",
     "stack_anatomy_root": "子要素に対して垂直（または水平）方向のスタックフォーマット文脈を強制するコンテナ。",

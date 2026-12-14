@@ -59,6 +59,33 @@ export const Row: Story = {
   },
 };
 
+/**
+ * `align` は交差軸の揃え。高さの違うセルを横に並べると差が見える。
+ * `end` はどのストーリーにも写っておらず、変えても VRT が鳴らなかった（2026-12-14 の点検 6）。
+ */
+export const Alignment: Story = {
+  render: function Render() {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Stack gap="lg">
+        {(["start", "center", "end"] as const).map((align) => (
+          <Stack key={align} gap="xs">
+            <span>
+              {t("story.stack_align", "Align: ")}
+              <code>{align}</code>
+            </span>
+            <Stack direction="row" gap="sm" align={align}>
+              <DemoCell intent="primary" p="xs">{t("story.stack_item_1", "Build")}</DemoCell>
+              <DemoCell intent="success" p="lg">{t("story.stack_item_2", "Tests")}</DemoCell>
+              <DemoCell intent="warning" p="sm">{t("story.stack_item_3", "Publish")}</DemoCell>
+            </Stack>
+          </Stack>
+        ))}
+      </Stack>
+    );
+  },
+};
+
 export const SpacingTokens: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
