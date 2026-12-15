@@ -1,5 +1,14 @@
 # wimui
 
+## 0.92.3
+
+### Patch Changes
+
+- 17d218f: 同梱している `@radix-ui/react-slot` を 1.5.3 に上げました。`asChild` の子が遅延要素（`$$typeof` が `react.lazy` の要素。サーバーコンポーネントから渡るものなど）のとき、React の `use` で中身を取り出してから重ねます。そのために `@radix-ui/utils`（MIT）も同梱します（NOTICE に記載）。gzip で約 0.1 kB 増えます。
+- 16a0715: `Button` / `SplitButton` / `PromptInput`: 読み込み中（`loading`）や送った直後に、押した要素からフォーカスが落ちないようにした。`disabled` 属性を付けるのをやめ、押せないことは `aria-disabled` で伝え、押下は部品の中で止める（`type="submit"` の送信も止める）。`PromptInput` の入力欄は読み込み中に読み取り専用になる。見た目は変わらない。読み込み中の `Button` を `toBeDisabled()` で確かめているテストは、`aria-disabled="true"` を見る形に変える。
+- 0d15e41: `Chip`（と、それを使う `MultiSelect`）・`JsonViewer`・`QueryBuilder`・`ThreadList`: 並んだ項目ごとの削除ボタンの名前に、何を消すかを入れた。以前はどの項目でも同じ名前（「Delete」「Delete item」「Remove」「Delete conversation」）で、読み上げではどの項目を消すボタンか区別できなかった。`Chip` は中身（「Delete Design」・ja「Design を削除」）、`ThreadList` は会話の題、`QueryBuilder` のルールはフィールドの表示名、`JsonViewer` は行のパス（「Delete items[0].id」）を名前に入れる。中身やフィールド名が文字でないときは「Delete」になる。上書きの `deleteAriaLabel`・`labels.delete`・`labels.removeRuleAriaLabel` を渡したときは、これまでどおりその文字をすべてのボタンに使う。ボタンを `"Delete item"` や `"Remove"` の名前で引いているテストは、新しい名前に合わせる。
+- 2f2fc1b: 押した結果、押した要素自身が押せなくなるボタンで、フォーカスが落ちないようにした。`Pagination` の前へ・次へ（端のページで）とジャンプの「Go」（`DataGrid` のページ送りも同じ）・`Video` のプレイリストの「Next track」（最後の曲で）・`NodeGraph` の「Delete」（選択が無くなる）・`ChatUI` の送信（入力欄が空に戻る）・`Transfer` の移すボタン（選んだ項目が無くなる）・`CodeDiffViewer` の Apply（`isApplying` / `isApplied` のあいだ）。以前は `disabled` 属性を付けていたため、キーボードで押した直後にフォーカスが body へ落ち、次の Tab がページの先頭から始まっていた。押せないことは `aria-disabled` で伝え、押下は部品の中で止める。見た目は変わらない。`ChatInput` は空のとき Enter でも送らない（以前は空の文字列で `onSend` を呼んでいた）。`Button` は `aria-disabled="true"` を渡すと、`disabled` と同じ見た目になり、ポインターでは押せなくなる（キーボードの押下は使う側のハンドラで止める）。これらのボタンを `toBeDisabled()` で確かめているテストは、`aria-disabled="true"` を見る形に変える。
+
 ## 0.92.2
 
 ### Patch Changes
