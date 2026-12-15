@@ -7,6 +7,8 @@
 
 ## 次にやるとよい順
 
+**2026-12-15（3）**: T454（#1381）を済にした。0.92.3（Version PR #1372・下書き）に載る。残り: T451。
+
 **2026-12-15（2）**: MAINTENANCE 7-4 の候補「押した要素自身に `disabled` が付く」を測り、T454 を起票した（フォーカスが body へ落ちる自前の部品 6 つ・prop で立てる形 1 つ・ウィザードの見本 2 本）。直し方（`aria-disabled` にするか、フォーカスを移すか）はユーザー判断待ち。
 
 **2026-12-15**: T452（#1377）・T453（#1378）を済にした。どちらも 0.92.3（Version PR #1372・下書き）に載る。`wimui/form` 全部の予算は 100 kB に上げた（ユーザー判断・残り約 490 B）。残り: T451。
@@ -123,7 +125,6 @@ CI・テスト・監査体制は堅い（typecheck / coverage 80% / axe-core WCA
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T454 | **押した結果、押した要素自身に `disabled` が付き、フォーカスが body へ落ちる（Pagination・Video・NodeGraph・ChatUI・Transfer・CodeDiffViewer と、ウィザードの見本）** | 2026-12-15 起票（MAINTENANCE 7-4 の候補から。T452 で気づいた）。Storybook の 1,202 ストーリーで、押せるボタンを 1 つずつキーボードで押し続けて測った（数え方は 7-4 の表の 2026-12-15 の行）。フォーカスが落ちる自前の部品: `Pagination` の「次へ」（最後のページで）とジャンプの「Go」（押すと欄が空に戻る）── `DataGrid` も同じ `Pagination` を通る・`Video` のプレイリストの「Next track」（最後の曲で）・`NodeGraph` の「Delete」（選択が無くなる）・`ChatUI` の `ChatInput` の「Send」（入力欄が空に戻る）・`Transfer` の移すボタン（選んだ項目が無くなる）。使う側が prop で立てる形: `CodeDiffViewer` の Apply（`isApplying` / `isApplied`。T452 の `Button` の `loading` と同じ形）。ストーリーの見本: `Patterns/Form` と `WholesaleApplication` の「Back」（`disabled={step === 0}`。利用者が写すので見本ごと写る）。上流: `NodeGraph` / `InteractiveGraph` の拡大・縮小（@xyflow の `Controls` が端で付ける。こちらでは直せないので、直すなら自前のボタンに替える判断）。**直し方の候補**（判断が要る）: ①T452 と同じく `aria-disabled` にして押下を部品の中で止める（フォーカスは押した要素に残る）②`Carousel` のように、押せなくなったら近くの押せる要素へフォーカスを移す（`Carousel` は端でスライドの領域へ移している）。押せなくなったボタンにフォーカスが残る①は、次の Tab の起点が崩れない。②は移す先を部品ごとに決める必要がある | 未完了（P1・判断待ち: 直し方） |
 
 ### npm 公開とセット（公開済み）
 
