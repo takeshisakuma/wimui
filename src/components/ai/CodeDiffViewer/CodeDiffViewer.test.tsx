@@ -79,6 +79,20 @@ describe("CodeDiffViewer", () => {
     expect(onReject).toHaveBeenCalledOnce();
   });
 
+  // T454: 適用中・適用済みは disabled ではなく aria-disabled（使う側が isApplying を立てた直後にフォーカスを落とさない）
+  it("marks Apply aria-disabled while applying and after applied, and ignores presses", () => {
+    const onApply = vi.fn();
+    const { rerender } = render(<CodeDiffViewer before={before} after={after} onApply={onApply} isApplying />);
+    const btn = screen.getByRole("button", { name: "Apply" });
+    expect(btn).toHaveAttribute("aria-disabled", "true");
+    expect(btn).toBeEnabled();
+    fireEvent.click(btn);
+    rerender(<CodeDiffViewer before={before} after={after} onApply={onApply} isApplied />);
+    expect(screen.getByRole("button", { name: "Applied" })).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Applied" }));
+    expect(onApply).not.toHaveBeenCalled();
+  });
+
   it("does not render Apply/Reject when callbacks not provided", () => {
     render(<CodeDiffViewer before={before} after={after} />);
     expect(screen.queryByText("Apply")).not.toBeInTheDocument();

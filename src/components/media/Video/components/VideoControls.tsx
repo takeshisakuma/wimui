@@ -182,7 +182,9 @@ export function VideoControls({
               setCurrentPlayIndex((p) => p + 1);
             }
           }}
-          disabled={currentPlayIndex >= playlist.length - 1}
+          // 最後の曲では disabled 属性ではなく aria-disabled にする。disabled にすると、押して最後の曲へ
+          // 進んだ直後にフォーカスが body へ落ちる（T454）。押下は上の onClick が止める
+          aria-disabled={currentPlayIndex >= playlist.length - 1 || undefined}
           style={{
             opacity: currentPlayIndex >= playlist.length - 1 ? 0.5 : 1,
           }}

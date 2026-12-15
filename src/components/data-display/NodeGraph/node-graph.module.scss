@@ -79,15 +79,15 @@
     border-radius: var(--wim-radius-component);
     box-shadow: var(--wim-shadow-sm);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
       background: var(--wim-color-ghost-bg-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
       @include pressed.ghost;
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       color: var(--wim-color-text-disabled);
       cursor: default;
       background: var(--wim-color-surface);

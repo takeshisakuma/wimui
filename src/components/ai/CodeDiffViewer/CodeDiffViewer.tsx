@@ -270,8 +270,10 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
                   isApplying && styles.applying,
                   isApplied && styles.applied
                 )}
-                onClick={onApply}
-                disabled={isApplying || isApplied}
+                // 適用中・適用済みは disabled 属性ではなく aria-disabled にする。disabled にすると、押して使う側が
+                // isApplying を立てた直後にフォーカスが body へ落ちる（T454。Button の loading の T452 と同じ形）
+                onClick={isApplying || isApplied ? undefined : onApply}
+                aria-disabled={isApplying || isApplied || undefined}
               >
                 <Icon 
                   component={isApplying ? SpinnerIcon : CheckIcon} 

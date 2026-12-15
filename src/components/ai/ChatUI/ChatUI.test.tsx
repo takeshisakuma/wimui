@@ -191,10 +191,15 @@ describe("ChatInput", () => {
     expect(input.value).toBe("");
   });
 
-  it("disables send button when input is empty", () => {
-    render(<ChatInput />);
+  // T454: 押せないことは aria-disabled で伝える（disabled にすると、送った直後にフォーカスが落ちる）
+  it("marks the send button aria-disabled when input is empty, and does not send", () => {
+    const onSend = vi.fn();
+    render(<ChatInput onSend={onSend} />);
     const sendButton = screen.getByRole("button");
-    expect(sendButton).toBeDisabled();
+    expect(sendButton).toHaveAttribute("aria-disabled", "true");
+    expect(sendButton).toBeEnabled();
+    fireEvent.click(sendButton);
+    expect(onSend).not.toHaveBeenCalled();
   });
 
   it("enables send button when input has text", () => {

@@ -562,7 +562,8 @@ export function Onboarding() {
       </Card>
 
       <Group justify="between" align="center">
-        <Button variant="ghost" onClick={back} disabled={current === 0}>Back</Button>
+        {/* aria-disabled, not disabled: pressing Back onto the first step must not drop keyboard focus. */}
+        <Button variant="ghost" onClick={back} aria-disabled={current === 0 || undefined}>Back</Button>
         <Button variant="solid" onClick={next}>Continue</Button>
       </Group>
     </Stack>

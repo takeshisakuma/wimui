@@ -490,15 +490,15 @@
       background-color var(--wim-transition-fast),
       opacity var(--wim-transition-fast);
   
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
       background-color: oklch(from var(--wim-color-primary) l c h / 0.1);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
       background-color: oklch(from var(--wim-color-primary) l c h / 0.2);
     }
   
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       cursor: not-allowed;
       opacity: var(--wim-opacity-disabled);
     }
