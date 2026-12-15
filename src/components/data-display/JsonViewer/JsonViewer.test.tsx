@@ -226,6 +226,15 @@ describe("JsonViewer", () => {
       expect(onChange).toHaveBeenCalledWith([2]);
     });
 
+    // T453: 以前はどの行でも「Delete item」で、読み上げではどの行を消すボタンか区別できなかった。
+    // 配列の要素はキーを持たず、同じキーが要素ごとに繰り返されるので、パスで呼ぶ
+    it("names each delete button after the path of its row", () => {
+      render(<JsonViewer data={{ items: [{ id: 1 }, { id: 2 }] }} editable expandDepth={3} />);
+      for (const name of ["Delete items", "Delete items[0]", "Delete items[0].id", "Delete items[1].id"]) {
+        expect(screen.getByRole("button", { name })).toBeInTheDocument();
+      }
+    });
+
     it("deletes a nested key", () => {
       const onChange = vi.fn();
       render(<JsonViewer data={{ o: { x: 1 } }} editable expandDepth={2} onChange={onChange} />);

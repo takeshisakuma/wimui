@@ -116,9 +116,26 @@ describe("QueryBuilder", () => {
     expect(screen.getByRole("group", { name: "Rule" })).toBeInTheDocument();
 
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "Remove" }));
+      fireEvent.click(screen.getByRole("button", { name: "Delete First Name" }));
     });
     expect(screen.queryByRole("group", { name: "Rule" })).not.toBeInTheDocument();
+  });
+
+  // T453: 以前はどのルールでも「Remove」で、読み上げではどのルールを消すボタンか区別できなかった。
+  it("names each rule's remove button after its field, and keeps the labels override", async () => {
+    const query = makeGroup({
+      rules: [
+        { id: "r1", field: "firstName", operator: "=", value: "" },
+        { id: "r2", field: "age", operator: "=", value: "" },
+      ],
+    });
+    const { unmount } = await renderQB({ query });
+    expect(screen.getByRole("button", { name: "Delete First Name" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Delete Age" })).toBeInTheDocument();
+    unmount();
+
+    await renderQB({ query, labels: { removeRuleAriaLabel: "Drop" } });
+    expect(screen.getAllByRole("button", { name: "Drop" })).toHaveLength(2);
   });
 
   // T392: 削除ボタンは自分の行ごと消える。フォーカスを置いたまま消えると、文書へ落ちていた。
@@ -130,7 +147,7 @@ describe("QueryBuilder", () => {
     act(() => {
       fireEvent.click(screen.getByText("Add rule"));
     });
-    const [first, second] = screen.getAllByRole("button", { name: "Remove" });
+    const [first, second] = screen.getAllByRole("button", { name: "Delete First Name" });
     first.focus();
     act(() => {
       fireEvent.click(first);
@@ -145,7 +162,7 @@ describe("QueryBuilder", () => {
     act(() => {
       fireEvent.click(screen.getByText("Add rule"));
     });
-    const remove = screen.getByRole("button", { name: "Remove" });
+    const remove = screen.getByRole("button", { name: "Delete First Name" });
     remove.focus();
     act(() => {
       fireEvent.click(remove);
@@ -162,7 +179,7 @@ describe("QueryBuilder", () => {
     await renderQB({ query, onChange });
 
     act(() => {
-      fireEvent.click(screen.getByRole("button", { name: "Remove" }));
+      fireEvent.click(screen.getByRole("button", { name: "Delete First Name" }));
     });
 
     expect(onChange).toHaveBeenCalledOnce();

@@ -31,7 +31,8 @@ test.describe("Focus stays after the consumer removes the focused item", () => {
     await page.waitForLoadState("networkidle");
 
     const list = page.locator(".wim-thread-list");
-    const deletes = list.getByRole("button", { name: "Delete conversation" });
+    // 削除ボタンは会話の題を名前に持つ（「Delete {title}」。T453）
+    const deletes = list.getByRole("button", { name: /^Delete / });
     await expect(deletes).toHaveCount(4);
     await deletes.nth(1).focus();
     await page.keyboard.press("Enter");

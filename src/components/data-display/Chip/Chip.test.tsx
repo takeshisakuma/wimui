@@ -75,4 +75,14 @@ describe("Chip", () => {
     expect(container.firstChild).toHaveClass("neutral");
     expect(container.firstChild).not.toHaveClass("primary");
   });
+
+  // T453: 以前はどの Chip でも「Delete」で、並べると読み上げでは区別できなかった。
+  it("names the delete button after a text chip, falls back to Delete, and keeps the override", () => {
+    const { rerender } = render(<Chip onDelete={() => {}}>Design</Chip>);
+    expect(screen.getByRole("button", { name: "Delete Design" })).toBeInTheDocument();
+    rerender(<Chip onDelete={() => {}}><strong>Design</strong></Chip>);
+    expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
+    rerender(<Chip onDelete={() => {}} deleteAriaLabel="Remove filter">Design</Chip>);
+    expect(screen.getByRole("button", { name: "Remove filter" })).toBeInTheDocument();
+  });
 });
