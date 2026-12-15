@@ -32,6 +32,16 @@ describe("ThreadList", () => {
     expect(onSelect).toHaveBeenCalledWith("a");
   });
 
+  // T453: 以前はどの行でも「Delete conversation」で、読み上げではどの会話を消すボタンか区別できなかった。
+  it("names each delete button after its thread unless labels.delete is given", () => {
+    const { unmount } = render(<ThreadList threads={THREADS} onDelete={() => {}} />);
+    expect(screen.getByRole("button", { name: "Delete First chat" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Delete Second chat" })).toBeInTheDocument();
+    unmount();
+    render(<ThreadList threads={THREADS} onDelete={() => {}} labels={{ delete: "Remove" }} />);
+    expect(screen.getAllByRole("button", { name: "Remove" })).toHaveLength(2);
+  });
+
   it("shows delete buttons and calls onDelete", () => {
     const onDelete = vi.fn();
     render(<ThreadList threads={THREADS} onDelete={onDelete} labels={{ delete: "Remove" }} />);

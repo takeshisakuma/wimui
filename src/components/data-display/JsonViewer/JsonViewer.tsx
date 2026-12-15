@@ -158,6 +158,13 @@ const EditableValue = ({
   );
 };
 
+/** 削除ボタンの名前に使う、読み上げ向けのパス（`items[0].id`）。 */
+const formatPath = (path: (string | number)[]): string =>
+  path.reduce<string>(
+    (acc, seg) => (typeof seg === "number" ? `${acc}[${seg}]` : acc ? `${acc}.${seg}` : seg),
+    "",
+  );
+
 const JsonNode = ({
   label,
   value,
@@ -225,7 +232,9 @@ const JsonNode = ({
               });
             }}
             title={t("jsonViewer.deleteItem")}
-            aria-label={t("jsonViewer.deleteItem")}
+            // 何を消すかを名前に入れる。以前はどの行でも「Delete item」で、読み上げでは区別できなかった（T453）。
+            // キー名だけでは足りない ── 配列の要素はキーを持たず、同じキー（id など）が要素ごとに繰り返されるので、パスで呼ぶ
+            aria-label={t("a11y.delete_named", { name: formatPath(path) })}
           >
             <Icon component={TrashIcon} size="xs" />
           </button>

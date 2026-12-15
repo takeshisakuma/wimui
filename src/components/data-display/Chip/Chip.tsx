@@ -37,7 +37,7 @@ export type ChipProps = React.HTMLAttributes<HTMLElement> & {
   variant?: IndicatorVariant;
   /** Size */
   size?: ComponentSizeBasic;
-  /** Accessible label for the delete button */
+  /** Accessible label for the delete button. By default it names a text chip ("Delete {content}"). */
   deleteAriaLabel?: string;
   /** Additional class names */
   className?: string;
@@ -72,7 +72,6 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
     ref,
   ) => {
     const { t } = useWimTranslation(commonNs);
-    const resolvedDeleteAriaLabel = deleteAriaLabel ?? t("a11y.delete");
     if (asChild && onDelete) {
       throw new Error(
         "[wimui] Chip: `asChild` cannot be combined with `onDelete`. " +
@@ -82,6 +81,13 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
 
     const Component = asChild ? Slot : (onClick ? "button" : "span");
     const finalContent = content ?? children;
+    // 何を消すかを名前に入れる。以前はどの Chip でも「Delete」で、MultiSelect の選んだ値のように
+    // 並べると読み上げでは区別できなかった（T453。Tag の T441 と同じ形）。文字でない中身は「Delete」だけ
+    const resolvedDeleteAriaLabel =
+      deleteAriaLabel ??
+      (finalContent && typeof finalContent != "object"
+        ? t("a11y.delete_named", { name: finalContent })
+        : t("a11y.delete"));
 
     return (
       <Component

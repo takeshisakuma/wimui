@@ -2524,7 +2524,7 @@ Cannot be combined with `onDelete` (T99).
     - `intent: "primary" | "success" | "warning" | "danger" | "info" | "neutral"` = "neutral" — Intent (semantic state)
     - `variant: "solid" | "outline" | "subtle"` = "solid" — Visual style variant
     - `size: "sm" | "md" | "lg"` = "md" — Size
-    - `deleteAriaLabel: string` — Accessible label for the delete button
+    - `deleteAriaLabel: string` — Accessible label for the delete button. By default it names a text chip ("Delete {content}").
     - `className: string` — Additional class names
 - **Comment** — Shows one comment in a discussion, with its actions and nested replies.
     - `id: string` (required) — Identifies this comment. The `replyingTo` / `editingId` props are compared
@@ -3692,7 +3692,7 @@ page: under an `h1` use `2`, under an `h3` use `4`. Has no effect when
     - `onSelect: (id: string) => void` — Callback when a thread is selected
     - `onDelete: (id: string) => void` — Callback when a thread's delete button is clicked (shows the button when set)
     - `onNewThread: () => void` — Callback when the new-conversation button is clicked (shows the button when set)
-    - `labels: { /** Label of the new-conversation button */ newThread?: string; /** Text shown when there are no threads */ empty?: string; /** Accessible label for each delete button */ delete?: string; /** Accessible label for the list */ listAriaLabel?: string; }` — Labels for internationalization
+    - `labels: { /** Label of the new-conversation button */ newThread?: string; /** Text shown when there are no threads */ empty?: string; /** Accessible label for every delete button. By default each button names its thread ("Delete {title}"). */ delete?: string; /** Accessible label for the list */ listAriaLabel?: string; }` — Labels for internationalization
     - `className: string` — Additional class names
 - **UsageMeter** — UsageMeter (also exported as TokenCounter) visualizes token consumption against a budget such as a model's context window — a labeled bar plus a numeric readout that shifts to warning and danger colors near the limit. (aka Level Indicator, Capacity Indicator, Meter)
     - `used: number` (required) — Number of tokens used so far

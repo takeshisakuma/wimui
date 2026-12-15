@@ -1,6 +1,7 @@
 import React, { useState, useId, useCallback, useRef } from "react";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { componentsNs } from "@/i18n/generated/components";
+import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
 import { IconButton } from "../IconButton/IconButton";
 import { Button } from "../../form/Button/Button";
@@ -45,6 +46,7 @@ export interface QueryBuilderLabels {
   valueAriaLabel?: string;
   trueLabel?: string;
   falseLabel?: string;
+  /** Accessible label for every rule's remove button. By default each button names its field ("Delete {field}"). */
   removeRuleAriaLabel?: string;
   removeGroupAriaLabel?: string;
   addRuleLabel?: string;
@@ -176,6 +178,7 @@ export const QueryBuilder = ({
   "aria-describedby": ariaDescribedBy,
 }: QueryBuilderProps) => {
   const { t } = useWimTranslation(componentsNs);
+  const { t: tCommon } = useWimTranslation(commonNs);
   const {
     ruleAdded = t("query.builder.rule_added"),
     groupAdded = t("query.builder.group_added"),
@@ -186,7 +189,7 @@ export const QueryBuilder = ({
     valueAriaLabel = t("query.builder.value"),
     trueLabel = t("query.builder.true"),
     falseLabel = t("query.builder.false"),
-    removeRuleAriaLabel = t("query.builder.remove_rule"),
+    removeRuleAriaLabel,
     removeGroupAriaLabel = t("query.builder.remove_group"),
     addRuleLabel = t("query.builder.add_rule"),
     addGroupLabel = t("query.builder.add_group"),
@@ -518,7 +521,14 @@ export const QueryBuilder = ({
           )}
           <IconButton
             iconName="TrashIcon"
-            aria-label={removeRuleAriaLabel}
+            // 何を消すかを名前に入れる。以前はどのルールでも「Remove」で、読み上げでは区別できなかった（T453）。
+            // フィールドの表示名が文字でないとき（要素を渡したとき）は「Delete」だけ（Tag・Chip と同じ）
+            aria-label={
+              removeRuleAriaLabel ??
+              (fieldDef?.label && typeof fieldDef.label != "object"
+                ? tCommon("a11y.delete_named", { name: fieldDef.label })
+                : tCommon("a11y.delete"))
+            }
             variant="ghost"
             size="md"
             intent="danger"

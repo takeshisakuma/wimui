@@ -29,7 +29,7 @@ export type ThreadListLabels = {
   newThread?: string;
   /** Text shown when there are no threads */
   empty?: string;
-  /** Accessible label for each delete button */
+  /** Accessible label for every delete button. By default each button names its thread ("Delete {title}"). */
   delete?: string;
   /** Accessible label for the list */
   listAriaLabel?: string;
@@ -68,7 +68,7 @@ export const ThreadList = React.forwardRef<HTMLElement, ThreadListProps>(
     const {
       newThread = t("threadList.new_thread"),
       empty = t("threadList.empty"),
-      delete: deleteLabel = t("threadList.delete"),
+      delete: deleteLabel,
       listAriaLabel = t("threadList.label"),
     } = labels ?? {};
 
@@ -122,12 +122,17 @@ const ThreadItem = ({
 }: {
   thread: Thread;
   active: boolean;
-  deleteLabel: string;
+  deleteLabel?: string;
   onSelect?: (id: string) => void;
   onDelete?: (id: string) => void;
 }) => {
+  const { t } = useWimTranslation(commonNs);
   const ref = React.useRef<HTMLLIElement>(null);
   useFocusHandoff(ref);
+  // 何を消すかを名前に入れる。以前はどの行でも「Delete conversation」で、読み上げでは
+  // どの会話を消すボタンか区別できなかった（T453）。labels.delete を渡されたら、その文字をそのまま使う
+  const resolvedDeleteLabel =
+    deleteLabel ?? (thread.title ? t("a11y.delete_named", { name: thread.title }) : t("threadList.delete"));
 
   return (
     <li ref={ref} className={styles.item}>
@@ -155,7 +160,7 @@ const ThreadItem = ({
         <button
           type="button"
           className={styles.deleteButton}
-          aria-label={deleteLabel}
+          aria-label={resolvedDeleteLabel}
           onClick={() => onDelete(thread.id)}
         >
           <Icon component={CloseIcon} size="sm" />
