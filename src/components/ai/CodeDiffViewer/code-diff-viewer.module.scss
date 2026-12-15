@@ -200,7 +200,7 @@
       border-color: var(--wim-color-success);
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       cursor: not-allowed;
     }
   }

@@ -53,14 +53,23 @@ describe("Pagination", () => {
     expect(handleChange).toHaveBeenCalledWith(2, 10);
   });
 
-  it("disables previous button on first page", () => {
-    render(<Pagination total={50} current={1} />);
-    expect(screen.getByLabelText("Go to previous page")).toBeDisabled();
+  // T454: 端のページでは disabled ではなく aria-disabled（押して端へ着いた直後にフォーカスを落とさない）
+  it("marks the previous button aria-disabled on the first page, and ignores presses", () => {
+    const onChange = vi.fn();
+    render(<Pagination total={50} current={1} onChange={onChange} />);
+    const prev = screen.getByLabelText("Go to previous page");
+    expect(prev).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(prev);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("disables next button on last page", () => {
-    render(<Pagination total={50} current={5} />);
-    expect(screen.getByLabelText("Go to next page")).toBeDisabled();
+  it("marks the next button aria-disabled on the last page, and ignores presses", () => {
+    const onChange = vi.fn();
+    render(<Pagination total={50} current={5} onChange={onChange} />);
+    const next = screen.getByLabelText("Go to next page");
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(next);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it("renders ellipsis for many pages", () => {

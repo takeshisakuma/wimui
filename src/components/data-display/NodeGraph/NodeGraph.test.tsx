@@ -102,7 +102,8 @@ describe("NodeGraph", () => {
 
   it("shows a disabled delete control until something is selected", () => {
     render(<NodeGraph {...defaultProps} />);
-    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
+    // T454: disabled ではなく aria-disabled（消した直後にフォーカスを落とさない）
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: "Add" })).toBeEnabled();
   });
 

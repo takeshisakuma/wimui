@@ -479,7 +479,10 @@ export const Transfer = ({
               size="sm"
               className={styles.button}
               onClick={() => moveItems("toRight")}
-              disabled={disabled || moveRightDisabled}
+              // 選んだ項目が無いときは disabled 属性ではなく aria-disabled にする。disabled にすると、押して移した
+              // 直後（選んだ項目が無くなる）にフォーカスが body へ落ちる（T454）。押下は moveItems が止める
+              disabled={disabled}
+              aria-disabled={(!disabled && moveRightDisabled) || undefined}
               icon="ChevronRightIcon"
               aria-label={moveToTarget}
             />
@@ -488,7 +491,8 @@ export const Transfer = ({
               size="sm"
               className={styles.button}
               onClick={() => moveItems("toLeft")}
-              disabled={disabled || moveLeftDisabled}
+              disabled={disabled}
+              aria-disabled={(!disabled && moveLeftDisabled) || undefined}
               icon="ChevronLeftIcon"
               aria-label={moveToSource}
             />

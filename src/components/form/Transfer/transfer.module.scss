@@ -254,7 +254,8 @@
         }
       }
 
-      .button:disabled {
+      // 選んだ項目が無いときの移すボタンは aria-disabled（T454）。disabled と同じ色にする
+      .button:is(:disabled, [aria-disabled="true"]) {
         color: var(--wim-color-text-tertiary);
       }
     }

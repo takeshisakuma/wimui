@@ -127,7 +127,8 @@ if (gradient && (strongestWhite === null || strongestWhite === 0)) {
 const scene = strongestWhite ? parseColor(`rgba(255,255,255,${strongestWhite})`) : null;
 
 // ── solid の hover で地を暗くする割合を Button から読む（実測台帳の鍵に入れる）──
-const hoverFactor = /&:hover:not\(:disabled(?:, \.loading)?\)\s*\{[^}]*?calc\(l \* ([0-9.]+)\)/.exec(button)?.[1];
+// :not() の中身は増えうる（.loading は T452、[aria-disabled="true"] は T454 で足した）。:disabled で始まる形だけを見る
+const hoverFactor = /&:hover:not\(:disabled[^)]*\)\s*\{[^}]*?calc\(l \* ([0-9.]+)\)/.exec(button)?.[1];
 must(hoverFactor, "solid の hover の `calc(l * <割合>)`");
 
 // ── solid の intent と文字色を Button から読む ────────────────────────

@@ -602,7 +602,8 @@ function WholesaleApplication({
                 <Group justify="between" gap="md">
                   <Button
                     variant="ghost"
-                    disabled={step === 0}
+                    // 最初の段では disabled ではなく aria-disabled（押して戻った直後にフォーカスを落とさない。T454）
+                    aria-disabled={step === 0 || undefined}
                     onClick={() => setStep(Math.max(0, step - 1))}
                   >
                     {t("wholesale.back")}

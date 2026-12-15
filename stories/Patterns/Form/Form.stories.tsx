@@ -352,7 +352,8 @@ export const MultiStepForm: StoryObj = {
               <Button
                 variant="outline"
                 onClick={() => setStep(Math.max(0, step - 1))}
-                disabled={step === 0}
+                // 最初の段では disabled ではなく aria-disabled（押して戻った直後にフォーカスを落とさない。T454）
+                aria-disabled={step === 0 || undefined}
               >
                 {t("multistep.btn_back")}
               </Button>

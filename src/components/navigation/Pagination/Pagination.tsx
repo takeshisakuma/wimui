@@ -293,7 +293,7 @@ export const Pagination = ({
             <button
               className={styles.button}
               onClick={() => handlePageChange(current - 1)}
-              disabled={current === 1}
+              aria-disabled={current === 1 || undefined}
               aria-label={prevPage}
             >
               <Icon component={ChevronLeftIcon} size="sm" />
@@ -313,7 +313,7 @@ export const Pagination = ({
             <button
               className={styles.button}
               onClick={() => handlePageChange(current + 1)}
-              disabled={current === totalPages}
+              aria-disabled={current === totalPages || undefined}
               aria-label={nextPage}
             >
               <Icon component={ChevronRightIcon} size="sm" />
@@ -346,7 +346,7 @@ export const Pagination = ({
               <button
                 className={styles.button}
                 onClick={() => handlePageChange(current - 1)}
-                disabled={current === 1}
+                aria-disabled={current === 1 || undefined}
                 aria-label={prevPage}
               >
                 <Icon component={ChevronLeftIcon} size="sm" />
@@ -388,7 +388,8 @@ export const Pagination = ({
               );
             })}
 
-            {/* Next Button */}
+            {/* Next Button。端のページでは disabled 属性ではなく aria-disabled にする（前へ・ジャンプの Go も同じ）。
+                disabled にすると、最後のページへ押して進んだ直後にフォーカスが body へ落ちる（T454）。押下は handlePageChange が止める */}
             <li
               className={classNames(
                 styles.item,
@@ -398,7 +399,7 @@ export const Pagination = ({
               <button
                 className={styles.button}
                 onClick={() => handlePageChange(current + 1)}
-                disabled={current === totalPages}
+                aria-disabled={current === totalPages || undefined}
                 aria-label={nextPage}
               >
                 <Icon component={ChevronRightIcon} size="sm" />
@@ -441,7 +442,7 @@ export const Pagination = ({
               size="sm"
               variant="outline"
               onClick={executeJump}
-              disabled={!jumpValue}
+              aria-disabled={!jumpValue || undefined}
             >
               {go}
             </Button>

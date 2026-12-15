@@ -433,7 +433,10 @@ export const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 
     const hasLabel = !!sendButtonLabel;
 
+    const canSend = !!value.trim();
     const handleSend = () => {
+      // 空のときは送らない。以前は送信ボタンの disabled が止めていた（T454）
+      if (!canSend) return;
       if (onSend) {
         onSend(value);
         if (!isControlled) {
@@ -484,7 +487,10 @@ export const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <button
               className={styles.sendButton}
               onClick={handleSend}
-              disabled={!value.trim()}
+              // 押せないこと（空）は aria-disabled で伝える。disabled 属性にすると、押して送った直後
+              // （値が空に戻る）にフォーカスが body へ落ちる（T454。PromptInput の T452 と同じ形）。押下は handleSend が止める
+              disabled={props.disabled}
+              aria-disabled={!canSend && !props.disabled ? true : undefined}
               type="button"
               aria-label={sendButtonLabel || t("chat.send")}
             >

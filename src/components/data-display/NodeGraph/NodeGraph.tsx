@@ -273,7 +273,9 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
               <button
                 type="button"
                 className={classNames("nodrag", "nopan", styles.tool)}
-                disabled={!hasSelection}
+                // 選んだものが無いときは disabled 属性ではなく aria-disabled にする。disabled にすると、押して消した
+                // 直後（選択が無くなる）にフォーカスが body へ落ちる（T454）。押下は handleDelete が止める
+                aria-disabled={!hasSelection || undefined}
                 onClick={handleDelete}
                 onPointerDown={stopPane}
                 onMouseDown={stopPane}
