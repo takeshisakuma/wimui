@@ -7,6 +7,8 @@
 
 ## 次にやるとよい順
 
+**2026-12-15**: T452（#1377）・T453（#1378）を済にした。どちらも 0.92.3（Version PR #1372・下書き）に載る。`wimui/form` 全部の予算は 100 kB に上げた（ユーザー判断・残り約 490 B）。残り: T451。
+
 **2026-11-25（夜・3）**: T441 の残り（Pagination #1344・Tag / TagInput #1345・PullToRefresh #1347）を済にし、0.91.2 で公開した。予算はルートバレル全部 227 kB・data-display 99 kB に上げた（ユーザー判断）。残りが細いのは「小さな画面」12 B と「フォーム画面」6 B ── 次に共通の翻訳キーを足す PR は、ここで止まりやすい。判断待ち: T440・T446・T448・T449・T450。
 
 **2026-11-25（夜・2）**: T439（#1340）・T442（#1341）・T447（#1337）を済にした。T441 は Menu だけ済（#1338）。**ルートバレル全部の予算は残り 0 B**（226,000 / 226,000）── 次に src の JS を増やす前に、予算をどうするかを決める。判断待ち: T440・T441 の残り・T446・T448・T449・T450。
@@ -119,8 +121,6 @@ CI・テスト・監査体制は堅い（typecheck / coverage 80% / axe-core WCA
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T452 | **押している最中（`loading`）に `disabled` を付けて、押した要素のフォーカスを落とす（Button・PromptInput）** | 2026-12-14 起票（MAINTENANCE 7-4 の候補から。T442 で気づいた）。`Button` は `loading` で `disabled` 属性を付けるので、キーボードで押した直後にフォーカスが body へ落ちる。同じ Button を通る `SplitButton`（実測で落ちる）と `RichTextEditor` の画像アップロードも同じ。`PromptInput` は `loading` で入力欄・添付・送信の 3 つに `disabled` を付けるので、Enter で送った直後に入力欄からフォーカスが落ちる（チャットの普通の流れ）。直し方の候補: `loading` のあいだは `aria-disabled` と押下の早期 return で止め、`disabled` 属性は付けない（T442 で LoadingOverlay に使った形）。入力欄は `readOnly` にする。完成条件: キーボードで押して `loading` になったあともフォーカスが残ること（3 部品とも、E2E かブラウザーモードのテストで） | 未完了（P1・すぐ直す。公開済みの版でフォーカスを失う） |
-| T453 | **並んだ項目ごとの削除ボタンが、どの項目でも同じ名前（Chip・JsonViewer・QueryBuilder・ThreadList）** | 2026-12-14 起票（MAINTENANCE 7-4 の候補から。T441 で Tag を直したときに気づいた）。1,201 ストーリーで数えて、部品の既定の文言から来るものは 4 部品: `Chip` の「Delete」（`MultiSelect` の選んだ値に並ぶ）・`JsonViewer` の「Delete item」・`QueryBuilder` の「Remove」・`ThreadList` の「Delete conversation」。読み上げでは、どの項目を消すボタンか区別できない。直し方の候補: T441 の `a11y.delete_named`（「{name} を削除」）と同じく、項目の文字を差し込むキーにする（`deleteAriaLabel` などの上書きの prop は残す）。キーを足すので en / ja / pt と内蔵の束が動く ── 予算を測る | 未完了（P2・起票して後でまとめる） |
 
 ### npm 公開とセット（公開済み）
 
