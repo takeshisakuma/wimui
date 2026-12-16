@@ -7,6 +7,8 @@
 
 ## 次にやるとよい順
 
+**2026-12-16（2）**: T451（#1385）を済にした。ScheduleView は FullCalendar 7 になった（破壊的変更・changeset は minor）。台帳の残りは 0（保留と対応予定なしだけ）。
+
 **2026-12-16**: T451 の下調べをした（v7 の実物を読み、v6 と並べて CJS・a11y・重さを測った。結果は T451 の行）。移行してよいと判断し、`engines.node` を `>=22.12.0` に上げることをユーザーが決めた。実装はまだ。
 
 **2026-12-15（3）**: T454（#1381）を済にした。0.92.3（Version PR #1372 を 2026-12-15 にマージ・公開済み）に載った。残り: T451。
@@ -142,7 +144,6 @@ CI・テスト・監査体制は堅い（typecheck / coverage 80% / axe-core WCA
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T451 | **ScheduleView を FullCalendar 7 で作り直す** | 2026-12-13 起票（ユーザー判断: 7 へ進める。作業は別の日）。v6 は今も動くので急がない。<br>**v7 で変わること**（移行ガイド https://fullcalendar.io/docs/upgrading-from-v6 ）: ①**peer が入れ替わる** ── `@fullcalendar/core` / `daygrid` / `timegrid` / `interaction` は v6 限りで、`@fullcalendar/react` 1 つ（プラグインは `@fullcalendar/react/daygrid` などのサブパス）と `temporal-polyfill` に。wimui の peer 5 つが変わるので**利用者に入れ直しを頼む破壊的変更**（changeset は minor）。ロケールの置き場所も変わる ②**CSS を自分で読み込む** ── `skeleton.css` とテーマの `theme.css` / `palette.css`、テーマはプラグイン、`themeSystem` は廃止。骨組みは table から flexbox に ③**既定では `.fc-*` のクラスが付かない** ── `schedule-view.module.scss` は `.fc-*` / `--fc-*` を 32 か所で上書きしているので、ほぼ書き直し（`eventClass` などのクラスの差し口を使う）。VRT は撮り直し ④コードは小さい ── `eventTextColor` → `eventContrastColor`、`useRef<FullCalendar>` の型（`CalendarRef` が公開された）、ESM のみ。<br>**規模**: 中くらいの部品を 1 つ作り直すくらい。TSX の差し替えは小さく、**大半は ④ の見た目の作り直しと VRT・a11y の確認**（見た目は自己申告せず、VRT に載せて人に見せる）。<br>**2026-12-16 の下調べ（7.1.5 の実物を展開して読み、v6 と並べて測った）**: ①**skeleton.css は骨組みだけ**（9 KB・position / z-index / flex。色も罫線も持たず、読む変数は `--fc-sticky-header-footer-z` / `--fc-popover-z` の 2 つ）。クラスは `.fc-0H` のようなハッシュで、当てにできない。罫線・地・文字色はテーマがすべて描く。どのレイヤーにも属さないので、上書きを `@layer` の外に置く T243 の形は続ける ②**テーマの正体は JS のプラグイン** ── 同梱の classic は、ハッシュのクラスを約 100 の `*Class` の差し口（`buttonClass`・`toolbarClass`・`dayCellClass`・`dayHeaderClass`・`slotLaneClass`・`eventClass`・`rowMoreLinkClass`・`highlightClass` ほか）に流すだけ。wimui も CSS Modules のクラスを差し口に渡す。今日・前後の月・選択中のボタンは `info.isToday` / `isOther` / `isSelected` で分ける。SCSS の 32 か所は全部この差し口へ移り、`.fc-direction-*` の margin の打ち消しと `td, th` の罫線は消える（v7 は role を付けた div）。classic の theme.css（13 KB）を下敷きに `--wim-*` だけで書き直す ③**CJS**: v7 は ESM だけで、CJS の `require` は Node 22.0 / 22.11 で `ERR_REQUIRE_ESM`、22.12 / 24 / 26 で通る（影響は `wimui/data-display/schedule-view` を CJS で読む利用者だけ）→ **ユーザー判断（2026-12-16）: この移行で `engines.node` を `>=22.12.0` に上げる**（changeset の破壊的変更の欄に書く） ④**a11y**（CI のスペックと同じタグの axe。対照の v6 で、補正している 4 つが全部鳴ることを確かめた）: `role-img-alt`・「+N more」の `aria-allowed-attr`・日のセルの `label-content-name-mismatch` は v7 で消え、`ScheduleView.tsx` の DOM 補正のうち 3 つは要らなくなる。**スクロールする枠の `scrollable-region-focusable` は残る**ので補正は 1 つ続ける（`.fc-scroller` は無いので、要素の引き方を変える）。新しく出る「Today」ボタン（押せないとき、見える文字「Today」と名前「This Week」がずれる）は `todayHint` で消える（実測）。ビュー切替は v7 が `tablist` / `tab` / `aria-selected` で出す ⑤**重さ**（利用者の bundle・gzip）: v6 は JS 76.6 KB（CSS 込み）、v7 は JS 80.6 KB（`temporal-polyfill` 込み）＋ skeleton 2.5 KB。wimui の size 予算は peer を数えないのでかからない ⑥**残る判断**: skeleton.css を利用者に import してもらうか、`styles.css` に同梱するか（実装に入るとき、見本を付けて聞く）。<br>**終わりの条件**: peer の更新と `check:peer-majors` / `check:peer-floors`、`engines.node` を `>=22.12.0` に、ScheduleView の VRT・a11y・390px（T325 の判断「狭い幅では日の表示か一覧」）を通す、`docs/rules/build.md` と MDX の導入手順を更新、Dependabot の `@fullcalendar/*` の major を閉じる | 未完了（P3・未着手。着手日未定） |
 
 ### llms.txt / AI 合成可能性（2026-07-23 起票）
 
