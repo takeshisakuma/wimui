@@ -539,7 +539,7 @@
     "@fontsource/noto-sans-mono": "5.3.1",
     "@fullcalendar/react": "7.1.5",
     "@google/genai": "3.9.0",
-    "@hookform/resolvers": "7.0.15",
+    "@hookform/resolvers": "7.0.16",
     "@playwright/test": "^1.59.0",
     "@size-limit/esbuild": "14.3.0",
     "@size-limit/file": "^14.0.0",
