@@ -1,3 +1,5 @@
+@use "../../../styles/pressed-mixins" as pressed;
+
 @layer component {
   .root {
     width: 100%;
@@ -101,6 +103,12 @@
     border-radius: var(--wim-radius-sm);
     transition: background var(--wim-duration-fast) var(--wim-easing-standard);
 
+    /* classic は hover と押下を同じ --fc-classic-button-strong で塗るので、押しても変わらない
+       （pressed-states の E2E で落ちた）。hover は ghost-bg-hover なので、押下は ghost（docs/rules/css.md） */
+    &:active:not(:disabled) {
+      @include pressed.ghost;
+    }
+
     &:focus-visible {
       outline: var(--wim-focus-outline-width) solid var(--wim-color-focus-outline);
       outline-offset: var(--wim-focus-outline-offset);
@@ -108,9 +116,10 @@
   }
 
   .buttonSelected {
+    /* :active は .button の押下と同じ詳細度にし、後ろに置いて勝たせる（押しても primary のまま） */
     &,
     &:hover,
-    &:active {
+    &:active:not(:disabled) {
       color: var(--wim-color-text-on-primary);
       background: var(--wim-color-primary);
       border-color: var(--wim-color-primary);
@@ -121,7 +130,7 @@
     @media (forced-colors: active) {
       &,
       &:hover,
-      &:active {
+      &:active:not(:disabled) {
         color: HighlightText;
         forced-color-adjust: none;
         background: Highlight;
@@ -149,6 +158,12 @@
 
   .event {
     border-radius: var(--wim-radius-sm);
+    transition: scale var(--wim-transition-fast);
+
+    /* 予定は押しても地の色が変わらない（色は予定ごとの --fc-event-color）。押下は縮み（docs/rules/css.md） */
+    &:active {
+      @include pressed.shrink;
+    }
   }
 
   /* 月表示と終日の行の予定。v7 は予定を role="button" で出すので、当たり判定の下限（WCAG 2.5.8・24×24）が
