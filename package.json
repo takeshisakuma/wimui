@@ -532,7 +532,7 @@
   "homepage": "https://takeshisakuma.github.io/wimui/",
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@changesets/cli": "3.1.0",
+    "@changesets/cli": "3.2.0",
     "@eslint/js": "9.39.5",
     "@fontsource/noto-sans": "5.3.1",
     "@fontsource/noto-sans-jp": "5.3.2",
@@ -543,7 +543,7 @@
     "@fullcalendar/react": "6.1.22",
     "@fullcalendar/timegrid": "6.1.22",
     "@google/genai": "3.9.0",
-    "@hookform/resolvers": "7.0.13",
+    "@hookform/resolvers": "7.0.15",
     "@playwright/test": "^1.59.0",
     "@size-limit/esbuild": "14.3.0",
     "@size-limit/file": "^14.0.0",
