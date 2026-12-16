@@ -92,6 +92,7 @@ async function runTreeshake(consumer) {
     "react-markdown",
     "remark-gfm",
     "@fullcalendar",
+    "temporal-polyfill",
     "@xyflow",
     "@tiptap",
     "music-metadata",

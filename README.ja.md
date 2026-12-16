@@ -7,7 +7,7 @@
 React コンポーネントライブラリ。200+ のコンポーネントを収録し、デザイントークン・ダークモード・多言語化（en / ja / pt＝ポルトガル語・ブラジル）・WAI-ARIA 準拠のアクセシビリティを備えています。
 
 - ドキュメント（Storybook）: https://takeshisakuma.github.io/wimui/
-- 動作要件: Node.js >= 22 / **React 19**（`react` / `react-dom`）/ 書字方向は **LTR のみ**（en / ja / pt）
+- 動作要件: Node.js >= 22.12 / **React 19**（`react` / `react-dom`）/ 書字方向は **LTR のみ**（en / ja / pt）
 
 ## スコープ（Core / optional）
 
@@ -307,7 +307,7 @@ peer 依存コンポーネントは**コンポーネント別の専用サブパ�
 | Markdown | `wimui/data-display/markdown` | `react-markdown` `remark-gfm` |
 | QRCode | `wimui/data-display/qr-code` | `qrcode.react` |
 | NodeGraph | `wimui/data-display/node-graph` | `@xyflow/react`（`^13`） |
-| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/core` `@fullcalendar/react` `@fullcalendar/daygrid` `@fullcalendar/timegrid` `@fullcalendar/interaction`（`^6`。@6 を付けて入れてください。FullCalendar 7 には対応しておらず、pnpm は版を指定しないと core と react の最新（7）を入れます） |
+| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react` `temporal-polyfill`（`^7`。FullCalendar が要る CSS は wimui/styles.css に入っています。CommonJS で読むには Node.js 22.12 以上が要ります） |
 | JsonDiffViewer | `wimui/data-display/json-diff-viewer` | `diff` |
 | StreamingText | `wimui/ai/streaming-text` | `react-markdown` `remark-gfm` |
 | MarkdownRenderer | `wimui/ai/markdown-renderer` | `react-markdown` `remark-gfm` |

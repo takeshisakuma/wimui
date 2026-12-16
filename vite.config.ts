@@ -151,11 +151,12 @@ export default defineConfig(({ mode }) => {
           "diff",
           // 重量級ライブラリ — バンドルに含めると UMD が 160kB 制限を超過するため external に指定
           "@xyflow/react",
-          "@fullcalendar/core",
-          "@fullcalendar/daygrid",
-          "@fullcalendar/interaction",
+          // T451: FullCalendar 7 は @fullcalendar/react 1 つ（プラグインとロケールはサブパス）と temporal-polyfill。
+          // サブパスは正規表現で外に出すが、skeleton.css だけは外に出さない ── styles.css に同梱する（T451 のユーザー判断。
+          // @xyflow/react/dist/style.css と同じ扱い）。外に出すと、利用者が自分で import しない限り骨組みが崩れる。
           "@fullcalendar/react",
-          "@fullcalendar/timegrid",
+          /^@fullcalendar\/react\/(?!.*\.css$)/,
+          "temporal-polyfill",
           "react-hook-form",
           "@hookform/resolvers",
           "@hookform/resolvers/zod",
@@ -191,11 +192,8 @@ export default defineConfig(({ mode }) => {
                 classnames: "classNames",
                 "@floating-ui/react": "FloatingUI",
                 "@xyflow/react": "ReactFlow",
-                "@fullcalendar/core": "FullCalendarCore",
-                "@fullcalendar/daygrid": "FullCalendarDayGrid",
-                "@fullcalendar/interaction": "FullCalendarInteraction",
                 "@fullcalendar/react": "FullCalendarReact",
-                "@fullcalendar/timegrid": "FullCalendarTimeGrid",
+                "temporal-polyfill": "TemporalPolyfill",
               },
             }
           : [

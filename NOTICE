@@ -101,9 +101,14 @@ listed here, and an entry here that is no longer bundled.
   - @radix-ui/react-compose-refs 1.1.7 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
   - @radix-ui/utils 0.0.5 — MIT — dist/node_modules/@radix-ui/utils/
     (only the react and type-checking entry points, used by @radix-ui/react-slot)
-  - @fullcalendar/core 6.1.22 — MIT — dist/node_modules/@fullcalendar/core/locales/
-    (only the ja, pt and pt-br locale files; the library itself is a peer
-    dependency and is not bundled)
+
+One more piece of third-party code is copied into the build, but into
+`dist/styles.css` rather than `dist/node_modules/`, so the list above (and
+`check:licenses`) does not cover it: the FullCalendar stylesheets
+`@fullcalendar/react/skeleton.css` and
+`@fullcalendar/react/themes/classic/theme.css` (`@fullcalendar/react` 7.1.5,
+MIT), used by `ScheduleView`. The library itself is a peer dependency and is
+not bundled.
 
 MIT License
 
@@ -132,9 +137,9 @@ SOFTWARE.
 
 MIT License
 
-Copyright (c) 2021 Adam Shaw
+Copyright (c) 2026 Adam Shaw
 
-  (applies to @fullcalendar/core)
+  (applies to the FullCalendar stylesheets in dist/styles.css)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -174,6 +179,6 @@ React Flow (`@xyflow/react`) — used by `NodeGraph` and `InteractiveGraph`
   obligation themselves.
 
 FullCalendar (`@fullcalendar/*`) — used by `ScheduleView`
-  Only the standard packages are used (`core`, `daygrid`, `timegrid`,
-  `interaction`), all MIT. FullCalendar's premium plugins are under a separate
+  Only the standard package is used (`@fullcalendar/react` with its `daygrid`,
+  `timegrid`, `interaction` and classic-theme entry points), MIT. FullCalendar's premium plugins are under a separate
   licence and require a key; this package does not use or require them.

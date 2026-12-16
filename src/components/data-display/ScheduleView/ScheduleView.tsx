@@ -3,33 +3,43 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
 import FullCalendar from "@fullcalendar/react";
-import { useMergedRef } from "../../../hooks/useMergedRef";
-import timeGridPlugin from "@fullcalendar/timegrid";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin from "@fullcalendar/interaction";
 import type {
+  CalendarRef,
+  ButtonInfo,
+  DayHeaderInfo,
   EventInput,
-  EventClickArg,
-  EventDropArg,
-  DateSelectArg,
-  EventChangeArg,
+  EventClickInfo,
+  EventDropInfo,
+  DateSelectInfo,
+  EventChangeInfo,
   EventApi,
-} from "@fullcalendar/core";
+} from "@fullcalendar/react";
+import { useMergedRef } from "../../../hooks/useMergedRef";
+import timeGridPlugin from "@fullcalendar/react/timegrid";
+import dayGridPlugin from "@fullcalendar/react/daygrid";
+import interactionPlugin from "@fullcalendar/react/interaction";
+// T451: 見た目の土台は同梱の classic テーマ（ユーザー判断）。色は classic の変数を
+// schedule-view.module.scss で --wim-* に繋ぎ、wimui 独自の分（文字の大きさ・ボタン・フォーカス・当たり判定）だけを
+// 差し口（*Class）に渡したクラスで上書きする。skeleton.css と theme.css はビルドで styles.css に入る
+// （@xyflow/react/dist/style.css と同じ扱い。vite.config.ts の external は .css を外に出さない）。
+import classicThemePlugin from "@fullcalendar/react/themes/classic";
+import "@fullcalendar/react/skeleton.css";
+import "@fullcalendar/react/themes/classic/theme.css";
 
-export type {
-  EventInput,
-  EventClickArg,
-  EventDropArg,
-  DateSelectArg,
-  EventChangeArg,
-  EventApi,
-};
+/**
+ * v6 の名前（`EventClickArg` など）は、v7 で `*Info` に改名された。利用者の型が壊れないよう、
+ * 古い名前を別名として残す（T451）。
+ */
+export type EventClickArg = EventClickInfo;
+export type EventDropArg = EventDropInfo;
+export type DateSelectArg = DateSelectInfo;
+export type EventChangeArg = EventChangeInfo;
+export type { EventInput, EventApi };
 // 本ライブラリの対応言語（en / ja / pt-BR）のロケールのみ登録する。en は FullCalendar
-// のビルトイン既定のため import 不要。全ロケール（@fullcalendar/core/locales-all は
-// ~100 言語で gzip 約 28KB）は同梱しない。
-import jaLocale from "@fullcalendar/core/locales/ja";
-import ptLocale from "@fullcalendar/core/locales/pt";
-import ptBrLocale from "@fullcalendar/core/locales/pt-br";
+// のビルトイン既定のため import 不要。全ロケール（@fullcalendar/react/locales-all）は同梱しない。
+import jaLocale from "@fullcalendar/react/locales/ja";
+import ptLocale from "@fullcalendar/react/locales/pt";
+import ptBrLocale from "@fullcalendar/react/locales/pt-br";
 import styles from "./schedule-view.module.scss";
 
 const locales = [jaLocale, ptLocale, ptBrLocale];
@@ -71,7 +81,21 @@ export interface ScheduleViewProps {
   "aria-label"?: string;
 }
 
-const PLUGINS = [timeGridPlugin, dayGridPlugin, interactionPlugin];
+const PLUGINS = [classicThemePlugin, timeGridPlugin, dayGridPlugin, interactionPlugin];
+
+/**
+ * 「Today」ボタンの名前を、見えている文字と揃える（T451）。v7 の既定は、今の期間を表示中に
+ * 「This Week」などの説明を名前にし、見えている「Today」とずれる（axe の label-content-name-mismatch。
+ * en と pt-BR で鳴り、ja はロケールが説明を持たないので鳴らない）。期間は見出しに出ているので、名前は文字に揃える。
+ */
+function todayTextFor(locale: string): string {
+  return locales.find((l) => l.code === locale.toLowerCase())?.todayText ?? "Today";
+}
+
+const buttonClass = (info: ButtonInfo) =>
+  classNames(styles.button, info.isSelected && styles.buttonSelected);
+const dayHeaderInnerClass = (info: DayHeaderInfo) =>
+  classNames(styles.dayHeaderInner, info.isToday && styles.dayHeaderInnerToday);
 const HEADER_TOOLBAR = {
   // i18n-ignore-next-line FullCalendar のツールバー指定（ボタン名の列挙）であって UI テキストではない
   left: "prev,next today",
@@ -110,38 +134,22 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
   ) => {
     const { t } = useWimTranslation(commonNs);
     const ariaLabel = ariaLabelProp ?? t("scheduleView.label");
-    const calendarRef = useRef<FullCalendar>(null);
+    const calendarRef = useRef<CalendarRef>(null);
     const rootRef = useRef<HTMLDivElement>(null);
     const mergedRef = useMergedRef(ref, rootRef);
 
-    // FullCalendar 内部 DOM の axe 違反を補正する:
-    // - ボタン内の .fc-icon は role="img" だが代替テキストが無い（ボタン側に
-    //   aria-label があるため装飾として隠すのが正しい）→ aria-hidden
-    // - 「+N more」リンクは href 無し <a> に aria-expanded が付き
-    //   aria-allowed-attr 違反 → role="button" を付与
-    // - 時刻グリッドの .fc-scroller は overflow: scroll なのに tabindex が無い
-    //   → scrollable-region-focusable（T189。親が短いと格子が内側スクロールする）
-    // - 月表示の日のセルは、日付のリンク（aria-label「October 22, 2026」）だけを指して名前を付ける。
-    //   予定のある日は、見えている予定が名前から消える → label-content-name-mismatch（axe 4.14）。
-    //   予定のある日だけ指す先を外し、中身（日付と予定）で名前を付ける
+    // FullCalendar 内部 DOM の axe 違反を補正する（T189）:
+    // - 時刻グリッドのスクロールする枠は overflow: auto なのに tabindex が無い
+    //   → scrollable-region-focusable（親が短いと格子が内側スクロールする）
+    // v7 は枠にクラスを付けない（skeleton のクラスはハッシュ）ので、FullCalendar が style 属性に書く
+    // overflow で引く。v6 で補正していたほかの 3 つ（ボタンのアイコンの role="img"・「+N more」の
+    // aria-expanded・月表示の日のセルの名前）は、v7 で鳴らなくなったので外した（T451 で axe を実測）。
     // ビュー切替やイベント再描画で再生成されるため MutationObserver で追従する。
     useEffect(() => {
       const root = rootRef.current;
       if (!root) return;
       const patch = () => {
-        root
-          .querySelectorAll('.fc-icon[role="img"]:not([aria-hidden])')
-          .forEach((el) => el.setAttribute("aria-hidden", "true"));
-        root
-          .querySelectorAll("td.fc-daygrid-day[aria-labelledby]")
-          .forEach((el) => {
-            if (el.querySelector(".fc-daygrid-event")) el.removeAttribute("aria-labelledby");
-          });
-        root
-          .querySelectorAll("a.fc-more-link:not([role])")
-          .forEach((el) => el.setAttribute("role", "button"));
-        root.querySelectorAll(".fc-scroller").forEach((el) => {
-          const node = el as HTMLElement;
+        root.querySelectorAll<HTMLElement>('[style*="overflow"]').forEach((node) => {
           const overflows =
             node.scrollHeight > node.clientHeight + 1 ||
             node.scrollWidth > node.clientWidth + 1;
@@ -189,7 +197,20 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
           locale={locale}
           locales={locales}
           eventColor="var(--wim-color-primary)"
-          eventTextColor="var(--wim-color-text-on-primary)"
+          eventContrastColor="var(--wim-color-text-on-primary)"
+          todayHint={() => todayTextFor(locale)}
+          className={styles.calendar}
+          toolbarClass={styles.toolbar}
+          toolbarSectionClass={styles.toolbarSection}
+          toolbarTitleClass={styles.toolbarTitle}
+          buttonGroupClass={styles.buttonGroup}
+          buttonClass={buttonClass}
+          dayHeaderInnerClass={dayHeaderInnerClass}
+          slotHeaderInnerClass={styles.slotHeaderInner}
+          eventClass={styles.event}
+          listItemEventClass={styles.rowEvent}
+          rowEventClass={styles.rowEvent}
+          rowMoreLinkClass={styles.moreLink}
           eventClick={onEventClick}
           eventDrop={onEventDrop}
           eventChange={onEventChange}

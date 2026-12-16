@@ -845,46 +845,6 @@
         "color-contrast"
       ]
     },
-    "components-visualization-scheduleview--day-view": {
-      "light": [
-        "aria-prohibited-attr"
-      ],
-      "dark": [
-        "aria-prohibited-attr"
-      ]
-    },
-    "components-visualization-scheduleview--default": {
-      "light": [
-        "aria-prohibited-attr"
-      ],
-      "dark": [
-        "aria-prohibited-attr"
-      ]
-    },
-    "components-visualization-scheduleview--in-flow": {
-      "light": [
-        "aria-prohibited-attr"
-      ],
-      "dark": [
-        "aria-prohibited-attr"
-      ]
-    },
-    "components-visualization-scheduleview--interactive": {
-      "light": [
-        "aria-prohibited-attr"
-      ],
-      "dark": [
-        "aria-prohibited-attr"
-      ]
-    },
-    "components-visualization-scheduleview--month-view": {
-      "light": [
-        "aria-prohibited-attr"
-      ],
-      "dark": [
-        "aria-prohibited-attr"
-      ]
-    },
     "components-visualization-treemap--default": {
       "light": [
         "color-contrast"
