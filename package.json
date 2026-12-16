@@ -288,7 +288,7 @@
       "name": "styles.css — tokens + components (gzip)",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "79 kB",
+      "limit": "82.1 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]
@@ -313,7 +313,7 @@
     }
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.12.0"
   },
   "browserslist": [
     "baseline widely available"
@@ -537,11 +537,7 @@
     "@fontsource/noto-sans": "5.3.1",
     "@fontsource/noto-sans-jp": "5.3.2",
     "@fontsource/noto-sans-mono": "5.3.1",
-    "@fullcalendar/core": "6.1.22",
-    "@fullcalendar/daygrid": "6.1.22",
-    "@fullcalendar/interaction": "6.1.22",
-    "@fullcalendar/react": "6.1.22",
-    "@fullcalendar/timegrid": "6.1.22",
+    "@fullcalendar/react": "7.1.5",
     "@google/genai": "3.9.0",
     "@hookform/resolvers": "7.0.15",
     "@playwright/test": "^1.59.0",
@@ -619,6 +615,7 @@
     "stylelint-order": "^9.0.0",
     "stylelint-scss": "^7.5.0",
     "svgo": "4.1.0",
+    "temporal-polyfill": "1.0.9",
     "typescript": "6.0.3",
     "vite-plugin-dts": "5.1.2",
     "vite-plugin-image-optimizer": "2.0.3",
@@ -629,11 +626,7 @@
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "@fullcalendar/core": "^6.0.0",
-    "@fullcalendar/daygrid": "^6.0.0",
-    "@fullcalendar/interaction": "^6.0.0",
-    "@fullcalendar/react": "^6.0.0",
-    "@fullcalendar/timegrid": "^6.0.0",
+    "@fullcalendar/react": "^7.1.0",
     "@hookform/resolvers": "^5.1.0 || ^6.0.0 || ^7.0.0",
     "@tiptap/core": "^3.7.0",
     "@tiptap/extension-image": "^3.7.0",
@@ -653,6 +646,7 @@
     "react-markdown": ">=10.0.0",
     "recharts": ">=3.0.0",
     "remark-gfm": ">=4.0.0",
+    "temporal-polyfill": "^1.0.7",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
@@ -686,19 +680,10 @@
     "zod": {
       "optional": true
     },
-    "@fullcalendar/core": {
-      "optional": true
-    },
-    "@fullcalendar/daygrid": {
-      "optional": true
-    },
-    "@fullcalendar/interaction": {
-      "optional": true
-    },
     "@fullcalendar/react": {
       "optional": true
     },
-    "@fullcalendar/timegrid": {
+    "temporal-polyfill": {
       "optional": true
     },
     "@tiptap/core": {

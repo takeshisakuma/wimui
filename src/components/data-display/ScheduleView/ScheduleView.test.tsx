@@ -14,9 +14,10 @@ vi.mock("@fullcalendar/react", () => ({
   default: () => <div data-testid="fullcalendar" />,
 }));
 
-vi.mock("@fullcalendar/timegrid", () => ({ default: {} }));
-vi.mock("@fullcalendar/daygrid", () => ({ default: {} }));
-vi.mock("@fullcalendar/interaction", () => ({ default: {} }));
+vi.mock("@fullcalendar/react/timegrid", () => ({ default: {} }));
+vi.mock("@fullcalendar/react/daygrid", () => ({ default: {} }));
+vi.mock("@fullcalendar/react/interaction", () => ({ default: {} }));
+vi.mock("@fullcalendar/react/themes/classic", () => ({ default: {} }));
 
 describe("ScheduleView", () => {
   it("renders a region with the correct aria-label", () => {
@@ -42,26 +43,44 @@ describe("ScheduleView", () => {
     expect(src).toContain('node.setAttribute("tabindex", "0")');
     expect(src).toContain('height="auto"');
     expect(src).toContain('eventColor="var(--wim-color-primary)"');
-    expect(src).toContain('eventTextColor="var(--wim-color-text-on-primary)"');
-    expect(src).toContain('el.setAttribute("aria-hidden", "true")');
-    expect(src).toContain('el.setAttribute("role", "button")');
-    const scss = readFileSync(
-      "src/components/data-display/ScheduleView/schedule-view.module.scss",
-      "utf8",
-    );
-    expect(scss).toContain(".fc-day-today .fc-col-header-cell-cushion");
-    expect(scss).toContain("--fc-page-bg-color: var(--wim-color-surface)");
+    expect(src).toContain('eventContrastColor="var(--wim-color-text-on-primary)"');
   });
 
-  it("wraps the header toolbar by chunk, not inside prev/next (T190)", () => {
+  it("builds on the classic theme with skeleton and theme CSS bundled (T451)", () => {
+    const src = readFileSync(
+      "src/components/data-display/ScheduleView/ScheduleView.tsx",
+      "utf8",
+    );
+    expect(src).toContain('import "@fullcalendar/react/skeleton.css"');
+    expect(src).toContain('import "@fullcalendar/react/themes/classic/theme.css"');
+    expect(src).toContain("classicThemePlugin");
+    // 「Today」の名前は見えている文字に揃える（label-content-name-mismatch）
+    expect(src).toContain("todayHint={() => todayTextFor(locale)}");
+  });
+
+  it("maps every classic palette variable to a --wim-* token (T451)", () => {
     const scss = readFileSync(
       "src/components/data-display/ScheduleView/schedule-view.module.scss",
       "utf8",
     );
-    expect(scss).toMatch(/\.fc-header-toolbar\.fc-toolbar\s*\{[\s\S]*?flex-wrap:\s*wrap/);
-    expect(scss).toMatch(/\.fc-toolbar-chunk\s*\{[\s\S]*?flex-wrap:\s*nowrap/);
-    expect(scss).toMatch(/\.fc-toolbar-chunk\s*\{[\s\S]*?flex:\s*0 0 auto/);
+    const palette = readFileSync("node_modules/@fullcalendar/react/themes/classic/palette.css", "utf8");
+    const colorVars = [...palette.matchAll(/(--fc-classic-[a-z-]+):\s*([^;]+);/g)]
+      .filter(([, , value]) => !/px|%/.test(value))
+      .map(([, name]) => name);
+    expect(colorVars.length).toBeGreaterThan(15);
+    for (const name of colorVars) {
+      expect(scss, name).toMatch(new RegExp(`${name}:\\s*(var\\(--wim-|oklch\\(from var\\(--wim-)`));
+    }
+  });
+
+  it("wraps the header toolbar by section, not inside prev/next (T190)", () => {
+    const scss = readFileSync(
+      "src/components/data-display/ScheduleView/schedule-view.module.scss",
+      "utf8",
+    );
+    expect(scss).toMatch(/\.toolbar\s*\{[\s\S]*?flex-wrap:\s*wrap/);
+    expect(scss).toMatch(/\.toolbarSection\s*\{[\s\S]*?flex-wrap:\s*nowrap/);
+    expect(scss).toMatch(/\.toolbarSection\s*\{[\s\S]*?flex:\s*0 0 auto/);
     expect(scss).not.toMatch(/flex:\s*1 1 100%/);
-    expect(scss).not.toMatch(/\.fc-toolbar-chunk\s*\{[\s\S]*?flex-wrap:\s*wrap/);
   });
 });

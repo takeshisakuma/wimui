@@ -5,166 +5,163 @@
   }
 }
 
-/* **FullCalendar の上書きは `@layer` の外に置く（T243）。**
+/* **FullCalendar の上書きは `@layer` の外に置く（T243・T451）。**
  *
- * `@fullcalendar/*` が配る CSS は**どのレイヤーにも属さない**。レイヤーの外の宣言は
- * レイヤーの中より常に強いので、**層の中から上書きすると詳細度に関わらず負ける**。
- * 実測（この file を丸ごと層へ入れた版）: 4 ストーリーで**画像の寸法ごと変わり**
- * （＝レイアウトが崩れ）、month-view は 70,407 画素動いた。ツールバーのボタンが
- * FullCalendar 既定の紺色に戻り、文字も 1em に戻って全体が一回り大きくなる。
- * ブラウザで確認した勝ち負け: `.fc .fc-button`（層なし・クラス 2）が
- * `.root .fc-button`（層の中）に勝っていた。
+ * FullCalendar 7 の `skeleton.css` と classic テーマの `theme.css` は、**どのレイヤーにも属さない**。
+ * レイヤーの外の宣言はレイヤーの中より常に強いので、**層の中から上書きすると詳細度に関わらず負ける**
+ * （v6 の実測: 層へ入れた版は 4 ストーリーで画像の寸法ごと変わり、month-view は 70,407 画素動いた）。
+ * 当てる相手が層の外にいるので、こちらも外に置く。InteractiveGraph / NodeGraph（React Flow）と同じ形。
  *
- * **当てる相手が層の外にいるので、こちらも外に置くのが正しい。** InteractiveGraph /
- * NodeGraph（React Flow）と同じ形。`.root` を前置してあるので効く範囲は
- * ScheduleView の中だけ。
+ * **v7 の形（T451）**: 既定では `.fc-*` のクラスが付かない。見た目の土台は classic テーマで、
+ * classic のクラスは 1 つずつのユーティリティ（`.fc-classic-xxx { padding-block: 8px }` の形）。
+ * ここのクラスは差し口（`buttonClass` など）で同じ要素に足すので、`.root` を前置した 2 クラスで勝つ。
  */
+
+/* classic の色の変数を --wim-* に繋ぐ。classic の `palette.css` は読み込まない（色をトークン以外から持ち込まない）。
+ *
+ * `:root` にも置くのは、「+N more」の吹き出しが body の直下に描かれ、`.root` の中にいないため。
+ * `[data-theme]` に置くのは、`WimProvider` の `root` を `<html>` 以外にしたとき、トークンをその要素で
+ * 解決し直すため（var() を含むカスタムプロパティは、宣言した要素で値が決まる）。 */
+:global(:root),
+:global([data-theme]),
 .root {
-  :global {
-    .fc {
-      // Override FullCalendar's CSS custom property — no !important needed
-      --fc-today-bg-color: oklch(from var(--wim-color-primary) l c h / 0.05);
+  /* ボタン。classic は hover・押下・選択中を `button-strong` 1 つで塗る。選択中は下の .buttonSelected で primary に塗り直す */
+  --fc-classic-button: var(--wim-color-ghost-bg);
+  --fc-classic-button-border: var(--wim-color-border);
+  --fc-classic-button-strong: var(--wim-color-ghost-bg-hover);
+  --fc-classic-button-strong-border: var(--wim-color-border);
+  --fc-classic-button-outline: var(--wim-color-focus-outline);
+  --fc-classic-button-foreground: var(--wim-color-text-primary);
 
-      // sticky ヘッダの th は --fc-page-bg-color（既定 #fff）。dark の
-      // text-secondary を白の上に載せると 1.25（T189、catalog dark で CI が検出）。
-      --fc-page-bg-color: var(--wim-color-surface);
-      --fc-border-color: var(--wim-color-border);
+  /* 主色・予定 */
+  --fc-classic-primary: var(--wim-color-primary);
+  --fc-classic-primary-foreground: var(--wim-color-text-on-primary);
+  --fc-classic-event: var(--wim-color-primary);
+  --fc-classic-event-contrast: var(--wim-color-text-on-primary);
+  --fc-classic-background-event: var(--wim-color-success);
 
-      font-family: inherit;
-      font-size: var(--wim-font-size-sm);
-      color: var(--wim-color-text-primary);
+  /* 選択中の範囲・今日・今の時刻の線（今日と選択は v6 の --fc-today-bg-color / .fc-highlight と同じ値） */
+  --fc-classic-highlight: oklch(from var(--wim-color-primary) l c h / 0.12);
+  --fc-classic-today: oklch(from var(--wim-color-primary) l c h / 0.05);
+  --fc-classic-now: var(--wim-color-danger);
+
+  /* 地と中立の面。faint は営業時間外と hover、muted は週番号と押下、strong は「+N more」の押下 */
+  --fc-classic-background: var(--wim-color-surface);
+  --fc-classic-faint: var(--wim-color-ghost-bg);
+  --fc-classic-muted: var(--wim-color-ghost-bg-hover);
+  --fc-classic-strong: var(--wim-color-ghost-bg-active);
+
+  /* 文字。faint-foreground は前後の月の日付で、classic の薄い灰色のままだと light でも 4.5 を割る
+     （v6 の T203 と同じ問題）。弱い文字はトークンの text-secondary で表す */
+  --fc-classic-foreground: var(--wim-color-text-primary);
+  --fc-classic-faint-foreground: var(--wim-color-text-secondary);
+  --fc-classic-muted-foreground: var(--wim-color-text-secondary);
+
+  /* 罫線 */
+  --fc-classic-border: var(--wim-color-border);
+  --fc-classic-strong-border: var(--wim-color-border);
+}
+
+.root {
+  /* classic は根の要素に 16px を置く。wimui の部品の地の大きさ（v6 の ScheduleView と同じ sm）に揃える */
+  .calendar {
+    font-family: inherit;
+    font-size: var(--wim-font-size-sm);
+    color: var(--wim-color-text-primary);
+  }
+
+  .toolbarTitle {
+    font-size: var(--wim-font-size-lg);
+    font-weight: var(--wim-font-weight-bold);
+    white-space: nowrap;
+  }
+
+  /* T190: 区画（prev/next+today / 日付 / 月週日）は割らず、幅に入る数だけ並べる */
+  .toolbar {
+    flex-wrap: wrap;
+    gap: var(--wim-spacing-xl) var(--wim-spacing-sm);
+    align-items: center;
+  }
+
+  .toolbarSection {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: var(--wim-spacing-sm);
+    align-items: center;
+  }
+
+  .buttonGroup {
+    flex-wrap: nowrap;
+  }
+
+  .button {
+    padding: var(--wim-spacing-xs) var(--wim-spacing-sm);
+    font-size: var(--wim-font-size-sm);
+    border-radius: var(--wim-radius-sm);
+    transition: background var(--wim-duration-fast) var(--wim-easing-standard);
+
+    &:focus-visible {
+      outline: var(--wim-focus-outline-width) solid var(--wim-color-focus-outline);
+      outline-offset: var(--wim-focus-outline-offset);
+    }
+  }
+
+  .buttonSelected {
+    &,
+    &:hover,
+    &:active {
+      color: var(--wim-color-text-on-primary);
+      background: var(--wim-color-primary);
+      border-color: var(--wim-color-primary);
     }
 
-    .fc-toolbar-title {
-      font-size: var(--wim-font-size-lg);
-      font-weight: var(--wim-font-weight-bold);
-      white-space: nowrap;
-    }
-
-    // T190: チャンク（prev/next+today / 日付 / 月週日）は割らず、幅に入る数だけ並べる。
-    // FullCalendar 既定は left チャンク内で today だけ次行へ落ち、行間 gap が無い。
-    .fc-header-toolbar.fc-toolbar {
-      flex-wrap: wrap;
-      gap: var(--wim-spacing-xl) var(--wim-spacing-sm);
-      align-items: center;
-    }
-
-    .fc-toolbar-chunk {
-      display: flex;
-      flex: 0 0 auto;
-      flex-wrap: nowrap;
-      gap: var(--wim-spacing-sm);
-      align-items: center;
-    }
-
-    .fc-button-group {
-      flex-wrap: nowrap;
-    }
-
-    .fc-direction-ltr .fc-toolbar-chunk > :not(:first-child) {
-      margin-left: 0;
-    }
-
-    .fc-direction-rtl .fc-toolbar-chunk > :not(:first-child) {
-      margin-right: 0;
-    }
-
-    .fc-button {
-      padding: var(--wim-spacing-xs) var(--wim-spacing-sm);
-      font-size: var(--wim-font-size-sm);
-      color: var(--wim-color-text-primary);
-      background: var(--wim-color-ghost-bg);
-      border: var(--wim-border-width-thin) solid var(--wim-color-border);
-      border-radius: var(--wim-radius-sm);
-      transition: background var(--wim-duration-fast) var(--wim-easing-standard);
-
-      &:hover:not(:disabled) {
-        background: var(--wim-color-ghost-bg-hover);
+    /* 強制カラーでは背景が地の色に置き換わり、表示中のビューのボタンがほかと同じ姿になる（T391）。
+       置き換えを止めて、システムの色で塗る。置き換えを止めた要素は outline もトークンの色のまま出るので、併せて塗る */
+    @media (forced-colors: active) {
+      &,
+      &:hover,
+      &:active {
+        color: HighlightText;
+        forced-color-adjust: none;
+        background: Highlight;
+        border-color: Highlight;
       }
 
-      &.fc-button-active {
-        color: var(--wim-color-text-on-primary);
-        background: var(--wim-color-primary);
-        border-color: var(--wim-color-primary);
-      }
-
-      /* 強制カラーでは背景が地の色に置き換わり、表示中のビューのボタンがほかと同じ姿になる（T391。
-         画素の差は通常 1,200〜2,000、強制カラーは 2）。置き換えを止めて、システムの色で塗る。
-         ホバーの規則がトークンの色を塗り直さないよう、ホバー中も同じ色にロックする。クラスを重ねて
-         いるのは、下のフォーカスの規則と同じ理由（FullCalendar の `.fc .fc-button-primary:not(:disabled)
-         .fc-button-active` に、順序に頼らず勝つため）。 */
-      @media (forced-colors: active) {
-        &.fc-button.fc-button.fc-button-active,
-        &.fc-button.fc-button.fc-button-active:hover:not(:disabled) {
-          color: HighlightText;
-          forced-color-adjust: none;
-          background: Highlight;
-          border-color: Highlight;
-        }
-
-        /* 置き換えを止めた要素は、outline もトークンの色のまま出る */
-        &.fc-button.fc-button.fc-button.fc-button-active:focus-visible {
-          outline-color: Highlight;
-        }
-      }
-
-      /* FullCalendar は `.fc .fc-button:focus { outline: 0; box-shadow: … }` で、灰色の影の輪だけで
-         フォーカスを示す（フォーカス色ではなく、強制カラーでは影ごと消える）。影を外し、キーボードの
-         ときは既定と同じ outline を出す。クラスを 3 つ重ねているのは、FullCalendar のいちばん強い規則
-         `.fc .fc-button-primary:not(:disabled).fc-button-active:focus`（クラス 5 つ相当。実行時に
-         <style> で差し込まれるので順序に頼れない）に勝つため。 */
-      &.fc-button.fc-button.fc-button:focus {
-        box-shadow: none;
-      }
-
-      &.fc-button.fc-button.fc-button:focus-visible {
-        outline: var(--wim-focus-outline-width) solid var(--wim-color-focus-outline);
-        outline-offset: var(--wim-focus-outline-offset);
+      &:focus-visible {
+        outline-color: Highlight;
       }
     }
+  }
 
-    .fc-col-header-cell,
-    .fc-timegrid-slot-label {
-      font-weight: var(--wim-font-weight-medium);
-      color: var(--wim-color-text-secondary);
-    }
+  /* 見出し（曜日・時刻）は弱い文字。classic の 11px / 14px を、v6 と同じ sm に揃える */
+  .dayHeaderInner,
+  .slotHeaderInner {
+    font-size: var(--wim-font-size-sm);
+    font-weight: var(--wim-font-weight-medium);
+    color: var(--wim-color-text-secondary);
+  }
 
-    // 今日列のヘッダは --fc-today-bg-color（primary 5%）の上に乗る。
-    // secondary だと dark で 4.5 を割る（T189）。
-    .fc-day-today .fc-col-header-cell-cushion {
-      color: var(--wim-color-text-primary);
-    }
+  /* 今日の列の見出しは --fc-classic-today（primary 5%）の上に乗る。secondary だと dark で 4.5 を割る（T189） */
+  .dayHeaderInnerToday {
+    color: var(--wim-color-text-primary);
+  }
 
-    // FullCalendar 既定の `.fc .fc-day-other .fc-daygrid-day-top { opacity: .3 }` は、
-    // 前後の月の日付を **light 2.07 / dark 2.67** まで落とす（実測。T203）。
-    // axe-core 4.13 が color-contrast の stacking context 取りこぼしを直して
-    // **初めて検出した** ── 4.12 では緑だったが、違反は最初から実在していた。
-    // 不透明度で薄くするのをやめ、「弱い文字」をトークンで表す（見出し列と同じ扱い）。
-    .fc-day-other .fc-daygrid-day-top {
-      color: var(--wim-color-text-secondary);
-      opacity: 1;
-    }
+  .event {
+    border-radius: var(--wim-radius-sm);
+  }
 
-    .fc-event {
-      border-color: transparent;
-      border-radius: var(--wim-radius-sm);
-    }
+  /* 月表示と終日の行の予定。v7 は予定を role="button" で出すので、当たり判定の下限（WCAG 2.5.8・24×24）が
+     かかる。classic の行の予定は 20px（T451 の tap-target で 3 件落ちた）。時刻の格子の予定は長さで高さが決まるので、
+     ここには入れない（15 分の予定を 24px に伸ばすと、次の予定に重なる） */
+  .rowEvent {
+    min-height: var(--wim-tap-target-min);
+  }
 
-    /* 「+2 more」。FullCalendar が出す要素なので、こちらから当たり判定の下限を足す。
-       WCAG 2.5.8（AA）の 24×24。実測は 51×16.1 だった。 T117 */
-    .fc-daygrid-more-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: var(--wim-tap-target-min);
-    }
-
-    .fc-highlight {
-      background: oklch(from var(--wim-color-primary) l c h / 0.12);
-    }
-
-    td,
-    th {
-      border-color: var(--wim-color-border);
-    }
+  /* 「+N more」。WCAG 2.5.8（AA）の 24×24 の当たり判定の下限（T117） */
+  .moreLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--wim-tap-target-min);
   }
 }

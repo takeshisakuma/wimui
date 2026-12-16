@@ -7,7 +7,7 @@
 A React component library with 200+ components, design tokens, dark mode, internationalization (en / ja / pt-BR), and WAI-ARIA compliant accessibility.
 
 - Documentation (Storybook): https://takeshisakuma.github.io/wimui/
-- Requirements: Node.js >= 22 / **React 19** (`react` / `react-dom`) / **LTR only** (en / ja / pt)
+- Requirements: Node.js >= 22.12 / **React 19** (`react` / `react-dom`) / **LTR only** (en / ja / pt)
 
 ## Scope (Core / optional)
 
@@ -305,7 +305,7 @@ Each peer-dependent component has its **own subpath** whose name documents its p
 | Markdown | `wimui/data-display/markdown` | `react-markdown` `remark-gfm` |
 | QRCode | `wimui/data-display/qr-code` | `qrcode.react` |
 | NodeGraph | `wimui/data-display/node-graph` | `@xyflow/react` (`^13`) |
-| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/core` `@fullcalendar/react` `@fullcalendar/daygrid` `@fullcalendar/timegrid` `@fullcalendar/interaction` (`^6`. Install them with @6: FullCalendar 7 is not supported, and pnpm installs the latest core and react (7) unless you pin them) |
+| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react` `temporal-polyfill` (`^7`. The stylesheets FullCalendar needs are already in wimui/styles.css. Loading it through CommonJS needs Node.js 22.12+) |
 | JsonDiffViewer | `wimui/data-display/json-diff-viewer` | `diff` |
 | StreamingText | `wimui/ai/streaming-text` | `react-markdown` `remark-gfm` |
 | MarkdownRenderer | `wimui/ai/markdown-renderer` | `react-markdown` `remark-gfm` |

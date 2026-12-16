@@ -17,13 +17,7 @@
   },
   "ScheduleView": {
     "packagePath": "wimui/data-display/schedule-view",
-    "peers": [
-      "@fullcalendar/core",
-      "@fullcalendar/react",
-      "@fullcalendar/daygrid",
-      "@fullcalendar/timegrid",
-      "@fullcalendar/interaction"
-    ]
+    "peers": ["@fullcalendar/react", "temporal-polyfill"]
   },
   "JsonDiffViewer": {
     "packagePath": "wimui/data-display/json-diff-viewer",
