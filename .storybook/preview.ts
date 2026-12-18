@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { Decorator, Preview } from "@storybook/react";
+import type { Decorator, Preview } from "@storybook/react-vite";
 import { addons } from "storybook/internal/preview-api";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../stories/i18nConstants";

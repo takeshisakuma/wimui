@@ -284,6 +284,15 @@ const checks = [
   },
   {
     category: "lib",
+    // T455（2026-12-19）。直接 import しているのに package.json に書いていないパッケージは、
+    // 別のパッケージの依存として入っているだけで、黙って消えるか版が動く。Dependabot は
+    // lockfile だけの PR として出すので、package.json の paths で起動する検査が走らない
+    // （#1389 の vite が全部緑のまま main のビルドを壊した）。実証は scripts/check-undeclared-deps.test.js。
+    name: "Directly imported packages are declared in package.json",
+    command: "node scripts/check-undeclared-deps.mjs",
+  },
+  {
+    category: "lib",
     // **2026-08-16 まで、このガードはどこからも呼ばれず、`process.exit` も
     // 持っていなかった**（何を見つけても exit 0）。`MAINTENANCE.md`「4. ガードの
     // 到達性」が 2026-08-08 に名指ししていた 1 件。台帳（components.json）は
