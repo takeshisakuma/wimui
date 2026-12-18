@@ -143,7 +143,8 @@ export function typesPackageOf(name) {
 }
 
 /**
- * @param {{ file: string, text: string }[]} sources
+ * @param {{ file: string, text?: string, specs?: ReturnType<typeof specifiersOf> }[]} sources
+ *   specs を渡せば読み直さない（テストで同じ全量を何度も使うため）
  * @param {object} pkg package.json の中身
  * @param {Record<string,string>} allowed 意図して宣言しないもの
  * @returns {{ undeclared: {name:string, file:string, line:number, typeOnly:boolean}[], stale: {name:string, why:string}[] }}
@@ -153,8 +154,8 @@ export function findUndeclared(sources, pkg, allowed = ALLOWED_UNDECLARED) {
   declared.add(SELF);
   const undeclared = [];
   const usedAllowed = new Set();
-  for (const { file, text } of sources) {
-    for (const { spec, typeOnly, line } of specifiersOf(text, file)) {
+  for (const { file, text, specs } of sources) {
+    for (const { spec, typeOnly, line } of specs ?? specifiersOf(text, file)) {
       const name = packageNameOf(spec);
       if (!name || declared.has(name)) continue;
       if (typeOnly && declared.has(typesPackageOf(name))) continue;

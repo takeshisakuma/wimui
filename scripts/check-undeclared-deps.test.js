@@ -19,9 +19,11 @@ import {
  */
 const ROOT = process.cwd();
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+// 全量（約 1,500 ファイル）の構文木は 1 度だけ作る。テストごとに作ると、pre-push の
+// 全テストと並ぶときに 5 秒の時間切れになった。
 const SOURCES = sourceFiles(ROOT).map((file) => ({
   file,
-  text: fs.readFileSync(path.join(ROOT, file), "utf8"),
+  specs: specifiersOf(fs.readFileSync(path.join(ROOT, file), "utf8"), file),
 }));
 
 const without = (name) => {
