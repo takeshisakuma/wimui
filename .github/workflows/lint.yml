@@ -26,6 +26,12 @@ jobs:
       - name: TypeScript type check
         run: npx tsc --noEmit
 
+      # 試行: 型チェックだけ TypeScript 7（ネイティブ版）でも流し、6 と結果と時間を比べる。
+      # 7 は別名 `typescript7` で入れている（`tsc` の実体と typescript-eslint・エディタは 6 のまま。
+      # typescript-eslint の peer が <6.1.0 のため、本体の更新はできない）
+      - name: TypeScript type check (TypeScript 7, trial)
+        run: npm run typecheck:ts7
+
       - name: ESLint
         run: npm run lint
 
