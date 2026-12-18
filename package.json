@@ -498,6 +498,7 @@
     "check:sandbox-pin": "node scripts/check-sandbox-pin.js",
     "check:external-assets": "node scripts/check-external-assets.js",
     "check:ci-paths": "node scripts/check-ci-paths.js",
+    "check:undeclared-deps": "node scripts/check-undeclared-deps.mjs",
     "check:release-workflow": "node scripts/check-release-workflow.js",
     "check:peer-majors": "node scripts/check-peer-majors.js",
     "check:peer-floors": "node scripts/check-peer-floors.js",
@@ -572,8 +573,10 @@
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "@xyflow/react": "13.1.0",
+    "axe-core": "4.14.1",
     "diff": "9.0.0",
     "dotenv": "^18.0.1",
+    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsx-a11y": "6.10.2",
@@ -582,6 +585,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-storybook": "11.0.5",
     "gh-pages": "^6.3.0",
+    "glob": "13.0.7",
     "globals": "17.15.0",
     "husky": "^9.1.7",
     "i18next": "27.2.12",
@@ -592,6 +596,8 @@
     "marked": "17.0.6",
     "music-metadata": "^13.2.2",
     "playwright": "^1.59.0",
+    "pngjs": "7.0.0",
+    "postcss-scss": "4.0.9",
     "prettier": "3.10.2",
     "prop-types": "^15.8.1",
     "qrcode.react": "^4.2.0",
@@ -863,6 +869,9 @@
     ],
     ".gemini/settings.json": [
       "node scripts/instruction-files.mjs --check"
+    ],
+    "{package.json,{src,stories,docs,scripts,vrt,.storybook,sandbox}/**/*.{ts,tsx,js,mjs,cjs,mdx},*.{ts,js,mjs,cjs}}": [
+      "node scripts/check-undeclared-deps.mjs"
     ]
   },
   "dependencies": {
