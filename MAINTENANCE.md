@@ -598,9 +598,13 @@ npm run check:readme && npm run check:examples && npm run check:llms && npm run 
 
 ### 10. Node の EOL と `engines`
 
-下限は「**CI で検証している非 EOL の LTS**」に保つ。いまは `>=22`。**次の見直しは Node 22 の EOL（2027-04）前**。
+下限は「**CI で検証している非 EOL の LTS**」に保つ。いまは `>=22.12.0`（T451 で 22.0 から。FullCalendar 7 が ESM だけで、CJS の `require` に require(esm) が要るため）。**次の見直しは Node 22 の EOL（2027-04-30）前**。
+
+**`>=24` へ上げるときの段取り**: 公開物が Node 24 で動くことは、Tarball Smoke（`smoke.yml`）の bare / full を Node 22 と 24 の 2 本で流して先に確かめてある（2026-12-18 から）。上げる PR では、①`engines.node` を `>=24`（そのときの 24 の下限を見て決める）②全ワークフローの `node-version: 22` を 24 へ ③Smoke の行列から 22 を外す ④README（en / ja）の動作要件 ⑤changeset（利用者から見て破壊的変更なので major 扱いを人が決める）を 1 本で。Node 24 に付く npm は 11 なので、`release.yml` の「公開の直前に npm を上げる」手順が要らなくなるかも、その PR で確かめる。
 
 **2026-09-29 の確認**: `engines` は `>=22.0.0`、CI は 25 か所とも Node 22。Node 22 の EOL は 2027-04-30（nodejs/Release の schedule.json）。Node 24 は 2026-10-20 に maintenance、Node 26 は 2026-10-28 に LTS。変更なし。
+
+**2026-12-18 の確認**: `engines` は `>=22.12.0`、CI の `node-version` は 27 か所とも 22。Tarball Smoke の bare / full に Node 24 を足した（上の段取り）。下限はまだ上げない（Node 22 はサポート期間中）。
 
 ### 11. GitHub Actions の runner image と actions の major
 
