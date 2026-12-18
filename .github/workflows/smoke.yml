@@ -12,6 +12,8 @@ on:
       - "public/locales/**"
       - "tokens/**"
       - "package.json"
+      # lockfile だけの依存の更新（間接依存の vite など）でも、公開物のビルドを通す（#1389 で vite 8.4 がビルドを壊したまま緑でマージされた）
+      - "package-lock.json"
       - "vite.config.ts"
       - "scripts/smoke/**"
       - "scripts/build-style-entries.js"
@@ -29,6 +31,8 @@ on:
       - "public/locales/**"
       - "tokens/**"
       - "package.json"
+      # lockfile だけの依存の更新（間接依存の vite など）でも、公開物のビルドを通す（#1389 で vite 8.4 がビルドを壊したまま緑でマージされた）
+      - "package-lock.json"
       - "vite.config.ts"
       - "scripts/smoke/**"
       - "scripts/build-style-entries.js"

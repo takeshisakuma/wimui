@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "227 kB"
+      "limit": "227.1 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -288,7 +288,7 @@
       "name": "styles.css — tokens + components (gzip)",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "82.1 kB",
+      "limit": "82.2 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]

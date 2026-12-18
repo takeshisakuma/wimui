@@ -42,6 +42,14 @@ export default defineConfig(({ mode }) => {
   const cssStylesAssetName = (asset: { names?: string[] }) =>
     asset.names?.some((n) => n.endsWith(".css")) ? "styles[extname]" : "[name][extname]";
 
+  // preserveModules の出力名から、元のファイルの拡張子（.scss / .svg）を落とす。
+  // rolldown 1.5（vite 8.4）から `[name]` に元の拡張子が残るようになり、
+  // `x.module.scss` → `x.module.scss.js`、`x.svg?react` → `x.svg.js` と 620 個の名前が変わった。
+  // アイコンの型（fix-dts-extensions が `./x.svg?react` を隣の `x.js` へ向ける）が解決できずビルドが落ち、
+  // 公開物のファイル名も 0.93.0 から動く。1.2 までと同じ名前（`x.module.js` / `x.js`）に戻す。
+  const moduleFileName = (ext: string) => (chunk: { name: string }) =>
+    `${chunk.name.replace(/\.(?:scss|svg)$/, "")}.${ext}`;
+
   return {
     plugins: [
       react(),
@@ -201,7 +209,7 @@ export default defineConfig(({ mode }) => {
                 format: "es",
                 preserveModules: true,
                 preserveModulesRoot: "src",
-                entryFileNames: "[name].js",
+                entryFileNames: moduleFileName("js"),
                 // 抽出 CSS は styles.css に固定。トークンは build-style-entries が前置する。
                 assetFileNames: cssStylesAssetName,
               },
@@ -209,7 +217,7 @@ export default defineConfig(({ mode }) => {
                 format: "cjs",
                 preserveModules: true,
                 preserveModulesRoot: "src",
-                entryFileNames: "[name].cjs",
+                entryFileNames: moduleFileName("cjs"),
                 assetFileNames: cssStylesAssetName,
               },
             ],
