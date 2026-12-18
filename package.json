@@ -624,6 +624,7 @@
     "svgo": "4.1.0",
     "temporal-polyfill": "1.0.9",
     "typescript": "6.0.3",
+    "typescript7": "npm:typescript@7.1.2",
     "vite": "8.4.4",
     "vite-plugin-dts": "5.1.2",
     "vite-plugin-image-optimizer": "2.0.3",
