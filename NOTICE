@@ -93,22 +93,24 @@ those libraries — and their licences — from their own `node_modules`. The
 packages below are the exception: the build copies their source into `dist/`,
 so this package redistributes them and reproduces their notices here.
 
+Code reaches `dist/` by two routes: JavaScript copied into `dist/node_modules/`,
+and third-party stylesheets that components import, which the build copies into
+`dist/styles.css`.
+
 The list is checked on every build — see `npm run check:licenses`. It fails in
-both directions: a package that appears in `dist/node_modules/` without being
-listed here, and an entry here that is no longer bundled.
+both directions: a package that is bundled by either route without being listed
+here, and an entry here that is no longer bundled.
 
   - @radix-ui/react-slot 1.5.3 — MIT — dist/node_modules/@radix-ui/react-slot/
   - @radix-ui/react-compose-refs 1.1.7 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
   - @radix-ui/utils 0.0.5 — MIT — dist/node_modules/@radix-ui/utils/
     (only the react and type-checking entry points, used by @radix-ui/react-slot)
-
-One more piece of third-party code is copied into the build, but into
-`dist/styles.css` rather than `dist/node_modules/`, so the list above (and
-`check:licenses`) does not cover it: the FullCalendar stylesheets
-`@fullcalendar/react/skeleton.css` and
-`@fullcalendar/react/themes/classic/theme.css` (`@fullcalendar/react` 7.1.5,
-MIT), used by `ScheduleView`. The library itself is a peer dependency and is
-not bundled.
+  - @fullcalendar/react 7.1.5 — MIT — dist/styles.css
+    (the stylesheets skeleton.css and themes/classic/theme.css, used by
+    ScheduleView; the library itself is a peer dependency and is not bundled)
+  - @xyflow/react 13.1.0 — MIT — dist/styles.css
+    (the stylesheet dist/style.css, used by NodeGraph and InteractiveGraph; the
+    library itself is a peer dependency and is not bundled)
 
 MIT License
 
@@ -159,12 +161,37 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+MIT License
+
+Copyright (c) 2019-2025 webkid GmbH
+
+  (applies to the React Flow stylesheet in dist/styles.css)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 
 Peer dependencies with conditions beyond attribution
 ====================================================
 
-Nothing below is bundled — these libraries reach the consumer through their own
-`node_modules`, with their own licence files. No copyright notice is owed here.
+The libraries below are not bundled — they reach the consumer through their own
+`node_modules`, with their own licence files. (Their stylesheets are bundled;
+their notices are in the section above.)
 They are listed because they carry a condition a consumer can breach without
 noticing, and because this package's own behaviour with respect to that
 condition is worth stating.
