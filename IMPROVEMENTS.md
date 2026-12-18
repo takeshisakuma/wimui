@@ -144,7 +144,6 @@ CI・テスト・監査体制は堅い（typecheck / coverage 80% / axe-core WCA
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T455 | **スクリプトなどが直接 import している 6 つのパッケージが、`package.json` に書かれていない（glob・esbuild・postcss-scss・axe-core・pngjs・@storybook/react）** | 2026-12-19 起票（ユーザー判断: 見張る検査と一緒に台帳に載せる）。#1389 で vite 8.4.4 が lockfile だけの更新として入り、ライブラリのビルドを通らないまま main を壊した（#1390 で修正）。その振り返りで、vite を直接 import しているのに宣言していないと分かり、#1392 で足した。同じ形が残り 6 つある（2026-12-19 の数え）: `glob`（`scripts/` の 32 ファイル）・`pngjs`（3）・`esbuild`（Tarball Smoke）・`postcss-scss`・`axe-core`・`@storybook/react`（各 1）。どれも別のパッケージの依存として入っているだけなので、そちらが依存を外すか版を変えると、黙って消えるか版が動く。Dependabot も、これらの更新を lockfile だけの PR として出す（`package.json` の paths で起動するワークフローが走らない）。`@anthropic-ai/sdk`（`judge-slop.mjs`）と `oxc-resolver`（WASM 版の入れ直し）は、意図して宣言していない ── 理由を許可リストに書いて残す。<br>**直し方**: ①6 つを、今 lockfile に入っている版のまま devDependencies に書く（#1392 と同じ。版は変えない。npm 10 と 11 の両方で `npm ci --dry-run`）②検査 `check:undeclared-deps` を作る ── `scripts/`・`vrt/`・`.storybook/`・ルートの設定ファイル・`src/` の import / require の素のパッケージ名を集め、`package.json` の dependencies / devDependencies / peerDependencies と許可リストに無いものを落とす。Node の組み込みと自前のパスは数えない。lint の CI ジョブに載せる | 未着手。**完成条件**: 検査が、宣言を 1 つ消すと落ち、新しいファイルで宣言していないパッケージを import すると落ちること。許可リストの 2 つ・型だけの import・テストの中の import で誤って鳴らないこと。ローカル全量と CI（クリーンチェックアウト）の両方で確かめる |
 
 ### llms.txt / AI 合成可能性（2026-07-23 起票）
 
