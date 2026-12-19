@@ -16,7 +16,7 @@
     "code_choice_self_when": "Para exibir trechos de código, nomes de funções ou valores técnicos que exigem formatação monoespaçada.",
     "code_desc": "Trechos de código",
     "code_design_intent": "Code foi projetado para fornecer uma formatação clara e legível para instruções de programação e valores técnicos. Ao usar tags HTML semânticas `<code>` ou `<pre>` e tokens de fonte especializados, ele garante que o conteúdo técnico seja visualmente distinguido da prosa regular, reduzindo o esforço de implementação e garantindo conformidade com o design system.",
-    "code_keyboard_desc": "Tab foca o bloco de código. Se um botão de cópia estiver presente, Tab o alcança e Enter ou Espaço copia o conteúdo.",
+    "code_keyboard_desc": "Code é texto estático: não recebe foco e não tem botão de copiar. Para um bloco com botão de copiar, use CodeBlock.",
     "code_long_desc": "Usado para exibir código inline ou blocos de código",
     "code_note_desc": "> Blocos de código no componente Code (quando a propriedade block é true) têm rolagem horizontal ativada.<br />> Isso ocorre porque a quebra forçada de longas linhas de código quebra a indentação e a estrutura, reduzindo a legibilidade.",
     "code_note_title": "> Nota",

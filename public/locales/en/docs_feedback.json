@@ -300,7 +300,7 @@
     "progress_sizes": "Sizes",
     "progress_sizes_desc": "Three sizes are available: `sm`, `md`, `lg`.",
     "progress_title": "Progress bar",
-    "result_a11y_spec": "When a Result is displayed after a page transition, focus is automatically moved to the title so that screen readers can immediately read the result.",
+    "result_a11y_spec": "Result does not move focus. When it replaces the page after an action, move focus to its heading yourself so that screen reader users notice the change.",
     "result_anatomy_actions": "Place buttons that encourage the next step, such as returning home or retrying.",
     "result_anatomy_actions_label": "Action Buttons",
     "result_anatomy_extra": "An area to display summaries of order information or details such as error codes (optional).",

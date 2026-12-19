@@ -497,7 +497,7 @@
     "stack_desc": "垂直/水平方向の配置",
     "stack_design_intent": "Stackは、垂直方向の間隔と整列を管理するための主要なツールです。関連する要素間に一貫した余白を確保し、明快な視覚的リズムを生み出します。",
     "stack_feat_flex": "Flexboxベース",
-    "stack_feat_flex_desc": "内部で `Flex` コンポーネントを使用しているため、`align` や `justify` などの Flexbox プロパティも使用可能です。",
+    "stack_feat_flex_desc": "Stack は Flexbox で子を並べるので、`align` や `justify` などのプロパティを使えます。",
     "stack_feat_reset": "方向のリセット",
     "stack_feat_reset_desc": "`direction` プロパティで `row` または `column` を指定できます（デフォルトは `column`）。",
     "stack_feat_space": "1 つの prop で一貫した余白",

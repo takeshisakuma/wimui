@@ -300,7 +300,7 @@
     "progress_sizes": "Tamanhos",
     "progress_sizes_desc": "Três tamanhos estão disponíveis: `sm`, `md`, `lg`.",
     "progress_title": "Indicador de Progresso",
-    "result_a11y_spec": "Quando um Resultado é exibido após uma transição de página, o foco é movido automaticamente para o título para que os leitores de tela possam ler o resultado imediatamente.",
+    "result_a11y_spec": "O Result não move o foco. Quando ele substitui a página após uma ação, mova você mesmo o foco para o título, para que usuários de leitores de tela percebam a mudança.",
     "result_anatomy_actions": "Coloque botões que incentivem o próximo passo, como voltar ao início ou tentar novamente.",
     "result_anatomy_actions_label": "Botões de Ação",
     "result_anatomy_extra": "Uma área para exibir resumos de informações de pedidos ou detalhes como códigos de erro (opcional).",

@@ -1,6 +1,6 @@
 {
   "doc": {
-    "heading_a11y_desc": "Isto renderiza h1 – h6, e esse elemento é toda a história de acessibilidade — nenhum ARIA é acrescentado por cima, porque a semântica nativa já diz que se trata de um título no nível que você escolhe com as. Mantenha o elemento significativo: escolha-o pelo que o conteúdo é, não pela aparência, e ajuste o visual com as props de tamanho e peso em vez de trocar a tag.",
+    "heading_a11y_desc": "Isto renderiza h1 – h6, e esse elemento é toda a história de acessibilidade — nenhum ARIA é acrescentado por cima, porque a semântica nativa já diz que se trata de um título no nível que você escolhe com tag. Mantenha o elemento significativo: escolha-o pelo que o conteúdo é, não pela aparência, e ajuste o visual com a prop size em vez de trocar a tag.",
     "heading_anatomy_content": "A área principal onde o conteúdo ou filhos são renderizados.",
     "heading_anatomy_content_label": "Conteúdo",
     "heading_anatomy_root": "O contêiner externo que gerencia estado e layout.",
@@ -13,7 +13,7 @@
     "heading_design_intent": "O Heading fornece texto estilizado para esclarecer as hierarquias de conteúdo. Ele usa elementos HTML semânticos (h1-h6) e foi projetado com acessibilidade e SEO em mente.",
     "heading_keyboard_desc": "Este componente não requer interação específica do teclado além do foco padrão do Tab.",
     "heading_levels": "Níveis de Cabeçalho",
-    "heading_levels_desc": "Especifique os níveis de 1 a 6 com a prop level.",
+    "heading_levels_desc": "Escolha o nível do título com a prop tag, de h1 a h6.",
     "heading_long_desc": "Fornece informações detalhadas e uso para o componente Heading.",
     "heading_scenario_1": "Usado para títulos de artigos ou cabeçalhos de capítulos.",
     "heading_scenario_2": "Usado para cabeçalhos de seção em um dashboard.",
@@ -64,7 +64,7 @@
     "markdown_scenario_1": "Prévias de Artigos: Renderização de texto simples de um CMS como HTML estilizado para um feed de blog ou notícias.",
     "markdown_scenario_2": "Comentários Ricos: Permitindo que os usuários usem negrito, itálico e listas em suas respostas de discussão via sintaxe markdown.",
     "markdown_title": "Preview Markdown",
-    "paragraph_a11y_desc": "Isto renderiza p, e esse elemento é toda a história de acessibilidade — nenhum ARIA é acrescentado por cima, porque a semântica nativa já diz que se trata de um parágrafo, ou o que as indicar. Mantenha o elemento significativo: escolha-o pelo que o conteúdo é, não pela aparência, e ajuste o visual com as props de tamanho e peso em vez de trocar a tag.",
+    "paragraph_a11y_desc": "Isto renderiza p, e esse elemento é toda a história de acessibilidade — nenhum ARIA é acrescentado por cima, porque a semântica nativa já diz que se trata de um parágrafo. Para renderizar outro elemento, use asChild. Mantenha o elemento significativo: escolha-o pelo que o conteúdo é, não pela aparência, e ajuste o visual com as props de tamanho e peso em vez de trocar a tag.",
     "paragraph_anatomy_content": "A área principal onde o conteúdo ou filhos são renderizados.",
     "paragraph_anatomy_content_label": "Conteúdo",
     "paragraph_anatomy_root": "O contêiner externo que gerencia estado e layout.",

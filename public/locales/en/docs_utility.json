@@ -211,7 +211,7 @@
     "visuallyhidden_design_intent": "VisuallyHidden is a crucial accessibility tool. It provides descriptive text to screen readers for graphical actions (like an 'Edit' label on an icon-only button), ensuring that all users can understand the UI regardless of their visual ability.",
     "visuallyhidden_scenario_1": "Providing a heading for a sidebar that is visually clear but requires an explicit H2 for screen readers.",
     "visuallyhidden_scenario_2": "Hidden labels for decorative SVG elements that need to be ignored by some but described for others.",
-    "code_keyboard_desc": "Tab focuses the code block. If a copy button is present, Tab reaches it and Enter or Space copies the content.",
+    "code_keyboard_desc": "Code is static text: it takes no focus and has no copy button. For a block with a copy button, use CodeBlock.",
     "errorboundary_keyboard_desc": "This component does not require specific keyboard interaction. Tab moves focus through any action buttons in the fallback UI.",
     "focustrap_keyboard_desc": "Tab cycles focus through all focusable elements within the trap. Shift+Tab moves focus backward. Focus does not escape the trap boundaries while it is active.",
     "kbd_keyboard_desc": "This component is a display element for showing keyboard key labels. It does not require specific keyboard interaction of its own.",
