@@ -60,6 +60,7 @@
     "combobox_anatomy_list_label": "Suggestion List",
     "combobox_best_practice_1": "Always provide an empty-state message (e.g., 'No results found') when filtering returns no matches, so users understand the search worked but yielded nothing.",
     "combobox_best_practice_2": "Debounce async data-fetching triggers to avoid flooding the backend with requests on every keystroke.",
+    "combobox_best_practice_3": "To accept values that are not in the list, read the text with onInputChange. onChange is called only when an option is selected. In a form submission, set name and the text in the input is sent as is.",
     "combobox_choice_combobox_when": "When there are a very large number of choices (100 or more), or when you want to allow custom values not in the list to be entered.",
     "combobox_choice_matrix_desc": "Select according to the number of choices and the need for free-form entry.",
     "combobox_choice_select_when": "When you want to restrict selection to only predefined lists.",

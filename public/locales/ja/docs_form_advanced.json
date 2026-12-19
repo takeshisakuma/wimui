@@ -61,6 +61,7 @@
     "combobox_anatomy_list_label": "サジェストリスト",
     "combobox_best_practice_1": "フィルタリングで結果が返らない場合は、常に空状態のメッセージ（例：'結果が見つかりません'）を表示してください。検索は機能したが結果がなかったことをユーザーに伝えてください。",
     "combobox_best_practice_2": "非同期データ取得のトリガーにデバウンスを設定して、キー入力ごとにバックエンドへのリクエストが大量発生するのを防いでください。",
+    "combobox_best_practice_3": "リストにない値を受け取るには、onInputChange で入力欄の文字を読み取ります。onChange が呼ばれるのは、選択肢を選んだときだけです。フォームの送信では、name を付けると入力欄の文字がそのまま送られます。",
     "combobox_choice_combobox_when": "選択肢が非常に多い（100以上）、またはリストにないカスタム値を入力させたい場合。",
     "combobox_choice_matrix_desc": "選択肢の数と、自由入力の必要性に応じて選択します。",
     "combobox_choice_select_when": "定義済みのリストからのみ選択させたい場合。",

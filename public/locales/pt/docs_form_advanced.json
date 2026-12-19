@@ -48,6 +48,7 @@
     "combobox_anatomy_list_label": "Lista de Sugestões",
     "combobox_best_practice_1": "Forneça sempre uma mensagem de estado vazio (ex: 'Nenhum resultado encontrado') quando a filtragem não retorna correspondências, para que os usuários compreendam que a pesquisa funcionou mas não obteve resultados.",
     "combobox_best_practice_2": "Utilize debounce nos gatilhos de obtenção de dados assíncronos para evitar inundar o backend com pedidos a cada tecla pressionada.",
+    "combobox_best_practice_3": "Para aceitar valores que não estão na lista, leia o texto com onInputChange. onChange é chamado somente quando uma opção é selecionada. No envio de formulários, defina name e o texto do campo é enviado como está.",
     "combobox_choice_combobox_when": "Quando existe um número muito grande de escolhas (100 ou mais), ou quando pretende permitir a introdução de valores personalizados que não constam da lista.",
     "combobox_choice_matrix_desc": "Selecione de acordo com o número de escolhas e a necessidade de entrada de forma livre.",
     "combobox_choice_select_when": "Quando pretende restringir a seleção apenas a listas predefinidas.",

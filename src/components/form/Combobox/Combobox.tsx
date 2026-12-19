@@ -25,6 +25,8 @@ export type ComboboxProps = {
   options: ComboboxOption[];
   /** Callback when an option is selected */
   onChange?: (option: ComboboxOption) => void;
+  /** Callback with the text in the input whenever it changes: typing, selecting an option, clearing, or a form reset. Use it to receive values that are not in the options */
+  onInputChange?: (text: string) => void;
   /** Placeholder for the input */
   placeholder?: string;
   /** Field label */
@@ -61,6 +63,7 @@ export type ComboboxProps = {
 export const Combobox = ({
   options = [],
   onChange,
+  onInputChange,
   placeholder,
   showSearchIcon = true,
   allowClear = true,
@@ -89,8 +92,14 @@ export const Combobox = ({
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
 
+  const changeText = (text: string) => {
+    if (text === inputValue) return;
+    setInputValue(text);
+    onInputChange?.(text);
+  };
+
   // 値を `value` で渡しているので、フォームの reset だけでは入力した値が残る
-  useFormReset(containerRef, () => setInputValue(defaultValue));
+  useFormReset(containerRef, () => changeText(defaultValue));
 
   const filteredOptions = useMemo(() => {
     const searchStr = (inputValue || "").toLowerCase();
@@ -117,14 +126,13 @@ export const Combobox = ({
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setInputValue(value);
+    changeText(e.target.value);
     setIsOpen(true);
     setActiveIndex(-1);
   };
 
   const handleOptionClick = (option: ComboboxOption) => {
-    setInputValue(option.label);
+    changeText(option.label);
     setIsOpen(false);
     if (onChange) {
       onChange(option);
@@ -196,7 +204,7 @@ export const Combobox = ({
             disabled={disabled}
             allowClear={allowClear}
             hasValue={!!inputValue}
-            onClear={() => setInputValue("")}
+            onClear={() => changeText("")}
             intent={error ? "danger" : "default"}
             leftIcon={showSearchIcon ? "SearchIcon" : undefined}
             fullWidth={fullWidth}

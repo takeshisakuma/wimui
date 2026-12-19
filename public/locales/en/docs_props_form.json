@@ -115,6 +115,7 @@
     "combobox_prop_layout": "Layout direction of label and field",
     "combobox_prop_name": "Field name used when a surrounding `<form>` is submitted. The text in the input is sent.",
     "combobox_prop_onChange": "Callback when an option is selected",
+    "combobox_prop_onInputChange": "Callback with the text in the input whenever it changes: typing, selecting an option, clearing, or a form reset. Use it to receive values that are not in the options",
     "combobox_prop_options": "List of suggestion options",
     "combobox_prop_placeholder": "Placeholder for the input",
     "combobox_prop_required": "Whether to show the required indicator",
