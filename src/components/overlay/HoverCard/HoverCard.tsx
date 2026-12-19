@@ -8,6 +8,7 @@ import {
   safePolygon,
 } from "@floating-ui/react";
 import classNames from "classnames";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./hover-card.module.scss";
@@ -92,6 +93,8 @@ const HoverCardInner = ({
   const { refs, context } = useFloating({ open: isOpen, onOpenChange: setOpen });
 
   const hover = useHover(context, {
+    // 動きでは開かない。Escape で閉じたあと、引き金の上で少し動いただけで開き直すため（Tooltip と同じ）
+    move: false,
     delay: { open: openDelay, close: closeDelay },
     // **これがセーフトライアングル。** ポインタとカードの角で三角形を作り、
     // その中を通っている間は「まだ向かっている」とみなして閉じない。
@@ -99,6 +102,9 @@ const HoverCardInner = ({
   });
   // 従来どおりキーボードでも開く（focus / blur）。
   const focus = useFocus(context);
+  // ポインタもフォーカスも動かさずに閉じる手段（WCAG 1.4.13）。Floating UI の `useDismiss` は使わない ──
+  // Dialog の中で開いたとき、1 回の Escape で Dialog まで閉じる（T408 の重なりに積めば、上の層だけが受ける）。
+  useEscapeLayer(isOpen, (event) => context.onOpenChange(false, event, "escape-key"));
 
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus]);
 
