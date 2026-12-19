@@ -3,6 +3,41 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { TreeView, TreeViewItem, type TreeViewNode } from "./TreeView";
 import styles from "./tree-view.module.scss";
 
+describe("TreeView position in set", () => {
+  const nodes: TreeViewNode[] = [
+    {
+      value: "docs",
+      label: "Docs",
+      children: [
+        { value: "quote", label: "Quote" },
+        { value: "contract", label: "Contract" },
+        { value: "invoice", label: "Invoice" },
+      ],
+    },
+    { value: "photos", label: "Photos" },
+  ];
+  const positions = () =>
+    screen
+      .getAllByRole("treeitem")
+      .map((el) => [el.dataset.value, el.getAttribute("aria-posinset"), el.getAttribute("aria-setsize")].join(" "));
+
+  it.each([
+    ["plain", undefined],
+    ["virtualized", 1],
+  ])("counts among siblings, not all rows (%s)", (_, virtualThreshold) => {
+    render(<TreeView nodes={nodes} defaultExpandedValues={["docs"]} virtualThreshold={virtualThreshold} />);
+    expect(positions()).toEqual(["docs 1 2", "quote 1 3", "contract 2 3", "invoice 3 3", "photos 2 2"]);
+  });
+
+  it("leaves out siblings hidden by the search", () => {
+    render(<TreeView nodes={nodes} searchable labels={{ searchPlaceholder: "Search..." }} />);
+    fireEvent.change(screen.getByPlaceholderText("Search..."), { target: { value: "in" } });
+    expect(positions()).toEqual(["docs 1 1", "invoice 1 1"]);
+    fireEvent.change(screen.getByPlaceholderText("Search..."), { target: { value: "ct" } });
+    expect(positions()).toEqual(["docs 1 1", "contract 1 1"]);
+  });
+});
+
 describe("TreeView", () => {
   beforeEach(() => {
     vi.useFakeTimers();
