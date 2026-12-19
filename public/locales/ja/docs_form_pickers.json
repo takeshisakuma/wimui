@@ -238,7 +238,7 @@
     "segmentedcontrol_usage": "主な用途",
     "numberinput_keyboard_desc": "Tab キーで入力フィールドにフォーカスします。↑ キーで値を増加、↓ キーで減少させます。標準キーボード入力もサポートされています。",
     "otpinput_anatomy_fields_label": "fields",
-    "otpinput_keyboard_desc": "各桁フィールドは個別にフォーカス可能です。Tab キーでフィールド間を移動します。桁を入力すると自動的に次のフィールドにフォーカスが移動します。Backspace キーで現在のフィールドをクリアし、フォーカスを戻します。",
+    "otpinput_keyboard_desc": "各桁の欄は個別にフォーカスできます。Tab キーと左右の矢印キーで欄の間を移動します。1 桁入れると、自動的に次の欄へフォーカスが移ります。Backspace キーは今の欄を消します。今の欄が空のときは、1 つ前の欄を消して、そこへフォーカスを移します。",
     "otpinput_length_change": "桁数変更",
     "otpinput_length_change_desc": "length プロパティで入力フィールドの数を変更できます。",
     "otpinput_long_desc": "ワンタイムパスワード（OTP）やPINコードを入力するための分割された入力フィールドです。",

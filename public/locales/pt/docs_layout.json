@@ -386,7 +386,7 @@
     "marquee_usage_3": "Animação de destaque de informações de benefícios",
     "patterns_header_desc": "Um cabeçalho para telas administrativas combinando `Header`, `Input` (Busca), `Badge` e `Avatar`. Mostra exemplos de posicionamento responsivo, menus de usuário e layouts de ícones de notificação.",
     "patterns_header_title": "Cabeçalho do Dashboard",
-    "portal_a11y_desc": "Este é um contêiner estrutural: renderiza um elemento simples, não acrescenta role, nome acessível nem tratamento de teclado e, portanto, não contribui em nada para a árvore de acessibilidade. Isso é intencional — layout não deve ser anunciado. Duas coisas ainda importam: a ordem do DOM é a ordem de leitura, então organize os filhos na ordem em que devem ser ouvidos em vez de depender do posicionamento visual, e qualquer significado sugerido pelo arranjo precisa existir no próprio conteúdo.",
+    "portal_a11y_desc": "O Portal não renderiza nenhum elemento próprio: apenas move os filhos para outro lugar do DOM, document.body por padrão. A ordem do DOM é a ordem de leitura, então o conteúdo em um portal é lido, e alcançado com Tab, onde ele vai parar e não onde você o escreveu. Quando ele abre em resposta a uma ação do usuário, mova o foco para dentro e devolva-o ao fechar; Dialog e Popover já fazem isso.",
     "portal_anatomy_content": "A árvore de componentes React ou fragmento DOM sendo teletransportado para uma parte diferente do documento.",
     "portal_anatomy_content_label": "Conteúdo Teletransportado",
     "portal_anatomy_root": "O local original na hierarquia de componentes que gerencia a montagem e o ciclo de vida do portal.",
