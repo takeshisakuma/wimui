@@ -212,7 +212,7 @@
     "floatbutton_fixed_pos_desc": "position: fixed で画面右下などに固定表示する例です。",
     "floatbutton_group": "フローティングボタングループ",
     "floatbutton_group_desc": "複数の関連するアクションを単一のフローティングコンテナにまとめます。",
-    "floatbutton_keyboard_desc": "Tab キーでフロートボタンにフォーカスします。Enter または Space キーで有効化します。グループが開いている場合、Tab キーで各ボタン間をフォーカス移動します。Escape キーでグループを折りたたみます。",
+    "floatbutton_keyboard_desc": "Tab キーでフロートボタンにフォーカスします。Enter または Space キーで実行します。",
     "floatbutton_long_desc": "フロートボタンコンポーネントの詳細情報と使用方法について説明します。",
     "floatbutton_menu": "アクションメニュー",
     "floatbutton_menu_desc": "クリックまたはホバー時に子ボタンを展開し、画面スペースを節約しつつ複数の選択肢を提供します。",

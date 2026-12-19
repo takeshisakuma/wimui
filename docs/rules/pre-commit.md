@@ -14,7 +14,7 @@ node -e "console.log(Object.keys(require('./package.json')['lint-staged']).join(
 
 走るものの**種類**（これは設定を見れば分かるので、ここでは分類だけ）:
 
-- **文法・スタイル** — ESLint（`--max-warnings=0`）/ Stylelint。**型チェック（`tsc --noEmit`）はフックには入っていません** ── 走るのは CI の `Lint & Type Check` ジョブだけ（以前ここには「ESLint + TypeScript 型チェック」と書いてあったが、`lint-staged` に `tsc` は 1 つも無い）
+- **文法・スタイル** — ESLint（`--max-warnings=0`）/ Stylelint。**型チェック（`tsc --noEmit`）は `lint-staged` の中ではなく、そのあとに走る**（`.husky/pre-commit` が `scripts/tsc-check.js` を呼ぶ。触ったファイルに関係なくプロジェクト全体を見る）。CI の `Lint & Type Check` ジョブでも走る
 - **トークンと生成物** — `tokens/**` を触ったら再生成し、生成物を自動で stage する（`scripts/stage-generated.js`）。`llms.txt` / `src/i18n/generated` / docgen も同じ扱い
 - **i18n** — キーの整合性・別名・品質（PT-BR 語彙、指示形 placeholder）
 - **MDX とドキュメント** — 必須セクション・生英語・リンク・コード例

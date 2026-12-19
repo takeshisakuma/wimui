@@ -164,7 +164,7 @@
     "multiselect_choice_multi_when": "Quando existem muitas escolhas (10 ou mais) e pretende apresentar o conteúdo selecionado de forma compacta.",
     "multiselect_design_intent": "MultiSelect é um componente para os usuários selecionarem eficientemente múltiplos itens de um grande número de escolhas. Os itens selecionados são exibidos como 'tags' dentro do campo, projetado para permitir fácil verificação e exclusão de conteúdo.",
     "multiselect_ex_multi": "Múltiplos Selecionados",
-    "multiselect_keyboard_desc": "O Tab foca o multiselect. As teclas de seta navegam pelas opções. Enter seleciona ou desmarca. Escape fecha o menu suspenso. Backspace remove a última etiqueta selecionada. Digitar letras move para a próxima opção que começa com elas, ignorando as desativadas.",
+    "multiselect_keyboard_desc": "O Tab foca o multiselect. As teclas de seta navegam pelas opções. Enter seleciona ou desmarca. Escape fecha o menu suspenso. Digitar letras move para a próxima opção que começa com elas, ignorando as desativadas.",
     "multiselect_long_desc": "Um menu suspenso para os usuários selecionarem várias opções de uma lista predefinida.",
     "multiselect_scenario_admin": "Gestão de Permissões: Atribuir várias funções a um usuário.",
     "multiselect_scenario_skill": "Definições de Usuário: Selecionar competências ou categorias de interesse.",
