@@ -154,7 +154,7 @@
     "segmented_control_desc": "複数の選択肢から一つを切り替える、ボタン形式のコントロール",
     "segmented_control_size_desc_generic": "size プロパティで sm / md / lg などの全体サイズを設定できます。",
     "segmented_control_title": "複数の選択肢から一つを切り替える、ボタン形式のコントロール",
-    "sortable_list_a11y_desc": "項目には Tab キーで届き、ドラッグのほか、上下の矢印キーでも並べ替えられます。並べ替えた結果は告知しません。",
+    "sortable_list_a11y_desc": "項目には Tab キーで届き、ドラッグのほか、上下の矢印キーでも並べ替えられます。項目の名前は中身の文字で、動かすと、何番目になったかを告知します。",
     "sortable_list_anatomy_handle": "ドラッグ操作を開始するために使用されるオプションの専用エリア。誤操作を防ぐため、複雑なアイテムに使用することをお勧めします。",
     "sortable_list_anatomy_handle_label": "ドラッグハンドル",
     "sortable_list_anatomy_item": "個別のドラッグ可能な要素。任意のコンテンツを含めることができます。",

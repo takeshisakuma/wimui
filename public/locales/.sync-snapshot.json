@@ -2053,12 +2053,6 @@
       "after_or_on": "After or on",
       "before_or_on": "Before or on"
     },
-    "sortable_list": {
-      "drag_handle_label": "Drag to reorder",
-      "keyboard_instruction": "Press Space or Enter to pick up an item. Use Arrow keys to move, and Space or Enter to drop.",
-      "keyboard_moving": "Moving item at position {{index}}",
-      "keyboard_moved": "Item moved from {{oldIndex}} to {{newIndex}}"
-    },
     "lightbox": {
       "close": "Close",
       "previous": "Previous",
@@ -2162,6 +2156,10 @@
     },
     "kanban": {
       "moved": "Moved to {{column}}"
+    },
+    "sortable_list": {
+      "keyboard_instruction": "Use the up and down arrow keys to reorder",
+      "moved": "Moved to position {{position}}"
     },
     "data_grid": {
       "radio_column": "Select row",
@@ -4155,7 +4153,7 @@
       "sortable_list_anatomy_item": "Individual draggable element. Can contain any content.",
       "sortable_list_anatomy_handle_label": "Drag Handle",
       "sortable_list_anatomy_handle": "Optional dedicated area used to initiate the drag operation. Recommended for complex items to prevent accidental drags.",
-      "sortable_list_a11y_desc": "Items are reached with Tab, and can be reordered with the up and down arrow keys as well as by dragging. The result of a move is not announced.",
+      "sortable_list_a11y_desc": "Items are reached with Tab, and can be reordered with the up and down arrow keys as well as by dragging. Each item is named by its content, and the new position is announced after a move.",
       "sortable_list_scenario_1": "Task Management: Prioritizing a 'To-Do' list by dragging the most important tasks to the top.",
       "sortable_list_scenario_2": "Menu Editor: Reordering navigation links for a website footer or sidebar.",
       "sortable_list_best_practice_1": "Always provide visual feedback (like a placeholder or line) to indicate where the item will be dropped.",

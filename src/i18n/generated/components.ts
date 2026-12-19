@@ -394,10 +394,6 @@ export type ComponentsKey =
   | "smart.search_suggestions"
   | "smart.search_thinking"
   | "snackbar"
-  | "sortable_list.drag_handle_label"
-  | "sortable_list.keyboard_instruction"
-  | "sortable_list.keyboard_moved"
-  | "sortable_list.keyboard_moving"
   | "spoiler.show_less"
   | "spoiler.show_more"
   | "status.disabled"
@@ -656,9 +652,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
           }
         }
       },
-      "sortable_list": {
-        "drag_handle_label": "Drag to reorder"
-      },
       "lightbox": {
         "close": "Close",
         "previous": "Previous",
@@ -831,9 +824,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "show_more": "もっと見る",
         "show_less": "折りたたむ"
       },
-      "sortable_list": {
-        "drag_handle_label": "ドラッグして並べ替え"
-      },
       "command_palette": {
         "no_results": "該当する結果がありません。",
         "label": "コマンドパレット"
@@ -973,9 +963,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
       "spoiler": {
         "show_more": "Mostrar mais",
         "show_less": "Mostrar menos"
-      },
-      "sortable_list": {
-        "drag_handle_label": "Arraste para reordenar"
       },
       "command_palette": {
         "no_results": "Nenhum resultado encontrado.",

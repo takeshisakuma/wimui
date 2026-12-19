@@ -33,6 +33,10 @@
   "kanban": {
     "moved": "Movido para {{column}}"
   },
+  "sortable_list": {
+    "keyboard_instruction": "Use as setas para cima e para baixo para reordenar",
+    "moved": "Movido para a posição {{position}}"
+  },
   "data_grid": {
     "radio_column": "Selecionar linha",
     "empty": "Nenhum dado"
