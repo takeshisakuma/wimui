@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { HamburgerMenu, HamburgerMenuProps } from "wimui";
 import { openFirstPopup } from "../../playOpen";
 
@@ -37,9 +37,13 @@ type Story = StoryObj<typeof HamburgerMenu>;
 const renderWithState = (args: HamburgerMenuProps) => {
   const [open, setIsOpen] = useState(args.open || false);
 
-  useEffect(() => {
+  // Controls で `open` を変えたときだけ、状態を合わせる。`useEffect` で合わせると、最初の描画の直後にも
+  // 初期値を書き戻し、その直前に入ったクリックを打ち消す（Open の play が CI でたまに落ちた）
+  const [prevOpen, setPrevOpen] = useState(args.open);
+  if (prevOpen !== args.open) {
+    setPrevOpen(args.open);
     setIsOpen(args.open || false);
-  }, [args.open]);
+  }
 
   return <HamburgerMenu {...args} open={open} onOpenChange={setIsOpen} />;
 };

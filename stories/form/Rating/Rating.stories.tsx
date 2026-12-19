@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
@@ -124,9 +124,12 @@ export const Controlled: Story = {
     const { t } = useTranslation(ALL_NAMESPACES);
     const [value, setValue] = useState(args.value ?? 3);
 
-    useEffect(() => {
+    // Controls で `value` を変えたときだけ合わせる（`useEffect` だと、最初の描画の直後の操作を打ち消す）
+    const [prevValue, setPrevValue] = useState(args.value);
+    if (prevValue !== args.value) {
+      setPrevValue(args.value);
       setValue(args.value ?? 3);
-    }, [args.value]);
+    }
 
     const handleChange = (newVal: number) => {
       setValue(newVal);
