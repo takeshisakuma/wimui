@@ -462,12 +462,6 @@
     "search_thinking": "IA pensando..."
   },
   "snackbar": "Snackbar",
-  "sortable_list": {
-    "drag_handle_label": "Arraste para reordenar",
-    "keyboard_instruction": "Pressione Espaço ou Enter para pegar um item. Use as setas para mover e Espaço ou Enter para soltar.",
-    "keyboard_moved": "Item movido de {{oldIndex}} para {{newIndex}}",
-    "keyboard_moving": "Movendo item na posição {{index}}"
-  },
   "status": {
     "disabled": "Desativado",
     "done": "Concluído",

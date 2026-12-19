@@ -33,6 +33,10 @@
   "kanban": {
     "moved": "Moved to {{column}}"
   },
+  "sortable_list": {
+    "keyboard_instruction": "Use the up and down arrow keys to reorder",
+    "moved": "Moved to position {{position}}"
+  },
   "data_grid": {
     "radio_column": "Select row",
     "empty": "No data"

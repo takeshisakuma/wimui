@@ -23,6 +23,8 @@ export type DataDisplayKey =
   | "selection_bar.cleared"
   | "selection_bar.label"
   | "selection_bar.selected"
+  | "sortable_list.keyboard_instruction"
+  | "sortable_list.moved"
   | "table.header_component"
   | "table.header_overview";
 
@@ -58,6 +60,10 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "kanban": {
         "moved": "Moved to {{column}}"
       },
+      "sortable_list": {
+        "keyboard_instruction": "Use the up and down arrow keys to reorder",
+        "moved": "Moved to position {{position}}"
+      },
       "data_grid": {
         "radio_column": "Select row",
         "empty": "No data"
@@ -92,6 +98,10 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "kanban": {
         "moved": "{{column}} へ移動しました"
       },
+      "sortable_list": {
+        "keyboard_instruction": "上下の矢印キーで並べ替え",
+        "moved": "{{position}} 番目に移動しました"
+      },
       "data_grid": {
         "radio_column": "行を選択",
         "empty": "データがありません"
@@ -125,6 +135,10 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       },
       "kanban": {
         "moved": "Movido para {{column}}"
+      },
+      "sortable_list": {
+        "keyboard_instruction": "Use as setas para cima e para baixo para reordenar",
+        "moved": "Movido para a posição {{position}}"
       },
       "data_grid": {
         "radio_column": "Selecionar linha",

@@ -33,6 +33,10 @@
   "kanban": {
     "moved": "{{column}} へ移動しました"
   },
+  "sortable_list": {
+    "keyboard_instruction": "上下の矢印キーで並べ替え",
+    "moved": "{{position}} 番目に移動しました"
+  },
   "data_grid": {
     "radio_column": "行を選択",
     "empty": "データがありません"

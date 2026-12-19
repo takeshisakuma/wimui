@@ -154,7 +154,7 @@
     "segmented_control_desc": "Controle de seleção horizontal para alternar estados",
     "segmented_control_size_desc_generic": "Control Size Desc Generic",
     "segmented_control_title": "SegmentedControl",
-    "sortable_list_a11y_desc": "Os itens são alcançados com Tab e podem ser reordenados com as setas para cima e para baixo, além de arrastar. O resultado de um movimento não é anunciado.",
+    "sortable_list_a11y_desc": "Os itens são alcançados com Tab e podem ser reordenados com as setas para cima e para baixo, além de arrastar. Cada item recebe o nome do seu conteúdo, e a nova posição é anunciada após um movimento.",
     "sortable_list_anatomy_handle": "Área dedicada opcional usada para iniciar a operação de arrastar. Recomendado para itens complexos para evitar arrastes acidentais.",
     "sortable_list_anatomy_handle_label": "Alça de Arraste",
     "sortable_list_anatomy_item": "Elemento individual arrastável. Pode conter qualquer conteúdo.",

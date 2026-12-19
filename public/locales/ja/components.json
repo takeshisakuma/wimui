@@ -462,12 +462,6 @@
     "search_thinking": "AI 思考中..."
   },
   "snackbar": "スナックバー",
-  "sortable_list": {
-    "drag_handle_label": "ドラッグして並べ替え",
-    "keyboard_instruction": "スペースまたはEnterキーでアイテムを掴みます。矢印キーで移動し、再度スペースまたはEnterキーで配置を確定します。",
-    "keyboard_moved": "アイテムを {{oldIndex}} から {{newIndex}} へ移動しました",
-    "keyboard_moving": "アイテム（位置: {{index}}）を移動中"
-  },
   "status": {
     "disabled": "Disabled",
     "done": "完了",
