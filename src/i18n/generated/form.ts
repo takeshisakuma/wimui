@@ -52,11 +52,6 @@ export type FormKey =
   | "markdown.task_done"
   | "markdown.task_todo"
   | "otp.digit"
-  | "password_strength.fair"
-  | "password_strength.strong"
-  | "password_strength.very_strong"
-  | "password_strength.very_weak"
-  | "password_strength.weak"
   | "phone.countries.AU"
   | "phone.countries.BR"
   | "phone.countries.CN"
@@ -165,13 +160,6 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "status_moved_to_target": "Moved to selected: {{count}}",
         "target": "Selected"
       },
-      "password_strength": {
-        "very_weak": "Very weak",
-        "weak": "Weak",
-        "fair": "Fair",
-        "strong": "Strong",
-        "very_strong": "Very strong"
-      },
       "image_cropper": {
         "no_image": "No image selected",
         "position_label": "Image position",
@@ -274,13 +262,6 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "position_label": "画像の位置",
         "rotate": "回転",
         "zoom": "ズーム"
-      },
-      "password_strength": {
-        "fair": "普通",
-        "strong": "強い",
-        "very_strong": "とても強い",
-        "very_weak": "とても弱い",
-        "weak": "弱い"
       },
       "phone": {
         "select_country": "国を選択",
@@ -396,13 +377,6 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "position_label": "Posição da imagem",
         "rotate": "Rodar",
         "zoom": "Zoom"
-      },
-      "password_strength": {
-        "fair": "Razoável",
-        "strong": "Forte",
-        "very_strong": "Muito forte",
-        "very_weak": "Muito fraca",
-        "weak": "Fraca"
       },
       "phone": {
         "select_country": "Selecionar país",

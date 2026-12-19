@@ -83,5 +83,6 @@ export const ALL_NAMESPACES = [
   "docs_utility",
   "form",
   "layout",
-  "navigation"
+  "navigation",
+  "password"
 ];

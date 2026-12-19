@@ -69,13 +69,6 @@
   "otp": {
     "digit": "{{index}}番目の桁"
   },
-  "password_strength": {
-    "fair": "普通",
-    "strong": "強い",
-    "very_strong": "とても強い",
-    "very_weak": "とても弱い",
-    "weak": "弱い"
-  },
   "phone": {
     "number": "電話番号",
     "select_country": "国を選択",

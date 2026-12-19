@@ -78,13 +78,6 @@
     "status_moved_to_target": "Moved to selected: {{count}}",
     "target": "Selected"
   },
-  "password_strength": {
-    "very_weak": "Very weak",
-    "weak": "Weak",
-    "fair": "Fair",
-    "strong": "Strong",
-    "very_strong": "Very strong"
-  },
   "image_cropper": {
     "no_image": "No image selected",
     "position_label": "Image position",
