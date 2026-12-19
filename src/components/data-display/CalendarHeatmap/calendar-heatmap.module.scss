@@ -1,3 +1,5 @@
+@use "../../../styles/focus-mixins" as focus;
+
 @layer component {
   .root {
     box-sizing: border-box;
@@ -21,8 +23,12 @@
     // 実測（390px・2026-08-22）: 同じ形（1 年分の横長の中に絶対配置がある）。上の 2 つと同じ理由でそろえる。
     position: relative;
     display: block;
-    width: 100%;
+
+    /* 端のマスのフォーカスの輪が、このスクロール領域で切れないだけの余白。見た目の位置は変えない */
+    padding: var(--wim-spacing-2xs);
     padding-bottom: var(--wim-spacing-xs);
+    margin: calc(-1 * var(--wim-spacing-2xs));
+    margin-bottom: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
 
@@ -107,6 +113,14 @@
         outline-color: HighlightText;
         background-color: Highlight;
       }
+    }
+
+    /* 強制カラーの段の枠線（上）より優先し、塗りと離して輪を見せる */
+    &[data-date]:focus-visible {
+      @include focus.forced-colors-outline;
+
+      outline-offset: var(--wim-border-width-thin);
+      box-shadow: var(--wim-shadow-focus-ring);
     }
   }
 

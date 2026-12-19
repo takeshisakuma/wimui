@@ -2081,10 +2081,6 @@
       "add_widget": "Add widget",
       "remove_widget": "Remove {{title}}"
     },
-    "calendar_heatmap": {
-      "less": "Less",
-      "more": "More"
-    },
     "command_palette": {
       "no_results": "No results found.",
       "label": "Command palette"
@@ -2153,6 +2149,11 @@
     },
     "infinite_scroll": {
       "loading": "Loading more…"
+    },
+    "calendar_heatmap": {
+      "cell": "{{date}}, activities: {{count}}",
+      "less": "Less",
+      "more": "More"
     },
     "kanban": {
       "moved": "Moved to {{column}}"
@@ -4062,8 +4063,8 @@
       "calendarHeatmap_anatomy_label": "Day and month labels providing temporal context.",
       "calendarHeatmap_anatomy_label_label": "Temporal Labels",
       "calendarHeatmap_content_guidelines": "Ensure the color scale has sufficient contrast between levels. Use tooltips to provide the exact date and count for each cell.",
-      "calendarHeatmap_a11y_spec": "Each cell should have an aria-label or title indicating the date and value. Tooltips provide accessible information on focus and hover.",
-      "calendarHeatmap_keyboard_desc": "Users can navigate through activity cells using Tab. Focused cells display a tooltip with details.",
+      "calendarHeatmap_a11y_spec": "Each cell is named by its date and count, and the tooltip shows the same details on focus and hover. Pass tooltipFormatter to change the tooltip text.",
+      "calendarHeatmap_keyboard_desc": "The whole calendar is a single Tab stop. Use the left and right arrow keys to move by a week, the up and down arrow keys to move by a day, and Home or End to jump to the first or last day. The focused cell shows a tooltip with its details.",
       "calendarHeatmap_scenario_github": "Activity Tracking: Visualizing coding contributions or exercise streaks over the past year.",
       "calendarHeatmap_scenario_density": "Data Density: Representing system load or error rates across different days of the week.",
       "charts_design_intent": "Charts provide visual representations of complex datasets to help users identify patterns, trends, and outliers at a glance. They aim to make data understandable through clear, accessible, and theme-compliant visualizations.",

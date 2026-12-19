@@ -30,6 +30,11 @@
   "infinite_scroll": {
     "loading": "さらに読み込み中…"
   },
+  "calendar_heatmap": {
+    "cell": "{{date}}、アクティビティ {{count}} 件",
+    "less": "少ない",
+    "more": "多い"
+  },
   "kanban": {
     "moved": "{{column}} へ移動しました"
   },

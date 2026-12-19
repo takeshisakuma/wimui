@@ -1,6 +1,6 @@
 {
   "doc": {
-    "calendarHeatmap_a11y_spec": "各セルには、日付と値を示す aria-label または title を持たせてください。ツールチップはフォーカス時やホバー時にアクセス可能な情報を提供します。",
+    "calendarHeatmap_a11y_spec": "各マスの名前は日付と件数で、フォーカスしたときとホバーしたときに、同じ内容をツールチップで表示します。ツールチップの文は tooltipFormatter で変えられます。",
     "calendarHeatmap_anatomy_cell": "1日を表す個別の正方形。その色が活動レベルを示します。",
     "calendarHeatmap_anatomy_cell_label": "アクティビティセル",
     "calendarHeatmap_anatomy_label": "時間的なコンテキストを提供する曜日や月のラベル。",
@@ -10,7 +10,7 @@
     "calendarHeatmap_content_guidelines": "レベル間の色のコントラストが十分であることを確認してください。ツールチップを使用して、各セルの正確な日付とカウントを提供します。",
     "calendarHeatmap_desc": "GitHub風の活動量「草」グラフ",
     "calendarHeatmap_design_intent": "CalendarHeatmap は、長期間の活動パターンや継続性を一目で把握できるように設計されています。色の濃淡でデータの密度を表現することで、ユーザーは自身の活動の傾向や途切れを素早く特定できます。",
-    "calendarHeatmap_keyboard_desc": "Tab キーを使用してアクティビティセル間を移動できます。フォーカスされたセルは、詳細を表示するツールチップを展開します。",
+    "calendarHeatmap_keyboard_desc": "Tab キーで止まるのは、カレンダー全体で 1 回だけです。左右の矢印キーで 1 週間、上下の矢印キーで 1 日ずつ動き、Home キーと End キーで最初の日と最後の日へ移動します。フォーカスしたマスは、詳細をツールチップで表示します。",
     "calendarHeatmap_long_desc": "活動頻度やデータの密度を年間カレンダー形式で視覚化するコンポーネントです。GitHub のコントリビューショングラフのように、色の濃淡でデータの多寡を表現します。",
     "calendarHeatmap_scenario_density": "データ密度: 曜日ごとのシステム負荷やエラー発生率を表現します。",
     "calendarHeatmap_scenario_github": "活動追跡: 過去1年間のコーディングのコントリビューションや運動の記録を視覚化します。",

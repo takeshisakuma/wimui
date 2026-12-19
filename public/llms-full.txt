@@ -2469,7 +2469,7 @@ starts on Saturday, or a browser without `Intl.Locale` week info, falls back to 
     - `data: CalendarHeatmapData[]` = [] — Activity data array.
     - `year: number` = new Date().getFullYear() — The year to display.
 @default current year
-    - `getColorLevel: (count: number) => 0 | 1 | 2 | 3 | 4` = (count) => {
+    - `getColorLevel: (count: number) => 0 | 1 | 2 | 3 | 4` = (count: number) => {
   if (count === 0) return 0;
   if (count < 3) return 1;
   if (count < 6) return 2;

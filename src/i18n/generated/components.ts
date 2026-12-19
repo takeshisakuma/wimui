@@ -40,8 +40,6 @@ export type ComponentsKey =
   | "applayout.device"
   | "btn.guide_link_btn"
   | "btn.page_transition"
-  | "calendar_heatmap.less"
-  | "calendar_heatmap.more"
   | "carousel.go_to_slide"
   | "carousel.next_slide"
   | "carousel.prev_slide"
@@ -680,10 +678,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "add_widget": "Add widget",
         "remove_widget": "Remove {{title}}"
       },
-      "calendar_heatmap": {
-        "less": "Less",
-        "more": "More"
-      },
       "command_palette": {
         "no_results": "No results found.",
         "label": "Command palette"
@@ -749,10 +743,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "rte_ul": "箇条書き",
         "rte_underline": "下線",
         "rte_unlink": "リンクを削除"
-      },
-      "calendar_heatmap": {
-        "less": "少ない",
-        "more": "多い"
       },
       "dashboard_widget": {
         "add_widget": "ウィジェットを追加",
@@ -889,10 +879,6 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "rte_ul": "Lista com marcadores",
         "rte_underline": "Sublinhado",
         "rte_unlink": "Remover link"
-      },
-      "calendar_heatmap": {
-        "less": "Menos",
-        "more": "Mais"
       },
       "dashboard_widget": {
         "add_widget": "Adicionar widget",
