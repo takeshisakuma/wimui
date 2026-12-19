@@ -85,3 +85,42 @@ test.describe("Dialog: Escape closes only the topmost layer", () => {
     });
   }
 });
+
+/**
+ * 実物のブラウザーで見る 2 つ。ほかの部品は `_internal/escapeStack.consumers.test.tsx`。
+ */
+// 右クリックで開くと、フォーカスは面に入らない。外側の Dialog は `defaultPrevented` の Escape では
+// 閉じないので、閉じた Escape が処理済みの印を持ち、そのあとの Escape は持たないことを window で読む
+test("ContextMenu: the Escape that closes it is marked as handled, and the next one is not", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __handled: boolean[] };
+    w.__handled = [];
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") w.__handled.push(e.defaultPrevented);
+    });
+  });
+  await page.goto("/iframe.html?id=components-overlays-contextmenu--basic&viewMode=story&globals=locale:en");
+  await page.waitForLoadState("networkidle");
+  await page.getByTestId("context-menu-trigger").first().click({ button: "right" });
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  expect(await page.evaluate(() => (window as unknown as { __handled: boolean[] }).__handled)).toEqual([true, false]);
+});
+
+// ScheduleView は、FullCalendar が引き金に付ける属性で「+N more」が開いているかを知る。FullCalendar が
+// 属性を変えると黙って効かなくなるので、実物の属性を固定する（重なりとしての動きは単体テスト）
+test("ScheduleView: FullCalendar marks the open +N more trigger with aria-haspopup and aria-expanded", async ({ page }) => {
+  // 月表示のマスは幅に合わせて低くなる。狭くしないと全部の予定が収まり、「+N more」が出ない
+  await page.setViewportSize({ width: 600, height: 900 });
+  await page.goto("/iframe.html?id=components-visualization-scheduleview--month-view&viewMode=story&globals=locale:en");
+  await page.waitForLoadState("networkidle");
+  const open = page.locator('.wim-schedule-view [aria-haspopup="dialog"][aria-expanded="true"]');
+  await page.locator('.wim-schedule-view [aria-haspopup="dialog"]').first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(open).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(open).toHaveCount(0);
+});

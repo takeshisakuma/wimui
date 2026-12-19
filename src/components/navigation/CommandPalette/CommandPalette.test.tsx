@@ -38,7 +38,7 @@ describe("CommandPalette", () => {
     expect(screen.getByPlaceholderText("Search commands...")).toBeInTheDocument();
     expect(screen.getByText("Item 1")).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "Escape" });
 
     await waitFor(() => {
       expect(screen.queryByPlaceholderText("Search commands...")).not.toBeInTheDocument();
@@ -60,7 +60,7 @@ describe("CommandPalette", () => {
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(screen.getByPlaceholderText("Search commands...")).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "Escape" });
 
     fireEvent.keyDown(window, { key: "k", metaKey: true });
     expect(screen.getByPlaceholderText("Search commands...")).toBeInTheDocument();
@@ -87,7 +87,7 @@ describe("CommandPalette", () => {
     );
     expect(screen.getByPlaceholderText("Search commands...")).toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "Escape" });
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 

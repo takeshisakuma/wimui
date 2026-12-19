@@ -16,6 +16,7 @@ import { Transition } from "../../layout/Transition/Transition";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import localStyles from "./menubar.module.scss";
 
@@ -119,19 +120,14 @@ const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
           setOpenMenuId(null);
         }
       };
-      const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          setOpenMenuId(null);
-          if (openMenuId) focusTrigger(openMenuId);
-        }
-      };
       document.addEventListener("mousedown", handlePointerDown);
-      document.addEventListener("keydown", handleEscape);
-      return () => {
-        document.removeEventListener("mousedown", handlePointerDown);
-        document.removeEventListener("keydown", handleEscape);
-      };
-    }, [openMenuId, focusTrigger]);
+      return () => document.removeEventListener("mousedown", handlePointerDown);
+    }, [openMenuId]);
+
+    useEscapeLayer(openMenuId !== null, () => {
+      setOpenMenuId(null);
+      if (openMenuId) focusTrigger(openMenuId);
+    });
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(event);

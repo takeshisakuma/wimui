@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { useMergedRef } from "@/hooks/useMergedRef";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import { ComponentSizeBasic } from "../../../types/tokens";
 import styles from "./hamburger-menu.module.scss";
 
@@ -67,18 +68,12 @@ export const HamburgerMenu = React.forwardRef<
     };
 
     // 開いているあいだは、Escape で閉じる（T305。Dropdown・Menubar と同じ形）。開く面は利用者が置くので、
-    // フォーカスがその中にあっても届くように document で聞く。面が消えるとフォーカスの置き場が無くなる
-    // ので、閉じる前に開閉のボタンへ戻す。中の Dialog などが先に Escape を処理したときは何もしない。
-    useEffect(() => {
-      if (!open || !onOpenChange) return;
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key !== "Escape" || event.defaultPrevented) return;
-        buttonRef.current?.focus({ preventScroll: true });
-        onOpenChange(false);
-      };
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [open, onOpenChange]);
+    // フォーカスがその中にあっても届くように、Escape で閉じる層の重なりに積む（自分より後に開いた Dialog
+    // などが先に受ける）。面が消えるとフォーカスの置き場が無くなるので、閉じる前に開閉のボタンへ戻す。
+    useEscapeLayer(open && !!onOpenChange, () => {
+      buttonRef.current?.focus({ preventScroll: true });
+      onOpenChange?.(false);
+    });
 
     return (
       <Comp

@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ScheduleView } from "./ScheduleView";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 
 vi.mock("react-i18next", async () => ({
   // useWimTranslation（内蔵 i18next フォールバック）が参照する API
@@ -10,16 +11,77 @@ vi.mock("react-i18next", async () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock("@fullcalendar/react", () => ({
-  default: () => <div data-testid="fullcalendar" />,
-}));
+// 「+N more」は FullCalendar と同じ形にする: 引き金の属性で開閉を示し、Escape は document で自分で拾う
+vi.mock("@fullcalendar/react", async () => {
+  const { useEffect, useState } = await import("react");
+  const MoreLink = () => {
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+      if (!open) return;
+      const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }, [open]);
+    return (
+      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
+        more
+      </button>
+    );
+  };
+  const FullCalendar = () => {
+    const [month, setMonth] = useState(true);
+    return (
+      <div data-testid="fullcalendar">
+        {month && <MoreLink />}
+        <button type="button" onClick={() => setMonth(false)}>
+          week
+        </button>
+      </div>
+    );
+  };
+  return { default: FullCalendar };
+});
 
 vi.mock("@fullcalendar/react/timegrid", () => ({ default: {} }));
 vi.mock("@fullcalendar/react/daygrid", () => ({ default: {} }));
 vi.mock("@fullcalendar/react/interaction", () => ({ default: {} }));
 vi.mock("@fullcalendar/react/themes/classic", () => ({ default: {} }));
 
+const Outer = ({ onClose }: { onClose: () => void }) => {
+  useEscapeLayer(true, onClose);
+  return <ScheduleView />;
+};
+
+// 重なりに積まれたかは DOM に出ない。MutationObserver と状態の反映を待つ
+const settle = () => waitFor(() => new Promise((resolve) => setTimeout(resolve, 0)));
+
 describe("ScheduleView", () => {
+  it("closes only the +N more list on Escape when it is inside a Dialog", async () => {
+    const onClose = vi.fn();
+    render(<Outer onClose={onClose} />);
+    const more = screen.getByRole("button", { name: "more" });
+    fireEvent.click(more);
+    await settle();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onClose).not.toHaveBeenCalled();
+    expect(more).toHaveAttribute("aria-expanded", "false");
+
+    await settle();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not keep swallowing Escape when the view changes while the +N more list is open", async () => {
+    const onClose = vi.fn();
+    render(<Outer onClose={onClose} />);
+    fireEvent.click(screen.getByRole("button", { name: "more" }));
+    await settle();
+    fireEvent.click(screen.getByRole("button", { name: "week" }));
+    await settle();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it("renders a region with the correct aria-label", () => {
     render(<ScheduleView aria-label="Team calendar" />);
     expect(screen.getByRole("region", { name: "Team calendar" })).toBeInTheDocument();

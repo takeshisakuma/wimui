@@ -152,7 +152,11 @@ const EditableValue = ({
       onBlur={handleBlur}
       onKeyDown={(e) => {
         if (e.key === "Enter") handleBlur();
-        if (e.key === "Escape") setEditing(false);
+        if (e.key === "Escape") {
+          // 止めないと、外側の Dialog まで同じ Escape で閉じる
+          e.preventDefault();
+          setEditing(false);
+        }
       }}
     />
   );

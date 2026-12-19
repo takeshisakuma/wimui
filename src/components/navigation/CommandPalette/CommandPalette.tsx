@@ -15,6 +15,7 @@ import { Transition } from "../../layout/Transition/Transition";
 import { Icon } from "../../media/Icon/Icon";
 import { FocusTrap } from "../../overlay/FocusTrap/FocusTrap";
 import { BaseListItem } from "../../_internal/BaseListItem";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import styles from "./command-palette.module.scss";
 import { SearchIcon } from "@/icon";
 
@@ -111,14 +112,14 @@ export const CommandPalette = ({
         setIsKeyboardNavigating(true);
         handleOpenChange(!open);
       }
-      if (e.key === "Escape" && open) {
-        handleOpenChange(false);
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, handleOpenChange]);
+
+  // 重なった面のうち、一番上だけが Escape を受ける
+  useEscapeLayer(open, () => handleOpenChange(false));
 
   const contextValue = React.useMemo(
     () => ({

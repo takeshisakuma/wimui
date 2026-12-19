@@ -23,6 +23,7 @@ import {
 import { Transition } from "../../layout/Transition/Transition";
 import { BaseListItem } from "../../_internal/BaseListItem";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./context-menu.module.scss";
 
@@ -87,7 +88,10 @@ const ContextMenuInner = ({
     whileElementsMounted: autoUpdate,
   });
 
-  const dismiss = useDismiss(context);
+  // Escape は重なりで受ける。右クリックで開くとフォーカスは面に入らず、useDismiss の document のリスナーは
+  // 先に開いていた Dialog の後に呼ばれるので、外側まで閉じる
+  const dismiss = useDismiss(context, { escapeKey: false });
+  useEscapeLayer(isOpen, () => setIsOpen(false));
   const role = useRole(context, { role: "menu" });
   const listNavigation = useListNavigation(context, {
     listRef: elementsRef,
@@ -220,7 +224,6 @@ const ContextMenuInner = ({
                     handleTypeahead(e);
                     return;
                   }
-                  if (e.key === "Escape") handleClose();
                   // ガードを置かないので、Tab をそのまま通すとフォーカスが body の末尾（Portal の外）へ抜ける。
                   if (e.key === "Tab") {
                     e.preventDefault();
