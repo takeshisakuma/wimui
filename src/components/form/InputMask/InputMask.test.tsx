@@ -17,6 +17,32 @@ describe("InputMask", () => {
     expect(input).toHaveValue("12-34");
   });
 
+  it("passes a real event with the masked value to onChange", () => {
+    const seen: unknown[] = [];
+    render(
+      <InputMask
+        mask="999-999"
+        name="zip"
+        id="zip-id"
+        onChange={(e) => {
+          e.preventDefault();
+          seen.push([e.target.name, e.target.id, e.target.value]);
+        }}
+      />,
+    );
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "1234" } });
+    expect(seen).toEqual([["zip", "zip-id", "123-4"]]);
+    expect(input).toHaveValue("123-4");
+  });
+
+  it("keeps the parent's value when the parent ignores the change", () => {
+    render(<InputMask mask="999-999" value="123-" onChange={() => {}} />);
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "1234" } });
+    expect(input).toHaveValue("123-");
+  });
+
   it("filters invalid char", () => {
     render(<InputMask mask="99" />);
     const input = screen.getByRole("textbox");
