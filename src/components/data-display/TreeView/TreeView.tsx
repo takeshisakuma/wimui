@@ -61,6 +61,9 @@ export type TreeViewNode = {
 type FlatNode = TreeViewNode & {
   depth: number;
   hasChildren: boolean;
+  /** 同じ階層で見えている項目の数と、その中での位置（1 始まり）。`aria-setsize` / `aria-posinset` に使う。 */
+  setSize: number;
+  posInSet: number;
 };
 
 /** データ駆動モードのデフォルトアイテム高さ（px） */
@@ -87,35 +90,28 @@ function flattenVisible(
   depth = 0,
 ): FlatNode[] {
   const result: FlatNode[] = [];
+  // 検索で隠れる項目は、数にも位置にも入れない
+  const siblings = searchQuery ? nodes.filter((node) => hasMatchingChild([node], searchQuery)) : nodes;
 
-  for (const node of nodes) {
-    const labelText = getLabelText(node.label);
-    const matchesSelf =
-      !searchQuery ||
-      labelText.toLowerCase().includes(searchQuery.toLowerCase());
-    const hasMatchingDescendant =
-      searchQuery && node.children
-        ? hasMatchingChild(node.children, searchQuery)
-        : false;
-
-    if (searchQuery && !matchesSelf && !hasMatchingDescendant) continue;
-
+  siblings.forEach((node, index) => {
     result.push({
       ...node,
       depth,
       hasChildren: !!(node.children && node.children.length > 0),
+      setSize: siblings.length,
+      posInSet: index + 1,
     });
 
     const isExpanded =
       expandedValues.includes(node.value) ||
-      (!!searchQuery && hasMatchingDescendant);
+      (!!searchQuery && !!node.children && hasMatchingChild(node.children, searchQuery));
 
     if (node.children && node.children.length > 0 && isExpanded) {
       result.push(
         ...flattenVisible(node.children, expandedValues, searchQuery, depth + 1),
       );
     }
-  }
+  });
 
   return result;
 }
@@ -574,8 +570,8 @@ const TreeView = ({
           aria-expanded={node.hasChildren ? isExpanded : undefined}
           aria-selected={isSelected}
           aria-disabled={node.disabled}
-          aria-setsize={flatNodes.length}
-          aria-posinset={index + 1}
+          aria-setsize={node.setSize}
+          aria-posinset={node.posInSet}
           aria-level={node.depth + 1}
           data-value={node.value}
           tabIndex={isFocused ? 0 : -1}
@@ -672,7 +668,6 @@ const TreeView = ({
       indeterminateValues,
       expandedValues,
       focusedValue,
-      flatNodes.length,
       multiSelect,
       checkable,
       select,
