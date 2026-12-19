@@ -56,6 +56,41 @@ describe("Combobox", () => {
     expect(fireEvent.mouseDown(screen.getByText("Cherry"))).toBe(false);
   });
 
+  it("reports every text change through onInputChange, including values not in the options", () => {
+    const onInputChange = vi.fn();
+    const onChange = vi.fn();
+    const { container } = render(
+      <form>
+        <Combobox options={options} defaultValue="Start" onChange={onChange} onInputChange={onInputChange} />
+      </form>,
+    );
+    const input = screen.getByRole("combobox");
+    expect(onInputChange).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: "Durian" } });
+    expect(onInputChange).toHaveBeenLastCalledWith("Durian");
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: "Che" } });
+    fireEvent.click(screen.getByText("Cherry"));
+    expect(onInputChange).toHaveBeenLastCalledWith("Cherry");
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    // 同じ候補を選び直しても、文字は変わっていないので呼ばない
+    const calls = onInputChange.mock.calls.length;
+    fireEvent.focus(input);
+    fireEvent.click(screen.getByText("Cherry"));
+    expect(onInputChange).toHaveBeenCalledTimes(calls);
+    expect(onChange).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByRole("button", { name: /clear/i }));
+    expect(onInputChange).toHaveBeenLastCalledWith("");
+
+    fireEvent.reset(container.querySelector("form")!);
+    expect(onInputChange).toHaveBeenLastCalledWith("Start");
+    expect(input).toHaveValue("Start");
+  });
+
   it("selects option without onChange handler", () => {
     render(<Combobox options={options} />);
     const input = screen.getByRole("combobox");

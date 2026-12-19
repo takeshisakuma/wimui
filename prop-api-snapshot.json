@@ -2773,6 +2773,10 @@
       "required": false,
       "type": "(option: ComboboxOption) => void"
     },
+    "Combobox.onInputChange": {
+      "required": false,
+      "type": "(text: string) => void"
+    },
     "Combobox.options": {
       "required": true,
       "type": "ComboboxOption[]",
@@ -11670,7 +11674,7 @@
     },
     "ThreadList.labels": {
       "required": false,
-      "type": "{ /** Label of the new-conversation button */ newThread?: string; /** Text shown when there are no threads */ empty?: string; /** Accessible label for each delete button */ delete?: string; /** Accessible label for the list */ listAriaLabel?: string; }",
+      "type": "{ /** Label of the new-conversation button */ newThread?: string; /** Text shown when there are no threads */ empty?: string; /** Accessible label for every delete button. By default each button names its thread (\"Delete {title}\"). */ delete?: string; /** Accessible label for the list */ listAriaLabel?: string; }",
       "shape": {
         "delete": {
           "required": false,

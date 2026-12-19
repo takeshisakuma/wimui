@@ -1129,6 +1129,7 @@ so the unit does not have to be repeated in the label.
 - **Combobox** — Select with search (aka Autocomplete, Auto Complete, Suggest)
     - `options: ComboboxOption[]` = [] — List of suggestion options
     - `onChange: (option: ComboboxOption) => void` — Callback when an option is selected
+    - `onInputChange: (text: string) => void` — Callback with the text in the input whenever it changes: typing, selecting an option, clearing, or a form reset. Use it to receive values that are not in the options
     - `placeholder: string` — Placeholder for the input
     - `label: React.ReactNode` — Field label
     - `error: string` — Error message

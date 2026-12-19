@@ -115,6 +115,7 @@
     "combobox_prop_layout": "ラベルとフィールドのレイアウト方向",
     "combobox_prop_name": "囲んでいる `<form>` を送信するときの名前。入力欄の文字が送られる。",
     "combobox_prop_onChange": "選択肢が選択された時のコールバック",
+    "combobox_prop_onInputChange": "入力欄の文字が変わるたびに、その文字を渡すコールバック。入力・選択肢の選択・クリア・フォームのリセットで呼ばれる。選択肢に無い値を受け取るときに使う",
     "combobox_prop_options": "サジェストの選択肢のリスト",
     "combobox_prop_placeholder": "入力欄のプレースホルダー",
     "combobox_prop_required": "必須表示にするかどうか",
