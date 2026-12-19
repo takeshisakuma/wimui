@@ -464,6 +464,7 @@
     "prove:breakpoints": "node scripts/prove-breakpoints.mjs",
     "prove:radius-tokens": "node scripts/prove-radius-tokens.mjs",
     "prove:preset-accents": "node scripts/prove-preset-accents.mjs",
+    "prove:key-echo": "node scripts/prove-key-echo.mjs",
     "prove:opacity-forwards": "node scripts/prove-opacity-forwards.mjs",
     "prove:vrt-update-scope": "node scripts/prove-vrt-update-scope.mjs",
     "prove:prop-api": "node scripts/prove-prop-api.mjs",

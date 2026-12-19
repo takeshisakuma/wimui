@@ -3,12 +3,14 @@
 // 1. duplicate    — 同一オブジェクト内のキー重複（JSON.parse では後勝ちで静かに握り潰される）→ エラー
 // 2. pt-pt        — pt ロケールへの欧州ポルトガル語（PT-PT）語彙の混入（docs/rules/i18n.md の禁止表）→ エラー
 // 3. identical    — ja / pt の値が en と完全一致する複数語の文（翻訳漏れの疑い）→ 警告
-// 4. placeholder  — placeholder 値が指示形（docs/rules/implementation.md: 実際の入力例にすべき）→ 警告
+// 4. key-echo     — 訳の代わりにキーの名前が入っている（「Bp Access Desc」。T458）→ エラー
+// 5. placeholder  — placeholder 値が指示形（docs/rules/implementation.md: 実際の入力例にすべき）→ 警告
 //
 // 使い方: node scripts/check-i18n-quality.js
-// 終了コード: duplicate / pt-pt が1件でもあれば 1、identical / placeholder のみなら 0（警告表示）
+// 終了コード: duplicate / pt-pt / key-echo が1件でもあれば 1、identical / placeholder のみなら 0（警告表示）
 import fs from 'fs';
 import path from 'path';
+import { findKeyEcho } from './lib/key-echo.js';
 
 const localesDir = 'public/locales';
 const langs = ['en', 'ja', 'pt'];
@@ -208,6 +210,29 @@ for (const lang of ['ja', 'pt']) {
       if (IDENTICAL_ALLOWLIST.has(key)) continue;
       console.log(`[WARN] ${lang}/${file} > ${key}: en と完全一致（翻訳漏れの疑い）`);
       identicalWarnings++;
+    }
+  }
+}
+
+// 3b. キーの名前がそのまま入っている値（T458）。形の説明は lib/key-echo.js
+// 正しい訳が、たまたまキーと同じ綴りになるもの。足すときは、訳として読めることを確かめる
+const KEY_ECHO_ALLOWLIST = new Set([
+  'pt:doc.descriptionlist_layout_horizontal', // "Layout horizontal"（ポルトガル語の語順）
+  'pt:doc.descriptionlist_layout_vertical', // "Layout vertical"
+]);
+
+let keyEchoErrors = 0;
+for (const lang of langs) {
+  const enDir = path.join(localesDir, 'en');
+  for (const file of fs.readdirSync(enDir).filter((f) => f.endsWith('.json'))) {
+    const target = path.join(localesDir, lang, file);
+    if (!fs.existsSync(target)) continue;
+    const en = flatten(JSON.parse(fs.readFileSync(path.join(enDir, file), 'utf8')));
+    const tr = flatten(JSON.parse(fs.readFileSync(target, 'utf8')));
+    for (const [key, value] of Object.entries(tr)) {
+      if (KEY_ECHO_ALLOWLIST.has(`${lang}:${key}`) || !findKeyEcho(key, value, en[key])) continue;
+      console.log(`[FAIL] ${lang}/${file} > ${key}: キーの名前がそのまま入っています: "${value}"（en: "${en[key]}"）`);
+      keyEchoErrors++;
     }
   }
 }
@@ -428,8 +453,8 @@ let boldErrors = 0;
 }
 
 console.log('');
-console.log(`重複キー: ${duplicateErrors} ファイル / PT-PT 語彙: ${ptPtErrors} 件 / 生の \`**\`: ${boldErrors} 件 / en 完全一致（警告）: ${identicalWarnings} 件 / 指示形 placeholder（警告）: ${placeholderWarnings} 件 / stories 配線（警告）: ${wiringWarnings} 件 / TSX ハードコード（警告）: ${hardcodedWarnings} 件`);
+console.log(`重複キー: ${duplicateErrors} ファイル / PT-PT 語彙: ${ptPtErrors} 件 / キー名のままの値: ${keyEchoErrors} 件 / 生の \`**\`: ${boldErrors} 件 / en 完全一致（警告）: ${identicalWarnings} 件 / 指示形 placeholder（警告）: ${placeholderWarnings} 件 / stories 配線（警告）: ${wiringWarnings} 件 / TSX ハードコード（警告）: ${hardcodedWarnings} 件`);
 
-if (duplicateErrors > 0 || ptPtErrors > 0 || boldErrors > 0) {
+if (duplicateErrors > 0 || ptPtErrors > 0 || keyEchoErrors > 0 || boldErrors > 0) {
   process.exit(1);
 }
