@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "228.2 kB"
+      "limit": "228.8 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -204,7 +204,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "100.1 kB"
+      "limit": "100.2 kB"
     },
     {
       "name": "wimui/form/rich-text-editor (gzip, Tiptap は peer)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "99.1 kB"
+      "limit": "99.7 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
@@ -279,7 +279,7 @@
       "name": "UMD Bundle (gzip)",
       "path": "dist/wimui.umd.js",
       "gzip": true,
-      "limit": "174.9 kB",
+      "limit": "175.4 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]
@@ -288,7 +288,7 @@
       "name": "styles.css — tokens + components (gzip)",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "82.2 kB",
+      "limit": "82.5 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]

@@ -39,8 +39,11 @@
     "moved": "{{column}} へ移動しました"
   },
   "sortable_list": {
-    "keyboard_instruction": "上下の矢印キーで並べ替え",
-    "moved": "{{position}} 番目に移動しました"
+    "keyboard_instruction": "上下の矢印キーか「移動」ボタンで並べ替え",
+    "moved": "{{position}} 番目に移動しました",
+    "move": "移動",
+    "move_up": "上へ",
+    "move_down": "下へ"
   },
   "data_grid": {
     "radio_column": "行を選択",

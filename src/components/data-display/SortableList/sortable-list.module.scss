@@ -1,4 +1,5 @@
 @use "../../../styles/focus-mixins" as focus;
+@use "../../../styles/pressed-mixins" as pressed;
 
 @layer component {
   .root {
@@ -77,6 +78,87 @@
       cursor: not-allowed;
       background: var(--wim-color-ghost-bg);
       opacity: var(--wim-opacity-disabled);
+    }
+  }
+
+  // 項目の名前を作るための箱。配置には関わらない
+  .content {
+    display: contents;
+  }
+
+  /*
+   * 「移動」ボタン。ポインターの端末では、ホバーかフォーカスで見せる。隠すのは `opacity` で、
+   * Tab の順と読み上げからは外さない（Kanban の移動ボタンと同じ）。場所はいつも空けておく ──
+   * 重ねて出すと、項目の右端に置かれた利用者のボタンを覆って、押せなくする。
+   */
+  .move {
+    display: flex;
+    flex-shrink: 0;
+
+    // 項目の高さを、ボタンの分だけ伸ばさない
+    margin-block: calc(-1 * var(--wim-spacing-2xs));
+    margin-inline-start: auto;
+    opacity: 0;
+    transition: opacity var(--wim-duration-fast) var(--wim-easing-standard);
+
+    .item:hover > &,
+    .item:focus-within > & {
+      opacity: 1;
+    }
+
+    // 不透明度が 1 未満の間は重なりの文脈ができ、開いた一覧が後ろの項目の下に描かれる（T437）
+    &:has([aria-expanded="true"]) {
+      opacity: 1;
+      transition: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      margin-block: calc(-1 * var(--wim-spacing-sm));
+      opacity: 1;
+    }
+  }
+
+  .move .moveTrigger {
+    @media (hover: none) and (pointer: coarse) {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  .moveOption {
+    width: 100%;
+    min-height: var(--wim-height-sm);
+    padding: var(--wim-spacing-2xs) var(--wim-spacing-sm);
+    font: inherit;
+    font-size: var(--wim-font-size-sm);
+    color: var(--wim-color-text-primary);
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-radius: var(--wim-radius-component);
+
+    &:hover:not(:disabled) {
+      background: var(--wim-color-surface-hover);
+    }
+
+    &:active:not(:disabled) {
+      @include pressed.tinted;
+    }
+
+    &:focus-visible {
+      @include focus.forced-colors-outline;
+
+      box-shadow: var(--wim-shadow-focus);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--wim-opacity-disabled);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      min-height: 2.75rem;
     }
   }
 

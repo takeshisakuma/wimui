@@ -6,9 +6,11 @@ import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { Icon } from "../../media/Icon/Icon";
 import { mergeRefs } from "../../_internal/mergeRefs";
 import styles from "./sortable-list.module.scss";
-import { GripVerticalIcon } from "@/icon";
+import { GripVerticalIcon, MoreHorizontalIcon } from "@/icon";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { useAnnounce } from "../../_internal/useAnnounce";
+import { InlineDisclosure } from "../../_internal/InlineDisclosure";
+import { MoveOptions } from "../../_internal/MoveOptions";
 
 // 矢印キーで動かすと、並べ替えた項目へフォーカスが戻る読み上げが走る。重ならないよう待つ（Kanban と同じ値）
 const ANNOUNCE_DELAY_MS = 700;
@@ -22,6 +24,8 @@ interface SortableListContextType {
   onMove: (from: number, to: number) => void;
   onIndexChange: (from: number, to: number) => void;
   instructionId: string;
+  // 各項目の番号。「下へ」を、最後の項目で押せなくするために数える
+  itemIndexes: Map<string, number>;
   disabled?: boolean;
 }
 
@@ -62,6 +66,7 @@ const SortableListRoot = React.forwardRef<HTMLUListElement, SortableListProps>(
     const { t } = useWimTranslation(dataDisplayNs);
     const { announce, region } = useAnnounce();
     const instructionId = useId();
+    const [itemIndexes] = useState<Map<string, number>>(() => new Map());
     // 頼んだ移動。告げるのは、項目の番号が実際にそう変わったときだけ（末尾での下矢印や、
     // 利用者が並べ替えを受け入れなかったときに、動いたと読ませない）
     const requestedMove = useRef<{ from: number; to: number } | null>(null);
@@ -94,6 +99,7 @@ const SortableListRoot = React.forwardRef<HTMLUListElement, SortableListProps>(
           onMove: handleMove,
           onIndexChange: handleIndexChange,
           instructionId,
+          itemIndexes,
           disabled,
         }}
       >
@@ -139,11 +145,21 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
       onMove,
       onIndexChange,
       instructionId,
+      itemIndexes,
       disabled: listDisabled,
     } = useSortableList();
     const itemRef = useRef<HTMLLIElement>(null);
     const generatedId = useId();
     const itemId = props.id ?? generatedId;
+    const contentId = useId();
+    const { t } = useWimTranslation(dataDisplayNs);
+
+    useEffect(() => {
+      itemIndexes.set(generatedId, index);
+      return () => {
+        itemIndexes.delete(generatedId);
+      };
+    }, [itemIndexes, generatedId, index]);
 
     const previousIndex = useRef(index);
     useEffect(() => {
@@ -187,7 +203,8 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (disabled) return;
+      // 中の入力欄やボタンで押した矢印は、その部品のもの。項目自身にフォーカスがあるときだけ動かす
+      if (disabled || e.target !== e.currentTarget) return;
 
       if (e.key === "ArrowUp") {
         e.preventDefault();
@@ -199,6 +216,15 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
     };
 
     const ItemRoot = asChild ? Slot : "li";
+
+    // 項目の名前は、この箱の文字から作る（「移動」ボタンの文字を混ぜない）。`display: contents` なので配置は変わらない
+    const wrapContent = (content: React.ReactNode) => (
+      <span id={contentId} className={styles.content}>
+        {content}
+      </span>
+    );
+    // asChild では、渡された要素が項目そのものになる。包むのはその中身
+    const child = asChild && React.isValidElement<React.PropsWithChildren>(children) ? children : null;
 
     return (
       <ItemRoot
@@ -213,8 +239,8 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
         draggable={!disabled}
         tabIndex={disabled ? -1 : 0}
         role="listitem"
-        // listitem は中身から名前を作らない。自分を指して、中身の文字を名前にする
-        aria-labelledby={props["aria-label"] ? undefined : itemId}
+        // listitem は中身から名前を作らない。中身を指して、その文字を名前にする
+        aria-labelledby={props["aria-label"] ? undefined : contentId}
         {...props}
         id={itemId}
         aria-describedby={
@@ -226,7 +252,33 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
         onDrop={composeEventHandlers(props.onDrop, handleDrop)}
         onKeyDown={composeEventHandlers(props.onKeyDown, handleKeyDown)}
       >
-        <Slottable>{children}</Slottable>
+        <Slottable>
+          {child ? React.cloneElement(child, undefined, wrapContent(child.props.children)) : wrapContent(children)}
+        </Slottable>
+        {/*
+          矢印キーもドラッグも使えない人の入口。スクリーンリーダーがページを読み進める間（ナレーターの
+          スキャンモードなど）は、矢印キーが部品に届かない。ボタンなら、そのまま押せる。
+        */}
+        {!disabled && (
+          <div className={styles.move}>
+            <InlineDisclosure
+              trigger={<Icon component={MoreHorizontalIcon} size="sm" />}
+              label={t("sortable_list.move")}
+              // どの項目のボタンかが、ボタンの一覧でも分かるように、項目の名前を続ける
+              labelSuffixId={props["aria-label"] ? itemId : contentId}
+              triggerClassName={styles.moveTrigger}
+              align="end"
+              closeOnSelect
+            >
+              <MoveOptions
+                index={index}
+                itemIndexes={itemIndexes}
+                onSelect={(to) => onMove(index, to)}
+                className={styles.moveOption}
+              />
+            </InlineDisclosure>
+          </div>
+        )}
       </ItemRoot>
     );
   }
