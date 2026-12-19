@@ -1,5 +1,7 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
+import { getWimFormatLocale, getWimLocale, subscribeWimLocale } from "@/i18n/instance";
+import { toIntlLocale } from "../../_internal/weekStart";
 import styles from "./gantt-chart.module.scss";
 
 export type GanttTask = {
@@ -86,6 +88,7 @@ function getHeaderCells(
   chartStart: Date,
   chartEnd: Date,
   viewMode: GanttViewMode,
+  locale: string,
 ): HeaderCell[] {
   const cells: HeaderCell[] = [];
   if (viewMode === "day") {
@@ -98,18 +101,17 @@ function getHeaderCells(
   } else if (viewMode === "week") {
     const current = getMonday(chartStart);
     const end = startOfDay(chartEnd);
+    const format = new Intl.DateTimeFormat(locale, { month: "numeric", day: "numeric" });
     while (current <= end) {
-      const m = current.getMonth() + 1;
-      const d = current.getDate();
-      cells.push({ label: `${m}/${d}`, date: new Date(current) });
+      cells.push({ label: format.format(current), date: new Date(current) });
       current.setDate(current.getDate() + 7);
     }
   } else {
     const current = new Date(chartStart.getFullYear(), chartStart.getMonth(), 1);
     const end = startOfDay(chartEnd);
+    const format = new Intl.DateTimeFormat(locale, { month: "short", year: "2-digit" });
     while (current <= end) {
-      const label = current.toLocaleString(undefined, { month: "short", year: "2-digit" });
-      cells.push({ label, date: new Date(current) });
+      cells.push({ label: format.format(current), date: new Date(current) });
       current.setMonth(current.getMonth() + 1);
     }
   }
@@ -161,6 +163,12 @@ export const GanttChart = ({
 }: GanttChartProps): React.ReactElement => {
   const mergedLabels = { ...DEFAULT_LABELS, ...labels };
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // 日付はブラウザの言語ではなく WIM UI の表示言語で書く。翻訳の束は読まない（charts に入れると約 9 kB 増える）
+  const requestedLocale = useSyncExternalStore(subscribeWimLocale, getWimFormatLocale, getWimFormatLocale);
+  const locale = toIntlLocale(requestedLocale, getWimLocale());
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale), [locale]);
 
   const colWidth = columnWidth ?? DEFAULT_COLUMN_WIDTHS[viewMode];
 
@@ -185,36 +193,34 @@ export const GanttChart = ({
   }, [endDate, tasks]);
 
   const headerCells = useMemo(
-    () => getHeaderCells(chartStart, chartEnd, viewMode),
-    [chartStart, chartEnd, viewMode],
+    () => getHeaderCells(chartStart, chartEnd, viewMode, locale),
+    [chartStart, chartEnd, viewMode, locale],
   );
 
   const totalWidth = headerCells.length * colWidth;
 
-  const handleTaskKeyDown = useCallback(
-    (e: React.KeyboardEvent, task: GanttTask, index: number) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onTaskClick?.(task);
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        const next = Math.min(index + 1, tasks.length - 1);
-        setFocusedIndex(next);
-        const rows = document.querySelectorAll<HTMLElement>("[data-gantt-bar=\"true\"]");
-        rows[next]?.focus();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        const prev = Math.max(index - 1, 0);
-        setFocusedIndex(prev);
-        const rows = document.querySelectorAll<HTMLElement>("[data-gantt-bar=\"true\"]");
-        rows[prev]?.focus();
-      }
-    },
-    [onTaskClick, tasks.length],
-  );
+  // 棒は自分の表の中から探す（文書全体から探すと、2 つ並べたときに 1 つ目へ飛ぶ）
+  const focusBar = (index: number) => {
+    setFocusedIndex(index);
+    rootRef.current?.querySelectorAll<HTMLElement>("[data-gantt-bar=\"true\"]")[index]?.focus();
+  };
+
+  const handleTaskKeyDown = (e: React.KeyboardEvent, task: GanttTask, index: number) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onTaskClick?.(task);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      focusBar(Math.min(index + 1, tasks.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      focusBar(Math.max(index - 1, 0));
+    }
+  };
 
   return (
     <div
+      ref={rootRef}
       className={classNames("wim-gantt-chart", styles.root, className)}
       role="grid"
       aria-label={mergedLabels.ariaChart}
@@ -269,8 +275,8 @@ export const GanttChart = ({
             {tasks.map((task, index) => {
               const left = getBarLeft(task, chartStart, viewMode, colWidth);
               const width = getBarWidth(task, viewMode, colWidth);
-              const startStr = task.startDate.toLocaleDateString();
-              const endStr = task.endDate.toLocaleDateString();
+              const startStr = dateFormat.format(task.startDate);
+              const endStr = dateFormat.format(task.endDate);
 
               return (
                 <div

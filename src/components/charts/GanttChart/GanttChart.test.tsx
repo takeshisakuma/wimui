@@ -1,7 +1,8 @@
 import React from "react";
 import { readFileSync } from "node:fs";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
+import { act, render, screen, fireEvent, within } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { getWimLocale, setWimLocale } from "@/i18n/instance";
 import { GanttChart } from "./GanttChart";
 import type { GanttTask } from "./GanttChart";
 
@@ -46,7 +47,52 @@ const tasks: GanttTask[] = [
   },
 ];
 
+const initialLocale = getWimLocale();
+
 describe("GanttChart", () => {
+  afterEach(() => {
+    act(() => setWimLocale(initialLocale));
+  });
+
+  it("keeps arrow-key focus inside its own chart when two are on the page", () => {
+    render(
+      <>
+        <GanttChart tasks={tasks} startDate={today} labels={{ ariaChart: "First" }} />
+        <GanttChart tasks={tasks} startDate={today} labels={{ ariaChart: "Second" }} />
+      </>,
+    );
+    const bars = within(screen.getByRole("grid", { name: "Second" })).getAllByRole("gridcell");
+    fireEvent.keyDown(bars[0], { key: "ArrowDown" });
+    expect(bars[1]).toHaveFocus();
+    fireEvent.keyDown(bars[1], { key: "ArrowUp" });
+    expect(bars[0]).toHaveFocus();
+  });
+
+  it("writes dates in the WIM UI locale and follows a change", () => {
+    const range = { startDate: today, endDate: new Date(2026, 1, 28) };
+    const headers = (name: string) =>
+      within(screen.getByRole("grid", { name })).getAllByRole("columnheader").map((cell) => cell.textContent);
+    act(() => setWimLocale("en"));
+    render(
+      <>
+        <GanttChart tasks={tasks} {...range} viewMode="week" labels={{ ariaChart: "Week" }} />
+        <GanttChart tasks={tasks} {...range} viewMode="month" labels={{ ariaChart: "Month" }} />
+      </>,
+    );
+    const firstBar = () => screen.getAllByRole("gridcell")[0];
+    expect(firstBar()).toHaveAttribute("aria-label", "Design: 1/1/2026 - 1/5/2026");
+    expect(headers("Week")[0]).toBe("12/29");
+    expect(headers("Month")[1]).toBe("Feb 26");
+
+    act(() => setWimLocale("pt"));
+    expect(firstBar()).toHaveAttribute("aria-label", "Design: 01/01/2026 - 05/01/2026");
+    expect(headers("Week")[0]).toBe("29/12");
+
+    act(() => setWimLocale("ja"));
+    expect(firstBar()).toHaveAttribute("aria-label", "Design: 2026/1/1 - 2026/1/5");
+    expect(headers("Month")[1]).toBe("26年2月");
+  });
+
   it("renders without crashing", () => {
     render(<GanttChart tasks={tasks} startDate={today} />);
     expect(screen.getByRole("grid")).toBeInTheDocument();
