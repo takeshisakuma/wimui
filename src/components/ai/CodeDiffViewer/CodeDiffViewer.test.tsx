@@ -129,4 +129,20 @@ describe("CodeDiffViewer", () => {
     renderAtWidth(width, <CodeDiffViewer before={before} after={after} />);
     expect(screen.getByLabelText(label)).toHaveAttribute("aria-pressed", "true");
   });
+
+  // 幅を測った時点で `view` を捨て、広い器では必ず split に戻していた
+  it.each([
+    [767, "Unified"],
+    [768, "Unified"],
+    [1200, "Unified"],
+  ])('view="unified" は、器の幅 %spx でも %s の表示のまま', (width, label) => {
+    renderAtWidth(width, <CodeDiffViewer before={before} after={after} view="unified" />);
+    expect(screen.getByLabelText(label)).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("follows the view prop when it changes", () => {
+    const { rerender } = renderAtWidth(1200, <CodeDiffViewer before={before} after={after} view="split" />);
+    rerender(<CodeDiffViewer before={before} after={after} view="unified" />);
+    expect(screen.getByLabelText("Unified")).toHaveAttribute("aria-pressed", "true");
+  });
 });

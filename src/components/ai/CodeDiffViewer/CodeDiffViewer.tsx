@@ -169,10 +169,10 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
     const { t } = useWimTranslation(formNs);
     const [copied, setCopied] = React.useState(false);
 
-    // autoView: driven by ResizeObserver. manualView: set by user click; reset when auto crosses threshold.
-    const [autoView, setAutoView] = React.useState<DiffView>(view);
+    // 器が狭い間は unified、広ければ `view` の値。manualView は利用者がボタンで選んだ値で、境目をまたいだら捨てる。
+    const [isNarrow, setIsNarrow] = React.useState(false);
     const [manualView, setManualView] = React.useState<DiffView | null>(null);
-    const currentView = manualView ?? autoView;
+    const currentView = manualView ?? (isNarrow ? "unified" : view);
 
     const rootRef = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => rootRef.current!, []);
@@ -182,10 +182,9 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
       if (!el) return;
       const observer = new ResizeObserver(([entry]) => {
         const narrow = entry.contentRect.width < BREAKPOINTS.md;
-        setAutoView((prev) => {
-          const next: DiffView = narrow ? "unified" : "split";
-          if (prev !== next) setManualView(null);
-          return next;
+        setIsNarrow((prev) => {
+          if (prev !== narrow) setManualView(null);
+          return narrow;
         });
       });
       observer.observe(el);

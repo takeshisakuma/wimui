@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "./HoverCard";
+import { OverlayBase } from "../../_internal/OverlayBase";
 
 describe("HoverCard", () => {
   beforeEach(() => {
@@ -226,6 +227,49 @@ describe("HoverCard", () => {
     fireEvent.mouseLeave(content);
     act(() => { vi.runAllTimers(); });
     expect(screen.queryByText("Content")).not.toBeInTheDocument();
+  });
+
+  it("closes on Escape when opened by hover", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <HoverCard openDelay={0} onOpenChange={onOpenChange}>
+        <HoverCardTrigger>Trigger</HoverCardTrigger>
+        <HoverCardContent>Content</HoverCardContent>
+      </HoverCard>,
+    );
+    fireEvent.mouseEnter(screen.getByText("Trigger"));
+    act(() => { vi.runAllTimers(); });
+    expect(screen.getByText("Content")).toBeInTheDocument();
+
+    // 対照: ほかのキーでは閉じない
+    fireEvent.keyDown(document.body, { key: "a" });
+    expect(screen.getByText("Content")).toBeInTheDocument();
+
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.queryByText("Content")).not.toBeInTheDocument();
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("closes only the card, not the dialog around it, on the first Escape", () => {
+    const onDialogChange = vi.fn();
+    render(
+      <OverlayBase open onOpenChange={onDialogChange}>
+        <HoverCard openDelay={0}>
+          <HoverCardTrigger>Trigger</HoverCardTrigger>
+          <HoverCardContent>Content</HoverCardContent>
+        </HoverCard>
+      </OverlayBase>,
+    );
+    fireEvent.mouseEnter(screen.getByText("Trigger"));
+    act(() => { vi.runAllTimers(); });
+    expect(screen.getByText("Content")).toBeInTheDocument();
+
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.queryByText("Content")).not.toBeInTheDocument();
+    expect(onDialogChange).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onDialogChange).toHaveBeenCalledWith(false);
   });
 
   it("applies custom className to HoverCard", () => {
