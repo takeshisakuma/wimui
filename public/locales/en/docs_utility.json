@@ -52,7 +52,7 @@
     "errorboundary_scenario_1": "Wrapping dynamic charts or third-party widgets that might throw unexpected errors.",
     "errorboundary_scenario_2": "Protecting the main dashboard view from failures in auxiliary data providers.",
     "errorboundary_title": "Boundary element to catch runtime errors and show fallback UI",
-    "fielderror_a11y_desc": "The message is role=\"alert\" with an explicit aria-live=\"polite\". role=\"alert\" implies assertive on its own, and the explicit polite deliberately overrides that: a validation message should be read when the user reaches a pause, not cut off whatever the screen reader is in the middle of saying while they are still typing. Because the element exists before the text does, the message is announced as a change of contents, which is what a live region is for.",
+    "fielderror_a11y_desc": "The message is role=\"alert\" with an explicit aria-live=\"polite\". role=\"alert\" implies assertive on its own, and the explicit polite deliberately overrides that: a validation message should be read when the user reaches a pause, not cut off whatever the screen reader is in the middle of saying while they are still typing. Form components add this element together with the message and remove it when the error is cleared. They also reference it from the field with aria-describedby, so the message is read again when the field receives focus.",
     "fielderror_anatomy_content": "The error message string that explains the validation failure to the user.",
     "fielderror_anatomy_content_label": "Error Message",
     "fielderror_anatomy_root": "The typographic container that often includes an icon and uses a thematic 'error' color to draw attention.",

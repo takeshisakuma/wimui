@@ -178,7 +178,7 @@
     "otpinput_choice_self_when": "Quando verificar a identidade com uma senha de utilização única (SMS, e-mail ou aplicação de autenticação).",
     "otpinput_content_auto": "Para aumentar a conveniência em dispositivos móveis, suporta a conclusão automática a partir de SMS (autocomplete=\"one-time-code\").",
     "otpinput_design_intent": "O OtpInput é um componente especializado para introduzir códigos de autenticação curtos (geralmente de 4 a 6 dígitos) utilizados na autenticação de dois fatores, etc. Ao fornecer campos categorizados para cada carácter, clarifica a posição de entrada atual e reduz os erros de entrada ao funcionar como um guia visual.",
-    "otpinput_keyboard_desc": "Cada campo de dígito é focável individualmente. O Tab move entre os campos. Após introduzir um dígito, o foco avança automaticamente para o campo seguinte. Backspace limpa o campo atual e move o foco para trás.",
+    "otpinput_keyboard_desc": "Cada campo de dígito é focável individualmente. Tab e as setas para a esquerda e para a direita movem entre os campos. Após digitar um dígito, o foco avança automaticamente para o campo seguinte. Backspace limpa o campo atual; em um campo vazio, limpa o anterior e move o foco para ele.",
     "otpinput_length_change": "Alterar o Comprimento dos Dígitos",
     "otpinput_length_change_desc": "Altere o número de campos de entrada com a propriedade length.",
     "otpinput_long_desc": "Campos de entrada divididos para introduzir senhas de uso único (OTP) ou códigos PIN.",

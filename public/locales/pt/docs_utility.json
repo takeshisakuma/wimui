@@ -54,7 +54,7 @@
     "errorboundary_scenario_1": "Envolvendo gráficos dinâmicos ou widgets de terceiros que podem lançar erros inesperados.",
     "errorboundary_scenario_2": "Protegendo a visualização principal do dashboard contra falhas de provedores de dados auxiliares.",
     "errorboundary_title": "Elemento de fronteira para capturar erros em tempo de execução e mostrar interface de fallback",
-    "fielderror_a11y_desc": "A mensagem é role=\"alert\" com um aria-live=\"polite\" explícito. role=\"alert\" por si só implica assertive, e o polite explícito sobrepõe isso deliberadamente: uma mensagem de validação deve ser lida quando a pessoa chega a uma pausa, e não interromper o que o leitor de tela está dizendo enquanto ela ainda digita. Como o elemento existe antes do texto, a mensagem é anunciada como uma mudança de conteúdo, que é para o que serve uma região viva.",
+    "fielderror_a11y_desc": "A mensagem é role=\"alert\" com um aria-live=\"polite\" explícito. role=\"alert\" por si só implica assertive, e o polite explícito sobrepõe isso deliberadamente: uma mensagem de validação deve ser lida quando a pessoa chega a uma pausa, e não interromper o que o leitor de tela está dizendo enquanto ela ainda digita. Os componentes de formulário adicionam este elemento junto com a mensagem e o removem quando o erro some. Eles também o referenciam no campo com aria-describedby, então a mensagem é lida novamente quando o campo recebe foco.",
     "fielderror_anatomy_content": "A string da mensagem de erro que explica a falha de validação para o usuário.",
     "fielderror_anatomy_content_label": "Mensagem de Erro",
     "fielderror_anatomy_root": "O contêiner tipográfico que frequentemente inclui um ícone e usa uma cor de 'erro' temática para chamar a atenção.",
