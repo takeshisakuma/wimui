@@ -84,15 +84,9 @@ export const InputMask = ({
     if (!isControlled) {
       setInternalValue(maskedValue);
     }
-    if (onChange) {
-      // イベントを模倣して値を渡す
-      const dummyEvent = {
-        ...e,
-        target: { ...e.target, value: maskedValue },
-        currentTarget: { ...e.currentTarget, value: maskedValue },
-      } as React.ChangeEvent<HTMLInputElement>;
-      onChange(dummyEvent);
-    }
+    // イベントを写して作り直すと name / id / preventDefault が落ちる。要素の値を整えて、元のイベントを渡す
+    if (e.target.value !== maskedValue) e.target.value = maskedValue;
+    onChange?.(e);
   };
 
   return (

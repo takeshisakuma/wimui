@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Label } from "../../typography/Label/Label";
 import { CreditCardInput } from "./CreditCardInput";
 
 vi.mock("react-i18next", async () => ({
@@ -28,6 +29,11 @@ describe("CreditCardInput", () => {
   it.each([
     ["4111111111111111", "visa"],
     ["5111111111111111", "mastercard"],
+    ["2221000000000009", "mastercard"],
+    ["2300000000000000", "mastercard"],
+    ["2720990000000000", "mastercard"],
+    ["2220000000000000", "generic"],
+    ["2721000000000000", "generic"],
     ["341111111111111", "amex"],
     ["371111111111111", "amex"],
     ["6011111111111111", "discover"],
@@ -81,6 +87,69 @@ describe("CreditCardInput", () => {
     await user.type(screen.getByRole("textbox"), "41111");
     const lastEvent = onChange.mock.calls.at(-1)?.[0];
     expect(lastEvent.target.value).toBe("4111 1");
+  });
+
+  it("shows the brand name and announces it only when it changes", async () => {
+    const user = userEvent.setup();
+    render(<CreditCardInput />);
+    const input = screen.getByRole("textbox");
+    const status = screen.getByRole("status");
+    expect(screen.queryByTestId("input-suffix")).not.toBeInTheDocument();
+    expect(status).toBeEmptyDOMElement();
+
+    await user.type(input, "4");
+    expect(screen.getByTestId("input-suffix")).toHaveTextContent("Visa");
+    expect(input).toHaveAccessibleDescription("Visa");
+    expect(status).toHaveTextContent("Visa");
+
+    await user.clear(input);
+    expect(screen.queryByTestId("input-suffix")).not.toBeInTheDocument();
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  it("empties the status region after the announcement, so a wrapping label does not name the field twice", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Label label="Card">
+          <CreditCardInput />
+        </Label>,
+      );
+      const input = screen.getByRole("textbox");
+      fireEvent.change(input, { target: { value: "4" } });
+      expect(screen.getByRole("status")).toHaveTextContent("Visa");
+      act(() => vi.advanceTimersByTime(5000));
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+      expect(screen.getByTestId("input-suffix")).toHaveTextContent("Visa");
+      expect(input).toHaveAccessibleName("Card Visa");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not announce the brand of the initial value", () => {
+    render(<CreditCardInput defaultValue="4111111111111111" />);
+    expect(screen.getByTestId("input-suffix")).toHaveTextContent("Visa");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("passes a real event to onChange and keeps className", async () => {
+    const user = userEvent.setup();
+    const seen: unknown[] = [];
+    const { container } = render(
+      <CreditCardInput
+        name="card"
+        id="card-id"
+        className="mine"
+        onChange={(e) => {
+          e.preventDefault();
+          seen.push([e.target.name, e.target.id, e.target.value]);
+        }}
+      />,
+    );
+    await user.type(screen.getByRole("textbox"), "41111");
+    expect(seen.at(-1)).toEqual(["card", "card-id", "4111 1"]);
+    expect(container.querySelector(".wim-credit-card-input")).toHaveClass("mine");
   });
 
   it("formats the controlled value and keeps it under parent control", async () => {
