@@ -2,8 +2,8 @@
 
 > この文書は `DESIGN.md` から切り出したもの（T252・2026-09-20）。
 > 色を足す・`intent` を足す・コントラストを直すときに読む。値の正本は
-> `tokens/*.json` と `scripts/intents.json` で、`src/tokens/generated/` と
-> `src/styles/_intents.scss` はそこから生成される。ここは**なぜその値なのか**の側。
+> `tokens/*.json` と `tokens/intents.json` で、`src/tokens/generated/` と
+> `_intents.scss`（同じディレクトリ）はそこから生成される。ここは**なぜその値なのか**の側。
 >
 > 機械側の担当: `check:contrast` / `check:contrast:scss` / `check:contrast:scene` /
 > `check:intents` / `check:intents:scss` / `check:subtle-tokens` / `check:color-values` /

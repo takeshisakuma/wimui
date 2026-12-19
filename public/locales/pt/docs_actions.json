@@ -213,7 +213,7 @@
     "floatbutton_fixed_pos_desc": "Exemplo de exibição fixa no canto inferior direito usando position: fixed.",
     "floatbutton_group": "Grupo de Botões Flutuantes",
     "floatbutton_group_desc": "Organize várias ações relacionadas em um único contêiner flutuante.",
-    "floatbutton_keyboard_desc": "Tab foca o botão flutuante. Enter ou Espaço o ativa. Quando um grupo está aberto, Tab move o foco por cada botão do grupo. Escape recolhe o grupo.",
+    "floatbutton_keyboard_desc": "Tab foca o botão flutuante. Enter ou Espaço o ativa.",
     "floatbutton_long_desc": "Informações detalhadas e instruções de uso para o componente Botão Flutuante.",
     "floatbutton_menu": "Menu de Ação",
     "floatbutton_menu_desc": "Expande os botões filhos quando clicados ou pairados, economizando espaço na tela enquanto oferece várias escolhas.",

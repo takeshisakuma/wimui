@@ -285,7 +285,7 @@
     "button_keyboard_desc": "Tab focuses the button. Space or Enter activates it. Disabled buttons are not reachable by keyboard.",
     "buttongroup_keyboard_desc": "Tab focuses the button group container. Each button within the group is individually focusable.",
     "copybutton_keyboard_desc": "Tab focuses the button. Enter or Space copies the target content to the clipboard.",
-    "floatbutton_keyboard_desc": "Tab focuses the float button. Enter or Space activates it. When a group is open, Tab moves focus through each button in the group. Escape collapses the group.",
+    "floatbutton_keyboard_desc": "Tab focuses the float button. Enter or Space activates it.",
     "hamburgermenu_keyboard_desc": "Tab focuses the hamburger button. Enter or Space toggles the menu open or closed. When onOpenChange is supplied, Escape closes an open menu from anywhere on the page and returns focus to the button.",
     "icon_keyboard_desc": "This component does not require specific keyboard interaction. Decorative icons should have aria-hidden=\"true\". Meaningful icons should have an accessible label.",
     "iconbutton_keyboard_desc": "Tab focuses the button. Enter or Space activates it. Disabled buttons are not reachable by keyboard.",
