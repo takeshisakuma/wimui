@@ -656,6 +656,43 @@
         "T423"
       ],
       "note": "type=radio（T423 の作業中に見つけて #1310 で修正）で選択状態と表の中の位置が読まれる。行の名前（N 行目を選択）が読まれるかは未確認"
+    },
+    {
+      "component": "SortableList",
+      "date": "2026-12-19",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "T457",
+        "#1408",
+        "#1418"
+      ],
+      "note": "並べ替えると新しい位置が読まれる。スキャンモードを切れば、上下の矢印キーで続けて動く。スキャンモードのままでは矢印キーが届かなかったので「移動」ボタンを足し（#1418）、どの項目のボタンか・移動の結果・続けて開けることを、公開ページで確かめた"
+    },
+    {
+      "component": "PasswordStrength",
+      "date": "2026-12-19",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "T457",
+        "#1412"
+      ],
+      "note": "入力が止まると強度が読まれる（英語の表示で確認）"
+    },
+    {
+      "component": "CreditCardInput",
+      "date": "2026-12-19",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "T457",
+        "#1414"
+      ],
+      "note": "「4111」と打つと「Visa」と読まれる"
     }
   ]
 }
