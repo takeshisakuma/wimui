@@ -1,0 +1,333 @@
+{
+  "components": {
+    "components-typography-icons-title": {
+      "id": "components-typography-icons-title",
+      "name": "Title",
+      "path": "./stories/typography/Title/Title.stories.tsx",
+      "import": "import { Title } from 'wimui';",
+      "stories": {
+        "components-typography-icons-title--h-1-title": {
+          "id": "components-typography-icons-title--h-1-title",
+          "name": "H 1 Title",
+          "snippet": "const H1Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h1\" size=\"2xl\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H1Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"2xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--h-2-title": {
+          "id": "components-typography-icons-title--h-2-title",
+          "name": "H 2 Title",
+          "snippet": "const H2Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h2\" size=\"xl\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H2Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h2\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--h-3-title": {
+          "id": "components-typography-icons-title--h-3-title",
+          "name": "H 3 Title",
+          "snippet": "const H3Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h3\" size=\"lg\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H3Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h3\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--h-4-title": {
+          "id": "components-typography-icons-title--h-4-title",
+          "name": "H 4 Title",
+          "snippet": "const H4Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h4\" size=\"md\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H4Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h4\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--h-5-title": {
+          "id": "components-typography-icons-title--h-5-title",
+          "name": "H 5 Title",
+          "snippet": "const H5Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h5\" size=\"sm\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H5Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h5\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--h-6-title": {
+          "id": "components-typography-icons-title--h-6-title",
+          "name": "H 6 Title",
+          "snippet": "const H6Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h6\" size=\"xs\" align=\"left\">{t(\"story.heading_text\")}</Title>;\n};",
+          "template": [
+            "const H6Title = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h6\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xs\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_text\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--underline-title": {
+          "id": "components-typography-icons-title--underline-title",
+          "name": "Underline Title",
+          "snippet": "const UnderlineTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h2\" size=\"xl\" decoration=\"underline\">{t(\"story.heading_underline\")}</Title>;\n};",
+          "template": [
+            "const UnderlineTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h2\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": " decoration=\"underline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "decoration",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_underline\")}</Title>;\n};"
+          ]
+        },
+        "components-typography-icons-title--highlight-title": {
+          "id": "components-typography-icons-title--highlight-title",
+          "name": "Highlight Title",
+          "snippet": "const HighlightTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title tag=\"h2\" size=\"xl\" decoration=\"highlight\">{t(\"story.heading_highlight\")}</Title>;\n};",
+          "template": [
+            "const HighlightTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Title",
+            {
+              "kind": "attr",
+              "arg": "tag",
+              "text": " tag=\"h2\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": " decoration=\"highlight\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tag",
+                "size",
+                "decoration",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.heading_highlight\")}</Title>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

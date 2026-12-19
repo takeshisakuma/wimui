@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-application-shell-tabbar": {
+      "id": "components-application-shell-tabbar",
+      "path": "./stories/navigation/TabBar/TabBar.stories.tsx",
+      "name": "TabBar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TabBar",
+        "exportName": "TabBar",
+        "filePath": "src/index.ts",
+        "props": {
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Pins the bar to the bottom of the **viewport**. Defaults to `true`.\n\nThe pin is `position: fixed`, so the bar leaves whatever container you put\nit in: inside a device-width frame, a preview pane, or a split view it\nspans the whole window instead. Pass `false` whenever the bar belongs to a\ncontainer rather than to the window — a screen inside a screen.\n\nNothing warns you about this. `position: fixed` does not widen the\ndocument, so the page never gains a horizontal scrollbar and overflow\nscans stay green while the bar hangs outside its parent.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show top border",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "glass": {
+            "name": "glass",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Glassmorphism effect",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/components/navigation/TabBar/TabBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fixed": {
+          "name": "fixed",
+          "description": "Pins the bar to the bottom of the **viewport**. Defaults to `true`.\n\nThe pin is `position: fixed`, so the bar leaves whatever container you put\nit in: inside a device-width frame, a preview pane, or a split view it\nspans the whole window instead. Pass `false` whenever the bar belongs to a\ncontainer rather than to the window — a screen inside a screen.\n\nNothing warns you about this. `position: fixed` does not widen the\ndocument, so the page never gains a horizontal scrollbar and overflow\nscans stay green while the bar hangs outside its parent.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Show top border",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "glass": {
+          "name": "glass",
+          "description": "Glassmorphism effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

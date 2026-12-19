@@ -1,0 +1,500 @@
+{
+  "components": {
+    "components-ai-modelselector": {
+      "id": "components-ai-modelselector",
+      "name": "ModelSelector",
+      "path": "./stories/ai/ModelSelector/ModelSelector.stories.tsx",
+      "import": "import { ModelSelector } from 'wimui';",
+      "stories": {
+        "components-ai-modelselector--default": {
+          "id": "components-ai-modelselector--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    defaultValue=\"gpt-4o\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"gpt-4o\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-modelselector--controlled": {
+          "id": "components-ai-modelselector--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [value, setValue] = useState(\"claude-sonnet\");\n  return <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    value={value}\n    onChange={(id) => setValue(id)}\n  />;\n};",
+          "template": [
+            "const Controlled = () => {\n  const [value, setValue] = useState(\"claude-sonnet\");\n  return <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "models",
+                "size",
+                "showPricing",
+                "showContext"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    value={value}\n    onChange={(id) => setValue(id)}\n  />;\n};"
+          ]
+        },
+        "components-ai-modelselector--placeholder": {
+          "id": "components-ai-modelselector--placeholder",
+          "name": "Placeholder",
+          "snippet": "const Placeholder = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    defaultValue={undefined}\n  />\n);",
+          "template": [
+            "const Placeholder = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-modelselector--name-only": {
+          "id": "components-ai-modelselector--name-only",
+          "name": "Name Only",
+          "snippet": "const NameOnly = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing={false}\n    showContext={false}\n    defaultValue=\"claude-haiku\"\n  />\n);",
+          "template": [
+            "const NameOnly = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"claude-haiku\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-modelselector--full-width": {
+          "id": "components-ai-modelselector--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    defaultValue=\"gpt-4o\"\n    fullWidth\n  />\n);",
+          "template": [
+            "const FullWidth = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"gpt-4o\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-modelselector--sizes": {
+          "id": "components-ai-modelselector--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\", alignItems: \"flex-start\" }}>\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    showPricing\n    showContext\n    size=\"sm\"\n    defaultValue=\"gpt-4o\"\n  />\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    showPricing\n    showContext\n    size=\"md\"\n    defaultValue=\"gpt-4o\"\n  />\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    showPricing\n    showContext\n    size=\"lg\"\n    defaultValue=\"gpt-4o\"\n  />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\", alignItems: \"flex-start\" }}>\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "models",
+                "showPricing",
+                "showContext"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"sm\"\n    defaultValue=\"gpt-4o\"\n  />\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "models",
+                "showPricing",
+                "showContext"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"md\"\n    defaultValue=\"gpt-4o\"\n  />\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "models",
+                "showPricing",
+                "showContext"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"lg\"\n    defaultValue=\"gpt-4o\"\n  />\n</div>;"
+          ]
+        },
+        "components-ai-modelselector--disabled": {
+          "id": "components-ai-modelselector--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    defaultValue=\"gpt-4o\"\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"gpt-4o\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-modelselector--open": {
+          "id": "components-ai-modelselector--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <ModelSelector\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}\n    size=\"md\"\n    showPricing\n    showContext\n    defaultValue=\"gpt-4o\"\n  />\n);",
+          "template": [
+            "const Open = () => (\n  <ModelSelector",
+            {
+              "kind": "attr",
+              "arg": "models",
+              "text": "\n    models={[\n      {\n        id: \"gpt-4o\",\n        name: \"GPT-4o\",\n        description: \"OpenAI · flagship multimodal\",\n        contextLength: 128000,\n        pricing: { input: 2.5, output: 10 },\n        badge: \"New\",\n      },\n      {\n        id: \"claude-sonnet\",\n        name: \"Claude Sonnet\",\n        description: \"Anthropic · balanced\",\n        contextLength: 200000,\n        pricing: { input: 3, output: 15 },\n      },\n      {\n        id: \"claude-haiku\",\n        name: \"Claude Haiku\",\n        description: \"Anthropic · fast & cheap\",\n        contextLength: 200000,\n        pricing: { input: 0.8, output: 4 },\n      },\n      {\n        id: \"llama-3\",\n        name: \"Llama 3 70B\",\n        description: \"Meta · open weights\",\n        contextLength: 8000,\n        pricing: { input: 0.6, output: 0.6 },\n      },\n      {\n        id: \"legacy\",\n        name: \"GPT-3.5\",\n        description: \"OpenAI · legacy\",\n        contextLength: 16000,\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showPricing",
+              "text": "\n    showPricing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showContext",
+              "text": "\n    showContext",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"gpt-4o\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "models",
+                "size",
+                "showPricing",
+                "showContext",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

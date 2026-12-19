@@ -1,0 +1,387 @@
+{
+  "components": {
+    "components-loading-states-progressring": {
+      "id": "components-loading-states-progressring",
+      "path": "./stories/feedback/ProgressRing/ProgressRing.stories.tsx",
+      "name": "ProgressRing",
+      "description": "Displays progress as a ring.\n\n`Progress` covers the linear case; the props here are deliberately the same\nvocabulary (`value` / `max` / `intent` / `size` / `label` / `showValue` /\n`indeterminate`) so that knowing one teaches the other.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n\n幾何は SCSS 側の CSS 変数が持ち、SVG には固定長を書かない。ストロークは\n`pathLength=\"100\"` で描くので `stroke-dasharray` がそのまま「％」になり、\nサイズごとに半径を変えても TSX 側に計算が要らない。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressRing",
+        "exportName": "ProgressRing",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current value of the progress ring.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum value of the progress ring.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Intent (semantic color) of the ring.",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the ring.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display the current value as a percentage inside the ring.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, shows an indeterminate animation instead of a value.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ProgressRingOwnProps",
+              "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ProgressRing/ProgressRing.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithAccessibleName",
+              "fileName": "src/components/_internal/accessibleName.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/accessibleName.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithAccessibleName",
+              "fileName": "src/components/_internal/accessibleName.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/accessibleName.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithAccessibleName",
+              "fileName": "src/components/_internal/accessibleName.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/accessibleName.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Current value of the progress ring.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum value of the progress ring.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic color) of the ring.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the ring.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Whether to display the current value as a percentage inside the ring.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "If true, shows an indeterminate animation instead of a value.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

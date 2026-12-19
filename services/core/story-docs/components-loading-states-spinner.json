@@ -1,0 +1,198 @@
+{
+  "components": {
+    "components-loading-states-spinner": {
+      "id": "components-loading-states-spinner",
+      "name": "Spinner",
+      "path": "./stories/feedback/Spinner/Spinner.stories.tsx",
+      "import": "import { Button, Spinner, Stack } from 'wimui';",
+      "stories": {
+        "components-loading-states-spinner--default": {
+          "id": "components-loading-states-spinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Spinner label={t(\"story.spinner_label_loading\")} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.spinner_label_loading\")} />;\n};"
+          ]
+        },
+        "components-loading-states-spinner--colors": {
+          "id": "components-loading-states-spinner--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Spinner color=\"primary\" />\n  <Spinner color=\"secondary\" />\n  <Spinner color=\"success\" />\n  <Spinner color=\"warning\" />\n  <Spinner color=\"danger\" />\n  <Spinner color=\"neutral\" />\n</div>;",
+          "template": [
+            "const Colors = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"primary\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"secondary\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"success\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"warning\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"danger\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"neutral\" />\n</div>;"
+          ]
+        },
+        "components-loading-states-spinner--sizes": {
+          "id": "components-loading-states-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Spinner size=\"sm\" />\n  <Spinner size=\"md\" />\n  <Spinner size=\"lg\" />\n  <Spinner size=\"xl\" />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" />\n  <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"xl\" />\n</div>;"
+          ]
+        },
+        "components-loading-states-spinner--with-label": {
+          "id": "components-loading-states-spinner--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\" }}>\n    <Spinner label={t(\"story.spinner_loading_right\")} labelPosition=\"right\" />\n    <Spinner label={t(\"story.spinner_loading_bottom\")} labelPosition=\"bottom\" />\n  </div>\n  );\n};",
+          "template": [
+            "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\" }}>\n    <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "labelPosition"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.spinner_loading_right\")} labelPosition=\"right\" />\n    <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "labelPosition"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.spinner_loading_bottom\")} labelPosition=\"bottom\" />\n  </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-spinner--appears-after-action": {
+          "id": "components-loading-states-spinner--appears-after-action",
+          "name": "Appears After Action",
+          "snippet": "const AppearsAfterAction = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n  return (\n    <Stack gap=\"md\" align=\"start\">\n      {/* 押したボタンを disabled にすると、フォーカスが文書へ落ち、ナレーターがページの題名を\n          読み直して告知を消した（T353）。押せない状態は aria-disabled で示し、フォーカスは残す */}\n      <Button onClick={() => !loading && setLoading(true)} aria-disabled={loading || undefined}>\n        {t(\"story.spinner_load_report\")}\n      </Button>\n      {loading && <Spinner {...args} label={t(\"story.spinner_label_loading\")} />}\n    </Stack>\n  );\n};",
+          "template": [
+            "const AppearsAfterAction = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n  return (\n    <Stack gap=\"md\" align=\"start\">\n      {/* 押したボタンを disabled にすると、フォーカスが文書へ落ち、ナレーターがページの題名を\n          読み直して告知を消した（T353）。押せない状態は aria-disabled で示し、フォーカスは残す */}\n      <Button onClick={() => !loading && setLoading(true)} aria-disabled={loading || undefined}>\n        {t(\"story.spinner_load_report\")}\n      </Button>\n      {loading && <Spinner {...args} label={t(\"story.spinner_label_loading\")} />}\n    </Stack>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

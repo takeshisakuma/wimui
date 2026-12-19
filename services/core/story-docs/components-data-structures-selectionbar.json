@@ -1,0 +1,43 @@
+{
+  "components": {
+    "components-data-structures-selectionbar": {
+      "id": "components-data-structures-selectionbar",
+      "name": "SelectionBar",
+      "path": "./stories/data-display/SelectionBar/SelectionBar.stories.tsx",
+      "import": "import { Badge, Button, DataGrid, Popconfirm, SelectionBar, Stack } from 'wimui';",
+      "stories": {
+        "components-data-structures-selectionbar--default": {
+          "id": "components-data-structures-selectionbar--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [count, setCount] = React.useState(args.count);\n  React.useEffect(() => setCount(args.count), [args.count]);\n  return (\n    <SelectionBar count={count} onClear={() => setCount(0)}>\n      <OrderActions />\n    </SelectionBar>\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [count, setCount] = React.useState(args.count);\n  React.useEffect(() => setCount(args.count), [args.count]);\n  return (\n    <SelectionBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "onClear",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " count={count} onClear={() => setCount(0)}>\n      <OrderActions />\n    </SelectionBar>\n  );\n};"
+          ]
+        },
+        "components-data-structures-selectionbar--with-data-grid": {
+          "id": "components-data-structures-selectionbar--with-data-grid",
+          "name": "With Data Grid",
+          "snippet": "const WithDataGrid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [selected, setSelected] = React.useState<string[]>([\"A-20931\", \"A-20918\"]);\n  const [cancelled, setCancelled] = React.useState<string[]>([]);\n  const rows = ORDERS.filter((order) => !cancelled.includes(order.id));\n  const columns = [\n    { key: \"id\", title: t(\"story.selectionbar_col_order\"), width: 96 },\n    { key: \"customer\", title: t(\"story.selectionbar_col_customer\"), width: 160 },\n    { key: \"items\", title: t(\"story.selectionbar_col_items\"), width: 64 },\n    { key: \"total\", title: t(\"story.selectionbar_col_total\"), width: 96 },\n    {\n      key: \"status\",\n      title: t(\"story.selectionbar_col_status\"),\n      width: 96,\n      render: (value: unknown) => {\n        const status = value as Order[\"status\"];\n        return (\n          <Badge intent={STATUS_INTENT[status]} variant=\"subtle\">\n            {t(`story.selectionbar_status_${status}`)}\n          </Badge>\n        );\n      },\n    },\n  ];\n  return (\n    <Stack gap=\"xs\">\n      <SelectionBar count={selected.length} onClear={() => setSelected([])}>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.selectionbar_action_labels\")}\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.selectionbar_action_shipped\")}\n        </Button>\n        <Popconfirm\n          title={t(\"story.selectionbar_cancel_confirm\", { count: selected.length })}\n          okText={t(\"story.selectionbar_action_cancel\")}\n          cancelText={t(\"story.selectionbar_cancel_keep\")}\n          okType=\"danger\"\n          onConfirm={() => {\n            setCancelled((ids) => [...ids, ...selected]);\n            setSelected([]);\n          }}\n        >\n          <Button variant=\"ghost\" size=\"sm\" intent=\"danger\">\n            {t(\"story.selectionbar_action_cancel\")}\n          </Button>\n        </Popconfirm>\n      </SelectionBar>\n      <DataGrid\n        aria-label={t(\"story.selectionbar_grid_label\")}\n        columns={columns}\n        data={rows as unknown as Record<string, unknown>[]}\n        rowKey=\"id\"\n        selection\n        selectedRowKeys={selected}\n        onSelectionChange={(keys) => setSelected(keys)}\n        bordered\n        mobileCard\n      />\n    </Stack>\n  );\n};",
+          "template": [
+            "const WithDataGrid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [selected, setSelected] = React.useState<string[]>([\"A-20931\", \"A-20918\"]);\n  const [cancelled, setCancelled] = React.useState<string[]>([]);\n  const rows = ORDERS.filter((order) => !cancelled.includes(order.id));\n  const columns = [\n    { key: \"id\", title: t(\"story.selectionbar_col_order\"), width: 96 },\n    { key: \"customer\", title: t(\"story.selectionbar_col_customer\"), width: 160 },\n    { key: \"items\", title: t(\"story.selectionbar_col_items\"), width: 64 },\n    { key: \"total\", title: t(\"story.selectionbar_col_total\"), width: 96 },\n    {\n      key: \"status\",\n      title: t(\"story.selectionbar_col_status\"),\n      width: 96,\n      render: (value: unknown) => {\n        const status = value as Order[\"status\"];\n        return (\n          <Badge intent={STATUS_INTENT[status]} variant=\"subtle\">\n            {t(`story.selectionbar_status_${status}`)}\n          </Badge>\n        );\n      },\n    },\n  ];\n  return (\n    <Stack gap=\"xs\">\n      <SelectionBar count={selected.length} onClear={() => setSelected([])}>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.selectionbar_action_labels\")}\n        </Button>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.selectionbar_action_shipped\")}\n        </Button>\n        <Popconfirm\n          title={t(\"story.selectionbar_cancel_confirm\", { count: selected.length })}\n          okText={t(\"story.selectionbar_action_cancel\")}\n          cancelText={t(\"story.selectionbar_cancel_keep\")}\n          okType=\"danger\"\n          onConfirm={() => {\n            setCancelled((ids) => [...ids, ...selected]);\n            setSelected([]);\n          }}\n        >\n          <Button variant=\"ghost\" size=\"sm\" intent=\"danger\">\n            {t(\"story.selectionbar_action_cancel\")}\n          </Button>\n        </Popconfirm>\n      </SelectionBar>\n      <DataGrid\n        aria-label={t(\"story.selectionbar_grid_label\")}\n        columns={columns}\n        data={rows as unknown as Record<string, unknown>[]}\n        rowKey=\"id\"\n        selection\n        selectedRowKeys={selected}\n        onSelectionChange={(keys) => setSelected(keys)}\n        bordered\n        mobileCard\n      />\n    </Stack>\n  );\n};"
+          ],
+          "description": "表の上に置き、選んだ件数に応じて出る。閉じても status 領域は残り、解除を告知する。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

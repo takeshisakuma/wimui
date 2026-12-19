@@ -1,0 +1,312 @@
+{
+  "components": {
+    "components-data-indicators-persona": {
+      "id": "components-data-indicators-persona",
+      "path": "./stories/data-display/Persona/Persona.stories.tsx",
+      "name": "Persona",
+      "description": "Persona shows a person as one unit: avatar, name and up to two lines of\ndescription, with the text sizes matched to the avatar size.\n\nComposition Contract:\n- Managed by: App consumption\n- Naming: The name is the only text that names the person. The avatar is\n  hidden from assistive technology so the name is not read twice\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Persona",
+        "exportName": "Persona",
+        "filePath": "src/components/data-display/Persona/Persona.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The person's name. Read once; the avatar is never given the name as its alternative text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "First line under the name, such as a role or a team.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "secondaryDescription": {
+            "name": "secondaryDescription",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Second line under the name, smaller and quieter, such as a status or a time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "PersonaAvatar"
+            },
+            "description": "What the avatar shows. The avatar is decorative: the name next to it\nalready says who it is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "presence": {
+            "name": "presence",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"online\" | \"away\" | \"busy\" | \"offline\"",
+              "value": [
+                {
+                  "value": "\"online\""
+                },
+                {
+                  "value": "\"away\""
+                },
+                {
+                  "value": "\"busy\""
+                },
+                {
+                  "value": "\"offline\""
+                }
+              ]
+            },
+            "description": "Presence shown on the avatar. Announced right after the name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the avatar. The name and description sizes and the gaps follow it.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          },
+          "textPosition": {
+            "name": "textPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"after\" | \"below\"",
+              "value": [
+                {
+                  "value": "\"after\""
+                },
+                {
+                  "value": "\"below\""
+                }
+              ]
+            },
+            "description": "Where the text sits relative to the avatar.",
+            "defaultValue": {
+              "value": "\"after\""
+            },
+            "parent": {
+              "name": "PersonaProps",
+              "fileName": "src/components/data-display/Persona/Persona.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Persona/Persona.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "The person's name. Read once; the avatar is never given the name as its alternative text.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "First line under the name, such as a role or a team.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "secondaryDescription": {
+          "name": "secondaryDescription",
+          "description": "Second line under the name, smaller and quieter, such as a status or a time.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "What the avatar shows. The avatar is decorative: the name next to it\nalready says who it is.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PersonaAvatar"
+          },
+          "table": {
+            "type": {
+              "summary": "PersonaAvatar"
+            }
+          }
+        },
+        "presence": {
+          "name": "presence",
+          "description": "Presence shown on the avatar. Announced right after the name.",
+          "type": {
+            "required": false,
+            "raw": "\"online\" | \"away\" | \"busy\" | \"offline\"",
+            "name": "enum",
+            "value": [
+              "online",
+              "away",
+              "busy",
+              "offline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"online\" | \"away\" | \"busy\" | \"offline\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the avatar. The name and description sizes and the gaps follow it.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "textPosition": {
+          "name": "textPosition",
+          "description": "Where the text sits relative to the avatar.",
+          "type": {
+            "required": false,
+            "raw": "\"after\" | \"below\"",
+            "name": "enum",
+            "value": [
+              "after",
+              "below"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"after\" | \"below\""
+            },
+            "defaultValue": {
+              "summary": "\"after\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

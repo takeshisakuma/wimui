@@ -1,0 +1,580 @@
+{
+  "components": {
+    "components-advanced-inputs-signaturepad": {
+      "id": "components-advanced-inputs-signaturepad",
+      "path": "./stories/form/SignaturePad/SignaturePad.stories.tsx",
+      "name": "SignaturePad",
+      "description": "Component for entering a handwritten signature with mouse or touch.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SignaturePad",
+        "exportName": "SignaturePad",
+        "filePath": "src/components/form/SignaturePad/SignaturePad.tsx",
+        "props": {
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of the canvas",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of the canvas",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "penColor": {
+            "name": "penColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the pen",
+            "defaultValue": {
+              "value": "\"var(--wim-color-text-primary)\""
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "penWidth": {
+            "name": "penWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of the pen stroke",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(dataUrl: string | null) => void"
+            },
+            "description": "Callback when signature changes or is cleared",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom label for the clear button",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "CSS class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "canvasAriaLabel": {
+            "name": "canvasAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aria label for the canvas",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the canvas when no visible `label` is provided. Takes precedence over `canvasAriaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the canvas when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignaturePadProps",
+              "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SignaturePad/SignaturePad.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "width": {
+          "name": "width",
+          "description": "Width of the canvas",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the canvas",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "penColor": {
+          "name": "penColor",
+          "description": "Color of the pen",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"var(--wim-color-text-primary)\""
+            }
+          }
+        },
+        "penWidth": {
+          "name": "penWidth",
+          "description": "Width of the pen stroke",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when signature changes or is cleared",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(dataUrl: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(dataUrl: string | null) => void"
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "Custom label for the clear button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "canvasAriaLabel": {
+          "name": "canvasAriaLabel",
+          "description": "Aria label for the canvas",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the canvas when no visible `label` is provided. Takes precedence over `canvasAriaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the canvas when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

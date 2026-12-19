@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-advanced-inputs-taginput": {
+      "id": "components-advanced-inputs-taginput",
+      "name": "components-advanced-inputs-taginput",
+      "docs": {
+        "components-advanced-inputs-taginput--docs": {
+          "id": "components-advanced-inputs-taginput--docs",
+          "name": "Docs",
+          "path": "./stories/form/TagInput/TagInput.mdx",
+          "title": "Components/Advanced Inputs/TagInput",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n  Controls,\n} from \"@storybook/blocks\";\nimport * as TagInputStories from \"./TagInput.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={TagInputStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.tagInput_title\" />\n</p>\n\n<p><T k=\"doc.tagInput_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.tagInput_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.tagInput_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>TagInput</b></td>\n      <td><T k=\"doc.tagInput_choice_taginput_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>MultiSelect</b></td>\n      <td><T k=\"doc.tagInput_choice_multiselect_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"TagInput\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.tagInput_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.tagInput_scenario_1_title\" /></strong></td>\n      <td><T k=\"doc.tagInput_scenario_1_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.tagInput_best_practice_1\" /></li>\n  <li><T k=\"doc.tagInput_best_practice_2\" /></li>\n  <li><T k=\"doc.tagInput_best_practice_3\" /></li>\n</ul>\n\n<Docgen componentName=\"TagInput\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.tagInput_keyboard_desc\" /></p>\n\n<Docgen componentName=\"TagInput\" section=\"test\" />\n\n<Docgen componentName=\"TagInput\" section=\"i18n\" />\n\n<Docgen componentName=\"TagInput\" section=\"props\" />\n\n## <T k=\"doc.stories\" />\n\n### <T k=\"doc.story_default\" />\n<Canvas of={TagInputStories.Default} />\n\n### <T k=\"doc.variants\" />\n\n<Canvas of={TagInputStories.Ghost} />\n\n### <T k=\"doc.taginput_controlled\" />\n<p><T k=\"doc.taginput_controlled_desc\" /></p>\n<Canvas of={TagInputStories.Controlled} />\n\n### <T k=\"doc.taginput_maximum_tags\" />\n<p><T k=\"doc.taginput_maximum_tags_desc\" /></p>\n<Canvas of={TagInputStories.MaxTags} />\n\n### <T k=\"doc.story_disabled\" />\n<Canvas of={TagInputStories.Disabled} />\n",
+          "summary": "## ## TagInput MultiSelect ## ## ## ## ## ### ### ### ### ###"
+        }
+      }
+    }
+  }
+}

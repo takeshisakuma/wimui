@@ -1,0 +1,297 @@
+{
+  "components": {
+    "components-data-structures-table": {
+      "id": "components-data-structures-table",
+      "name": "Table",
+      "path": "./stories/data-display/Table/Table.stories.tsx",
+      "import": "import { Badge, Checkbox, IconButton, Table } from 'wimui';",
+      "stories": {
+        "components-data-structures-table--default": {
+          "id": "components-data-structures-table--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--striped": {
+          "id": "components-data-structures-table--striped",
+          "name": "Striped",
+          "snippet": "const Striped = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table striped>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const Striped = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "striped",
+              "text": " striped",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "striped",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--bordered": {
+          "id": "components-data-structures-table--bordered",
+          "name": "Bordered",
+          "snippet": "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table bordered>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": " bordered",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--hoverable": {
+          "id": "components-data-structures-table--hoverable",
+          "name": "Hoverable",
+          "snippet": "const Hoverable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table hoverable>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const Hoverable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--full-width": {
+          "id": "components-data-structures-table--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table fullWidth>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--with-actions": {
+          "id": "components-data-structures-table--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table fullWidth={true}>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head style={{ width: \"1%\", whiteSpace: \"nowrap\" }}>\n            {t(\"story.table_actions\")}\n          </Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.slice(0, 2).map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_actions\")}>\n              <div\n                style={{\n                  display: \"flex\",\n                  gap: \"4px\",\n                  justifyContent: \"flex-start\",\n                }}\n              >\n                <IconButton\n                  iconName=\"EditIcon\"\n                  aria-label={t(\"story.dropdown_edit\")}\n                  size=\"sm\"\n                  variant=\"ghost\"\n                />\n                <IconButton\n                  iconName=\"TrashIcon\"\n                  aria-label={t(\"story.dropdown_delete\")}\n                  size=\"sm\"\n                  variant=\"ghost\"\n                  intent=\"danger\"\n                />\n              </div>\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth={true}>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head style={{ width: \"1%\", whiteSpace: \"nowrap\" }}>\n            {t(\"story.table_actions\")}\n          </Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.slice(0, 2).map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_actions\")}>\n              <div\n                style={{\n                  display: \"flex\",\n                  gap: \"4px\",\n                  justifyContent: \"flex-start\",\n                }}\n              >\n                <IconButton\n                  iconName=\"EditIcon\"\n                  aria-label={t(\"story.dropdown_edit\")}\n                  size=\"sm\"\n                  variant=\"ghost\"\n                />\n                <IconButton\n                  iconName=\"TrashIcon\"\n                  aria-label={t(\"story.dropdown_delete\")}\n                  size=\"sm\"\n                  variant=\"ghost\"\n                  intent=\"danger\"\n                />\n              </div>\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--sortable": {
+          "id": "components-data-structures-table--sortable",
+          "name": "Sortable",
+          "snippet": "const Sortable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({ key: \"id\", direction: \"asc\" });\n\n  const [data, setData] = React.useState(manyRows);\n\n  const handleSort = (key: string) => {\n    let direction: \"asc\" | \"desc\" | \"none\" = \"asc\";\n    if (sortConfig.key === key) {\n      if (sortConfig.direction === \"asc\") direction = \"desc\";\n      else if (sortConfig.direction === \"desc\") direction = \"none\";\n    }\n\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(manyRows);\n    } else {\n      const sortedData = [...manyRows].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  return (\n    <Table fullWidth>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"id\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"id\")}\n          >\n            {t(\"story.table_id\")}\n          </Table.Head>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"name\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"name\")}\n          >\n            {t(\"story.table_name\")}\n          </Table.Head>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"email\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"email\")}\n          >\n            {t(\"story.table_email\")}\n          </Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {data.slice(0, 10).map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const Sortable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({ key: \"id\", direction: \"asc\" });\n\n  const [data, setData] = React.useState(manyRows);\n\n  const handleSort = (key: string) => {\n    let direction: \"asc\" | \"desc\" | \"none\" = \"asc\";\n    if (sortConfig.key === key) {\n      if (sortConfig.direction === \"asc\") direction = \"desc\";\n      else if (sortConfig.direction === \"desc\") direction = \"none\";\n    }\n\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(manyRows);\n    } else {\n      const sortedData = [...manyRows].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"id\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"id\")}\n          >\n            {t(\"story.table_id\")}\n          </Table.Head>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"name\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"name\")}\n          >\n            {t(\"story.table_name\")}\n          </Table.Head>\n          <Table.Head\n            sortable\n            sortDirection={\n              sortConfig.key === \"email\" ? sortConfig.direction : \"none\"\n            }\n            onSort={() => handleSort(\"email\")}\n          >\n            {t(\"story.table_email\")}\n          </Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {data.slice(0, 10).map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--row-selection": {
+          "id": "components-data-structures-table--row-selection",
+          "name": "Row Selection",
+          "snippet": "const RowSelection = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  const [selectedIds, setSelectedIds] = React.useState<number[]>([]);\n\n  const allSelected = selectedIds.length === 5;\n  const indeterminate = selectedIds.length > 0 && selectedIds.length < 5;\n\n  const toggleAll = () => {\n    if (allSelected) {\n      setSelectedIds([]);\n    } else {\n      setSelectedIds([1, 2, 3, 4, 5]);\n    }\n  };\n\n  const toggleRow = (id: number) => {\n    if (selectedIds.includes(id)) {\n      setSelectedIds(selectedIds.filter((sid) => sid !== id));\n    } else {\n      setSelectedIds([...selectedIds, id]);\n    }\n  };\n\n  return (\n    <Table fullWidth>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head selection aria-label={t(\"story.table_select_all\")}>\n            <Checkbox\n              checked={allSelected}\n              indeterminate={indeterminate}\n              onChange={toggleAll}\n              aria-label={t(\"story.table_select_all\")}\n            />\n          </Table.Head>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.slice(0, 5).map((row) => (\n          <Table.Row key={row.id} selected={selectedIds.includes(row.id)}>\n            <Table.Cell selection>\n              <Checkbox\n                checked={selectedIds.includes(row.id)}\n                onChange={() => toggleRow(row.id)}\n                aria-label={t(\"story.table_select_row\")}\n              />\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const RowSelection = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  const [selectedIds, setSelectedIds] = React.useState<number[]>([]);\n\n  const allSelected = selectedIds.length === 5;\n  const indeterminate = selectedIds.length > 0 && selectedIds.length < 5;\n\n  const toggleAll = () => {\n    if (allSelected) {\n      setSelectedIds([]);\n    } else {\n      setSelectedIds([1, 2, 3, 4, 5]);\n    }\n  };\n\n  const toggleRow = (id: number) => {\n    if (selectedIds.includes(id)) {\n      setSelectedIds(selectedIds.filter((sid) => sid !== id));\n    } else {\n      setSelectedIds([...selectedIds, id]);\n    }\n  };\n\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head selection aria-label={t(\"story.table_select_all\")}>\n            <Checkbox\n              checked={allSelected}\n              indeterminate={indeterminate}\n              onChange={toggleAll}\n              aria-label={t(\"story.table_select_all\")}\n            />\n          </Table.Head>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.slice(0, 5).map((row) => (\n          <Table.Row key={row.id} selected={selectedIds.includes(row.id)}>\n            <Table.Cell selection>\n              <Checkbox\n                checked={selectedIds.includes(row.id)}\n                onChange={() => toggleRow(row.id)}\n                aria-label={t(\"story.table_select_row\")}\n              />\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--sticky-header": {
+          "id": "components-data-structures-table--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "const StickyHeader = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table stickyHeader={true} fullWidth={true} maxHeight=\"300px\">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const StickyHeader = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stickyHeader",
+                "fullWidth",
+                "maxHeight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " stickyHeader={true} fullWidth={true} maxHeight=\"300px\">\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--subtle-scrollbar": {
+          "id": "components-data-structures-table--subtle-scrollbar",
+          "name": "Subtle Scrollbar",
+          "snippet": "const SubtleScrollbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table\n      scrollbar=\"subtle\"\n      stickyHeader={true}\n      fullWidth={true}\n      maxHeight=\"300px\"\n    >\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const SubtleScrollbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "scrollbar",
+              "text": "\n      scrollbar=\"subtle\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stickyHeader",
+                "fullWidth",
+                "maxHeight",
+                "scrollbar",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      stickyHeader={true}\n      fullWidth={true}\n      maxHeight=\"300px\"\n    >\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--hidden-scrollbar": {
+          "id": "components-data-structures-table--hidden-scrollbar",
+          "name": "Hidden Scrollbar",
+          "snippet": "const HiddenScrollbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table\n      scrollbar=\"hidden\"\n      stickyHeader={true}\n      fullWidth={true}\n      maxHeight=\"300px\"\n    >\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const HiddenScrollbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const manyRows = useManyRows();\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "scrollbar",
+              "text": "\n      scrollbar=\"hidden\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stickyHeader",
+                "fullWidth",
+                "maxHeight",
+                "scrollbar",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      stickyHeader={true}\n      fullWidth={true}\n      maxHeight=\"300px\"\n    >\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {manyRows.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "components-data-structures-table--mobile-card": {
+          "id": "components-data-structures-table--mobile-card",
+          "name": "Mobile Card",
+          "snippet": "const MobileCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table mobileCard={true} fullWidth={true}>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const MobileCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleData = useSampleData();\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mobileCard",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " mobileCard={true} fullWidth={true}>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>{t(\"story.table_id\")}</Table.Head>\n          <Table.Head>{t(\"story.table_name\")}</Table.Head>\n          <Table.Head>{t(\"story.table_email\")}</Table.Head>\n          <Table.Head>{t(\"story.table_role\")}</Table.Head>\n          <Table.Head>{t(\"story.table_status\")}</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {sampleData.map((row) => (\n          <Table.Row key={row.id}>\n            <Table.Cell label={t(\"story.table_id\")}>{row.id}</Table.Cell>\n            <Table.Cell label={t(\"story.table_name\")}>{row.name}</Table.Cell>\n            <Table.Cell label={t(\"story.table_email\")}>\n              {row.email}\n            </Table.Cell>\n            <Table.Cell label={t(\"story.table_role\")}>{row.role}</Table.Cell>\n            <Table.Cell label={t(\"story.table_status\")}>\n              <Badge\n                content={row.intent}\n                size=\"sm\"\n                color={\n                  row.intent === t(\"story.table_active\")\n                    ? \"primary\"\n                    : \"neutral\"\n                }\n              />\n            </Table.Cell>\n          </Table.Row>\n        ))}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

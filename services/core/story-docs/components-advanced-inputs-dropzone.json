@@ -1,0 +1,183 @@
+{
+  "components": {
+    "components-advanced-inputs-dropzone": {
+      "id": "components-advanced-inputs-dropzone",
+      "name": "Dropzone",
+      "path": "./stories/form/Dropzone/Dropzone.stories.tsx",
+      "import": "import { Dropzone } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-dropzone--default": {
+          "id": "components-advanced-inputs-dropzone--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--multiple": {
+          "id": "components-advanced-inputs-dropzone--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_multi\")}\n      multiple={true}\n      description={t(\"story.dropzone_desc_multi\")}\n    />\n  );\n};",
+          "template": [
+            "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "multiple",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_multi\")}\n      multiple={true}\n      description={t(\"story.dropzone_desc_multi\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--accept-images": {
+          "id": "components-advanced-inputs-dropzone--accept-images",
+          "name": "Accept Images",
+          "snippet": "const AcceptImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_image_only\")}\n      accept=\"image/*\"\n      iconName=\"ImageIcon\"\n      description={t(\"story.dropzone_desc_image\")}\n    />\n  );\n};",
+          "template": [
+            "const AcceptImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "accept",
+                "iconName",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_image_only\")}\n      accept=\"image/*\"\n      iconName=\"ImageIcon\"\n      description={t(\"story.dropzone_desc_image\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--disabled": {
+          "id": "components-advanced-inputs-dropzone--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_disabled\")}\n      disabled={true}\n      description={t(\"story.dropzone_desc_disabled\")}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_disabled\")}\n      disabled={true}\n      description={t(\"story.dropzone_desc_disabled\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--small": {
+          "id": "components-advanced-inputs-dropzone--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      size=\"sm\"\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"sm\"\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--large": {
+          "id": "components-advanced-inputs-dropzone--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      size=\"lg\"\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"lg\"\n      label={t(\"story.dropzone_label_file\")}\n      description={t(\"story.dropzone_default_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--custom-icon": {
+          "id": "components-advanced-inputs-dropzone--custom-icon",
+          "name": "Custom Icon",
+          "snippet": "const CustomIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_pdf\")}\n      iconName=\"PdfIcon\"\n      accept=\".pdf\"\n      description={t(\"story.dropzone_desc_pdf\")}\n    />\n  );\n};",
+          "template": [
+            "const CustomIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "accept",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_pdf\")}\n      iconName=\"PdfIcon\"\n      accept=\".pdf\"\n      description={t(\"story.dropzone_desc_pdf\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-dropzone--video-upload": {
+          "id": "components-advanced-inputs-dropzone--video-upload",
+          "name": "Video Upload",
+          "snippet": "const VideoUpload = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone\n      label={t(\"story.dropzone_label_video\")}\n      iconName=\"VideoIcon\"\n      accept=\"video/*\"\n      description={t(\"story.dropzone_desc_video\")}\n    />\n  );\n};",
+          "template": [
+            "const VideoUpload = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "accept",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.dropzone_label_video\")}\n      iconName=\"VideoIcon\"\n      accept=\"video/*\"\n      description={t(\"story.dropzone_desc_video\")}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

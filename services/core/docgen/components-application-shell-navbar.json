@@ -1,0 +1,313 @@
+{
+  "components": {
+    "components-application-shell-navbar": {
+      "id": "components-application-shell-navbar",
+      "path": "./stories/layout/Navbar/Navbar.stories.tsx",
+      "name": "Navbar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Navbar",
+        "exportName": "Navbar",
+        "filePath": "src/index.ts",
+        "props": {
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the navbar is fixed to the viewport",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "sticky": {
+            "name": "sticky",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the navbar sticks to the top while scrolling",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "transparent": {
+            "name": "transparent",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the navbar background is transparent",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "glass": {
+            "name": "glass",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to apply the frosted-glass effect",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a bottom border",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "fluid": {
+            "name": "fluid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Expand content to full width (disable the centered max-width container)",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "defaultMenuOpen": {
+            "name": "defaultMenuOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial open state of the mobile menu (uncontrolled)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "isMenuOpen": {
+            "name": "isMenuOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Open state of the mobile menu (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "onMenuOpenChange": {
+            "name": "onMenuOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Callback when the mobile menu open state changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/layout/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/layout/Navbar/Navbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fixed": {
+          "name": "fixed",
+          "description": "Whether the navbar is fixed to the viewport",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "sticky": {
+          "name": "sticky",
+          "description": "Whether the navbar sticks to the top while scrolling",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "transparent": {
+          "name": "transparent",
+          "description": "Whether the navbar background is transparent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "glass": {
+          "name": "glass",
+          "description": "Whether to apply the frosted-glass effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Whether to show a bottom border",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "fluid": {
+          "name": "fluid",
+          "description": "Expand content to full width (disable the centered max-width container)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultMenuOpen": {
+          "name": "defaultMenuOpen",
+          "description": "Initial open state of the mobile menu (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isMenuOpen": {
+          "name": "isMenuOpen",
+          "description": "Open state of the mobile menu (controlled)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onMenuOpenChange": {
+          "name": "onMenuOpenChange",
+          "description": "Callback when the mobile menu open state changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

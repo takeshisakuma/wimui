@@ -1,0 +1,33 @@
+"use client";
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{Ln as n,On as r,Pr as i,Rn as a,Vn as o,zn as s}from"./iframe-BH5xGdKt.js";import{n as c,t as l}from"./Combobox-BT3qC2zK.js";import{n as u,t as d}from"./playOpen-xhJmC7VL.js";var f=t({Default:()=>g,Disabled:()=>v,Open:()=>y,WithIcon:()=>_,__namedExportsOrder:()=>b,default:()=>m}),p,m,h,g,_,v,y,b;function x(){return(x=e((()=>{i(),s(),a(),c(),d(),p=r(),m={title:`Components/Selection Controls/Combobox`,component:l,args:{disabled:!1},argTypes:{disabled:{control:`boolean`},showSearchIcon:{control:`boolean`}}},h=()=>{let{t:e}=o(n);return[{label:e(`story.fruit_apple`),value:`apple`},{label:e(`story.fruit_banana`),value:`banana`},{label:e(`story.fruit_blueberry`),value:`blueberry`},{label:e(`story.fruit_cherry`),value:`cherry`},{label:e(`story.fruit_grape`),value:`grape`},{label:e(`story.fruit_kiwi`),value:`kiwi`},{label:e(`story.fruit_lemon`),value:`lemon`},{label:e(`story.fruit_mango`),value:`mango`},{label:e(`story.fruit_orange`),value:`orange`},{label:e(`story.fruit_peach`),value:`peach`},{label:e(`story.fruit_pear`),value:`pear`},{label:e(`story.fruit_pineapple`),value:`pineapple`},{label:e(`story.fruit_strawberry`),value:`strawberry`},{label:e(`story.fruit_watermelon`),value:`watermelon`}]},g={render:function(e){let{t}=o(n),r=h(),i={noResults:t(`form:combobox.no_results`)};return p.jsx(l,{...e,label:t(`story.combobox_label`),options:r,placeholder:t(`story.combobox_placeholder`),labels:i})}},_={...g,args:{showSearchIcon:!0}},v={...g,args:{disabled:!0,defaultValue:`apple`}},y={...g,play:u},b=[`Default`,`WithIcon`,`Disabled`,`Open`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    const sampleOptions = useSampleOptions();
+    const labels = {
+      noResults: t("form:combobox.no_results"),
+    };
+    return (
+      <Combobox
+        {...args}
+        label={t("story.combobox_label")}
+        options={sampleOptions}
+        placeholder={t("story.combobox_placeholder")}
+        labels={labels}
+      />
+    );
+  },
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  ...Default,
+  args: {
+    showSearchIcon: true,
+  },
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  ...Default,
+  args: {
+    disabled: true,
+    defaultValue: "apple",
+  },
+}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  ...Default,
+  play: openFirstPopup,
+}`,...y.parameters?.docs?.source}}}})))()}export{x as n,f as t};

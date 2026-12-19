@@ -1,0 +1,254 @@
+{
+  "components": {
+    "components-ai-codeblock": {
+      "id": "components-ai-codeblock",
+      "path": "./stories/ai/CodeBlock/CodeBlock.stories.tsx",
+      "name": "CodeBlock",
+      "description": "CodeBlock renders a styled code snippet with a language/filename header,\noptional copy button, line numbers, and overflow collapse.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeBlock",
+        "exportName": "CodeBlock",
+        "filePath": "src/components/ai/CodeBlock/CodeBlock.tsx",
+        "props": {
+          "code": {
+            "name": "code",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The code string to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Programming language label shown in the header (e.g. \"tsx\", \"bash\")",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "filename": {
+            "name": "filename",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional filename shown in the header instead of the language label",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "showCopy": {
+            "name": "showCopy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the copy-to-clipboard button (default: true)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "showLineNumbers": {
+            "name": "showLineNumbers",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show line numbers (default: false)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "maxLines": {
+            "name": "maxLines",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum visible height before the block becomes scrollable.\nPass a CSS value (e.g. \"300px\") or a number of lines (e.g. 20).\nWhen set, an expand/collapse toggle is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeBlockProps",
+              "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeBlockProps",
+                "fileName": "src/components/ai/CodeBlock/CodeBlock.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "code": {
+          "name": "code",
+          "description": "The code string to display",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "Programming language label shown in the header (e.g. \"tsx\", \"bash\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "filename": {
+          "name": "filename",
+          "description": "Optional filename shown in the header instead of the language label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showCopy": {
+          "name": "showCopy",
+          "description": "Whether to show the copy-to-clipboard button (default: true)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showLineNumbers": {
+          "name": "showLineNumbers",
+          "description": "Whether to show line numbers (default: false)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxLines": {
+          "name": "maxLines",
+          "description": "Maximum visible height before the block becomes scrollable.\nPass a CSS value (e.g. \"300px\") or a number of lines (e.g. 20).\nWhen set, an expand/collapse toggle is shown.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

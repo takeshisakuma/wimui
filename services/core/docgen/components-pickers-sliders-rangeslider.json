@@ -1,0 +1,702 @@
+{
+  "components": {
+    "components-pickers-sliders-rangeslider": {
+      "id": "components-pickers-sliders-rangeslider",
+      "path": "./stories/form/RangeSlider/RangeSlider.stories.tsx",
+      "name": "RangeSlider",
+      "description": "Slider component for selecting a range (start and end).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RangeSlider",
+        "exportName": "RangeSlider",
+        "filePath": "src/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom ID",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.\nAccessible label when no visible label is provided",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.\nID of the element that labels the slider",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "Current value [min, max] (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "Default value [min, max] (uncontrolled)",
+            "defaultValue": {
+              "value": "[20, 80]"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum value",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum value",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Step value",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "allowCross": {
+            "name": "allowCross",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether both handles may hold the same value (they never cross)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the slider is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: [number, number]) => void"
+            },
+            "description": "Callback when the value changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "onAfterChange": {
+            "name": "onAfterChange",
+            "required": false,
+            "type": {
+              "name": "(value: [number, number]) => void"
+            },
+            "description": "Callback when dragging ends",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name attribute",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RangeSliderProps",
+              "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/RangeSlider/RangeSlider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Custom ID",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.\nAccessible label when no visible label is provided",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.\nID of the element that labels the slider",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Current value [min, max] (controlled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Default value [min, max] (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            },
+            "defaultValue": {
+              "summary": "[20, 80]"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum value",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum value",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Step value",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "allowCross": {
+          "name": "allowCross",
+          "description": "Whether both handles may hold the same value (they never cross)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the slider is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the value changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: [number, number]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: [number, number]) => void"
+            }
+          }
+        },
+        "onAfterChange": {
+          "name": "onAfterChange",
+          "description": "Callback when dragging ends",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: [number, number]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: [number, number]) => void"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name attribute",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

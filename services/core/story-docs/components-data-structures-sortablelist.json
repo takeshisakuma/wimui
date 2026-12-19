@@ -1,0 +1,55 @@
+{
+  "components": {
+    "components-data-structures-sortablelist": {
+      "id": "components-data-structures-sortablelist",
+      "name": "SortableList",
+      "path": "./stories/data-display/SortableList/SortableList.stories.tsx",
+      "import": "import { Box, SortableList, Text } from 'wimui';",
+      "stories": {
+        "components-data-structures-sortablelist--default": {
+          "id": "components-data-structures-sortablelist--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InteractiveDemo />;",
+          "template": [
+            "const Default = () => <InteractiveDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-structures-sortablelist--disabled": {
+          "id": "components-data-structures-sortablelist--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <InteractiveDemo disabled />;",
+          "template": [
+            "const Disabled = () => <InteractiveDemo",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

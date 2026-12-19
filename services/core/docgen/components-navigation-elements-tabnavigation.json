@@ -1,0 +1,188 @@
+{
+  "components": {
+    "components-navigation-elements-tabnavigation": {
+      "id": "components-navigation-elements-tabnavigation",
+      "path": "./stories/navigation/TabNavigation/TabNavigation.stories.tsx",
+      "name": "TabNavigation",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TabNavigation",
+        "exportName": "TabNavigation",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"underline\" | \"pill\" | \"contained\"",
+              "value": [
+                {
+                  "value": "\"underline\""
+                },
+                {
+                  "value": "\"pill\""
+                },
+                {
+                  "value": "\"contained\""
+                }
+              ]
+            },
+            "description": "Visual style of the tabs",
+            "defaultValue": {
+              "value": "\"underline\""
+            },
+            "parent": {
+              "name": "TabNavigationProps",
+              "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabNavigationProps",
+                "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"justify\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"justify\""
+                }
+              ]
+            },
+            "description": "Alignment of the tabs",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "TabNavigationProps",
+              "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabNavigationProps",
+                "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the tabs",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "TabNavigationProps",
+              "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabNavigationProps",
+                "fileName": "src/components/navigation/TabNavigation/TabNavigation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the tabs",
+          "type": {
+            "required": false,
+            "raw": "\"underline\" | \"pill\" | \"contained\"",
+            "name": "enum",
+            "value": [
+              "underline",
+              "pill",
+              "contained"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"underline\" | \"pill\" | \"contained\""
+            },
+            "defaultValue": {
+              "summary": "\"underline\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alignment of the tabs",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"justify\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "justify"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"justify\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the tabs",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

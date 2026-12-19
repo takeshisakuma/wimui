@@ -1,0 +1,621 @@
+{
+  "components": {
+    "components-advanced-inputs-taginput": {
+      "id": "components-advanced-inputs-taginput",
+      "path": "./stories/form/TagInput/TagInput.stories.tsx",
+      "name": "TagInput",
+      "description": "Input component for managing free-form tags.\nTags are committed with the Enter key or a comma. Pasted text is split on commas, line breaks and tabs.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TagInput",
+        "exportName": "TagInput",
+        "filePath": "src/components/form/TagInput/TagInput.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "List of tags (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Initial list of tags (uncontrolled)",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(tags: string[]) => void"
+            },
+            "description": "Callback when the tags change",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder for the input",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the field",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with a native `<form>`. Each tag is sent as its own hidden input (read them with `FormData.getAll`), and a form reset restores `defaultValue` when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "allowDelete": {
+            "name": "allowDelete",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether tags can be deleted",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          },
+          "maxTags": {
+            "name": "maxTags",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of tags that can be entered",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagInputProps",
+              "fileName": "src/components/form/TagInput/TagInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagInputProps",
+                "fileName": "src/components/form/TagInput/TagInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "List of tags (controlled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initial list of tags (uncontrolled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the tags change",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tags: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(tags: string[]) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder for the input",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the input is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the field",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with a native `<form>`. Each tag is sent as its own hidden input (read them with `FormData.getAll`), and a form reset restores `defaultValue` when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "allowDelete": {
+          "name": "allowDelete",
+          "description": "Whether tags can be deleted",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "maxTags": {
+          "name": "maxTags",
+          "description": "Maximum number of tags that can be entered",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

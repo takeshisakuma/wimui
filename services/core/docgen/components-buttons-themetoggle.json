@@ -1,0 +1,503 @@
+{
+  "components": {
+    "components-buttons-themetoggle": {
+      "id": "components-buttons-themetoggle",
+      "path": "./stories/form/ThemeToggle/ThemeToggle.stories.tsx",
+      "name": "ThemeToggle",
+      "description": "ThemeToggle switches the app between light, dark, and system themes. It writes\n`data-theme` to the document root (the attribute the design tokens key off)\nand persists the choice to localStorage.\n\nPrefer wrapping the app in `WimProvider` for theme/density/locale. When both\ndrive the same document theme, lift state and set `applyToDocument={false}` here.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThemeToggle",
+        "exportName": "ThemeToggle",
+        "filePath": "src/components/form/ThemeToggle/ThemeToggle.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"light\" | \"dark\" | \"system\"",
+              "value": [
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"system\""
+                }
+              ]
+            },
+            "description": "Selected mode (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"light\" | \"dark\" | \"system\"",
+              "value": [
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"system\""
+                }
+              ]
+            },
+            "description": "Initially selected mode (uncontrolled)",
+            "defaultValue": {
+              "value": "\"system\""
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(mode: WimTheme) => void"
+            },
+            "description": "Callback when the mode changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "modes": {
+            "name": "modes",
+            "required": false,
+            "type": {
+              "name": "WimTheme[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"dark\" | \"light\" | \"system\"",
+                "value": [
+                  {
+                    "value": "\"dark\""
+                  },
+                  {
+                    "value": "\"light\""
+                  },
+                  {
+                    "value": "\"system\""
+                  }
+                ]
+              }
+            },
+            "description": "Modes to offer, in cycle order",
+            "defaultValue": {
+              "value": "[\"light\", \"dark\"]"
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"icon\" | \"segmented\"",
+              "value": [
+                {
+                  "value": "\"icon\""
+                },
+                {
+                  "value": "\"segmented\""
+                }
+              ]
+            },
+            "description": "\"icon\" cycles modes on a single button; \"segmented\" shows one button per mode",
+            "defaultValue": {
+              "value": "\"icon\""
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the control",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "storageKey": {
+            "name": "storageKey",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "localStorage key used to persist the choice; pass null to disable persistence",
+            "defaultValue": {
+              "value": "\"wim-theme\""
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "applyToDocument": {
+            "name": "applyToDocument",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to apply the selected mode to the document root as `data-theme`",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "ThemeToggleLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThemeToggleProps",
+              "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeToggleProps",
+                "fileName": "src/components/form/ThemeToggle/ThemeToggle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Selected mode (controlled)",
+          "type": {
+            "required": false,
+            "raw": "\"light\" | \"dark\" | \"system\"",
+            "name": "enum",
+            "value": [
+              "light",
+              "dark",
+              "system"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"light\" | \"dark\" | \"system\""
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially selected mode (uncontrolled)",
+          "type": {
+            "required": false,
+            "raw": "\"light\" | \"dark\" | \"system\"",
+            "name": "enum",
+            "value": [
+              "light",
+              "dark",
+              "system"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"light\" | \"dark\" | \"system\""
+            },
+            "defaultValue": {
+              "summary": "\"system\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the mode changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(mode: WimTheme) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mode: WimTheme) => void"
+            }
+          }
+        },
+        "modes": {
+          "name": "modes",
+          "description": "Modes to offer, in cycle order",
+          "type": {
+            "required": false,
+            "raw": "WimTheme[]",
+            "name": "array",
+            "value": {
+              "raw": "\"dark\" | \"light\" | \"system\"",
+              "name": "enum",
+              "value": [
+                "dark",
+                "light",
+                "system"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "WimTheme[]"
+            },
+            "defaultValue": {
+              "summary": "['light', 'dark']"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "\"icon\" cycles modes on a single button; \"segmented\" shows one button per mode",
+          "type": {
+            "required": false,
+            "raw": "\"icon\" | \"segmented\"",
+            "name": "enum",
+            "value": [
+              "icon",
+              "segmented"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"icon\" | \"segmented\""
+            },
+            "defaultValue": {
+              "summary": "\"icon\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the control",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "storageKey": {
+          "name": "storageKey",
+          "description": "localStorage key used to persist the choice; pass null to disable persistence",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"wim-theme\""
+            }
+          }
+        },
+        "applyToDocument": {
+          "name": "applyToDocument",
+          "description": "Whether to apply the selected mode to the document root as `data-theme`",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeToggleLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeToggleLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

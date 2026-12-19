@@ -1,0 +1,230 @@
+{
+  "components": {
+    "components-alerts-notifications-alert": {
+      "id": "components-alerts-notifications-alert",
+      "name": "Alert",
+      "path": "./stories/feedback/Alert/Alert.stories.tsx",
+      "import": "import { Alert } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-alert--default": {
+          "id": "components-alerts-notifications-alert--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"default\"\n      title={args.title || t(\"story.alert_update_title\")}\n      description={args.description || t(\"story.alert_update_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"default\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_update_title\")}\n      description={args.description || t(\"story.alert_update_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--info": {
+          "id": "components-alerts-notifications-alert--info",
+          "name": "Info",
+          "snippet": "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"info\"\n      title={args.title || t(\"story.alert_info_title\")}\n      description={args.description || t(\"story.alert_info_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_info_title\")}\n      description={args.description || t(\"story.alert_info_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--success": {
+          "id": "components-alerts-notifications-alert--success",
+          "name": "Success",
+          "snippet": "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"success\"\n      title={args.title || t(\"story.alert_success_title\")}\n      description={args.description || t(\"story.alert_success_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"success\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_success_title\")}\n      description={args.description || t(\"story.alert_success_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--warning": {
+          "id": "components-alerts-notifications-alert--warning",
+          "name": "Warning",
+          "snippet": "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"warning\"\n      title={args.title || t(\"story.alert_warning_title\")}\n      description={args.description || t(\"story.alert_warning_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_warning_title\")}\n      description={args.description || t(\"story.alert_warning_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--danger": {
+          "id": "components-alerts-notifications-alert--danger",
+          "name": "Danger",
+          "snippet": "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"danger\"\n      title={args.title || t(\"story.alert_error_title\")}\n      description={args.description || t(\"story.alert_error_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"danger\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_error_title\")}\n      description={args.description || t(\"story.alert_error_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--without-title": {
+          "id": "components-alerts-notifications-alert--without-title",
+          "name": "Without Title",
+          "snippet": "const WithoutTitle = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"info\"\n      description={args.description || t(\"story.alert_no_title_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const WithoutTitle = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      description={args.description || t(\"story.alert_no_title_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--with-close-button": {
+          "id": "components-alerts-notifications-alert--with-close-button",
+          "name": "With Close Button",
+          "snippet": "const WithCloseButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"success\"\n      title={args.title || t(\"story.alert_dismiss_title\")}\n      description={args.description || t(\"story.alert_dismiss_desc\")}\n      onClose={args.onClose ?? (() => console.log(\"Alert closed\"))}\n    />\n  );\n};",
+          "template": [
+            "const WithCloseButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"success\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "onClose",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_dismiss_title\")}\n      description={args.description || t(\"story.alert_dismiss_desc\")}\n      onClose={args.onClose ?? (() => console.log(\"Alert closed\"))}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-alert--long-content": {
+          "id": "components-alerts-notifications-alert--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert\n      intent=\"info\"\n      title={args.title || t(\"story.alert_update_title\")}\n      description={args.description || t(\"story.alert_update_desc\")}\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};",
+          "template": [
+            "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Alert",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "onClose",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_update_title\")}\n      description={args.description || t(\"story.alert_update_desc\")}\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

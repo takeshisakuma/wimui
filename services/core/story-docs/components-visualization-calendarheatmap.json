@@ -1,0 +1,33 @@
+{
+  "components": {
+    "components-visualization-calendarheatmap": {
+      "id": "components-visualization-calendarheatmap",
+      "name": "CalendarHeatmap",
+      "path": "./stories/data-display/CalendarHeatmap/CalendarHeatmap.stories.tsx",
+      "import": "import { CalendarHeatmap, Label } from 'wimui';",
+      "stories": {
+        "components-visualization-calendarheatmap--default": {
+          "id": "components-visualization-calendarheatmap--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const currentYear = new Date().getFullYear();\n  const mockData = React.useMemo(() => generateMockData(currentYear), [currentYear]);\n\n  return (\n    <Label label={t(\"story.heatmap_label\")}>\n      <CalendarHeatmap data={mockData} year={currentYear} />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const currentYear = new Date().getFullYear();\n  const mockData = React.useMemo(() => generateMockData(currentYear), [currentYear]);\n\n  return (\n    <Label label={t(\"story.heatmap_label\")}>\n      <CalendarHeatmap",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "year"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " data={mockData} year={currentYear} />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

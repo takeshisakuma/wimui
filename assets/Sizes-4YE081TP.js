@@ -1,0 +1,20 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{On as t}from"./iframe-BH5xGdKt.js";import{L as n,R as r,h as i,u as a}from"./blocks-NurQNuxa.js";import{n as o,t as s}from"./T-ClJBVhwR.js";function c(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,hr:`hr`,...r(),...e.components};return u.jsxs(u.Fragment,{children:[u.jsx(a,{title:`Foundation/Sizes`}),`
+`,u.jsx(t.h1,{id:``,children:u.jsx(s,{k:`sizes.title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`sizes.desc`})}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-1`,children:u.jsx(s,{k:`sizes.scale_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`sizes.scale_desc`})}),`
+`,u.jsx(t.h2,{id:`-2`,children:u.jsx(s,{k:`sizes.choose_title`})}),`
+`,u.jsxs(`table`,{children:[u.jsx(`thead`,{children:u.jsxs(`tr`,{children:[u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_size`})}),u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_when`})}),u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_not`})})]})}),u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`sm`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.sm_when`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.sm_not`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`md`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.md_when`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.md_not`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`lg`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.lg_when`})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.lg_not`})})]})]})]}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-3`,children:u.jsx(s,{k:`sizes.measured_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`sizes.measured_desc`})}),`
+`,u.jsxs(`table`,{children:[u.jsx(`thead`,{children:u.jsxs(`tr`,{children:[u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_token`})}),u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_default`})}),u.jsx(`th`,{children:u.jsx(s,{k:`sizes.col_compact`})})]})}),u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`--wim-height-xs`})}),u.jsx(`td`,{children:`24px`}),u.jsx(`td`,{children:`20px`})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`--wim-height-sm`})}),u.jsx(`td`,{children:`32px`}),u.jsx(`td`,{children:`28px`})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`--wim-height-md`})}),u.jsx(`td`,{children:`42px`}),u.jsx(`td`,{children:`36px`})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`--wim-height-lg`})}),u.jsx(`td`,{children:`48px`}),u.jsx(`td`,{children:`40px`})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`--wim-height-xl`})}),u.jsx(`td`,{children:`64px`}),u.jsx(`td`,{children:`56px`})]})]})]}),`
+`,u.jsx(t.h3,{id:`-4`,children:u.jsx(s,{k:`sizes.tap_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`sizes.tap_desc`})}),`
+`,u.jsx(`table`,{children:u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`strong`,{children:u.jsx(s,{k:`sizes.tap_1`})})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.tap_1_desc`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`strong`,{children:u.jsx(s,{k:`sizes.tap_2`})})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.tap_2_desc`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`strong`,{children:u.jsx(s,{k:`sizes.tap_3`})})}),u.jsx(`td`,{children:u.jsx(s,{k:`sizes.tap_3_desc`})})]})]})}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-5`,children:u.jsx(s,{k:`sizes.density_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`sizes.density_desc`})}),`
+`,u.jsxs(`p`,{children:[u.jsx(s,{k:`sizes.density_link`}),` `,u.jsx(`a`,{href:`./?path=/docs/token-density--docs`,target:`_top`,children:u.jsx(s,{k:`guide.density_title`})})]})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?u.jsx(t,{...e,children:u.jsx(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),i(),o()})))()}d();export{l as default};

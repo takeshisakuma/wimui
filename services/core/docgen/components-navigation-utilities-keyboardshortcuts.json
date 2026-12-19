@@ -1,0 +1,246 @@
+{
+  "components": {
+    "components-navigation-utilities-keyboardshortcuts": {
+      "id": "components-navigation-utilities-keyboardshortcuts",
+      "path": "./stories/navigation/KeyboardShortcuts/KeyboardShortcuts.stories.tsx",
+      "name": "KeyboardShortcuts",
+      "description": "Displays a list of keyboard shortcuts.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KeyboardShortcuts",
+        "exportName": "KeyboardShortcuts",
+        "filePath": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Section title",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+              }
+            ]
+          },
+          "shortcuts": {
+            "name": "shortcuts",
+            "required": true,
+            "type": {
+              "name": "ShortcutItem[]",
+              "element": {
+                "name": "ShortcutItem"
+              }
+            },
+            "description": "List of shortcuts to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardShortcutsProps",
+              "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+              }
+            ]
+          },
+          "titleLevel": {
+            "name": "titleLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "`title` を見出しとして描くときの段（T211）。渡さなければ見出しにならず `p` のまま。\n\nショートカット一覧は「編集」「移動」のように節ごとに積んで使うので、段で辿れると\n効く。ただし既定を見出しにはしない ── 段を決め打つとページに `h1` / `h2` がある\n場合に段が飛び、axe の `heading-order` が鳴る（T191 で `Footer` が実際に踏んだ）。\n段を決めるのはページ側の構造を知っている呼び出し元の仕事で、`Alert` の `titleTag`\n（既定 `div`）と同じ形。",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardShortcutsProps",
+              "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+              }
+            ]
+          },
+          "separator": {
+            "name": "separator",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Separator displayed between keys",
+            "defaultValue": {
+              "value": "\"+\""
+            },
+            "parent": {
+              "name": "KeyboardShortcutsProps",
+              "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the list",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "KeyboardShortcutsProps",
+              "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/KeyboardShortcuts/KeyboardShortcuts.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Section title",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shortcuts": {
+          "name": "shortcuts",
+          "description": "List of shortcuts to display",
+          "type": {
+            "required": true,
+            "raw": "ShortcutItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ShortcutItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ShortcutItem[]"
+            }
+          }
+        },
+        "titleLevel": {
+          "name": "titleLevel",
+          "description": "`title` を見出しとして描くときの段（T211）。渡さなければ見出しにならず `p` のまま。\n\nショートカット一覧は「編集」「移動」のように節ごとに積んで使うので、段で辿れると\n効く。ただし既定を見出しにはしない ── 段を決め打つとページに `h1` / `h2` がある\n場合に段が飛び、axe の `heading-order` が鳴る（T191 で `Footer` が実際に踏んだ）。\n段を決めるのはページ側の構造を知っている呼び出し元の仕事で、`Alert` の `titleTag`\n（既定 `div`）と同じ形。",
+          "type": {
+            "required": false,
+            "raw": "2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3 | 4 | 5 | 6"
+            }
+          }
+        },
+        "separator": {
+          "name": "separator",
+          "description": "Separator displayed between keys",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"+\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the list",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

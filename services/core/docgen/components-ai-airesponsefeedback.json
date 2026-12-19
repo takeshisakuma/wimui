@@ -1,0 +1,228 @@
+{
+  "components": {
+    "components-ai-airesponsefeedback": {
+      "id": "components-ai-airesponsefeedback",
+      "path": "./stories/ai/AIResponseFeedback/AIResponseFeedback.stories.tsx",
+      "name": "AIResponseFeedback",
+      "description": "AIResponseFeedback renders thumbs-up/down and optional regenerate controls\nfor rating an AI-generated response.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AIResponseFeedback",
+        "exportName": "AIResponseFeedback",
+        "filePath": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx",
+        "props": {
+          "feedback": {
+            "name": "feedback",
+            "required": false,
+            "type": {
+              "name": "AIFeedbackValue | null | undefined"
+            },
+            "description": "Currently selected feedback value (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          },
+          "defaultFeedback": {
+            "name": "defaultFeedback",
+            "required": false,
+            "type": {
+              "name": "AIFeedbackValue | null | undefined"
+            },
+            "description": "Default feedback value (uncontrolled)",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          },
+          "onFeedback": {
+            "name": "onFeedback",
+            "required": false,
+            "type": {
+              "name": "(value: AIFeedbackValue | null) => void"
+            },
+            "description": "Called when user clicks a feedback button. Passes null when deselected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          },
+          "showRegenerate": {
+            "name": "showRegenerate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the regenerate button",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          },
+          "onRegenerate": {
+            "name": "onRegenerate",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the regenerate button is clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether all buttons are disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AIResponseFeedbackProps",
+              "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AIResponseFeedbackProps",
+                "fileName": "src/components/ai/AIResponseFeedback/AIResponseFeedback.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "feedback": {
+          "name": "feedback",
+          "description": "Currently selected feedback value (controlled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AIFeedbackValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AIFeedbackValue | null | undefined"
+            }
+          }
+        },
+        "defaultFeedback": {
+          "name": "defaultFeedback",
+          "description": "Default feedback value (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AIFeedbackValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AIFeedbackValue | null | undefined"
+            }
+          }
+        },
+        "onFeedback": {
+          "name": "onFeedback",
+          "description": "Called when user clicks a feedback button. Passes null when deselected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: AIFeedbackValue | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: AIFeedbackValue | null) => void"
+            }
+          }
+        },
+        "showRegenerate": {
+          "name": "showRegenerate",
+          "description": "Whether to show the regenerate button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onRegenerate": {
+          "name": "onRegenerate",
+          "description": "Called when the regenerate button is clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether all buttons are disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

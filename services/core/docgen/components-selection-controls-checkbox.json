@@ -1,0 +1,164 @@
+{
+  "components": {
+    "components-selection-controls-checkbox": {
+      "id": "components-selection-controls-checkbox",
+      "path": "./stories/form/Checkbox/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "Checkbox component for boolean user input.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label content rendered next to the checkbox",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the indeterminate (mixed) state",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display as an error state (aria-invalid is applied)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/form/Checkbox/Checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Label content rendered next to the checkbox",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "Whether to show the indeterminate (mixed) state",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Whether to display as an error state (aria-invalid is applied)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

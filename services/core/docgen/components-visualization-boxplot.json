@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-visualization-boxplot": {
+      "id": "components-visualization-boxplot",
+      "path": "./stories/charts/BoxPlot/BoxPlot.stories.tsx",
+      "name": "BoxPlot",
+      "description": "Shows how values are spread within each group — response times per endpoint,\nsalaries per role, scores per class.\n\n**A box plot shows the shape of a distribution, not one number for it.** Two\ngroups with the same average can have completely different boxes, which is\nexactly what a `BarChart` of averages hides.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BoxPlot",
+        "exportName": "BoxPlot",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "BoxPlotItem[]",
+              "element": {
+                "name": "BoxPlotItem"
+              }
+            },
+            "description": "One entry per group. Each is a five-number summary, already computed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxPlotProps",
+              "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "BoxPlotProps",
+              "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "BoxPlotProps",
+              "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxPlotProps",
+              "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxPlotProps",
+              "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/BoxPlot/BoxPlot.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "One entry per group. Each is a five-number summary, already computed.",
+          "type": {
+            "required": true,
+            "raw": "BoxPlotItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BoxPlotItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "BoxPlotItem[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

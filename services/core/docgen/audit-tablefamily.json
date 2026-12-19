@@ -1,0 +1,469 @@
+{
+  "components": {
+    "audit-tablefamily": {
+      "id": "audit-tablefamily",
+      "path": "./stories/Audit/TableFamilyAudit.stories.tsx",
+      "name": "TableFamily",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Table",
+        "exportName": "Table",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "striped": {
+            "name": "striped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show striped (zebra) rows",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show borders between cells",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "hoverable": {
+            "name": "hoverable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether rows highlight on hover",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "stickyHeader": {
+            "name": "stickyHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the header sticks to the top while scrolling",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "scrollbar": {
+            "name": "scrollbar",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"subtle\" | \"hidden\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"hidden\""
+                }
+              ]
+            },
+            "description": "Scrollbar style of the container",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "mobileCard": {
+            "name": "mobileCard",
+            "required": false,
+            "type": {
+              "name": "boolean | \"sm\" | \"md\" | undefined"
+            },
+            "description": "Mobile view: switch to a card layout below a container width.\n`true` / `\"sm\"` switches under 576px, `\"md\"` under 768px (the old default).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the container (enables vertical scrolling)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Maximum height of the container (enables vertical scrolling)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class name for the scroll container",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          },
+          "card": {
+            "name": "card",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add outer border and border-radius to the container (DataGrid look)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/data-display/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/data-display/Table/Table.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "Whether to show striped (zebra) rows",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Whether to show borders between cells",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hoverable": {
+          "name": "hoverable",
+          "description": "Whether rows highlight on hover",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "Whether the header sticks to the top while scrolling",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "scrollbar": {
+          "name": "scrollbar",
+          "description": "Scrollbar style of the container",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"subtle\" | \"hidden\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "subtle",
+              "hidden"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"subtle\" | \"hidden\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "mobileCard": {
+          "name": "mobileCard",
+          "description": "Mobile view: switch to a card layout below a container width.\n`true` / `\"sm\"` switches under 576px, `\"md\"` under 768px (the old default).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"sm\" | \"md\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"sm\" | \"md\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the container (enables vertical scrolling)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Maximum height of the container (enables vertical scrolling)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "Additional class name for the scroll container",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "card": {
+          "name": "card",
+          "description": "Add outer border and border-radius to the container (DataGrid look)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

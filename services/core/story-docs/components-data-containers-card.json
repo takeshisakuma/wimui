@@ -1,0 +1,174 @@
+{
+  "components": {
+    "components-data-containers-card": {
+      "id": "components-data-containers-card",
+      "name": "Card",
+      "path": "./stories/data-display/Card/Card.stories.tsx",
+      "import": "import { Button, Card, Group, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-data-containers-card--default": {
+          "id": "components-data-containers-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card style={{ width: \"300px\" }}>\n      <Card.Body>\n        <h3>{t(\"story.card_default_title\")}</h3>\n        <p>{t(\"story.card_default_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: \"300px\" }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Card.Body>\n        <h3>{t(\"story.card_default_title\")}</h3>\n        <p>{t(\"story.card_default_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-data-containers-card--elevated": {
+          "id": "components-data-containers-card--elevated",
+          "name": "Elevated",
+          "snippet": "const Elevated = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"elevated\" style={{ width: \"300px\" }}>\n      <Card.Body>\n        <h3>{t(\"story.card_elevated_title\")}</h3>\n        <p>{t(\"story.card_elevated_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};",
+          "template": [
+            "const Elevated = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"elevated\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: \"300px\" }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Card.Body>\n        <h3>{t(\"story.card_elevated_title\")}</h3>\n        <p>{t(\"story.card_elevated_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-data-containers-card--outline": {
+          "id": "components-data-containers-card--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"outline\" style={{ width: \"300px\" }}>\n      <Card.Body>\n        <h3>{t(\"story.card_outline_title\")}</h3>\n        <p>{t(\"story.card_outline_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: \"300px\" }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Card.Body>\n        <h3>{t(\"story.card_outline_title\")}</h3>\n        <p>{t(\"story.card_outline_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-data-containers-card--flat": {
+          "id": "components-data-containers-card--flat",
+          "name": "Flat",
+          "snippet": "const Flat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"flat\" style={{ width: \"300px\" }}>\n      <Card.Body>\n        <h3>{t(\"story.card_flat_title\")}</h3>\n        <p>{t(\"story.card_flat_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};",
+          "template": [
+            "const Flat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"flat\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: \"300px\" }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Card.Body>\n        <h3>{t(\"story.card_flat_title\")}</h3>\n        <p>{t(\"story.card_flat_desc\")}</p>\n      </Card.Body>\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-data-containers-card--with-header-and-footer": {
+          "id": "components-data-containers-card--with-header-and-footer",
+          "name": "With Header And Footer",
+          "snippet": "const WithHeaderAndFooter = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"elevated\" style={{ width: \"400px\" }}>\n      <Card.Header>\n        <h4 style={{ margin: 0 }}>{t(\"story.card_header_title\")}</h4>\n      </Card.Header>\n      <Card.Body>\n        <p>{t(\"story.card_body_text\")}</p>\n      </Card.Body>\n      <Card.Footer>\n        <div\n          style={{ display: \"flex\", justifyContent: \"flex-end\", gap: \"8px\" }}\n        >\n          <Button variant=\"outline\" size=\"sm\">{t(\"story.card_cancel\")}</Button>\n          <Button variant=\"solid\" size=\"sm\">{t(\"story.card_save\")}</Button>\n        </div>\n      </Card.Footer>\n    </Card>\n  );\n};",
+          "template": [
+            "const WithHeaderAndFooter = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"elevated\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ width: \"400px\" }}>\n      <Card.Header>\n        <h4 style={{ margin: 0 }}>{t(\"story.card_header_title\")}</h4>\n      </Card.Header>\n      <Card.Body>\n        <p>{t(\"story.card_body_text\")}</p>\n      </Card.Body>\n      <Card.Footer>\n        <div\n          style={{ display: \"flex\", justifyContent: \"flex-end\", gap: \"8px\" }}\n        >\n          <Button variant=\"outline\" size=\"sm\">{t(\"story.card_cancel\")}</Button>\n          <Button variant=\"solid\" size=\"sm\">{t(\"story.card_save\")}</Button>\n        </div>\n      </Card.Footer>\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-data-containers-card--link-card": {
+          "id": "components-data-containers-card--link-card",
+          "name": "Link Card",
+          "snippet": "const LinkCard = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"sm\">\n      <Card interactive>\n        <Group justify=\"between\" align=\"center\" gap=\"md\">\n          <Stack gap=\"2xs\">\n            <Card.Link href=\"#order-4281\">{t(\"story.card_link_order_1\")}</Card.Link>\n            <Text size=\"sm\" color=\"text-secondary\">\n              {t(\"story.card_link_order_1_meta\")}\n            </Text>\n          </Stack>\n          <Button variant=\"outline\" size=\"sm\">\n            {t(\"story.card_link_buy_again\")}\n          </Button>\n        </Group>\n      </Card>\n      <Card interactive>\n        <Stack gap=\"2xs\">\n          <Card.Link href=\"#order-4307\">{t(\"story.card_link_order_2\")}</Card.Link>\n          <Text size=\"sm\" color=\"text-secondary\">\n            {t(\"story.card_link_order_2_meta\")}\n          </Text>\n        </Stack>\n      </Card>\n    </Stack>\n  );\n};",
+          "template": [
+            "const LinkCard = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"sm\">\n      <Card interactive>\n        <Group justify=\"between\" align=\"center\" gap=\"md\">\n          <Stack gap=\"2xs\">\n            <Card.Link href=\"#order-4281\">{t(\"story.card_link_order_1\")}</Card.Link>\n            <Text size=\"sm\" color=\"text-secondary\">\n              {t(\"story.card_link_order_1_meta\")}\n            </Text>\n          </Stack>\n          <Button variant=\"outline\" size=\"sm\">\n            {t(\"story.card_link_buy_again\")}\n          </Button>\n        </Group>\n      </Card>\n      <Card interactive>\n        <Stack gap=\"2xs\">\n          <Card.Link href=\"#order-4307\">{t(\"story.card_link_order_2\")}</Card.Link>\n          <Text size=\"sm\" color=\"text-secondary\">\n            {t(\"story.card_link_order_2_meta\")}\n          </Text>\n        </Stack>\n      </Card>\n    </Stack>\n  );\n};"
+          ],
+          "description": "カード全体が押せるリンク（T365・`Card.Link`）。題のリンクがカード全体に広がり、\n「もう一度買う」は別に押せる（リンクの中にボタンを入れ子にしない）。2 枚目はボタンを持たない。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

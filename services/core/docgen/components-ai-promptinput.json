@@ -1,0 +1,612 @@
+{
+  "components": {
+    "components-ai-promptinput": {
+      "id": "components-ai-promptinput",
+      "path": "./stories/ai/PromptInput/PromptInput.stories.tsx",
+      "name": "PromptInput",
+      "description": "PromptInput is a specialized input for AI prompts, \nsupporting auto-resizing, file attachments, and submission logic.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PromptInput",
+        "exportName": "PromptInput",
+        "filePath": "src/components/ai/PromptInput/PromptInput.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Current text value (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Default value (uncontrolled)",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when value changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when user submits (Enter or button click)",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of characters",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether a response is in progress. The text box becomes read-only and sending is blocked; focus stays\nwhere it is (nothing is set to `disabled`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "showAttach": {
+            "name": "showAttach",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the attachment button",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "onAttach": {
+            "name": "onAttach",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when attachment button is clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "maxRows": {
+            "name": "maxRows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of rows to show before scrolling",
+            "defaultValue": {
+              "value": "8"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input should take up the full width of its container",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label for the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is required",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout of the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "PromptInputProps",
+              "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PromptInputProps",
+                "fileName": "src/components/ai/PromptInput/PromptInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Current text value (controlled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Default value (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when value changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Callback when user submits (Enter or button click)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Maximum number of characters",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the input is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Whether a response is in progress. The text box becomes read-only and sending is blocked; focus stays\nwhere it is (nothing is set to `disabled`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showAttach": {
+          "name": "showAttach",
+          "description": "Whether to show the attachment button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onAttach": {
+          "name": "onAttach",
+          "description": "Callback when attachment button is clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "maxRows": {
+          "name": "maxRows",
+          "description": "Maximum number of rows to show before scrolling",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "8"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether the input should take up the full width of its container",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label for the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the field is required",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout of the field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

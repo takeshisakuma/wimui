@@ -1,0 +1,303 @@
+{
+  "components": {
+    "components-alerts-notifications-snackbar": {
+      "id": "components-alerts-notifications-snackbar",
+      "name": "Snackbar",
+      "path": "./stories/feedback/Snackbar/Snackbar.stories.tsx",
+      "import": "import { Button, Snackbar } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-snackbar--default": {
+          "id": "components-alerts-notifications-snackbar--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"default\" position=\"bottom-center\"\n      message={args.message || t(\"story.snackbar_message\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"bottom-center\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent",
+                "position"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_message\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--with-action": {
+          "id": "components-alerts-notifications-snackbar--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open\n      message={args.message || t(\"story.snackbar_deleted\")}\n      actionLabel={args.actionLabel || t(\"story.snackbar_undo\")}\n      onAction={() => alert(t(\"story.snackbar_undo_clicked\"))}\n    />\n  );\n};",
+          "template": [
+            "const WithAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "actionLabel",
+                "onAction",
+                "open"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_deleted\")}\n      actionLabel={args.actionLabel || t(\"story.snackbar_undo\")}\n      onAction={() => alert(t(\"story.snackbar_undo_clicked\"))}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--with-close-button": {
+          "id": "components-alerts-notifications-snackbar--with-close-button",
+          "name": "With Close Button",
+          "snippet": "const WithCloseButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open showCloseButton autoHideDuration={0}\n      message={args.message || t(\"story.snackbar_persistent\")}\n    />\n  );\n};",
+          "template": [
+            "const WithCloseButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCloseButton",
+              "text": " showCloseButton",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHideDuration",
+              "text": " autoHideDuration={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "showCloseButton",
+                "autoHideDuration"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_persistent\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--success": {
+          "id": "components-alerts-notifications-snackbar--success",
+          "name": "Success",
+          "snippet": "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"success\"\n      message={args.message || t(\"story.snackbar_saved\")}\n    />\n  );\n};",
+          "template": [
+            "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_saved\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--danger": {
+          "id": "components-alerts-notifications-snackbar--danger",
+          "name": "Danger",
+          "snippet": "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"danger\"\n      message={args.message || t(\"story.snackbar_failed\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_failed\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--warning": {
+          "id": "components-alerts-notifications-snackbar--warning",
+          "name": "Warning",
+          "snippet": "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"warning\"\n      message={args.message || t(\"story.snackbar_storage_full\")}\n    />\n  );\n};",
+          "template": [
+            "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_storage_full\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--info": {
+          "id": "components-alerts-notifications-snackbar--info",
+          "name": "Info",
+          "snippet": "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"info\"\n      message={args.message || t(\"story.snackbar_update_available\")}\n    />\n  );\n};",
+          "template": [
+            "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_update_available\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--long-content": {
+          "id": "components-alerts-notifications-snackbar--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar\n      open intent=\"warning\"\n      message={args.message || t(\"story.snackbar_long_message\")}\n    />\n  );\n};",
+          "template": [
+            "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Snackbar",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n      open",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "open",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      message={args.message || t(\"story.snackbar_long_message\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-snackbar--interactive-demo": {
+          "id": "components-alerts-notifications-snackbar--interactive-demo",
+          "name": "Interactive Demo",
+          "snippet": "const InteractiveDemo = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div style={{ padding: \"40px\" }}>\n      <Button\n        onClick={() => setOpen(true)}\n        variant=\"solid\"\n\n      >{t(\"story.snackbar_show\")}</Button>\n      <Snackbar\n        message={t(\"story.snackbar_interactive\")}\n        open={open}\n        onClose={() => setOpen(false)}\n        actionLabel={t(\"story.snackbar_retry\")}\n        showCloseButton\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const InteractiveDemo = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div style={{ padding: \"40px\" }}>\n      <Button\n        onClick={() => setOpen(true)}\n        variant=\"solid\"\n\n      >{t(\"story.snackbar_show\")}</Button>\n      <Snackbar\n        message={t(\"story.snackbar_interactive\")}\n        open={open}\n        onClose={() => setOpen(false)}\n        actionLabel={t(\"story.snackbar_retry\")}\n        showCloseButton\n      />\n    </div>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

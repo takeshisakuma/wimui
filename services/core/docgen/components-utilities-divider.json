@@ -1,0 +1,103 @@
+{
+  "components": {
+    "components-utilities-divider": {
+      "id": "components-utilities-divider",
+      "path": "./stories/layout/Divider/Divider.stories.tsx",
+      "name": "Divider",
+      "description": "`Divider` is a component for visually separating content.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Divider",
+        "exportName": "Divider",
+        "filePath": "src/index.ts",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Orientation of the divider",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/layout/Divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Divider/Divider.tsx"
+              }
+            ]
+          },
+          "thickness": {
+            "name": "thickness",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Thickness of the line, in pixels. Left out, the line is as thick as every\nother hairline in the theme, so a theme that thickens its borders thickens\nthis too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/layout/Divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Divider/Divider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "Orientation of the divider",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "thickness": {
+          "name": "thickness",
+          "description": "Thickness of the line, in pixels. Left out, the line is as thick as every\nother hairline in the theme, so a theme that thickens its borders thickens\nthis too.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

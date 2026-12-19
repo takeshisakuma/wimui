@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-layout-aspectratio": {
+      "id": "components-layout-aspectratio",
+      "path": "./stories/layout/AspectRatio/AspectRatio.stories.tsx",
+      "name": "AspectRatio",
+      "description": "`AspectRatio` is a container that displays content while maintaining a given aspect ratio.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AspectRatio",
+        "exportName": "AspectRatio",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Child content",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/AspectRatio/AspectRatio.tsx"
+              }
+            ]
+          },
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Aspect ratio (e.g. 16 / 9, 1, 4 / 3)",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "AspectRatioProps",
+              "fileName": "src/components/layout/AspectRatio/AspectRatio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/AspectRatio/AspectRatio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Child content",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ratio": {
+          "name": "ratio",
+          "description": "Aspect ratio (e.g. 16 / 9, 1, 4 / 3)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

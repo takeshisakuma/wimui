@@ -1,0 +1,287 @@
+{
+  "components": {
+    "components-alerts-notifications-banner": {
+      "id": "components-alerts-notifications-banner",
+      "name": "Banner",
+      "path": "./stories/feedback/Banner/Banner.stories.tsx",
+      "import": "import { Banner, Button } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-banner--default": {
+          "id": "components-alerts-notifications-banner--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"default\"\n      title={args.title || t(\"story.banner_cookie_title\")}\n      description={args.description || t(\"story.banner_cookie_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"default\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_cookie_title\")}\n      description={args.description || t(\"story.banner_cookie_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--info": {
+          "id": "components-alerts-notifications-banner--info",
+          "name": "Info",
+          "snippet": "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"info\"\n      title={args.title || t(\"story.banner_update_title\")}\n      description={args.description || t(\"story.banner_update_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_update_title\")}\n      description={args.description || t(\"story.banner_update_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--success": {
+          "id": "components-alerts-notifications-banner--success",
+          "name": "Success",
+          "snippet": "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"success\"\n      title={args.title || t(\"story.alert_success_title\")}\n      description={args.description || t(\"story.banner_update_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"success\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.alert_success_title\")}\n      description={args.description || t(\"story.banner_update_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--warning": {
+          "id": "components-alerts-notifications-banner--warning",
+          "name": "Warning",
+          "snippet": "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"warning\"\n      title={args.title || t(\"story.banner_maint_title\")}\n      description={args.description || t(\"story.banner_maint_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_maint_title\")}\n      description={args.description || t(\"story.banner_maint_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--danger": {
+          "id": "components-alerts-notifications-banner--danger",
+          "name": "Danger",
+          "snippet": "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"danger\"\n      title={args.title || t(\"story.banner_conn_error_title\")}\n      description={args.description || t(\"story.banner_conn_error_desc\")}\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};",
+          "template": [
+            "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"danger\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "onClose",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_conn_error_title\")}\n      description={args.description || t(\"story.banner_conn_error_desc\")}\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--with-action": {
+          "id": "components-alerts-notifications-banner--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"info\"\n      title={args.title || t(\"story.banner_cookie_title\")}\n      description={args.description || t(\"story.banner_cookie_desc\")}\n      extra={\n        <Button size=\"sm\"\n          variant=\"outline\">{t(\"story.banner_btn_accept\")}</Button>\n      }\n    />\n  );\n};",
+          "template": [
+            "const WithAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "extra",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_cookie_title\")}\n      description={args.description || t(\"story.banner_cookie_desc\")}\n      extra={\n        <Button size=\"sm\"\n          variant=\"outline\">{t(\"story.banner_btn_accept\")}</Button>\n      }\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--with-close-and-action": {
+          "id": "components-alerts-notifications-banner--with-close-and-action",
+          "name": "With Close And Action",
+          "snippet": "const WithCloseAndAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"warning\"\n      title={args.title || t(\"story.banner_trial_title\")}\n      description={args.description || t(\"story.banner_trial_desc\")}\n      extra={\n        <Button size=\"sm\"\n          variant=\"solid\">{t(\"story.banner_btn_upgrade\")}</Button>\n      }\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};",
+          "template": [
+            "const WithCloseAndAction = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "extra",
+                "onClose",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_trial_title\")}\n      description={args.description || t(\"story.banner_trial_desc\")}\n      extra={\n        <Button size=\"sm\"\n          variant=\"solid\">{t(\"story.banner_btn_upgrade\")}</Button>\n      }\n      onClose={args.onClose ?? (() => {})}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--description-only": {
+          "id": "components-alerts-notifications-banner--description-only",
+          "name": "Description Only",
+          "snippet": "const DescriptionOnly = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"info\"\n      description={args.description || t(\"story.banner_no_title_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const DescriptionOnly = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      description={args.description || t(\"story.banner_no_title_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--long-content": {
+          "id": "components-alerts-notifications-banner--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"warning\"\n      title={args.title || t(\"story.banner_maint_title\")}\n      description={args.description || t(\"story.banner_long_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_maint_title\")}\n      description={args.description || t(\"story.banner_long_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-banner--no-icon": {
+          "id": "components-alerts-notifications-banner--no-icon",
+          "name": "No Icon",
+          "snippet": "const NoIcon = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner\n      intent=\"info\"\n      title={args.title || t(\"story.banner_simple_title\")}\n      description={args.description || t(\"story.banner_simple_desc\")}\n      icon={false}\n    />\n  );\n};",
+          "template": [
+            "const NoIcon = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Banner",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.banner_simple_title\")}\n      description={args.description || t(\"story.banner_simple_desc\")}\n      icon={false}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

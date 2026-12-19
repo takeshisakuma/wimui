@@ -1,0 +1,112 @@
+{
+  "components": {
+    "components-layout-group": {
+      "id": "components-layout-group",
+      "name": "Group",
+      "path": "./stories/layout/Group/Group.stories.tsx",
+      "import": "import { Button, DemoCell, Group } from 'wimui';",
+      "stories": {
+        "components-layout-group--basic": {
+          "id": "components-layout-group--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group gap={16}>\n      <Button variant=\"solid\">{t(\"story.group_first\", \"First\")}</Button>\n      <Button variant=\"outline\">{t(\"story.group_second\", \"Second\")}</Button>\n      <Button variant=\"ghost\">{t(\"story.group_third\", \"Third\")}</Button>\n    </Group>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button variant=\"solid\">{t(\"story.group_first\", \"First\")}</Button>\n      <Button variant=\"outline\">{t(\"story.group_second\", \"Second\")}</Button>\n      <Button variant=\"ghost\">{t(\"story.group_third\", \"Third\")}</Button>\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-layout-group--grow": {
+          "id": "components-layout-group--grow",
+          "name": "Grow",
+          "snippet": "const Grow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group grow gap={16}>\n      <Button variant=\"solid\">{t(\"story.group_first\", \"First\")}</Button>\n      <Button variant=\"outline\">{t(\"story.group_second\", \"Second\")}</Button>\n    </Group>\n  );\n};",
+          "template": [
+            "const Grow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group",
+            {
+              "kind": "attr",
+              "arg": "grow",
+              "text": " grow",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "grow",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button variant=\"solid\">{t(\"story.group_first\", \"First\")}</Button>\n      <Button variant=\"outline\">{t(\"story.group_second\", \"Second\")}</Button>\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-layout-group--align-end": {
+          "id": "components-layout-group--align-end",
+          "name": "Align End",
+          "snippet": "const AlignEnd = () => (\n  <Group align=\"end\" gap={16}>\n    <>\n      <DemoCell intent=\"primary\" p={0} w={40} h={40} />\n      <DemoCell intent=\"success\" p={0} w={40} h={80} />\n      <DemoCell intent=\"danger\" p={0} w={40} h={60} />\n    </>\n  </Group>\n);",
+          "template": [
+            "const AlignEnd = () => (\n  <Group",
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"end\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <DemoCell intent=\"primary\" p={0} w={40} h={40} />\n      <DemoCell intent=\"success\" p={0} w={40} h={80} />\n      <DemoCell intent=\"danger\" p={0} w={40} h={60} />\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Group>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

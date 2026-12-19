@@ -1,0 +1,45 @@
+{
+  "components": {
+    "patterns-admin": {
+      "id": "patterns-admin",
+      "name": "Admin",
+      "path": "./stories/Patterns/Admin/IntakeQueue.stories.tsx",
+      "import": "import {\n  Badge,\n  Box,\n  Breadcrumb,\n  Button,\n  Code,\n  Container,\n  CopyButton,\n  DataGrid,\n  Dialog,\n  Dropdown,\n  DropdownItem,\n  DropdownMenu,\n  DropdownTrigger,\n  EmptyState,\n  Group,\n  Icon,\n  IconButton,\n  InlineEdit,\n  MultiSelect,\n  PageHeader,\n  Popconfirm,\n  RelativeTime,\n  SearchInput,\n  Select,\n  Skeleton,\n  Snackbar,\n  Stack,\n  Tag,\n  Text,\n  Toolbar,\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from 'wimui';",
+      "stories": {
+        "patterns-admin--intake-queue-default": {
+          "id": "patterns-admin--intake-queue-default",
+          "name": "Intake queue",
+          "snippet": "const IntakeQueueDefault = () => <IntakeQueue />;",
+          "template": [
+            "const IntakeQueueDefault = () => <IntakeQueue />;"
+          ]
+        },
+        "patterns-admin--intake-queue-selected": {
+          "id": "patterns-admin--intake-queue-selected",
+          "name": "Intake queue / bulk selection",
+          "snippet": "const IntakeQueueSelected = () => <IntakeQueue initialSelected={[\"ET-2607-A3\", \"CO-2607-K11\", \"ET-2606-A9\"]} />;",
+          "template": [
+            "const IntakeQueueSelected = () => <IntakeQueue initialSelected={[\"ET-2607-A3\", \"CO-2607-K11\", \"ET-2606-A9\"]} />;"
+          ]
+        },
+        "patterns-admin--intake-queue-empty": {
+          "id": "patterns-admin--intake-queue-empty",
+          "name": "Intake queue / no matches",
+          "snippet": "const IntakeQueueEmpty = () => <IntakeQueue initialQuery=\"yirgacheffe\" />;",
+          "template": [
+            "const IntakeQueueEmpty = () => <IntakeQueue initialQuery=\"yirgacheffe\" />;"
+          ]
+        },
+        "patterns-admin--intake-queue-loading": {
+          "id": "patterns-admin--intake-queue-loading",
+          "name": "Intake queue / refetching",
+          "snippet": "const IntakeQueueLoading = () => <IntakeQueue loading />;",
+          "template": [
+            "const IntakeQueueLoading = () => <IntakeQueue loading />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

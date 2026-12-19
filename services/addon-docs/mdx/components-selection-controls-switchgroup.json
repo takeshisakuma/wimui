@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-selection-controls-switchgroup": {
+      "id": "components-selection-controls-switchgroup",
+      "name": "components-selection-controls-switchgroup",
+      "docs": {
+        "components-selection-controls-switchgroup--docs": {
+          "id": "components-selection-controls-switchgroup--docs",
+          "name": "Docs",
+          "path": "./stories/form/SwitchGroup/SwitchGroup.mdx",
+          "title": "Components/Selection Controls/SwitchGroup",
+          "content": "import {\n  Meta,\n  Title,\n  Description,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as SwitchGroupStories from \"./SwitchGroup.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SwitchGroupStories} />\n\n<Title />\n\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.switchgroup_title\" />\n</p>\n\n<p><T k=\"doc.switchgroup_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.switchgroup_design_intent\" /></p>\n\n<Docgen componentName=\"SwitchGroup\" section=\"anatomy\" />\n\n<Canvas of={SwitchGroupStories.Default} />\n\n<Docgen componentName=\"SwitchGroup\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.story_horizontal\" />\n<Canvas of={SwitchGroupStories.Horizontal} />\n\n### <T k=\"doc.switchgroup_with_disabled_option\" />\n<Canvas of={SwitchGroupStories.WithDisabledOption} />\n\n## <T k=\"doc.guidelines_title\" />\n\n### <T k=\"doc.content_guidelines_title\" />\n<ul>\n  <li><T k=\"doc.switchgroup_content_order\" /></li>\n</ul>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.switchgroup_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>SwitchGroup</b></td>\n      <td><T k=\"doc.switchgroup_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Alternative</b></td>\n      <td><T k=\"doc.switchgroup_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.switchgroup_best_practice_1\" /></li>\n  <li><T k=\"doc.switchgroup_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.switchgroup_a11y_fieldset\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.switchgroup_scenario_privacy\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_collab_title\" /></strong></td>\n      <td><T k=\"doc.switchgroup_scenario_notify\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"SwitchGroup\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.switchgroup_keyboard_desc\" /></p>\n\n<Docgen componentName=\"SwitchGroup\" section=\"i18n\" />\n\n<Docgen componentName=\"SwitchGroup\" section=\"test\" />\n",
+          "summary": "## ## ### ### ## ### ## SwitchGroup Alternative ## ## ## ##"
+        }
+      }
+    }
+  }
+}

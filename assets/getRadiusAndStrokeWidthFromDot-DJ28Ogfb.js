@@ -1,0 +1,2 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Ps as t,Rs as n}from"./helpers-D6yTTO8o.js";function r(e){let t=!1,n;return function(...r){return t||(t=!0,n=e(...r)),n}}function i(){return(i=e((()=>{})))()}function a(e){var t=n(e);if(t!=null){var r=t.r,i=t.strokeWidth,a=Number(r),o=Number(i);return(Number.isNaN(a)||a<0)&&(a=3),(Number.isNaN(o)||o<0)&&(o=2),{r:a,strokeWidth:o}}return{r:3,strokeWidth:2}}function o(){return(o=e((()=>{t()})))()}export{r as i,o as n,i as r,a as t};

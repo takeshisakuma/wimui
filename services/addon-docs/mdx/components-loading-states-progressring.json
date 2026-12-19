@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-loading-states-progressring": {
+      "id": "components-loading-states-progressring",
+      "name": "components-loading-states-progressring",
+      "docs": {
+        "components-loading-states-progressring--docs": {
+          "id": "components-loading-states-progressring--docs",
+          "name": "Docs",
+          "path": "./stories/feedback/ProgressRing/ProgressRing.mdx",
+          "title": "Components/Loading States/ProgressRing",
+          "content": "import { Meta, Canvas, Controls, Title, Primary } from \"@storybook/addon-docs/blocks\";\nimport * as ProgressRingStories from \"./ProgressRing.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ProgressRingStories} />\n\n<Title />\n\n<p><T k=\"doc.progressring_long_desc\" /></p>\n\n<Canvas of={ProgressRingStories.Default} />\n<Controls of={ProgressRingStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<p><T k=\"doc.progressring_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<p><T k=\"doc.progressring_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.when_to_use\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>ProgressRing</code></td>\n      <td><T k=\"doc.progressring_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><code>Progress</code></td>\n      <td><T k=\"doc.progressring_choice_alt_fullwidth\" /></td>\n    </tr>\n    <tr>\n      <td><code>Spinner</code></td>\n      <td><T k=\"doc.progressring_choice_alt_unknown\" /></td>\n    </tr>\n    <tr>\n      <td><code>GaugeChart</code></td>\n      <td><T k=\"doc.progressring_choice_alt_number\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ProgressRing\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<p><T k=\"doc.progressring_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"doc.progressring_scenario_1\" /></li>\n  <li><T k=\"doc.progressring_scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.progressring_best_practice_1\" /></li>\n  <li><T k=\"doc.progressring_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"ProgressRing\" section=\"props\" />\n\n<Docgen componentName=\"ProgressRing\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<p><T k=\"doc.progressring_keyboard_desc\" /></p>\n\n## <T k=\"doc.i18n_title\" />\n\n<Docgen componentName=\"ProgressRing\" section=\"i18n\" />\n\n<Docgen componentName=\"ProgressRing\" section=\"test\" />\n\n<Primary />\n",
+          "summary": "## ## ProgressRing Progress Spinner GaugeChart ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

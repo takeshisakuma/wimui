@@ -1,0 +1,437 @@
+{
+  "components": {
+    "components-media-gallery": {
+      "id": "components-media-gallery",
+      "path": "./stories/media/Gallery/Gallery.stories.tsx",
+      "name": "Gallery",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Gallery",
+        "exportName": "Gallery",
+        "filePath": "src/components/media/Gallery/Gallery.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "GalleryItem[]",
+              "element": {
+                "name": "GalleryItem"
+              }
+            },
+            "description": "Images to display in the gallery",
+            "defaultValue": null,
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of grid columns. Default: 3.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Gap between items. Default: \"md\".",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "aspect": {
+            "name": "aspect",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"square\" | \"landscape\" | \"portrait\" | \"auto\"",
+              "value": [
+                {
+                  "value": "\"square\""
+                },
+                {
+                  "value": "\"landscape\""
+                },
+                {
+                  "value": "\"portrait\""
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "Aspect ratio for each image. Default: \"square\".",
+            "defaultValue": {
+              "value": "\"square\""
+            },
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "selectable": {
+            "name": "selectable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable multi-select with checkboxes. The photo click is `onItemClick`, not select.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Controlled selected IDs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "defaultSelected": {
+            "name": "defaultSelected",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Uncontrolled initial selected IDs.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(ids: string[]) => void"
+            },
+            "description": "Called when selection changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "onItemClick": {
+            "name": "onItemClick",
+            "required": false,
+            "type": {
+              "name": "(item: GalleryItem, index: number) => void"
+            },
+            "description": "Called when the item (not the checkbox) is clicked. Fires even when `selectable`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          },
+          "renderActions": {
+            "name": "renderActions",
+            "required": false,
+            "type": {
+              "name": "(params: { selectedIds: string[]; clearSelection: () => void; }) => ReactNode"
+            },
+            "description": "Render bulk-action toolbar when items are selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GalleryProps",
+              "fileName": "src/components/media/Gallery/Gallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GalleryProps",
+                "fileName": "src/components/media/Gallery/Gallery.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Images to display in the gallery",
+          "type": {
+            "required": true,
+            "raw": "GalleryItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GalleryItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GalleryItem[]"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Number of grid columns. Default: 3.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between items. Default: \"md\".",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "aspect": {
+          "name": "aspect",
+          "description": "Aspect ratio for each image. Default: \"square\".",
+          "type": {
+            "required": false,
+            "raw": "\"square\" | \"landscape\" | \"portrait\" | \"auto\"",
+            "name": "enum",
+            "value": [
+              "square",
+              "landscape",
+              "portrait",
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"square\" | \"landscape\" | \"portrait\" | \"auto\""
+            },
+            "defaultValue": {
+              "summary": "\"square\""
+            }
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "Enable multi-select with checkboxes. The photo click is `onItemClick`, not select.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Controlled selected IDs.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultSelected": {
+          "name": "defaultSelected",
+          "description": "Uncontrolled initial selected IDs.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Called when selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(ids: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(ids: string[]) => void"
+            }
+          }
+        },
+        "onItemClick": {
+          "name": "onItemClick",
+          "description": "Called when the item (not the checkbox) is clicked. Fires even when `selectable`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: GalleryItem, index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: GalleryItem, index: number) => void"
+            }
+          }
+        },
+        "renderActions": {
+          "name": "renderActions",
+          "description": "Render bulk-action toolbar when items are selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(params: { selectedIds: string[]; clearSelection: () => void; }) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(params: { selectedIds: string[]; clearSelection: () => void; }) => ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

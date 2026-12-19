@@ -1,0 +1,319 @@
+{
+  "components": {
+    "components-loading-states-loader": {
+      "id": "components-loading-states-loader",
+      "name": "Loader",
+      "path": "./stories/feedback/Loader/Loader.stories.tsx",
+      "import": "import { Loader } from 'wimui';",
+      "stories": {
+        "components-loading-states-loader--default": {
+          "id": "components-loading-states-loader--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Loader variant=\"bars\" color=\"primary\" size=\"md\" />;",
+          "template": [
+            "const Default = () => <Loader",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"bars\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "color",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading-states-loader--variants": {
+          "id": "components-loading-states-loader--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <div style={{ display: \"flex\", gap: \"48px\", alignItems: \"center\" }}>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader variant=\"bars\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>bars</span>\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader variant=\"dots\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>dots</span>\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader variant=\"pulse\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>pulse</span>\n  </div>\n</div>;",
+          "template": [
+            "const Variants = () => <div style={{ display: \"flex\", gap: \"48px\", alignItems: \"center\" }}>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"bars\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>bars</span>\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"dots\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>dots</span>\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      alignItems: \"center\",\n      gap: \"8px\",\n    }}\n  >\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pulse\" />\n    <span style={{ fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>pulse</span>\n  </div>\n</div>;"
+          ]
+        },
+        "components-loading-states-loader--colors": {
+          "id": "components-loading-states-loader--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Loader color=\"primary\" />\n  <Loader color=\"secondary\" />\n  <Loader color=\"success\" />\n  <Loader color=\"warning\" />\n  <Loader color=\"danger\" />\n  <Loader color=\"neutral\" />\n</div>;",
+          "template": [
+            "const Colors = () => <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"primary\" />\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"secondary\" />\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"success\" />\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"warning\" />\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"danger\" />\n  <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"neutral\" />\n</div>;"
+          ]
+        },
+        "components-loading-states-loader--sizes": {
+          "id": "components-loading-states-loader--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\" }}>\n  <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n    <Loader variant=\"bars\" size=\"sm\" />\n    <Loader variant=\"bars\" size=\"md\" />\n    <Loader variant=\"bars\" size=\"lg\" />\n    <Loader variant=\"bars\" size=\"xl\" />\n  </div>\n  <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n    <Loader variant=\"dots\" size=\"sm\" />\n    <Loader variant=\"dots\" size=\"md\" />\n    <Loader variant=\"dots\" size=\"lg\" />\n    <Loader variant=\"dots\" size=\"xl\" />\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      gap: \"24px\",\n      alignItems: \"center\",\n      minHeight: \"48px\",\n    }}\n  >\n    <Loader variant=\"pulse\" size=\"sm\" />\n    <Loader variant=\"pulse\" size=\"md\" />\n    <Loader variant=\"pulse\" size=\"lg\" />\n    <Loader variant=\"pulse\" size=\"xl\" />\n  </div>\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\" }}>\n  <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"bars\" size=\"sm\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"bars\" size=\"md\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"bars\" size=\"lg\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"bars\" size=\"xl\" />\n  </div>\n  <div style={{ display: \"flex\", gap: \"24px\", alignItems: \"center\" }}>\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"dots\" size=\"sm\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"dots\" size=\"md\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"dots\" size=\"lg\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"dots\" size=\"xl\" />\n  </div>\n  <div\n    style={{\n      display: \"flex\",\n      gap: \"24px\",\n      alignItems: \"center\",\n      minHeight: \"48px\",\n    }}\n  >\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pulse\" size=\"sm\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pulse\" size=\"md\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pulse\" size=\"lg\" />\n    <Loader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pulse\" size=\"xl\" />\n  </div>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

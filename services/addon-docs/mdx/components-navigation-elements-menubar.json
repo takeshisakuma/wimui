@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-elements-menubar": {
+      "id": "components-navigation-elements-menubar",
+      "name": "components-navigation-elements-menubar",
+      "docs": {
+        "components-navigation-elements-menubar--docs": {
+          "id": "components-navigation-elements-menubar--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/Menubar/Menubar.mdx",
+          "title": "Components/Navigation Elements/Menubar",
+          "content": "import { Meta, Canvas, Controls, Title, Primary } from \"@storybook/blocks\";\nimport * as MenubarStories from \"./Menubar.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={MenubarStories} />\n\n<Title />\n\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.menubar_title\" />\n</p>\n\n<p><T k=\"doc.menubar_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.menubar_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.menubar_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Menubar</b></td>\n      <td><T k=\"doc.menubar_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Dropdown</b></td>\n      <td><T k=\"doc.menubar_choice_alt_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Menu (horizontal)</b></td>\n      <td><T k=\"doc.menubar_choice_menu_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Menubar\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.menubar_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.menubar_scenario_1_title\" /></strong></td>\n      <td><T k=\"doc.menubar_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.menubar_scenario_2_title\" /></strong></td>\n      <td><T k=\"doc.menubar_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.menubar_best_practice_1\" /></li>\n  <li><T k=\"doc.menubar_best_practice_2\" /></li>\n  <li><T k=\"doc.menubar_best_practice_3\" /></li>\n</ul>\n\n<Primary />\n\n## <T k=\"doc.usage\" />\n\n```tsx\nimport { Menubar } from \"wimui\";\n\nconst Demo = () => (\n  <Menubar aria-label=\"Application\">\n    <Menubar.Menu value=\"file\">\n      <Menubar.Trigger>File</Menubar.Trigger>\n      <Menubar.Content>\n        <Menubar.Item>New</Menubar.Item>\n        <Menubar.Item>Open…</Menubar.Item>\n      </Menubar.Content>\n    </Menubar.Menu>\n  </Menubar>\n);\n```\n\n<Canvas of={MenubarStories.Default} />\n<Controls of={MenubarStories.Default} />\n\n<Docgen componentName=\"Menubar\" section=\"props\" />\n\n<Docgen componentName=\"Menubar\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.menubar_keyboard_desc\" /></p>\n\n## <T k=\"doc.i18n_title\" />\n<p><T k=\"doc.menubar_i18n_desc\" /></p>\n\n<Docgen componentName=\"Menubar\" section=\"test\" />\n",
+          "summary": "## ## Menubar Dropdown Menu (horizontal) ## ## ## ## ```tsx const Demo = () => ( File New ..."
+        }
+      }
+    }
+  }
+}

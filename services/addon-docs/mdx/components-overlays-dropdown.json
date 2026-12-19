@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-overlays-dropdown": {
+      "id": "components-overlays-dropdown",
+      "name": "components-overlays-dropdown",
+      "docs": {
+        "components-overlays-dropdown--docs": {
+          "id": "components-overlays-dropdown--docs",
+          "name": "Docs",
+          "path": "./stories/overlay/Dropdown/Dropdown.mdx",
+          "title": "Components/Overlays/Dropdown",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as DropdownStories from \"./Dropdown.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={DropdownStories} />\n\n<Title />\n\n<p><T k=\"doc.dropdown_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.dropdown_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.dropdown_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Dropdown</b></td>\n      <td><T k=\"doc.dropdown_choice_dropdown_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Select</b></td>\n      <td><T k=\"doc.dropdown_choice_select_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Popover</b></td>\n      <td><T k=\"doc.dropdown_choice_popover_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Dropdown\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.dropdown_a11y_spec\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_collab_title\" /></strong></td>\n      <td><T k=\"doc.dropdown_scenario_collab\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_nav_title\" /></strong></td>\n      <td><T k=\"doc.dropdown_scenario_nav\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.dropdown_scenario_admin\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.feature\" /></th>\n      <th><T k=\"doc.best_practice_label\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.dropdown_bp_access\" /></strong></td>\n      <td><T k=\"doc.dropdown_bp_access_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.dropdown_bp_feedback\" /></strong></td>\n      <td><T k=\"doc.dropdown_bp_feedback_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.dropdown_bp_layout\" /></strong></td>\n      <td><T k=\"doc.dropdown_bp_layout_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Primary />\n\n<Docgen componentName=\"Dropdown\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.dropdown_with_icons\" />\n<p><T k=\"doc.dropdown_with_icons_desc\" /></p>\n<Canvas of={DropdownStories.WithIcons} />\n\n### <T k=\"doc.right_alignment\" />\n<p><T k=\"doc.dropdown_right_alignment_desc\" /></p>\n<Canvas of={DropdownStories.AlignmentRight} />\n\n<Docgen componentName=\"Dropdown\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.dropdown_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Dropdown\" section=\"i18n\" />\n\n<Docgen componentName=\"Dropdown\" section=\"test\" />\n",
+          "summary": "## ## Dropdown Select Popover ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

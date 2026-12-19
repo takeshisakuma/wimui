@@ -1,0 +1,213 @@
+{
+  "components": {
+    "components-overlays-hovercard": {
+      "id": "components-overlays-hovercard",
+      "path": "./stories/overlay/HoverCard/HoverCard.stories.tsx",
+      "name": "HoverCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HoverCard",
+        "exportName": "HoverCard",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Hover card parts (HoverCardTrigger and HoverCardContent).",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "openDelay": {
+            "name": "openDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Delay before showing the hover card in ms.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "closeDelay": {
+            "name": "closeDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Delay before hiding the hover card in ms.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If provided, controls the open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback when open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HoverCardProps",
+              "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/HoverCard/HoverCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Hover card parts (HoverCardTrigger and HoverCardContent).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "openDelay": {
+          "name": "openDelay",
+          "description": "Delay before showing the hover card in ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "closeDelay": {
+          "name": "closeDelay",
+          "description": "Delay before hiding the hover card in ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "If provided, controls the open state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback when open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

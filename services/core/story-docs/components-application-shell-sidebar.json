@@ -1,0 +1,58 @@
+{
+  "components": {
+    "components-application-shell-sidebar": {
+      "id": "components-application-shell-sidebar",
+      "name": "Sidebar",
+      "path": "./stories/layout/Sidebar/Sidebar.stories.tsx",
+      "import": "import { Icon, Sidebar } from 'wimui';",
+      "stories": {
+        "components-application-shell-sidebar--default": {
+          "id": "components-application-shell-sidebar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mobileOpen, setMobileOpen] = React.useState(false);\n  return (\n    <div\n      style={{\n        position: \"fixed\",\n        inset: 0,\n        display: \"flex\",\n        background: \"var(--wim-color-surface-variant)\",\n        overflow: \"hidden\",\n      }}\n    >\n      <style>{`\n                    .wim-sidebar-mobile-trigger-demo {\n                        position: absolute;\n                        top: 10px;\n                        left: 10px;\n                        z-index: 101;\n                        padding: 5px 10px;\n                        /* color を明示しないと UA 既定のボタン文字色に依存し、\n                           OS の color-scheme とテーマがズレると背景と同化して読めなくなる\n                           （ダークテーマの黒文字・Android 実機ライト等）。surface と対の\n                           text-primary を明示してテーマ/プラットフォーム非依存で可読にする。 */\n                        color: var(--wim-color-text-primary);\n                        background: var(--wim-color-surface);\n                        border: 1px solid var(--wim-color-border);\n                        border-radius: 4px;\n                        cursor: pointer;\n                    }\n                    @media (min-width: 769px) { /* md breakpoint override */\n                        .wim-sidebar-mobile-trigger-demo {\n                            display: none;\n                        }\n                    }\n                `}</style>\n      <button\n        className=\"wim-sidebar-mobile-trigger-demo\"\n        onClick={() => setMobileOpen(true)}\n      >\n        {t(\"story.sidebar_menu\")}\n      </button>\n      <Sidebar\n        bordered\n        mobileOpen={mobileOpen}\n        onOverlayClick={() => setMobileOpen(false)}\n        onMobileClose={() => setMobileOpen(false)}\n      >\n        <SidebarContent />\n      </Sidebar>\n      <main\n        style={{\n          flexGrow: 1,\n          padding: \"20px\",\n          marginLeft: \"20px\",\n          marginTop: \"40px\",\n        }}\n      >\n        <h1>{t(\"story.sidebar_content_area\")}</h1>\n        <p>{t(\"story.sidebar_select_item\")}</p>\n      </main>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mobileOpen, setMobileOpen] = React.useState(false);\n  return (\n    <div\n      style={{\n        position: \"fixed\",\n        inset: 0,\n        display: \"flex\",\n        background: \"var(--wim-color-surface-variant)\",\n        overflow: \"hidden\",\n      }}\n    >\n      <style>{`\n                    .wim-sidebar-mobile-trigger-demo {\n                        position: absolute;\n                        top: 10px;\n                        left: 10px;\n                        z-index: 101;\n                        padding: 5px 10px;\n                        /* color を明示しないと UA 既定のボタン文字色に依存し、\n                           OS の color-scheme とテーマがズレると背景と同化して読めなくなる\n                           （ダークテーマの黒文字・Android 実機ライト等）。surface と対の\n                           text-primary を明示してテーマ/プラットフォーム非依存で可読にする。 */\n                        color: var(--wim-color-text-primary);\n                        background: var(--wim-color-surface);\n                        border: 1px solid var(--wim-color-border);\n                        border-radius: 4px;\n                        cursor: pointer;\n                    }\n                    @media (min-width: 769px) { /* md breakpoint override */\n                        .wim-sidebar-mobile-trigger-demo {\n                            display: none;\n                        }\n                    }\n                `}</style>\n      <button\n        className=\"wim-sidebar-mobile-trigger-demo\"\n        onClick={() => setMobileOpen(true)}\n      >\n        {t(\"story.sidebar_menu\")}\n      </button>\n      <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n        bordered",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mobileOpen",
+                "onOverlayClick",
+                "onMobileClose",
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        mobileOpen={mobileOpen}\n        onOverlayClick={() => setMobileOpen(false)}\n        onMobileClose={() => setMobileOpen(false)}\n      >\n        <SidebarContent />\n      </Sidebar>\n      <main\n        style={{\n          flexGrow: 1,\n          padding: \"20px\",\n          marginLeft: \"20px\",\n          marginTop: \"40px\",\n        }}\n      >\n        <h1>{t(\"story.sidebar_content_area\")}</h1>\n        <p>{t(\"story.sidebar_select_item\")}</p>\n      </main>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-application-shell-sidebar--collapsed": {
+          "id": "components-application-shell-sidebar--collapsed",
+          "name": "Collapsed",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/layout/Sidebar/Sidebar.stories.tsx: (169:10)\n> 169 |   render: Default.render,\n      |           ^"
+          }
+        },
+        "components-application-shell-sidebar--custom-width": {
+          "id": "components-application-shell-sidebar--custom-width",
+          "name": "Custom Width",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/layout/Sidebar/Sidebar.stories.tsx: (177:10)\n> 177 |   render: Default.render,\n      |           ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

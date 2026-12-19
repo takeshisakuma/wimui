@@ -1,0 +1,40 @@
+{
+  "components": {
+    "components-layout-overflowlist": {
+      "id": "components-layout-overflowlist",
+      "name": "OverflowList",
+      "path": "./stories/layout/OverflowList/OverflowList.stories.tsx",
+      "import": "import {\n  Button,\n  IconButton,\n  Link,\n  OverflowList,\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n  Span,\n  Stack,\n  Tag,\n  Text,\n  VisuallyHidden,\n} from 'wimui';",
+      "stories": {
+        "components-layout-overflowlist--default": {
+          "id": "components-layout-overflowlist--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => (\n  <div style={{ width: \"var(--wim-width-md)\" }}>\n    <AmenityList {...(args as Partial<React.ComponentProps<typeof OverflowList<string>>>)} />\n  </div>\n);",
+          "template": [
+            "const Default = (args) => (\n  <div style={{ width: \"var(--wim-width-md)\" }}>\n    <AmenityList {...(args as Partial<React.ComponentProps<typeof OverflowList<string>>>)} />\n  </div>\n);"
+          ],
+          "description": "宿の一覧の 1 行。幅は器（320px）が決め、入らない設備は「+N」から開いて読む"
+        },
+        "components-layout-overflowlist--container-widths": {
+          "id": "components-layout-overflowlist--container-widths",
+          "name": "Container Widths",
+          "snippet": "const ContainerWidths = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      {[\n        { token: \"var(--wim-width-xl)\", label: \"640px\" },\n        { token: \"var(--wim-width-md)\", label: \"320px\" },\n        { token: \"var(--wim-width-sm)\", label: \"180px\" },\n      ].map(({ token, label }) => (\n        <Stack key={label} gap=\"xs\">\n          <Text size=\"sm\" color=\"text-secondary\">\n            {t(\"story.overflowlist_container_width\", { width: label })}\n          </Text>\n          {/* 狭い画面では、器のほうを画面に収める（640px の器が 390px の画面からはみ出した）。\n              100% ではなく画面幅で抑える ── 親の Stack は中身で幅が決まるので、100% が循環し、\n              部品の望む幅（全項目の幅）で親が広がって、ブロック全体が左へずれた */}\n          <div style={{ width: `min(${token}, 100vw - 2rem)` }} data-testid={`overflow-list-${label}`}>\n            <AmenityList />\n          </div>\n        </Stack>\n      ))}\n    </Stack>\n  );\n};",
+          "template": [
+            "const ContainerWidths = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      {[\n        { token: \"var(--wim-width-xl)\", label: \"640px\" },\n        { token: \"var(--wim-width-md)\", label: \"320px\" },\n        { token: \"var(--wim-width-sm)\", label: \"180px\" },\n      ].map(({ token, label }) => (\n        <Stack key={label} gap=\"xs\">\n          <Text size=\"sm\" color=\"text-secondary\">\n            {t(\"story.overflowlist_container_width\", { width: label })}\n          </Text>\n          {/* 狭い画面では、器のほうを画面に収める（640px の器が 390px の画面からはみ出した）。\n              100% ではなく画面幅で抑える ── 親の Stack は中身で幅が決まるので、100% が循環し、\n              部品の望む幅（全項目の幅）で親が広がって、ブロック全体が左へずれた */}\n          <div style={{ width: `min(${token}, 100vw - 2rem)` }} data-testid={`overflow-list-${label}`}>\n            <AmenityList />\n          </div>\n        </Stack>\n      ))}\n    </Stack>\n  );\n};"
+          ],
+          "description": "同じ設備の並びを、3 つの幅の器に置く。畳んだ数と「+N」の数は、幅ごとに一致する"
+        },
+        "components-layout-overflowlist--collapse-from-start": {
+          "id": "components-layout-overflowlist--collapse-from-start",
+          "name": "Collapse From Start",
+          "snippet": "const CollapseFromStart = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const folders = FOLDER_KEYS.map((key) => t(`story.overflowlist_folder_${key}`));\n  const last = folders.length - 1;\n  return (\n    <nav aria-label={t(\"story.overflowlist_path\")} style={{ width: \"var(--wim-width-md)\" }}>\n      <OverflowList\n        collapseFrom=\"start\"\n        minVisibleItems={1}\n        gap=\"xs\"\n        items={folders}\n        renderItem={(folder, index) => (\n          <Span size=\"sm\" color={index === last ? \"text-primary\" : \"text-secondary\"}>\n            {index > 0 && <span aria-hidden=\"true\">/ </span>}\n            {index === last ? (\n              <span aria-current=\"page\">{folder}</span>\n            ) : (\n              <Link href=\"#\" size=\"sm\" priority=\"secondary\">\n                {folder}\n              </Link>\n            )}\n          </Span>\n        )}\n        renderOverflow={(hidden) => (\n          <Popover placement=\"bottom-start\">\n            <PopoverTrigger asChild>\n              <IconButton\n                iconName=\"MoreHorizontalIcon\"\n                size=\"sm\"\n                variant=\"ghost\"\n                aria-label={t(\"story.overflowlist_hidden_folders\", { count: hidden.length })}\n              />\n            </PopoverTrigger>\n            <PopoverContent>\n              <Stack gap=\"xs\">\n                {hidden.map((folder) => (\n                  <Link key={folder} href=\"#\" size=\"sm\" priority=\"secondary\">\n                    {folder}\n                  </Link>\n                ))}\n              </Stack>\n            </PopoverContent>\n          </Popover>\n        )}\n      />\n    </nav>\n  );\n};",
+          "template": [
+            "const CollapseFromStart = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const folders = FOLDER_KEYS.map((key) => t(`story.overflowlist_folder_${key}`));\n  const last = folders.length - 1;\n  return (\n    <nav aria-label={t(\"story.overflowlist_path\")} style={{ width: \"var(--wim-width-md)\" }}>\n      <OverflowList\n        collapseFrom=\"start\"\n        minVisibleItems={1}\n        gap=\"xs\"\n        items={folders}\n        renderItem={(folder, index) => (\n          <Span size=\"sm\" color={index === last ? \"text-primary\" : \"text-secondary\"}>\n            {index > 0 && <span aria-hidden=\"true\">/ </span>}\n            {index === last ? (\n              <span aria-current=\"page\">{folder}</span>\n            ) : (\n              <Link href=\"#\" size=\"sm\" priority=\"secondary\">\n                {folder}\n              </Link>\n            )}\n          </Span>\n        )}\n        renderOverflow={(hidden) => (\n          <Popover placement=\"bottom-start\">\n            <PopoverTrigger asChild>\n              <IconButton\n                iconName=\"MoreHorizontalIcon\"\n                size=\"sm\"\n                variant=\"ghost\"\n                aria-label={t(\"story.overflowlist_hidden_folders\", { count: hidden.length })}\n              />\n            </PopoverTrigger>\n            <PopoverContent>\n              <Stack gap=\"xs\">\n                {hidden.map((folder) => (\n                  <Link key={folder} href=\"#\" size=\"sm\" priority=\"secondary\">\n                    {folder}\n                  </Link>\n                ))}\n              </Stack>\n            </PopoverContent>\n          </Popover>\n        )}\n      />\n    </nav>\n  );\n};"
+          ],
+          "description": "先頭から畳む。今いるフォルダ（最後）を残し、上の階層を「…」にまとめる"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

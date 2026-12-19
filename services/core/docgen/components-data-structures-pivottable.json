@@ -1,0 +1,709 @@
+{
+  "components": {
+    "components-data-structures-pivottable": {
+      "id": "components-data-structures-pivottable",
+      "path": "./stories/data-display/PivotTable/PivotTable.stories.tsx",
+      "name": "PivotTable",
+      "description": "PivotTable — draws already aggregated data as a table with multi-level row and column\nheadings, subtotals and grand totals. It only draws: grouping and summing stay with the\ncaller, who answers `getValue(rowKey, columnKey)` for every cell.\n\nGroups on both axes can be collapsed with the button in their heading (Enter or Space):\na row group to its subtotal row, a column group to a single subtotal column. The button\nis named by the group label, so the heading still reads as the plain label when a cell\nannounces it.\n\nEvery cell lists the headings it belongs to in its `headers` attribute, so a screen\nreader announces the full row path and column path of a value.\n\nThe shell is its own (a sideways scroller and a plain `table`); rows and value cells are\n`Table.Row` / `Table.Cell`, so spacing and density follow `Table`.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No (the table scrolls sideways inside its own box when it is wider than it)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PivotTable",
+        "exportName": "PivotTable",
+        "filePath": "src/index.ts",
+        "props": {
+          "rows": {
+            "name": "rows",
+            "required": true,
+            "type": {
+              "name": "PivotTableAxisNode[]",
+              "element": {
+                "name": "PivotTableAxisNode"
+              }
+            },
+            "description": "The row axis as a tree. Groups are drawn as an outline: one indented row per node.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "PivotTableAxisNode[]",
+              "element": {
+                "name": "PivotTableAxisNode"
+              }
+            },
+            "description": "The column axis as a tree. Groups become headings that span their columns.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "getValue": {
+            "name": "getValue",
+            "required": true,
+            "type": {
+              "name": "(rowKey: string | null, columnKey: string | null) => ReactNode"
+            },
+            "description": "Returns the content of one cell. The component does not aggregate: a group key asks\nfor that group's subtotal and `null` asks for the grand total of that axis. Return\n`null` or `undefined` for an empty cell. Group keys are asked on both axes: a row\ngroup for its own row, a column group for its subtotal column and for the single\ncolumn it leaves when it is collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "rowAxisLabel": {
+            "name": "rowAxisLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the row axis, shown in the top-left corner.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Visible title of the table, also its accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "expandedRowValues": {
+            "name": "expandedRowValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keys of the expanded row groups (controlled). A group that is not listed shows only\nits own row, which carries its subtotal.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "defaultExpandedRowValues": {
+            "name": "defaultExpandedRowValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Row groups expanded on first render (uncontrolled). Defaults to every group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "onExpandedRowChange": {
+            "name": "onExpandedRowChange",
+            "required": false,
+            "type": {
+              "name": "(values: string[]) => void"
+            },
+            "description": "Called with the new list of expanded row groups when a row group is expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "expandedColumnValues": {
+            "name": "expandedColumnValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keys of the expanded column groups (controlled). A group that is not listed shows a\nsingle column, which carries its subtotal: `getValue` receives the group's key.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "defaultExpandedColumnValues": {
+            "name": "defaultExpandedColumnValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Column groups expanded on first render (uncontrolled). Defaults to every group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "onExpandedColumnChange": {
+            "name": "onExpandedColumnChange",
+            "required": false,
+            "type": {
+              "name": "(values: string[]) => void"
+            },
+            "description": "Called with the new list of expanded column groups when a column group is expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Maximum height of the table (a number is px). Past it the table scrolls vertically\ninside its own box.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "stickyHeader": {
+            "name": "stickyHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the column headings in view while the table scrolls vertically. Every heading\nlevel stays, stacked in order. Only has an effect together with `maxHeight`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "stickyRowHeaders": {
+            "name": "stickyRowHeaders",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the row headings in view while the table scrolls sideways. The column is only\npinned while it takes at most half of the visible width; in a narrower container it\nscrolls with the rest, so that the values stay readable.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "virtualized": {
+            "name": "virtualized",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders only the rows in view (plus a few around them) and keeps the scroll height\nwith empty spacer rows. Use it for tables with hundreds of rows, together with\n`maxHeight`. Rows must all have the same height, so keep labels and values on one line.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "columnSubtotals": {
+            "name": "columnSubtotals",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a subtotal column after the columns of each expanded column group.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "totalRow": {
+            "name": "totalRow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a grand total row at the bottom.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "totalColumn": {
+            "name": "totalColumn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Adds a grand total column at the right edge.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "PivotTableLabels"
+            },
+            "description": "Text of the total headings, for when the built-in translations do not fit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PivotTableProps",
+              "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/PivotTable/PivotTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "rows": {
+          "name": "rows",
+          "description": "The row axis as a tree. Groups are drawn as an outline: one indented row per node.",
+          "type": {
+            "required": true,
+            "raw": "PivotTableAxisNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PivotTableAxisNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PivotTableAxisNode[]"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "The column axis as a tree. Groups become headings that span their columns.",
+          "type": {
+            "required": true,
+            "raw": "PivotTableAxisNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PivotTableAxisNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "PivotTableAxisNode[]"
+            }
+          }
+        },
+        "getValue": {
+          "name": "getValue",
+          "description": "Returns the content of one cell. The component does not aggregate: a group key asks\nfor that group's subtotal and `null` asks for the grand total of that axis. Return\n`null` or `undefined` for an empty cell. Group keys are asked on both axes: a row\ngroup for its own row, a column group for its subtotal column and for the single\ncolumn it leaves when it is collapsed.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(rowKey: string | null, columnKey: string | null) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(rowKey: string | null, columnKey: string | null) => ReactNode"
+            }
+          }
+        },
+        "rowAxisLabel": {
+          "name": "rowAxisLabel",
+          "description": "Heading of the row axis, shown in the top-left corner.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "Visible title of the table, also its accessible name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "expandedRowValues": {
+          "name": "expandedRowValues",
+          "description": "Keys of the expanded row groups (controlled). A group that is not listed shows only\nits own row, which carries its subtotal.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultExpandedRowValues": {
+          "name": "defaultExpandedRowValues",
+          "description": "Row groups expanded on first render (uncontrolled). Defaults to every group.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onExpandedRowChange": {
+          "name": "onExpandedRowChange",
+          "description": "Called with the new list of expanded row groups when a row group is expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(values: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(values: string[]) => void"
+            }
+          }
+        },
+        "expandedColumnValues": {
+          "name": "expandedColumnValues",
+          "description": "Keys of the expanded column groups (controlled). A group that is not listed shows a\nsingle column, which carries its subtotal: `getValue` receives the group's key.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultExpandedColumnValues": {
+          "name": "defaultExpandedColumnValues",
+          "description": "Column groups expanded on first render (uncontrolled). Defaults to every group.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onExpandedColumnChange": {
+          "name": "onExpandedColumnChange",
+          "description": "Called with the new list of expanded column groups when a column group is expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(values: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(values: string[]) => void"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Maximum height of the table (a number is px). Past it the table scrolls vertically\ninside its own box.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "Keeps the column headings in view while the table scrolls vertically. Every heading\nlevel stays, stacked in order. Only has an effect together with `maxHeight`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "stickyRowHeaders": {
+          "name": "stickyRowHeaders",
+          "description": "Keeps the row headings in view while the table scrolls sideways. The column is only\npinned while it takes at most half of the visible width; in a narrower container it\nscrolls with the rest, so that the values stay readable.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "virtualized": {
+          "name": "virtualized",
+          "description": "Renders only the rows in view (plus a few around them) and keeps the scroll height\nwith empty spacer rows. Use it for tables with hundreds of rows, together with\n`maxHeight`. Rows must all have the same height, so keep labels and values on one line.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "columnSubtotals": {
+          "name": "columnSubtotals",
+          "description": "Adds a subtotal column after the columns of each expanded column group.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "totalRow": {
+          "name": "totalRow",
+          "description": "Adds a grand total row at the bottom.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "totalColumn": {
+          "name": "totalColumn",
+          "description": "Adds a grand total column at the right edge.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Text of the total headings, for when the built-in translations do not fit.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PivotTableLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "PivotTableLabels"
+            }
+          }
+        }
+      }
+    }
+  }
+}

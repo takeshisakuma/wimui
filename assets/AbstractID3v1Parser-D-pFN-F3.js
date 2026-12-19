@@ -1,0 +1,2 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{Bt as n,C as r,G as i,Rt as a,W as o,kt as s,x as c}from"./core-B4GgO3AB.js";var l,u,d;function f(){return(f=t((()=>{l=e(n(),1),s(),i(),r(),u=(0,l.default)(`music-metadata:parser:ID3`),d=class extends o{async parse(){try{await this.parseAudioData(),this.options.skipPostHeaders&&this.metadata.hasAny()||await new c(this.metadata,this.tokenizer,this.options).parse(),this.finalize()}catch(e){if(e instanceof a)u(`End-of-stream`);else throw e}}finalize(){}}})))()}export{f as n,d as t};

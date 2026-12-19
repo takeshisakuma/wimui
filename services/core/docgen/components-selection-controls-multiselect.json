@@ -1,0 +1,691 @@
+{
+  "components": {
+    "components-selection-controls-multiselect": {
+      "id": "components-selection-controls-multiselect",
+      "path": "./stories/form/MultiSelect/MultiSelect.stories.tsx",
+      "name": "MultiSelect",
+      "description": "Dropdown menu for selecting multiple options from a predefined list.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MultiSelect",
+        "exportName": "MultiSelect",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "MultiSelectOption[]",
+              "element": {
+                "name": "MultiSelectOption"
+              }
+            },
+            "description": "List of options",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Selected values (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "Callback when the selection changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder shown when nothing is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with a native `<form>`. Each selected value is sent as its own hidden input (read them with `FormData.getAll`), and a form reset restores `defaultValue` when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Initially selected values (uncontrolled)",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "allowClear": {
+            "name": "allowClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button to remove all selections",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the trigger when no visible label is provided",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/MultiSelect/MultiSelect.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "List of options",
+          "type": {
+            "required": true,
+            "raw": "MultiSelectOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MultiSelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MultiSelectOption[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected values (controlled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the selection changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder shown when nothing is selected",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with a native `<form>`. Each selected value is sent as its own hidden input (read them with `FormData.getAll`), and a form reset restores `defaultValue` when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the field is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially selected values (uncontrolled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "allowClear": {
+          "name": "allowClear",
+          "description": "Whether to show a clear button to remove all selections",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the trigger when no visible label is provided",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

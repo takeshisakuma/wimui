@@ -1,0 +1,56 @@
+{
+  "components": {
+    "components-navigation-elements-menubar": {
+      "id": "components-navigation-elements-menubar",
+      "path": "./stories/navigation/Menubar/Menubar.stories.tsx",
+      "name": "Menubar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menubar",
+        "exportName": "Menubar",
+        "filePath": "src/components/navigation/Menubar/Menubar.tsx",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/navigation/Menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Menubar/Menubar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

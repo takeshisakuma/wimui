@@ -1,0 +1,1070 @@
+{
+  "components": {
+    "components-media-video": {
+      "id": "components-media-video",
+      "path": "./stories/media/Video/Video.stories.tsx",
+      "name": "Video",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Video",
+        "exportName": "Video",
+        "filePath": "src/index.ts",
+        "props": {
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the video",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "VideoHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "poster": {
+            "name": "poster",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Poster image shown before playback",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "VideoHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the video. A number is px; a string is used as is. Never wider than its container. Defaults to 100%.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "VideoHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "autoPlay": {
+            "name": "autoPlay",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to start playing automatically",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "controls": {
+            "name": "controls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show playback controls",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "loop": {
+            "name": "loop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to loop playback",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "muted": {
+            "name": "muted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to start muted",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "preload": {
+            "name": "preload",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"metadata\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"metadata\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Preload behavior",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Source URL of the video",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Corner radius size",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "shadow": {
+            "name": "shadow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a shadow",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "border": {
+            "name": "border",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a border",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "fit": {
+            "name": "fit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\"",
+              "value": [
+                {
+                  "value": "\"contain\""
+                },
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"fill\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"scale-down\""
+                }
+              ]
+            },
+            "description": "How the video fits its box",
+            "defaultValue": {
+              "value": "\"cover\""
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Caption shown below the video",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "customControls": {
+            "name": "customControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to use the custom control bar instead of native controls",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "advancedControls": {
+            "name": "advancedControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable advanced controls (quality, playback rate, etc.)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "videoId": {
+            "name": "videoId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID used to persist and resume playback position",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "resumePlayback": {
+            "name": "resumePlayback",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to resume playback from the last saved position",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "playlist": {
+            "name": "playlist",
+            "required": false,
+            "type": {
+              "name": "{ src: string; title?: string | undefined; poster?: string | undefined; }[]",
+              "element": {
+                "name": "{ src: string; title?: string | undefined; poster?: string | undefined; }"
+              }
+            },
+            "description": "Playlist of videos to play in sequence",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "autoPlayNext": {
+            "name": "autoPlayNext",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically play the next playlist item",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "qualities": {
+            "name": "qualities",
+            "required": false,
+            "type": {
+              "name": "{ label: string; src: string; }[]",
+              "element": {
+                "name": "{ label: string; src: string; }"
+              }
+            },
+            "description": "Selectable quality sources",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"eager\" | \"lazy\"",
+              "value": [
+                {
+                  "value": "\"eager\""
+                },
+                {
+                  "value": "\"lazy\""
+                }
+              ]
+            },
+            "description": "Loading behavior. With \"lazy\", an Intersection Observer is enabled.",
+            "defaultValue": {
+              "value": "\"lazy\""
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "fadeIn": {
+            "name": "fadeIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to fade in when loading completes",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "demoDelay": {
+            "name": "demoDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Demo only: milliseconds to intentionally delay load completion",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "VideoLabels"
+            },
+            "description": "Labels for manual translation",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          },
+          "tracks": {
+            "name": "tracks",
+            "required": false,
+            "type": {
+              "name": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]",
+              "element": {
+                "name": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">"
+              }
+            },
+            "description": "Subtitle/caption tracks passed as <track> elements (kind, src, srcLang, label).",
+            "defaultValue": null,
+            "parent": {
+              "name": "VideoProps",
+              "fileName": "src/components/media/Video/Video.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Video/Video.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "height": {
+          "name": "height",
+          "description": "Height of the video",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "poster": {
+          "name": "poster",
+          "description": "Poster image shown before playback",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the video. A number is px; a string is used as is. Never wider than its container. Defaults to 100%.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "autoPlay": {
+          "name": "autoPlay",
+          "description": "Whether to start playing automatically",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "controls": {
+          "name": "controls",
+          "description": "Whether to show playback controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "Whether to loop playback",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "muted": {
+          "name": "muted",
+          "description": "Whether to start muted",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "preload": {
+          "name": "preload",
+          "description": "Preload behavior",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"metadata\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "metadata",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"metadata\" | \"none\""
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Source URL of the video",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Corner radius size",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "shadow": {
+          "name": "shadow",
+          "description": "Whether to show a shadow",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "Whether to show a border",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fit": {
+          "name": "fit",
+          "description": "How the video fits its box",
+          "type": {
+            "required": false,
+            "raw": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\"",
+            "name": "enum",
+            "value": [
+              "contain",
+              "cover",
+              "fill",
+              "none",
+              "scale-down"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\""
+            },
+            "defaultValue": {
+              "summary": "\"cover\""
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "Caption shown below the video",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "customControls": {
+          "name": "customControls",
+          "description": "Whether to use the custom control bar instead of native controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "advancedControls": {
+          "name": "advancedControls",
+          "description": "Whether to enable advanced controls (quality, playback rate, etc.)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "videoId": {
+          "name": "videoId",
+          "description": "Unique ID used to persist and resume playback position",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "resumePlayback": {
+          "name": "resumePlayback",
+          "description": "Whether to resume playback from the last saved position",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "playlist": {
+          "name": "playlist",
+          "description": "Playlist of videos to play in sequence",
+          "type": {
+            "required": false,
+            "raw": "{ src: string; title?: string | undefined; poster?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ src: string; title?: string | undefined; poster?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ src: string; title?: string | undefined; poster?: string | undefined; }[]"
+            }
+          }
+        },
+        "autoPlayNext": {
+          "name": "autoPlayNext",
+          "description": "Whether to automatically play the next playlist item",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "qualities": {
+          "name": "qualities",
+          "description": "Selectable quality sources",
+          "type": {
+            "required": false,
+            "raw": "{ label: string; src: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ label: string; src: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; src: string; }[]"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Loading behavior. With \"lazy\", an Intersection Observer is enabled.",
+          "type": {
+            "required": false,
+            "raw": "\"eager\" | \"lazy\"",
+            "name": "enum",
+            "value": [
+              "eager",
+              "lazy"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"eager\" | \"lazy\""
+            },
+            "defaultValue": {
+              "summary": "\"lazy\""
+            }
+          }
+        },
+        "fadeIn": {
+          "name": "fadeIn",
+          "description": "Whether to fade in when loading completes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "demoDelay": {
+          "name": "demoDelay",
+          "description": "Demo only: milliseconds to intentionally delay load completion",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for manual translation",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "VideoLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "VideoLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "tracks": {
+          "name": "tracks",
+          "description": "Subtitle/caption tracks passed as <track> elements (kind, src, srcLang, label).",
+          "type": {
+            "required": false,
+            "raw": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

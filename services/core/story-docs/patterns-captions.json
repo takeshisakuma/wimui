@@ -1,0 +1,39 @@
+{
+  "components": {
+    "patterns-captions": {
+      "id": "patterns-captions",
+      "name": "Captions",
+      "path": "./stories/Patterns/Captions/CaptionReview.stories.tsx",
+      "import": "import {\n  AppShell,\n  Box,\n  Breadcrumb,\n  Button,\n  CommandPalette,\n  CommandPaletteContent,\n  CommandPaletteEmpty,\n  CommandPaletteGroup,\n  CommandPaletteInput,\n  CommandPaletteItem,\n  CommandPaletteList,\n  ContextMenu,\n  ContextMenuItem,\n  Dialog,\n  Drawer,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  Group,\n  HamburgerMenu,\n  Header,\n  Menubar,\n  PageHeader,\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n  Sidebar,\n  Stack,\n  Table,\n  Tag,\n  Text,\n} from 'wimui';",
+      "stories": {
+        "patterns-captions--caption-review": {
+          "id": "patterns-captions--caption-review",
+          "name": "Caption Review",
+          "snippet": "const CaptionReview = () => <CaptionReviewScreen />;",
+          "template": [
+            "const CaptionReview = () => <CaptionReviewScreen />;"
+          ]
+        },
+        "patterns-captions--jump-palette": {
+          "id": "patterns-captions--jump-palette",
+          "name": "Jump Palette",
+          "snippet": "const JumpPalette = () => <CaptionReviewScreen paletteOpen />;",
+          "template": [
+            "const JumpPalette = () => <CaptionReviewScreen paletteOpen />;"
+          ],
+          "description": "クロームからしか辿れない導線を撮る（`⌘K` は VRT では押せない）。"
+        },
+        "patterns-captions--discard-take": {
+          "id": "patterns-captions--discard-take",
+          "name": "Discard Take",
+          "snippet": "const DiscardTake = () => <CaptionReviewScreen discardOpen />;",
+          "template": [
+            "const DiscardTake = () => <CaptionReviewScreen discardOpen />;"
+          ],
+          "description": "破棄の確認。**取り消せない操作**なので danger を出すのはここだけ。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

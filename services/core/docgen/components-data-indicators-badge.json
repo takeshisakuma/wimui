@@ -1,0 +1,358 @@
+{
+  "components": {
+    "components-data-indicators-badge": {
+      "id": "components-data-indicators-badge",
+      "path": "./stories/data-display/Badge/Badge.stories.tsx",
+      "name": "Badge",
+      "description": "Badge component for displaying status, counts, and similar indicators.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/index.ts",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            },
+            "description": "Content to display (alternative to children)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the badge will be rendered as its child, merging its props onto that child.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Intent (semantic state)",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"subtle\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"subtle\""
+                }
+              ]
+            },
+            "description": "Visual style variant",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable the interactive state",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/data-display/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Badge/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "Content to display (alternative to children)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to display",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the badge will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic state)",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"subtle\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "subtle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"subtle\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Whether to enable the interactive state",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

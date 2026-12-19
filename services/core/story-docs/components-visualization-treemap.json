@@ -1,0 +1,80 @@
+{
+  "components": {
+    "components-visualization-treemap": {
+      "id": "components-visualization-treemap",
+      "name": "Treemap",
+      "path": "./stories/charts/Treemap/Treemap.stories.tsx",
+      "import": "import { Treemap } from 'wimui';",
+      "stories": {
+        "components-visualization-treemap--default": {
+          "id": "components-visualization-treemap--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Treemap\n    data={[\n      { name: \"Category A\", value: 400 },\n      { name: \"Category B\", value: 300 },\n      { name: \"Category C\", value: 300 },\n      { name: \"Category D\", value: 200 },\n      { name: \"Category E\", value: 278 },\n      { name: \"Category F\", value: 189 },\n    ]}\n    dataKey=\"value\"\n    title={t(\"story.chart_category_distribution\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Treemap",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Category A\", value: 400 },\n      { name: \"Category B\", value: 300 },\n      { name: \"Category C\", value: 300 },\n      { name: \"Category D\", value: 200 },\n      { name: \"Category E\", value: 278 },\n      { name: \"Category F\", value: 189 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dataKey",
+              "text": "\n    dataKey=\"value\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "dataKey"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_category_distribution\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-treemap--narrow-tiles": {
+          "id": "components-visualization-treemap--narrow-tiles",
+          "name": "Narrow Tiles",
+          "snippet": "const NarrowTiles = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"min(420px, 100%)\" }}>\n      <Treemap\n        dataKey=\"kg\"\n        data={[\n          { name: \"Ethiopia Yirgacheffe\", kg: 1240 },\n          { name: \"Colombia Huila\", kg: 860 },\n          { name: \"Guatemala Antigua\", kg: 515 },\n          { name: \"Rwanda\", kg: 288 },\n          { name: \"Brazil\", kg: 174 },\n        ]}\n        title={t(\"story.chart_narrow_tiles\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const NarrowTiles = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"min(420px, 100%)\" }}>\n      <Treemap",
+            {
+              "kind": "attr",
+              "arg": "dataKey",
+              "text": "\n        dataKey=\"kg\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n        data={[\n          { name: \"Ethiopia Yirgacheffe\", kg: 1240 },\n          { name: \"Colombia Huila\", kg: 860 },\n          { name: \"Guatemala Antigua\", kg: 515 },\n          { name: \"Rwanda\", kg: 288 },\n          { name: \"Brazil\", kg: 174 },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "dataKey",
+                "data"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        title={t(\"story.chart_narrow_tiles\")}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "T149: 名前が枠に入らないタイルを含む形。**この形のストーリーが無かったので、\n「小さいタイルが黙って名前を失う」欠陥が VRT にも a11y にも映らなかった。**\n\n`Treemap` が凡例を持たなくてよいのは「タイルが自分で名乗る」からなので\n（`check:chart-palette` の免除条件・T152 案①）、名前が消えるのは\n免除の根拠が消えるのと同じ。入らないときは**省略して見せる**のが正しく、\nここはその境目を撮るための形。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

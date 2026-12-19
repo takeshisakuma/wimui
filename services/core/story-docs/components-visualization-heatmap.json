@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-visualization-heatmap": {
+      "id": "components-visualization-heatmap",
+      "name": "Heatmap",
+      "path": "./stories/charts/Heatmap/Heatmap.stories.tsx",
+      "import": "import { Heatmap } from 'wimui';",
+      "stories": {
+        "components-visualization-heatmap--default": {
+          "id": "components-visualization-heatmap--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Heatmap\n    data={[]}\n    xAxisKey={[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]}\n    yAxisKey={[\"Am\", \"Pm\", \"Night\"]}\n    title={t(\"story.chart_activity_heatmap\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Heatmap",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey={[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "yAxisKey",
+              "text": "\n    yAxisKey={[\"Am\", \"Pm\", \"Night\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "yAxisKey"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_activity_heatmap\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

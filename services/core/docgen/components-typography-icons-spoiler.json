@@ -1,0 +1,235 @@
+{
+  "components": {
+    "components-typography-icons-spoiler": {
+      "id": "components-typography-icons-spoiler",
+      "path": "./stories/typography/Spoiler/Spoiler.stories.tsx",
+      "name": "Spoiler",
+      "description": "Spoiler collapses long text (reviews, comments, descriptions) to a fixed\nnumber of lines via CSS line-clamp and reveals the rest with an accessible\n\"show more\" toggle (aria-expanded / aria-controls). The toggle only appears\nwhen the content actually overflows the collapsed height, and the clamped\ntext stays in the DOM so screen readers and in-page search still see it.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n- Observers: Owns a ResizeObserver on its content (disconnected on\n  unmount) to re-check overflow when the container or text changes.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spoiler",
+        "exportName": "Spoiler",
+        "filePath": "src/components/typography/Spoiler/Spoiler.tsx",
+        "props": {
+          "lines": {
+            "name": "lines",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of text lines shown while collapsed.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          },
+          "expanded": {
+            "name": "expanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled expanded state. Use together with onExpandedChange.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          },
+          "defaultExpanded": {
+            "name": "defaultExpanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial expanded state for uncontrolled usage.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(expanded: boolean) => void"
+            },
+            "description": "Called with the next state when the toggle is activated.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label of the toggle while collapsed.",
+            "defaultValue": {
+              "value": "t(\"spoiler.show_more\")"
+            },
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label of the toggle while expanded.",
+            "defaultValue": {
+              "value": "t(\"spoiler.show_less\")"
+            },
+            "parent": {
+              "name": "SpoilerProps",
+              "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Spoiler/Spoiler.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "lines": {
+          "name": "lines",
+          "description": "Number of text lines shown while collapsed.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "Controlled expanded state. Use together with onExpandedChange.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultExpanded": {
+          "name": "defaultExpanded",
+          "description": "Initial expanded state for uncontrolled usage.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "Called with the next state when the toggle is activated.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(expanded: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(expanded: boolean) => void"
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "Label of the toggle while collapsed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "t(\"spoiler.show_more\")"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Label of the toggle while expanded.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "t(\"spoiler.show_less\")"
+            }
+          }
+        }
+      }
+    }
+  }
+}

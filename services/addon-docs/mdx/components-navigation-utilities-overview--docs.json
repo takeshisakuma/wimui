@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-overview--docs": {
+      "id": "components-navigation-utilities-overview--docs",
+      "name": "components-navigation-utilities-overview--docs",
+      "docs": {
+        "components-navigation-utilities-overview--docs": {
+          "id": "components-navigation-utilities-overview--docs",
+          "name": "Docs",
+          "path": "./docs/NavUtilitySelection.mdx",
+          "title": "Components/Navigation Utilities/Overview",
+          "content": "import { Command } from \"../stories/Command\";\nimport { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Components/Navigation Utilities/Overview\" />\n\n# <T k=\"navutil.guide_title\" />\n\n<p><T k=\"navutil.guide_desc\" /></p>\n\n## <T k=\"doc.advanced_input_comparison\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"table.header_component\" /></th>\n      <th><T k=\"table.header_purpose\" /></th>\n      <th><T k=\"table.header_usage\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>\n        <strong>Affix</strong>\n      </td>\n      <td><T k=\"navutil.element_fix\" /></td>\n      <td><T k=\"navutil.affix_desc\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>BackTop</strong>\n      </td>\n      <td><T k=\"navutil.back_to_top\" /></td>\n      <td><T k=\"navutil.backtop_desc\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>FloatButton</strong>\n      </td>\n      <td><T k=\"navutil.floating_button\" /></td>\n      <td><T k=\"navutil.floatbtn_desc\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>SkipLink</strong>\n      </td>\n      <td><T k=\"navutil.skip_link\" /></td>\n      <td><T k=\"navutil.skiplink_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.selection_points\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"navutil.points_title\" /></th>\n      <th><T k=\"table.header_details\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"navutil.visibility_maint\" /></strong></td>\n      <td><T k=\"navutil.affix_usage_note\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"navutil.long_content_care\" /></strong></td>\n      <td><T k=\"navutil.backtop_usage_note\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"navutil.priority_mgmt\" /></strong></td>\n      <td><T k=\"navutil.floatbtn_usage_note\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"navutil.bypass_blocks\" /></strong></td>\n      <td><T k=\"navutil.skiplink_usage_note\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.std_summary_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th style={{ width: '30%' }}><T k=\"doc.std_summary_item\" /></th>\n      <th><T k=\"doc.std_summary_desc\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.global_standards_title\" /></strong></td>\n      <td><T k=\"doc.global_standards_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.test_title\" /></strong></td>\n      <td><Command>npm run i18n:check</Command></td>\n    </tr>\n  </tbody>\n</table>\n\n",
+          "summary": "# ## Affix BackTop FloatButton SkipLink --- ## --- ## npm run i18n:check"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "components": {
+    "components-basic-inputs-inlineedit": {
+      "id": "components-basic-inputs-inlineedit",
+      "path": "./stories/form/InlineEdit/InlineEdit.stories.tsx",
+      "name": "InlineEdit",
+      "description": "Component for editing text inline.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InlineEdit",
+        "exportName": "InlineEdit",
+        "filePath": "src/components/form/InlineEdit/InlineEdit.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Current text (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initial text (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the text changes while editing",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the edit is confirmed",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the edit is cancelled",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "onEdit": {
+            "name": "onEdit",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when editing starts",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder shown when the text is empty",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether editing is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Accessible label for the text and edit button",
+            "defaultValue": null,
+            "parent": {
+              "name": "InlineEditProps",
+              "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InlineEdit/InlineEdit.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Current text (controlled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initial text (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the text changes while editing",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "Callback when the edit is confirmed",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "Callback when the edit is cancelled",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onEdit": {
+          "name": "onEdit",
+          "description": "Callback when editing starts",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder shown when the text is empty",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether editing is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label for the text and edit button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

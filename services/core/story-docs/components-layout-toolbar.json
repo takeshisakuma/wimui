@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-layout-toolbar": {
+      "id": "components-layout-toolbar",
+      "name": "Toolbar",
+      "path": "./stories/layout/Toolbar/Toolbar.stories.tsx",
+      "import": "import { Button, IconButton, ToggleGroup, Toolbar } from 'wimui';",
+      "stories": {
+        "components-layout-toolbar--default": {
+          "id": "components-layout-toolbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toolbar\n      size=\"md\"\n      orientation=\"horizontal\"\n      aria-label={t(\"story.toolbar_formatting\")}\n    >\n      <Toolbar.Group aria-label={t(\"story.toolbar_text_style\")}>\n        <IconButton\n          iconName=\"EditIcon\"\n          aria-label={t(\"story.dropdown_edit\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <IconButton\n          iconName=\"CopyIcon\"\n          aria-label={t(\"story.toolbar_copy\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <IconButton\n          iconName=\"TrashIcon\"\n          aria-label={t(\"story.dropdown_delete\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n      </Toolbar.Group>\n      <Toolbar.Separator />\n      <Toolbar.Group aria-label={t(\"story.toolbar_view\")}>\n        <ToggleGroup\n          size=\"sm\"\n          selectionMode=\"single\"\n          aria-label={t(\"story.toolbar_view_mode\")}\n          options={[\n            { value: \"list\", iconName: \"AlignJustifyIcon\", label: t(\"story.toolbar_list\") },\n            { value: \"grid\", iconName: \"ColumnsIcon\", label: t(\"story.toolbar_columns\") },\n            { value: \"focus\", iconName: \"MaximizeIcon\", label: t(\"story.toolbar_focus\") },\n          ]}\n          defaultValue=\"list\"\n        />\n      </Toolbar.Group>\n      <Toolbar.Separator />\n      <Toolbar.Group>\n        <Button size=\"sm\" variant=\"ghost\">\n          {t(\"story.toolbar_clear\")}\n        </Button>\n      </Toolbar.Group>\n    </Toolbar>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toolbar",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n      orientation=\"horizontal\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "size",
+                "orientation",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      aria-label={t(\"story.toolbar_formatting\")}\n    >\n      <Toolbar.Group aria-label={t(\"story.toolbar_text_style\")}>\n        <IconButton\n          iconName=\"EditIcon\"\n          aria-label={t(\"story.dropdown_edit\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <IconButton\n          iconName=\"CopyIcon\"\n          aria-label={t(\"story.toolbar_copy\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <IconButton\n          iconName=\"TrashIcon\"\n          aria-label={t(\"story.dropdown_delete\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n      </Toolbar.Group>\n      <Toolbar.Separator />\n      <Toolbar.Group aria-label={t(\"story.toolbar_view\")}>\n        <ToggleGroup\n          size=\"sm\"\n          selectionMode=\"single\"\n          aria-label={t(\"story.toolbar_view_mode\")}\n          options={[\n            { value: \"list\", iconName: \"AlignJustifyIcon\", label: t(\"story.toolbar_list\") },\n            { value: \"grid\", iconName: \"ColumnsIcon\", label: t(\"story.toolbar_columns\") },\n            { value: \"focus\", iconName: \"MaximizeIcon\", label: t(\"story.toolbar_focus\") },\n          ]}\n          defaultValue=\"list\"\n        />\n      </Toolbar.Group>\n      <Toolbar.Separator />\n      <Toolbar.Group>\n        <Button size=\"sm\" variant=\"ghost\">\n          {t(\"story.toolbar_clear\")}\n        </Button>\n      </Toolbar.Group>\n    </Toolbar>\n  );\n};"
+          ]
+        },
+        "components-layout-toolbar--sizes": {
+          "id": "components-layout-toolbar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Toolbar key={size} size={size} aria-label={t(\"story.toolbar_size\", { size })}>\n          <IconButton\n            iconName=\"EditIcon\"\n            aria-label={t(\"story.dropdown_edit\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"CopyIcon\"\n            aria-label={t(\"story.toolbar_copy\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <Toolbar.Separator />\n          <Button size=\"sm\" variant=\"ghost\">\n            {size}\n          </Button>\n        </Toolbar>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Toolbar key={size} size={size} aria-label={t(\"story.toolbar_size\", { size })}>\n          <IconButton\n            iconName=\"EditIcon\"\n            aria-label={t(\"story.dropdown_edit\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"CopyIcon\"\n            aria-label={t(\"story.toolbar_copy\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <Toolbar.Separator />\n          <Button size=\"sm\" variant=\"ghost\">\n            {size}\n          </Button>\n        </Toolbar>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-layout-toolbar--vertical": {
+          "id": "components-layout-toolbar--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toolbar\n      size=\"md\"\n      orientation=\"vertical\"\n      aria-label={t(\"story.toolbar_sidebar_actions\")}\n    >\n      <IconButton\n        iconName=\"EditIcon\"\n        aria-label={t(\"story.dropdown_edit\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n      <IconButton\n        iconName=\"CopyIcon\"\n        aria-label={t(\"story.toolbar_copy\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n      <Toolbar.Separator />\n      <IconButton\n        iconName=\"ExternalLinkIcon\"\n        aria-label={t(\"story.toolbar_open\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n    </Toolbar>\n  );\n};",
+          "template": [
+            "const Vertical = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toolbar",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n      orientation=\"vertical\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "size",
+                "orientation",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      aria-label={t(\"story.toolbar_sidebar_actions\")}\n    >\n      <IconButton\n        iconName=\"EditIcon\"\n        aria-label={t(\"story.dropdown_edit\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n      <IconButton\n        iconName=\"CopyIcon\"\n        aria-label={t(\"story.toolbar_copy\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n      <Toolbar.Separator />\n      <IconButton\n        iconName=\"ExternalLinkIcon\"\n        aria-label={t(\"story.toolbar_open\")}\n        variant=\"ghost\"\n        size=\"sm\"\n      />\n    </Toolbar>\n  );\n};"
+          ]
+        },
+        "components-layout-toolbar--collapsed": {
+          "id": "components-layout-toolbar--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [view, setView] = useState<string | string[]>(\"list\");\n  return (\n    <div style={{ width: \"min(var(--wim-width-md), 100vw - 2rem)\" }}>\n      <Toolbar\n        size=\"md\"\n        orientation=\"horizontal\"\n        overflow=\"collapse\"\n        aria-label={t(\"story.toolbar_formatting\")}\n      >\n        <Toolbar.Group aria-label={t(\"story.toolbar_text_style\")}>\n          <IconButton\n            iconName=\"EditIcon\"\n            aria-label={t(\"story.dropdown_edit\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"CopyIcon\"\n            aria-label={t(\"story.toolbar_copy\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"TrashIcon\"\n            aria-label={t(\"story.dropdown_delete\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n        </Toolbar.Group>\n        <Toolbar.Separator />\n        <Toolbar.Group aria-label={t(\"story.toolbar_view\")}>\n          <ToggleGroup\n            size=\"sm\"\n            selectionMode=\"single\"\n            aria-label={t(\"story.toolbar_view_mode\")}\n            options={[\n              { value: \"list\", iconName: \"AlignJustifyIcon\", label: t(\"story.toolbar_list\") },\n              { value: \"grid\", iconName: \"ColumnsIcon\", label: t(\"story.toolbar_columns\") },\n              { value: \"focus\", iconName: \"MaximizeIcon\", label: t(\"story.toolbar_focus\") },\n            ]}\n            value={view}\n            onChange={setView}\n          />\n        </Toolbar.Group>\n        <Toolbar.Separator />\n        <IconButton\n          iconName=\"ExternalLinkIcon\"\n          aria-label={t(\"story.toolbar_open\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <Button size=\"sm\" variant=\"ghost\">\n          {t(\"story.toolbar_clear\")}\n        </Button>\n      </Toolbar>\n    </div>\n  );\n};",
+          "template": [
+            "const Collapsed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [view, setView] = useState<string | string[]>(\"list\");\n  return (\n    <div style={{ width: \"min(var(--wim-width-md), 100vw - 2rem)\" }}>\n      <Toolbar",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n        size=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n        orientation=\"horizontal\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "text": "\n        overflow=\"collapse\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "size",
+                "orientation",
+                "overflow",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        aria-label={t(\"story.toolbar_formatting\")}\n      >\n        <Toolbar.Group aria-label={t(\"story.toolbar_text_style\")}>\n          <IconButton\n            iconName=\"EditIcon\"\n            aria-label={t(\"story.dropdown_edit\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"CopyIcon\"\n            aria-label={t(\"story.toolbar_copy\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n          <IconButton\n            iconName=\"TrashIcon\"\n            aria-label={t(\"story.dropdown_delete\")}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n        </Toolbar.Group>\n        <Toolbar.Separator />\n        <Toolbar.Group aria-label={t(\"story.toolbar_view\")}>\n          <ToggleGroup\n            size=\"sm\"\n            selectionMode=\"single\"\n            aria-label={t(\"story.toolbar_view_mode\")}\n            options={[\n              { value: \"list\", iconName: \"AlignJustifyIcon\", label: t(\"story.toolbar_list\") },\n              { value: \"grid\", iconName: \"ColumnsIcon\", label: t(\"story.toolbar_columns\") },\n              { value: \"focus\", iconName: \"MaximizeIcon\", label: t(\"story.toolbar_focus\") },\n            ]}\n            value={view}\n            onChange={setView}\n          />\n        </Toolbar.Group>\n        <Toolbar.Separator />\n        <IconButton\n          iconName=\"ExternalLinkIcon\"\n          aria-label={t(\"story.toolbar_open\")}\n          variant=\"ghost\"\n          size=\"sm\"\n        />\n        <Button size=\"sm\" variant=\"ghost\">\n          {t(\"story.toolbar_clear\")}\n        </Button>\n      </Toolbar>\n    </div>\n  );\n};"
+          ],
+          "description": "器（320px の狭いエディタのペイン）に入るだけを並べ、残りは「…」から同じコントロールを開く。\nToggleGroup は面へ移るときに作り直されるので、値は制御で持つ"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

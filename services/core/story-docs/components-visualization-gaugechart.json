@@ -1,0 +1,86 @@
+{
+  "components": {
+    "components-visualization-gaugechart": {
+      "id": "components-visualization-gaugechart",
+      "name": "GaugeChart",
+      "path": "./stories/charts/GaugeChart/GaugeChart.stories.tsx",
+      "import": "import { GaugeChart } from 'wimui';",
+      "stories": {
+        "components-visualization-gaugechart--default": {
+          "id": "components-visualization-gaugechart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <GaugeChart\n    value={75}\n    label=\"75%\"\n    title={t(\"story.chart_system_load\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <GaugeChart",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"75%\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "value",
+                "label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_system_load\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-gaugechart--custom-color": {
+          "id": "components-visualization-gaugechart--custom-color",
+          "name": "Custom Color",
+          "snippet": "const CustomColor = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <GaugeChart\n    value={92}\n    label=\"DANGER\"\n    color=\"var(--wim-color-danger)\"\n    title={t(\"story.chart_critical_level\")}\n  />;\n};",
+          "template": [
+            "const CustomColor = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <GaugeChart",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={92}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"DANGER\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"var(--wim-color-danger)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "value",
+                "label",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_critical_level\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

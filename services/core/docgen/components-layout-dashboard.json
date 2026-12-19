@@ -1,0 +1,454 @@
+{
+  "components": {
+    "components-layout-dashboard": {
+      "id": "components-layout-dashboard",
+      "path": "./stories/layout/Dashboard/Dashboard.stories.tsx",
+      "name": "Dashboard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dashboard",
+        "exportName": "Dashboard",
+        "filePath": "src/components/layout/Dashboard/Dashboard.tsx",
+        "props": {
+          "widgets": {
+            "name": "widgets",
+            "required": false,
+            "type": {
+              "name": "DashboardWidget[]",
+              "element": {
+                "name": "DashboardWidget"
+              }
+            },
+            "description": "Widget definitions to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "editable": {
+            "name": "editable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dashboard is in edit mode (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "defaultEditable": {
+            "name": "defaultEditable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial edit mode state (uncontrolled). Default: false.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "onEditChange": {
+            "name": "onEditChange",
+            "required": false,
+            "type": {
+              "name": "(editable: boolean) => void"
+            },
+            "description": "Called when edit mode changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(widgetId: string) => void"
+            },
+            "description": "Called when a widget is removed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "onAdd": {
+            "name": "onAdd",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the \"Add Widget\" button is clicked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of columns. Default: 3.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Gap between widgets. Default: \"md\".",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "showEditToggle": {
+            "name": "showEditToggle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the edit toggle button in the header. Default: true.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "titleLevel": {
+            "name": "titleLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Heading level for the widget titles. Match it to the page: a dashboard\nunder an `h1` needs `2`, one under an `h2` section keeps `3`.\nThe `label` heading sits one level above the widget titles, and never\nabove `h2`.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Dashboard heading label. Rendered one level above `titleLevel` (`h2` by\ndefault, and `h2` at the highest).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardProps",
+              "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardProps",
+                "fileName": "src/components/layout/Dashboard/Dashboard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "widgets": {
+          "name": "widgets",
+          "description": "Widget definitions to render.",
+          "type": {
+            "required": false,
+            "raw": "DashboardWidget[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DashboardWidget"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DashboardWidget[]"
+            }
+          }
+        },
+        "editable": {
+          "name": "editable",
+          "description": "Whether the dashboard is in edit mode (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultEditable": {
+          "name": "defaultEditable",
+          "description": "Initial edit mode state (uncontrolled). Default: false.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onEditChange": {
+          "name": "onEditChange",
+          "description": "Called when edit mode changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(editable: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(editable: boolean) => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Called when a widget is removed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(widgetId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(widgetId: string) => void"
+            }
+          }
+        },
+        "onAdd": {
+          "name": "onAdd",
+          "description": "Called when the \"Add Widget\" button is clicked.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Number of columns. Default: 3.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between widgets. Default: \"md\".",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "showEditToggle": {
+          "name": "showEditToggle",
+          "description": "Show the edit toggle button in the header. Default: true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "titleLevel": {
+          "name": "titleLevel",
+          "description": "Heading level for the widget titles. Match it to the page: a dashboard\nunder an `h1` needs `2`, one under an `h2` section keeps `3`.\nThe `label` heading sits one level above the widget titles, and never\nabove `h2`.",
+          "type": {
+            "required": false,
+            "raw": "2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Dashboard heading label. Rendered one level above `titleLevel` (`h2` by\ndefault, and `h2` at the highest).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

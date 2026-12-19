@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-layout-bentogrid": {
+      "id": "components-layout-bentogrid",
+      "name": "components-layout-bentogrid",
+      "docs": {
+        "components-layout-bentogrid--docs": {
+          "id": "components-layout-bentogrid--docs",
+          "name": "Docs",
+          "path": "./stories/layout/BentoGrid/BentoGrid.mdx",
+          "title": "Components/Layout/BentoGrid",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as BentoGridStories from \"./BentoGrid.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={BentoGridStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.bentogrid_subtitle\" />\n</p>\n\n## <T k=\"doc.features\" />\n<table>\n  <tr>\n    <td><T k=\"doc.bentogrid_modern_design\" /></td>\n    <td>\n      <p><T k=\"doc.bentogrid_modern_design_desc\" /></p>\n    </td>\n  </tr>\n  <tr>\n    <td><T k=\"doc.bentogrid_responsive\" /></td>\n    <td>\n      <p><T k=\"doc.bentogrid_responsive_desc\" /></p>\n    </td>\n  </tr>\n  <tr>\n    <td><T k=\"doc.bentogrid_flexible_span\" /></td>\n    <td>\n      <p><T k=\"doc.bentogrid_flexible_span_desc\" /></p>\n    </td>\n  </tr>\n</table>\n\n## <T k=\"doc.basic_usage\" />\n\n<Canvas of={BentoGridStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.bentogrid_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>BentoGrid</b></td>\n      <td><T k=\"doc.bentogrid_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Grid</b></td>\n      <td><T k=\"doc.bentogrid_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"BentoGrid\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.bentogrid_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.bentogrid_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_ec_title\" /></strong></td>\n      <td><T k=\"doc.bentogrid_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.bentogrid_best_practice_1\" /></li>\n  <li><T k=\"doc.bentogrid_best_practice_2\" /></li>\n</ul>\n\n<Primary />\n\n<Docgen componentName=\"BentoGrid\" section=\"props\" />\n\n### <T k=\"doc.bentogrid_item_props\" />\n\n<Docgen componentName=\"BentoGridItem\" section=\"props\" />\n\n<Docgen componentName=\"BentoGrid\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.bentogrid_keyboard_desc\" /></p>\n\n<Docgen componentName=\"BentoGrid\" section=\"i18n\" />\n\n<Docgen componentName=\"BentoGrid\" section=\"test\" />\n",
+          "summary": "## ## ## ## BentoGrid Grid ## ## ## ### ##"
+        }
+      }
+    }
+  }
+}

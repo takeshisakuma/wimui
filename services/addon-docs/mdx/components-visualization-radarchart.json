@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-visualization-radarchart": {
+      "id": "components-visualization-radarchart",
+      "name": "components-visualization-radarchart",
+      "docs": {
+        "components-visualization-radarchart--docs": {
+          "id": "components-visualization-radarchart--docs",
+          "name": "Docs",
+          "path": "./stories/charts/RadarChart/RadarChart.mdx",
+          "title": "Components/Visualization/RadarChart",
+          "content": "import {\n  Canvas,\n  Meta,\n  Title,\n  Primary,\n  Stories,\n} from \"@storybook/addon-docs/blocks\";\nimport * as RadarChartStories from \"./RadarChart.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={RadarChartStories} />\n\n<Title />\n\n<p><T k=\"doc.radarchart_long_desc\" /></p>\n\n<Docgen componentName=\"RadarChart\" section=\"import\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.radarchart_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.radarchart_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>RadarChart</b></td>\n      <td><T k=\"doc.radarchart_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Table</b></td>\n      <td><T k=\"doc.radarchart_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"RadarChart\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.radarchart_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.radarchart_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_stats_title\" /></strong></td>\n      <td><T k=\"doc.radarchart_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.radarchart_best_practice_1\" /></li>\n  <li><T k=\"doc.radarchart_best_practice_2\" /></li>\n</ul>\n\n<Primary />\n\n<Docgen componentName=\"RadarChart\" section=\"props\" />\n\n<Stories />\n\n<Docgen componentName=\"RadarChart\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.charts_keyboard_desc\" /></p>\n\n<Docgen componentName=\"RadarChart\" section=\"i18n\" />\n\n<Docgen componentName=\"RadarChart\" section=\"test\" />\n",
+          "summary": "## ## RadarChart Table ## ## ## ##"
+        }
+      }
+    }
+  }
+}

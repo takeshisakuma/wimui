@@ -1,0 +1,299 @@
+{
+  "components": {
+    "components-visualization-funnelchart": {
+      "id": "components-visualization-funnelchart",
+      "path": "./stories/charts/FunnelChart/FunnelChart.stories.tsx",
+      "name": "FunnelChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FunnelChart",
+        "exportName": "FunnelChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "ChartDataPoint[]",
+              "element": {
+                "name": "ChartDataPoint"
+              }
+            },
+            "description": "Data to display in the chart. Each entry represents one funnel stage.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "dataKey": {
+            "name": "dataKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The key in the data objects that represents the value of each stage.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "nameKey": {
+            "name": "nameKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The key in the data objects used for the stage labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, animates the chart on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FunnelChartProps",
+              "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/FunnelChart/FunnelChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Data to display in the chart. Each entry represents one funnel stage.",
+          "type": {
+            "required": true,
+            "raw": "ChartDataPoint[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDataPoint"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartDataPoint[]"
+            }
+          }
+        },
+        "dataKey": {
+          "name": "dataKey",
+          "description": "The key in the data objects that represents the value of each stage.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nameKey": {
+          "name": "nameKey",
+          "description": "The key in the data objects used for the stage labels.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "If true, animates the chart on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

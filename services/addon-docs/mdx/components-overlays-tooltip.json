@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-overlays-tooltip": {
+      "id": "components-overlays-tooltip",
+      "name": "components-overlays-tooltip",
+      "docs": {
+        "components-overlays-tooltip--docs": {
+          "id": "components-overlays-tooltip--docs",
+          "name": "Docs",
+          "path": "./stories/overlay/Tooltip/Tooltip.mdx",
+          "title": "Components/Overlays/Tooltip",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as TooltipStories from \"./Tooltip.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={TooltipStories} />\n\n<Title />\n\n<p><T k=\"doc.tooltip_long_desc\" /></p>\n\n<Primary />\n\n<Docgen componentName=\"Tooltip\" section=\"props\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.tooltip_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.tooltip_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Tooltip</b></td>\n      <td><T k=\"doc.tooltip_choice_tooltip_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Popover</b></td>\n      <td><T k=\"doc.tooltip_choice_popover_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>HoverCard</b></td>\n      <td><T k=\"doc.tooltip_choice_hovercard_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Tooltip\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.tooltip_a11y_linkage\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_icon_title\" /></b></td>\n      <td><T k=\"doc.tooltip_scenario_icon\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_help_title\" /></b></td>\n      <td><T k=\"doc.tooltip_scenario_help\" /></td>\n    </tr>\n  </tbody>\n</table>\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.tooltip_best_practice_1\" /></li>\n  <li><T k=\"doc.tooltip_best_practice_2\" /></li>\n  <li><T k=\"doc.tooltip_best_practice_infotip\" /></li>\n  <li><T k=\"doc.tooltip_best_practice_disabled\" /></li>\n</ul>\n\n## <T k=\"doc.variants\" />\n<Canvas of={TooltipStories.Variants} />\n\n## <T k=\"doc.tooltip_positioning\" />\n\n### <T k=\"doc.top\" />\n<Canvas of={TooltipStories.Top} />\n\n### <T k=\"doc.bottom\" />\n<Canvas of={TooltipStories.Bottom} />\n\n### <T k=\"doc.left\" />\n<Canvas of={TooltipStories.Left} />\n\n### <T k=\"doc.right\" />\n<Canvas of={TooltipStories.Right} />\n\n### <T k=\"doc.tooltip_with_delay\" />\n<p><T k=\"doc.tooltip_delay_desc\" /></p>\n<Canvas of={TooltipStories.WithDelay} />\n\n<Docgen componentName=\"Tooltip\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.tooltip_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Tooltip\" section=\"i18n\" />\n\n<Docgen componentName=\"Tooltip\" section=\"test\" />\n",
+          "summary": "## ## Tooltip Popover HoverCard ## ## ## ## ## ### ### ### ### ### ##"
+        }
+      }
+    }
+  }
+}

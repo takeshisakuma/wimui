@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-typography-icons-kbd": {
+      "id": "components-typography-icons-kbd",
+      "name": "components-typography-icons-kbd",
+      "docs": {
+        "components-typography-icons-kbd--docs": {
+          "id": "components-typography-icons-kbd--docs",
+          "name": "Docs",
+          "path": "./stories/typography/Kbd/Kbd.mdx",
+          "title": "Components/Typography & Icons/Kbd",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as KbdStories from \"./Kbd.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={KbdStories} />\n\n<Title />\n\n<p><T k=\"doc.kbd_long_desc\" /></p>\n\n## <T k=\"doc.basic_usage\" />\n\n<Canvas of={KbdStories.Primary} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.kbd_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.kbd_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Kbd</b></td>\n      <td><T k=\"doc.kbd_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Code</b></td>\n      <td><T k=\"doc.kbd_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Kbd\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.kbd_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_article_title\" /></strong></td>\n      <td><T k=\"doc.kbd_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.kbd_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.kbd_best_practice_1\" /></li>\n  <li><T k=\"doc.kbd_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.size\" />\n\n<p><T k=\"doc.kbd_size_desc\" /></p>\n\n### <T k=\"doc.small\" />\n\n<Canvas of={KbdStories.Small} />\n\n### <T k=\"doc.large\" />\n\n<Canvas of={KbdStories.Large} />\n\n## <T k=\"doc.kbd_combined\" />\n\n<p><T k=\"doc.kbd_combined_desc\" /></p>\n\n<Canvas of={KbdStories.Combined} />\n\n## <T k=\"doc.kbd_symbols\" />\n\n<Canvas of={KbdStories.KeyboardSymbols} />\n\n<Docgen componentName=\"Kbd\" section=\"props\" />\n\n<Docgen componentName=\"Kbd\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.kbd_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Kbd\" section=\"i18n\" />\n\n<Docgen componentName=\"Kbd\" section=\"test\" />\n",
+          "summary": "## ## ## Kbd Code ## ## ## ## ### ### ## ## ##"
+        }
+      }
+    }
+  }
+}

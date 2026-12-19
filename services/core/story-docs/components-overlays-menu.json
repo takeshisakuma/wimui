@@ -1,0 +1,150 @@
+{
+  "components": {
+    "components-overlays-menu": {
+      "id": "components-overlays-menu",
+      "name": "Menu",
+      "path": "./stories/overlay/Menu/Menu.stories.tsx",
+      "import": "import { Icon, Menu, MenuDivider, MenuItem, MenuItemGroup, SubMenu } from 'wimui';",
+      "stories": {
+        "components-overlays-menu--basic": {
+          "id": "components-overlays-menu--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu>\n      <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_services\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_services\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--with-icons": {
+          "id": "components-overlays-menu--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu>\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <MenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n        {t(\"story.menu_projects\")}\n      </MenuItem>\n      <MenuItem icon={<Icon name=\"CloseIcon\" size=\"sm\" />}>\n        {t(\"story.menu_settings\")}\n      </MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <MenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n        {t(\"story.menu_projects\")}\n      </MenuItem>\n      <MenuItem icon={<Icon name=\"CloseIcon\" size=\"sm\" />}>\n        {t(\"story.menu_settings\")}\n      </MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--with-sub-menu": {
+          "id": "components-overlays-menu--with-sub-menu",
+          "name": "With Sub Menu",
+          "snippet": "const WithSubMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu defaultOpenKeys={[\"sub1\"]}>\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <SubMenu\n        itemKey=\"sub1\"\n        title={t(\"story.menu_products\")}\n        icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_product_cards\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_product_posters\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_product_stickers\")}</MenuItem>\n      </SubMenu>\n      <SubMenu\n        itemKey=\"sub2\"\n        title={t(\"story.menu_services\")}\n        icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_service_same_day\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_service_file_check\")}</MenuItem>\n      </SubMenu>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const WithSubMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultOpenKeys",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultOpenKeys={[\"sub1\"]}>\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <SubMenu\n        itemKey=\"sub1\"\n        title={t(\"story.menu_products\")}\n        icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_product_cards\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_product_posters\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_product_stickers\")}</MenuItem>\n      </SubMenu>\n      <SubMenu\n        itemKey=\"sub2\"\n        title={t(\"story.menu_services\")}\n        icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_service_same_day\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_service_file_check\")}</MenuItem>\n      </SubMenu>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--with-groups": {
+          "id": "components-overlays-menu--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu>\n      <MenuItemGroup title={t(\"story.menu_main_pages\")}>\n        <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n      </MenuItemGroup>\n      <MenuDivider />\n      <MenuItemGroup title={t(\"story.menu_user_actions\")}>\n        <MenuItem>{t(\"story.menu_profile\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_logout\")}</MenuItem>\n      </MenuItemGroup>\n    </Menu>\n  );\n};",
+          "template": [
+            "const WithGroups = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <MenuItemGroup title={t(\"story.menu_main_pages\")}>\n        <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n      </MenuItemGroup>\n      <MenuDivider />\n      <MenuItemGroup title={t(\"story.menu_user_actions\")}>\n        <MenuItem>{t(\"story.menu_profile\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_logout\")}</MenuItem>\n      </MenuItemGroup>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--horizontal": {
+          "id": "components-overlays-menu--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu mode=\"horizontal\">\n      <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_services\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const Horizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " mode=\"horizontal\">\n      <MenuItem>{t(\"story.menu_home\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_about\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_services\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_contact\")}</MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--inline": {
+          "id": "components-overlays-menu--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu mode=\"inline\" defaultOpenKeys={[\"sub1\"]}>\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <SubMenu\n        itemKey=\"sub1\"\n        title={t(\"story.menu_settings\")}\n        icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_profile_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_account_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_privacy_settings\")}</MenuItem>\n      </SubMenu>\n      <MenuItem icon={<Icon name=\"CloseIcon\" size=\"sm\" />}>\n        {t(\"story.menu_logout\")}\n      </MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const Inline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "defaultOpenKeys",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " mode=\"inline\" defaultOpenKeys={[\"sub1\"]}>\n      <MenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n        {t(\"story.menu_dashboard\")}\n      </MenuItem>\n      <SubMenu\n        itemKey=\"sub1\"\n        title={t(\"story.menu_settings\")}\n        icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n      >\n        <MenuItem>{t(\"story.menu_profile_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_account_settings\")}</MenuItem>\n        <MenuItem>{t(\"story.menu_privacy_settings\")}</MenuItem>\n      </SubMenu>\n      <MenuItem icon={<Icon name=\"CloseIcon\" size=\"sm\" />}>\n        {t(\"story.menu_logout\")}\n      </MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        },
+        "components-overlays-menu--with-disabled-items": {
+          "id": "components-overlays-menu--with-disabled-items",
+          "name": "With Disabled Items",
+          "snippet": "const WithDisabledItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu>\n      <MenuItem>{t(\"story.menu_active_item\")}</MenuItem>\n      <MenuItem disabled>{t(\"story.menu_disabled_item\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_another_active_item\") || \"Another Active Item\"}</MenuItem>\n    </Menu>\n  );\n};",
+          "template": [
+            "const WithDisabledItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <MenuItem>{t(\"story.menu_active_item\")}</MenuItem>\n      <MenuItem disabled>{t(\"story.menu_disabled_item\")}</MenuItem>\n      <MenuItem>{t(\"story.menu_another_active_item\") || \"Another Active Item\"}</MenuItem>\n    </Menu>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

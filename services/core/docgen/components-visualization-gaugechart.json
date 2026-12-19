@@ -1,0 +1,365 @@
+{
+  "components": {
+    "components-visualization-gaugechart": {
+      "id": "components-visualization-gaugechart",
+      "path": "./stories/charts/GaugeChart/GaugeChart.stories.tsx",
+      "name": "GaugeChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GaugeChart",
+        "exportName": "GaugeChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current value displayed by the gauge. Clamped between min and max.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Minimum value of the gauge.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum value of the gauge.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label displayed with the value inside the gauge.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the gauge arc. Defaults to the first chart color.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, animates the chart on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GaugeChartProps",
+              "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GaugeChart/GaugeChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Current value displayed by the gauge. Clamped between min and max.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Minimum value of the gauge.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum value of the gauge.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text label displayed with the value inside the gauge.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color of the gauge arc. Defaults to the first chart color.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "If true, animates the chart on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

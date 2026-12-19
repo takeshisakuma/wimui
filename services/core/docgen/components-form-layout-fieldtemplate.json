@@ -1,0 +1,367 @@
+{
+  "components": {
+    "components-form-layout-fieldtemplate": {
+      "id": "components-form-layout-fieldtemplate",
+      "path": "./stories/form/FieldTemplate/FieldTemplate.stories.tsx",
+      "name": "FieldTemplate",
+      "description": "Internal component managing the common layout of form components (label, error display, placement).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FieldTemplate",
+        "exportName": "FieldTemplate",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text of the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Main content of the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "labelId": {
+            "name": "labelId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the label element for accessibility",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "htmlFor": {
+            "name": "htmlFor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element the label points to",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "errorId": {
+            "name": "errorId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the error message element",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; labelWrapper?: string | undefined; label?: string | undefined; content?: string | undefined; error?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldTemplateProps",
+              "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldTemplateProps",
+                "fileName": "src/components/form/FieldTemplate/FieldTemplate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text of the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Main content of the field",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "labelId": {
+          "name": "labelId",
+          "description": "ID of the label element for accessibility",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "htmlFor": {
+          "name": "htmlFor",
+          "description": "ID of the element the label points to",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "errorId": {
+          "name": "errorId",
+          "description": "ID of the error message element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; labelWrapper?: string | undefined; label?: string | undefined; content?: string | undefined; error?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; labelWrapper?: string | undefined; label?: string | undefined; content?: string | undefined; error?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "components": {
+    "components-layout-splitter": {
+      "id": "components-layout-splitter",
+      "path": "./stories/layout/Splitter/Splitter.stories.tsx",
+      "name": "Splitter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Splitter",
+        "exportName": "Splitter",
+        "filePath": "src/index.ts",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The orientation of the splitter.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "SplitterProps",
+              "fileName": "src/components/layout/Splitter/Splitter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitterProps",
+                "fileName": "src/components/layout/Splitter/Splitter.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The components to render within the splitter. Usually a combination of `Splitter.Panel` and `Splitter.Handle`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitterProps",
+              "fileName": "src/components/layout/Splitter/Splitter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SplitterProps",
+                "fileName": "src/components/layout/Splitter/Splitter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the splitter.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The components to render within the splitter. Usually a combination of `Splitter.Panel` and `Splitter.Handle`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

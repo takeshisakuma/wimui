@@ -1,0 +1,385 @@
+{
+  "components": {
+    "components-alerts-notifications-popconfirm": {
+      "id": "components-alerts-notifications-popconfirm",
+      "path": "./stories/overlay/Popconfirm/Popconfirm.stories.tsx",
+      "name": "Popconfirm",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popconfirm",
+        "exportName": "Popconfirm",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title of the confirmation box",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The description of the confirmation box",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the user clicks the confirm button",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the user clicks the cancel button",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "okText": {
+            "name": "okText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the confirm button",
+            "defaultValue": {
+              "value": "\"OK\""
+            },
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "cancelText": {
+            "name": "cancelText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the cancel button",
+            "defaultValue": {
+              "value": "\"Cancel\""
+            },
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "okType": {
+            "name": "okType",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "Color role of the confirm button",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The target element which the Popconfirm will be attached to",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Customize the icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the popconfirm",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopconfirmProps",
+              "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Popconfirm/Popconfirm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title of the confirmation box",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The description of the confirmation box",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "Callback when the user clicks the confirm button",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "Callback when the user clicks the cancel button",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "okText": {
+          "name": "okText",
+          "description": "Text of the confirm button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"OK\""
+            }
+          }
+        },
+        "cancelText": {
+          "name": "cancelText",
+          "description": "Text of the cancel button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"Cancel\""
+            }
+          }
+        },
+        "okType": {
+          "name": "okType",
+          "description": "Color role of the confirm button",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The target element which the Popconfirm will be attached to",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Customize the icon",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether to show the popconfirm",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{On as n,Pr as r}from"./iframe-BH5xGdKt.js";import{t as i}from"./classnames-CNnCuON2.js";import{n as a,t as o}from"./Text-B5iCcMP8.js";var s,c;function l(){return(l=t((()=>{s=`_root_1djk3_2`,c={root:s}})))()}var u,d,f;function p(){return(p=t((()=>{r(),u=e(i(),1),a(),l(),d=n(),f=({content:e,className:t,id:n})=>d.jsx(`div`,{id:n,className:(0,u.default)(`wim-field-error`,c.root,t),role:`alert`,"aria-live":`polite`,children:d.jsx(o,{content:e,color:`danger`,size:`sm`})})})))()}export{p as n,f as t};

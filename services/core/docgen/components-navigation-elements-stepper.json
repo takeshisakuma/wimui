@@ -1,0 +1,462 @@
+{
+  "components": {
+    "components-navigation-elements-stepper": {
+      "id": "components-navigation-elements-stepper",
+      "path": "./stories/navigation/Stepper/Stepper.stories.tsx",
+      "name": "Stepper",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "src/index.ts",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "Step[]",
+              "element": {
+                "name": "Step"
+              }
+            },
+            "description": "Array of step configurations",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Index of the current active step (0-indexed)",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Direction of the stepper",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "labelPlacement": {
+            "name": "labelPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Placement of the labels",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"wait\" | \"process\" | \"finish\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"wait\""
+                },
+                {
+                  "value": "\"process\""
+                },
+                {
+                  "value": "\"finish\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Workflow intent shown on the current active step (default: \"process\")",
+            "defaultValue": {
+              "value": "\"process\""
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessibility label for the navigation",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(current: number) => void"
+            },
+            "description": "Callback function when a step is clicked (if applicable)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to use the Radix Slot pattern",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The element that becomes the stepper's root when `asChild` is set\n(the steps are rendered inside it). Ignored without `asChild`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/navigation/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "Array of step configurations",
+          "type": {
+            "required": true,
+            "raw": "Step[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Step"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Step[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "Index of the current active step (0-indexed)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Direction of the stepper",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "labelPlacement": {
+          "name": "labelPlacement",
+          "description": "Placement of the labels",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Workflow intent shown on the current active step (default: \"process\")",
+          "type": {
+            "required": false,
+            "raw": "\"wait\" | \"process\" | \"finish\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "wait",
+              "process",
+              "finish",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"wait\" | \"process\" | \"finish\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "\"process\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessibility label for the navigation",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback function when a step is clicked (if applicable)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(current: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(current: number) => void"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to use the Radix Slot pattern",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element that becomes the stepper's root when `asChild` is set\n(the steps are rendered inside it). Ignored without `asChild`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{On as n,Pr as r}from"./iframe-BH5xGdKt.js";import{t as i}from"./classnames-CNnCuON2.js";import{n as a,t as o}from"./StatusContent-Be2IM7l7.js";var s,c,l;function u(){return(u=t((()=>{r(),a(),s=e(i(),1),c=n(),l=({title:e,description:t,icon:n,extra:r,align:i=`start`,className:a,...l})=>c.jsx(o,{title:e,description:t,icon:n,actions:r,align:i,className:(0,s.default)(`wim-empty-state`,a),...l})})))()}export{u as n,l as t};

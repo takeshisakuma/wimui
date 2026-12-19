@@ -1,0 +1,282 @@
+{
+  "components": {
+    "components-basic-inputs-textarea": {
+      "id": "components-basic-inputs-textarea",
+      "name": "Textarea",
+      "path": "./stories/form/Textarea/Textarea.stories.tsx",
+      "import": "import { FieldError, Label, Textarea } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-textarea--basic": {
+          "id": "components-basic-inputs-textarea--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_inquiry\")}>\n      <Textarea\n        disabled={false}\n        placeholder={t(\"story.textarea_placeholder_forgot\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_inquiry\")}>\n      <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.textarea_placeholder_forgot\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--ghost": {
+          "id": "components-basic-inputs-textarea--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_feedback\")}>\n      <Textarea\n        disabled={false}\n        variant=\"ghost\"\n        placeholder={t(\"story.textarea_placeholder_slow\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_feedback\")}>\n      <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"ghost\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled",
+                "variant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.textarea_placeholder_slow\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--danger": {
+          "id": "components-basic-inputs-textarea--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // エラー文は `error` で渡す（入力欄から `aria-describedby` で辿れる。T316）\n    <Textarea\n      disabled={false}\n      label={t(\"story.textarea_label_details\")}\n      error={t(\"story.textarea_error_10chars\")}\n      placeholder={t(\"story.textarea_placeholder_error\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // エラー文は `error` で渡す（入力欄から `aria-describedby` で辿れる。T316）\n    <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "error",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.textarea_label_details\")}\n      error={t(\"story.textarea_error_10chars\")}\n      placeholder={t(\"story.textarea_placeholder_error\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--disabled": {
+          "id": "components-basic-inputs-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_remarks\")}>\n      <Textarea disabled placeholder={t(\"story.textarea_placeholder_asap\")} />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_remarks\")}>\n      <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placeholder={t(\"story.textarea_placeholder_asap\")} />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--full-width": {
+          "id": "components-basic-inputs-textarea--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_message\")}>\n      <Textarea\n        disabled={false}\n        fullWidth\n        placeholder={t(\"story.textarea_placeholder_thanks\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_message\")}>\n      <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled",
+                "fullWidth"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.textarea_placeholder_thanks\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--field-sizing-content": {
+          "id": "components-basic-inputs-textarea--field-sizing-content",
+          "name": "Field Sizing Content",
+          "snippet": "const FieldSizingContent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_remarks\")}>\n      <Textarea\n        disabled={false} fieldSizing=\"content\"\n        placeholder={t(\"story.textarea_placeholder_urgent\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const FieldSizingContent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.textarea_label_remarks\")}>\n      <Textarea",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fieldSizing",
+              "text": " fieldSizing=\"content\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled",
+                "fieldSizing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        placeholder={t(\"story.textarea_placeholder_urgent\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-textarea--form-pattern": {
+          "id": "components-basic-inputs-textarea--form-pattern",
+          "name": "Form Pattern",
+          "snippet": "const FormPattern = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"24px\",\n        maxWidth: \"500px\",\n      }}\n    >\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"description\" required label={t(\"story.textarea_label_intro\")} />\n        <Textarea\n          id=\"description\"\n          disabled={false}\n          placeholder={t(\"story.textarea_placeholder_engineer\")}\n          rows={3}\n          fullWidth\n        />\n      </div>\n\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"notes\" label={t(\"story.textarea_label_remarks\")} showOptional />\n        <Textarea\n          id=\"notes\"\n          disabled={false}\n          placeholder={t(\"story.textarea_placeholder_phone\")}\n          rows={2}\n          fullWidth\n        />\n      </div>\n\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"motivation\" required label={t(\"story.textarea_label_motivation\")}>\n          <Textarea\n            id=\"motivation\"\n            disabled={false}\n            intent=\"danger\"\n            defaultValue={t(\"story.textarea_value_none\")}\n            rows={3}\n            fullWidth\n          />\n        </Label>\n        <FieldError content={t(\"story.textarea_error_long\")} />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const FormPattern = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"24px\",\n        maxWidth: \"500px\",\n      }}\n    >\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"description\" required label={t(\"story.textarea_label_intro\")} />\n        <Textarea",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n          id=\"description\"",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "placeholder",
+                "rows",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          placeholder={t(\"story.textarea_placeholder_engineer\")}\n          rows={3}\n          fullWidth\n        />\n      </div>\n\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"notes\" label={t(\"story.textarea_label_remarks\")} showOptional />\n        <Textarea",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n          id=\"notes\"",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "placeholder",
+                "rows",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          placeholder={t(\"story.textarea_placeholder_phone\")}\n          rows={2}\n          fullWidth\n        />\n      </div>\n\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Label htmlFor=\"motivation\" required label={t(\"story.textarea_label_motivation\")}>\n          <Textarea",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n            id=\"motivation\"",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n            disabled={false}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "intent",
+                "defaultValue",
+                "rows",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            intent=\"danger\"\n            defaultValue={t(\"story.textarea_value_none\")}\n            rows={3}\n            fullWidth\n          />\n        </Label>\n        <FieldError content={t(\"story.textarea_error_long\")} />\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

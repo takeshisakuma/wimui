@@ -1,0 +1,251 @@
+{
+  "components": {
+    "components-loading-states-loadingoverlay": {
+      "id": "components-loading-states-loadingoverlay",
+      "name": "LoadingOverlay",
+      "path": "./stories/feedback/LoadingOverlay/LoadingOverlay.stories.tsx",
+      "import": "import { Button, Card, Icon, LoadingOverlay } from 'wimui';",
+      "stories": {
+        "components-loading-states-loadingoverlay--basic": {
+          "id": "components-loading-states-loadingoverlay--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n        <p>{t(\"story.loading_overlay_content_desc\")}</p>\n      </div>\n      <LoadingOverlay\n        visible\n        loaderType=\"spinner\"\n        loaderSize=\"lg\"\n        loaderColor=\"primary\"\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n        <p>{t(\"story.loading_overlay_content_desc\")}</p>\n      </div>\n      <LoadingOverlay",
+            {
+              "kind": "attr",
+              "arg": "visible",
+              "text": "\n        visible",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderType",
+              "text": "\n        loaderType=\"spinner\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderSize",
+              "text": "\n        loaderSize=\"lg\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderColor",
+              "text": "\n        loaderColor=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visible",
+                "loaderType",
+                "loaderSize",
+                "loaderColor"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--inside-card": {
+          "id": "components-loading-states-loadingoverlay--inside-card",
+          "name": "Inside Card",
+          "snippet": "const InsideCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card>\n      <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n      <p>{t(\"story.loading_overlay_content_desc\")}</p>\n      <LoadingOverlay\n        visible\n        loaderType=\"spinner\"\n        loaderSize=\"lg\"\n        loaderColor=\"primary\"\n      />\n    </Card>\n  );\n};",
+          "template": [
+            "const InsideCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card>\n      <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n      <p>{t(\"story.loading_overlay_content_desc\")}</p>\n      <LoadingOverlay",
+            {
+              "kind": "attr",
+              "arg": "visible",
+              "text": "\n        visible",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderType",
+              "text": "\n        loaderType=\"spinner\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderSize",
+              "text": "\n        loaderSize=\"lg\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderColor",
+              "text": "\n        loaderColor=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visible",
+                "loaderType",
+                "loaderSize",
+                "loaderColor"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </Card>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--with-message": {
+          "id": "components-loading-states-loadingoverlay--with-message",
+          "name": "With Message",
+          "snippet": "const WithMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n        <p>{t(\"story.loading_overlay_with_msg_desc\")}</p>\n      </div>\n      <LoadingOverlay\n        visible\n        loaderType=\"spinner\"\n        loaderSize=\"lg\"\n        loaderColor=\"primary\"\n        message={t(\"story.loading_overlay_loading_data\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_content_title\")}</h3>\n        <p>{t(\"story.loading_overlay_with_msg_desc\")}</p>\n      </div>\n      <LoadingOverlay",
+            {
+              "kind": "attr",
+              "arg": "visible",
+              "text": "\n        visible",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderType",
+              "text": "\n        loaderType=\"spinner\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderSize",
+              "text": "\n        loaderSize=\"lg\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderColor",
+              "text": "\n        loaderColor=\"primary\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "visible",
+                "loaderType",
+                "loaderSize",
+                "loaderColor"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        message={t(\"story.loading_overlay_loading_data\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--different-loader-types": {
+          "id": "components-loading-states-loadingoverlay--different-loader-types",
+          "name": "Different Loader Types",
+          "snippet": "const DifferentLoaderTypes = () => (\n  <div\n    style={{\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(2, 1fr)\",\n      gap: \"20px\",\n    }}\n  >\n    {([\"spinner\", \"bars\", \"dots\", \"pulse\"] as const).map((type) => (\n      <div\n        key={type}\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n        }}\n      >\n        <div style={{ padding: \"20px\" }}>\n          <h4>{type.charAt(0).toUpperCase() + type.slice(1)}</h4>\n        </div>\n        <LoadingOverlay visible={true} loaderType={type} />\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const DifferentLoaderTypes = () => (\n  <div\n    style={{\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(2, 1fr)\",\n      gap: \"20px\",\n    }}\n  >\n    {([\"spinner\", \"bars\", \"dots\", \"pulse\"] as const).map((type) => (\n      <div\n        key={type}\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n        }}\n      >\n        <div style={{ padding: \"20px\" }}>\n          <h4>{type.charAt(0).toUpperCase() + type.slice(1)}</h4>\n        </div>\n        <LoadingOverlay visible={true} loaderType={type} />\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-loading-states-loadingoverlay--backdrop-variants": {
+          "id": "components-loading-states-loadingoverlay--backdrop-variants",
+          "name": "Backdrop Variants",
+          "snippet": "const BackdropVariants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, 1fr)\",\n        gap: \"20px\",\n      }}\n    >\n      <div\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          background: \"var(--wim-color-glass-bg)\",\n        }}\n      >\n        <div style={{ padding: \"20px\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <h4>{t(\"story.loading_overlay_light_backdrop\")}</h4>\n        </div>\n        <LoadingOverlay\n          visible={true}\n          backdropVariant=\"light\"\n          loaderColor=\"primary\"\n        />\n      </div>\n      <div\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          background: \"var(--wim-color-glass-bg)\",\n        }}\n      >\n        <div style={{ padding: \"20px\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <h4>{t(\"story.loading_overlay_dark_backdrop\")}</h4>\n        </div>\n        <LoadingOverlay\n          visible={true}\n          backdropVariant=\"dark\"\n          loaderColor=\"currentColor\"\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const BackdropVariants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, 1fr)\",\n        gap: \"20px\",\n      }}\n    >\n      <div\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          background: \"var(--wim-color-glass-bg)\",\n        }}\n      >\n        <div style={{ padding: \"20px\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <h4>{t(\"story.loading_overlay_light_backdrop\")}</h4>\n        </div>\n        <LoadingOverlay\n          visible={true}\n          backdropVariant=\"light\"\n          loaderColor=\"primary\"\n        />\n      </div>\n      <div\n        style={{\n          position: \"relative\",\n          height: \"300px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          background: \"var(--wim-color-glass-bg)\",\n        }}\n      >\n        <div style={{ padding: \"20px\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <h4>{t(\"story.loading_overlay_dark_backdrop\")}</h4>\n        </div>\n        <LoadingOverlay\n          visible={true}\n          backdropVariant=\"dark\"\n          loaderColor=\"currentColor\"\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--blur-effects": {
+          "id": "components-loading-states-loadingoverlay--blur-effects",
+          "name": "Blur Effects",
+          "snippet": "const BlurEffects = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, 1fr)\",\n        gap: \"20px\",\n      }}\n    >\n      {([\"none\", \"sm\", \"md\", \"lg\"] as const).map((blurLevel) => (\n        <div\n          key={blurLevel}\n          style={{\n            position: \"relative\",\n            height: \"300px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            backgroundImage: `url(${sceneLandscape})`,\n            backgroundSize: \"cover\",\n          }}\n        >\n          <div\n            style={{\n              padding: \"20px\",\n              color: \"var(--wim-color-text-on-primary)\",\n              textShadow: \"0 0 4px black\",\n            }}\n          >\n            <h4>\n              {t(\"story.loading_overlay_blur\")}: {blurLevel}\n            </h4>\n          </div>\n          <LoadingOverlay visible={true} blur={blurLevel} />\n        </div>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const BlurEffects = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, 1fr)\",\n        gap: \"20px\",\n      }}\n    >\n      {([\"none\", \"sm\", \"md\", \"lg\"] as const).map((blurLevel) => (\n        <div\n          key={blurLevel}\n          style={{\n            position: \"relative\",\n            height: \"300px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            backgroundImage: `url(${sceneLandscape})`,\n            backgroundSize: \"cover\",\n          }}\n        >\n          <div\n            style={{\n              padding: \"20px\",\n              color: \"var(--wim-color-text-on-primary)\",\n              textShadow: \"0 0 4px black\",\n            }}\n          >\n            <h4>\n              {t(\"story.loading_overlay_blur\")}: {blurLevel}\n            </h4>\n          </div>\n          <LoadingOverlay visible={true} blur={blurLevel} />\n        </div>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--full-screen": {
+          "id": "components-loading-states-loadingoverlay--full-screen",
+          "name": "Full Screen",
+          "snippet": "const FullScreen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n\n  const handleClick = () => {\n    setLoading(true);\n    setTimeout(() => setLoading(false), 3000);\n  };\n\n  return (\n    <div style={{ padding: \"20px\" }}>\n      <Button onClick={handleClick}>\n        {t(\"story.loading_overlay_show_fullscreen\")}\n      </Button>\n      <p>{t(\"story.loading_overlay_fullscreen_desc\")}</p>\n      <LoadingOverlay\n        fixed loaderType=\"spinner\" loaderSize=\"xl\"\n        visible={loading}\n        message={t(\"story.loading_overlay_loading_app\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const FullScreen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n\n  const handleClick = () => {\n    setLoading(true);\n    setTimeout(() => setLoading(false), 3000);\n  };\n\n  return (\n    <div style={{ padding: \"20px\" }}>\n      <Button onClick={handleClick}>\n        {t(\"story.loading_overlay_show_fullscreen\")}\n      </Button>\n      <p>{t(\"story.loading_overlay_fullscreen_desc\")}</p>\n      <LoadingOverlay",
+            {
+              "kind": "attr",
+              "arg": "fixed",
+              "text": "\n        fixed",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderType",
+              "text": " loaderType=\"spinner\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loaderSize",
+              "text": " loaderSize=\"xl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visible",
+                "message",
+                "fixed",
+                "loaderType",
+                "loaderSize"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        visible={loading}\n        message={t(\"story.loading_overlay_loading_app\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--interactive": {
+          "id": "components-loading-states-loadingoverlay--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = function InteractiveStory() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n\n  // 押したボタンを disabled にすると、フォーカスが body へ落ちる（T442）。押下は aria-disabled と処理の先頭で止める\n  const handleClick = () => {\n    if (loading) return;\n    setLoading(true);\n    setTimeout(() => setLoading(false), 2000);\n  };\n\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n        padding: \"20px\",\n      }}\n    >\n      <Button onClick={handleClick} aria-disabled={loading || undefined}>{t(\"story.loading_overlay_load_data\")}</Button>\n\n\n      <div style={{ marginTop: \"20px\" }}>\n\n        <p>{t(\"story.loading_overlay_long_content\")}</p>\n      </div>\n      <LoadingOverlay\n        visible={loading}\n        loaderType=\"spinner\"\n        loaderSize=\"lg\"\n        message={t(\"story.loading_overlay_fetching_data\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Interactive = function InteractiveStory() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = React.useState(false);\n\n  // 押したボタンを disabled にすると、フォーカスが body へ落ちる（T442）。押下は aria-disabled と処理の先頭で止める\n  const handleClick = () => {\n    if (loading) return;\n    setLoading(true);\n    setTimeout(() => setLoading(false), 2000);\n  };\n\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n        padding: \"20px\",\n      }}\n    >\n      <Button onClick={handleClick} aria-disabled={loading || undefined}>{t(\"story.loading_overlay_load_data\")}</Button>\n\n\n      <div style={{ marginTop: \"20px\" }}>\n\n        <p>{t(\"story.loading_overlay_long_content\")}</p>\n      </div>\n      <LoadingOverlay\n        visible={loading}\n        loaderType=\"spinner\"\n        loaderSize=\"lg\"\n        message={t(\"story.loading_overlay_fetching_data\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-loadingoverlay--custom-loader": {
+          "id": "components-loading-states-loadingoverlay--custom-loader",
+          "name": "Custom Loader",
+          "snippet": "const CustomLoader = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_custom_title\")}</h3>\n        <p>{t(\"story.loading_overlay_custom_desc\")}</p>\n      </div>\n      <LoadingOverlay visible>\n        <div style={{ textAlign: \"center\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <Icon\n            name=\"ClockIcon\"\n            style={{ width: \"48px\", height: \"48px\", marginBottom: \"16px\" }}\n          />\n          <div style={{ fontSize: \"18px\", fontWeight: \"bold\" }}>\n            {t(\"story.loading_overlay_wait\")}\n          </div>\n        </div>\n      </LoadingOverlay>\n    </div>\n  );\n};",
+          "template": [
+            "const CustomLoader = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        position: \"relative\",\n        height: \"400px\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"8px\",\n      }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        <h3>{t(\"story.loading_overlay_custom_title\")}</h3>\n        <p>{t(\"story.loading_overlay_custom_desc\")}</p>\n      </div>\n      <LoadingOverlay",
+            {
+              "kind": "attr",
+              "arg": "visible",
+              "text": " visible",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visible",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <div style={{ textAlign: \"center\", color: \"var(--wim-color-text-on-primary)\" }}>\n          <Icon\n            name=\"ClockIcon\"\n            style={{ width: \"48px\", height: \"48px\", marginBottom: \"16px\" }}\n          />\n          <div style={{ fontSize: \"18px\", fontWeight: \"bold\" }}>\n            {t(\"story.loading_overlay_wait\")}\n          </div>\n        </div>\n      </LoadingOverlay>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

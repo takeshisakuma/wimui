@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-loading-states-loader": {
+      "id": "components-loading-states-loader",
+      "name": "components-loading-states-loader",
+      "docs": {
+        "components-loading-states-loader--docs": {
+          "id": "components-loading-states-loader--docs",
+          "name": "Docs",
+          "path": "./stories/feedback/Loader/Loader.mdx",
+          "title": "Components/Loading States/Loader",
+          "content": "import { Canvas, Meta, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as LoaderStories from \"./Loader.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={LoaderStories} />\n\n<Title />\n\n<p><T k=\"doc.loader_long_desc\" /></p>\n\n<p><T k=\"doc.see_more\" /> <a href=\"./?path=/docs/standardization-progress-indicator-standardization--docs\" target=\"_top\">Progress Indicator Standardization</a></p>\n\n## <T k=\"doc.features\" />\n\n<ul>\n  <li><T k=\"doc.loader_feat_styles\" /></li>\n  <li><T k=\"doc.loader_feat_sizes\" /></li>\n  <li><T k=\"doc.loader_feat_colors\" /></li>\n  <li><T k=\"doc.loader_feat_css\" /></li>\n</ul>\n\n## <T k=\"doc.demo\" />\n\n<Canvas of={LoaderStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.loader_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.loader_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Loader</b></td>\n      <td><T k=\"doc.loader_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Spinner</b></td>\n      <td><T k=\"doc.loader_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Loader\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.loader_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_form_title\" /></strong></td>\n      <td><T k=\"doc.loader_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.loader_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.loader_best_practice_1\" /></li>\n  <li><T k=\"doc.loader_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"Loader\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.loader_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Loader\" section=\"i18n\" />\n\n<Docgen componentName=\"Loader\" section=\"test\" />\n\n<Docgen componentName=\"Loader\" section=\"props\" />\n\n## <T k=\"doc.variants\" />\n\n### <T k=\"doc.loader_anim_style\" />\n\n<p><T k=\"doc.loader_anim_style_desc\" /></p>\n\n<Canvas of={LoaderStories.Variants} />\n\n### <T k=\"doc.color\" />\n\n<p><T k=\"doc.loader_colors_desc\" /></p>\n\n<Canvas of={LoaderStories.Colors} />\n\n### <T k=\"doc.size\" />\n\n<p><T k=\"doc.loader_sizes_desc\" /></p>\n\n<Canvas of={LoaderStories.Sizes} />\n",
+          "summary": "Progress Indicator Standardization ## ## ## ## Loader Spinner ## ## ## ## ## ### ### ###"
+        }
+      }
+    }
+  }
+}

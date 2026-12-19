@@ -1,0 +1,229 @@
+{
+  "components": {
+    "components-utilities-pulltorefresh": {
+      "id": "components-utilities-pulltorefresh",
+      "path": "./stories/data-display/PullToRefresh/PullToRefresh.stories.tsx",
+      "name": "PullToRefresh",
+      "description": "PullToRefresh component allows users to pull down a list to trigger a data refresh.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No (handles pull-to-refresh at the top of the scroll container)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PullToRefresh",
+        "exportName": "PullToRefresh",
+        "filePath": "src/components/data-display/PullToRefresh/PullToRefresh.tsx",
+        "props": {
+          "onRefresh": {
+            "name": "onRefresh",
+            "required": true,
+            "type": {
+              "name": "() => void | Promise<void>"
+            },
+            "description": "Callback when refresh is triggered. Should return a promise.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          },
+          "refreshing": {
+            "name": "refreshing",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the refreshing is currently in progress (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          },
+          "threshold": {
+            "name": "threshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Distance in pixels to pull before triggering refresh",
+            "defaultValue": {
+              "value": "60"
+            },
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          },
+          "maxDistance": {
+            "name": "maxDistance",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum distance in pixels the container can be pulled",
+            "defaultValue": {
+              "value": "120"
+            },
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content to be wrapped and pulled",
+            "defaultValue": null,
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the content div will be rendered as its child",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PullToRefreshProps",
+              "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PullToRefreshProps",
+                "fileName": "src/components/data-display/PullToRefresh/PullToRefresh.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onRefresh": {
+          "name": "onRefresh",
+          "description": "Callback when refresh is triggered. Should return a promise.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void | Promise<void>"
+            }
+          }
+        },
+        "refreshing": {
+          "name": "refreshing",
+          "description": "Whether the refreshing is currently in progress (controlled)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "threshold": {
+          "name": "threshold",
+          "description": "Distance in pixels to pull before triggering refresh",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "60"
+            }
+          }
+        },
+        "maxDistance": {
+          "name": "maxDistance",
+          "description": "Maximum distance in pixels the container can be pulled",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "120"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content to be wrapped and pulled",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the content div will be rendered as its child",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

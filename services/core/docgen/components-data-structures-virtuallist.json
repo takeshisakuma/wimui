@@ -1,0 +1,425 @@
+{
+  "components": {
+    "components-data-structures-virtuallist": {
+      "id": "components-data-structures-virtuallist",
+      "path": "./stories/data-display/VirtualList/VirtualList.stories.tsx",
+      "name": "VirtualList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VirtualList",
+        "exportName": "VirtualList",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "{ id: number; label: string; }[]",
+              "element": {
+                "name": "{ id: number; label: string; }"
+              }
+            },
+            "description": "Array of items to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "itemHeight": {
+            "name": "itemHeight",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of each row (px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": true,
+            "type": {
+              "name": "string | number"
+            },
+            "description": "Total height of the list (px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": true,
+            "type": {
+              "name": "(item: { id: number; label: string; }, index: number) => ReactNode"
+            },
+            "description": "Render function for each item",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "overscan": {
+            "name": "overscan",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of extra items to render outside the visible range",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "itemRole": {
+            "name": "itemRole",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Role of the element wrapping each item (for accessibility)",
+            "defaultValue": {
+              "value": "\"listitem\""
+            },
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Role of the whole list (for accessibility)",
+            "defaultValue": {
+              "value": "\"list\""
+            },
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the list",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the list",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualListProps",
+              "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualListProps",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "ForwardedRef<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/VirtualList/VirtualList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Array of items to display",
+          "type": {
+            "required": true,
+            "raw": "{ id: number; label: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: number; label: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: number; label: string; }[]"
+            }
+          }
+        },
+        "itemHeight": {
+          "name": "itemHeight",
+          "description": "Height of each row (px)",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Total height of the list (px)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Render function for each item",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: { id: number; label: string; }, index: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: { id: number; label: string; }, index: number) => ReactNode"
+            }
+          }
+        },
+        "overscan": {
+          "name": "overscan",
+          "description": "Number of extra items to render outside the visible range",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemRole": {
+          "name": "itemRole",
+          "description": "Role of the element wrapping each item (for accessibility)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"listitem\""
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "Role of the whole list (for accessibility)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"list\""
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the list",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the list",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ForwardedRef<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ForwardedRef<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

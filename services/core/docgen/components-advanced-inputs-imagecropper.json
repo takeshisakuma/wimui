@@ -1,0 +1,538 @@
+{
+  "components": {
+    "components-advanced-inputs-imagecropper": {
+      "id": "components-advanced-inputs-imagecropper",
+      "path": "./stories/form/ImageCropper/ImageCropper.stories.tsx",
+      "name": "ImageCropper",
+      "description": "Component for cropping and rotating an image.\nSuitable for setting user profile images.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ImageCropper",
+        "exportName": "ImageCropper",
+        "filePath": "src/components/form/ImageCropper/ImageCropper.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "URL or data URL of the image to crop",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "aspectRatio": {
+            "name": "aspectRatio",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Aspect ratio (width / height); 1 produces a square",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "circular": {
+            "name": "circular",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display a circular crop area (for profile images)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "onCrop": {
+            "name": "onCrop",
+            "required": false,
+            "type": {
+              "name": "(dataUrl: string, detail: ImageCropDetail) => void"
+            },
+            "description": "Called with the cropped image as a data URL once the crop is confirmed. The second argument\ndescribes the crop (offset, zoom, rotation, frame and output size) so it can be redone elsewhere.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "showRotation": {
+            "name": "showRotation",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the rotation button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "showZoom": {
+            "name": "showZoom",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the zoom slider",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "showApplyButton": {
+            "name": "showApplyButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the apply button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "applyLabel": {
+            "name": "applyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label of the apply button",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "onApply": {
+            "name": "onApply",
+            "required": false,
+            "type": {
+              "name": "(dataUrl: string, detail: ImageCropDetail) => void"
+            },
+            "description": "Called with the cropped image and the crop detail when the crop is applied (after confirming in the dialog)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "onCropError": {
+            "name": "onCropError",
+            "required": false,
+            "type": {
+              "name": "(error: Error, detail: ImageCropDetail) => void"
+            },
+            "description": "Called instead of onCrop and onApply when the image cannot be produced, with the crop detail.\nThe usual cause is an image from another origin drawn without CORS approval: the browser then\nrefuses to read the canvas. Set crossOrigin and serve the image with CORS headers, or crop on\nthe server from the detail.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "maxOutputSize": {
+            "name": "maxOutputSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Upper bound, in px, for the longer side of the output image. The crop is taken at the\nresolution of the source image; without a bound a large photo produces a large data URL.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "outputType": {
+            "name": "outputType",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"image/png\" | \"image/jpeg\" | \"image/webp\"",
+              "value": [
+                {
+                  "value": "\"image/png\""
+                },
+                {
+                  "value": "\"image/jpeg\""
+                },
+                {
+                  "value": "\"image/webp\""
+                }
+              ]
+            },
+            "description": "Image format of the output. \"image/png\" keeps transparency where the image does not cover the frame.",
+            "defaultValue": {
+              "value": "\"image/png\""
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "outputQuality": {
+            "name": "outputQuality",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Quality from 0 to 1 for \"image/jpeg\" and \"image/webp\". Ignored for \"image/png\".",
+            "defaultValue": {
+              "value": "0.92"
+            },
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          },
+          "crossOrigin": {
+            "name": "crossOrigin",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"anonymous\" | \"use-credentials\"",
+              "value": [
+                {
+                  "value": "\"anonymous\""
+                },
+                {
+                  "value": "\"use-credentials\""
+                }
+              ]
+            },
+            "description": "CORS mode used to load the image. Needed to crop an image served from another origin;\nthe server must send matching CORS headers or the image will not load at all.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCropperProps",
+              "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCropperProps",
+                "fileName": "src/components/form/ImageCropper/ImageCropper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "URL or data URL of the image to crop",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aspectRatio": {
+          "name": "aspectRatio",
+          "description": "Aspect ratio (width / height); 1 produces a square",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "circular": {
+          "name": "circular",
+          "description": "Whether to display a circular crop area (for profile images)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onCrop": {
+          "name": "onCrop",
+          "description": "Called with the cropped image as a data URL once the crop is confirmed. The second argument\ndescribes the crop (offset, zoom, rotation, frame and output size) so it can be redone elsewhere.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(dataUrl: string, detail: ImageCropDetail) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(dataUrl: string, detail: ImageCropDetail) => void"
+            }
+          }
+        },
+        "showRotation": {
+          "name": "showRotation",
+          "description": "Whether to show the rotation button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showZoom": {
+          "name": "showZoom",
+          "description": "Whether to show the zoom slider",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showApplyButton": {
+          "name": "showApplyButton",
+          "description": "Whether to show the apply button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "applyLabel": {
+          "name": "applyLabel",
+          "description": "Label of the apply button",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onApply": {
+          "name": "onApply",
+          "description": "Called with the cropped image and the crop detail when the crop is applied (after confirming in the dialog)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(dataUrl: string, detail: ImageCropDetail) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(dataUrl: string, detail: ImageCropDetail) => void"
+            }
+          }
+        },
+        "onCropError": {
+          "name": "onCropError",
+          "description": "Called instead of onCrop and onApply when the image cannot be produced, with the crop detail.\nThe usual cause is an image from another origin drawn without CORS approval: the browser then\nrefuses to read the canvas. Set crossOrigin and serve the image with CORS headers, or crop on\nthe server from the detail.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: Error, detail: ImageCropDetail) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: Error, detail: ImageCropDetail) => void"
+            }
+          }
+        },
+        "maxOutputSize": {
+          "name": "maxOutputSize",
+          "description": "Upper bound, in px, for the longer side of the output image. The crop is taken at the\nresolution of the source image; without a bound a large photo produces a large data URL.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "outputType": {
+          "name": "outputType",
+          "description": "Image format of the output. \"image/png\" keeps transparency where the image does not cover the frame.",
+          "type": {
+            "required": false,
+            "raw": "\"image/png\" | \"image/jpeg\" | \"image/webp\"",
+            "name": "enum",
+            "value": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"image/png\" | \"image/jpeg\" | \"image/webp\""
+            },
+            "defaultValue": {
+              "summary": "\"image/png\""
+            }
+          }
+        },
+        "outputQuality": {
+          "name": "outputQuality",
+          "description": "Quality from 0 to 1 for \"image/jpeg\" and \"image/webp\". Ignored for \"image/png\".",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.92"
+            }
+          }
+        },
+        "crossOrigin": {
+          "name": "crossOrigin",
+          "description": "CORS mode used to load the image. Needed to crop an image served from another origin;\nthe server must send matching CORS headers or the image will not load at all.",
+          "type": {
+            "required": false,
+            "raw": "\"anonymous\" | \"use-credentials\"",
+            "name": "enum",
+            "value": [
+              "anonymous",
+              "use-credentials"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"anonymous\" | \"use-credentials\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

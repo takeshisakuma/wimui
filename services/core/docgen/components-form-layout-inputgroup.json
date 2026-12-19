@@ -1,0 +1,122 @@
+{
+  "components": {
+    "components-form-layout-inputgroup": {
+      "id": "components-form-layout-inputgroup",
+      "path": "./stories/form/InputGroup/InputGroup.stories.tsx",
+      "name": "InputGroup",
+      "description": "Component that combines multiple inputs, buttons, and text into a single unit.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InputGroup",
+        "exportName": "InputGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Inputs, buttons, and add-ons to combine into one unit",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputGroupProps",
+              "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputGroupProps",
+              "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputGroupProps",
+              "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/InputGroup/InputGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Inputs, buttons, and add-ons to combine into one unit",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

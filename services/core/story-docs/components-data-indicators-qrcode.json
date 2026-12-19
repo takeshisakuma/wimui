@@ -1,0 +1,141 @@
+{
+  "components": {
+    "components-data-indicators-qrcode": {
+      "id": "components-data-indicators-qrcode",
+      "name": "QRCode",
+      "path": "./stories/data-display/QRCode/QRCode.stories.tsx",
+      "import": "import { QRCode } from 'wimui';",
+      "stories": {
+        "components-data-indicators-qrcode--default": {
+          "id": "components-data-indicators-qrcode--default",
+          "name": "Default",
+          "snippet": "const Default = () => <QRCode value=\"https://example.com/\" />;",
+          "template": [
+            "const Default = () => <QRCode",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"https://example.com/\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-indicators-qrcode--large": {
+          "id": "components-data-indicators-qrcode--large",
+          "name": "Large",
+          "snippet": "const Large = () => <QRCode value=\"https://example.com/\" size={256} />;",
+          "template": [
+            "const Large = () => <QRCode",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"https://example.com/\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={256}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-indicators-qrcode--custom-colors": {
+          "id": "components-data-indicators-qrcode--custom-colors",
+          "name": "Custom Colors",
+          "snippet": "const CustomColors = () => (\n  <QRCode value=\"https://example.com/\" bgColor=\"#f4f4f7\" fgColor=\"#0052cc\" />\n);",
+          "template": [
+            "const CustomColors = () => (\n  <QRCode",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"https://example.com/\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "bgColor",
+              "text": " bgColor=\"#f4f4f7\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fgColor",
+              "text": " fgColor=\"#0052cc\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "bgColor",
+                "fgColor"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-data-indicators-qrcode--with-image": {
+          "id": "components-data-indicators-qrcode--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => (\n  <QRCode\n    value=\"https://example.com/\"\n    imageSettings={{\n      src: \"https://avatars.githubusercontent.com/u/1000000?v=4\",\n      x: undefined,\n      y: undefined,\n      height: 24,\n      width: 24,\n      excavate: true,\n    }}\n  />\n);",
+          "template": [
+            "const WithImage = () => (\n  <QRCode",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"https://example.com/\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "imageSettings",
+              "text": "\n    imageSettings={{\n      src: \"https://avatars.githubusercontent.com/u/1000000?v=4\",\n      x: undefined,\n      y: undefined,\n      height: 24,\n      width: 24,\n      excavate: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "imageSettings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

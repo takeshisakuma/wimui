@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-ai-sourcecitation": {
+      "id": "components-ai-sourcecitation",
+      "name": "SourceCitation",
+      "path": "./stories/ai/SourceCitation/SourceCitation.stories.tsx",
+      "import": "import { SourceCitation, SourceCitationList } from 'wimui';",
+      "stories": {
+        "components-ai-sourcecitation--default": {
+          "id": "components-ai-sourcecitation--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation\n      url=\"https://react.dev\" index={1}\n      title={args.title || t(\"story.sourcecitation_react_docs_title\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation",
+            {
+              "kind": "attr",
+              "arg": "url",
+              "text": "\n      url=\"https://react.dev\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "index",
+              "text": " index={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "url",
+                "index"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.sourcecitation_react_docs_title\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-ai-sourcecitation--with-description": {
+          "id": "components-ai-sourcecitation--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation\n      url=\"https://react.dev\" index={1}\n      title={args.title || t(\"story.sourcecitation_react_docs_title\")}\n      description={args.description || t(\"story.sourcecitation_react_docs_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const WithDescription = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation",
+            {
+              "kind": "attr",
+              "arg": "url",
+              "text": "\n      url=\"https://react.dev\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "index",
+              "text": " index={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "url",
+                "index"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.sourcecitation_react_docs_title\")}\n      description={args.description || t(\"story.sourcecitation_react_docs_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-ai-sourcecitation--no-link": {
+          "id": "components-ai-sourcecitation--no-link",
+          "name": "No Link",
+          "snippet": "const NoLink = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation\n      index={2}\n      title={args.title || t(\"story.sourcecitation_internal_guide_title\")}\n      description={args.description || t(\"story.sourcecitation_internal_guide_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const NoLink = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitation",
+            {
+              "kind": "attr",
+              "arg": "index",
+              "text": "\n      index={2}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "index"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.sourcecitation_internal_guide_title\")}\n      description={args.description || t(\"story.sourcecitation_internal_guide_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-ai-sourcecitation--list": {
+          "id": "components-ai-sourcecitation--list",
+          "name": "List",
+          "snippet": "const List = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitationList\n      sources={[\n        {\n          title: t(\"story.sourcecitation_react_docs_title\"),\n          url: \"https://react.dev\",\n          description: t(\"story.sourcecitation_react_docs_desc\"),\n        },\n        {\n          title: t(\"story.sourcecitation_mdn_docs_title\"),\n          url: \"https://developer.mozilla.org\",\n          description: t(\"story.sourcecitation_mdn_docs_desc\"),\n        },\n        {\n          title: t(\"story.sourcecitation_ts_handbook_title\"),\n          url: \"https://www.typescriptlang.org/docs/\",\n        },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const List = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SourceCitationList\n      sources={[\n        {\n          title: t(\"story.sourcecitation_react_docs_title\"),\n          url: \"https://react.dev\",\n          description: t(\"story.sourcecitation_react_docs_desc\"),\n        },\n        {\n          title: t(\"story.sourcecitation_mdn_docs_title\"),\n          url: \"https://developer.mozilla.org\",\n          description: t(\"story.sourcecitation_mdn_docs_desc\"),\n        },\n        {\n          title: t(\"story.sourcecitation_ts_handbook_title\"),\n          url: \"https://www.typescriptlang.org/docs/\",\n        },\n      ]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

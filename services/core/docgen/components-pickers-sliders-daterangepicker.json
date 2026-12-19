@@ -1,0 +1,361 @@
+{
+  "components": {
+    "components-pickers-sliders-daterangepicker": {
+      "id": "components-pickers-sliders-daterangepicker",
+      "path": "./stories/form/DateRangePicker/DateRangePicker.stories.tsx",
+      "name": "DateRangePicker",
+      "description": "Component for selecting a date range (start and end dates).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateRangePicker",
+        "exportName": "DateRangePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "startProps": {
+            "name": "startProps",
+            "required": false,
+            "type": {
+              "name": "DatePickerProps & RefAttributes<HTMLDivElement>"
+            },
+            "description": "Props passed to the start-date DatePicker",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "endProps": {
+            "name": "endProps",
+            "required": false,
+            "type": {
+              "name": "DatePickerProps & RefAttributes<HTMLDivElement>"
+            },
+            "description": "Props passed to the end-date DatePicker",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the group of the two date fields when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the group of the two date fields when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the group. Announced together with the error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerProps",
+              "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/DateRangePicker/DateRangePicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "startProps": {
+          "name": "startProps",
+          "description": "Props passed to the start-date DatePicker",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DatePickerProps & RefAttributes<HTMLDivElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "DatePickerProps & RefAttributes<HTMLDivElement>"
+            }
+          }
+        },
+        "endProps": {
+          "name": "endProps",
+          "description": "Props passed to the end-date DatePicker",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DatePickerProps & RefAttributes<HTMLDivElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "DatePickerProps & RefAttributes<HTMLDivElement>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the group of the two date fields when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the group of the two date fields when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the group. Announced together with the error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

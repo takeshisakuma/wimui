@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-visualization-charts": {
+      "id": "components-visualization-charts",
+      "name": "Charts",
+      "path": "./stories/charts/Charts.stories.tsx",
+      "import": "import { BarChart, LineChart, PieChart, Stack, Title } from 'wimui';",
+      "stories": {
+        "components-visualization-charts--dashboard": {
+          "id": "components-visualization-charts--dashboard",
+          "name": "Dashboard",
+          "snippet": "const Dashboard = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <Stack gap=\"lg\">\n    <Title tag=\"h3\" size=\"lg\">{t(\"story.charts_overview_title\")}</Title>\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>\n      <BarChart title={t(\"story.charts_sales_by_month\")} data={data} xAxisKey=\"name\" keys={[\"sales\"]} />\n      <LineChart title={t(\"story.charts_profit_trend\")} data={data} xAxisKey=\"name\" keys={[\"profit\"]} />\n      <PieChart title={t(\"story.charts_market_share\")} data={data.map(d => ({ name: d.name, value: d.sales }))} />\n    </div>\n  </Stack>\n  );\n};",
+          "template": [
+            "const Dashboard = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <Stack gap=\"lg\">\n    <Title tag=\"h3\" size=\"lg\">{t(\"story.charts_overview_title\")}</Title>\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>\n      <BarChart title={t(\"story.charts_sales_by_month\")} data={data} xAxisKey=\"name\" keys={[\"sales\"]} />\n      <LineChart title={t(\"story.charts_profit_trend\")} data={data} xAxisKey=\"name\" keys={[\"profit\"]} />\n      <PieChart title={t(\"story.charts_market_share\")} data={data.map(d => ({ name: d.name, value: d.sales }))} />\n    </div>\n  </Stack>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

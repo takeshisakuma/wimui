@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-data-structures-list": {
+      "id": "components-data-structures-list",
+      "name": "List",
+      "path": "./stories/data-display/List/List.stories.tsx",
+      "import": "import { List, ListItem, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-data-structures-list--unordered": {
+          "id": "components-data-structures-list--unordered",
+          "name": "Unordered",
+          "snippet": "const Unordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List>\n      <ListItem>{t(\"story.list_item1\")}</ListItem>\n      <ListItem>{t(\"story.list_item2\")}</ListItem>\n      <ListItem>\n        {t(\"story.list_item3\")} {t(\"story.list_item3_desc\")}\n      </ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const Unordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <ListItem>{t(\"story.list_item1\")}</ListItem>\n      <ListItem>{t(\"story.list_item2\")}</ListItem>\n      <ListItem>\n        {t(\"story.list_item3\")} {t(\"story.list_item3_desc\")}\n      </ListItem>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--ordered": {
+          "id": "components-data-structures-list--ordered",
+          "name": "Ordered",
+          "snippet": "const Ordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List asChild>\n      <ol>\n        <ListItem>{t(\"story.list_step1\")}</ListItem>\n        <ListItem>{t(\"story.list_step2\")}</ListItem>\n        <ListItem>{t(\"story.list_step3\")}</ListItem>\n      </ol>\n    </List>\n  );\n};",
+          "template": [
+            "const Ordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " asChild>\n      <ol>\n        <ListItem>{t(\"story.list_step1\")}</ListItem>\n        <ListItem>{t(\"story.list_step2\")}</ListItem>\n        <ListItem>{t(\"story.list_step3\")}</ListItem>\n      </ol>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--small": {
+          "id": "components-data-structures-list--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List size=\"sm\">\n      <ListItem>{t(\"story.list_small_yogurt\")}</ListItem>\n      <ListItem>{t(\"story.list_small_bread\")}</ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\">\n      <ListItem>{t(\"story.list_small_yogurt\")}</ListItem>\n      <ListItem>{t(\"story.list_small_bread\")}</ListItem>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--large": {
+          "id": "components-data-structures-list--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List size=\"lg\">\n      <ListItem>{t(\"story.list_large_dentist\")}</ListItem>\n      <ListItem>{t(\"story.list_large_bike\")}</ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\">\n      <ListItem>{t(\"story.list_large_dentist\")}</ListItem>\n      <ListItem>{t(\"story.list_large_bike\")}</ListItem>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--loose-spacing": {
+          "id": "components-data-structures-list--loose-spacing",
+          "name": "Loose Spacing",
+          "snippet": "const LooseSpacing = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List spacing=\"loose\">\n      <ListItem>{t(\"story.list_loose_recycle\")}</ListItem>\n      <ListItem>{t(\"story.list_loose_plants\")}</ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const LooseSpacing = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "spacing",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " spacing=\"loose\">\n      <ListItem>{t(\"story.list_loose_recycle\")}</ListItem>\n      <ListItem>{t(\"story.list_loose_plants\")}</ListItem>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--with-icons": {
+          "id": "components-data-structures-list--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List>\n      <ListItem iconName=\"CheckIcon\">{t(\"story.list_task_completed\")}</ListItem>\n      <ListItem iconName=\"PdfIcon\">{t(\"story.list_manual_pdf\")}</ListItem>\n      <ListItem iconName=\"ImageIcon\">{t(\"story.list_gallery\")}</ListItem>\n      <ListItem iconName=\"EmailIcon\">{t(\"story.list_email\")}</ListItem>\n      <ListItem iconName=\"PhoneIcon\">{t(\"story.list_phone\")}</ListItem>\n      <ListItem iconName=\"ExternalLinkIcon\" iconPosition=\"right\">\n        {t(\"story.list_view_details\")}\n      </ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <ListItem iconName=\"CheckIcon\">{t(\"story.list_task_completed\")}</ListItem>\n      <ListItem iconName=\"PdfIcon\">{t(\"story.list_manual_pdf\")}</ListItem>\n      <ListItem iconName=\"ImageIcon\">{t(\"story.list_gallery\")}</ListItem>\n      <ListItem iconName=\"EmailIcon\">{t(\"story.list_email\")}</ListItem>\n      <ListItem iconName=\"PhoneIcon\">{t(\"story.list_phone\")}</ListItem>\n      <ListItem iconName=\"ExternalLinkIcon\" iconPosition=\"right\">\n        {t(\"story.list_view_details\")}\n      </ListItem>\n    </List>\n  );\n};"
+          ]
+        },
+        "components-data-structures-list--bordered": {
+          "id": "components-data-structures-list--bordered",
+          "name": "Bordered",
+          "snippet": "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List bordered fullWidth>\n      <ListItem>\n        <Stack gap=\"2xs\">\n          <Text>{t(\"story.list_found_umbrella\")}</Text>\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.list_found_umbrella_meta\")}\n          </Text>\n        </Stack>\n      </ListItem>\n      <ListItem>\n        <Stack gap=\"2xs\">\n          <Text>{t(\"story.list_found_bottle\")}</Text>\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.list_found_bottle_meta\")}\n          </Text>\n        </Stack>\n      </ListItem>\n    </List>\n  );\n};",
+          "template": [
+            "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bordered",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " bordered fullWidth>\n      <ListItem>\n        <Stack gap=\"2xs\">\n          <Text>{t(\"story.list_found_umbrella\")}</Text>\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.list_found_umbrella_meta\")}\n          </Text>\n        </Stack>\n      </ListItem>\n      <ListItem>\n        <Stack gap=\"2xs\">\n          <Text>{t(\"story.list_found_bottle\")}</Text>\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.list_found_bottle_meta\")}\n          </Text>\n        </Stack>\n      </ListItem>\n    </List>\n  );\n};"
+          ],
+          "description": "bordered の単体 Default はテキスト子だけ。実際の行はタイトル＋メタのブロック。\ninside マーカーだとブロックが次行へ落ちる（T183）。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

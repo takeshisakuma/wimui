@@ -1,0 +1,589 @@
+{
+  "components": {
+    "components-typography-icons-icon": {
+      "id": "components-typography-icons-icon",
+      "path": "./stories/media/Icon/Icon.stories.tsx",
+      "name": "Icon",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Icon",
+        "exportName": "Icon",
+        "filePath": "src/index.ts",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Colour of the icon. Takes the semantic names — `\"danger\"`, `\"success\"`,\n`\"warning\"`, `\"info\"`, `\"primary\"`, `\"secondary\"`, `\"tertiary\"`,\n`\"disabled\"` — and, like `Text`, any design token colour name such as\n`\"text-tertiary\"`, or any CSS colour value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SVGAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SVGAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Icon name. Requires `import \"wimui/icons\"` once at the app entry to register icons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/media/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ComponentType<SVGProps<SVGSVGElement>> | undefined"
+            },
+            "description": "Icon component passed directly. Works without registration and is tree-shakable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/media/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                },
+                {
+                  "value": "\"5xl\""
+                }
+              ]
+            },
+            "description": "Size of the icon",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/media/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "spin": {
+            "name": "spin",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Apply the loading rotation animation",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/media/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Icon/Icon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Colour of the icon. Takes the semantic names — `\"danger\"`, `\"success\"`,\n`\"warning\"`, `\"info\"`, `\"primary\"`, `\"secondary\"`, `\"tertiary\"`,\n`\"disabled\"` — and, like `Text`, any design token colour name such as\n`\"text-tertiary\"`, or any CSS colour value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Icon name. Requires `import \"wimui/icons\"` once at the app entry to register icons.",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "Icon component passed directly. Works without registration and is tree-shakable.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentType<SVGProps<SVGSVGElement>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentType<SVGProps<SVGSVGElement>> | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the icon",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl",
+              "4xl",
+              "5xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "spin": {
+          "name": "spin",
+          "description": "Apply the loading rotation animation",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

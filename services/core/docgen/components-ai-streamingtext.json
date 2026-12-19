@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-ai-streamingtext": {
+      "id": "components-ai-streamingtext",
+      "path": "./stories/ai/StreamingText/StreamingText.stories.tsx",
+      "name": "StreamingText",
+      "description": "StreamingText renders AI-generated markdown with an optional blinking cursor.\nWhile `isStreaming` is true the text is marked `aria-busy` and not announced chunk by chunk; when streaming ends, the finished text is announced once to screen readers.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StreamingText",
+        "exportName": "StreamingText",
+        "filePath": "src/components/ai/StreamingText/StreamingText.tsx",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The markdown text content to render",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreamingTextProps",
+              "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreamingTextProps",
+                "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+              }
+            ]
+          },
+          "isStreaming": {
+            "name": "isStreaming",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, a blinking cursor is shown at the end of the content",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StreamingTextProps",
+              "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreamingTextProps",
+                "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+              }
+            ]
+          },
+          "components": {
+            "name": "components",
+            "required": false,
+            "type": {
+              "name": "Components"
+            },
+            "description": "Override the default markdown component renderers",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreamingTextProps",
+              "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreamingTextProps",
+                "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "StreamingTextProps",
+              "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StreamingTextProps",
+                "fileName": "src/components/ai/StreamingText/StreamingText.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "The markdown text content to render",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isStreaming": {
+          "name": "isStreaming",
+          "description": "When true, a blinking cursor is shown at the end of the content",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "components": {
+          "name": "components",
+          "description": "Override the default markdown component renderers",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Components"
+          },
+          "table": {
+            "type": {
+              "summary": "Components"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

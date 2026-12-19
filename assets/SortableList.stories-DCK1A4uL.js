@@ -1,0 +1,9 @@
+"use client";
+import{a as e,n as t,r as n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ln as r,On as i,Pr as a,Rn as o,Vn as s,zn as c}from"./iframe-BH5xGdKt.js";import{n as l,t as u}from"./Box-CUnYNGuS.js";import{n as d,t as f}from"./Text-B5iCcMP8.js";import{n as p,t as m}from"./SortableList-Bmoksuq9.js";var h=n({Default:()=>b,Disabled:()=>x,__namedExportsOrder:()=>S,default:()=>v}),g,_,v,y,b,x,S;function C(){return(C=t((()=>{g=e(a(),1),c(),o(),p(),l(),d(),_=i(),v={title:`Components/Data Structures/SortableList`,component:m,parameters:{layout:`centered`},argTypes:{asChild:{control:`boolean`},disabled:{control:`boolean`}}},y=e=>{let{t}=s(r),[n,i]=g.useState([{id:`1`,label:t(`story.sortable_step_1`)},{id:`2`,label:t(`story.sortable_step_2`)},{id:`3`,label:t(`story.sortable_step_3`)},{id:`4`,label:t(`story.sortable_step_4`)},{id:`5`,label:t(`story.sortable_step_5`)}]),a=(e,t)=>{let r=[...n],[a]=r.splice(e,1);r.splice(t,0,a),i(r)};return _.jsx(u,{style:{width:`min(100%, 400px)`},children:_.jsx(m,{...e,onSortEnd:a,children:n.map((e,t)=>_.jsxs(m.Item,{index:t,children:[_.jsx(m.DragHandle,{}),_.jsx(f,{children:e.label})]},e.id))})})},b={render:e=>_.jsx(y,{...e})},x={render:e=>_.jsx(y,{...e}),args:{disabled:!0}},S=[`Default`,`Disabled`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+  render: (args) => <InteractiveDemo {...args} />,
+}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  render: (args) => <InteractiveDemo {...args} />,
+  args: {
+    disabled: true,
+  },
+}`,...x.parameters?.docs?.source}}}})))()}export{h as n,C as r,b as t};

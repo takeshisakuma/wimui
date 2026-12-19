@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-data-indicators-reaction": {
+      "id": "components-data-indicators-reaction",
+      "name": "components-data-indicators-reaction",
+      "docs": {
+        "components-data-indicators-reaction--docs": {
+          "id": "components-data-indicators-reaction--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/Reaction/Reaction.mdx",
+          "title": "Components/Data Indicators/Reaction",
+          "content": "import { Meta, Canvas, Controls, Title, Primary } from \"@storybook/blocks\";\nimport * as ReactionStories from \"./Reaction.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ReactionStories} />\n\n<Title />\n\n<p style={{ margin: \"0 0 16px\", fontSize: \"var(--wim-font-size-lg)\", lineHeight: \"var(--wim-line-height-loose)\", color: \"var(--wim-color-text-secondary)\" }}>\n  <T k=\"doc.reaction_desc\" />\n</p>\n\n<p><T k=\"doc.reaction_long_desc\" /></p>\n\n<Primary />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.reaction_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.reaction_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Reaction</b></td>\n      <td><T k=\"doc.reaction_choice_use_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Like Button</b></td>\n      <td><T k=\"doc.reaction_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Reaction\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.reaction_a11y_spec\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Social Feed</b></td>\n      <td><T k=\"doc.reaction_scenario_social\" /></td>\n    </tr>\n    <tr>\n      <td><b>Chat</b></td>\n      <td><T k=\"doc.reaction_scenario_message\" /></td>\n    </tr>\n    <tr>\n      <td><b>Content</b></td>\n      <td><T k=\"doc.reaction_scenario_content\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.reaction_best_practice_1\" /></li>\n  <li><T k=\"doc.reaction_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"Reaction\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.default\" />\n<Canvas of={ReactionStories.Default} />\n\n### <T k=\"doc.reaction_interactive\" />\n<Canvas of={ReactionStories.Interactive} />\n\n### <T k=\"doc.reaction_with_add_button\" />\n<Canvas of={ReactionStories.WithAddButton} />\n\n### <T k=\"doc.sizes\" />\n<Canvas of={ReactionStories.Small} />\n<Canvas of={ReactionStories.Large} />\n\n### <T k=\"doc.story_disabled\" />\n<Canvas of={ReactionStories.Disabled} />\n\n<Docgen componentName=\"Reaction\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.reaction_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Reaction\" section=\"i18n\" />\n\n<Docgen componentName=\"Reaction\" section=\"test\" />\n",
+          "summary": "## ## Reaction Like Button ## ## Social Feed Chat Content ## ## ### ### ### ### ### ##"
+        }
+      }
+    }
+  }
+}

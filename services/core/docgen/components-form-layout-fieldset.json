@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-form-layout-fieldset": {
+      "id": "components-form-layout-fieldset",
+      "path": "./stories/form/Fieldset/Fieldset.stories.tsx",
+      "name": "Fieldset",
+      "description": "Component for grouping related form elements.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Fieldset",
+        "exportName": "Fieldset",
+        "filePath": "src/index.ts",
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether all contained form elements are disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldsetHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldsetHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Fieldset/Fieldset.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Fieldset/Fieldset.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Form elements to group",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Fieldset/Fieldset.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"full-width\" | \"plain\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"full-width\""
+                },
+                {
+                  "value": "\"plain\""
+                }
+              ]
+            },
+            "description": "Visual variant of the fieldset.\n\n`plain` drops the frame and padding and keeps only the grouping — use it\ninside a `Card` or any surface that already draws a border, where a framed\nfieldset would put a box inside a box. The `<fieldset>` and its `<legend>`\nstill do their job for assistive technology.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "FieldsetProps",
+              "fileName": "src/components/form/Fieldset/Fieldset.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Fieldset/Fieldset.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether all contained form elements are disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Form elements to group",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual variant of the fieldset.\n\n`plain` drops the frame and padding and keeps only the grouping — use it\ninside a `Card` or any surface that already draws a border, where a framed\nfieldset would put a box inside a box. The `<fieldset>` and its `<legend>`\nstill do their job for assistive technology.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"full-width\" | \"plain\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "full-width",
+              "plain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"full-width\" | \"plain\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

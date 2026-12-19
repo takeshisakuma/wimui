@@ -1,0 +1,349 @@
+{
+  "components": {
+    "components-data-indicators-badge": {
+      "id": "components-data-indicators-badge",
+      "name": "Badge",
+      "path": "./stories/data-display/Badge/Badge.stories.tsx",
+      "import": "import { Badge, Icon } from 'wimui';",
+      "stories": {
+        "components-data-indicators-badge--primary": {
+          "id": "components-data-indicators-badge--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge intent=\"primary\" content={t(\"story.badge_content\")} />;\n};",
+          "template": [
+            "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.badge_content\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--destructive": {
+          "id": "components-data-indicators-badge--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge intent=\"danger\" content={t(\"story.badge_error\")} />;\n};",
+          "template": [
+            "const Destructive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.badge_error\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--neutral": {
+          "id": "components-data-indicators-badge--neutral",
+          "name": "Neutral",
+          "snippet": "const Neutral = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge intent=\"neutral\" content={t(\"story.badge_neutral\")} />;\n};",
+          "template": [
+            "const Neutral = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"neutral\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.badge_neutral\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--outline": {
+          "id": "components-data-indicators-badge--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge\n    variant=\"outline\"\n    intent=\"primary\"\n    content={t(\"story.badge_outline\")}\n  />;\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"outline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n    intent=\"primary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "variant",
+                "intent"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t(\"story.badge_outline\")}\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--subtle": {
+          "id": "components-data-indicators-badge--subtle",
+          "name": "Subtle",
+          "snippet": "const Subtle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge\n    variant=\"subtle\"\n    intent=\"primary\"\n    content={t(\"story.badge_subtle\")}\n  />;\n};",
+          "template": [
+            "const Subtle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"subtle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n    intent=\"primary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "variant",
+                "intent"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t(\"story.badge_subtle\")}\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--small": {
+          "id": "components-data-indicators-badge--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge size=\"sm\" content={t(\"story.badge_small\")} />;\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.badge_small\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--required": {
+          "id": "components-data-indicators-badge--required",
+          "name": "Required",
+          "snippet": "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge\n    intent=\"danger\"\n    variant=\"subtle\"\n    size=\"sm\"\n    content={t(\"required\")}\n  />;\n};",
+          "template": [
+            "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n    intent=\"danger\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"subtle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "intent",
+                "variant",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t(\"required\")}\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--optional": {
+          "id": "components-data-indicators-badge--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge intent=\"neutral\" size=\"sm\" content={t(\"optional\")} />;\n};",
+          "template": [
+            "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"neutral\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "intent",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"optional\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--with-icon": {
+          "id": "components-data-indicators-badge--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Badge\n      intent=\"primary\"\n      content={t(\"story.badge_verified\")}\n      icon={<Icon name=\"CheckIcon\" />}\n    />\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Badge",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"primary\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "icon",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      content={t(\"story.badge_verified\")}\n      icon={<Icon name=\"CheckIcon\" />}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-badge--icon-only": {
+          "id": "components-data-indicators-badge--icon-only",
+          "name": "Icon Only",
+          "snippet": "const IconOnly = () => (\n  <Badge icon={<Icon name=\"CheckIcon\" />} intent=\"primary\" />\n);",
+          "template": [
+            "const IconOnly = () => (\n  <Badge",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<Icon name=\"CheckIcon\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-data-indicators-badge--solid": {
+          "id": "components-data-indicators-badge--solid",
+          "name": "Solid",
+          "snippet": "const Solid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge variant=\"solid\" content={t(\"story.badge_content\")} />;\n};",
+          "template": [
+            "const Solid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.badge_content\")} />;\n};"
+          ]
+        },
+        "components-data-indicators-badge--sizes": {
+          "id": "components-data-indicators-badge--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Badge key={size} {...args} size={size} content={t(\"story.badge_content\")} />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Badge key={size} {...args} size={size} content={t(\"story.badge_content\")} />\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

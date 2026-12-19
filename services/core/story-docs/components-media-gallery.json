@@ -1,0 +1,223 @@
+{
+  "components": {
+    "components-media-gallery": {
+      "id": "components-media-gallery",
+      "name": "Gallery",
+      "path": "./stories/media/Gallery/Gallery.stories.tsx",
+      "import": "import { Button, Gallery } from 'wimui';",
+      "stories": {
+        "components-media-gallery--default": {
+          "id": "components-media-gallery--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return <Gallery columns={3} gap=\"md\" aspect=\"square\" items={items} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return <Gallery",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspect",
+              "text": " aspect=\"square\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "columns",
+                "gap",
+                "aspect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " items={items} />;\n};"
+          ]
+        },
+        "components-media-gallery--selectable": {
+          "id": "components-media-gallery--selectable",
+          "name": "Selectable",
+          "snippet": "const Selectable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [selected, setSelected] = useState<string[]>([]);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return (\n    <Gallery\n      columns={3} gap=\"md\" aspect=\"square\" selectable\n      items={items}\n      selected={selected}\n      onSelectionChange={setSelected}\n      renderActions={({ selectedIds, clearSelection }) => (\n        <Button\n          size=\"sm\"\n          variant=\"outline\"\n          intent=\"danger\"\n          onClick={clearSelection}\n        >\n          {t(\"story.gallery_delete_btn\")} ({selectedIds.length})\n        </Button>\n      )}\n    />\n  );\n};",
+          "template": [
+            "const Selectable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [selected, setSelected] = useState<string[]>([]);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return (\n    <Gallery",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n      columns={3}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspect",
+              "text": " aspect=\"square\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "selected",
+                "onSelectionChange",
+                "renderActions",
+                "columns",
+                "gap",
+                "aspect",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={items}\n      selected={selected}\n      onSelectionChange={setSelected}\n      renderActions={({ selectedIds, clearSelection }) => (\n        <Button\n          size=\"sm\"\n          variant=\"outline\"\n          intent=\"danger\"\n          onClick={clearSelection}\n        >\n          {t(\"story.gallery_delete_btn\")} ({selectedIds.length})\n        </Button>\n      )}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-gallery--landscape-aspect": {
+          "id": "components-media-gallery--landscape-aspect",
+          "name": "Landscape Aspect",
+          "snippet": "const LandscapeAspect = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return <Gallery columns={2} gap=\"sm\" aspect=\"landscape\" items={items} />;\n};",
+          "template": [
+            "const LandscapeAspect = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n  ];\n\n  return <Gallery",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspect",
+              "text": " aspect=\"landscape\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "columns",
+                "gap",
+                "aspect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " items={items} />;\n};"
+          ]
+        },
+        "components-media-gallery--four-columns": {
+          "id": "components-media-gallery--four-columns",
+          "name": "Four Columns",
+          "snippet": "const FourColumns = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n    { id: \"7\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"8\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n  ];\n\n  return <Gallery columns={4} gap=\"xs\" aspect=\"square\" items={items} />;\n};",
+          "template": [
+            "const FourColumns = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\") },\n    { id: \"7\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\") },\n    { id: \"8\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\") },\n  ];\n\n  return <Gallery",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"xs\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspect",
+              "text": " aspect=\"square\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "columns",
+                "gap",
+                "aspect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " items={items} />;\n};"
+          ]
+        },
+        "components-media-gallery--with-captions": {
+          "id": "components-media-gallery--with-captions",
+          "name": "With Captions",
+          "snippet": "const WithCaptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\"), caption: t(\"story.gallery_caption_year\") },\n  ];\n\n  return <Gallery columns={3} gap=\"md\" aspect=\"landscape\" items={items} />;\n};",
+          "template": [
+            "const WithCaptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const items: GalleryItem[] = [\n    { id: \"1\", src: galleryMountain, alt: t(\"story.gallery_alt_mountain\"), title: t(\"story.gallery_title_mountain\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"2\", src: galleryOcean, alt: t(\"story.gallery_alt_ocean\"), title: t(\"story.gallery_title_ocean\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"3\", src: galleryForest, alt: t(\"story.gallery_alt_forest\"), title: t(\"story.gallery_title_forest\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"4\", src: galleryCity, alt: t(\"story.gallery_alt_city\"), title: t(\"story.gallery_title_city\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"5\", src: galleryDesert, alt: t(\"story.gallery_alt_desert\"), title: t(\"story.gallery_title_desert\"), caption: t(\"story.gallery_caption_year\") },\n    { id: \"6\", src: gallerySnow, alt: t(\"story.gallery_alt_snow\"), title: t(\"story.gallery_title_snow\"), caption: t(\"story.gallery_caption_year\") },\n  ];\n\n  return <Gallery",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspect",
+              "text": " aspect=\"landscape\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "columns",
+                "gap",
+                "aspect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " items={items} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,830 @@
+{
+  "components": {
+    "components-selection-controls-select": {
+      "id": "components-selection-controls-select",
+      "path": "./stories/form/Select/Select.stories.tsx",
+      "name": "Select",
+      "description": "Pull-down menu for selecting a single option from a predefined list.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SelectOption[] | SelectOptionGroup[]"
+            },
+            "description": "List of options (flat or grouped)",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Selected value (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the selected value changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Placeholder shown when nothing is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initially selected value (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "searchable": {
+            "name": "searchable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable search/filtering functionality",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "searchPlaceholder": {
+            "name": "searchPlaceholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text for search input",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "filterOption": {
+            "name": "filterOption",
+            "required": false,
+            "type": {
+              "name": "(option: SelectOption, searchValue: string) => boolean"
+            },
+            "description": "Custom filter function",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "grouped": {
+            "name": "grouped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether options are grouped",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "allowClear": {
+            "name": "allowClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when a value is selected",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with a native `<form>`. The selected value is sent as a hidden input, and a form reset restores `defaultValue` when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "noOptionsFoundLabel": {
+            "name": "noOptionsFoundLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label shown when no options match the search",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; trigger?: string | undefined; value?: string | undefined; dropdown?: string | undefined; list?: string | undefined; option?: string | undefined; search?: string | undefined; ... 4 more ...; inputBase?: { ...; } | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/form/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/form/Select/Select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "List of options (flat or grouped)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SelectOption[] | SelectOptionGroup[]"
+          },
+          "table": {
+            "type": {
+              "summary": "SelectOption[] | SelectOptionGroup[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected value (controlled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the selected value changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder shown when nothing is selected",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the field is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially selected value (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "searchable": {
+          "name": "searchable",
+          "description": "Enable search/filtering functionality",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "searchPlaceholder": {
+          "name": "searchPlaceholder",
+          "description": "Placeholder text for search input",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "filterOption": {
+          "name": "filterOption",
+          "description": "Custom filter function",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: SelectOption, searchValue: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: SelectOption, searchValue: string) => boolean"
+            }
+          }
+        },
+        "grouped": {
+          "name": "grouped",
+          "description": "Whether options are grouped",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "allowClear": {
+          "name": "allowClear",
+          "description": "Whether to show a clear button when a value is selected",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with a native `<form>`. The selected value is sent as a hidden input, and a form reset restores `defaultValue` when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "noOptionsFoundLabel": {
+          "name": "noOptionsFoundLabel",
+          "description": "Label shown when no options match the search",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; trigger?: string | undefined; value?: string | undefined; dropdown?: string | undefined; list?: string | undefined; option?: string | undefined; search?: string | undefined; ... 4 more ...; inputBase?: { ...; } | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; trigger?: string | undefined; value?: string | undefined; dropdown?: string | undefined; list?: string | undefined; option?: string | undefined; search?: string | undefined; ... 4 more ...; inputBase?: { ...; } | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

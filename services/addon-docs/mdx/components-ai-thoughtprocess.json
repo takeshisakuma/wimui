@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-thoughtprocess": {
+      "id": "components-ai-thoughtprocess",
+      "name": "components-ai-thoughtprocess",
+      "docs": {
+        "components-ai-thoughtprocess--docs": {
+          "id": "components-ai-thoughtprocess--docs",
+          "name": "Docs",
+          "path": "./stories/ai/ThoughtProcess/ThoughtProcess.mdx",
+          "title": "Components/AI/ThoughtProcess",
+          "content": "import { Meta, Canvas, Controls } from '@storybook/blocks';\nimport * as ThoughtProcessStories from './ThoughtProcess.stories';\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ThoughtProcessStories} />\n\n# ThoughtProcess\n\n<p><T k=\"doc.thoughtprocess_intro\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.thoughtprocess_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Transparency</b></td>\n      <td><T k=\"doc.thoughtprocess_choice_transparency\" /></td>\n    </tr>\n    <tr>\n      <td><b>Wait Time</b></td>\n      <td><T k=\"doc.thoughtprocess_choice_wait\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ThoughtProcess\" section=\"anatomy\" />\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.thoughtprocess_best_practice_1\" /></li>\n  <li><T k=\"doc.thoughtprocess_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<p><T k=\"doc.thoughtprocess_scenarios\" /></p>\n\n<Canvas of={ThoughtProcessStories.Streaming} />\n\n<Docgen componentName=\"ThoughtProcess\" section=\"props\" />\n\n<Docgen componentName=\"ThoughtProcess\" section=\"tokens\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.thoughtprocess_a11y\" /></p>\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.thoughtprocess_keyboard\" /></p>\n\n<Docgen componentName=\"ThoughtProcess\" section=\"i18n\" />\n\n<Docgen componentName=\"ThoughtProcess\" section=\"test\" />\n",
+          "summary": "# ThoughtProcess ## ## Transparency Wait Time ## ## ## ##"
+        }
+      }
+    }
+  }
+}

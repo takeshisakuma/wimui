@@ -1,0 +1,554 @@
+{
+  "components": {
+    "components-advanced-inputs-transfer": {
+      "id": "components-advanced-inputs-transfer",
+      "path": "./stories/form/Transfer/Transfer.stories.tsx",
+      "name": "Transfer",
+      "description": "2つのカラム間でアイテムを移動させて選択を行うためのコンポーネント。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Transfer",
+        "exportName": "Transfer",
+        "filePath": "src/components/form/Transfer/Transfer.tsx",
+        "props": {
+          "dataSource": {
+            "name": "dataSource",
+            "required": true,
+            "type": {
+              "name": "TransferItem[]",
+              "element": {
+                "name": "TransferItem"
+              }
+            },
+            "description": "All items shown across the two lists",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "targetKeys": {
+            "name": "targetKeys",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keys of the items in the target (right) list",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(targetKeys: string[], direction: \"toLeft\" | \"toRight\", moveKeys: string[]) => void"
+            },
+            "description": "Callback when items are moved between the lists",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "titles": {
+            "name": "titles",
+            "required": false,
+            "type": {
+              "name": "[ReactNode, ReactNode]"
+            },
+            "description": "Titles of the source and target lists",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Inline styles",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "TransferLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the group of the two lists when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the group of the two lists when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the group. Announced together with the error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferProps",
+              "fileName": "src/components/form/Transfer/Transfer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Transfer/Transfer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "dataSource": {
+          "name": "dataSource",
+          "description": "All items shown across the two lists",
+          "type": {
+            "required": true,
+            "raw": "TransferItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TransferItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TransferItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "targetKeys": {
+          "name": "targetKeys",
+          "description": "Keys of the items in the target (right) list",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when items are moved between the lists",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(targetKeys: string[], direction: \"toLeft\" | \"toRight\", moveKeys: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(targetKeys: string[], direction: \"toLeft\" | \"toRight\", moveKeys: string[]) => void"
+            }
+          }
+        },
+        "titles": {
+          "name": "titles",
+          "description": "Titles of the source and target lists",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[ReactNode, ReactNode]"
+          },
+          "table": {
+            "type": {
+              "summary": "[ReactNode, ReactNode]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TransferLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "TransferLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the group of the two lists when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the group of the two lists when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the group. Announced together with the error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

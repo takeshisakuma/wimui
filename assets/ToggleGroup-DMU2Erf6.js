@@ -1,0 +1,44 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{On as t}from"./iframe-BH5xGdKt.js";import{L as n,R as r,h as i,m as a,n as o,u as s}from"./blocks-NurQNuxa.js";import{n as c,t as l}from"./T-ClJBVhwR.js";import{n as u,t as d}from"./Docgen-Dn93mCiO.js";import{a as f,c as p,i as m,n as h,o as g,r as _,s as v,t as y}from"./ToggleGroup.stories-BWAQ0Cqb.js";function b(e){let t={h2:`h2`,h3:`h3`,...r(),...e.components};return S.jsxs(S.Fragment,{children:[S.jsx(s,{of:v}),`
+`,S.jsx(a,{}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_long_desc`})}),`
+`,S.jsx(t.h2,{id:``,children:S.jsx(l,{k:`doc.togglegroup_when_to_use`})}),`
+`,S.jsxs(`ul`,{children:[S.jsx(`li`,{children:S.jsx(l,{k:`doc.togglegroup_reason_1`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.togglegroup_toolbar`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.togglegroup_group`})})]}),`
+`,S.jsx(t.h2,{id:`-1`,children:S.jsx(l,{k:`doc.basic_usage`})}),`
+`,S.jsx(t.h3,{id:`-2`,children:S.jsx(l,{k:`doc.togglegroup_single`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_single_desc`})}),`
+`,S.jsx(o,{of:f}),`
+`,S.jsx(t.h2,{id:`-3`,children:S.jsx(l,{k:`doc.design_intent_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_design_intent`})}),`
+`,S.jsx(t.h2,{id:`-4`,children:S.jsx(l,{k:`doc.choice_matrix_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(`a`,{href:`./?path=/docs/components-selection-controls-overview--docs`,target:`_top`,children:S.jsx(l,{k:`doc.selection_guide_link`})})}),`
+`,S.jsxs(`table`,{children:[S.jsx(`thead`,{children:S.jsxs(`tr`,{children:[S.jsx(`th`,{children:S.jsx(l,{k:`doc.component`})}),S.jsx(`th`,{children:S.jsx(l,{k:`doc.usage_scenario`})})]})}),S.jsxs(`tbody`,{children:[S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`b`,{children:`ToggleGroup`})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.togglegroup_choice_self_when`})})]}),S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`b`,{children:`SegmentedControl`})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.togglegroup_choice_alt_when`})})]})]})]}),`
+`,S.jsx(d,{componentName:`ToggleGroup`,section:`anatomy`}),`
+`,S.jsx(t.h2,{id:`-5`,children:S.jsx(l,{k:`doc.a11y_spec_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_a11y_desc`})}),`
+`,S.jsx(t.h2,{id:`-6`,children:S.jsx(l,{k:`doc.real_world_scenarios_title`})}),`
+`,S.jsxs(`table`,{children:[S.jsx(`thead`,{children:S.jsxs(`tr`,{children:[S.jsx(`th`,{children:S.jsx(l,{k:`doc.usage_scenario`})}),S.jsx(`th`,{children:S.jsx(l,{k:`doc.table_header_description`})})]})}),S.jsxs(`tbody`,{children:[S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`strong`,{children:S.jsx(l,{k:`doc.scenario_form_title`})})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.togglegroup_scenario_1`})})]}),S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`strong`,{children:S.jsx(l,{k:`doc.scenario_dashboard_title`})})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.togglegroup_scenario_2`})})]})]})]}),`
+`,S.jsx(t.h2,{id:`-7`,children:S.jsx(l,{k:`doc.best_practices_title`})}),`
+`,S.jsxs(`ul`,{children:[S.jsx(`li`,{children:S.jsx(l,{k:`doc.togglegroup_best_practice_1`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.togglegroup_best_practice_2`})})]}),`
+`,S.jsx(t.h2,{id:`-8`,children:S.jsx(l,{k:`doc.variations`})}),`
+`,S.jsx(t.h3,{id:`-9`,children:S.jsx(l,{k:`doc.togglegroup_multi`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_multi_desc`})}),`
+`,S.jsx(o,{of:m}),`
+`,S.jsx(t.h3,{id:`-10`,children:S.jsx(l,{k:`doc.togglegroup_icon_only`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_icon_only_desc`})}),`
+`,S.jsx(o,{of:_}),`
+`,S.jsx(t.h3,{id:`-11`,children:S.jsx(l,{k:`doc.sizes`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.loader_sizes_desc`})}),`
+`,S.jsx(o,{of:g}),`
+`,S.jsx(t.h3,{id:`-12`,children:S.jsx(l,{k:`doc.full_width`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.textarea_lay_full_desc`})}),`
+`,S.jsx(o,{of:h}),`
+`,S.jsx(t.h3,{id:`-13`,children:S.jsx(l,{k:`doc.togglegroup_disabled_options`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_disabled_options_desc`})}),`
+`,S.jsx(o,{of:y}),`
+`,S.jsx(d,{componentName:`ToggleGroup`,section:`props`}),`
+`,S.jsx(d,{componentName:`ToggleGroup`,section:`tokens`}),`
+`,S.jsx(t.h2,{id:`-14`,children:S.jsx(l,{k:`doc.keyboard_nav_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.togglegroup_keyboard_desc`})}),`
+`,S.jsx(d,{componentName:`ToggleGroup`,section:`i18n`}),`
+`,S.jsx(d,{componentName:`ToggleGroup`,section:`test`})]})}function x(e={}){let{wrapper:t}={...r(),...e.components};return t?S.jsx(t,{...e,children:S.jsx(b,{...e})}):b(e)}var S;function C(){return(C=e((()=>{S=t(),n(),i(),p(),c(),u()})))()}C();export{x as default};

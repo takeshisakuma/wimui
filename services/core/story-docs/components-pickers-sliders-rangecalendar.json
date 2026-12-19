@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-pickers-sliders-rangecalendar": {
+      "id": "components-pickers-sliders-rangecalendar",
+      "name": "RangeCalendar",
+      "path": "./stories/data-display/Calendar/RangeCalendar.stories.tsx",
+      "import": "import { RangeCalendar } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-rangecalendar--default": {
+          "id": "components-pickers-sliders-rangecalendar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RangeCalendar defaultValue={[null, null]} />;",
+          "template": [
+            "const Default = () => <RangeCalendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[null, null]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-pickers-sliders-rangecalendar--selected-range": {
+          "id": "components-pickers-sliders-rangecalendar--selected-range",
+          "name": "Selected Range",
+          "snippet": "const SelectedRange = () => <RangeCalendar defaultValue={[today, nextWeek]} />;",
+          "template": [
+            "const SelectedRange = () => <RangeCalendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[today, nextWeek]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `today`, `nextWeek` could not be resolved statically."
+        },
+        "components-pickers-sliders-rangecalendar--disabled": {
+          "id": "components-pickers-sliders-rangecalendar--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <RangeCalendar defaultValue={[today, nextWeek]} disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <RangeCalendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[today, nextWeek]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `today`, `nextWeek` could not be resolved statically."
+        },
+        "components-pickers-sliders-rangecalendar--controlled": {
+          "id": "components-pickers-sliders-rangecalendar--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [range, setRange] = useState<RangeCalendarValue>([today, nextWeek]);\n  return (\n    <RangeCalendar value={range} onChange={setRange} />\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [range, setRange] = useState<RangeCalendarValue>([today, nextWeek]);\n  return (\n    <RangeCalendar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={range} onChange={setRange} />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

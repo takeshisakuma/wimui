@@ -1,0 +1,52 @@
+{
+  "calendar": {
+    "aria_date": "{{year}}-{{month}}-{{day}}",
+    "title": "{{year}} / {{month}}",
+    "choose_month": "Choose month",
+    "choose_year": "Choose year",
+    "months": "Months of {{year}}",
+    "years": "Years {{start}} to {{end}}",
+    "prev_year": "Previous year",
+    "next_year": "Next year",
+    "prev_years": "Previous {{n}} years",
+    "next_years": "Next {{n}} years"
+  },
+  "countdown": {
+    "remaining": "{{time}} remaining"
+  },
+  "table": {
+    "header_component": "Component",
+    "header_overview": "Overview"
+  },
+  "avatar_group": {
+    "show_everyone": "Show everyone"
+  },
+  "selection_bar": {
+    "label": "Bulk actions",
+    "selected": "{{count}} selected",
+    "cleared": "Selection cleared",
+    "clear": "Clear selection"
+  },
+  "infinite_scroll": {
+    "loading": "Loading more…"
+  },
+  "calendar_heatmap": {
+    "cell": "{{date}}, activities: {{count}}",
+    "less": "Less",
+    "more": "More"
+  },
+  "kanban": {
+    "moved": "Moved to {{column}}"
+  },
+  "sortable_list": {
+    "keyboard_instruction": "Use the up and down arrow keys or the Move button to reorder",
+    "moved": "Moved to position {{position}}",
+    "move": "Move",
+    "move_up": "Move up",
+    "move_down": "Move down"
+  },
+  "data_grid": {
+    "radio_column": "Select row",
+    "empty": "No data"
+  }
+}

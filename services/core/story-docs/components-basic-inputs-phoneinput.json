@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-basic-inputs-phoneinput": {
+      "id": "components-basic-inputs-phoneinput",
+      "name": "PhoneInput",
+      "path": "./stories/form/PhoneInput/PhoneInput.stories.tsx",
+      "import": "import { PhoneInput } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-phoneinput--default": {
+          "id": "components-basic-inputs-phoneinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput\n      disabled={false}\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "value",
+                "onChange",
+                "countryCode",
+                "onCountryChange",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-phoneinput--with-error": {
+          "id": "components-basic-inputs-phoneinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"abc\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput\n      disabled={false}\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n      error={t(\"story.phoneinput_error\")}\n    />\n  );\n};",
+          "template": [
+            "const WithError = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"abc\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "value",
+                "onChange",
+                "countryCode",
+                "onCountryChange",
+                "error",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n      error={t(\"story.phoneinput_error\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-phoneinput--disabled": {
+          "id": "components-basic-inputs-phoneinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PhoneInput\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value=\"090-1234-5678\"\n      countryCode=\"JP\"\n      disabled\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PhoneInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "value",
+                "countryCode",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value=\"090-1234-5678\"\n      countryCode=\"JP\"\n      disabled\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-phoneinput--open": {
+          "id": "components-basic-inputs-phoneinput--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput\n      disabled={false}\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n    />\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [countryCode, setCountryCode] = useState(\"US\");\n  return (\n    <PhoneInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "value",
+                "onChange",
+                "countryCode",
+                "onCountryChange",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.phoneinput_label\")}\n      placeholder={t(\"story.phoneinput_placeholder\")}\n      value={value}\n      onChange={setValue}\n      countryCode={countryCode}\n      onCountryChange={setCountryCode}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

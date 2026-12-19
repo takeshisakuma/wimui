@@ -1,0 +1,277 @@
+{
+  "components": {
+    "components-data-structures-list": {
+      "id": "components-data-structures-list",
+      "path": "./stories/data-display/List/List.stories.tsx",
+      "name": "List",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "List",
+        "exportName": "List",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the list items",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          },
+          "spacing": {
+            "name": "spacing",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"tight\" | \"normal\" | \"loose\"",
+              "value": [
+                {
+                  "value": "\"tight\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"loose\""
+                }
+              ]
+            },
+            "description": "Spacing between items",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show borders between items",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          },
+          "hoverable": {
+            "name": "hoverable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether items highlight on hover",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ListProps",
+              "fileName": "src/components/data-display/List/List.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListProps",
+                "fileName": "src/components/data-display/List/List.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the list items",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "spacing": {
+          "name": "spacing",
+          "description": "Spacing between items",
+          "type": {
+            "required": false,
+            "raw": "\"tight\" | \"normal\" | \"loose\"",
+            "name": "enum",
+            "value": [
+              "tight",
+              "normal",
+              "loose"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"tight\" | \"normal\" | \"loose\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Whether to show borders between items",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hoverable": {
+          "name": "hoverable",
+          "description": "Whether items highlight on hover",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

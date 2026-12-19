@@ -1,0 +1,360 @@
+{
+  "components": {
+    "components-layout-flex": {
+      "id": "components-layout-flex",
+      "path": "./stories/layout/Flex/Flex.stories.tsx",
+      "name": "Flex",
+      "description": "Flex component for flexible layouts.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Flex",
+        "exportName": "Flex",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the flex will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"row-reverse\" | \"column\" | \"column-reverse\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"row-reverse\""
+                },
+                {
+                  "value": "\"column\""
+                },
+                {
+                  "value": "\"column-reverse\""
+                }
+              ]
+            },
+            "description": "Flex direction",
+            "defaultValue": {
+              "value": "\"row\""
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"baseline\""
+                }
+              ]
+            },
+            "description": "Align-items",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                },
+                {
+                  "value": "\"around\""
+                },
+                {
+                  "value": "\"evenly\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "Justify-content",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+              "value": [
+                {
+                  "value": "\"nowrap\""
+                },
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"wrap-reverse\""
+                }
+              ]
+            },
+            "description": "Flex-wrap",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Gap between children",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Display inline-flex",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/layout/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Flex/Flex.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the flex will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Flex direction",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"row-reverse\" | \"column\" | \"column-reverse\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "row-reverse",
+              "column",
+              "column-reverse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"row-reverse\" | \"column\" | \"column-reverse\""
+            },
+            "defaultValue": {
+              "summary": "\"row\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Align-items",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Justify-content",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between",
+              "around",
+              "evenly",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | \"stretch\""
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Flex-wrap",
+          "type": {
+            "required": false,
+            "raw": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+            "name": "enum",
+            "value": [
+              "nowrap",
+              "wrap",
+              "wrap-reverse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"nowrap\" | \"wrap\" | \"wrap-reverse\""
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between children",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Display inline-flex",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "components": {
+    "components-layout-overflowlist": {
+      "id": "components-layout-overflowlist",
+      "path": "./stories/layout/OverflowList/OverflowList.stories.tsx",
+      "name": "OverflowList",
+      "description": "Lays out items in a single row and collapses the ones that do not fit into an overflow\nindicator (\"+N\"), recomputed whenever the row or an item changes width. It measures and\ncollapses; what the indicator shows (a count, a Popover, a Menu) is up to `renderOverflow`.\n\nThe list fills its container. Its own minimum width is 0 and its preferred width is every item\nin one row, whatever is folded at the moment, so it also folds inside a table cell or an\ninline-block and grows back when there is room.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n- Does not own the hidden items' disclosure — compose Popover / Menu in `renderOverflow`\n- Renders each item twice: once visible, once in an invisible, inert measuring layer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OverflowList",
+        "exportName": "OverflowList",
+        "filePath": "src/components/layout/OverflowList/OverflowList.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Items to lay out in a single row, in reading order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": true,
+            "type": {
+              "name": "(item: string, index: number) => ReactNode"
+            },
+            "description": "Renders one item. Return a single element: each top-level element is measured as one item.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "renderOverflow": {
+            "name": "renderOverflow",
+            "required": true,
+            "type": {
+              "name": "(hiddenItems: string[]) => ReactNode"
+            },
+            "description": "Renders the overflow indicator from the items that did not fit (for example a \"+N\" button\nthat opens a Popover listing them). Return a single element. Not rendered while every item\nfits, unless `alwaysRenderOverflow` is set. The hidden items are not in the DOM, so the\nindicator is how users — including keyboard and screen reader users — reach them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "collapseFrom": {
+            "name": "collapseFrom",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\" | \"middle\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"middle\""
+                }
+              ]
+            },
+            "description": "The side items are collapsed from. `\"end\"` keeps the first items (tags, toolbars);\n`\"start\"` keeps the last ones (a path keeps the current folder); `\"middle\"` keeps the first\nitem and collapses from the second one, with the indicator right after the first item\n(a breadcrumb keeps its root and the current page).",
+            "defaultValue": {
+              "value": "\"end\""
+            },
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "listElement": {
+            "name": "listElement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ul\" | \"ol\"",
+              "value": [
+                {
+                  "value": "\"ul\""
+                },
+                {
+                  "value": "\"ol\""
+                }
+              ]
+            },
+            "description": "Renders the row as a list. `renderItem` and `renderOverflow` must then return `<li>`\nelements. Without it, the row is a `div`, which a list may not contain.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "minVisibleItems": {
+            "name": "minVisibleItems",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Items that stay visible however narrow the row gets. They may then overflow the row.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "alwaysRenderOverflow": {
+            "name": "alwaysRenderOverflow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders the overflow indicator even when every item fits (it receives an empty array).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "onOverflow": {
+            "name": "onOverflow",
+            "required": false,
+            "type": {
+              "name": "(hiddenItems: string[]) => void"
+            },
+            "description": "Called with the hidden items whenever the set of hidden items changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "WimSpacing | undefined"
+            },
+            "description": "Gap between items: a spacing token name (`\"sm\"`, `\"md\"`, …).",
+            "defaultValue": {
+              "value": "\"sm\""
+            },
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the list will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The element that becomes the root (in place of `div`) when `asChild` is set. The items are\nrendered inside it. Ignored without `asChild`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverflowListProps",
+              "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "ForwardedRef<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/OverflowList/OverflowList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Items to lay out in a single row, in reading order.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Renders one item. Return a single element: each top-level element is measured as one item.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: string, index: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: string, index: number) => ReactNode"
+            }
+          }
+        },
+        "renderOverflow": {
+          "name": "renderOverflow",
+          "description": "Renders the overflow indicator from the items that did not fit (for example a \"+N\" button\nthat opens a Popover listing them). Return a single element. Not rendered while every item\nfits, unless `alwaysRenderOverflow` is set. The hidden items are not in the DOM, so the\nindicator is how users — including keyboard and screen reader users — reach them.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(hiddenItems: string[]) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(hiddenItems: string[]) => ReactNode"
+            }
+          }
+        },
+        "collapseFrom": {
+          "name": "collapseFrom",
+          "description": "The side items are collapsed from. `\"end\"` keeps the first items (tags, toolbars);\n`\"start\"` keeps the last ones (a path keeps the current folder); `\"middle\"` keeps the first\nitem and collapses from the second one, with the indicator right after the first item\n(a breadcrumb keeps its root and the current page).",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\" | \"middle\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end",
+              "middle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\" | \"middle\""
+            },
+            "defaultValue": {
+              "summary": "\"end\""
+            }
+          }
+        },
+        "listElement": {
+          "name": "listElement",
+          "description": "Renders the row as a list. `renderItem` and `renderOverflow` must then return `<li>`\nelements. Without it, the row is a `div`, which a list may not contain.",
+          "type": {
+            "required": false,
+            "raw": "\"ul\" | \"ol\"",
+            "name": "enum",
+            "value": [
+              "ul",
+              "ol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ul\" | \"ol\""
+            }
+          }
+        },
+        "minVisibleItems": {
+          "name": "minVisibleItems",
+          "description": "Items that stay visible however narrow the row gets. They may then overflow the row.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "alwaysRenderOverflow": {
+          "name": "alwaysRenderOverflow",
+          "description": "Renders the overflow indicator even when every item fits (it receives an empty array).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOverflow": {
+          "name": "onOverflow",
+          "description": "Called with the hidden items whenever the set of hidden items changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(hiddenItems: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(hiddenItems: string[]) => void"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between items: a spacing token name (`\"sm\"`, `\"md\"`, …).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimSpacing | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"sm\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the list will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element that becomes the root (in place of `div`) when `asChild` is set. The items are\nrendered inside it. Ignored without `asChild`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ForwardedRef<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ForwardedRef<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

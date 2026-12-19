@@ -1,0 +1,194 @@
+{
+  "components": {
+    "components-data-indicators-relativetime": {
+      "id": "components-data-indicators-relativetime",
+      "name": "RelativeTime",
+      "path": "./stories/data-display/RelativeTime/RelativeTime.stories.tsx",
+      "import": "import { RelativeTime } from 'wimui';",
+      "stories": {
+        "components-data-indicators-relativetime--default": {
+          "id": "components-data-indicators-relativetime--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RelativeTime date={minutesAgo(3)} />;",
+          "template": [
+            "const Default = () => <RelativeTime",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": " date={minutesAgo(3)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `...vrtFreeze()`, `minutesAgo` could not be resolved statically."
+        },
+        "components-data-indicators-relativetime--units": {
+          "id": "components-data-indicators-relativetime--units",
+          "name": "Units",
+          "snippet": "const Units = () => (\n  <ul style={{ margin: 0, paddingLeft: \"var(--wim-spacing-lg)\" }}>\n    <li>\n      <RelativeTime date={minutesAgo(0.5)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(3)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 5)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 3)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 14)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 90)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 730)} {...vrtFreeze()} />\n    </li>\n  </ul>\n);",
+          "template": [
+            "const Units = () => (\n  <ul style={{ margin: 0, paddingLeft: \"var(--wim-spacing-lg)\" }}>\n    <li>\n      <RelativeTime date={minutesAgo(0.5)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(3)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 5)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 3)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 14)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 90)} {...vrtFreeze()} />\n    </li>\n    <li>\n      <RelativeTime date={minutesAgo(60 * 24 * 730)} {...vrtFreeze()} />\n    </li>\n  </ul>\n);"
+          ]
+        },
+        "components-data-indicators-relativetime--future-date": {
+          "id": "components-data-indicators-relativetime--future-date",
+          "name": "Future Date",
+          "snippet": "const FutureDate = () => <RelativeTime date={minutesLater(60 * 2)} />;",
+          "template": [
+            "const FutureDate = () => <RelativeTime",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": " date={minutesLater(60 * 2)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `...vrtFreeze()`, `minutesLater` could not be resolved statically."
+        },
+        "components-data-indicators-relativetime--numeric-always": {
+          "id": "components-data-indicators-relativetime--numeric-always",
+          "name": "Numeric: always",
+          "snippet": "const NumericAlways = () => (\n  <RelativeTime date={minutesAgo(60 * 24)} numeric=\"always\" />\n);",
+          "template": [
+            "const NumericAlways = () => (\n  <RelativeTime",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": " date={minutesAgo(60 * 24)}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "numeric",
+              "text": " numeric=\"always\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "numeric"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...vrtFreeze()`, `minutesAgo` could not be resolved statically."
+        },
+        "components-data-indicators-relativetime--short-format": {
+          "id": "components-data-indicators-relativetime--short-format",
+          "name": "Short Format",
+          "snippet": "const ShortFormat = () => (\n  <RelativeTime date={minutesAgo(3)} format=\"short\" numeric=\"always\" />\n);",
+          "template": [
+            "const ShortFormat = () => (\n  <RelativeTime",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": " date={minutesAgo(3)}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "format",
+              "text": " format=\"short\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "numeric",
+              "text": " numeric=\"always\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "format",
+                "numeric"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...vrtFreeze()`, `minutesAgo` could not be resolved statically."
+        },
+        "components-data-indicators-relativetime--locale-override": {
+          "id": "components-data-indicators-relativetime--locale-override",
+          "name": "Locale Override",
+          "snippet": "const LocaleOverride = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-sm)\",\n    }}\n  >\n    <RelativeTime date={minutesAgo(3)} locale=\"en\" {...vrtFreeze()} />\n    <RelativeTime date={minutesAgo(3)} locale=\"ja\" {...vrtFreeze()} />\n    <RelativeTime date={minutesAgo(3)} locale=\"pt-BR\" {...vrtFreeze()} />\n  </div>\n);",
+          "template": [
+            "const LocaleOverride = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-sm)\",\n    }}\n  >\n    <RelativeTime date={minutesAgo(3)} locale=\"en\" {...vrtFreeze()} />\n    <RelativeTime date={minutesAgo(3)} locale=\"ja\" {...vrtFreeze()} />\n    <RelativeTime date={minutesAgo(3)} locale=\"pt-BR\" {...vrtFreeze()} />\n  </div>\n);"
+          ]
+        },
+        "components-data-indicators-relativetime--static-snapshot": {
+          "id": "components-data-indicators-relativetime--static-snapshot",
+          "name": "Static (baseDate)",
+          "snippet": "const StaticSnapshot = () => (\n  <RelativeTime\n    date={new Date(\"2026-07-01T09:00:00Z\")}\n    baseDate={new Date(\"2026-07-07T09:00:00Z\")}\n  />\n);",
+          "template": [
+            "const StaticSnapshot = () => (\n  <RelativeTime",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n    date={new Date(\"2026-07-01T09:00:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "baseDate",
+              "text": "\n    baseDate={new Date(\"2026-07-07T09:00:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "baseDate"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-relativetime--in-sentence": {
+          "id": "components-data-indicators-relativetime--in-sentence",
+          "name": "In Sentence",
+          "snippet": "const InSentence = () => (\n  <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n    Last updated <RelativeTime date={minutesAgo(12)} {...vrtFreeze()} />\n  </p>\n);",
+          "template": [
+            "const InSentence = () => (\n  <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n    Last updated <RelativeTime date={minutesAgo(12)} {...vrtFreeze()} />\n  </p>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,374 @@
+{
+  "components": {
+    "components-typography-icons-title": {
+      "id": "components-typography-icons-title",
+      "path": "./stories/typography/Title/Title.stories.tsx",
+      "name": "Title",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Title",
+        "exportName": "Title",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the heading will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "tag": {
+            "name": "tag",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                }
+              ]
+            },
+            "description": "The semantic HTML tag to use.",
+            "defaultValue": {
+              "value": "\"h1\""
+            },
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                }
+              ]
+            },
+            "description": "The visual size of the title.",
+            "defaultValue": {
+              "value": "\"xl\""
+            },
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "WimColor | undefined"
+            },
+            "description": "Text color.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"center\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Text alignment.",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "decoration": {
+            "name": "decoration",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"underline\" | \"highlight\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"underline\""
+                },
+                {
+                  "value": "\"highlight\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Visual decoration applied to the heading text.",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The heading content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TitleProps",
+              "fileName": "src/components/typography/Title/Title.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TitleProps",
+                "fileName": "src/components/typography/Title/Title.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the heading will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "tag": {
+          "name": "tag",
+          "description": "The semantic HTML tag to use.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\""
+            },
+            "defaultValue": {
+              "summary": "\"h1\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The visual size of the title.",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl",
+              "4xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\""
+            },
+            "defaultValue": {
+              "summary": "\"xl\""
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Text color.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | undefined"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Text alignment.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"center\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"center\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "decoration": {
+          "name": "decoration",
+          "description": "Visual decoration applied to the heading text.",
+          "type": {
+            "required": false,
+            "raw": "\"underline\" | \"highlight\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "underline",
+              "highlight",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"underline\" | \"highlight\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The heading content.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

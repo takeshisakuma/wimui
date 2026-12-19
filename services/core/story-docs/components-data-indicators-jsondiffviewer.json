@@ -1,0 +1,229 @@
+{
+  "components": {
+    "components-data-indicators-jsondiffviewer": {
+      "id": "components-data-indicators-jsondiffviewer",
+      "name": "JsonDiffViewer",
+      "path": "./stories/data-display/JsonDiffViewer/JsonDiffViewer.stories.tsx",
+      "import": "import { JsonDiffViewer } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-data-indicators-jsondiffviewer--default": {
+          "id": "components-data-indicators-jsondiffviewer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <JsonDiffViewer\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <JsonDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-jsondiffviewer--with-actions": {
+          "id": "components-data-indicators-jsondiffviewer--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <JsonDiffViewer\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <JsonDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-jsondiffviewer--unified-view": {
+          "id": "components-data-indicators-jsondiffviewer--unified-view",
+          "name": "Unified View",
+          "snippet": "const UnifiedView = () => (\n  <JsonDiffViewer\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}\n    view=\"unified\"\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const UnifiedView = () => (\n  <JsonDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 30,\n      role: \"member\",\n      preferences: {\n        theme: \"light\",\n        notifications: true,\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={{\n      id: \"user_123\",\n      name: \"Sofia Rossi\",\n      age: 31,\n      role: \"admin\",\n      preferences: {\n        theme: \"dark\",\n        notifications: true,\n        language: \"ja\",\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"unified\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "view",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-jsondiffviewer--null-to-object": {
+          "id": "components-data-indicators-jsondiffviewer--null-to-object",
+          "name": "Null To Object",
+          "snippet": "const NullToObject = () => (\n  <JsonDiffViewer\n    before={null}\n    after={{ status: \"active\", createdAt: \"2026-01-01\" }}\n    onApply={fn()}\n  />\n);",
+          "template": [
+            "const NullToObject = () => (\n  <JsonDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={{ status: \"active\", createdAt: \"2026-01-01\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "onApply"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-jsondiffviewer--array-diff": {
+          "id": "components-data-indicators-jsondiffviewer--array-diff",
+          "name": "Array Diff",
+          "snippet": "const ArrayDiff = () => (\n  <JsonDiffViewer\n    before={{ tags: [\"react\", \"typescript\"], count: 2 }}\n    after={{ tags: [\"react\", \"typescript\", \"vite\"], count: 3 }}\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const ArrayDiff = () => (\n  <JsonDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={{ tags: [\"react\", \"typescript\"], count: 2 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={{ tags: [\"react\", \"typescript\", \"vite\"], count: 3 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

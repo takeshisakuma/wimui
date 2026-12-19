@@ -1,0 +1,161 @@
+{
+  "components": {
+    "components-layout-simplegrid": {
+      "id": "components-layout-simplegrid",
+      "path": "./stories/layout/SimpleGrid/SimpleGrid.stories.tsx",
+      "name": "SimpleGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SimpleGrid",
+        "exportName": "SimpleGrid",
+        "filePath": "src/index.ts",
+        "props": {
+          "cols": {
+            "name": "cols",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<number> | undefined"
+            },
+            "description": "Number of columns (or a responsive object per breakpoint)",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "SimpleGridProps",
+              "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+              }
+            ]
+          },
+          "spacing": {
+            "name": "spacing",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Spacing between cells: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw\nnumber of pixels. Prefer the token so the gap follows the theme.",
+            "defaultValue": {
+              "value": "\"2xl\""
+            },
+            "parent": {
+              "name": "SimpleGridProps",
+              "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+              }
+            ]
+          },
+          "verticalSpacing": {
+            "name": "verticalSpacing",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Vertical spacing between rows (defaults to `spacing`)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SimpleGridProps",
+              "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+              }
+            ]
+          },
+          "minChildWidth": {
+            "name": "minChildWidth",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Minimum width of each child; columns wrap automatically to fit",
+            "defaultValue": null,
+            "parent": {
+              "name": "SimpleGridProps",
+              "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/SimpleGrid/SimpleGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "cols": {
+          "name": "cols",
+          "description": "Number of columns (or a responsive object per breakpoint)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<number> | undefined"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "spacing": {
+          "name": "spacing",
+          "description": "Spacing between cells: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw\nnumber of pixels. Prefer the token so the gap follows the theme.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"2xl\""
+            }
+          }
+        },
+        "verticalSpacing": {
+          "name": "verticalSpacing",
+          "description": "Vertical spacing between rows (defaults to `spacing`)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "minChildWidth": {
+          "name": "minChildWidth",
+          "description": "Minimum width of each child; columns wrap automatically to fit",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

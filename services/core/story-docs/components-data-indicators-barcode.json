@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-data-indicators-barcode": {
+      "id": "components-data-indicators-barcode",
+      "name": "Barcode",
+      "path": "./stories/data-display/Barcode/Barcode.stories.tsx",
+      "import": "import { Barcode, Card, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-data-indicators-barcode--default": {
+          "id": "components-data-indicators-barcode--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Barcode value=\"WIM-4829-KT\" format=\"code128\" />;",
+          "template": [
+            "const Default = () => <Barcode",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"WIM-4829-KT\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "format",
+              "text": " format=\"code128\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "format"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-indicators-barcode--formats": {
+          "id": "components-data-indicators-barcode--formats",
+          "name": "Formats",
+          "snippet": "const Formats = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      <Stack gap=\"2xs\">\n        <Text size=\"xs\" color=\"text-secondary\">\n          {t(\"story.barcode_caption_code128\")}\n        </Text>\n        <Barcode value=\"1Z999AA10123456784\" format=\"code128\" />\n      </Stack>\n      <Stack gap=\"2xs\">\n        <Text size=\"xs\" color=\"text-secondary\">\n          {t(\"story.barcode_caption_ean13\")}\n        </Text>\n        <Barcode value=\"490177701868\" format=\"ean13\" />\n      </Stack>\n    </Stack>\n  );\n};",
+          "template": [
+            "const Formats = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      <Stack gap=\"2xs\">\n        <Text size=\"xs\" color=\"text-secondary\">\n          {t(\"story.barcode_caption_code128\")}\n        </Text>\n        <Barcode",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "format"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"1Z999AA10123456784\" format=\"code128\" />\n      </Stack>\n      <Stack gap=\"2xs\">\n        <Text size=\"xs\" color=\"text-secondary\">\n          {t(\"story.barcode_caption_ean13\")}\n        </Text>\n        <Barcode",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "format"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"490177701868\" format=\"ean13\" />\n      </Stack>\n    </Stack>\n  );\n};"
+          ],
+          "description": "どちらを使うかは**読む側の道具**で決まる。Code 128 は ASCII をそのまま載せられ、\nEAN-13 は 13 桁の商品コード専用（12 桁を渡せばチェックディジットは計算される）。"
+        },
+        "components-data-indicators-barcode--without-printed-value": {
+          "id": "components-data-indicators-barcode--without-printed-value",
+          "name": "Without Printed Value",
+          "snippet": "const WithoutPrintedValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"2xs\">\n      <Text size=\"xs\" color=\"text-secondary\">\n        {t(\"story.barcode_caption_bare\")}\n      </Text>\n      <Barcode value=\"SKU-77120\" showValue={false} height={40} />\n    </Stack>\n  );\n};",
+          "template": [
+            "const WithoutPrintedValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"2xs\">\n      <Text size=\"xs\" color=\"text-secondary\">\n        {t(\"story.barcode_caption_bare\")}\n      </Text>\n      <Barcode",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "showValue",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"SKU-77120\" showValue={false} height={40} />\n    </Stack>\n  );\n};"
+          ],
+          "description": "表の行や棚札のように、数字を別の列で持っている場所では印字を落とす。\n見た目から消えてもアクセシブル名は値を持ったままなので、読み上げは変わらない。"
+        },
+        "components-data-indicators-barcode--unencodable": {
+          "id": "components-data-indicators-barcode--unencodable",
+          "name": "Unencodable",
+          "snippet": "const Unencodable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"2xs\" w=\"20rem\">\n      <Text size=\"xs\" color=\"text-secondary\">\n        {t(\"story.barcode_caption_invalid\")}\n      </Text>\n      <Barcode value=\"4901777018680\" format=\"ean13\" />\n    </Stack>\n  );\n};",
+          "template": [
+            "const Unencodable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"2xs\" w=\"20rem\">\n      <Text size=\"xs\" color=\"text-secondary\">\n        {t(\"story.barcode_caption_invalid\")}\n      </Text>\n      <Barcode",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "format"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"4901777018680\" format=\"ean13\" />\n    </Stack>\n  );\n};"
+          ],
+          "description": "表現できない値は描かない。ここでは EAN-13 の 13 桁目が合っていない\n（`490177701868` の正しいチェックディジットは 6）。近い形で描くと、\n**読めるのに別の商品を指すバーコード**になる。"
+        },
+        "components-data-indicators-barcode--realistic": {
+          "id": "components-data-indicators-barcode--realistic",
+          "name": "Realistic",
+          "snippet": "const Realistic = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"outline\">\n      <Stack gap=\"lg\" w=\"21rem\">\n        <Stack gap=\"3xs\">\n          <Text size=\"xs\" color=\"text-secondary\">\n            {t(\"story.barcode_receipt_service\")}\n          </Text>\n          <Stack direction=\"row\" gap=\"xs\" align=\"baseline\">\n            <Text size=\"xs\" color=\"text-tertiary\">\n              {t(\"story.barcode_receipt_to\")}\n            </Text>\n            <Text size=\"sm\" weight=\"medium\" truncate>\n              {t(\"story.barcode_receipt_recipient\")}\n            </Text>\n          </Stack>\n          <Text size=\"xs\" color=\"text-secondary\" truncate>\n            {t(\"story.barcode_receipt_address\")}\n          </Text>\n        </Stack>\n\n        <Stack gap=\"2xs\">\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.barcode_receipt_tracking\")}\n          </Text>\n          <Barcode value=\"464927180355\" format=\"code128\" height={72} />\n        </Stack>\n\n        <Text size=\"xs\" color=\"text-tertiary\">\n          {t(\"story.barcode_receipt_dropped\")}\n        </Text>\n      </Stack>\n    </Card>\n  );\n};",
+          "template": [
+            "const Realistic = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Card variant=\"outline\">\n      <Stack gap=\"lg\" w=\"21rem\">\n        <Stack gap=\"3xs\">\n          <Text size=\"xs\" color=\"text-secondary\">\n            {t(\"story.barcode_receipt_service\")}\n          </Text>\n          <Stack direction=\"row\" gap=\"xs\" align=\"baseline\">\n            <Text size=\"xs\" color=\"text-tertiary\">\n              {t(\"story.barcode_receipt_to\")}\n            </Text>\n            <Text size=\"sm\" weight=\"medium\" truncate>\n              {t(\"story.barcode_receipt_recipient\")}\n            </Text>\n          </Stack>\n          <Text size=\"xs\" color=\"text-secondary\" truncate>\n            {t(\"story.barcode_receipt_address\")}\n          </Text>\n        </Stack>\n\n        <Stack gap=\"2xs\">\n          <Text size=\"xs\" color=\"text-tertiary\">\n            {t(\"story.barcode_receipt_tracking\")}\n          </Text>\n          <Barcode value=\"464927180355\" format=\"code128\" height={72} />\n        </Stack>\n\n        <Text size=\"xs\" color=\"text-tertiary\">\n          {t(\"story.barcode_receipt_dropped\")}\n        </Text>\n      </Stack>\n    </Card>\n  );\n};"
+          ],
+          "description": "コンビニで受け付けた宅配便の控え。**主役は追跡番号のシンボル 1 つ**で、\n宛先も受付時刻もその周りの小さな文字に落としてある。住所は 1 行に収まらず\n切れる ── 控えは幅が決まっていて、住所は決まっていない。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

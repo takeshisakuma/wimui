@@ -1,0 +1,418 @@
+{
+  "components": {
+    "components-visualization-areachart": {
+      "id": "components-visualization-areachart",
+      "path": "./stories/charts/AreaChart/AreaChart.stories.tsx",
+      "name": "AreaChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AreaChart",
+        "exportName": "AreaChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "ChartDataPoint[]",
+              "element": {
+                "name": "ChartDataPoint"
+              }
+            },
+            "description": "Data to display in the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "keys": {
+            "name": "keys",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keys in the data objects to render as areas (series).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "xAxisKey": {
+            "name": "xAxisKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The key in the data objects used for the X axis labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "stacked": {
+            "name": "stacked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, series are stacked on top of each other.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "yDomain": {
+            "name": "yDomain",
+            "required": false,
+            "type": {
+              "name": "ChartAxisDomain"
+            },
+            "description": "Range of the Y axis. Pass [\"auto\", \"auto\"] when the change matters more\nthan the distance from zero. Bars keep zero by default: their length is\nthe value, so cutting the axis lies about the ratio between them.",
+            "defaultValue": {
+              "value": "[0, \"auto\"]"
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "smooth": {
+            "name": "smooth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, draws smooth (monotone) curves instead of straight lines.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, animates the chart on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AreaChartProps",
+              "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/AreaChart/AreaChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Data to display in the chart.",
+          "type": {
+            "required": true,
+            "raw": "ChartDataPoint[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDataPoint"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartDataPoint[]"
+            }
+          }
+        },
+        "keys": {
+          "name": "keys",
+          "description": "Keys in the data objects to render as areas (series).",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "xAxisKey": {
+          "name": "xAxisKey",
+          "description": "The key in the data objects used for the X axis labels.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "stacked": {
+          "name": "stacked",
+          "description": "If true, series are stacked on top of each other.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "yDomain": {
+          "name": "yDomain",
+          "description": "Range of the Y axis. Pass [\"auto\", \"auto\"] when the change matters more\nthan the distance from zero. Bars keep zero by default: their length is\nthe value, so cutting the axis lies about the ratio between them.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ChartAxisDomain"
+          },
+          "table": {
+            "type": {
+              "summary": "ChartAxisDomain"
+            },
+            "defaultValue": {
+              "summary": "[0, 'auto']"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "smooth": {
+          "name": "smooth",
+          "description": "If true, draws smooth (monotone) curves instead of straight lines.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "If true, animates the chart on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

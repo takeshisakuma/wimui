@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-markdownrenderer": {
+      "id": "components-ai-markdownrenderer",
+      "name": "components-ai-markdownrenderer",
+      "docs": {
+        "components-ai-markdownrenderer--docs": {
+          "id": "components-ai-markdownrenderer--docs",
+          "name": "Docs",
+          "path": "./stories/ai/MarkdownRenderer/MarkdownRenderer.mdx",
+          "title": "Components/AI/MarkdownRenderer",
+          "content": "import { Meta, Canvas, Controls } from '@storybook/blocks';\nimport * as MarkdownRendererStories from './MarkdownRenderer.stories';\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={MarkdownRendererStories} />\n\n# MarkdownRenderer\n\n<p><T k=\"doc.markdownrenderer_intro\" /></p>\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"import\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.markdownrenderer_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>AI Responses</b></td>\n      <td><T k=\"doc.markdownrenderer_choice_ai\" /></td>\n    </tr>\n    <tr>\n      <td><b>Documentation</b></td>\n      <td><T k=\"doc.markdownrenderer_choice_docs\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"anatomy\" />\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.markdownrenderer_best_practice_1\" /></li>\n  <li><T k=\"doc.markdownrenderer_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<p><T k=\"doc.markdownrenderer_scenarios\" /></p>\n\n<Canvas of={MarkdownRendererStories.Default} />\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"props\" />\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"tokens\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.markdownrenderer_a11y\" /></p>\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.markdownrenderer_keyboard\" /></p>\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"i18n\" />\n\n<Docgen componentName=\"MarkdownRenderer\" section=\"test\" />\n",
+          "summary": "# MarkdownRenderer ## ## AI Responses Documentation ## ## ## ##"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "components": {
+    "components-data-indicators-countdown": {
+      "id": "components-data-indicators-countdown",
+      "path": "./stories/data-display/Countdown/Countdown.stories.tsx",
+      "name": "Countdown",
+      "description": "Countdown displays the time remaining until a target moment as a live\nticking clock, either as compact digits (04:12:33) or as labeled unit\nsegments for sale banners and maintenance notices. Unit labels are\nlocalized through Intl.NumberFormat, so no locale data is bundled.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n- Timers: Owns its own 1-second refresh timer (cleared on unmount).\n  Provide baseDate to render a static snapshot, or paused to suspend it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Countdown",
+        "exportName": "Countdown",
+        "filePath": "src/components/data-display/Countdown/Countdown.tsx",
+        "props": {
+          "target": {
+            "name": "target",
+            "required": true,
+            "type": {
+              "name": "CountdownInput"
+            },
+            "description": "The moment the countdown ends, as a Date object, ISO 8601 string,\nor epoch milliseconds.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "baseDate": {
+            "name": "baseDate",
+            "required": false,
+            "type": {
+              "name": "CountdownInput | undefined"
+            },
+            "description": "Reference point used as \"now\". When set, the countdown is frozen at\nthat instant (useful for snapshots and tests).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"digital\" | \"units\"",
+              "value": [
+                {
+                  "value": "\"digital\""
+                },
+                {
+                  "value": "\"units\""
+                }
+              ]
+            },
+            "description": "\"digital\" renders a compact colon-separated clock (04:12:33);\n\"units\" renders one labeled segment per unit (days / hours / min / sec).",
+            "defaultValue": {
+              "value": "\"digital\""
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the numbers and labels.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "BCP 47 locale override for unit labels (e.g. \"en\", \"ja\", \"pt-BR\").",
+            "defaultValue": {
+              "value": "current i18next language"
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "unitDisplay": {
+            "name": "unitDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "Length of the unit labels in the \"units\" variant.",
+            "defaultValue": {
+              "value": "\"short\""
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Pauses the countdown while true. It resumes from the real remaining\ntime (the target moment does not shift).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called once when the remaining time reaches zero (also on mount if the\ntarget is already in the past). Not called when baseDate is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "completedContent": {
+            "name": "completedContent",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown instead of the zeroed digits once the countdown ends.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when the target cannot be parsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CountdownProps",
+              "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Countdown/Countdown.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "target": {
+          "name": "target",
+          "description": "The moment the countdown ends, as a Date object, ISO 8601 string,\nor epoch milliseconds.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "CountdownInput"
+          },
+          "table": {
+            "type": {
+              "summary": "CountdownInput"
+            }
+          }
+        },
+        "baseDate": {
+          "name": "baseDate",
+          "description": "Reference point used as \"now\". When set, the countdown is frozen at\nthat instant (useful for snapshots and tests).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CountdownInput | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CountdownInput | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "\"digital\" renders a compact colon-separated clock (04:12:33);\n\"units\" renders one labeled segment per unit (days / hours / min / sec).",
+          "type": {
+            "required": false,
+            "raw": "\"digital\" | \"units\"",
+            "name": "enum",
+            "value": [
+              "digital",
+              "units"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"digital\" | \"units\""
+            },
+            "defaultValue": {
+              "summary": "\"digital\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the numbers and labels.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "BCP 47 locale override for unit labels (e.g. \"en\", \"ja\", \"pt-BR\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "current i18next language"
+            }
+          }
+        },
+        "unitDisplay": {
+          "name": "unitDisplay",
+          "description": "Length of the unit labels in the \"units\" variant.",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            },
+            "defaultValue": {
+              "summary": "\"short\""
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Pauses the countdown while true. It resumes from the real remaining\ntime (the target moment does not shift).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "Called once when the remaining time reaches zero (also on mount if the\ntarget is already in the past). Not called when baseDate is set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "completedContent": {
+          "name": "completedContent",
+          "description": "Content shown instead of the zeroed digits once the countdown ends.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Content shown when the target cannot be parsed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

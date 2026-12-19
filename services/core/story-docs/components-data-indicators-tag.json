@@ -1,0 +1,295 @@
+{
+  "components": {
+    "components-data-indicators-tag": {
+      "id": "components-data-indicators-tag",
+      "name": "Tag",
+      "path": "./stories/data-display/Tag/Tag.stories.tsx",
+      "import": "import {\n  Button,\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  Icon,\n  Tag,\n} from 'wimui';",
+      "stories": {
+        "components-data-indicators-tag--default": {
+          "id": "components-data-indicators-tag--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Tag intent=\"primary\" variant=\"solid\" size=\"md\">{t(\"docs_stories_display:story.tag_content\")}</Tag>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Tag",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"docs_stories_display:story.tag_content\")}</Tag>;\n};"
+          ]
+        },
+        "components-data-indicators-tag--variants": {
+          "id": "components-data-indicators-tag--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"10px\" }}>\n      <Tag variant=\"solid\">\n        {t(\"docs_stories_display:story.tag_solid\")}\n      </Tag>\n      <Tag variant=\"outline\">\n        {t(\"docs_stories_display:story.tag_outline\")}\n      </Tag>\n      <Tag variant=\"subtle\">\n        {t(\"docs_stories_display:story.tag_subtle\")}\n      </Tag>\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"10px\" }}>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"solid\">\n        {t(\"docs_stories_display:story.tag_solid\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\">\n        {t(\"docs_stories_display:story.tag_outline\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"subtle\">\n        {t(\"docs_stories_display:story.tag_subtle\")}\n      </Tag>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-tag--colors": {
+          "id": "components-data-indicators-tag--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"10px\" }}>\n      <Tag intent=\"primary\">\n        {t(\"docs_stories_display:story.tag_primary\")}\n      </Tag>\n      <Tag intent=\"success\">\n        {t(\"docs_stories_display:story.tag_success\")}\n      </Tag>\n      <Tag intent=\"warning\">\n        {t(\"docs_stories_display:story.tag_warning\")}\n      </Tag>\n      <Tag intent=\"danger\">\n        {t(\"docs_stories_display:story.tag_error\")}\n      </Tag>\n      <Tag intent=\"neutral\">\n        {t(\"docs_stories_display:story.tag_neutral\")}\n      </Tag>\n      <Tag intent=\"info\">\n        {t(\"docs_stories_display:story.tag_info\")}\n      </Tag>\n    </div>\n  );\n};",
+          "template": [
+            "const Colors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"10px\" }}>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"primary\">\n        {t(\"docs_stories_display:story.tag_primary\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"success\">\n        {t(\"docs_stories_display:story.tag_success\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"warning\">\n        {t(\"docs_stories_display:story.tag_warning\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\">\n        {t(\"docs_stories_display:story.tag_error\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"neutral\">\n        {t(\"docs_stories_display:story.tag_neutral\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"info\">\n        {t(\"docs_stories_display:story.tag_info\")}\n      </Tag>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-tag--subtle-intents": {
+          "id": "components-data-indicators-tag--subtle-intents",
+          "name": "Subtle Intents",
+          "snippet": "const SubtleIntents = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const intents = [\n    [\"primary\", \"story.tag_primary\"],\n    [\"success\", \"story.tag_success\"],\n    [\"warning\", \"story.tag_warning\"],\n    [\"danger\", \"story.tag_error\"],\n    [\"neutral\", \"story.tag_neutral\"],\n    [\"info\", \"story.tag_info\"],\n  ] as const;\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"10px\" }}>\n      {intents.map(([intent, key]) => (\n        <Tag {...args} key={intent} intent={intent} variant=\"subtle\">\n          {t(`docs_stories_display:${key}`)}\n        </Tag>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const SubtleIntents = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const intents = [\n    [\"primary\", \"story.tag_primary\"],\n    [\"success\", \"story.tag_success\"],\n    [\"warning\", \"story.tag_warning\"],\n    [\"danger\", \"story.tag_error\"],\n    [\"neutral\", \"story.tag_neutral\"],\n    [\"info\", \"story.tag_info\"],\n  ] as const;\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"10px\" }}>\n      {intents.map(([intent, key]) => (\n        <Tag {...args} key={intent} intent={intent} variant=\"subtle\">\n          {t(`docs_stories_display:${key}`)}\n        </Tag>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-tag--sizes": {
+          "id": "components-data-indicators-tag--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"10px\" }}>\n      <Tag size=\"sm\">\n        {t(\"docs_stories_display:story.tag_small\")}\n      </Tag>\n      <Tag size=\"md\">\n        {t(\"docs_stories_display:story.tag_medium\")}\n      </Tag>\n      <Tag size=\"lg\">\n        {t(\"docs_stories_display:story.tag_large\")}\n      </Tag>\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"10px\" }}>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\">\n        {t(\"docs_stories_display:story.tag_small\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\">\n        {t(\"docs_stories_display:story.tag_medium\")}\n      </Tag>\n      <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\">\n        {t(\"docs_stories_display:story.tag_large\")}\n      </Tag>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-tag--with-icon": {
+          "id": "components-data-indicators-tag--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tag icon={<Icon name=\"CircleIcon\" size=\"sm\" />}>\n      {t(\"docs_stories_display:story.tag_with_icon\")}\n    </Tag>\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " icon={<Icon name=\"CircleIcon\" size=\"sm\" />}>\n      {t(\"docs_stories_display:story.tag_with_icon\")}\n    </Tag>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-tag--deletable": {
+          "id": "components-data-indicators-tag--deletable",
+          "name": "Deletable",
+          "snippet": "const Deletable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  const [lastAction, setLastAction] = useState(\"\");\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <div style={{ display: \"flex\", gap: \"10px\" }}>\n        <Tag onDelete={() => { setOpen(true); setLastAction(\"Solid Tag\"); }}>\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n        <Tag\n          variant=\"outline\"\n          onDelete={() => { setOpen(true); setLastAction(\"Outline Tag\"); }}\n        >\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n        <Tag\n          variant=\"subtle\"\n          onDelete={() => { setOpen(true); setLastAction(\"Subtle Tag\"); }}\n        >\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n      </div>\n\n      {lastAction && (\n        <p style={{ fontSize: \"14px\", color: \"var(--wim-color-text-secondary)\" }}>\n          Last action: {lastAction} delete requested.\n        </p>\n      )}\n\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"docs_stories_display:story.dialog_confirm_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"docs_stories_display:story.dialog_confirm_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <DialogFooter style={{ flexDirection: \"row\", justifyContent: \"flex-end\", gap: \"8px\" }}>\n            <DialogClose asChild>\n              <Button variant=\"outline\">{t(\"docs_stories_display:story.dialog_cancel\")}</Button>\n            </DialogClose>\n            <Button variant=\"solid\" intent=\"danger\" onClick={() => setOpen(false)}>\n              {t(\"docs_stories_display:story.dialog_confirm\")}\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const Deletable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  const [lastAction, setLastAction] = useState(\"\");\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <div style={{ display: \"flex\", gap: \"10px\" }}>\n        <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDelete",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onDelete={() => { setOpen(true); setLastAction(\"Solid Tag\"); }}>\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n        <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onDelete",
+                "children"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          variant=\"outline\"\n          onDelete={() => { setOpen(true); setLastAction(\"Outline Tag\"); }}\n        >\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n        <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onDelete",
+                "children"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          variant=\"subtle\"\n          onDelete={() => { setOpen(true); setLastAction(\"Subtle Tag\"); }}\n        >\n          {t(\"docs_stories_display:story.tag_deletable\")}\n        </Tag>\n      </div>\n\n      {lastAction && (\n        <p style={{ fontSize: \"14px\", color: \"var(--wim-color-text-secondary)\" }}>\n          Last action: {lastAction} delete requested.\n        </p>\n      )}\n\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"docs_stories_display:story.dialog_confirm_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"docs_stories_display:story.dialog_confirm_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <DialogFooter style={{ flexDirection: \"row\", justifyContent: \"flex-end\", gap: \"8px\" }}>\n            <DialogClose asChild>\n              <Button variant=\"outline\">{t(\"docs_stories_display:story.dialog_cancel\")}</Button>\n            </DialogClose>\n            <Button variant=\"solid\" intent=\"danger\" onClick={() => setOpen(false)}>\n              {t(\"docs_stories_display:story.dialog_confirm\")}\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

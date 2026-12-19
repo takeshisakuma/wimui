@@ -1,0 +1,238 @@
+{
+  "components": {
+    "components-visualization-sankeychart": {
+      "id": "components-visualization-sankeychart",
+      "path": "./stories/charts/SankeyChart/SankeyChart.stories.tsx",
+      "name": "SankeyChart",
+      "description": "Shows how a quantity splits and recombines as it moves through stages —\nwhere traffic goes, where a budget ends up, where applicants drop out.\n\n**The width of a band is the amount that flows through it**, which is what\n`NodeGraph` cannot express: its edges show that two things are connected, not\nhow much moves between them.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SankeyChart",
+        "exportName": "SankeyChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "nodes": {
+            "name": "nodes",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Every node in the diagram, in the order their colors are assigned. Names\nare what `links` refers to, so they have to be unique.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "links": {
+            "name": "links",
+            "required": true,
+            "type": {
+              "name": "SankeyLink[]",
+              "element": {
+                "name": "SankeyLink"
+              }
+            },
+            "description": "Flows between nodes, by node name. A link naming a node that is not in\n`nodes` is dropped (and reported in the console during development).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SankeyChartProps",
+              "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/SankeyChart/SankeyChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "nodes": {
+          "name": "nodes",
+          "description": "Every node in the diagram, in the order their colors are assigned. Names\nare what `links` refers to, so they have to be unique.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "links": {
+          "name": "links",
+          "description": "Flows between nodes, by node name. A link naming a node that is not in\n`nodes` is dropped (and reported in the console during development).",
+          "type": {
+            "required": true,
+            "raw": "SankeyLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SankeyLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SankeyLink[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

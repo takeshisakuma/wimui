@@ -1,0 +1,138 @@
+{
+  "components": {
+    "components-application-shell-footer": {
+      "id": "components-application-shell-footer",
+      "path": "./stories/layout/Footer/Footer.stories.tsx",
+      "name": "Footer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Footer",
+        "exportName": "Footer",
+        "filePath": "src/index.ts",
+        "props": {
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Border at the top",
+            "defaultValue": null,
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/components/layout/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/components/layout/Footer/Footer.tsx"
+              }
+            ]
+          },
+          "fluid": {
+            "name": "fluid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Expand content to full width (disable the centered max-width container)",
+            "defaultValue": null,
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/components/layout/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/components/layout/Footer/Footer.tsx"
+              }
+            ]
+          },
+          "background": {
+            "name": "background",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"surface\" | \"surface-variant\" | \"inverse\"",
+              "value": [
+                {
+                  "value": "\"surface\""
+                },
+                {
+                  "value": "\"surface-variant\""
+                },
+                {
+                  "value": "\"inverse\""
+                }
+              ]
+            },
+            "description": "Background color",
+            "defaultValue": {
+              "value": "\"surface\""
+            },
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/components/layout/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/components/layout/Footer/Footer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "bordered": {
+          "name": "bordered",
+          "description": "Border at the top",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "fluid": {
+          "name": "fluid",
+          "description": "Expand content to full width (disable the centered max-width container)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "background": {
+          "name": "background",
+          "description": "Background color",
+          "type": {
+            "required": false,
+            "raw": "\"surface\" | \"surface-variant\" | \"inverse\"",
+            "name": "enum",
+            "value": [
+              "surface",
+              "surface-variant",
+              "inverse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"surface\" | \"surface-variant\" | \"inverse\""
+            },
+            "defaultValue": {
+              "summary": "\"surface\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-buttons-overview--docs": {
+      "id": "components-buttons-overview--docs",
+      "name": "components-buttons-overview--docs",
+      "docs": {
+        "components-buttons-overview--docs": {
+          "id": "components-buttons-overview--docs",
+          "name": "Docs",
+          "path": "./docs/ButtonSelection.mdx",
+          "title": "Components/Buttons/Overview",
+          "content": "import { Command } from \"../stories/Command\";\nimport { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Components/Buttons/Overview\" />\n\n# <T k=\"button.guide_title\" />\n\n<p><T k=\"button.guide_desc\" /></p>\n\n<p><T k=\"button.semantics_desc\" /></p>\n<T k=\"button.semantics_guide_ref\" />\n\n---\n\n## <T k=\"doc.content_guidelines_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"table.header_component\" /></th>\n      <th><T k=\"table.header_overview\" /></th>\n      <th><T k=\"table.header_usage\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Button</strong></td>\n      <td><T k=\"button.standard_desc\" /></td>\n      <td><T k=\"button.standard_usage\" /></td>\n    </tr>\n    <tr>\n      <td><strong>IconButton</strong></td>\n      <td><T k=\"doc.iconButton_desc\" /></td>\n      <td><T k=\"button.icon_usage\" /></td>\n    </tr>\n    <tr>\n      <td><strong>LinkButton</strong></td>\n      <td><T k=\"button.link_desc\" /></td>\n      <td><T k=\"btn.page_transition\" /></td>\n    </tr>\n    <tr>\n      <td><strong>ButtonGroup</strong></td>\n      <td><T k=\"button.group_desc\" /></td>\n      <td><T k=\"button.group_usage\" /></td>\n    </tr>\n    <tr>\n      <td><strong>CopyButton</strong></td>\n      <td><T k=\"button.copy_desc\" /></td>\n      <td><T k=\"button.copy_usage\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.std_summary_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th style={{ width: '30%' }}><T k=\"doc.std_summary_item\" /></th>\n      <th><T k=\"doc.std_summary_desc\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.overview_title\" /></strong></td>\n      <td><T k=\"button.guide_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.choice_matrix_title\" /></strong></td>\n      <td><T k=\"button.priority_weighting\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.anatomy_title\" /></strong></td>\n      <td>Button, IconButton, LinkButton, ButtonGroup, CopyButton</td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.content_guidelines_title\" /></strong></td>\n      <td><T k=\"button.semantics_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.motion_spec_title\" /></strong></td>\n      <td><T k=\"doc.button_motion_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.a11y_spec_title\" /></strong></td>\n      <td><T k=\"doc.button_a11y_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.real_world_scenarios_title\" /></strong></td>\n      <td><T k=\"doc.button_scenario_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.global_standards_title\" /></strong></td>\n      <td><T k=\"doc.global_standards_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.test_title\" /></strong></td>\n      <td><Command>npm run test -- Button</Command></td>\n    </tr>\n  </tbody>\n</table>\n\n",
+          "summary": "# --- ## Button IconButton LinkButton ButtonGroup CopyButton --- ## Button, IconButton, Li..."
+        }
+      }
+    }
+  }
+}

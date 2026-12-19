@@ -1,0 +1,55 @@
+{
+  "components": {
+    "components-navigation-utilities-affix": {
+      "id": "components-navigation-utilities-affix",
+      "name": "Affix",
+      "path": "./stories/navigation/Affix/Affix.stories.tsx",
+      "import": "import { Affix, Button } from 'wimui';",
+      "stories": {
+        "components-navigation-utilities-affix--basic": {
+          "id": "components-navigation-utilities-affix--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div id=\"affix-container-top\" style={{ height: \"400px\", overflow: \"auto\", padding: \"20px\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"var(--wim-radius-md)\" }}>\n      <div style={{ height: \"800px\" }}>\n        <p>{t(\"story.affix_scroll_top\")}</p>\n        <div style={{ marginTop: \"300px\" }}>\n          <p>{t(\"story.affix_scroll_bottom_2\", \"Scroll down here...\")}</p>\n          <Affix\n            offsetTop={20}\n            target={() => document.getElementById(\"affix-container-top\")}\n          >\n            <Button size=\"md\">{t(\"story.affix_top\")}</Button>\n          </Affix>\n        </div>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div id=\"affix-container-top\" style={{ height: \"400px\", overflow: \"auto\", padding: \"20px\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"var(--wim-radius-md)\" }}>\n      <div style={{ height: \"800px\" }}>\n        <p>{t(\"story.affix_scroll_top\")}</p>\n        <div style={{ marginTop: \"300px\" }}>\n          <p>{t(\"story.affix_scroll_bottom_2\", \"Scroll down here...\")}</p>\n          <Affix",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "offsetTop",
+                "target",
+                "children"
+              ],
+              "separator": "\n            ",
+              "text": "",
+              "space": "\n            "
+            },
+            "\n            offsetTop={20}\n            target={() => document.getElementById(\"affix-container-top\")}\n          >\n            <Button size=\"md\">{t(\"story.affix_top\")}</Button>\n          </Affix>\n        </div>\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-affix--offset-bottom": {
+          "id": "components-navigation-utilities-affix--offset-bottom",
+          "name": "Offset Bottom",
+          "snippet": "const OffsetBottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div id=\"affix-container-bottom\" style={{ height: \"400px\", overflow: \"auto\", padding: \"20px\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"var(--wim-radius-md)\" }}>\n      <div style={{ height: \"800px\" }}>\n        <p>{t(\"story.affix_scroll_bottom\")}</p>\n        <div style={{ marginTop: \"400px\" }}>\n          <p>{t(\"story.affix_scroll_bottom_2\", \"Scroll down here...\")}</p>\n          <Affix\n            offsetBottom={20}\n            target={() => document.getElementById(\"affix-container-bottom\")}\n          >\n            <Button size=\"md\">{t(\"story.affix_bottom\")}</Button>\n          </Affix>\n          <p>{t(\"story.affix_more\")}</p>\n        </div>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const OffsetBottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div id=\"affix-container-bottom\" style={{ height: \"400px\", overflow: \"auto\", padding: \"20px\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"var(--wim-radius-md)\" }}>\n      <div style={{ height: \"800px\" }}>\n        <p>{t(\"story.affix_scroll_bottom\")}</p>\n        <div style={{ marginTop: \"400px\" }}>\n          <p>{t(\"story.affix_scroll_bottom_2\", \"Scroll down here...\")}</p>\n          <Affix",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "offsetBottom",
+                "target",
+                "children"
+              ],
+              "separator": "\n            ",
+              "text": "",
+              "space": "\n            "
+            },
+            "\n            offsetBottom={20}\n            target={() => document.getElementById(\"affix-container-bottom\")}\n          >\n            <Button size=\"md\">{t(\"story.affix_bottom\")}</Button>\n          </Affix>\n          <p>{t(\"story.affix_more\")}</p>\n        </div>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

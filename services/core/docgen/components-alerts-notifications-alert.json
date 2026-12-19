@@ -1,0 +1,375 @@
+{
+  "components": {
+    "components-alerts-notifications-alert": {
+      "id": "components-alerts-notifications-alert",
+      "path": "./stories/feedback/Alert/Alert.stories.tsx",
+      "name": "Alert",
+      "description": "Alert for communicating important information to the user.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            },
+            "description": "Title of the alert",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the alert (treated as the description)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "titleTag": {
+            "name": "titleTag",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\" | \"strong\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                },
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"p\""
+                },
+                {
+                  "value": "\"strong\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "HTML tag used for the alert title.\n\nThe default is a `div`: an alert is a notice, not a section of the\ndocument, so its title does not belong in the heading outline. Making it\none also breaks `heading-order` as soon as the alert sits under anything\nother than an `h3`. Pass a heading only when the alert really does head a\nsection of the page.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/feedback/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description text of the alert",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/feedback/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Intent (semantic state) of the alert",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/feedback/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom icon. When omitted, a default icon matching the intent is displayed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/feedback/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the close button is clicked. Providing it shows the close button. When the close button disappears while it has focus, focus moves to the focusable element just before the component. To send it somewhere else, move focus inside this callback.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/feedback/Alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Alert/Alert.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Title of the alert",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content of the alert (treated as the description)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "titleTag": {
+          "name": "titleTag",
+          "description": "HTML tag used for the alert title.\n\nThe default is a `div`: an alert is a notice, not a section of the\ndocument, so its title does not belong in the heading outline. Making it\none also breaks `heading-order` as soon as the alert sits under anything\nother than an `h3`. Pass a heading only when the alert really does head a\nsection of the page.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\" | \"strong\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "div",
+              "p",
+              "strong",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\" | \"strong\" | \"span\""
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description text of the alert",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic state) of the alert",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Custom icon. When omitted, a default icon matching the intent is displayed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called when the close button is clicked. Providing it shows the close button. When the close button disappears while it has focus, focus moves to the focusable element just before the component. To send it somewhere else, move focus inside this callback.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

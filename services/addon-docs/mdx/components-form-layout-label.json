@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-form-layout-label": {
+      "id": "components-form-layout-label",
+      "name": "components-form-layout-label",
+      "docs": {
+        "components-form-layout-label--docs": {
+          "id": "components-form-layout-label--docs",
+          "name": "Docs",
+          "path": "./stories/typography/Label/Label.mdx",
+          "title": "Components/Form Layout/Label",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport { T } from \"../../T\";\nimport * as LabelStories from \"./Label.stories\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={LabelStories} />\n\n<Title />\n\n<p><T k=\"doc.label_long_desc\" /></p>\n\n---\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.label_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.label_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Label</b></td>\n      <td><T k=\"doc.label_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>FieldTemplate</b></td>\n      <td><T k=\"doc.fieldTemplate_choice_use_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Label\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.label_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<ul>\n  <li>\n    <strong><T k=\"doc.scenario_form_title\" />:</strong> <T k=\"doc.label_scenario_1\" />\n  </li>\n  <li>\n    <strong><T k=\"doc.scenario_admin_title\" />:</strong> <T k=\"doc.label_scenario_2\" />\n  </li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.label_best_practice_1\" /></li>\n  <li><T k=\"doc.label_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"Label\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.label_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Label\" section=\"i18n\" />\n\n<Docgen componentName=\"Label\" section=\"test\" />\n\n---\n\n<Docgen componentName=\"Label\" section=\"props\" />\n\n---\n\n## <T k=\"doc.stories\" />\n\n### <T k=\"doc.story_default\" />\n<Canvas of={LabelStories.Default} />\n\n### <T k=\"doc.required\" />\n<Canvas of={LabelStories.Required} />\n\n### <T k=\"doc.optional\" />\n<Canvas of={LabelStories.Optional} />\n\n---\n",
+          "summary": "--- ## ## Label FieldTemplate ## ## : : ## ## --- --- ## ### ### ### ---"
+        }
+      }
+    }
+  }
+}

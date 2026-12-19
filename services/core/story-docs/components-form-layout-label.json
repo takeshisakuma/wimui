@@ -1,0 +1,112 @@
+{
+  "components": {
+    "components-form-layout-label": {
+      "id": "components-form-layout-label",
+      "name": "Label",
+      "path": "./stories/typography/Label/Label.stories.tsx",
+      "import": "import { Input, Label } from 'wimui';",
+      "stories": {
+        "components-form-layout-label--default": {
+          "id": "components-form-layout-label--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Label label=\"Username\">\n    <Input placeholder=\"johndoe\" />\n  </Label>\n);",
+          "template": [
+            "const Default = () => (\n  <Label",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Username\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Input placeholder=\"johndoe\" />",
+              "space": "\n    "
+            },
+            "\n  </Label>\n);"
+          ]
+        },
+        "components-form-layout-label--required": {
+          "id": "components-form-layout-label--required",
+          "name": "Required",
+          "snippet": "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label required label={t(\"story.label_email_address\")}><Input type=\"email\" placeholder=\"email@example.com\" /></Label>;\n};",
+          "template": [
+            "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.label_email_address\")}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<Input type=\"email\" placeholder=\"email@example.com\" />"
+            },
+            "</Label>;\n};"
+          ]
+        },
+        "components-form-layout-label--optional": {
+          "id": "components-form-layout-label--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label showOptional label={t(\"story.label_phone_number\")}><Input type=\"tel\" placeholder=\"000-0000-0000\" /></Label>;\n};",
+          "template": [
+            "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label",
+            {
+              "kind": "attr",
+              "arg": "showOptional",
+              "text": " showOptional",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "showOptional",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.label_phone_number\")}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<Input type=\"tel\" placeholder=\"000-0000-0000\" />"
+            },
+            "</Label>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

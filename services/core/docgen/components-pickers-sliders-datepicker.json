@@ -1,0 +1,715 @@
+{
+  "components": {
+    "components-pickers-sliders-datepicker": {
+      "id": "components-pickers-sliders-datepicker",
+      "path": "./stories/form/DatePicker/DatePicker.stories.tsx",
+      "name": "DatePicker",
+      "description": "Component for selecting a date.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DatePicker",
+        "exportName": "DatePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the field",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "Date | null | undefined"
+            },
+            "description": "Selected date value (`null` = cleared; omit/`undefined` = uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "Date | null | undefined"
+            },
+            "description": "Default date value (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(date: Date | null) => void"
+            },
+            "description": "Callback when date changes (`null` when cleared)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Date format for display (default: 'YYYY-MM-DD')",
+            "defaultValue": {
+              "value": "\"YYYY-MM-DD\""
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "clearable": {
+            "name": "clearable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show clear button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder text",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "minDate": {
+            "name": "minDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Minimum selectable date",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "maxDate": {
+            "name": "maxDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Maximum selectable date",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "disabledDates": {
+            "name": "disabledDates",
+            "required": false,
+            "type": {
+              "name": "Date[]",
+              "element": {
+                "name": "Date"
+              }
+            },
+            "description": "Disabled dates",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "DatePickerLabels"
+            },
+            "description": "Labels for manual translation",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/form/DatePicker/DatePicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the field",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected date value (`null` = cleared; omit/`undefined` = uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Default date value (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when date changes (`null` when cleared)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date | null) => void"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Date format for display (default: 'YYYY-MM-DD')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"YYYY-MM-DD\""
+            }
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "Show clear button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder text",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "minDate": {
+          "name": "minDate",
+          "description": "Minimum selectable date",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "maxDate": {
+          "name": "maxDate",
+          "description": "Maximum selectable date",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "disabledDates": {
+          "name": "disabledDates",
+          "description": "Disabled dates",
+          "type": {
+            "required": false,
+            "raw": "Date[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Date"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Date[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for manual translation",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DatePickerLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "DatePickerLabels"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

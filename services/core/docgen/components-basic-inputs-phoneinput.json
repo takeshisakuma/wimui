@@ -1,0 +1,589 @@
+{
+  "components": {
+    "components-basic-inputs-phoneinput": {
+      "id": "components-basic-inputs-phoneinput",
+      "path": "./stories/form/PhoneInput/PhoneInput.stories.tsx",
+      "name": "PhoneInput",
+      "description": "Component combining a country dial-code selector with a phone number input.\nUses a custom dropdown for a polished design.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhoneInput",
+        "exportName": "PhoneInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Phone number value (the number part, excluding the country dial code).",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the phone number changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "countryCode": {
+            "name": "countryCode",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Selected country code (e.g. \"JP\", \"US\").",
+            "defaultValue": {
+              "value": "\"US\""
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "onCountryChange": {
+            "name": "onCountryChange",
+            "required": false,
+            "type": {
+              "name": "(countryCode: string) => void"
+            },
+            "description": "Callback when the country code changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder for the phone number input.",
+            "defaultValue": {
+              "value": "\"000-0000-0000\""
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field.",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the phone number input when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the phone number input when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the phone number input. Announced together with the error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneInputProps",
+              "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/PhoneInput/PhoneInput.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Phone number value (the number part, excluding the country dial code).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the phone number changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "countryCode": {
+          "name": "countryCode",
+          "description": "Selected country code (e.g. \"JP\", \"US\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"US\""
+            }
+          }
+        },
+        "onCountryChange": {
+          "name": "onCountryChange",
+          "description": "Callback when the country code changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(countryCode: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(countryCode: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder for the phone number input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"000-0000-0000\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the field is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the phone number input when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the phone number input when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the phone number input. Announced together with the error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

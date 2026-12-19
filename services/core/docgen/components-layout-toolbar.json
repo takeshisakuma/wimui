@@ -1,0 +1,246 @@
+{
+  "components": {
+    "components-layout-toolbar": {
+      "id": "components-layout-toolbar",
+      "path": "./stories/layout/Toolbar/Toolbar.stories.tsx",
+      "name": "Toolbar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toolbar",
+        "exportName": "Toolbar",
+        "filePath": "src/components/layout/Toolbar/Toolbar.tsx",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Visual density for padding and gap.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Layout axis of the toolbar.",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "overflow": {
+            "name": "overflow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"wrap\" | \"collapse\"",
+              "value": [
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"collapse\""
+                }
+              ]
+            },
+            "description": "How the controls that do not fit on one line are handled. `\"wrap\"` wraps them onto the next\nline; `\"collapse\"` keeps one line and moves the trailing children that do not fit behind a\n\"…\" button, which opens them in a panel next to it. Each direct child (a whole\n`Toolbar.Group`) is collapsed as one unit. Horizontal toolbars only, and not with `asChild`.\n\nA control remounts when it moves into the panel, so keep its state controlled.",
+            "defaultValue": {
+              "value": "\"wrap\""
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "moreLabel": {
+            "name": "moreLabel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Accessible name of the \"…\" button with `overflow=\"collapse\"`, from the number of hidden\nchildren. Defaults to the built-in \"Show hidden tools (n)\" (en / ja / pt).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Toolbar/Toolbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Visual density for padding and gap.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Layout axis of the toolbar.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "overflow": {
+          "name": "overflow",
+          "description": "How the controls that do not fit on one line are handled. `\"wrap\"` wraps them onto the next\nline; `\"collapse\"` keeps one line and moves the trailing children that do not fit behind a\n\"…\" button, which opens them in a panel next to it. Each direct child (a whole\n`Toolbar.Group`) is collapsed as one unit. Horizontal toolbars only, and not with `asChild`.\n\nA control remounts when it moves into the panel, so keep its state controlled.",
+          "type": {
+            "required": false,
+            "raw": "\"wrap\" | \"collapse\"",
+            "name": "enum",
+            "value": [
+              "wrap",
+              "collapse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"wrap\" | \"collapse\""
+            },
+            "defaultValue": {
+              "summary": "\"wrap\""
+            }
+          }
+        },
+        "moreLabel": {
+          "name": "moreLabel",
+          "description": "Accessible name of the \"…\" button with `overflow=\"collapse\"`, from the number of hidden\nchildren. Defaults to the built-in \"Show hidden tools (n)\" (en / ja / pt).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "components": {
+    "components-form-layout-legend": {
+      "id": "components-form-layout-legend",
+      "path": "./stories/typography/Legend/Legend.stories.tsx",
+      "name": "Legend",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Legend",
+        "exportName": "Legend",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The group name. Optional — a Legend can also be written with children only\n(`<Legend>Group title</Legend>`), which is what you want when the group name\nis a heading: `<legend>` may contain heading content directly, while the\n`label` slot wraps its value in a `<span>` (phrasing content, so a heading\ninside it is invalid).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the group is mandatory. If true, displays a required badge.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "requiredLabel": {
+            "name": "requiredLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom text or element for the required badge.\nDefaults to the localized `form.required` string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "showOptional": {
+            "name": "showOptional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display an optional badge when `required` is false.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "optionalLabel": {
+            "name": "optionalLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom text or element for the optional badge.\nDefaults to the localized `form.optional` string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the Legend will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LegendProps",
+              "fileName": "src/components/typography/Legend/Legend.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegendProps",
+                "fileName": "src/components/typography/Legend/Legend.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The group name. Optional — a Legend can also be written with children only\n(`<Legend>Group title</Legend>`), which is what you want when the group name\nis a heading: `<legend>` may contain heading content directly, while the\n`label` slot wraps its value in a `<span>` (phrasing content, so a heading\ninside it is invalid).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the group is mandatory. If true, displays a required badge.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "requiredLabel": {
+          "name": "requiredLabel",
+          "description": "Custom text or element for the required badge.\nDefaults to the localized `form.required` string.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "showOptional": {
+          "name": "showOptional",
+          "description": "Whether to display an optional badge when `required` is false.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "optionalLabel": {
+          "name": "optionalLabel",
+          "description": "Custom text or element for the optional badge.\nDefaults to the localized `form.optional` string.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the Legend will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

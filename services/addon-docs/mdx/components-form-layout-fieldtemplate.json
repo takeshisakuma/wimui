@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-form-layout-fieldtemplate": {
+      "id": "components-form-layout-fieldtemplate",
+      "name": "components-form-layout-fieldtemplate",
+      "docs": {
+        "components-form-layout-fieldtemplate--docs": {
+          "id": "components-form-layout-fieldtemplate--docs",
+          "name": "Docs",
+          "path": "./stories/form/FieldTemplate/FieldTemplate.mdx",
+          "title": "Components/Form Layout/FieldTemplate",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport { T } from \"../../T\";\nimport * as FieldTemplateStories from \"./FieldTemplate.stories\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={FieldTemplateStories} />\n\n<Title />\n\n<p><T k=\"doc.fieldTemplate_long_desc\" /></p>\n\n---\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.fieldTemplate_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.fieldTemplate_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>FieldTemplate</b></td>\n      <td><T k=\"doc.fieldTemplate_choice_use_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>InputBase</b></td>\n      <td><T k=\"doc.fieldTemplate_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"FieldTemplate\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.fieldTemplate_a11y_desc\" /></p>\n\n<Docgen componentName=\"FieldTemplate\" section=\"tokens\" />\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<ul>\n  <li>\n    <strong><T k=\"doc.scenario_form_title\" />:</strong> <T k=\"doc.fieldTemplate_scenario_1\" />\n  </li>\n  <li>\n    <strong><T k=\"doc.scenario_settings_title\" />:</strong> <T k=\"doc.fieldTemplate_scenario_2\" />\n  </li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.fieldTemplate_best_practice_1\" /></li>\n  <li><T k=\"doc.fieldTemplate_best_practice_2\" /></li>\n</ul>\n\n---\n\n## <T k=\"doc.usage\" />\n<p><T k=\"doc.fieldTemplate_usage_desc\" /></p>\n\n<Canvas of={FieldTemplateStories.Default} />\n\n<Docgen componentName=\"FieldTemplate\" section=\"props\" />\n\n## <T k=\"doc.polymorphism_title\" />\n\n<p><T k=\"doc.polymorphism_desc\" /></p>\n\n> [!NOTE]\n> <T k=\"doc.polymorphism_note\" />\n\n```tsx\n<FieldTemplate asChild label=\"My Field\">\n  <section className=\"custom-field-section\">\n    <input type=\"text\" />\n  </section>\n</FieldTemplate>\n```\n\n---\n\n## <T k=\"doc.stories\" />\n\n### <T k=\"doc.story_default\" />\n<Canvas of={FieldTemplateStories.Default} />\n\n### <T k=\"doc.story_horizontal\" />\n<Canvas of={FieldTemplateStories.Horizontal} />\n\n### <T k=\"doc.story_error\" />\n<Canvas of={FieldTemplateStories.WithError} />\n\n### <T k=\"doc.story_no_label\" />\n<Canvas of={FieldTemplateStories.NoLabel} />\n\n---\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.fieldTemplate_keyboard_desc\" /></p>\n\n<Docgen componentName=\"FieldTemplate\" section=\"i18n\" />\n\n<Docgen componentName=\"FieldTemplate\" section=\"test\" />\n",
+          "summary": "--- ## ## FieldTemplate InputBase ## ## : : ## --- ## ## > [!NOTE] > ```tsx ``` --- ## ###..."
+        }
+      }
+    }
+  }
+}

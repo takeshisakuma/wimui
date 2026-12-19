@@ -1,0 +1,139 @@
+{
+  "components": {
+    "components-alerts-notifications-autosave": {
+      "id": "components-alerts-notifications-autosave",
+      "path": "./stories/feedback/Autosave/Autosave.stories.tsx",
+      "name": "Autosave",
+      "description": "Indicator that shows the autosave status.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Autosave",
+        "exportName": "Autosave",
+        "filePath": "src/components/feedback/Autosave/Autosave.tsx",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"saving\" | \"saved\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"saving\""
+                },
+                {
+                  "value": "\"saved\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Save status",
+            "defaultValue": null,
+            "parent": {
+              "name": "AutosaveProps",
+              "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+              }
+            ]
+          },
+          "savedAt": {
+            "name": "savedAt",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Time of the last save",
+            "defaultValue": null,
+            "parent": {
+              "name": "AutosaveProps",
+              "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+              }
+            ]
+          },
+          "errorMessage": {
+            "name": "errorMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message (a default message is used when omitted)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AutosaveProps",
+              "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Autosave/Autosave.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "Save status",
+          "type": {
+            "required": true,
+            "raw": "\"idle\" | \"saving\" | \"saved\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "saving",
+              "saved",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"saving\" | \"saved\" | \"error\""
+            }
+          }
+        },
+        "savedAt": {
+          "name": "savedAt",
+          "description": "Time of the last save",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "description": "Error message (a default message is used when omitted)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

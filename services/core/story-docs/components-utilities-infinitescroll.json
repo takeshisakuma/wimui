@@ -1,0 +1,35 @@
+{
+  "components": {
+    "components-utilities-infinitescroll": {
+      "id": "components-utilities-infinitescroll",
+      "name": "InfiniteScroll",
+      "path": "./stories/data-display/InfiniteScroll/InfiniteScroll.stories.tsx",
+      "import": "import { Card, InfiniteScroll, Stack } from 'wimui';",
+      "stories": {
+        "components-utilities-infinitescroll--default": {
+          "id": "components-utilities-infinitescroll--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [items, setItems] = useState(\n    Array.from({ length: 20 }, (_, i) => t(\"story.infscroll_episode\", { index: i + 1 })),\n  );\n  const [loading, setLoading] = useState(false);\n  const [hasMore, setHasMore] = useState(true);\n\n  const loadMore = () => {\n    if (loading || !hasMore) return;\n    setLoading(true);\n    setTimeout(() => {\n      const newItems = Array.from(\n        { length: 10 },\n        (_, i) => t(\"story.infscroll_episode\", { index: items.length + i + 1 }),\n      );\n      setItems((prev) => [...prev, ...newItems]);\n      setLoading(false);\n      if (items.length > 50) {\n        setHasMore(false);\n      }\n    }, 1000);\n  };\n\n  return (\n    <div tabIndex={0} style={{ height: \"400px\", overflowY: \"auto\", padding: \"20px\" }}>\n      <InfiniteScroll\n        loading={loading}\n        hasMore={hasMore}\n        onLoadMore={loadMore}\n      >\n        <Stack gap=\"md\">\n          {items.map((item) => (\n            <Card key={item} padding=\"md\">\n              {item}\n            </Card>\n          ))}\n        </Stack>\n      </InfiniteScroll>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [items, setItems] = useState(\n    Array.from({ length: 20 }, (_, i) => t(\"story.infscroll_episode\", { index: i + 1 })),\n  );\n  const [loading, setLoading] = useState(false);\n  const [hasMore, setHasMore] = useState(true);\n\n  const loadMore = () => {\n    if (loading || !hasMore) return;\n    setLoading(true);\n    setTimeout(() => {\n      const newItems = Array.from(\n        { length: 10 },\n        (_, i) => t(\"story.infscroll_episode\", { index: items.length + i + 1 }),\n      );\n      setItems((prev) => [...prev, ...newItems]);\n      setLoading(false);\n      if (items.length > 50) {\n        setHasMore(false);\n      }\n    }, 1000);\n  };\n\n  return (\n    <div tabIndex={0} style={{ height: \"400px\", overflowY: \"auto\", padding: \"20px\" }}>\n      <InfiniteScroll",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "hasMore",
+                "onLoadMore",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        loading={loading}\n        hasMore={hasMore}\n        onLoadMore={loadMore}\n      >\n        <Stack gap=\"md\">\n          {items.map((item) => (\n            <Card key={item} padding=\"md\">\n              {item}\n            </Card>\n          ))}\n        </Stack>\n      </InfiniteScroll>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

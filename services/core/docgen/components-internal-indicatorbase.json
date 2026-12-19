@@ -1,0 +1,550 @@
+{
+  "components": {
+    "components-internal-indicatorbase": {
+      "id": "components-internal-indicatorbase",
+      "path": "./stories/internal/IndicatorBase/IndicatorBase.stories.tsx",
+      "name": "IndicatorBase",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "IndicatorBase",
+        "exportName": "IndicatorBase",
+        "filePath": "src/components/_internal/IndicatorBase.tsx",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the indicator will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to be rendered inside the indicator.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              },
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string | (ReactElement<unknown, string | JSXElementConstructor<any>> & string) | (Iterable<ReactNode> & string) | (ReactPortal & string) | (Promise<...> & string) | undefined"
+            },
+            "description": "Content to be rendered inside the indicator (alternative to children).",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional icon to display before the children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Semantic intent for color coding.",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"subtle\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"subtle\""
+                }
+              ]
+            },
+            "description": "Visual variant (solid, outline, subtle).",
+            "defaultValue": {
+              "value": "\"solid\""
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                },
+                {
+                  "value": "\"5xl\""
+                }
+              ]
+            },
+            "description": "Size of the indicator.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ [key: string]: string; }"
+            },
+            "description": "Mapping of class names from a CSS module to apply theme-specific styling.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the indicator is interactive (shows hover/active states).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"span\"",
+              "value": [
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "The element type to render.",
+            "defaultValue": {
+              "value": "\"span\""
+            },
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseProps",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLSpanElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IndicatorBaseComponent",
+              "fileName": "src/components/_internal/IndicatorBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/IndicatorBase.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the indicator will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to be rendered inside the indicator.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Content to be rendered inside the indicator (alternative to children).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | (ReactElement<unknown, string | JSXElementConstructor<any>> & string) | (Iterable<ReactNode> & string) | (ReactPortal & string) | (Promise<...> & string) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | (ReactElement<unknown, string | JSXElementConstructor<any>> & string) | (Iterable<ReactNode> & string) | (ReactPortal & string) | (Promise<...> & string) | undefined"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional icon to display before the children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent for color coding.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual variant (solid, outline, subtle).",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"subtle\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "subtle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"subtle\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the indicator.",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl",
+              "4xl",
+              "5xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Mapping of class names from a CSS module to apply theme-specific styling.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ [key: string]: string; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ [key: string]: string; }"
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Whether the indicator is interactive (shows hover/active states).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The element type to render.",
+          "type": {
+            "required": false,
+            "raw": "\"span\"",
+            "name": "enum",
+            "value": [
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"span\""
+            },
+            "defaultValue": {
+              "summary": "\"span\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLSpanElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLSpanElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

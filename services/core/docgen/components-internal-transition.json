@@ -1,0 +1,610 @@
+{
+  "components": {
+    "components-internal-transition": {
+      "id": "components-internal-transition",
+      "path": "./stories/layout/Transition/Transition.stories.tsx",
+      "name": "Transition",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Transition",
+        "exportName": "Transition",
+        "filePath": "src/index.ts",
+        "props": {
+          "show": {
+            "name": "show",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the content is shown (drives the enter/leave transitions)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to transition",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "preset": {
+            "name": "preset",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"fade\""
+                },
+                {
+                  "value": "\"scale\""
+                },
+                {
+                  "value": "\"slide-right\""
+                },
+                {
+                  "value": "\"slide-left\""
+                },
+                {
+                  "value": "\"slide-top\""
+                },
+                {
+                  "value": "\"slide-bottom\""
+                }
+              ]
+            },
+            "description": "Preset transition (fade, scale, slide-*) — 入りと出の両方に効く",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "enterPreset": {
+            "name": "enterPreset",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"fade\""
+                },
+                {
+                  "value": "\"scale\""
+                },
+                {
+                  "value": "\"slide-right\""
+                },
+                {
+                  "value": "\"slide-left\""
+                },
+                {
+                  "value": "\"slide-top\""
+                },
+                {
+                  "value": "\"slide-bottom\""
+                }
+              ]
+            },
+            "description": "入りだけ別扱いにしたいときのプリセット。`\"none\"` で入りのアニメーションを止める。\n省略時は `preset` に従う。\n\n`Drawer` の `slideIn` / `slideOut` のように片方だけ切りたい API があるのに、\n`preset` は両相を一括で決めるため表現できなかった（T58）。",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "leavePreset": {
+            "name": "leavePreset",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"fade\""
+                },
+                {
+                  "value": "\"scale\""
+                },
+                {
+                  "value": "\"slide-right\""
+                },
+                {
+                  "value": "\"slide-left\""
+                },
+                {
+                  "value": "\"slide-top\""
+                },
+                {
+                  "value": "\"slide-bottom\""
+                }
+              ]
+            },
+            "description": "出だけ別扱いにしたいときのプリセット。`\"none\"` で出のアニメーションを止める。",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "enter": {
+            "name": "enter",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied during the enter transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "enterFrom": {
+            "name": "enterFrom",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied at the start of the enter transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "enterTo": {
+            "name": "enterTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied at the end of the enter transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "leave": {
+            "name": "leave",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied during the leave transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "leaveFrom": {
+            "name": "leaveFrom",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied at the start of the leave transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "leaveTo": {
+            "name": "leaveTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Class applied at the end of the leave transition",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "unmount": {
+            "name": "unmount",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to unmount the content when hidden",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "appear": {
+            "name": "appear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to run the enter transition on initial mount",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransitionProps",
+              "fileName": "src/components/layout/Transition/Transition.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransitionProps",
+                "fileName": "src/components/layout/Transition/Transition.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "show": {
+          "name": "show",
+          "description": "Whether the content is shown (drives the enter/leave transitions)",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to transition",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "preset": {
+          "name": "preset",
+          "description": "Preset transition (fade, scale, slide-*) — 入りと出の両方に効く",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "fade",
+              "scale",
+              "slide-right",
+              "slide-left",
+              "slide-top",
+              "slide-bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\""
+            }
+          }
+        },
+        "enterPreset": {
+          "name": "enterPreset",
+          "description": "入りだけ別扱いにしたいときのプリセット。`\"none\"` で入りのアニメーションを止める。\n省略時は `preset` に従う。\n\n`Drawer` の `slideIn` / `slideOut` のように片方だけ切りたい API があるのに、\n`preset` は両相を一括で決めるため表現できなかった（T58）。",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "fade",
+              "scale",
+              "slide-right",
+              "slide-left",
+              "slide-top",
+              "slide-bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\""
+            }
+          }
+        },
+        "leavePreset": {
+          "name": "leavePreset",
+          "description": "出だけ別扱いにしたいときのプリセット。`\"none\"` で出のアニメーションを止める。",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "fade",
+              "scale",
+              "slide-right",
+              "slide-left",
+              "slide-top",
+              "slide-bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"fade\" | \"scale\" | \"slide-right\" | \"slide-left\" | \"slide-top\" | \"slide-bottom\""
+            }
+          }
+        },
+        "enter": {
+          "name": "enter",
+          "description": "Class applied during the enter transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "enterFrom": {
+          "name": "enterFrom",
+          "description": "Class applied at the start of the enter transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "enterTo": {
+          "name": "enterTo",
+          "description": "Class applied at the end of the enter transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "leave": {
+          "name": "leave",
+          "description": "Class applied during the leave transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "leaveFrom": {
+          "name": "leaveFrom",
+          "description": "Class applied at the start of the leave transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "leaveTo": {
+          "name": "leaveTo",
+          "description": "Class applied at the end of the leave transition",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "unmount": {
+          "name": "unmount",
+          "description": "Whether to unmount the content when hidden",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "appear": {
+          "name": "appear",
+          "description": "Whether to run the enter transition on initial mount",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

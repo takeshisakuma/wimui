@@ -1,0 +1,368 @@
+{
+  "components": {
+    "components-buttons-copybutton": {
+      "id": "components-buttons-copybutton",
+      "path": "./stories/form/CopyButton/CopyButton.stories.tsx",
+      "name": "CopyButton",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CopyButton",
+        "exportName": "CopyButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text copied to the clipboard",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the button",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the button",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the button. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "copyLabel": {
+            "name": "copyLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tooltip label before copying",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "copiedLabel": {
+            "name": "copiedLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tooltip label after copying",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Trigger content when `asChild` is true",
+            "defaultValue": null,
+            "parent": {
+              "name": "CopyButtonProps",
+              "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CopyButton/CopyButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Text copied to the clipboard",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the button",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the button",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the button. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "Tooltip label before copying",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "copiedLabel": {
+          "name": "copiedLabel",
+          "description": "Tooltip label after copying",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Trigger content when `asChild` is true",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

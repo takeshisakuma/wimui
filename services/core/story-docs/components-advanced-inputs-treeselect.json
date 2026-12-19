@@ -1,0 +1,165 @@
+{
+  "components": {
+    "components-advanced-inputs-treeselect": {
+      "id": "components-advanced-inputs-treeselect",
+      "name": "TreeSelect",
+      "path": "./stories/form/TreeSelect/TreeSelect.stories.tsx",
+      "import": "import { Icon, TreeSelect } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-treeselect--default": {
+          "id": "components-advanced-inputs-treeselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-treeselect--cascade-multiple": {
+          "id": "components-advanced-inputs-treeselect--cascade-multiple",
+          "name": "Cascade Multiple",
+          "snippet": "const CascadeMultiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      multiple\n      checkStrategy=\"cascade\"\n      defaultExpandedKeys={[\"design\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const CascadeMultiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "multiple",
+                "checkStrategy",
+                "defaultExpandedKeys",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      multiple\n      checkStrategy=\"cascade\"\n      defaultExpandedKeys={[\"design\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ],
+          "description": "cascade（デフォルト）: 親チェックで子全選択、子の一部で親が indeterminate。\n「Design」を選ぶと Colors・Typography・Primary・Secondary が全て選択される。"
+        },
+        "components-advanced-inputs-treeselect--exclusive-multiple": {
+          "id": "components-advanced-inputs-treeselect--exclusive-multiple",
+          "name": "Exclusive Multiple",
+          "snippet": "const ExclusiveMultiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      multiple\n      checkStrategy=\"exclusive\"\n      defaultExpandedKeys={[\"design\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const ExclusiveMultiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "multiple",
+                "checkStrategy",
+                "defaultExpandedKeys",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      multiple\n      checkStrategy=\"exclusive\"\n      defaultExpandedKeys={[\"design\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ],
+          "description": "exclusive: 親子排他。親を選ぶと子が解除され、子を選ぶと親が解除される。\n集計粒度の選択（「年」と「月」の同時選択を防ぐ）などに適する。"
+        },
+        "components-advanced-inputs-treeselect--searchable": {
+          "id": "components-advanced-inputs-treeselect--searchable",
+          "name": "Searchable",
+          "snippet": "const Searchable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      searchable\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Searchable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "searchable",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      searchable\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-treeselect--default-expanded": {
+          "id": "components-advanced-inputs-treeselect--default-expanded",
+          "name": "Default Expanded",
+          "snippet": "const DefaultExpanded = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      defaultExpandedKeys={[\"design\", \"colors\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const DefaultExpanded = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "defaultExpandedKeys",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      defaultExpandedKeys={[\"design\", \"colors\"]}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-treeselect--disabled": {
+          "id": "components-advanced-inputs-treeselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      disabled\n      value=\"colors\"\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "disabled",
+                "value",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      disabled\n      value=\"colors\"\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-treeselect--open": {
+          "id": "components-advanced-inputs-treeselect--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect\n      treeData={treeData}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const treeData = translateTreeData(defaultTreeData, t);\n  return (\n    <TreeSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "treeData",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      treeData={treeData}\n      placeholder={t(\"story.treeselect_placeholder\")}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

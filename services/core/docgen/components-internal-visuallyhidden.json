@@ -1,0 +1,57 @@
+{
+  "components": {
+    "components-internal-visuallyhidden": {
+      "id": "components-internal-visuallyhidden",
+      "path": "./stories/layout/VisuallyHidden/VisuallyHidden.stories.tsx",
+      "name": "VisuallyHidden",
+      "description": "Accessibility component that hides content visually while keeping it available\nto assistive technologies such as screen readers.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VisuallyHidden",
+        "exportName": "VisuallyHidden",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content that is visually hidden but still read out by screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/VisuallyHidden/VisuallyHidden.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content that is visually hidden but still read out by screen readers.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

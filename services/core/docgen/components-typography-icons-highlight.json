@@ -1,0 +1,226 @@
+{
+  "components": {
+    "components-typography-icons-highlight": {
+      "id": "components-typography-icons-highlight",
+      "path": "./stories/typography/Highlight/Highlight.stories.tsx",
+      "name": "Highlight",
+      "description": "Highlight component that emphasizes specific parts of a text.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Highlight",
+        "exportName": "Highlight",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The full text to highlight substrings in.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          },
+          "highlight": {
+            "name": "highlight",
+            "required": true,
+            "type": {
+              "name": "string | string[]"
+            },
+            "description": "Substring(s) to highlight.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          },
+          "highlightClassName": {
+            "name": "highlightClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name for the highlighted `<mark>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          },
+          "highlightStyles": {
+            "name": "highlightStyles",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Custom styles for the highlighted `<mark>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The HTML tag or component to use for the container. Default is \"span\".",
+            "defaultValue": {
+              "value": "\"span\""
+            },
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HighlightProps",
+              "fileName": "src/components/typography/Highlight/Highlight.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HighlightProps",
+                "fileName": "src/components/typography/Highlight/Highlight.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The full text to highlight substrings in.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "highlight": {
+          "name": "highlight",
+          "description": "Substring(s) to highlight.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[]"
+            }
+          }
+        },
+        "highlightClassName": {
+          "name": "highlightClassName",
+          "description": "Custom class name for the highlighted `<mark>` element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "highlightStyles": {
+          "name": "highlightStyles",
+          "description": "Custom styles for the highlighted `<mark>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The HTML tag or component to use for the container. Default is \"span\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"span\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

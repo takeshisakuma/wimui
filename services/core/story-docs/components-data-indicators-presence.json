@@ -1,0 +1,192 @@
+{
+  "components": {
+    "components-data-indicators-presence": {
+      "id": "components-data-indicators-presence",
+      "name": "Presence",
+      "path": "./stories/data-display/Presence/Presence.stories.tsx",
+      "import": "import { Avatar, Presence, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-data-indicators-presence--default": {
+          "id": "components-data-indicators-presence--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Presence status=\"online\" showLabel />;",
+          "template": [
+            "const Default = () => <Presence",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"online\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": " showLabel",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-indicators-presence--on-avatar": {
+          "id": "components-data-indicators-presence--on-avatar",
+          "name": "On Avatar",
+          "snippet": "const OnAvatar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Presence status=\"online\">\n      <Avatar initials=\"AF\" alt={t(\"story.presence_name_1\")} />\n    </Presence>\n  );\n};",
+          "template": [
+            "const OnAvatar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Presence",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"online\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Avatar initials=\"AF\" alt={t(\"story.presence_name_1\")} />\n    </Presence>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-presence--statuses": {
+          "id": "components-data-indicators-presence--statuses",
+          "name": "Statuses",
+          "snippet": "const Statuses = () => <Stack direction=\"row\" gap=\"lg\" align=\"center\">\n  <Presence status=\"online\" showLabel />\n  <Presence status=\"away\" showLabel />\n  <Presence status=\"busy\" showLabel />\n  <Presence status=\"offline\" showLabel />\n</Stack>;",
+          "template": [
+            "const Statuses = () => <Stack direction=\"row\" gap=\"lg\" align=\"center\">\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"online\" showLabel />\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"away\" showLabel />\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"busy\" showLabel />\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"offline\" showLabel />\n</Stack>;"
+          ]
+        },
+        "components-data-indicators-presence--sizes": {
+          "id": "components-data-indicators-presence--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <Stack direction=\"row\" gap=\"lg\" align=\"center\">\n  <Presence status=\"online\" size=\"sm\">\n    <Avatar initials=\"AF\" size=\"sm\" intent=\"neutral\" />\n  </Presence>\n  <Presence status=\"online\" size=\"md\">\n    <Avatar initials=\"TB\" size=\"md\" intent=\"neutral\" />\n  </Presence>\n  <Presence status=\"online\" size=\"lg\">\n    <Avatar initials=\"NO\" size=\"lg\" intent=\"neutral\" />\n  </Presence>\n</Stack>;",
+          "template": [
+            "const Sizes = () => <Stack direction=\"row\" gap=\"lg\" align=\"center\">\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"online\" size=\"sm\">\n    <Avatar initials=\"AF\" size=\"sm\" intent=\"neutral\" />\n  </Presence>\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"online\" size=\"md\">\n    <Avatar initials=\"TB\" size=\"md\" intent=\"neutral\" />\n  </Presence>\n  <Presence",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " status=\"online\" size=\"lg\">\n    <Avatar initials=\"NO\" size=\"lg\" intent=\"neutral\" />\n  </Presence>\n</Stack>;"
+          ]
+        },
+        "components-data-indicators-presence--shapes": {
+          "id": "components-data-indicators-presence--shapes",
+          "name": "Shapes",
+          "snippet": "const Shapes = (args: PresenceProps) => (\n  <Stack gap=\"md\">\n    {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n      <Stack key={size} direction=\"row\" gap=\"lg\" align=\"center\">\n        <Presence {...args} status=\"online\" size={size} />\n        <Presence {...args} status=\"away\" size={size} />\n        <Presence {...args} status=\"busy\" size={size} />\n        <Presence {...args} status=\"offline\" size={size} />\n      </Stack>\n    ))}\n  </Stack>\n);",
+          "template": [
+            "const Shapes = (args: PresenceProps) => (\n  <Stack gap=\"md\">\n    {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n      <Stack key={size} direction=\"row\" gap=\"lg\" align=\"center\">\n        <Presence {...args} status=\"online\" size={size} />\n        <Presence {...args} status=\"away\" size={size} />\n        <Presence {...args} status=\"busy\" size={size} />\n        <Presence {...args} status=\"offline\" size={size} />\n      </Stack>\n    ))}\n  </Stack>\n);"
+          ],
+          "description": "4 つの状態を、ラベルなしで 3 つの大きさに並べる。色を除いても形で見分けられるかを\n見るためのストーリー（T397）── 塗りの丸・右半分を抜いた丸・横棒を抜いた丸・輪。"
+        },
+        "components-data-indicators-presence--realistic": {
+          "id": "components-data-indicators-presence--realistic",
+          "name": "Realistic",
+          "snippet": "const Realistic = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const people = [\n    { initials: \"AF\", name: t(\"story.presence_name_1\"), status: \"online\" as const, note: t(\"story.presence_role_editing\") },\n    { initials: \"NO\", name: t(\"story.presence_name_3\"), status: \"busy\" as const, note: t(\"story.presence_role_comment\") },\n    { initials: \"TB\", name: t(\"story.presence_name_2\"), status: \"away\" as const, note: t(\"story.presence_role_viewing\") },\n    { initials: \"KV\", name: t(\"story.presence_name_4\"), status: \"offline\" as const, note: t(\"story.presence_last_seen\") },\n  ];\n\n  return (\n    <Stack gap=\"md\" w=\"18rem\">\n      <Text size=\"sm\" color=\"text-secondary\">\n        {t(\"story.presence_panel_title\")}\n      </Text>\n      <Stack gap=\"sm\">\n        {people.map((person) => (\n          <Stack key={person.initials} direction=\"row\" gap=\"sm\" align=\"center\">\n            <Presence status={person.status}>\n              <Avatar initials={person.initials} size=\"sm\" intent=\"neutral\" />\n            </Presence>\n            <Stack gap=\"3xs\">\n              <Text size=\"sm\" truncate>\n                {person.name}\n              </Text>\n              <Text size=\"xs\" color=\"text-secondary\">\n                {person.note}\n              </Text>\n            </Stack>\n          </Stack>\n        ))}\n      </Stack>\n    </Stack>\n  );\n};",
+          "template": [
+            "const Realistic = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const people = [\n    { initials: \"AF\", name: t(\"story.presence_name_1\"), status: \"online\" as const, note: t(\"story.presence_role_editing\") },\n    { initials: \"NO\", name: t(\"story.presence_name_3\"), status: \"busy\" as const, note: t(\"story.presence_role_comment\") },\n    { initials: \"TB\", name: t(\"story.presence_name_2\"), status: \"away\" as const, note: t(\"story.presence_role_viewing\") },\n    { initials: \"KV\", name: t(\"story.presence_name_4\"), status: \"offline\" as const, note: t(\"story.presence_last_seen\") },\n  ];\n\n  return (\n    <Stack gap=\"md\" w=\"18rem\">\n      <Text size=\"sm\" color=\"text-secondary\">\n        {t(\"story.presence_panel_title\")}\n      </Text>\n      <Stack gap=\"sm\">\n        {people.map((person) => (\n          <Stack key={person.initials} direction=\"row\" gap=\"sm\" align=\"center\">\n            <Presence status={person.status}>\n              <Avatar initials={person.initials} size=\"sm\" intent=\"neutral\" />\n            </Presence>\n            <Stack gap=\"3xs\">\n              <Text size=\"sm\" truncate>\n                {person.name}\n              </Text>\n              <Text size=\"xs\" color=\"text-secondary\">\n                {person.note}\n              </Text>\n            </Stack>\n          </Stack>\n        ))}\n      </Stack>\n    </Stack>\n  );\n};"
+          ],
+          "description": "共同編集中のドキュメントの参加者一覧。**在席は名前の隣ではなくアバターの角**に付き、\n説明文の側は「いま何をしているか」を持つ。オフラインの行だけ最終アクセスに変わり、\n長い名前は 1 行に収まらない ── 揃っていない行が混ざるのが実際の一覧。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

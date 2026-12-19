@@ -1,0 +1,162 @@
+{
+  "components": {
+    "components-data-indicators-avatargroup": {
+      "id": "components-data-indicators-avatargroup",
+      "name": "AvatarGroup",
+      "path": "./stories/data-display/AvatarGroup/AvatarGroup.stories.tsx",
+      "import": "import { Avatar, AvatarGroup } from 'wimui';",
+      "stories": {
+        "components-data-indicators-avatargroup--default": {
+          "id": "components-data-indicators-avatargroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AvatarGroup>\n  {users.map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;",
+          "template": [
+            "const Default = () => <AvatarGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  {users.map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;"
+          ]
+        },
+        "components-data-indicators-avatargroup--max-displayed": {
+          "id": "components-data-indicators-avatargroup--max-displayed",
+          "name": "Max Displayed",
+          "snippet": "const MaxDisplayed = () => <AvatarGroup max={3}>\n  {users.map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;",
+          "template": [
+            "const MaxDisplayed = () => <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "max",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  {users.map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;"
+          ]
+        },
+        "components-data-indicators-avatargroup--sizes": {
+          "id": "components-data-indicators-avatargroup--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n  <AvatarGroup size=\"sm\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"primary\" />\n    ))}\n  </AvatarGroup>\n  <AvatarGroup size=\"md\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n  <AvatarGroup size=\"lg\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n  <AvatarGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"primary\" />\n    ))}\n  </AvatarGroup>\n  <AvatarGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n  <AvatarGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\">\n    {users.map((u, i) => (\n      <Avatar key={i} initials={u.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n</div>;"
+          ]
+        },
+        "components-data-indicators-avatargroup--total-count": {
+          "id": "components-data-indicators-avatargroup--total-count",
+          "name": "Total Count",
+          "snippet": "const TotalCount = () => <AvatarGroup max={2} total={10}>\n  {users.slice(0, 2).map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;",
+          "template": [
+            "const TotalCount = () => <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "max",
+                "total",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  {users.slice(0, 2).map((u, i) => (\n    <Avatar key={i} src={u.src} initials={u.initials} />\n  ))}\n</AvatarGroup>;"
+          ]
+        },
+        "components-data-indicators-avatargroup--collapsed": {
+          "id": "components-data-indicators-avatargroup--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => <div style={{ width: \"min(var(--wim-width-sm), 100vw - 2rem)\" }}>\n  <AvatarGroup overflow=\"collapse\">\n    {viewers.map((v) => (\n      <Avatar key={v.alt} src={v.src} alt={v.alt} initials={v.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n</div>;",
+          "template": [
+            "const Collapsed = () => <div style={{ width: \"min(var(--wim-width-sm), 100vw - 2rem)\" }}>\n  <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "text": " overflow=\"collapse\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overflow",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    {viewers.map((v) => (\n      <Avatar key={v.alt} src={v.src} alt={v.alt} initials={v.initials} intent=\"neutral\" />\n    ))}\n  </AvatarGroup>\n</div>;"
+          ],
+          "description": "器（180px）に入るだけを並べ、残りは「+N」から名前で開く"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

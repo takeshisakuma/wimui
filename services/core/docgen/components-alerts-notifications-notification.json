@@ -1,0 +1,379 @@
+{
+  "components": {
+    "components-alerts-notifications-notification": {
+      "id": "components-alerts-notifications-notification",
+      "path": "./stories/feedback/Notification/Notification.stories.tsx",
+      "name": "Notification",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Notification",
+        "exportName": "Notification",
+        "filePath": "src/index.ts",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The unique identifier of notification",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title of notification",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The description of notification",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon of notification",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "The intent of notification",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(id?: string | undefined) => void"
+            },
+            "description": "Callback when notification is closed. When the close button disappears while it has focus, focus moves to the focusable element just before the component. To send it somewhere else, move focus inside this callback.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "closable": {
+            "name": "closable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show close button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the notification.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the notification. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "src/components/feedback/Notification/Notification.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Notification/Notification.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "The unique identifier of notification",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The title of notification",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The description of notification",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "The icon of notification",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "The intent of notification",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Callback when notification is closed. When the close button disappears while it has focus, focus moves to the focusable element just before the component. To send it somewhere else, move focus inside this callback.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id?: string | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id?: string | undefined) => void"
+            }
+          }
+        },
+        "closable": {
+          "name": "closable",
+          "description": "Whether to show close button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the notification.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the notification. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

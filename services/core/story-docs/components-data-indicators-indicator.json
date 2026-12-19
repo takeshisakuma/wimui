@@ -1,0 +1,252 @@
+{
+  "components": {
+    "components-data-indicators-indicator": {
+      "id": "components-data-indicators-indicator",
+      "name": "Indicator",
+      "path": "./stories/feedback/Indicator/Indicator.stories.tsx",
+      "import": "import { Avatar, Icon, Indicator } from 'wimui';",
+      "stories": {
+        "components-data-indicators-indicator--default": {
+          "id": "components-data-indicators-indicator--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Indicator color=\"primary\" position=\"bottom-right\">\n    <Avatar initials=\"JD\" />\n  </Indicator>\n);",
+          "template": [
+            "const Default = () => (\n  <Indicator",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"bottom-right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Avatar initials=\"JD\" />",
+              "space": "\n    "
+            },
+            "\n  </Indicator>\n);"
+          ]
+        },
+        "components-data-indicators-indicator--colors": {
+          "id": "components-data-indicators-indicator--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => <div style={{ display: \"flex\", gap: \"20px\" }}>\n  <Indicator color=\"primary\">\n    <Avatar initials=\"P\" />\n  </Indicator>\n  <Indicator color=\"success\">\n    <Avatar initials=\"S\" />\n  </Indicator>\n  <Indicator color=\"warning\">\n    <Avatar initials=\"W\" />\n  </Indicator>\n  <Indicator color=\"danger\">\n    <Avatar initials=\"E\" />\n  </Indicator>\n  <Indicator color=\"neutral\">\n    <Avatar initials=\"N\" />\n  </Indicator>\n</div>;",
+          "template": [
+            "const Colors = () => <div style={{ display: \"flex\", gap: \"20px\" }}>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"primary\">\n    <Avatar initials=\"P\" />\n  </Indicator>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"success\">\n    <Avatar initials=\"S\" />\n  </Indicator>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"warning\">\n    <Avatar initials=\"W\" />\n  </Indicator>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"danger\">\n    <Avatar initials=\"E\" />\n  </Indicator>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"neutral\">\n    <Avatar initials=\"N\" />\n  </Indicator>\n</div>;"
+          ]
+        },
+        "components-data-indicators-indicator--pulse": {
+          "id": "components-data-indicators-indicator--pulse",
+          "name": "Pulse",
+          "snippet": "const Pulse = () => (\n  <Indicator color=\"success\" pulse position=\"bottom-right\">\n    <Avatar initials=\"AL\" />\n  </Indicator>\n);",
+          "template": [
+            "const Pulse = () => (\n  <Indicator",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pulse",
+              "text": " pulse",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"bottom-right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "pulse",
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Avatar initials=\"AL\" />",
+              "space": "\n    "
+            },
+            "\n  </Indicator>\n);"
+          ]
+        },
+        "components-data-indicators-indicator--inline": {
+          "id": "components-data-indicators-indicator--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"8px\" }}>\n      <Indicator color=\"success\" inline />\n      <span>{t(\"story.indicator_online\")}</span>\n    </div>\n  );\n};",
+          "template": [
+            "const Inline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"8px\" }}>\n      <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "inline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"success\" inline />\n      <span>{t(\"story.indicator_online\")}</span>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-indicator--sizes": {
+          "id": "components-data-indicators-indicator--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", alignItems: \"center\", gap: \"20px\" }}>\n  <Indicator size=\"sm\" inline />\n  <Indicator size=\"md\" inline />\n  <Indicator size=\"lg\" inline />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", alignItems: \"center\", gap: \"20px\" }}>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "inline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" inline />\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "inline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" inline />\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "inline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" inline />\n</div>;"
+          ]
+        },
+        "components-data-indicators-indicator--with-icons": {
+          "id": "components-data-indicators-indicator--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => <div style={{ display: \"flex\", gap: \"20px\" }}>\n  <Indicator color=\"danger\">\n    <div\n      style={{ padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"8px\" }}\n    >\n      <Icon name=\"BellIcon\" />\n    </div>\n  </Indicator>\n</div>;",
+          "template": [
+            "const WithIcons = () => <div style={{ display: \"flex\", gap: \"20px\" }}>\n  <Indicator",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " color=\"danger\">\n    <div\n      style={{ padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"8px\" }}\n    >\n      <Icon name=\"BellIcon\" />\n    </div>\n  </Indicator>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

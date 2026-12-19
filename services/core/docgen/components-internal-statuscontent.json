@@ -1,0 +1,383 @@
+{
+  "components": {
+    "components-internal-statuscontent": {
+      "id": "components-internal-statuscontent",
+      "path": "./stories/internal/StatusContent/StatusContent.stories.tsx",
+      "name": "StatusContent",
+      "description": "StatusContent is an internal component that unifies the layout and presentation \nfor status-driven components like `Result`, `EmptyState`, and `ErrorBoundary`.\n\nComposition Contract:\n- Provides standardized layout slots for `icon`, `title`, `description`, and `actions`.\n- Ensures consistent spacing and typography across different status displays.\n- Supports responsive sizing via the `size` prop.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusContent",
+        "exportName": "StatusContent",
+        "filePath": "src/components/_internal/StatusContent.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Main icon representing the status or state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Primary title or heading.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Supporting description or subtitle text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Action elements (e.g., buttons, links) typically rendered at the bottom.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Additional content children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                },
+                {
+                  "value": "\"5xl\""
+                }
+              ]
+            },
+            "description": "Size variation of the content and icons.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                }
+              ]
+            },
+            "description": "Horizontal alignment of the icon, text, and actions. Start-aligned reads as\npart of the surrounding content; use `\"center\"` only when the status is the\nonly thing in its region (for example, a full-page empty result).",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          },
+          "prefixCls": {
+            "name": "prefixCls",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name prefix for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusContentProps",
+              "fileName": "src/components/_internal/StatusContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/StatusContent.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Main icon representing the status or state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Primary title or heading.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Supporting description or subtitle text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Action elements (e.g., buttons, links) typically rendered at the bottom.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Additional content children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size variation of the content and icons.",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl",
+              "4xl",
+              "5xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Horizontal alignment of the icon, text, and actions. Start-aligned reads as\npart of the surrounding content; use `\"center\"` only when the status is the\nonly thing in its region (for example, a full-page empty result).",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "prefixCls": {
+          "name": "prefixCls",
+          "description": "Custom class name prefix for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

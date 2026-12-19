@@ -1,0 +1,424 @@
+{
+  "components": {
+    "components-selection-controls-switchgroup": {
+      "id": "components-selection-controls-switchgroup",
+      "path": "./stories/form/SwitchGroup/SwitchGroup.stories.tsx",
+      "name": "SwitchGroup",
+      "description": "SwitchGroup component to manage multiple switches.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SwitchGroup",
+        "exportName": "SwitchGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "Option[]",
+              "element": {
+                "name": "Option"
+              }
+            },
+            "description": "List of switch options",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Selected values (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Initially selected values (uncontrolled)",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "Callback when the selected values change",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of the switches",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name attribute shared by the switch inputs",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Group label",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the whole group is disabled",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchGroupProps",
+              "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchGroupProps",
+                "fileName": "src/components/form/SwitchGroup/SwitchGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "List of switch options",
+          "type": {
+            "required": true,
+            "raw": "Option[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Option"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Option[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected values (controlled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially selected values (uncontrolled)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the selected values change",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Layout direction of the switches",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name attribute shared by the switch inputs",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Group label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the whole group is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

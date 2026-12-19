@@ -1,0 +1,188 @@
+{
+  "components": {
+    "components-selection-controls-switch": {
+      "id": "components-selection-controls-switch",
+      "name": "Switch",
+      "path": "./stories/form/Switch/Switch.stories.tsx",
+      "import": "import { Switch } from 'wimui';",
+      "stories": {
+        "components-selection-controls-switch--default": {
+          "id": "components-selection-controls-switch--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch>{t(\"story.switch_notif\")}</Switch>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.switch_notif\")}</Switch>;\n};"
+          ]
+        },
+        "components-selection-controls-switch--checked": {
+          "id": "components-selection-controls-switch--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch defaultChecked>{t(\"story.switch_wifi\")}</Switch>;\n};",
+          "template": [
+            "const Checked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultChecked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.switch_wifi\")}</Switch>;\n};"
+          ]
+        },
+        "components-selection-controls-switch--small": {
+          "id": "components-selection-controls-switch--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch size=\"sm\">{t(\"story.switch_airplane\")}</Switch>;\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.switch_airplane\")}</Switch>;\n};"
+          ]
+        },
+        "components-selection-controls-switch--large": {
+          "id": "components-selection-controls-switch--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch size=\"lg\">{t(\"story.switch_airplane\")}</Switch>;\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.switch_airplane\")}</Switch>;\n};"
+          ]
+        },
+        "components-selection-controls-switch--disabled": {
+          "id": "components-selection-controls-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch disabled>{t(\"story.switch_bluetooth\")}</Switch>;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.switch_bluetooth\")}</Switch>;\n};"
+          ]
+        },
+        "components-selection-controls-switch--disabled-checked": {
+          "id": "components-selection-controls-switch--disabled-checked",
+          "name": "Disabled Checked",
+          "snippet": "const DisabledChecked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Switch\n      disabled defaultChecked\n    >\n      {t(\"story.switch_bluetooth\")}\n    </Switch>\n  );\n};",
+          "template": [
+            "const DisabledChecked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Switch",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "defaultChecked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n    >\n      {t(\"story.switch_bluetooth\")}\n    </Switch>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-switch--no-label": {
+          "id": "components-selection-controls-switch--no-label",
+          "name": "No Label",
+          "snippet": "const NoLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch aria-label={t(\"story.switch_toggle_label\")} />;\n};",
+          "template": [
+            "const NoLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Switch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label={t(\"story.switch_toggle_label\")} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

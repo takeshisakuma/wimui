@@ -1,0 +1,706 @@
+{
+  "components": {
+    "components-visualization-nodegraph": {
+      "id": "components-visualization-nodegraph",
+      "path": "./stories/data-display/NodeGraph/NodeGraphComposed.stories.tsx",
+      "name": "NodeGraph",
+      "description": "Look-see: WIM 部品を nodeTypes でノードの中に置く。\nT199 の Realistic 単体（Selected）とは別。カタログに残す。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NodeGraph",
+        "exportName": "NodeGraph",
+        "filePath": "src/components/data-display/NodeGraph/NodeGraph.tsx",
+        "props": {
+          "nodes": {
+            "name": "nodes",
+            "required": true,
+            "type": {
+              "name": "Node[]",
+              "element": {
+                "name": "Node"
+              }
+            },
+            "description": "Controlled nodes",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "edges": {
+            "name": "edges",
+            "required": true,
+            "type": {
+              "name": "Edge[]",
+              "element": {
+                "name": "Edge"
+              }
+            },
+            "description": "Controlled edges",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "onNodesChange": {
+            "name": "onNodesChange",
+            "required": true,
+            "type": {
+              "name": "OnNodesChange"
+            },
+            "description": "Called when nodes change (position, selection, add, removal)",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "onEdgesChange": {
+            "name": "onEdgesChange",
+            "required": true,
+            "type": {
+              "name": "OnEdgesChange"
+            },
+            "description": "Called when edges change",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "onConnect": {
+            "name": "onConnect",
+            "required": false,
+            "type": {
+              "name": "OnConnect"
+            },
+            "description": "Called when a new connection is made",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "nodeTypes": {
+            "name": "nodeTypes",
+            "required": false,
+            "type": {
+              "name": "NodeTypes"
+            },
+            "description": "Custom node type renderers",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "edgeTypes": {
+            "name": "edgeTypes",
+            "required": false,
+            "type": {
+              "name": "EdgeTypes"
+            },
+            "description": "Custom edge type renderers",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "nodesDraggable": {
+            "name": "nodesDraggable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether nodes can be dragged",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "nodesConnectable": {
+            "name": "nodesConnectable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether nodes can be connected",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "deleteKeyCode": {
+            "name": "deleteKeyCode",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Keys that delete the selection, and whether the on-canvas add/delete controls are shown.\n`null` hides the controls and disables key deletion (read-only).\nWhen omitted, both Backspace and Delete work.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "showMiniMap": {
+            "name": "showMiniMap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the minimap panel",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "showControls": {
+            "name": "showControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show zoom/fit controls",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "backgroundVariant": {
+            "name": "backgroundVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "BackgroundVariant.Lines | BackgroundVariant.Dots | BackgroundVariant.Cross",
+              "value": [
+                {
+                  "value": "\"lines\""
+                },
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"cross\""
+                }
+              ]
+            },
+            "description": "Background grid style",
+            "defaultValue": {
+              "value": "\"dots\""
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "fitView": {
+            "name": "fitView",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fit view options on mount",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "fitViewOptions": {
+            "name": "fitViewOptions",
+            "required": false,
+            "type": {
+              "name": "FitViewOptions"
+            },
+            "description": "Options for the initial fit-view behavior",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "defaultEdgeOptions": {
+            "name": "defaultEdgeOptions",
+            "required": false,
+            "type": {
+              "name": "DefaultEdgeOptions"
+            },
+            "description": "Default options applied to new edges",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the graph region",
+            "defaultValue": null,
+            "parent": {
+              "name": "NodeGraphProps",
+              "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NodeGraphProps",
+                "fileName": "src/components/data-display/NodeGraph/NodeGraph.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "nodes": {
+          "name": "nodes",
+          "description": "Controlled nodes",
+          "type": {
+            "required": true,
+            "raw": "Node[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Node"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Node[]"
+            }
+          }
+        },
+        "edges": {
+          "name": "edges",
+          "description": "Controlled edges",
+          "type": {
+            "required": true,
+            "raw": "Edge[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Edge"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Edge[]"
+            }
+          }
+        },
+        "onNodesChange": {
+          "name": "onNodesChange",
+          "description": "Called when nodes change (position, selection, add, removal)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "OnNodesChange"
+          },
+          "table": {
+            "type": {
+              "summary": "OnNodesChange"
+            }
+          }
+        },
+        "onEdgesChange": {
+          "name": "onEdgesChange",
+          "description": "Called when edges change",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "OnEdgesChange"
+          },
+          "table": {
+            "type": {
+              "summary": "OnEdgesChange"
+            }
+          }
+        },
+        "onConnect": {
+          "name": "onConnect",
+          "description": "Called when a new connection is made",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OnConnect"
+          },
+          "table": {
+            "type": {
+              "summary": "OnConnect"
+            }
+          }
+        },
+        "nodeTypes": {
+          "name": "nodeTypes",
+          "description": "Custom node type renderers",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NodeTypes"
+          },
+          "table": {
+            "type": {
+              "summary": "NodeTypes"
+            }
+          }
+        },
+        "edgeTypes": {
+          "name": "edgeTypes",
+          "description": "Custom edge type renderers",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "EdgeTypes"
+          },
+          "table": {
+            "type": {
+              "summary": "EdgeTypes"
+            }
+          }
+        },
+        "nodesDraggable": {
+          "name": "nodesDraggable",
+          "description": "Whether nodes can be dragged",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "nodesConnectable": {
+          "name": "nodesConnectable",
+          "description": "Whether nodes can be connected",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "deleteKeyCode": {
+          "name": "deleteKeyCode",
+          "description": "Keys that delete the selection, and whether the on-canvas add/delete controls are shown.\n`null` hides the controls and disables key deletion (read-only).\nWhen omitted, both Backspace and Delete work.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "showMiniMap": {
+          "name": "showMiniMap",
+          "description": "Show the minimap panel",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showControls": {
+          "name": "showControls",
+          "description": "Show zoom/fit controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "backgroundVariant": {
+          "name": "backgroundVariant",
+          "description": "Background grid style",
+          "type": {
+            "required": false,
+            "raw": "BackgroundVariant.Lines | BackgroundVariant.Dots | BackgroundVariant.Cross",
+            "name": "enum",
+            "value": [
+              "lines",
+              "dots",
+              "cross"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lines\" | \"dots\" | \"cross\""
+            },
+            "defaultValue": {
+              "summary": "\"dots\""
+            }
+          }
+        },
+        "fitView": {
+          "name": "fitView",
+          "description": "Fit view options on mount",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "fitViewOptions": {
+          "name": "fitViewOptions",
+          "description": "Options for the initial fit-view behavior",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FitViewOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "FitViewOptions"
+            }
+          }
+        },
+        "defaultEdgeOptions": {
+          "name": "defaultEdgeOptions",
+          "description": "Default options applied to new edges",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DefaultEdgeOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "DefaultEdgeOptions"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the graph region",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

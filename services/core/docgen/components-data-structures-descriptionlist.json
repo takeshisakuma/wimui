@@ -1,0 +1,268 @@
+{
+  "components": {
+    "components-data-structures-descriptionlist": {
+      "id": "components-data-structures-descriptionlist",
+      "path": "./stories/data-display/DescriptionList/DescriptionList.stories.tsx",
+      "name": "DescriptionList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DescriptionList",
+        "exportName": "DescriptionList",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "DescriptionListItem elements",
+            "defaultValue": null,
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\" | \"compact\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"compact\""
+                }
+              ]
+            },
+            "description": "Layout of terms and descriptions",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the text",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          },
+          "border": {
+            "name": "border",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show borders (alias of bordered)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show borders",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DescriptionListProps",
+              "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DescriptionList/DescriptionList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "DescriptionListItem elements",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout of terms and descriptions",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\" | \"compact\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical",
+              "compact"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\" | \"compact\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the text",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "Whether to show borders (alias of bordered)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Whether to show borders",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

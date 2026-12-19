@@ -1,0 +1,167 @@
+{
+  "components": {
+    "components-overlays-contextmenu": {
+      "id": "components-overlays-contextmenu",
+      "name": "ContextMenu",
+      "path": "./stories/overlay/ContextMenu/ContextMenu.stories.tsx",
+      "import": "import { ContextMenu, ContextMenuDivider, ContextMenuGroup, ContextMenuItem, Icon } from 'wimui';",
+      "stories": {
+        "components-overlays-contextmenu--basic": {
+          "id": "components-overlays-contextmenu--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      disabled={false}\n      menu={\n        <>\n          <ContextMenuItem onClick={() => console.log(\"Edit clicked\")}>\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem onClick={() => console.log(\"Copy clicked\")}>\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem onClick={() => console.log(\"Paste clicked\")}>\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-surface-variant)\",\n          border: \"2px dashed var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_right_click\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem onClick={() => console.log(\"Edit clicked\")}>\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem onClick={() => console.log(\"Copy clicked\")}>\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem onClick={() => console.log(\"Paste clicked\")}>\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-surface-variant)\",\n          border: \"2px dashed var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_right_click\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--disabled": {
+          "id": "components-overlays-contextmenu--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      disabled\n      menu={\n        <>\n          <ContextMenuItem>{t(\"story.contextmenu_edit\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_paste\")}</ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-surface-variant)\",\n          border: \"2px dashed var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_disabled_menu\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem>{t(\"story.contextmenu_edit\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_paste\")}</ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-surface-variant)\",\n          border: \"2px dashed var(--wim-color-border)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_disabled_menu\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--with-icons": {
+          "id": "components-overlays-contextmenu--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Edit clicked\")}\n          >\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Copy clicked\")}\n          >\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Paste clicked\")}\n          >\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-info-subtle)\",\n          border: \"2px dashed var(--wim-color-info)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_icons\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Edit clicked\")}\n          >\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Copy clicked\")}\n          >\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Paste clicked\")}\n          >\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-info-subtle)\",\n          border: \"2px dashed var(--wim-color-info)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_icons\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--with-groups": {
+          "id": "components-overlays-contextmenu--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuGroup title={t(\"story.contextmenu_edit_actions\")}>\n            <ContextMenuItem>{t(\"story.contextmenu_cut\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_paste\")}</ContextMenuItem>\n          </ContextMenuGroup>\n          <ContextMenuDivider />\n          <ContextMenuGroup title={t(\"story.contextmenu_file_actions\")}>\n            <ContextMenuItem>{t(\"story.contextmenu_rename\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_move\")}</ContextMenuItem>\n            <ContextMenuItem danger>\n              {t(\"story.contextmenu_delete\")}\n            </ContextMenuItem>\n          </ContextMenuGroup>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-warning-subtle)\",\n          border: \"2px dashed var(--wim-color-warning)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_groups\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const WithGroups = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuGroup title={t(\"story.contextmenu_edit_actions\")}>\n            <ContextMenuItem>{t(\"story.contextmenu_cut\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_paste\")}</ContextMenuItem>\n          </ContextMenuGroup>\n          <ContextMenuDivider />\n          <ContextMenuGroup title={t(\"story.contextmenu_file_actions\")}>\n            <ContextMenuItem>{t(\"story.contextmenu_rename\")}</ContextMenuItem>\n            <ContextMenuItem>{t(\"story.contextmenu_move\")}</ContextMenuItem>\n            <ContextMenuItem danger>\n              {t(\"story.contextmenu_delete\")}\n            </ContextMenuItem>\n          </ContextMenuGroup>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-warning-subtle)\",\n          border: \"2px dashed var(--wim-color-warning)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_groups\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--with-disabled-items": {
+          "id": "components-overlays-contextmenu--with-disabled-items",
+          "name": "With Disabled Items",
+          "snippet": "const WithDisabledItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem>{t(\"story.contextmenu_cut\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n          <ContextMenuItem disabled>\n            {t(\"story.contextmenu_paste\")} (disabled)\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem>{t(\"story.contextmenu_select_all\")}</ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-success-subtle)\",\n          border: \"2px dashed var(--wim-color-success)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_disabled\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const WithDisabledItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem>{t(\"story.contextmenu_cut\")}</ContextMenuItem>\n          <ContextMenuItem>{t(\"story.contextmenu_copy\")}</ContextMenuItem>\n          <ContextMenuItem disabled>\n            {t(\"story.contextmenu_paste\")} (disabled)\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem>{t(\"story.contextmenu_select_all\")}</ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-success-subtle)\",\n          border: \"2px dashed var(--wim-color-success)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_disabled\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--on-image": {
+          "id": "components-overlays-contextmenu--on-image",
+          "name": "On Image",
+          "snippet": "const OnImage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_open_new_tab\")}\n          </ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_copy_image\")}\n          </ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_copy_image_address\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_save_image_as\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          width: \"300px\",\n          height: \"200px\",\n          background: \"var(--wim-color-primary)\",\n          borderRadius: \"8px\",\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"center\",\n          color: \"var(--wim-color-text-on-primary)\",\n          fontSize: \"18px\",\n          fontWeight: \"bold\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_on_image\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const OnImage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_open_new_tab\")}\n          </ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_copy_image\")}\n          </ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_copy_image_address\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem icon={<Icon name=\"CheckIcon\" size=\"sm\" />}>\n            {t(\"story.contextmenu_save_image_as\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          width: \"300px\",\n          height: \"200px\",\n          background: \"var(--wim-color-primary)\",\n          borderRadius: \"8px\",\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"center\",\n          color: \"var(--wim-color-text-on-primary)\",\n          fontSize: \"18px\",\n          fontWeight: \"bold\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_on_image\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-overlays-contextmenu--open": {
+          "id": "components-overlays-contextmenu--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Edit clicked\")}\n          >\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Copy clicked\")}\n          >\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Paste clicked\")}\n          >\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-info-subtle)\",\n          border: \"2px dashed var(--wim-color-info)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_icons\")}\n      </div>\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menu",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menu={\n        <>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Edit clicked\")}\n          >\n            {t(\"story.contextmenu_edit\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CopyIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Copy clicked\")}\n          >\n            {t(\"story.contextmenu_copy\")}\n          </ContextMenuItem>\n          <ContextMenuItem\n            icon={<Icon name=\"CheckIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Paste clicked\")}\n          >\n            {t(\"story.contextmenu_paste\")}\n          </ContextMenuItem>\n          <ContextMenuDivider />\n          <ContextMenuItem\n            icon={<Icon name=\"CloseIcon\" size=\"sm\" />}\n            onClick={() => console.log(\"Delete clicked\")}\n            danger\n          >\n            {t(\"story.contextmenu_delete\")}\n          </ContextMenuItem>\n        </>\n      }\n    >\n      <div\n        style={{\n          padding: \"60px 100px\",\n          backgroundColor: \"var(--wim-color-info-subtle)\",\n          border: \"2px dashed var(--wim-color-info)\",\n          borderRadius: \"8px\",\n          textAlign: \"center\",\n          cursor: \"pointer\",\n        }}\n      >\n        {t(\"story.contextmenu_with_icons\")}\n      </div>\n    </ContextMenu>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

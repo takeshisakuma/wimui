@@ -1,0 +1,19 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{Pr as n}from"./iframe-BH5xGdKt.js";import{Ms as r,So as i,ds as a,gs as o,ho as s,is as c,js as l,mi as u,ms as d,pi as f,rs as p,so as m,ui as h,zs as g}from"./helpers-D6yTTO8o.js";function _(){return(_=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var r in n)({}).hasOwnProperty.call(n,r)&&(e[r]=n[r])}return e}).apply(null,arguments)}function v(e,t){return t||=e.slice(0),Object.freeze(Object.defineProperties(e,{raw:{value:Object.freeze(t)}}))}var y,b,x,S,C,w,T,E,D,O,k,A,j,M,N;function P(){return(P=t((()=>{y=e(n()),i(),f(),c(),l(),d(),D=(e,t)=>a(t-e)*Math.min(Math.abs(t-e),359.999),O=e=>{var t=e.cx,n=e.cy,r=e.radius,i=e.angle,a=e.sign,o=e.isExternal,s=e.cornerRadius,c=e.cornerIsExternal,l=s*(o?1:-1)+r,d=Math.asin(s/l)/h,f=c?i:i+a*d,p=u(t,n,l,f),m=u(t,n,r,f),g=c?i-a*d:i;return{center:p,circleTangency:m,lineTangency:u(t,n,l*Math.cos(d*h),g),theta:d}},k=e=>{var t=e.cx,n=e.cy,r=e.innerRadius,i=e.outerRadius,a=e.startAngle,s=D(a,e.endAngle),c=a+s,l=u(t,n,i,a),d=u(t,n,i,c),f=o(b||=v([`M `,`,`,`
+    A `,`,`,`,0,
+    `,`,`,`,
+    `,`,`,`
+  `]),l.x,l.y,i,i,+(Math.abs(s)>180),+(a>c),d.x,d.y);if(r>0){var p=u(t,n,r,a),m=u(t,n,r,c);f+=o(x||=v([`L `,`,`,`
+            A `,`,`,`,0,
+            `,`,`,`,
+            `,`,`,` Z`]),m.x,m.y,r,r,+(Math.abs(s)>180),+(a<=c),p.x,p.y)}else f+=o(S||=v([`L `,`,`,` Z`]),t,n);return f},A=e=>{var t=e.cx,n=e.cy,r=e.innerRadius,i=e.outerRadius,s=e.cornerRadius,c=e.forceCornerRadius,l=e.cornerIsExternal,u=e.startAngle,d=e.endAngle,f=a(d-u),p=Math.abs(u-d),m=!c&&!l&&p<180,g=Math.sin(p/2*h),_=m?Math.min(s,i*g/(1+g)):s,y=m?Math.min(s,r*g/(1-g)):s,b=O({cx:t,cy:n,radius:i,angle:u,sign:f,cornerRadius:_,cornerIsExternal:l}),x=b.circleTangency,S=b.lineTangency,D=b.theta,k=O({cx:t,cy:n,radius:i,angle:d,sign:-f,cornerRadius:_,cornerIsExternal:l}),A=k.circleTangency,j=k.lineTangency,M=k.theta,N=l?Math.abs(u-d):Math.abs(u-d)-D-M;if(N<0&&c)return o(C||=v([`M `,`,`,`
+      a`,`,`,`,0,0,1,`,`,0
+      a`,`,`,`,0,0,1,`,`,0
+    `]),S.x,S.y,s,s,s*2,s,s,-s*2);var P=o(w||=v([`M `,`,`,`
+    A`,`,`,`,0,0,`,`,`,`,`,`
+    A`,`,`,`,0,`,`,`,`,`,`,`,`
+    A`,`,`,`,0,0,`,`,`,`,`,`
+  `]),S.x,S.y,_,_,+(f<0),x.x,x.y,i,i,+(N>180),+(f<0),A.x,A.y,_,_,+(f<0),j.x,j.y);if(r>0){var F=O({cx:t,cy:n,radius:r,angle:u,sign:f,isExternal:!0,cornerRadius:y,cornerIsExternal:l}),I=F.circleTangency,L=F.lineTangency,R=F.theta,z=O({cx:t,cy:n,radius:r,angle:d,sign:-f,isExternal:!0,cornerRadius:y,cornerIsExternal:l}),B=z.circleTangency,V=z.lineTangency,H=z.theta,U=l?Math.abs(u-d):Math.abs(u-d)-R-H;if(U<0&&s===0)return`${P}L${t},${n}Z`;P+=o(T||=v([`L`,`,`,`
+      A`,`,`,`,0,0,`,`,`,`,`,`
+      A`,`,`,`,0,`,`,`,`,`,`,`,`
+      A`,`,`,`,0,0,`,`,`,`,`,`Z`]),V.x,V.y,y,y,+(f<0),B.x,B.y,r,r,+(U>180),+(f>0),I.x,I.y,y,y,+(f<0),L.x,L.y)}else P+=o(E||=v([`L`,`,`,`Z`]),t,n);return P},j={cx:0,cy:0,innerRadius:0,outerRadius:0,startAngle:0,endAngle:0,cornerRadius:0,forceCornerRadius:!1,cornerIsExternal:!1},M=e=>{var t=m(e,j),n=t.cx,i=t.cy,a=t.innerRadius,o=t.outerRadius,s=t.cornerRadius,c=t.forceCornerRadius,l=t.cornerIsExternal,u=t.startAngle,d=t.endAngle,f=t.className;if(o<a||u===d)return null;var h=g(`recharts-sector`,f),v=o-a,b=p(s,v,0,!0),x=b>0&&Math.abs(u-d)<360?A({cx:n,cy:i,innerRadius:a,outerRadius:o,cornerRadius:Math.min(b,v/2),forceCornerRadius:c,cornerIsExternal:l,startAngle:u,endAngle:d}):k({cx:n,cy:i,innerRadius:a,outerRadius:o,startAngle:u,endAngle:d});return y.createElement(`path`,_({},r(t),{className:h,d:x}))},N=e=>{var t=e.fill;return typeof t==`object`&&t?y.createElement(s,{fill:t},t=>y.createElement(M,_({},e,{fill:t}))):y.createElement(M,_({},e,{fill:t}))}})))()}export{P as n,N as t};

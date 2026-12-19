@@ -1,0 +1,18 @@
+{
+  "components": {
+    "standardization-form-labels--docs": {
+      "id": "standardization-form-labels--docs",
+      "name": "standardization-form-labels--docs",
+      "docs": {
+        "standardization-form-labels--docs": {
+          "id": "standardization-form-labels--docs",
+          "name": "Docs",
+          "path": "./docs/FormLabels.mdx",
+          "title": "Standardization/Form Labels",
+          "content": "import { Command } from \"../stories/Command\";\nimport { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Standardization/Form Labels\" />\n\n# <T k=\"formlabels.guide_title\" />\n\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"18px\",\n    lineHeight: \"1.6\",\n    color: \"#6c757d\",\n  }}\n>\n  <T k=\"formlabels.guide\" />\n\n  <br />\n\n  <T k=\"formlabels.top_align\" />\n</p>\n\n## <T k=\"formlabels.what_is_floating\" />\n\n<T k=\"formlabels.floating\" /><br/>\n<T k=\"formlabels.deprecated_policy\" />\n\n---\n\n## <T k=\"formlabels.why_deprecated\" />\n\n<table>\n  <tr>\n    <th><T k=\"table.header_problems\" /></th>\n    <th><T k=\"table.header_description\" /></th>\n  </tr>\n  <tr>\n    <td><T k=\"formlabels.missing_info_problem\" /></td>\n    <td>\n      <T k=\"formlabels.missing_info_desc\" /></td>\n  </tr>\n  <tr>\n    <td><T k=\"formlabels.input_load_problem\" /></td>\n    <td><T k=\"formlabels.input_noise_desc\" /></td>\n  </tr>\n  <tr>\n    <td><T k=\"table.header_a11y\" /></td>\n    <td>\n      <T k=\"formlabels.a11y_risk_desc\" /></td>\n  </tr>\n</table>\n\n---\n\n## <T k=\"formlabels.recommended_layout\" />\n\n### <T k=\"table.header_benefits\" />\n\n<table>\n  <tr>\n    <th><T k=\"table.header_benefits\" /></th>\n    <th><T k=\"table.header_description\" /></th>\n  </tr>\n  <tr>\n    <td><T k=\"table.header_visibility\" /></td>\n    <td><T k=\"formlabels.visibility_benefit\" /></td>\n  </tr>\n  <tr>\n    <td><T k=\"table.header_scannability\" /></td>\n    <td><T k=\"formlabels.scannability_benefit\" /></td>\n  </tr>\n  <tr>\n    <td><T k=\"table.header_flexibility\" /></td>\n    <td>\n      <T k=\"formlabels.line_break\" />\n\n      <br />\n\n      <T k=\"formlabels.mobile_width\" />\n\n    </td>\n  </tr>\n  <tr>\n    <td><T k=\"table.header_placeholder_use\" /></td>\n    <td><T k=\"formlabels.placeholder_benefit\" /></td>\n  </tr>\n</table>\n\n---\n\n## <T k=\"formlabels.allowed_cases\" />\n\n<table>\n  <tr>\n    <th><T k=\"table.header_conditions\" /></th>\n    <th><T k=\"table.header_example\" /></th>\n  </tr>\n  <tr>\n    <td><T k=\"formlabels.no_space_cond\" /></td>\n    <td>\n      <T k=\"formlabels.mobile_space_desc\" /></td>\n  </tr>\n</table>\n\n---\n\n## <T k=\"doc.std_summary_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th style={{ width: '30%' }}><T k=\"doc.std_summary_item\" /></th>\n      <th><T k=\"doc.std_summary_desc\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.global_standards_title\" /></strong></td>\n      <td><T k=\"doc.global_standards_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.test_title\" /></strong></td>\n      <td><Command>npm run i18n:check</Command></td>\n    </tr>\n  </tbody>\n</table>\n\n",
+          "summary": "# ## --- ## --- ## ### --- ## --- ## npm run i18n:check"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "components": {
+    "components-visualization-piechart": {
+      "id": "components-visualization-piechart",
+      "name": "PieChart",
+      "path": "./stories/charts/PieChart/PieChart.stories.tsx",
+      "import": "import { PieChart } from 'wimui';",
+      "stories": {
+        "components-visualization-piechart--default": {
+          "id": "components-visualization-piechart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PieChart\n    data={[\n      { name: \"Direct\", value: 400 },\n      { name: \"Social\", value: 300 },\n      { name: \"Referral\", value: 300 },\n      { name: \"Organic\", value: 200 },\n    ]}\n    title={t(\"story.chart_traffic_sources\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Direct\", value: 400 },\n      { name: \"Social\", value: 300 },\n      { name: \"Referral\", value: 300 },\n      { name: \"Organic\", value: 200 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_traffic_sources\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-piechart--donut": {
+          "id": "components-visualization-piechart--donut",
+          "name": "Donut",
+          "snippet": "const Donut = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PieChart\n    data={[\n      { name: \"Direct\", value: 400 },\n      { name: \"Social\", value: 300 },\n      { name: \"Referral\", value: 300 },\n      { name: \"Organic\", value: 200 },\n    ]}\n    donut\n    title={t(\"story.chart_traffic_sources_donut\")}\n  />;\n};",
+          "template": [
+            "const Donut = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Direct\", value: 400 },\n      { name: \"Social\", value: 300 },\n      { name: \"Referral\", value: 300 },\n      { name: \"Organic\", value: 200 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "donut",
+              "text": "\n    donut",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "donut"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_traffic_sources_donut\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

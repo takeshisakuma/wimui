@@ -1,0 +1,190 @@
+{
+  "components": {
+    "components-typography-icons-code": {
+      "id": "components-typography-icons-code",
+      "path": "./stories/typography/Code/Code.stories.tsx",
+      "name": "Code",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Code",
+        "exportName": "Code",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the code will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeProps",
+              "fileName": "src/components/typography/Code/Code.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeProps",
+                "fileName": "src/components/typography/Code/Code.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Code to display. Ignored when `code` is set (unless asChild is true).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeProps",
+              "fileName": "src/components/typography/Code/Code.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeProps",
+                "fileName": "src/components/typography/Code/Code.tsx"
+              }
+            ]
+          },
+          "code": {
+            "name": "code",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Code string to display. Takes precedence over children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeProps",
+              "fileName": "src/components/typography/Code/Code.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeProps",
+                "fileName": "src/components/typography/Code/Code.tsx"
+              }
+            ]
+          },
+          "block": {
+            "name": "block",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, renders as a block (`<pre>`) instead of inline.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeProps",
+              "fileName": "src/components/typography/Code/Code.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeProps",
+                "fileName": "src/components/typography/Code/Code.tsx"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Language identifier appended as a `language-<lang>` class for syntax highlighters.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeProps",
+              "fileName": "src/components/typography/Code/Code.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeProps",
+                "fileName": "src/components/typography/Code/Code.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the code will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Code to display. Ignored when `code` is set (unless asChild is true).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "code": {
+          "name": "code",
+          "description": "Code string to display. Takes precedence over children.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "block": {
+          "name": "block",
+          "description": "If true, renders as a block (`<pre>`) instead of inline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "Language identifier appended as a `language-<lang>` class for syntax highlighters.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

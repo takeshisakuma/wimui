@@ -1,0 +1,235 @@
+{
+  "components": {
+    "components-data-indicators-avatar": {
+      "id": "components-data-indicators-avatar",
+      "name": "Avatar",
+      "path": "./stories/data-display/Avatar/Avatar.stories.tsx",
+      "import": "import { Avatar } from 'wimui';",
+      "stories": {
+        "components-data-indicators-avatar--default": {
+          "id": "components-data-indicators-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Avatar\n      src={avatar1}\n      alt={t(\"story.avatar_alt\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      src={avatar1}\n      alt={t(\"story.avatar_alt\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-avatar--initials": {
+          "id": "components-data-indicators-avatar--initials",
+          "name": "Initials",
+          "snippet": "const Initials = () => <Avatar initials=\"JD\" intent=\"primary\" />;",
+          "template": [
+            "const Initials = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "initials",
+              "text": " initials=\"JD\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-data-indicators-avatar--sizes": {
+          "id": "components-data-indicators-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", gap: \"16px\", alignItems: \"center\" }}>\n  <Avatar size=\"sm\" initials=\"SM\" intent=\"neutral\" />\n  <Avatar size=\"md\" initials=\"MD\" intent=\"neutral\" />\n  <Avatar size=\"lg\" initials=\"LG\" intent=\"neutral\" />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", gap: \"16px\", alignItems: \"center\" }}>\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" initials=\"SM\" intent=\"neutral\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" initials=\"MD\" intent=\"neutral\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" initials=\"LG\" intent=\"neutral\" />\n</div>;"
+          ]
+        },
+        "components-data-indicators-avatar--shapes": {
+          "id": "components-data-indicators-avatar--shapes",
+          "name": "Shapes",
+          "snippet": "const Shapes = () => <div style={{ display: \"flex\", gap: \"16px\" }}>\n  <Avatar shape=\"circle\" initials=\"C\" intent=\"neutral\" />\n  <Avatar shape=\"rounded\" initials=\"R\" intent=\"neutral\" />\n</div>;",
+          "template": [
+            "const Shapes = () => <div style={{ display: \"flex\", gap: \"16px\" }}>\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " shape=\"circle\" initials=\"C\" intent=\"neutral\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " shape=\"rounded\" initials=\"R\" intent=\"neutral\" />\n</div>;"
+          ]
+        },
+        "components-data-indicators-avatar--fallback": {
+          "id": "components-data-indicators-avatar--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Avatar\n      src=\"https://invalid-image-url.com\"\n      initials=\"FB\"\n      alt={t(\"story.avatar_alt\")}\n    />\n  );\n};",
+          "template": [
+            "const Fallback = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "initials",
+                "alt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      src=\"https://invalid-image-url.com\"\n      initials=\"FB\"\n      alt={t(\"story.avatar_alt\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-avatar--colors": {
+          "id": "components-data-indicators-avatar--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => <div style={{ display: \"flex\", gap: \"16px\" }}>\n  <Avatar initials=\"P\" intent=\"primary\" />\n  <Avatar initials=\"S\" intent=\"neutral\" />\n  <Avatar initials=\"N\" intent=\"neutral\" />\n  <Avatar initials=\"E\" intent=\"danger\" />\n  <Avatar initials=\"SU\" intent=\"success\" />\n</div>;",
+          "template": [
+            "const Colors = () => <div style={{ display: \"flex\", gap: \"16px\" }}>\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " initials=\"P\" intent=\"primary\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " initials=\"S\" intent=\"neutral\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " initials=\"N\" intent=\"neutral\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " initials=\"E\" intent=\"danger\" />\n  <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initials",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " initials=\"SU\" intent=\"success\" />\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

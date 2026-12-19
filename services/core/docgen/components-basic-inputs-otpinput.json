@@ -1,0 +1,497 @@
+{
+  "components": {
+    "components-basic-inputs-otpinput": {
+      "id": "components-basic-inputs-otpinput",
+      "path": "./stories/form/OtpInput/OtpInput.stories.tsx",
+      "name": "OtpInput",
+      "description": "Component for entering an OTP (one-time password).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OtpInput",
+        "exportName": "OtpInput",
+        "filePath": "src/index.ts",
+        "props": {
+          "length": {
+            "name": "length",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of digits",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Current value (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the value changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with a native `<form>`. The whole code is sent as one hidden input, and a form reset clears the boxes when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "OtpInputLabels"
+            },
+            "description": "Labels for internationalization. `digitAriaLabel(position)` names one digit\nbox and receives a **1-based** position — the first box is `1`, not `0`.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"text\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"text\""
+                }
+              ]
+            },
+            "description": "Keyboard shown on touch devices. Use `\"text\"` for codes that contain letters.",
+            "defaultValue": {
+              "value": "\"numeric\""
+            },
+            "parent": {
+              "name": "OtpInputProps",
+              "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OtpInputProps",
+                "fileName": "src/components/form/OtpInput/OtpInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "length": {
+          "name": "length",
+          "description": "Number of digits",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Current value (controlled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the value changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the input is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with a native `<form>`. The whole code is sent as one hidden input, and a form reset clears the boxes when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization. `digitAriaLabel(position)` names one digit\nbox and receives a **1-based** position — the first box is `1`, not `0`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OtpInputLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "OtpInputLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "Keyboard shown on touch devices. Use `\"text\"` for codes that contain letters.",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"text\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"text\""
+            },
+            "defaultValue": {
+              "summary": "\"numeric\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

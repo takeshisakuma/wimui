@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-data-indicators-jsondiffviewer": {
+      "id": "components-data-indicators-jsondiffviewer",
+      "name": "components-data-indicators-jsondiffviewer",
+      "docs": {
+        "components-data-indicators-jsondiffviewer--docs": {
+          "id": "components-data-indicators-jsondiffviewer--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/JsonDiffViewer/JsonDiffViewer.mdx",
+          "title": "Components/Data Indicators/JsonDiffViewer",
+          "content": "import { Meta, Canvas, Title } from \"@storybook/blocks\";\nimport * as JsonDiffViewerStories from \"./JsonDiffViewer.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={JsonDiffViewerStories} />\n\n<Title />\n\n<p><T k=\"docs_data_display_complex:doc.jsondiff_intro\" /></p>\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"import\" />\n\n<Canvas of={JsonDiffViewerStories.WithActions} />\n\n## <T k=\"common:doc.design_intent_title\" />\n\n<p><T k=\"docs_data_display_complex:doc.jsondiff_design_intent\" /></p>\n\n## <T k=\"common:doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.usage\" /></th><th><T k=\"common:doc.recommendation\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><T k=\"docs_data_display_complex:doc.jsondiff_choice_self\" /></td><td>JsonDiffViewer</td></tr>\n    <tr><td><T k=\"docs_data_display_complex:doc.jsondiff_choice_codediff\" /></td><td>CodeDiffViewer</td></tr>\n    <tr><td><T k=\"docs_data_display_complex:doc.jsondiff_choice_jsonviewer\" /></td><td>JsonViewer</td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"anatomy\" />\n\n## <T k=\"common:doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"docs_data_display_complex:doc.jsondiff_a11y_1\" /></li>\n  <li><T k=\"docs_data_display_complex:doc.jsondiff_a11y_2\" /></li>\n</ul>\n\n## <T k=\"common:doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.scenario\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><strong><T k=\"docs_data_display_complex:doc.jsondiff_scenario_1_title\" /></strong></td><td><T k=\"docs_data_display_complex:doc.jsondiff_scenario_1_desc\" /></td></tr>\n    <tr><td><strong><T k=\"docs_data_display_complex:doc.jsondiff_scenario_2_title\" /></strong></td><td><T k=\"docs_data_display_complex:doc.jsondiff_scenario_2_desc\" /></td></tr>\n  </tbody>\n</table>\n\n## <T k=\"common:doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"docs_data_display_complex:doc.jsondiff_practice_1\" /></li>\n  <li><T k=\"docs_data_display_complex:doc.jsondiff_practice_2\" /></li>\n</ul>\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={JsonDiffViewerStories.Default} />\n<Canvas of={JsonDiffViewerStories.UnifiedView} />\n<Canvas of={JsonDiffViewerStories.NullToObject} />\n<Canvas of={JsonDiffViewerStories.ArrayDiff} />\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"props\" />\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"tokens\" />\n\n## <T k=\"common:doc.keyboard_nav_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.key\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Tab</td><td><T k=\"docs_data_display_complex:doc.jsondiff_kb_tab\" /></td></tr>\n    <tr><td>Enter / Space</td><td><T k=\"docs_data_display_complex:doc.jsondiff_kb_activate\" /></td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"i18n\" />\n\n<Docgen componentName=\"JsonDiffViewer\" section=\"test\" />\n",
+          "summary": "## ## JsonDiffViewer CodeDiffViewer JsonViewer ## ## ## ## ## Tab Enter / Space"
+        }
+      }
+    }
+  }
+}

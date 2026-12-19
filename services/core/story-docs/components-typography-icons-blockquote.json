@@ -1,0 +1,278 @@
+{
+  "components": {
+    "components-typography-icons-blockquote": {
+      "id": "components-typography-icons-blockquote",
+      "name": "Blockquote",
+      "path": "./stories/typography/Blockquote/Blockquote.stories.tsx",
+      "import": "import { Blockquote } from 'wimui';",
+      "stories": {
+        "components-typography-icons-blockquote--default": {
+          "id": "components-typography-icons-blockquote--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote content={t('story.quote_default')} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_default')} />;\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--with-cite": {
+          "id": "components-typography-icons-blockquote--with-cite",
+          "name": "With Cite",
+          "snippet": "const WithCite = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote content={t('story.quote_design')} cite=\"Steve Jobs\" />;\n};",
+          "template": [
+            "const WithCite = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "cite"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_design')} cite=\"Steve Jobs\" />;\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--large": {
+          "id": "components-typography-icons-blockquote--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote\n    size=\"lg\"\n    content={t('story.quote_work')}\n    cite=\"Steve Jobs\"\n  />;\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "cite",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.quote_work')}\n    cite=\"Steve Jobs\"\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--small": {
+          "id": "components-typography-icons-blockquote--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote\n    size=\"sm\"\n    content={t('story.quote_work')}\n    cite=\"Steve Jobs\"\n  />;\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "cite",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.quote_work')}\n    cite=\"Steve Jobs\"\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--no-border": {
+          "id": "components-typography-icons-blockquote--no-border",
+          "name": "No Border",
+          "snippet": "const NoBorder = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote\n    border={false}\n    content={t('story.quote_simple')}\n    cite=\"Leonardo da Vinci\"\n  />;\n};",
+          "template": [
+            "const NoBorder = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Blockquote",
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n    border={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "cite",
+                "border"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.quote_simple')}\n    cite=\"Leonardo da Vinci\"\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--various-colors": {
+          "id": "components-typography-icons-blockquote--various-colors",
+          "name": "Various Colors",
+          "snippet": "const VariousColors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <Blockquote content={t('story.quote_black')} color=\"text-primary\" />\n      <Blockquote content={t('story.quote_deepgray')} color=\"text-secondary\" />\n      <Blockquote content={t('story.quote_gray')} color=\"text-tertiary\" />\n      <div data-theme=\"dark\" style={{ backgroundColor: \"var(--wim-color-surface-void)\", padding: \"12px\", borderRadius: \"4px\" }}>\n        <Blockquote\n          content={t('story.quote_lightgray')}\n          color=\"text-disabled\"\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const VariousColors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_black')} color=\"text-primary\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_deepgray')} color=\"text-secondary\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_gray')} color=\"text-tertiary\" />\n      <div data-theme=\"dark\" style={{ backgroundColor: \"var(--wim-color-surface-void)\", padding: \"12px\", borderRadius: \"4px\" }}>\n        <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          content={t('story.quote_lightgray')}\n          color=\"text-disabled\"\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--intents": {
+          "id": "components-typography-icons-blockquote--intents",
+          "name": "Intents",
+          "snippet": "const Intents = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n      <Blockquote content={t('story.quote_default')} color=\"primary\" />\n      <Blockquote content={t('story.quote_work')} color=\"success\" />\n      <Blockquote content={t('story.quote_simple')} color=\"warning\" />\n      <Blockquote content={t('story.quote_design')} color=\"danger\" />\n      <Blockquote content={t('story.quote_measure')} color=\"info\" />\n    </div>\n  );\n};",
+          "template": [
+            "const Intents = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_default')} color=\"primary\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_work')} color=\"success\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_simple')} color=\"warning\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_design')} color=\"danger\" />\n      <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_measure')} color=\"info\" />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-blockquote--as-child": {
+          "id": "components-typography-icons-blockquote--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Blockquote content={t('story.quote_default')} asChild>\n      <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-variant)\" }}>\n        {t('story.quote_default')}\n      </div>\n    </Blockquote>\n  );\n};",
+          "template": [
+            "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Blockquote",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t('story.quote_default')} asChild>\n      <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-variant)\" }}>\n        {t('story.quote_default')}\n      </div>\n    </Blockquote>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

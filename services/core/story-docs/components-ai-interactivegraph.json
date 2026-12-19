@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-ai-interactivegraph": {
+      "id": "components-ai-interactivegraph",
+      "name": "InteractiveGraph",
+      "path": "./stories/ai/InteractiveGraph/InteractiveGraph.stories.tsx",
+      "import": "import { InteractiveGraph } from 'wimui';",
+      "stories": {
+        "components-ai-interactivegraph--default": {
+          "id": "components-ai-interactivegraph--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const graphNodes = [\n    { id: \"1\", position: { x: 200, y: 0 }, data: { label: t(\"story.interactive_graph_node1\") } },\n    { id: \"2\", position: { x: 200, y: 150 }, data: { label: t(\"story.interactive_graph_node2\") } },\n    { id: \"3\", position: { x: 200, y: 300 }, data: { label: t(\"story.interactive_graph_node3\") } },\n  ];\n\n  const graphEdges = [\n    { id: \"e1-2\", source: \"1\", target: \"2\", animated: true },\n    { id: \"e2-3\", source: \"2\", target: \"3\", animated: true },\n  ];\n\n  return (\n    <div style={{ width: \"100%\", height: \"500px\", padding: \"20px\", boxSizing: \"border-box\" }}>\n      <div style={{ width: \"100%\", height: \"100%\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"8px\", overflow: \"hidden\" }}>\n        <InteractiveGraph nodes={graphNodes} edges={graphEdges} height=\"100%\" />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  const graphNodes = [\n    { id: \"1\", position: { x: 200, y: 0 }, data: { label: t(\"story.interactive_graph_node1\") } },\n    { id: \"2\", position: { x: 200, y: 150 }, data: { label: t(\"story.interactive_graph_node2\") } },\n    { id: \"3\", position: { x: 200, y: 300 }, data: { label: t(\"story.interactive_graph_node3\") } },\n  ];\n\n  const graphEdges = [\n    { id: \"e1-2\", source: \"1\", target: \"2\", animated: true },\n    { id: \"e2-3\", source: \"2\", target: \"3\", animated: true },\n  ];\n\n  return (\n    <div style={{ width: \"100%\", height: \"500px\", padding: \"20px\", boxSizing: \"border-box\" }}>\n      <div style={{ width: \"100%\", height: \"100%\", border: \"1px solid var(--wim-color-border)\", borderRadius: \"8px\", overflow: \"hidden\" }}>\n        <InteractiveGraph nodes={graphNodes} edges={graphEdges} height=\"100%\" />\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

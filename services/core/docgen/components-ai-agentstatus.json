@@ -1,0 +1,238 @@
+{
+  "components": {
+    "components-ai-agentstatus": {
+      "id": "components-ai-agentstatus",
+      "path": "./stories/ai/AgentStatus/AgentStatus.stories.tsx",
+      "name": "AgentStatus",
+      "description": "AgentStatus displays the real-time state of an AI agent as a compact\nanimated indicator — idle, thinking, running, waiting, done, or error.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AgentStatus",
+        "exportName": "AgentStatus",
+        "filePath": "src/components/ai/AgentStatus/AgentStatus.tsx",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"thinking\" | \"running\" | \"waiting\" | \"done\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"thinking\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"waiting\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "Current state of the agent",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgentStatusProps",
+              "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgentStatusProps",
+                "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional description of what the agent is doing; falls back to the localized status label",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgentStatusProps",
+              "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgentStatusProps",
+                "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size variant",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "AgentStatusProps",
+              "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgentStatusProps",
+                "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the text label next to the indicator",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AgentStatusProps",
+              "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgentStatusProps",
+                "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgentStatusProps",
+              "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AgentStatusProps",
+                "fileName": "src/components/ai/AgentStatus/AgentStatus.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "Current state of the agent",
+          "type": {
+            "required": true,
+            "raw": "\"idle\" | \"thinking\" | \"running\" | \"waiting\" | \"done\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "thinking",
+              "running",
+              "waiting",
+              "done",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"thinking\" | \"running\" | \"waiting\" | \"done\" | \"error\""
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Optional description of what the agent is doing; falls back to the localized status label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size variant",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "Whether to show the text label next to the indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

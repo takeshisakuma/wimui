@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-data-structures-kanban": {
+      "id": "components-data-structures-kanban",
+      "path": "./stories/data-display/Kanban/Kanban.stories.tsx",
+      "name": "KanbanBoard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KanbanBoard",
+        "exportName": "KanbanBoard",
+        "filePath": "src/index.ts",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "KanbanColumnData[]",
+              "element": {
+                "name": "KanbanColumnData"
+              }
+            },
+            "description": "Kanban column data (for prop-driven usage).",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "onMove": {
+            "name": "onMove",
+            "required": false,
+            "type": {
+              "name": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+            },
+            "description": "Callback when a card is moved.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "onCardMove": {
+            "name": "onCardMove",
+            "required": false,
+            "type": {
+              "name": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+            },
+            "description": "Callback when a card is moved (legacy / alternative name).",
+            "defaultValue": null,
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "forceMobileUI": {
+            "name": "forceMobileUI",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to force the touch-device UI (the move button as a full-width bar under each card).\nWithout it, pointer devices show the move button in the card's corner on hover or focus.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "KanbanProps",
+              "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KanbanProps",
+                "fileName": "src/components/data-display/Kanban/Kanban.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "Kanban column data (for prop-driven usage).",
+          "type": {
+            "required": false,
+            "raw": "KanbanColumnData[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "KanbanColumnData"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "KanbanColumnData[]"
+            }
+          }
+        },
+        "onMove": {
+          "name": "onMove",
+          "description": "Callback when a card is moved.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+            }
+          }
+        },
+        "onCardMove": {
+          "name": "onCardMove",
+          "description": "Callback when a card is moved (legacy / alternative name).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(itemId: string, fromColumnId: string, toColumnId: string) => void"
+            }
+          }
+        },
+        "forceMobileUI": {
+          "name": "forceMobileUI",
+          "description": "Whether to force the touch-device UI (the move button as a full-width bar under each card).\nWithout it, pointer devices show the move button in the card's corner on hover or focus.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "components": {
+    "components-selection-controls-radiogroup": {
+      "id": "components-selection-controls-radiogroup",
+      "name": "RadioGroup",
+      "path": "./stories/form/RadioGroup/RadioGroup.stories.tsx",
+      "import": "import { RadioGroup } from 'wimui';",
+      "stories": {
+        "components-selection-controls-radiogroup--default": {
+          "id": "components-selection-controls-radiogroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const options = useDefaultOptions();\n  return (\n    <RadioGroup\n      options={options}\n      name=\"default-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const options = useDefaultOptions();\n  return (\n    <RadioGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "name",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      name=\"default-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radiogroup--horizontal": {
+          "id": "components-selection-controls-radiogroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const options = useDefaultOptions();\n  return (\n    <RadioGroup\n      options={options}\n      direction=\"horizontal\"\n      name=\"horizontal-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};",
+          "template": [
+            "const Horizontal = () => {\n  const options = useDefaultOptions();\n  return (\n    <RadioGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "direction",
+                "name",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      direction=\"horizontal\"\n      name=\"horizontal-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radiogroup--with-disabled-option": {
+          "id": "components-selection-controls-radiogroup--with-disabled-option",
+          "name": "With Disabled Option",
+          "snippet": "const WithDisabledOption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup\n      options={[\n        { label: t(\"story.radio_ship_standard\"), value: \"standard\" },\n        { label: t(\"story.radio_ship_express\"), value: \"express\" },\n        {\n          // 受け取り店舗が選べない、は無効状態の理由として実在する。\n          label: `${t(\"story.radio_ship_pickup\")} ${t(\"story.option_disabled\")}`,\n          value: \"pickup\",\n          disabled: true,\n        },\n      ]}\n      name=\"disabled-option-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};",
+          "template": [
+            "const WithDisabledOption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "name",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[\n        { label: t(\"story.radio_ship_standard\"), value: \"standard\" },\n        { label: t(\"story.radio_ship_express\"), value: \"express\" },\n        {\n          // 受け取り店舗が選べない、は無効状態の理由として実在する。\n          label: `${t(\"story.radio_ship_pickup\")} ${t(\"story.option_disabled\")}`,\n          value: \"pickup\",\n          disabled: true,\n        },\n      ]}\n      name=\"disabled-option-group\"\n      defaultValue=\"standard\"\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radiogroup--controlled": {
+          "id": "components-selection-controls-radiogroup--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useDefaultOptions();\n  const [value, setValue] = useState(\"standard\");\n  return (\n    <div>\n      <div style={{ marginBottom: \"1rem\" }}>\n        {t(\"story.radiogroup_selected\")}: {value}\n      </div>\n      <RadioGroup\n        options={options}\n        value={value}\n        onChange={setValue}\n        name=\"controlled-group\"\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useDefaultOptions();\n  const [value, setValue] = useState(\"standard\");\n  return (\n    <div>\n      <div style={{ marginBottom: \"1rem\" }}>\n        {t(\"story.radiogroup_selected\")}: {value}\n      </div>\n      <RadioGroup\n        options={options}\n        value={value}\n        onChange={setValue}\n        name=\"controlled-group\"\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radiogroup--long-label": {
+          "id": "components-selection-controls-radiogroup--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup\n      options={[\n        {\n          label: t(\"story.radio_long_label\"),\n          value: \"long1\",\n        },\n        {\n          label: t(\"story.radio_long_label\"),\n          value: \"long2\",\n        },\n      ]}\n      name=\"long-label-group\"\n    />\n  );\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[\n        {\n          label: t(\"story.radio_long_label\"),\n          value: \"long1\",\n        },\n        {\n          label: t(\"story.radio_long_label\"),\n          value: \"long2\",\n        },\n      ]}\n      name=\"long-label-group\"\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radiogroup--cards": {
+          "id": "components-selection-controls-radiogroup--cards",
+          "name": "Cards",
+          "snippet": "const Cards = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup\n      variant=\"card\"\n      name=\"delivery\"\n      label={t(\"story.radio_card_label\")}\n      defaultValue=\"standard\"\n      options={[\n        { label: t(\"story.radio_card_standard\"), value: \"standard\", description: t(\"story.radio_card_standard_desc\") },\n        { label: t(\"story.radio_card_express\"), value: \"express\", description: t(\"story.radio_card_express_desc\") },\n        { label: t(\"story.radio_card_pickup\"), value: \"pickup\", description: t(\"story.radio_card_pickup_desc\") },\n        { label: t(\"story.radio_card_sameday\"), value: \"sameday\", description: t(\"story.radio_card_sameday_desc\"), disabled: true },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Cards = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "name",
+                "label",
+                "defaultValue",
+                "options"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"card\"\n      name=\"delivery\"\n      label={t(\"story.radio_card_label\")}\n      defaultValue=\"standard\"\n      options={[\n        { label: t(\"story.radio_card_standard\"), value: \"standard\", description: t(\"story.radio_card_standard_desc\") },\n        { label: t(\"story.radio_card_express\"), value: \"express\", description: t(\"story.radio_card_express_desc\") },\n        { label: t(\"story.radio_card_pickup\"), value: \"pickup\", description: t(\"story.radio_card_pickup_desc\") },\n        { label: t(\"story.radio_card_sameday\"), value: \"sameday\", description: t(\"story.radio_card_sameday_desc\"), disabled: true },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "カードで選ぶ（T365）。カードは選択肢の `<label>` なので、どこを押しても選べる。説明文は入力から\n`aria-describedby` で指す。当日便は、この住所では使えない（無効の選択肢）。"
+        },
+        "components-selection-controls-radiogroup--cards-horizontal": {
+          "id": "components-selection-controls-radiogroup--cards-horizontal",
+          "name": "Cards Horizontal",
+          "snippet": "const CardsHorizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup\n      direction=\"horizontal\"\n      variant=\"card\"\n      name=\"delivery\"\n      label={t(\"story.radio_card_label\")}\n      defaultValue=\"standard\"\n      options={[\n        { label: t(\"story.radio_card_standard\"), value: \"standard\", description: t(\"story.radio_card_standard_desc\") },\n        { label: t(\"story.radio_card_express\"), value: \"express\", description: t(\"story.radio_card_express_desc\") },\n        { label: t(\"story.radio_card_pickup\"), value: \"pickup\", description: t(\"story.radio_card_pickup_desc\") },\n        { label: t(\"story.radio_card_sameday\"), value: \"sameday\", description: t(\"story.radio_card_sameday_desc\"), disabled: true },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const CardsHorizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n      direction=\"horizontal\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "name",
+                "label",
+                "defaultValue",
+                "options",
+                "direction"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"card\"\n      name=\"delivery\"\n      label={t(\"story.radio_card_label\")}\n      defaultValue=\"standard\"\n      options={[\n        { label: t(\"story.radio_card_standard\"), value: \"standard\", description: t(\"story.radio_card_standard_desc\") },\n        { label: t(\"story.radio_card_express\"), value: \"express\", description: t(\"story.radio_card_express_desc\") },\n        { label: t(\"story.radio_card_pickup\"), value: \"pickup\", description: t(\"story.radio_card_pickup_desc\") },\n        { label: t(\"story.radio_card_sameday\"), value: \"sameday\", description: t(\"story.radio_card_sameday_desc\"), disabled: true },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "横に並べたカード。幅が足りないと、1 列に落ちる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

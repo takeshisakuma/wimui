@@ -1,0 +1,181 @@
+{
+  "components": {
+    "components-utilities-scrollarea": {
+      "id": "components-utilities-scrollarea",
+      "path": "./stories/layout/ScrollArea/ScrollArea.stories.tsx",
+      "name": "ScrollArea",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollArea",
+        "exportName": "ScrollArea",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "text": {
+            "name": "text",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display (alternative to children)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "scrollAxis": {
+            "name": "scrollAxis",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"x\" | \"y\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"x\""
+                },
+                {
+                  "value": "\"y\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Axis along which scrolling is allowed",
+            "defaultValue": {
+              "value": "\"y\""
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Maximum height before scrolling (a CSS value, so units other than px are supported)",
+            "defaultValue": {
+              "value": "`10rem`"
+            },
+            "parent": {
+              "name": "ScrollAreaProps",
+              "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/ScrollArea/ScrollArea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content to display",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "Content to display (alternative to children)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "scrollAxis": {
+          "name": "scrollAxis",
+          "description": "Axis along which scrolling is allowed",
+          "type": {
+            "required": false,
+            "raw": "\"x\" | \"y\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "x",
+              "y",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"x\" | \"y\" | \"both\""
+            },
+            "defaultValue": {
+              "summary": "\"y\""
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Maximum height before scrolling (a CSS value, so units other than px are supported)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "`10rem`"
+            }
+          }
+        }
+      }
+    }
+  }
+}

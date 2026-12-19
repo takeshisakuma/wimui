@@ -1,0 +1,825 @@
+{
+  "components": {
+    "components-data-structures-datagrid": {
+      "id": "components-data-structures-datagrid",
+      "path": "./stories/data-display/DataGrid/DataGrid.stories.tsx",
+      "name": "DataGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataGrid",
+        "exportName": "DataGrid",
+        "filePath": "src/index.ts",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "DataGridColumn<Record<string, unknown>>[]",
+              "element": {
+                "name": "DataGridColumn<Record<string, unknown>>"
+              }
+            },
+            "description": "Column definitions",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "Record<string, unknown>[]",
+              "element": {
+                "name": "Record<string, unknown>"
+              }
+            },
+            "description": "Row data",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "rowKey": {
+            "name": "rowKey",
+            "required": false,
+            "type": {
+              "name": "string | ((record: Record<string, unknown>) => string) | undefined"
+            },
+            "description": "Row key: a field name or a function that derives the key from a record",
+            "defaultValue": {
+              "value": "\"id\""
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean | \"blocking\" | \"refresh\" | undefined"
+            },
+            "description": "Loading state.\n`true` / `\"blocking\"` fades the grid and blocks interaction (first load — the\nrows are not there yet, or are about to be replaced wholesale).\n`\"refresh\"` only announces `aria-busy`: the rows stay readable and usable while\nfresh data is fetched. It deliberately does not dim, because fading the content\ndrops secondary text below the AA contrast floor.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "striped": {
+            "name": "striped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show striped (zebra) rows",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show borders between cells",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "hoverable": {
+            "name": "hoverable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether rows highlight on hover",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "stickyHeader": {
+            "name": "stickyHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the header sticks to the top while scrolling",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the grid (enables vertical scrolling)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Maximum height of the grid (enables vertical scrolling)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "emptyMessage": {
+            "name": "emptyMessage",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Message or element to display when there are no rows. Defaults to a localized\n\"No data\" text; pass `null` to show nothing. Not shown during a blocking `loading`\n(the rows are not there yet, so \"no data\" would be untrue).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "mobileCard": {
+            "name": "mobileCard",
+            "required": false,
+            "type": {
+              "name": "boolean | \"sm\" | \"md\" | undefined"
+            },
+            "description": "Enable the card layout below a container width (`true`/`\"sm\"` = 576px, `\"md\"` = 768px)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "selection": {
+            "name": "selection",
+            "required": false,
+            "type": {
+              "name": "boolean | SelectionConfig<Record<string, unknown>> | undefined"
+            },
+            "description": "Row selection: a boolean shorthand or a full configuration object",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "selectedRowKeys": {
+            "name": "selectedRowKeys",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Selected row keys (used with boolean `selection`)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(keys: string[], records: Record<string, unknown>[]) => void"
+            },
+            "description": "Selection change callback (used with boolean `selection`)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "sortConfig": {
+            "name": "sortConfig",
+            "required": false,
+            "type": {
+              "name": "{ key: string; direction: \"none\" | \"desc\" | \"asc\"; }"
+            },
+            "description": "Current sort configuration",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "onSortChange": {
+            "name": "onSortChange",
+            "required": false,
+            "type": {
+              "name": "(key: string, direction: \"none\" | \"desc\" | \"asc\") => void"
+            },
+            "description": "Callback when the sort configuration changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "pagination": {
+            "name": "pagination",
+            "required": false,
+            "type": {
+              "name": "false | { current: number; pageSize: number; total: number; onChange: (page: number, pageSize: number) => void; } | undefined"
+            },
+            "description": "Pagination configuration, or false to disable pagination",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "infiniteScroll": {
+            "name": "infiniteScroll",
+            "required": false,
+            "type": {
+              "name": "{ hasMore: boolean; onLoadMore: () => void; threshold?: number | undefined; }"
+            },
+            "description": "Infinite-scroll configuration for dynamic loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessibility label for the grid",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the grid. Takes precedence over `ariaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the grid. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataGridProps",
+              "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/DataGrid/DataGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "Column definitions",
+          "type": {
+            "required": true,
+            "raw": "DataGridColumn<Record<string, unknown>>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DataGridColumn<Record<string, unknown>>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DataGridColumn<Record<string, unknown>>[]"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "Row data",
+          "type": {
+            "required": true,
+            "raw": "Record<string, unknown>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Record<string, unknown>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, unknown>[]"
+            }
+          }
+        },
+        "rowKey": {
+          "name": "rowKey",
+          "description": "Row key: a field name or a function that derives the key from a record",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((record: Record<string, unknown>) => string) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((record: Record<string, unknown>) => string) | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"id\""
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Loading state.\n`true` / `\"blocking\"` fades the grid and blocks interaction (first load — the\nrows are not there yet, or are about to be replaced wholesale).\n`\"refresh\"` only announces `aria-busy`: the rows stay readable and usable while\nfresh data is fetched. It deliberately does not dim, because fading the content\ndrops secondary text below the AA contrast floor.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"blocking\" | \"refresh\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"blocking\" | \"refresh\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "Whether to show striped (zebra) rows",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Whether to show borders between cells",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hoverable": {
+          "name": "hoverable",
+          "description": "Whether rows highlight on hover",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "Whether the header sticks to the top while scrolling",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the grid (enables vertical scrolling)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "Maximum height of the grid (enables vertical scrolling)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "emptyMessage": {
+          "name": "emptyMessage",
+          "description": "Message or element to display when there are no rows. Defaults to a localized\n\"No data\" text; pass `null` to show nothing. Not shown during a blocking `loading`\n(the rows are not there yet, so \"no data\" would be untrue).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "mobileCard": {
+          "name": "mobileCard",
+          "description": "Enable the card layout below a container width (`true`/`\"sm\"` = 576px, `\"md\"` = 768px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"sm\" | \"md\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"sm\" | \"md\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "selection": {
+          "name": "selection",
+          "description": "Row selection: a boolean shorthand or a full configuration object",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | SelectionConfig<Record<string, unknown>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | SelectionConfig<Record<string, unknown>> | undefined"
+            }
+          }
+        },
+        "selectedRowKeys": {
+          "name": "selectedRowKeys",
+          "description": "Selected row keys (used with boolean `selection`)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Selection change callback (used with boolean `selection`)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: string[], records: Record<string, unknown>[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: string[], records: Record<string, unknown>[]) => void"
+            }
+          }
+        },
+        "sortConfig": {
+          "name": "sortConfig",
+          "description": "Current sort configuration",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ key: string; direction: \"none\" | \"desc\" | \"asc\"; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ key: string; direction: \"none\" | \"desc\" | \"asc\"; }"
+            }
+          }
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "Callback when the sort configuration changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string, direction: \"none\" | \"desc\" | \"asc\") => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string, direction: \"none\" | \"desc\" | \"asc\") => void"
+            }
+          }
+        },
+        "pagination": {
+          "name": "pagination",
+          "description": "Pagination configuration, or false to disable pagination",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "false | { current: number; pageSize: number; total: number; onChange: (page: number, pageSize: number) => void; } | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "false | { current: number; pageSize: number; total: number; onChange: (page: number, pageSize: number) => void; } | undefined"
+            }
+          }
+        },
+        "infiniteScroll": {
+          "name": "infiniteScroll",
+          "description": "Infinite-scroll configuration for dynamic loading",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ hasMore: boolean; onLoadMore: () => void; threshold?: number | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ hasMore: boolean; onLoadMore: () => void; threshold?: number | undefined; }"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessibility label for the grid",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the grid. Takes precedence over `ariaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the grid. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

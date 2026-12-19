@@ -1,0 +1,336 @@
+{
+  "components": {
+    "components-navigation-elements-hamburgermenu": {
+      "id": "components-navigation-elements-hamburgermenu",
+      "path": "./stories/navigation/HamburgerMenu/HamburgerMenu.stories.tsx",
+      "name": "HamburgerMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HamburgerMenu",
+        "exportName": "HamburgerMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, merge button props onto the child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is open",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Callback function when the menu is toggled",
+            "defaultValue": null,
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called with the next open state: the opposite of `open` when the button is pressed, and\nfalse when Escape is pressed while the menu is open. Escape also moves focus back to the\nbutton. Without this callback the button cannot close on Escape, because `open` is controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the hamburger menu",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the bars",
+            "defaultValue": null,
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "visibleBelow": {
+            "name": "visibleBelow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Show only below the given breakpoint (e.g. \"md\" matches Sidebar's mobile drawer range)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "HamburgerMenuProps",
+              "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HamburgerMenuProps",
+                "fileName": "src/components/navigation/HamburgerMenu/HamburgerMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, merge button props onto the child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the menu is open",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Callback function when the menu is toggled",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called with the next open state: the opposite of `open` when the button is pressed, and\nfalse when Escape is pressed while the menu is open. Escape also moves focus back to the\nbutton. Without this callback the button cannot close on Escape, because `open` is controlled.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the hamburger menu",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color of the bars",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "visibleBelow": {
+          "name": "visibleBelow",
+          "description": "Show only below the given breakpoint (e.g. \"md\" matches Sidebar's mobile drawer range)",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Custom class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

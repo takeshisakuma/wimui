@@ -1,0 +1,669 @@
+{
+  "v": 1,
+  "docs": {
+    "getting-started-installation--docs": {
+      "id": "getting-started-installation--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/getting-started-installation--docs.json#/components/getting-started-installation--docs/docs/getting-started-installation--docs"
+      },
+      "title": "Getting Started/Installation",
+      "summary": "export const RightArrow = () => ( ); WIM UI --- ## npm test"
+    },
+    "getting-started-registry--docs": {
+      "id": "getting-started-registry--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/getting-started-registry--docs.json#/components/getting-started-registry--docs/docs/getting-started-registry--docs"
+      },
+      "title": "Getting Started/Registry",
+      "summary": "--- ## npm run i18n:check"
+    },
+    "getting-started-using-with-ai--docs": {
+      "id": "getting-started-using-with-ai--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/getting-started-using-with-ai--docs.json#/components/getting-started-using-with-ai--docs/docs/getting-started-using-with-ai--docs"
+      },
+      "title": "Getting Started/Using with AI",
+      "summary": "llms.txt llms-full.txt llms/&lt;Component&gt;.md"
+    },
+    "getting-started-playground--docs": {
+      "id": "getting-started-playground--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/getting-started-playground--docs.json#/components/getting-started-playground--docs/docs/getting-started-playground--docs"
+      },
+      "title": "Getting Started/Playground"
+    },
+    "foundation-philosophy--docs": {
+      "id": "foundation-philosophy--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-philosophy--docs.json#/components/foundation-philosophy--docs/docs/foundation-philosophy--docs"
+      },
+      "title": "Foundation/Philosophy",
+      "summary": "# --- ## --- --- ## npm run test"
+    },
+    "foundation-accessibility--docs": {
+      "id": "foundation-accessibility--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-accessibility--docs.json#/components/foundation-accessibility--docs/docs/foundation-accessibility--docs"
+      },
+      "title": "Foundation/Accessibility",
+      "summary": "# --- ## --- ## --- ## ### --- ## --- ## npm run test npm run test --- ## npm run test"
+    },
+    "foundation-voice-tone--docs": {
+      "id": "foundation-voice-tone--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-voice-tone--docs.json#/components/foundation-voice-tone--docs/docs/foundation-voice-tone--docs"
+      },
+      "title": "Foundation/Voice & Tone",
+      "summary": "# ## ## --- ## npm run i18n:check"
+    },
+    "foundation-accessibility-status--docs": {
+      "id": "foundation-accessibility-status--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-accessibility-status--docs.json#/components/foundation-accessibility-status--docs/docs/foundation-accessibility-status--docs"
+      },
+      "title": "Foundation/Accessibility Status"
+    },
+    "foundation-intents--docs": {
+      "id": "foundation-intents--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-intents--docs.json#/components/foundation-intents--docs/docs/foundation-intents--docs"
+      },
+      "title": "Foundation/Intents",
+      "summary": "# --- ## primary success info warning danger neutral ### ### --- ## ButtonIntent default d..."
+    },
+    "foundation-sizes--docs": {
+      "id": "foundation-sizes--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-sizes--docs.json#/components/foundation-sizes--docs/docs/foundation-sizes--docs"
+      },
+      "title": "Foundation/Sizes",
+      "summary": "# --- ## ## sm md lg --- ## --wim-height-xs 24px 20px --wim-height-sm 32px 28px --wim-heig..."
+    },
+    "foundation-variants--docs": {
+      "id": "foundation-variants--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-variants--docs.json#/components/foundation-variants--docs/docs/foundation-variants--docs"
+      },
+      "title": "Foundation/Variants",
+      "summary": "# --- ## solid outline subtle ghost --- ## ButtonVariant solid · outline · ghost FieldVari..."
+    },
+    "foundation-width-placement--docs": {
+      "id": "foundation-width-placement--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundation-width-placement--docs.json#/components/foundation-width-placement--docs/docs/foundation-width-placement--docs"
+      },
+      "title": "Foundation/Width & Placement",
+      "summary": "# --- ## ### ### ### Stack Grid Container --- ## Box Center Container Stack FloatButton Sn..."
+    },
+    "token-overview--docs": {
+      "id": "token-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-overview--docs.json#/components/token-overview--docs/docs/token-overview--docs"
+      },
+      "title": "Token/Overview",
+      "summary": "# --- ## npm run tokens:build"
+    },
+    "token-colors--docs": {
+      "id": "token-colors--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-colors--docs.json#/components/token-colors--docs/docs/token-colors--docs"
+      },
+      "title": "Token/Colors",
+      "summary": "```scss // Recommended hover pattern (Lightness adjustment) .my-component ``` ```scss // ✅..."
+    },
+    "token-typography-tokens--docs": {
+      "id": "token-typography-tokens--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-typography-tokens--docs.json#/components/token-typography-tokens--docs/docs/token-typography-tokens--docs"
+      },
+      "title": "Token/Typography Tokens",
+      "summary": "Default `\"Noto Sans\", \"Segoe UI\", \"Roboto\", \"Helvetica Neue\", \"arial\", \"sans-serif\", \"Appl..."
+    },
+    "token-spacings-radius--docs": {
+      "id": "token-spacings-radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-spacings-radius--docs.json#/components/token-spacings-radius--docs/docs/token-spacings-radius--docs"
+      },
+      "title": "Token/Spacings & Radius",
+      "summary": "1px --wim-border-width-thin 2px --wim-border-width-thick --- ## npm run tokens:build"
+    },
+    "token-density--docs": {
+      "id": "token-density--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-density--docs.json#/components/token-density--docs/docs/token-density--docs"
+      },
+      "title": "Token/Density",
+      "summary": "comfortable () compact --wim-height-xs|sm|md|lg --wim-control-padding-x|y-sm|md|lg --wim-f..."
+    },
+    "token-effects--docs": {
+      "id": "token-effects--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-effects--docs.json#/components/token-effects--docs/docs/token-effects--docs"
+      },
+      "title": "Token/Effects",
+      "summary": "(XS) (MD) --wim-opacity-disabled (0.6) --wim-opacity-ghost (0.5) --wim-opacity-secondary (..."
+    },
+    "token-breakpoints--docs": {
+      "id": "token-breakpoints--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-breakpoints--docs.json#/components/token-breakpoints--docs/docs/token-breakpoints--docs"
+      },
+      "title": "Token/Breakpoints",
+      "summary": "`sm` 576px `md` 768px `lg` 992px `xl` 1200px `@include up($breakpoint)` ```scss @use \"../...."
+    },
+    "token-pccs--docs": {
+      "id": "token-pccs--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-pccs--docs.json#/components/token-pccs--docs/docs/token-pccs--docs"
+      },
+      "title": "Token/PCCS",
+      "summary": "`tokens/color/base.json` --- ## npm run i18n:check"
+    },
+    "token-theme--docs": {
+      "id": "token-theme--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/token-theme--docs.json#/components/token-theme--docs/docs/token-theme--docs"
+      },
+      "title": "Token/Theme",
+      "summary": "data-theme=\"dark\" data-theme=\"light\""
+    },
+    "standardization-overview--docs": {
+      "id": "standardization-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-overview--docs.json#/components/standardization-overview--docs/docs/standardization-overview--docs"
+      },
+      "title": "Standardization/Overview",
+      "summary": "# --- ## --- ## ### ### ### ### ### ### --- ## --- ## npm run i18n:check"
+    },
+    "standardization-styling-standardization--docs": {
+      "id": "standardization-styling-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-styling-standardization--docs.json#/components/standardization-styling-standardization--docs/docs/standardization-styling-standardization--docs"
+      },
+      "title": "Standardization/Styling Standardization",
+      "summary": "# --- ## --- ## --- ## ```scss // BAD .wim-component // GOOD .wim-component ``` --- ## npm..."
+    },
+    "standardization-labeling-standardization--docs": {
+      "id": "standardization-labeling-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-labeling-standardization--docs.json#/components/standardization-labeling-standardization--docs/docs/standardization-labeling-standardization--docs"
+      },
+      "title": "Standardization/Labeling Standardization",
+      "summary": "# --- ## --- ## --- ## Badge Tag Chip Label Legend Badge Tag Chip --- ## npm run i18n:chec..."
+    },
+    "standardization-action-standardization--docs": {
+      "id": "standardization-action-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-action-standardization--docs.json#/components/standardization-action-standardization--docs/docs/standardization-action-standardization--docs"
+      },
+      "title": "Standardization/Action Standardization",
+      "summary": "# --- ## --- ## --- ## Button IconButton CopyButton LinkButton FileUpload BackTop FloatBut..."
+    },
+    "standardization-input-area-standardization--docs": {
+      "id": "standardization-input-area-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-input-area-standardization--docs.json#/components/standardization-input-area-standardization--docs/docs/standardization-input-area-standardization--docs"
+      },
+      "title": "Standardization/Input Area Standardization",
+      "summary": "# --- ## --- ## --- ## --- --- ## Input Select Combobox MultiSelect TreeSelect Cascader Da..."
+    },
+    "standardization-numeric-input-standardization--docs": {
+      "id": "standardization-numeric-input-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-numeric-input-standardization--docs.json#/components/standardization-numeric-input-standardization--docs/docs/standardization-numeric-input-standardization--docs"
+      },
+      "title": "Standardization/Numeric Input Standardization",
+      "summary": "# --- ## • • • npm run i18n:check"
+    },
+    "standardization-selection-group-standardization--docs": {
+      "id": "standardization-selection-group-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-selection-group-standardization--docs.json#/components/standardization-selection-group-standardization--docs/docs/standardization-selection-group-standardization--docs"
+      },
+      "title": "Standardization/Selection Group Standardization",
+      "summary": "# --- ## --- ## --- ## Tabs`tablist` SegmentedControl`radiogroup` TabNavigation`navigation..."
+    },
+    "standardization-range-selection-standardization--docs": {
+      "id": "standardization-range-selection-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-range-selection-standardization--docs.json#/components/standardization-range-selection-standardization--docs/docs/standardization-range-selection-standardization--docs"
+      },
+      "title": "Standardization/Range Selection Standardization",
+      "summary": "# --- ## --- ## --- ## Slider RangeSlider Calendar RangeCalendar Slider RangeSlider Calend..."
+    },
+    "standardization-data-display-standardization--docs": {
+      "id": "standardization-data-display-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-data-display-standardization--docs.json#/components/standardization-data-display-standardization--docs/docs/standardization-data-display-standardization--docs"
+      },
+      "title": "Standardization/Data Display Standardization",
+      "summary": "# --- ## --- ## --- ## Card DescriptionList List Stats Card DescriptionList List --- ## np..."
+    },
+    "standardization-data-indicator-standardization--docs": {
+      "id": "standardization-data-indicator-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-data-indicator-standardization--docs.json#/components/standardization-data-indicator-standardization--docs/docs/standardization-data-indicator-standardization--docs"
+      },
+      "title": "Standardization/Data Indicator Standardization",
+      "summary": "# --- ## --- ## --- ## Badge Tag Chip Indicator Badge Tag Chip --- ## npm run i18n:check"
+    },
+    "standardization-list-item-standardization--docs": {
+      "id": "standardization-list-item-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-list-item-standardization--docs.json#/components/standardization-list-item-standardization--docs/docs/standardization-list-item-standardization--docs"
+      },
+      "title": "Standardization/List Item Standardization",
+      "summary": "# --- ## --- ## --- ## Select ContextMenu Dropdown Menu Combobox MultiSelect Cascader Comm..."
+    },
+    "standardization-table-standardization--docs": {
+      "id": "standardization-table-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-table-standardization--docs.json#/components/standardization-table-standardization--docs/docs/standardization-table-standardization--docs"
+      },
+      "title": "Standardization/Table Standardization",
+      "summary": "# --- ## --- ## --- ## Table DataGrid Table DataGrid --- ## npm run i18n:check"
+    },
+    "standardization-state-area-standardization--docs": {
+      "id": "standardization-state-area-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-state-area-standardization--docs.json#/components/standardization-state-area-standardization--docs/docs/standardization-state-area-standardization--docs"
+      },
+      "title": "Standardization/State Area Standardization",
+      "summary": "# --- ## --- ## --- ## EmptyState`extra` Result`extra` Dropzone EmptyState Result Dropzone..."
+    },
+    "standardization-sequence-standardization--docs": {
+      "id": "standardization-sequence-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-sequence-standardization--docs.json#/components/standardization-sequence-standardization--docs/docs/standardization-sequence-standardization--docs"
+      },
+      "title": "Standardization/Sequence Standardization",
+      "summary": "# --- ## --- ## --- ## --- ## npm run i18n:check"
+    },
+    "standardization-feedback-standardization--docs": {
+      "id": "standardization-feedback-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-feedback-standardization--docs.json#/components/standardization-feedback-standardization--docs/docs/standardization-feedback-standardization--docs"
+      },
+      "title": "Standardization/Feedback Standardization",
+      "summary": "# --- ## --- ## --- ## Alert Toast Banner Notification Snackbar Popconfirm Toast Alert ---..."
+    },
+    "standardization-progress-indicator-standardization--docs": {
+      "id": "standardization-progress-indicator-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-progress-indicator-standardization--docs.json#/components/standardization-progress-indicator-standardization--docs/docs/standardization-progress-indicator-standardization--docs"
+      },
+      "title": "Standardization/Progress Indicator Standardization",
+      "summary": "# --- ## --- ## --- ## ### ### ### ### ### Spinner Progress Skeleton ProgressRing Loader -..."
+    },
+    "standardization-overlay-standardization--docs": {
+      "id": "standardization-overlay-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-overlay-standardization--docs.json#/components/standardization-overlay-standardization--docs/docs/standardization-overlay-standardization--docs"
+      },
+      "title": "Standardization/Overlay Standardization",
+      "summary": "# --- ## --- ## --- ## Dialog Drawer BottomSheet Popover ContextMenu Dialog Popover Bottom..."
+    },
+    "standardization-navigation-standardization--docs": {
+      "id": "standardization-navigation-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-navigation-standardization--docs.json#/components/standardization-navigation-standardization--docs/docs/standardization-navigation-standardization--docs"
+      },
+      "title": "Standardization/Navigation Standardization",
+      "summary": "# --- ## --- ## --- ## Tabs TabNavigation SegmentedControl Breadcrumb Pagination Tabs Segm..."
+    },
+    "standardization-qa-standardization-summary--docs": {
+      "id": "standardization-qa-standardization-summary--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-qa-standardization-summary--docs.json#/components/standardization-qa-standardization-summary--docs/docs/standardization-qa-standardization-summary--docs"
+      },
+      "title": "Standardization/QA & Standardization Summary",
+      "summary": "# ## ### ## ## ## --- ## npm run i18n:check"
+    },
+    "standardization-form-labels--docs": {
+      "id": "standardization-form-labels--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-form-labels--docs.json#/components/standardization-form-labels--docs/docs/standardization-form-labels--docs"
+      },
+      "title": "Standardization/Form Labels",
+      "summary": "# ## --- ## --- ## ### --- ## --- ## npm run i18n:check"
+    },
+    "standardization-textarea-standardization--docs": {
+      "id": "standardization-textarea-standardization--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-textarea-standardization--docs.json#/components/standardization-textarea-standardization--docs/docs/standardization-textarea-standardization--docs"
+      },
+      "title": "Standardization/TextArea Standardization",
+      "summary": "# --- ## --- ## --- ## Textarea Mentions Input Textarea Mentions --- ## npm run i18n:check..."
+    },
+    "standardization-unit-selection--docs": {
+      "id": "standardization-unit-selection--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/standardization-unit-selection--docs.json#/components/standardization-unit-selection--docs/docs/standardization-unit-selection--docs"
+      },
+      "title": "Standardization/Unit Selection",
+      "summary": "# --- ## px % / fr vh / vw --- ## --- ## npm run i18n:check"
+    },
+    "architecture-internal-core-components--docs": {
+      "id": "architecture-internal-core-components--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/architecture-internal-core-components--docs.json#/components/architecture-internal-core-components--docs/docs/architecture-internal-core-components--docs"
+      },
+      "title": "Architecture/Internal Core Components",
+      "summary": "# --- ## --- ## InteractiveArea ### ### ### --- ## ### `Marquee`, `Carousel`, `Skeleton`, ..."
+    },
+    "architecture-css-strategy--docs": {
+      "id": "architecture-css-strategy--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/architecture-css-strategy--docs.json#/components/architecture-css-strategy--docs/docs/architecture-css-strategy--docs"
+      },
+      "title": "Architecture/CSS Strategy",
+      "summary": "# --- ## --- ## component --- ## --- ## --- ## --- ## npm run i18n:check"
+    },
+    "architecture-z-index-system--docs": {
+      "id": "architecture-z-index-system--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/architecture-z-index-system--docs.json#/components/architecture-z-index-system--docs/docs/architecture-z-index-system--docs"
+      },
+      "title": "Architecture/Z-Index System",
+      "summary": "# --- ## --wim-z-sidebar 900 --wim-z-overlay 1000 --wim-z-overlay-panel 1001 --wim-z-overl..."
+    },
+    "components-typography-icons-overview--docs": {
+      "id": "components-typography-icons-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-typography-icons-overview--docs.json#/components/components-typography-icons-overview--docs/docs/components-typography-icons-overview--docs"
+      },
+      "title": "Components/Typography & Icons/Overview",
+      "summary": "# ## Title `h1` - `h6` Text `p` Span `span` Blockquote `blockquote` Code `code` Kbd `kbd` ..."
+    },
+    "components-layout-overview--docs": {
+      "id": "components-layout-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-layout-overview--docs.json#/components/components-layout-overview--docs/docs/components-layout-overview--docs"
+      },
+      "title": "Components/Layout/Overview",
+      "summary": "# ## Stack Flex Group Grid SimpleGrid Box Center Aspect Ratio Container --- ## Bento Grid ..."
+    },
+    "components-buttons-overview--docs": {
+      "id": "components-buttons-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-buttons-overview--docs.json#/components/components-buttons-overview--docs/docs/components-buttons-overview--docs"
+      },
+      "title": "Components/Buttons/Overview",
+      "summary": "# --- ## Button IconButton LinkButton ButtonGroup CopyButton --- ## Button, IconButton, Li..."
+    },
+    "components-basic-inputs-overview--docs": {
+      "id": "components-basic-inputs-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-basic-inputs-overview--docs.json#/components/components-basic-inputs-overview--docs/docs/components-basic-inputs-overview--docs"
+      },
+      "title": "Components/Basic Inputs/Overview",
+      "summary": "# ## Input PasswordInput SearchInput NumberInput Textarea OtpInput InputMask Mentions --- ..."
+    },
+    "components-advanced-inputs-overview--docs": {
+      "id": "components-advanced-inputs-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-advanced-inputs-overview--docs.json#/components/components-advanced-inputs-overview--docs/docs/components-advanced-inputs-overview--docs"
+      },
+      "title": "Components/Advanced Inputs/Overview",
+      "summary": "# ## FileUpload Dropzone Rating SignaturePad Cascader Transfer TreeSelect --- ## npm run i..."
+    },
+    "components-selection-controls-overview--docs": {
+      "id": "components-selection-controls-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-selection-controls-overview--docs.json#/components/components-selection-controls-overview--docs/docs/components-selection-controls-overview--docs"
+      },
+      "title": "Components/Selection Controls/Overview",
+      "summary": "# ## Switch - SwitchGroup Checkbox CheckboxGroup Radio RadioGroup SegmentedControl Select ..."
+    },
+    "components-pickers-sliders-overview--docs": {
+      "id": "components-pickers-sliders-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-pickers-sliders-overview--docs.json#/components/components-pickers-sliders-overview--docs/docs/components-pickers-sliders-overview--docs"
+      },
+      "title": "Components/Pickers & Sliders/Overview",
+      "summary": "# ## Slider Range Slider DatePicker Range Calendar TimePicker ColorPicker ColorInput DateR..."
+    },
+    "components-form-layout-overview--docs": {
+      "id": "components-form-layout-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-form-layout-overview--docs.json#/components/components-form-layout-overview--docs/docs/components-form-layout-overview--docs"
+      },
+      "title": "Components/Form Layout/Overview",
+      "summary": "# ## Label InputGroup FieldError Fieldset Legend --- ## --- ## npm run i18n:check"
+    },
+    "components-data-containers-overview--docs": {
+      "id": "components-data-containers-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-data-containers-overview--docs.json#/components/components-data-containers-overview--docs/docs/components-data-containers-overview--docs"
+      },
+      "title": "Components/Data Containers/Overview",
+      "summary": "# ## Card Accordion FAQSection --- ## npm run i18n:check"
+    },
+    "components-data-indicators-overview--docs": {
+      "id": "components-data-indicators-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-data-indicators-overview--docs.json#/components/components-data-indicators-overview--docs/docs/components-data-indicators-overview--docs"
+      },
+      "title": "Components/Data Indicators/Overview",
+      "summary": "# ## Avatar AvatarGroup Badge Tag Indicator Watermark QRCode EmptyState Calendar --- ## np..."
+    },
+    "components-data-structures-overview--docs": {
+      "id": "components-data-structures-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-data-structures-overview--docs.json#/components/components-data-structures-overview--docs/docs/components-data-structures-overview--docs"
+      },
+      "title": "Components/Data Structures/Overview",
+      "summary": "# ## Table DataGrid SelectionBar PivotTable DescriptionList List TreeView Timeline Stats C..."
+    },
+    "components-alerts-notifications-overview--docs": {
+      "id": "components-alerts-notifications-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-alerts-notifications-overview--docs.json#/components/components-alerts-notifications-overview--docs/docs/components-alerts-notifications-overview--docs"
+      },
+      "title": "Components/Alerts & Notifications/Overview",
+      "summary": "# ## Alert Banner Notification Snackbar Toast Result Popconfirm --- ## npm run i18n:check"
+    },
+    "components-overlays-overview--docs": {
+      "id": "components-overlays-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-overlays-overview--docs.json#/components/components-overlays-overview--docs/docs/components-overlays-overview--docs"
+      },
+      "title": "Components/Overlays/Overview",
+      "summary": "# ## Dialog Confirm Drawer BottomSheet Popover Tooltip HoverCard Tour CommandPalette Dropd..."
+    },
+    "components-loading-states-overview--docs": {
+      "id": "components-loading-states-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-loading-states-overview--docs.json#/components/components-loading-states-overview--docs/docs/components-loading-states-overview--docs"
+      },
+      "title": "Components/Loading States/Overview",
+      "summary": "# ## Loader Spinner Progress Skeleton LoadingOverlay --- ## Spinner Loader --- ## npm run ..."
+    },
+    "components-navigation-elements-overview--docs": {
+      "id": "components-navigation-elements-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-navigation-elements-overview--docs.json#/components/components-navigation-elements-overview--docs/docs/components-navigation-elements-overview--docs"
+      },
+      "title": "Components/Navigation Elements/Overview",
+      "summary": "# ## Tabs Breadcrumb Pagination Anchor Stepper CommandPalette --- ## npm run i18n:check"
+    },
+    "components-navigation-utilities-overview--docs": {
+      "id": "components-navigation-utilities-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-navigation-utilities-overview--docs.json#/components/components-navigation-utilities-overview--docs/docs/components-navigation-utilities-overview--docs"
+      },
+      "title": "Components/Navigation Utilities/Overview",
+      "summary": "# ## Affix BackTop FloatButton SkipLink --- ## --- ## npm run i18n:check"
+    },
+    "components-media-overview--docs": {
+      "id": "components-media-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-media-overview--docs.json#/components/components-media-overview--docs/docs/components-media-overview--docs"
+      },
+      "title": "Components/Media/Overview",
+      "summary": "# ## Image Video Audio Carousel --- ## --- ## npm run i18n:check"
+    },
+    "components-visualization-overview--docs": {
+      "id": "components-visualization-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-visualization-overview--docs.json#/components/components-visualization-overview--docs/docs/components-visualization-overview--docs"
+      },
+      "title": "Components/Visualization/Overview",
+      "summary": "() () () `src/components/charts/` `src/components/helpers.ts` --- ## npm run i18n:check"
+    },
+    "components-utilities-overview--docs": {
+      "id": "components-utilities-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-utilities-overview--docs.json#/components/components-utilities-overview--docs/docs/components-utilities-overview--docs"
+      },
+      "title": "Components/Utilities/Overview",
+      "summary": "# ## Portal Transition --- ## Divider Scroll Progress Markdown Marquee --- ## --- ## npm r..."
+    },
+    "components-ai-overview--docs": {
+      "id": "components-ai-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-ai-overview--docs.json#/components/components-ai-overview--docs/docs/components-ai-overview--docs"
+      },
+      "title": "Components/AI/Overview",
+      "summary": "# --- ## `onSubmit`, `loading`, `showAttach`, `maxLength`, `maxRows` `onSubmit`, `onChange..."
+    },
+    "components-application-shell-overview--docs": {
+      "id": "components-application-shell-overview--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/components-application-shell-overview--docs.json#/components/components-application-shell-overview--docs/docs/components-application-shell-overview--docs"
+      },
+      "title": "Components/Application Shell/Overview",
+      "summary": "# ## AppShell Header Navbar Sidebar Footer TabBar --- ## Sidebar --- ## npm run i18n:check"
+    },
+    "guides-app-layout--docs": {
+      "id": "guides-app-layout--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-app-layout--docs.json#/components/guides-app-layout--docs/docs/guides-app-layout--docs"
+      },
+      "title": "Guides/App Layout",
+      "summary": "# --- ## Header, Navbar, SearchInput, Avatar --- ## Sidebar, Menu, TreeView, Accordion ---..."
+    },
+    "guides-form-ui--docs": {
+      "id": "guides-form-ui--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-form-ui--docs.json#/components/guides-form-ui--docs/docs/guides-form-ui--docs"
+      },
+      "title": "Guides/Form UI",
+      "summary": "# ## --- ## ### ### ### --- ## npm run i18n:check"
+    },
+    "guides-hierarchy-composition--docs": {
+      "id": "guides-hierarchy-composition--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-hierarchy-composition--docs.json#/components/guides-hierarchy-composition--docs/docs/guides-hierarchy-composition--docs"
+      },
+      "title": "Guides/Hierarchy & Composition",
+      "summary": "# --- ## () `AspectRatio`, `Box`, `Center`, `Blockquote`, `Code`, `Container`, `Divider`, ..."
+    },
+    "guides-hooks--docs": {
+      "id": "guides-hooks--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-hooks--docs.json#/components/guides-hooks--docs/docs/guides-hooks--docs"
+      },
+      "title": "Guides/Hooks",
+      "summary": "useMediaQuery useBreakpoint useBreakpointUp useBreakpointDown useToast useSnackbar useNoti..."
+    },
+    "guides-link-vs-button--docs": {
+      "id": "guides-link-vs-button--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-link-vs-button--docs.json#/components/guides-link-vs-button--docs/docs/guides-link-vs-button--docs"
+      },
+      "title": "Guides/Link vs Button",
+      "summary": "# ## ## Link () Button () --- ## ### ```html Proceed to Checkout ``` ### ```html Add to Ca..."
+    },
+    "guides-menu-vocabulary--docs": {
+      "id": "guides-menu-vocabulary--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-menu-vocabulary--docs.json#/components/guides-menu-vocabulary--docs/docs/guides-menu-vocabulary--docs"
+      },
+      "title": "Guides/Menu vocabulary",
+      "summary": "# ## ## ## ## --- ## npm run check:aliases"
+    },
+    "guides-icons--docs": {
+      "id": "guides-icons--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-icons--docs.json#/components/guides-icons--docs/docs/guides-icons--docs"
+      },
+      "title": "Guides/Icons",
+      "summary": "# ## ### ### --- ## - - --- ## --- ## npm run i18n:check"
+    }
+  }
+}

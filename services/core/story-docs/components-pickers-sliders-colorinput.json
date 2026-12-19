@@ -1,0 +1,152 @@
+{
+  "components": {
+    "components-pickers-sliders-colorinput": {
+      "id": "components-pickers-sliders-colorinput",
+      "name": "ColorInput",
+      "path": "./stories/form/ColorInput/ColorInput.stories.tsx",
+      "import": "import { ColorInput, Label } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-colorinput--default": {
+          "id": "components-pickers-sliders-colorinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_default\")}>\n      <ColorInput defaultValue=\"#0052cc\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_default\")}>\n      <ColorInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#0052cc\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorinput--with-icon": {
+          "id": "components-pickers-sliders-colorinput--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_icon\")}>\n      <ColorInput defaultValue=\"#0052cc\" leftIcon=\"CheckIcon\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_icon\")}>\n      <ColorInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#0052cc\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "leftIcon",
+              "text": " leftIcon=\"CheckIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "leftIcon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorinput--custom-states": {
+          "id": "components-pickers-sliders-colorinput--custom-states",
+          "name": "Custom States",
+          "snippet": "const CustomStates = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div>\n      <Label label={t(\"story.colorinput_states\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}>\n        <ColorInput\n          intent=\"default\"\n          defaultValue=\"#10b981\"\n          leftIcon=\"CheckCircleIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n        <ColorInput\n          intent=\"danger\"\n          defaultValue=\"#ef4444\"\n          leftIcon=\"AlertCircleIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n        <ColorInput\n          disabled\n          defaultValue=\"#6b7280\"\n          leftIcon=\"SettingsIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const CustomStates = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div>\n      <Label label={t(\"story.colorinput_states\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}>\n        <ColorInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "defaultValue",
+                "leftIcon",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          intent=\"default\"\n          defaultValue=\"#10b981\"\n          leftIcon=\"CheckCircleIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n        <ColorInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "defaultValue",
+                "leftIcon",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          intent=\"danger\"\n          defaultValue=\"#ef4444\"\n          leftIcon=\"AlertCircleIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n        <ColorInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "defaultValue",
+                "leftIcon",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          disabled\n          defaultValue=\"#6b7280\"\n          leftIcon=\"SettingsIcon\"\n          aria-label={t(\"story.colorinput_states\")}\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorinput--ghost": {
+          "id": "components-pickers-sliders-colorinput--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_default\")}>\n      <ColorInput defaultValue=\"#0052cc\" variant=\"ghost\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorinput_default\")}>\n      <ColorInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#0052cc\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,144 @@
+{
+  "components": {
+    "components-typography-icons-kbd": {
+      "id": "components-typography-icons-kbd",
+      "path": "./stories/typography/Kbd/Kbd.stories.tsx",
+      "name": "Kbd",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Kbd",
+        "exportName": "Kbd",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the Kbd will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "KbdProps",
+              "fileName": "src/components/typography/Kbd/Kbd.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KbdProps",
+                "fileName": "src/components/typography/Kbd/Kbd.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the key cap.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "KbdProps",
+              "fileName": "src/components/typography/Kbd/Kbd.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KbdProps",
+                "fileName": "src/components/typography/Kbd/Kbd.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Key label(s) to display.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KbdProps",
+              "fileName": "src/components/typography/Kbd/Kbd.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KbdProps",
+                "fileName": "src/components/typography/Kbd/Kbd.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the Kbd will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the key cap.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Key label(s) to display.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

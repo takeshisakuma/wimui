@@ -1,0 +1,328 @@
+{
+  "components": {
+    "components-data-containers-card": {
+      "id": "components-data-containers-card",
+      "path": "./stories/data-display/Card/Card.stories.tsx",
+      "name": "Card",
+      "description": "`Card` はコンテンツをグループ化して表示するためのコンテナコンポーネントです。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "Card",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the card will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"elevated\" | \"outline\" | \"flat\" | \"glass\"",
+              "value": [
+                {
+                  "value": "\"elevated\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"flat\""
+                },
+                {
+                  "value": "\"glass\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the card",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the card is clickable: shows hover and press feedback and a pointer cursor",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"2xl\" | \"3xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Padding size.\n\nDerived from the values `card.module.scss` implements, not from\n`ComponentSize`. Declaring the whole scale meant `padding=\"5xl\"`\ntype-checked and then did nothing (T38); deriving it means the type cannot\ndrift from the stylesheet again, because `Card.unstyled-values.test.tsx`\nfails if the list stops matching the SCSS.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"2xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Corner radius size.\n\nSame derivation as `padding`. There is no `--wim-radius-xs` / `-3xl` /\n`-4xl` / `-5xl` token, so those values had nothing they could have meant.",
+            "defaultValue": {
+              "value": "\"lg\""
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardComponent",
+              "fileName": "src/components/data-display/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Card/Card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the card will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the card",
+          "type": {
+            "required": false,
+            "raw": "\"elevated\" | \"outline\" | \"flat\" | \"glass\"",
+            "name": "enum",
+            "value": [
+              "elevated",
+              "outline",
+              "flat",
+              "glass"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"elevated\" | \"outline\" | \"flat\" | \"glass\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Whether the card is clickable: shows hover and press feedback and a pointer cursor",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Padding size.\n\nDerived from the values `card.module.scss` implements, not from\n`ComponentSize`. Declaring the whole scale meant `padding=\"5xl\"`\ntype-checked and then did nothing (T38); deriving it means the type cannot\ndrift from the stylesheet again, because `Card.unstyled-values.test.tsx`\nfails if the list stops matching the SCSS.",
+          "type": {
+            "required": false,
+            "raw": "\"2xl\" | \"3xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "2xl",
+              "3xl",
+              "lg",
+              "md",
+              "none",
+              "sm",
+              "xl",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"2xl\" | \"3xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Corner radius size.\n\nSame derivation as `padding`. There is no `--wim-radius-xs` / `-3xl` /\n`-4xl` / `-5xl` token, so those values had nothing they could have meant.",
+          "type": {
+            "required": false,
+            "raw": "\"2xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "2xl",
+              "lg",
+              "md",
+              "none",
+              "sm",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"2xl\" | \"lg\" | \"md\" | \"none\" | \"sm\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"lg\""
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

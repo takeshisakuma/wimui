@@ -1,0 +1,57 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{On as t}from"./iframe-BH5xGdKt.js";import{L as n,R as r,h as i,n as a,u as o}from"./blocks-NurQNuxa.js";import{n as s,t as c}from"./T-ClJBVhwR.js";import{n as l,t as u}from"./Command-BEYomuPB.js";import{n as d,t as f}from"./Docgen-Dn93mCiO.js";import{n as p,r as m,t as h}from"./Charts.stories-CFyOp_Ib.js";var g,_,v,y;function b(){return(b=e((()=>{g="scripts/check-chart-palette.js — 手で編集しない。`npm run check:chart-palette:update` で作り直す。",_={chromaFloor:.1,normalDeltaEFloor:15,cvdDeltaEFloor:6,cvdDeltaETarget:8,contrastMin:3},v={light:{surface:`#ffffff`,lightnessBand:[.43,.77],series:[{token:`chart-primary`,pccs:`b14`,hex:`#1aa28e`,contrast:3.18,lightness:.64,chroma:.112},{token:`chart-info`,pccs:`b18`,hex:`#396bb0`,contrast:5.38,lightness:.527,chroma:.122},{token:`chart-success`,pccs:`dp11`,hex:`#307a25`,contrast:5.34,lightness:.514,chroma:.14},{token:`chart-warning`,pccs:`s6`,hex:`#d97610`,contrast:3.21,lightness:.664,chroma:.157},{token:`chart-danger`,pccs:`s24`,hex:`#9a0f50`,contrast:8.21,lightness:.45,chroma:.173}],neutral:{token:`chart-secondary`,pccs:`gy6-5`,hex:`#8a8a8a`,contrast:3.45,lightness:.633,chroma:0},separation:{normal:{deltaE:15.3,between:[`chart-primary`,`chart-success`]},cvd:{deltaE:6.7,kind:`deutan`,between:[`chart-success`,`chart-danger`]}}},dark:{surface:`#393939`,lightnessBand:[.48,.67],series:[{token:`chart-primary`,pccs:`b14`,hex:`#1aa28e`,contrast:3.63,lightness:.64,chroma:.112},{token:`chart-info`,pccs:`b18`,hex:`#396bb0`,contrast:2.15,lightness:.527,chroma:.122},{token:`chart-success`,pccs:`dp11`,hex:`#307a25`,contrast:2.16,lightness:.514,chroma:.14},{token:`chart-warning`,pccs:`s6`,hex:`#d97610`,contrast:3.6,lightness:.664,chroma:.157},{token:`chart-danger`,pccs:`b1`,hex:`#ed3b6b`,contrast:2.99,lightness:.633,chroma:.213}],neutral:{token:`chart-secondary`,pccs:`gy7-5`,hex:`#b6b6b6`,contrast:5.7,lightness:.776,chroma:0},separation:{normal:{deltaE:15.3,between:[`chart-primary`,`chart-success`]},cvd:{deltaE:8,kind:`deutan`,between:[`chart-warning`,`chart-danger`]}}}},y={$generated:g,thresholds:_,modes:v}})))()}function x(e){let t={code:`code`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,pre:`pre`,...r(),...e.components};return C.jsxs(C.Fragment,{children:[C.jsx(o,{title:`Components/Visualization/Charts`,of:h}),`
+`,C.jsx(t.h1,{id:``,children:C.jsx(c,{k:`cat.visualization`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_desc`})}),`
+`,C.jsx(t.h2,{id:`-1`,children:C.jsx(c,{k:`doc.import`})}),`
+`,C.jsx(t.pre,{children:C.jsx(t.code,{className:`language-tsx`,children:`// requires: npm install recharts
+import { BarChart, LineChart } from "wimui/charts";
+`})}),`
+`,C.jsx(a,{of:p}),`
+`,C.jsx(t.h2,{id:`-2`,children:C.jsx(c,{k:`doc.design_intent_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_design_intent`})}),`
+`,C.jsx(t.h2,{id:`-3`,children:C.jsx(c,{k:`doc.choice_matrix_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_choice_matrix_desc`})}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.component`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.table_header_description`})})]})}),C.jsxs(`tbody`,{children:[C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`BarChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_barchart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`LineChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_linechart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`AreaChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_areachart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`PieChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_piechart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`ScatterChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_scatterchart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`RadarChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_radarchart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`Heatmap`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_heatmap_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`FunnelChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_funnelchart_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`Treemap`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_treemap_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`GaugeChart`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_gauge_desc`})})]})]})]}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_recharts_note`})}),`
+`,C.jsx(t.h2,{id:`-4`,children:C.jsx(c,{k:`doc.charts_color_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_desc`})}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.usage_scenario`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.table_header_description`})})]})}),C.jsxs(`tbody`,{children:[C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:C.jsx(c,{k:`doc.charts_color_job_identity_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_color_job_identity_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:C.jsx(c,{k:`doc.charts_color_job_magnitude_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_color_job_magnitude_desc`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:C.jsx(c,{k:`doc.charts_color_job_state_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_color_job_state_desc`})})]})]})]}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_area_note`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_gap_note`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_not_alone_note`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_limit_note`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_override_note`})}),`
+`,C.jsx(t.h3,{id:`-5`,children:C.jsx(c,{k:`doc.charts_color_evidence_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_color_evidence_desc`})}),`
+`,C.jsx(`style`,{children:`
+.wim-chart-swatch {
+  display: inline-block;
+  width: var(--wim-spacing-lg);
+  height: var(--wim-spacing-lg);
+  border-radius: var(--wim-radius-sm);
+  border: 1px solid var(--wim-color-border);
+  margin-right: var(--wim-spacing-sm);
+  vertical-align: baseline;
+}
+`}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_series`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_light`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_dark`})})]})}),C.jsx(`tbody`,{children:[...y.modes.light.series,y.modes.light.neutral].map((e,t)=>{let n=[...y.modes.dark.series,y.modes.dark.neutral][t],r=e=>C.jsxs(C.Fragment,{children:[C.jsx(`span`,{className:`wim-chart-swatch`,style:{background:e.hex}}),C.jsx(`code`,{children:e.pccs}),` `,e.hex,` · `,e.contrast.toFixed(2),`:1`]});return C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`code`,{children:e.token})}),C.jsx(`td`,{children:r(e)}),C.jsx(`td`,{children:r(n)})]},e.token)})})]}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_metric`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_light`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.charts_color_evidence_col_dark`})})]})}),C.jsxs(`tbody`,{children:[C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsxs(t.p,{children:[C.jsx(c,{k:`doc.charts_color_evidence_row_normal`}),` (≥ `,y.thresholds.normalDeltaEFloor,`)`]})}),[`light`,`dark`].map(e=>{let t=y.modes[e].separation.normal;return C.jsxs(`td`,{children:[t.deltaE.toFixed(1),` — `,C.jsx(`code`,{children:t.between[0]}),` / `,C.jsx(`code`,{children:t.between[1]})]},e)})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsxs(t.p,{children:[C.jsx(c,{k:`doc.charts_color_evidence_row_cvd`}),` (≥ `,y.thresholds.cvdDeltaEFloor,`)`]})}),[`light`,`dark`].map(e=>{let t=y.modes[e].separation.cvd;return C.jsxs(`td`,{children:[t.deltaE.toFixed(1),` — `,C.jsx(`code`,{children:t.between[0]}),` / `,C.jsx(`code`,{children:t.between[1]}),` (`,t.kind,`)`]},e)})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_color_evidence_row_surface`})}),[`light`,`dark`].map(e=>C.jsxs(`td`,{children:[C.jsx(`span`,{className:`wim-chart-swatch`,style:{background:y.modes[e].surface}}),y.modes[e].surface]},e))]})]})]}),`
+`,C.jsx(t.h2,{id:`-6`,children:C.jsx(c,{k:`doc.anatomy_title`})}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.component`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.description`})})]})}),C.jsxs(`tbody`,{children:[C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`b`,{children:C.jsx(c,{k:`doc.charts_anatomy_chart_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_anatomy_chart`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`b`,{children:C.jsx(c,{k:`doc.charts_anatomy_axis_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_anatomy_axis`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`b`,{children:C.jsx(c,{k:`doc.charts_anatomy_tooltip_label`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_anatomy_tooltip`})})]})]})]}),`
+`,C.jsx(t.h2,{id:`-7`,children:C.jsx(c,{k:`doc.a11y_spec_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_a11y_desc`})}),`
+`,C.jsx(t.h2,{id:`-8`,children:C.jsx(c,{k:`doc.real_world_scenarios_title`})}),`
+`,C.jsxs(`table`,{children:[C.jsx(`thead`,{children:C.jsxs(`tr`,{children:[C.jsx(`th`,{children:C.jsx(c,{k:`doc.usage_scenario`})}),C.jsx(`th`,{children:C.jsx(c,{k:`doc.table_header_description`})})]})}),C.jsxs(`tbody`,{children:[C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:`Dashboard`})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_scenario_dashboard`})})]}),C.jsxs(`tr`,{children:[C.jsx(`td`,{children:C.jsx(`strong`,{children:C.jsx(c,{k:`doc.charts_scenario_report_title`})})}),C.jsx(`td`,{children:C.jsx(c,{k:`doc.charts_scenario_report_desc`})})]})]})]}),`
+`,C.jsx(t.h2,{id:`-9`,children:C.jsx(c,{k:`doc.best_practices_title`})}),`
+`,C.jsx(`ul`,{children:C.jsx(`li`,{children:C.jsx(c,{k:`doc.charts_best_practice_1`})})}),`
+`,`
+`,C.jsx(f,{componentName:`AreaChart`,section:`props`}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_props_desc`})}),`
+`,C.jsx(t.h2,{id:`-10`,children:C.jsx(c,{k:`doc.tokens_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.tokens_desc`})}),`
+`,C.jsx(t.h2,{id:`-11`,children:C.jsx(c,{k:`doc.keyboard_nav_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.charts_keyboard_desc`})}),`
+`,C.jsx(f,{componentName:`AreaChart`,section:`i18n`}),`
+`,C.jsx(t.h2,{id:`-12`,children:C.jsx(c,{k:`doc.test_title`})}),`
+`,C.jsx(`p`,{children:C.jsx(c,{k:`doc.test_description`})}),`
+`,C.jsx(u,{children:`npm run test -- src/components/charts`})]})}function S(e={}){let{wrapper:t}={...r(),...e.components};return t?C.jsx(t,{...e,children:C.jsx(x,{...e})}):x(e)}var C;function w(){return(w=e((()=>{C=t(),n(),i(),m(),s(),d(),l(),b()})))()}w();export{S as default};

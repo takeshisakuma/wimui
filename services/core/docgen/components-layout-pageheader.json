@@ -1,0 +1,218 @@
+{
+  "components": {
+    "components-layout-pageheader": {
+      "id": "components-layout-pageheader",
+      "path": "./stories/layout/PageHeader/PageHeader.stories.tsx",
+      "name": "PageHeader",
+      "description": "PageHeader is the head of a page: breadcrumb, title, status, description,\nactions and tabs in a fixed order and spacing. Use one per page.\n\nComposition Contract:\n- Managed by: App consumption (one per page, inside the main region)\n- Landmark: None. The root is a `div`, not `header`, so it never becomes a\n  second banner next to the app's `Header`\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PageHeader",
+        "exportName": "PageHeader",
+        "filePath": "src/components/layout/PageHeader/PageHeader.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The page title. Always rendered as the page's `h1` at one fixed size; a\nlong title wraps instead of being cut.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "name": "breadcrumb",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Breadcrumb shown above the title (usually a `Breadcrumb`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A short status next to the title, such as a `Badge`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "One or two lines under the title that say what is on the page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Page actions, such as `Button`s. They sit to the right of the title and\nmove to their own line under it when the header is too narrow.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "tabs": {
+            "name": "tabs",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Navigation between the page's views, such as `TabNavigation`, at the bottom.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/PageHeader/PageHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The page title. Always rendered as the page's `h1` at one fixed size; a\nlong title wraps instead of being cut.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "breadcrumb": {
+          "name": "breadcrumb",
+          "description": "Breadcrumb shown above the title (usually a `Breadcrumb`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "A short status next to the title, such as a `Badge`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "One or two lines under the title that say what is on the page.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Page actions, such as `Button`s. They sit to the right of the title and\nmove to their own line under it when the header is too narrow.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tabs": {
+          "name": "tabs",
+          "description": "Navigation between the page's views, such as `TabNavigation`, at the bottom.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

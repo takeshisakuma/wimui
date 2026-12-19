@@ -1,0 +1,343 @@
+{
+  "components": {
+    "components-ai-terminal": {
+      "id": "components-ai-terminal",
+      "path": "./stories/ai/Terminal/Terminal.stories.tsx",
+      "name": "Terminal",
+      "description": "Terminal renders command output in a dark monospace window, with optional\nANSI color support, auto-scroll, copy, and clear actions.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Terminal",
+        "exportName": "Terminal",
+        "filePath": "src/components/ai/Terminal/Terminal.tsx",
+        "props": {
+          "lines": {
+            "name": "lines",
+            "required": false,
+            "type": {
+              "name": "TerminalLine[]",
+              "element": {
+                "name": "TerminalLine"
+              }
+            },
+            "description": "Lines to display",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Window title shown in header bar",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Explicit height; omit to let the terminal grow with content",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "autoScroll": {
+            "name": "autoScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Scroll to bottom when lines change",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "prompt": {
+            "name": "prompt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Prompt prefix for input lines",
+            "defaultValue": {
+              "value": "\"$\""
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "showCopy": {
+            "name": "showCopy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the copy button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "showWindowControls": {
+            "name": "showWindowControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the three decorative window-control dots in the title bar (off by default: they do nothing and imitate one operating system)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Whether to show the clear button; fires onClear when clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/ai/Terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/ai/Terminal/Terminal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "lines": {
+          "name": "lines",
+          "description": "Lines to display",
+          "type": {
+            "required": false,
+            "raw": "TerminalLine[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TerminalLine"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TerminalLine[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Window title shown in header bar",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Explicit height; omit to let the terminal grow with content",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "autoScroll": {
+          "name": "autoScroll",
+          "description": "Scroll to bottom when lines change",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "prompt": {
+          "name": "prompt",
+          "description": "Prompt prefix for input lines",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"$\""
+            }
+          }
+        },
+        "showCopy": {
+          "name": "showCopy",
+          "description": "Whether to show the copy button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showWindowControls": {
+          "name": "showWindowControls",
+          "description": "Whether to show the three decorative window-control dots in the title bar (off by default: they do nothing and imitate one operating system)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Whether to show the clear button; fires onClear when clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "components": {
+    "components-application-shell-header": {
+      "id": "components-application-shell-header",
+      "path": "./stories/layout/Header/Header.stories.tsx",
+      "name": "Header",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Header",
+        "exportName": "Header",
+        "filePath": "src/index.ts",
+        "props": {
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fixed position at the top",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          },
+          "sticky": {
+            "name": "sticky",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sticky position at the top",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Border at the bottom",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          },
+          "glass": {
+            "name": "glass",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Glassmorphism effect",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          },
+          "fluid": {
+            "name": "fluid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Expand content to full width (disable the centered max-width container)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          },
+          "background": {
+            "name": "background",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"surface\" | \"surface-variant\" | \"transparent\"",
+              "value": [
+                {
+                  "value": "\"surface\""
+                },
+                {
+                  "value": "\"surface-variant\""
+                },
+                {
+                  "value": "\"transparent\""
+                }
+              ]
+            },
+            "description": "Background color",
+            "defaultValue": {
+              "value": "\"surface\""
+            },
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/layout/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeaderProps",
+                "fileName": "src/components/layout/Header/Header.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fixed": {
+          "name": "fixed",
+          "description": "Fixed position at the top",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "sticky": {
+          "name": "sticky",
+          "description": "Sticky position at the top",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Border at the bottom",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "glass": {
+          "name": "glass",
+          "description": "Glassmorphism effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "fluid": {
+          "name": "fluid",
+          "description": "Expand content to full width (disable the centered max-width container)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "background": {
+          "name": "background",
+          "description": "Background color",
+          "type": {
+            "required": false,
+            "raw": "\"surface\" | \"surface-variant\" | \"transparent\"",
+            "name": "enum",
+            "value": [
+              "surface",
+              "surface-variant",
+              "transparent"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"surface\" | \"surface-variant\" | \"transparent\""
+            },
+            "defaultValue": {
+              "summary": "\"surface\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

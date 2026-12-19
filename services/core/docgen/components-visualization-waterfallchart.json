@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-visualization-waterfallchart": {
+      "id": "components-visualization-waterfallchart",
+      "path": "./stories/charts/WaterfallChart/WaterfallChart.stories.tsx",
+      "name": "WaterfallChart",
+      "description": "Shows how a starting number becomes an ending number, one contribution at a\ntime — revenue to profit, last month's headcount to this month's, a budget\nto what is left of it.\n\n**Each bar floats between the running total before and after that step**,\nwhich is what a stacked `BarChart` cannot express: stacking shows the parts\nof one total, not the arithmetic that produced it.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WaterfallChart",
+        "exportName": "WaterfallChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "WaterfallItem[]",
+              "element": {
+                "name": "WaterfallItem"
+              }
+            },
+            "description": "The steps, in the order they are applied.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WaterfallChartProps",
+              "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "WaterfallChartProps",
+              "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "WaterfallChartProps",
+              "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WaterfallChartProps",
+              "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WaterfallChartProps",
+              "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/WaterfallChart/WaterfallChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "The steps, in the order they are applied.",
+          "type": {
+            "required": true,
+            "raw": "WaterfallItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "WaterfallItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "WaterfallItem[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

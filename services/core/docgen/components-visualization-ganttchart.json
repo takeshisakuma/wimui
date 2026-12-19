@@ -1,0 +1,347 @@
+{
+  "components": {
+    "components-visualization-ganttchart": {
+      "id": "components-visualization-ganttchart",
+      "path": "./stories/charts/GanttChart/GanttChart.stories.tsx",
+      "name": "GanttChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GanttChart",
+        "exportName": "GanttChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "tasks": {
+            "name": "tasks",
+            "required": true,
+            "type": {
+              "name": "GanttTask[]",
+              "element": {
+                "name": "GanttTask"
+              }
+            },
+            "description": "Tasks to render as bars in the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "startDate": {
+            "name": "startDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Start of the visible date range. Defaults to the earliest task start date.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "endDate": {
+            "name": "endDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "End of the visible date range. Defaults to the latest task end date.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "viewMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"day\" | \"week\" | \"month\"",
+              "value": [
+                {
+                  "value": "\"day\""
+                },
+                {
+                  "value": "\"week\""
+                },
+                {
+                  "value": "\"month\""
+                }
+              ]
+            },
+            "description": "Granularity of the time axis.",
+            "defaultValue": {
+              "value": "\"day\""
+            },
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "columnWidth": {
+            "name": "columnWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of one time column in pixels. Defaults to a value suited to the view mode.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "rowHeight": {
+            "name": "rowHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of one task row in pixels.",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "onTaskClick": {
+            "name": "onTaskClick",
+            "required": false,
+            "type": {
+              "name": "(task: GanttTask) => void"
+            },
+            "description": "Called when a task bar is clicked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "GanttChartLabels"
+            },
+            "description": "Labels for manual translation overrides.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GanttChartProps",
+              "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/GanttChart/GanttChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tasks": {
+          "name": "tasks",
+          "description": "Tasks to render as bars in the chart.",
+          "type": {
+            "required": true,
+            "raw": "GanttTask[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GanttTask"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "GanttTask[]"
+            }
+          }
+        },
+        "startDate": {
+          "name": "startDate",
+          "description": "Start of the visible date range. Defaults to the earliest task start date.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "endDate": {
+          "name": "endDate",
+          "description": "End of the visible date range. Defaults to the latest task end date.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "viewMode": {
+          "name": "viewMode",
+          "description": "Granularity of the time axis.",
+          "type": {
+            "required": false,
+            "raw": "\"day\" | \"week\" | \"month\"",
+            "name": "enum",
+            "value": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"day\" | \"week\" | \"month\""
+            },
+            "defaultValue": {
+              "summary": "\"day\""
+            }
+          }
+        },
+        "columnWidth": {
+          "name": "columnWidth",
+          "description": "Width of one time column in pixels. Defaults to a value suited to the view mode.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rowHeight": {
+          "name": "rowHeight",
+          "description": "Height of one task row in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "onTaskClick": {
+          "name": "onTaskClick",
+          "description": "Called when a task bar is clicked.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(task: GanttTask) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(task: GanttTask) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for manual translation overrides.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "GanttChartLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "GanttChartLabels"
+            }
+          }
+        }
+      }
+    }
+  }
+}

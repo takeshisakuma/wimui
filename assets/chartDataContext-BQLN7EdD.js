@@ -1,0 +1,2 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Pr as t}from"./iframe-BH5xGdKt.js";import{$r as n,Ja as r,ca as i,ei as a,qa as o,sa as s,ti as c}from"./helpers-D6yTTO8o.js";var l,u,d;function f(){return(f=e((()=>{l=t(),n(),o(),s(),u=e=>{var t=e.chartData,n=r(),o=i();return l.useEffect(()=>o?()=>{}:(n(a(t)),()=>{n(a(void 0))}),[t,n,o]),null},d=e=>{var t=e.computedData,n=r();return l.useEffect(()=>(n(c(t)),()=>{n(a(void 0))}),[t,n]),null}})))()}export{d as n,f as r,u as t};

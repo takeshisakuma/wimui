@@ -1,0 +1,404 @@
+{
+  "components": {
+    "components-internal-overlaybase": {
+      "id": "components-internal-overlaybase",
+      "path": "./stories/internal/OverlayBase/OverlayBase.stories.tsx",
+      "name": "OverlayBase",
+      "description": "OverlayBase is a foundational internal component used to build high-level overlays \nlike Dialog, Drawer, and Modal.\n\nComposition Contract:\n- Renders children within a `Portal` to ensure they are at the top level of the DOM.\n- Manages focus trapping via `FocusTrap`.\n- Manages body scroll locking when `open` is true.\n- Provides two layers of transitions: one for the background overlay and one for the content.\n\nThis component is not intended for direct use in applications.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OverlayBase",
+        "exportName": "OverlayBase",
+        "filePath": "src/components/_internal/OverlayBase.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is currently visible.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback fired when the overlay state changes (e.g., closing via Escape key or backdrop click).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to be rendered inside the overlay. \nUsually wrapped in a focus trap.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              },
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "overlayClassName": {
+            "name": "overlayClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name for the root backdrop element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "contentClassName": {
+            "name": "contentClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name for the content wrapper element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "transitionProps": {
+            "name": "transitionProps",
+            "required": false,
+            "type": {
+              "name": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+            },
+            "description": "Configuration for the content transition.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "overlayTransitionProps": {
+            "name": "overlayTransitionProps",
+            "required": false,
+            "type": {
+              "name": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+            },
+            "description": "Configuration for the backdrop transition.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ARIA role for the content wrapper.",
+            "defaultValue": {
+              "value": "\"dialog\""
+            },
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "ariaModal": {
+            "name": "ariaModal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay should be treated as a modal for assistive technologies.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "closeOnOverlayClick": {
+            "name": "closeOnOverlayClick",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to trigger onOpenChange(false) when clicking the backdrop.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          },
+          "closeOnEscape": {
+            "name": "closeOnEscape",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to trigger onOpenChange(false) when pressing the Escape key.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "OverlayBaseProps",
+              "fileName": "src/components/_internal/OverlayBase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/OverlayBase.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Whether the overlay is currently visible.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback fired when the overlay state changes (e.g., closing via Escape key or backdrop click).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to be rendered inside the overlay. \nUsually wrapped in a focus trap.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "overlayClassName": {
+          "name": "overlayClassName",
+          "description": "Custom class name for the root backdrop element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "contentClassName": {
+          "name": "contentClassName",
+          "description": "Custom class name for the content wrapper element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "transitionProps": {
+          "name": "transitionProps",
+          "description": "Configuration for the content transition.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+            }
+          }
+        },
+        "overlayTransitionProps": {
+          "name": "overlayTransitionProps",
+          "description": "Configuration for the backdrop transition.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TransitionProps & RefAttributes<HTMLDivElement>>"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "ARIA role for the content wrapper.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"dialog\""
+            }
+          }
+        },
+        "ariaModal": {
+          "name": "ariaModal",
+          "description": "Whether the overlay should be treated as a modal for assistive technologies.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "closeOnOverlayClick": {
+          "name": "closeOnOverlayClick",
+          "description": "Whether to trigger onOpenChange(false) when clicking the backdrop.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "closeOnEscape": {
+          "name": "closeOnEscape",
+          "description": "Whether to trigger onOpenChange(false) when pressing the Escape key.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

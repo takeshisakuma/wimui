@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-data-structures-kanban": {
+      "id": "components-data-structures-kanban",
+      "name": "components-data-structures-kanban",
+      "docs": {
+        "components-data-structures-kanban--docs": {
+          "id": "components-data-structures-kanban--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/Kanban/Kanban.mdx",
+          "title": "Components/Data Structures/Kanban",
+          "content": "import {\n  Meta,\n  Title,\n  Controls,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as KanbanStories from \"./Kanban.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={KanbanStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.kanban_long_desc\" />\n</p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.kanban_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Kanban</b></td>\n      <td><T k=\"doc.kanban_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Table</b></td>\n      <td><T k=\"doc.kanban_choice_alt_table_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>List</b></td>\n      <td><T k=\"doc.kanban_choice_alt_list_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Kanban\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.kanban_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.kanban_scenario_project_title\" /></b></td>\n      <td><T k=\"doc.kanban_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.kanban_scenario_support_title\" /></b></td>\n      <td><T k=\"doc.kanban_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.kanban_best_practice_1\" /></li>\n  <li><T k=\"doc.kanban_best_practice_2\" /></li>\n  <li><T k=\"doc.kanban_best_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.tokens_title\" />\n<Docgen componentName=\"Kanban\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.kanban_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Kanban\" section=\"i18n\" />\n\n<Docgen componentName=\"Kanban\" section=\"test\" />\n\n<Canvas of={KanbanStories.Default} />\n\n<h3><T k=\"doc.kanban_disabled_card\" /></h3>\n<p><T k=\"doc.kanban_disabled_card_desc\" /></p>\n<Canvas of={KanbanStories.WithDisabledCard} />\n\n<Docgen componentName=\"Kanban\" section=\"props\" />\n\n<Controls />\n",
+          "summary": "## ## Kanban Table List ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}
