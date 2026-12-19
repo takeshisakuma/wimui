@@ -432,6 +432,7 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 - 使う側が渡した `aria-disabled="true"` を、見た目にも当たり方にも写さない部品（変更のときに気づいた・T454・2026-12-15。`Button` は `:disabled` と `.loading` だけを押せない見た目にしていて、`aria-disabled` を渡しても押せるように見え、ポインターでも押せた ── T454 で SCSS に足した。測り方: `disabled` を受ける部品ごとに、同じ要素へ `aria-disabled="true"` を渡したときと `disabled` を渡したときの computed style（色・背景・カーソル・pointer-events）を比べ、差が出る組を数える）
 - 渡した `className` を捨てる部品（変更のときに気づいた・T457・2026-12-19。`CreditCardInput` は `{...props}` のあとに固定の `className` を書いていて、渡した値が黙って消えた ── #1414 で直した。測り方: `className` を受ける公開部品に `className="probe"` を渡して描き、出力のどこにも `probe` が無い部品を数える）
 - `Label` で包むと、欄の名前に余計な文字が混ざる部品（変更のときに気づいた・T457・2026-12-19。`Label` は `<label>` で中身を包むので、読み上げの領域や末尾の単位の文字も欄の名前に数えられる。`CreditCardInput` は「… Visa Visa」になった ── #1414 で、告げた文字を 5 秒後に消す形にした。測り方: 入力系の部品を `Label` で包み、操作して告知や単位を出したあとの欄のアクセシブルな名前を、`Label` の文字と比べる）
+- `Dialog` や `Drawer` の中で開いて Escape を 1 回押すと、外側まで閉じる部品（変更のときに気づいた・`SortableList` の移動ボタン・2026-12-19。`InlineDisclosure` は Escape を document で自分で拾っていて、先に登録された外側の層が先に閉じた ── その PR で `escapeStack` に載せて直した。同じ書き方が `Kanban` の移動の一覧に残っているとソースから読める。実物では未確認。測り方: 開く面を持つ部品を `Drawer` の中に置き、開いて Escape を 1 回押して、外側が残るかを見る。候補は `src/components` の `"Escape"` の比較のうち `useEscapeLayer` を使わないもの）
 - `aria-haspopup` の値と、開く面の役割が食い違う部品（docs の点検で気づいた・2026-12-19。`TreeSelect` は `aria-haspopup="tree"` で、開く面は `role="dialog"`。測り方: 引き金の `aria-haspopup` と、開いたあとの面の `role` を全部品で突き合わせる）
 
 **測り終えた観点の分け先**（2026-10-10・ユーザーとの相談で決めた）。観点は、基本的に 1 回きりの掃除である。直したあとに同じ手順を隔週で流し直しても、ほぼ毎回 0 件になる。**毎回流す価値があるものは、人ではなく CI に流させる。** 測り終えたら、次の 3 つのどれかに分ける。

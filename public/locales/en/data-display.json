@@ -39,8 +39,11 @@
     "moved": "Moved to {{column}}"
   },
   "sortable_list": {
-    "keyboard_instruction": "Use the up and down arrow keys to reorder",
-    "moved": "Moved to position {{position}}"
+    "keyboard_instruction": "Use the up and down arrow keys or the Move button to reorder",
+    "moved": "Moved to position {{position}}",
+    "move": "Move",
+    "move_up": "Move up",
+    "move_down": "Move down"
   },
   "data_grid": {
     "radio_column": "Select row",

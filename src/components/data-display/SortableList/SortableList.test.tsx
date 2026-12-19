@@ -42,7 +42,7 @@ describe("SortableList", () => {
     const items = screen.getAllByRole("listitem");
     expect(items[0]).toHaveAccessibleName("Draft");
     expect(items[1]).toHaveAccessibleName("Review");
-    expect(items[0]).toHaveAccessibleDescription("Use the up and down arrow keys to reorder");
+    expect(items[0]).toHaveAccessibleDescription("Use the up and down arrow keys or the Move button to reorder");
   });
 
   it("keeps the consumer's id, aria-label and aria-describedby", () => {
@@ -59,7 +59,7 @@ describe("SortableList", () => {
     const item = screen.getByRole("listitem");
     expect(item).toHaveAttribute("id", "mine");
     expect(item).toHaveAccessibleName("Custom");
-    expect(item).toHaveAccessibleDescription("Note Use the up and down arrow keys to reorder");
+    expect(item).toHaveAccessibleDescription("Note Use the up and down arrow keys or the Move button to reorder");
   });
 
   it("gives no reorder hint when disabled", () => {
@@ -80,6 +80,98 @@ describe("SortableList", () => {
     expect(status).toBeEmptyDOMElement();
     act(() => vi.advanceTimersByTime(700));
     expect(status).toHaveTextContent("Moved to position 2");
+  });
+
+  it("moves an item with the Move button, keeps focus on it, and announces the move", () => {
+    vi.useFakeTimers();
+    render(<Reorderable />);
+    const move = screen.getByRole("button", { name: "Move Draft" });
+    fireEvent.click(move);
+    expect(screen.getByRole("button", { name: "Move up" })).toBeDisabled();
+    // 開いていても、項目の名前に一覧の文字は混ざらない
+    expect(screen.getByRole("listitem", { name: "Draft" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Move down" }));
+    expect(screen.getByRole("listitem", { name: "Draft" }).previousElementSibling).toHaveAccessibleName("Review");
+    expect(move).toHaveFocus();
+    expect(move).toHaveAttribute("aria-expanded", "false");
+    act(() => vi.advanceTimersByTime(700));
+    expect(screen.getByRole("status")).toHaveTextContent("Moved to position 2");
+  });
+
+  it("cannot move the last item down, also after the list gets longer or shorter", () => {
+    const list = (names: string[]) => (
+      <SortableList>
+        {names.map((name, index) => (
+          <SortableList.Item key={name} index={index}>
+            {name}
+          </SortableList.Item>
+        ))}
+      </SortableList>
+    );
+    const downIsDisabled = (name: string) => {
+      const move = screen.getByRole("button", { name: `Move ${name}` });
+      fireEvent.click(move);
+      const disabled = (screen.getByRole("button", { name: "Move down" }) as HTMLButtonElement).disabled;
+      fireEvent.click(move);
+      return disabled;
+    };
+    const { rerender } = render(list(["A", "B"]));
+    expect(downIsDisabled("A")).toBe(false);
+    expect(downIsDisabled("B")).toBe(true);
+    rerender(list(["A", "B", "C"]));
+    expect(downIsDisabled("B")).toBe(false);
+    rerender(list(["A"]));
+    expect(downIsDisabled("A")).toBe(true);
+  });
+
+  it("offers no Move button on a disabled item", () => {
+    render(
+      <SortableList>
+        <SortableList.Item index={0} disabled>
+          Locked
+        </SortableList.Item>
+        <SortableList.Item index={1}>Free</SortableList.Item>
+      </SortableList>
+    );
+    expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Move Free" })]);
+  });
+
+  it("names the Move button after the consumer's aria-label", () => {
+    render(
+      <SortableList>
+        <SortableList.Item index={0} aria-label="Custom">
+          Item 1
+        </SortableList.Item>
+      </SortableList>
+    );
+    expect(screen.getByRole("button", { name: "Move Custom" })).toBeInTheDocument();
+  });
+
+  it("leaves arrow keys to the controls inside an item", () => {
+    const onSortEnd = vi.fn();
+    render(
+      <SortableList onSortEnd={onSortEnd}>
+        <SortableList.Item index={0}>
+          <input aria-label="Memo" />
+        </SortableList.Item>
+        <SortableList.Item index={1}>Item 2</SortableList.Item>
+      </SortableList>
+    );
+    expect(fireEvent.keyDown(screen.getByRole("textbox"), { key: "ArrowDown" })).toBe(true);
+    expect(onSortEnd).not.toHaveBeenCalled();
+  });
+
+  it("works with asChild", () => {
+    render(
+      <SortableList>
+        <SortableList.Item index={0} asChild>
+          <li data-testid="own">Own element</li>
+        </SortableList.Item>
+      </SortableList>
+    );
+    expect(screen.getAllByRole("listitem")).toEqual([screen.getByTestId("own")]);
+    expect(screen.getByTestId("own")).toHaveAccessibleName("Own element");
+    expect(screen.getByRole("button", { name: "Move Own element" })).toBeInTheDocument();
   });
 
   it("announces a drop", () => {

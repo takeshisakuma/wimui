@@ -27,6 +27,9 @@ export type DataDisplayKey =
   | "selection_bar.label"
   | "selection_bar.selected"
   | "sortable_list.keyboard_instruction"
+  | "sortable_list.move"
+  | "sortable_list.move_down"
+  | "sortable_list.move_up"
   | "sortable_list.moved"
   | "table.header_component"
   | "table.header_overview";
@@ -69,8 +72,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "moved": "Moved to {{column}}"
       },
       "sortable_list": {
-        "keyboard_instruction": "Use the up and down arrow keys to reorder",
-        "moved": "Moved to position {{position}}"
+        "keyboard_instruction": "Use the up and down arrow keys or the Move button to reorder",
+        "moved": "Moved to position {{position}}",
+        "move": "Move",
+        "move_up": "Move up",
+        "move_down": "Move down"
       },
       "data_grid": {
         "radio_column": "Select row",
@@ -112,8 +118,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "moved": "{{column}} へ移動しました"
       },
       "sortable_list": {
-        "keyboard_instruction": "上下の矢印キーで並べ替え",
-        "moved": "{{position}} 番目に移動しました"
+        "keyboard_instruction": "上下の矢印キーか「移動」ボタンで並べ替え",
+        "moved": "{{position}} 番目に移動しました",
+        "move": "移動",
+        "move_up": "上へ",
+        "move_down": "下へ"
       },
       "data_grid": {
         "radio_column": "行を選択",
@@ -155,8 +164,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "moved": "Movido para {{column}}"
       },
       "sortable_list": {
-        "keyboard_instruction": "Use as setas para cima e para baixo para reordenar",
-        "moved": "Movido para a posição {{position}}"
+        "keyboard_instruction": "Use as setas para cima e para baixo ou o botão Mover para reordenar",
+        "moved": "Movido para a posição {{position}}",
+        "move": "Mover",
+        "move_up": "Mover para cima",
+        "move_down": "Mover para baixo"
       },
       "data_grid": {
         "radio_column": "Selecionar linha",

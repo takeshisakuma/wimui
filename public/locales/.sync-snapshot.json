@@ -2159,8 +2159,11 @@
       "moved": "Moved to {{column}}"
     },
     "sortable_list": {
-      "keyboard_instruction": "Use the up and down arrow keys to reorder",
-      "moved": "Moved to position {{position}}"
+      "keyboard_instruction": "Use the up and down arrow keys or the Move button to reorder",
+      "moved": "Moved to position {{position}}",
+      "move": "Move",
+      "move_up": "Move up",
+      "move_down": "Move down"
     },
     "data_grid": {
       "radio_column": "Select row",
@@ -4154,12 +4157,12 @@
       "sortable_list_anatomy_item": "Individual draggable element. Can contain any content.",
       "sortable_list_anatomy_handle_label": "Drag Handle",
       "sortable_list_anatomy_handle": "Optional dedicated area used to initiate the drag operation. Recommended for complex items to prevent accidental drags.",
-      "sortable_list_a11y_desc": "Items are reached with Tab, and can be reordered with the up and down arrow keys as well as by dragging. Each item is named by its content, and the new position is announced after a move.",
+      "sortable_list_a11y_desc": "Items are reached with Tab, and can be reordered by dragging, with the up and down arrow keys, or with the Move button on each item. The button is there for pointer and touch users who cannot drag, and for screen readers that keep the arrow keys for reading the page. Each item is named by its content, and the new position is announced after a move.",
       "sortable_list_scenario_1": "Task Management: Prioritizing a 'To-Do' list by dragging the most important tasks to the top.",
       "sortable_list_scenario_2": "Menu Editor: Reordering navigation links for a website footer or sidebar.",
       "sortable_list_best_practice_1": "Always provide visual feedback (like a placeholder or line) to indicate where the item will be dropped.",
       "sortable_list_best_practice_2": "Ensure that the drag-and-drop action is not the only way to perform the reordering; keyboard support is essential for accessibility.",
-      "sortable_list_keyboard_desc": "Tab to focus an item. Use the up and down arrow keys to move the item in the list; focus stays on the moved item. Focus indicators clearly show the active item.",
+      "sortable_list_keyboard_desc": "Tab to focus an item. Use the up and down arrow keys to move the item in the list; focus stays on the moved item. Tab once more to reach its Move button, which opens \"Move up\" and \"Move down\"; Escape closes them. Focus indicators clearly show the active item.",
       "mentions_basic_desc": "Specify the candidate list in options and the trigger character in trigger (defaults to @).",
       "mentions_custom_trigger": "Alternative Trigger Characters",
       "mentions_custom_trigger_desc": "Changing the trigger allows support for hashtags (#), commands (/), etc.",

@@ -39,8 +39,11 @@
     "moved": "Movido para {{column}}"
   },
   "sortable_list": {
-    "keyboard_instruction": "Use as setas para cima e para baixo para reordenar",
-    "moved": "Movido para a posição {{position}}"
+    "keyboard_instruction": "Use as setas para cima e para baixo ou o botão Mover para reordenar",
+    "moved": "Movido para a posição {{position}}",
+    "move": "Mover",
+    "move_up": "Mover para cima",
+    "move_down": "Mover para baixo"
   },
   "data_grid": {
     "radio_column": "Selecionar linha",
