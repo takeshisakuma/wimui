@@ -13,6 +13,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import styles from "./tour.module.scss";
 import { observeMove } from "../../_internal/observeMove";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 
 type TourStep = {
   target: string; // CSS selector
@@ -189,17 +190,8 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
       primaryRef.current?.focus();
   }, [hasBubble, currentStep]);
 
-  // Escape で閉じる。フォーカスがどこにあっても効くように、文書で聞く。
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      onClose();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  // Escape で閉じる。フォーカスがどこにあっても効く。重なった面のうち、一番上だけが受ける。
+  useEscapeLayer(open, onClose);
 
   if (!open || !step) return null;
 

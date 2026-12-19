@@ -8,6 +8,7 @@ import { useFloating, autoUpdate, offset, flip, shift } from "@floating-ui/react
 import { Icon } from "../../media/Icon/Icon";
 import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import { useAnnounce } from "../../_internal/useAnnounce";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import styles from "./kanban.module.scss";
 import { MoreHorizontalIcon } from "@/icon";
 
@@ -364,23 +365,17 @@ export const KanbanCard = ({
 
   // 閉じ方は InlineDisclosure（Breadcrumb・AvatarGroup の「…」）と揃える: Escape ではボタンへ
   // フォーカスを戻す。外側の押下・フォーカスが外へ出たときにも閉じる
+  useEscapeLayer(menuOpen, () => {
+    setActiveMobileMenu(null);
+    moveButtonRef.current?.focus();
+  });
   React.useEffect(() => {
     if (!menuOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
       if (!moveRef.current?.contains(event.target as Node)) setActiveMobileMenu(null);
     };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !moveRef.current?.contains(document.activeElement)) return;
-      event.stopPropagation();
-      setActiveMobileMenu(null);
-      moveButtonRef.current?.focus();
-    };
     document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [menuOpen, setActiveMobileMenu]);
 
   return (

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
@@ -15,6 +15,7 @@ import type {
   EventApi,
 } from "@fullcalendar/react";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { useEscapeLayer } from "../../_internal/escapeStack";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import interactionPlugin from "@fullcalendar/react/interaction";
@@ -138,6 +139,11 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
     const rootRef = useRef<HTMLDivElement>(null);
     const mergedRef = useMergedRef(ref, rootRef);
 
+    // 「+N more」の一覧は FullCalendar が自分で Escape を拾って閉じる。開いている間は重なりに積んで、
+    // 外側の Dialog まで同じ Escape で閉じないようにする（閉じるのは FullCalendar に任せる）
+    const [moreOpen, setMoreOpen] = useState(false);
+    useEscapeLayer(moreOpen, () => {});
+
     // FullCalendar 内部 DOM の axe 違反を補正する（T189）:
     // - 時刻グリッドのスクロールする枠は overflow: auto なのに tabindex が無い
     //   → scrollable-region-focusable（親が短いと格子が内側スクロールする）
@@ -159,10 +165,12 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
             node.removeAttribute("tabindex");
           }
         });
+        // 開いたままビューを切り替えると、引き金ごと消えて属性の変化は届かない。子の増減でも見直す
+        setMoreOpen(root.querySelector('[aria-haspopup="dialog"][aria-expanded="true"]') !== null);
       };
       patch();
       const observer = new MutationObserver(patch);
-      observer.observe(root, { childList: true, subtree: true });
+      observer.observe(root, { childList: true, subtree: true, attributeFilter: ["aria-expanded"] });
       const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(patch);
       ro?.observe(root);
       return () => {

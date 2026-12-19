@@ -173,6 +173,8 @@ export const Mentions = forwardRef<HTMLDivElement, MentionsProps>(
             insertMention(filteredOptions[selectedIndex]);
           }
         } else if (e.key === "Escape") {
+          // 止めないと、外側の Dialog まで同じ Escape で閉じる
+          e.preventDefault();
           setIsOpen(false);
         }
       }
