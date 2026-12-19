@@ -497,7 +497,7 @@
     "stack_desc": "Alinhamento vertical/horizontal",
     "stack_design_intent": "O Stack é a principal ferramenta para espaçamento e alinhamento vertical. Ele garante que elementos relacionados, como um título e sua descrição, tenham lacunas verticais consistentes, criando um ritmo visual claro.",
     "stack_feat_flex": "Baseado em Flexbox",
-    "stack_feat_flex_desc": "O uso interno do componente `Flex` permite o uso de propriedades Flexbox, como `align` e `justify`.",
+    "stack_feat_flex_desc": "O Stack organiza os filhos com Flexbox, então você pode usar propriedades como `align` e `justify`.",
     "stack_feat_reset": "Redefinição de Direção",
     "stack_feat_reset_desc": "Especifique `row` ou `column` através da propriedade `direction` (o padrão é `column`).",
     "stack_feat_space": "Espaçamento consistente com uma prop",

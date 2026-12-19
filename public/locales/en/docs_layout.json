@@ -432,7 +432,7 @@
     "stack_desc": "Vertical/Horizontal alignment",
     "stack_design_intent": "Stack is the primary tool for vertical spacing and alignment. It ensures that related elements, like a title and its description, have consistent vertical gaps, creating a clear visual rhythm.",
     "stack_feat_flex": "Flexbox-based",
-    "stack_feat_flex_desc": "Internal use of the `Flex` component allows for Flexbox properties such as `align` and `justify`.",
+    "stack_feat_flex_desc": "Stack lays out its children with Flexbox, so you can use properties such as `align` and `justify`.",
     "stack_feat_reset": "Direction Reset",
     "stack_feat_reset_desc": "Specify `row` or `column` via the `direction` property (defaults to `column`).",
     "stack_feat_space": "Consistent spacing from one prop",

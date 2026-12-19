@@ -1,6 +1,6 @@
 {
   "doc": {
-    "heading_a11y_desc": "This renders h1 – h6, and that element is the accessibility story — no ARIA is added on top, because the native semantics already say it is a heading at the level you choose with as. Keep the element meaningful: choose it for what the content is, not for how it should look, and style it with the size and weight props instead of reaching for a different tag.",
+    "heading_a11y_desc": "This renders h1 – h6, and that element is the accessibility story — no ARIA is added on top, because the native semantics already say it is a heading at the level you choose with tag. Keep the element meaningful: choose it for what the content is, not for how it should look, and style it with the size prop instead of reaching for a different tag.",
     "heading_anatomy_content": "The primary area where main content or children are rendered.",
     "heading_anatomy_content_label": "Content",
     "heading_anatomy_root": "The outermost container managing state and layout.",
@@ -13,7 +13,7 @@
     "heading_design_intent": "Heading provides styled text for clarifying content hierarchies. It uses semantic HTML elements (h1-h6) and is designed with accessibility and SEO in mind.",
     "heading_keyboard_desc": "This component does not require specific keyboard interaction beyond standard Tab focus.",
     "heading_levels": "Heading Levels",
-    "heading_levels_desc": "Specify levels from 1 to 6 with the level prop.",
+    "heading_levels_desc": "Choose the heading level with the tag prop, from h1 to h6.",
     "heading_long_desc": "Provides detailed information and usage for the Heading component.",
     "heading_scenario_1": "Used for article titles or chapter headings.",
     "heading_scenario_2": "Used for section headings in a dashboard.",
@@ -64,7 +64,7 @@
     "markdown_scenario_1": "Article Previews: Rendering raw text from a CMS as stylized HTML for a blog or news feed.",
     "markdown_scenario_2": "Rich Comments: Allowing users to use bold, italic, and lists in their discussion replies via markdown syntax.",
     "markdown_title": "Markdown Preview",
-    "paragraph_a11y_desc": "This renders p, and that element is the accessibility story — no ARIA is added on top, because the native semantics already say it is a paragraph, or whatever as says. Keep the element meaningful: choose it for what the content is, not for how it should look, and style it with the size and weight props instead of reaching for a different tag.",
+    "paragraph_a11y_desc": "This renders p, and that element is the accessibility story — no ARIA is added on top, because the native semantics already say it is a paragraph. To render a different element, use asChild. Keep the element meaningful: choose it for what the content is, not for how it should look, and style it with the size and weight props instead of reaching for a different tag.",
     "paragraph_anatomy_content": "The primary area where main content or children are rendered.",
     "paragraph_anatomy_content_label": "Content",
     "paragraph_anatomy_root": "The outermost container managing state and layout.",
