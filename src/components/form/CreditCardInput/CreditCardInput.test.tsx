@@ -91,19 +91,23 @@ describe("CreditCardInput", () => {
 
   it("shows the brand name and announces it only when it changes", async () => {
     const user = userEvent.setup();
-    render(<CreditCardInput />);
+    const { container } = render(<CreditCardInput />);
     const input = screen.getByRole("textbox");
     const status = screen.getByRole("status");
     expect(screen.queryByTestId("input-suffix")).not.toBeInTheDocument();
+    expect(container.querySelector("svg")).toBeInTheDocument();
     expect(status).toBeEmptyDOMElement();
 
     await user.type(input, "4");
     expect(screen.getByTestId("input-suffix")).toHaveTextContent("Visa");
+    // ブランド名を出すあいだは、カードの絵を出さない
+    expect(container.querySelector("svg")).not.toBeInTheDocument();
     expect(input).toHaveAccessibleDescription("Visa");
     expect(status).toHaveTextContent("Visa");
 
     await user.clear(input);
     expect(screen.queryByTestId("input-suffix")).not.toBeInTheDocument();
+    expect(container.querySelector("svg")).toBeInTheDocument();
     expect(status).toBeEmptyDOMElement();
   });
 

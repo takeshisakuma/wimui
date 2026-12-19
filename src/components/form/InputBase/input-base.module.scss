@@ -197,9 +197,9 @@
     white-space: nowrap;
     pointer-events: none;
 
-    // 右アイコンは絶対配置なので、同時に使うときはその幅ぶん左へ逃がす。文字と絵が付かないよう、少し足す（T457）。
+    // 右アイコンは絶対配置なので、同時に使うときはその幅ぶん左へ逃がす。
     &.suffixClearsIcons {
-      padding-right: calc(var(--wim-input-offset-right) + var(--wim-spacing-xs));
+      padding-right: var(--wim-input-offset-right);
     }
   }
 

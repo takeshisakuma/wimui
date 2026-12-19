@@ -17,22 +17,16 @@ test("CreditCardInput shows and announces the detected brand", async ({ page }) 
   await expect(status).toHaveText("Mastercard");
   await expect(input).toBeFocused();
 
-  // 番号と名前が重ならず、名前とカードの絵のあいだも 4px 以上空く
-  const overlap = await suffix.evaluate((el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const text = range.getBoundingClientRect();
-    const shell = el.parentElement!;
-    const field = shell.querySelector("input")!.getBoundingClientRect();
-    const icon = shell.querySelector("svg")!.getBoundingClientRect();
-    return { field: field.right > text.left + 0.5, icon: text.right + 4 > icon.left + 0.5 };
-  });
-  expect(overlap).toEqual({ field: false, icon: false });
+  // ブランド名を出すあいだはカードの絵を出さず、いちばん長い Mastercard でも番号の端が隠れない
+  await expect(page.locator("#storybook-root .wim-credit-card-input svg")).toHaveCount(0);
+  const hidden = await input.evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(hidden).toBe(0);
 
   // Label に包まれた欄の名前に、告げた文字が残り続けない（末尾の文字の 1 回だけになる）
   await expect(input).toHaveAccessibleName("Credit Card Number Mastercard", { timeout: 10_000 });
 
   await input.fill("");
+  await expect(page.locator("#storybook-root .wim-credit-card-input svg")).toHaveCount(1);
   await expect(suffix).toHaveCount(0);
   await expect(status).toBeEmpty();
 });

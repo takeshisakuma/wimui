@@ -145,8 +145,14 @@ export const CreditCardInput = React.forwardRef<HTMLInputElement, CreditCardInpu
           onChange={handleInputChange}
           maxLength={getMaxLength(brand)}
           className={classNames("wim-credit-card-input", className)}
-          // 素の要素（asChild）には、Input だけが知っている prop を渡さない
-          {...(asChild ? undefined : { rightIcon: "CreditCardIcon" as const, suffix: suffix ?? brandName })}
+          // 素の要素（asChild）には、Input だけが知っている prop を渡さない。
+          // ブランド名を出すあいだは絵を出さない。両方並べると、狭い欄で番号の端が隠れる
+          {...(asChild
+            ? undefined
+            : {
+                rightIcon: brandName && suffix === undefined ? undefined : ("CreditCardIcon" as const),
+                suffix: suffix ?? brandName,
+              })}
         >
           {children}
         </Component>
