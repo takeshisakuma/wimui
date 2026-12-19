@@ -1,9 +1,9 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
-import { componentsNs } from "@/i18n/generated/components";
+import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { Tooltip, TooltipTrigger, TooltipContent } from "../../overlay/Tooltip/Tooltip";
 import styles from "./calendar-heatmap.module.scss";
 
@@ -44,6 +44,44 @@ export type CalendarHeatmapProps = {
   children?: React.ReactNode;
 };
 
+type HeatmapDay = { date: string; count: number; level: number };
+
+const defaultColorLevel = (count: number) => {
+  if (count === 0) return 0;
+  if (count < 3) return 1;
+  if (count < 6) return 2;
+  if (count < 9) return 3;
+  return 4;
+};
+
+/** 列が週、行が曜日なので、左右は 1 週間、上下は 1 日。 */
+const DAY_STEPS: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
+
+type HeatmapCellProps = HeatmapDay & {
+  label: string;
+  tooltipFormatter?: CalendarHeatmapProps["tooltipFormatter"];
+  isTabStop: boolean;
+};
+
+// マスは約 370 個あり、それぞれが Tooltip を持つ。フォーカスを 1 つ動かすたびに全部を描き直さない
+const HeatmapCell = React.memo(({ date, count, level, label, tooltipFormatter, isTabStop }: HeatmapCellProps) => (
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <div
+        className={classNames(styles.cell, styles[`level${level}`])}
+        data-date={date}
+        data-count={count}
+        role="gridcell"
+        aria-label={label}
+        tabIndex={isTabStop ? 0 : -1}
+      />
+    </TooltipTrigger>
+    <TooltipContent>{tooltipFormatter ? tooltipFormatter(date, count) : label}</TooltipContent>
+  </Tooltip>
+));
+// 先頭の `_` は「内部の部品」の印（公開の prop の記録と llms.txt に載せない）
+HeatmapCell.displayName = "_HeatmapCell";
+
 /**
  * CalendarHeatmap component (GitHub-style contribution graph).
  * Visualizes activity levels over a year.
@@ -53,13 +91,7 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
     {
       data = [],
       year = new Date().getFullYear(),
-      getColorLevel = (count) => {
-        if (count === 0) return 0;
-        if (count < 3) return 1;
-        if (count < 6) return 2;
-        if (count < 9) return 3;
-        return 4;
-      },
+      getColorLevel = defaultColorLevel,
       className,
       tooltipFormatter,
       asChild = false,
@@ -68,7 +100,7 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
     },
     ref,
   ) => {
-    const { t } = useWimTranslation([commonNs, componentsNs]);
+    const { t } = useWimTranslation([commonNs, dataDisplayNs]);
     const Component = asChild ? Slot : "div";
     const dataMap = useMemo(() => {
       const map = new Map<string, number>();
@@ -77,15 +109,17 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
     }, [data]);
 
     const weeks = useMemo(() => {
-      const result: { date: string; count: number; level: number }[][] = [];
-      const startDate = new Date(year, 0, 1);
-      
+      const result: HeatmapDay[][] = [];
+      // 日付は UTC で数える。現地時刻の 0 時を `toISOString()` に渡すと、UTC より進んだ地域
+      // （日本など）では前の日になり、マスが 1 日ずれた行に入る
+      const current = new Date(Date.UTC(year, 0, 1));
+      const lastDay = Date.UTC(year, 11, 31);
       // Start from the beginning of the week (Sunday)
-      const current = new Date(startDate);
-      current.setDate(current.getDate() - current.getDay());
+      current.setUTCDate(current.getUTCDate() - current.getUTCDay());
 
-      for (let w = 0; w < 53; w++) {
-        const week: { date: string; count: number; level: number }[] = [];
+      // 週の数は年で変わる（土曜に始まるうるう年は 54 週）
+      while (current.getTime() <= lastDay) {
+        const week: HeatmapDay[] = [];
         for (let d = 0; d < 7; d++) {
           const dateStr = current.toISOString().split("T")[0];
           const count = dataMap.get(dateStr) || 0;
@@ -94,15 +128,29 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
             count,
             level: getColorLevel(count),
           });
-          current.setDate(current.getDate() + 1);
+          current.setUTCDate(current.getUTCDate() + 1);
         }
         result.push(week);
-        
-        // Stop if we've moved to the next year significantly
-        if (current.getFullYear() > year && current.getMonth() > 0) break;
       }
       return result;
     }, [year, dataMap, getColorLevel]);
+
+    // Tab で止まるのは 1 つのマスだけ（roving tabindex）。年が変わって消えたら、1 月 1 日に戻す
+    const gridRef = useRef<HTMLDivElement>(null);
+    const [focusedDate, setFocusedDate] = useState("");
+    const days = useMemo(() => weeks.flat().map((day) => day.date), [weeks]);
+    const tabStop = days.includes(focusedDate) ? focusedDate : `${year}-01-01`;
+
+    const handleKeyDown = (event: React.KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const from = days.indexOf((event.target as HTMLElement).dataset.date ?? "");
+      if (from < 0) return;
+      const to =
+        event.key === "Home" ? 0 : event.key === "End" ? days.length - 1 : from + (DAY_STEPS[event.key] ?? NaN);
+      if (Number.isNaN(to)) return;
+      event.preventDefault();
+      gridRef.current?.querySelector<HTMLElement>(`[data-date="${days[to]}"]`)?.focus();
+    };
 
     const dayLabels = [
       t("sun"),
@@ -118,7 +166,16 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
       <Component className={classNames("wim-calendar-heatmap", styles.root, className)} ref={ref} {...props}>
         <Slottable>{children}</Slottable>
         <div className={styles.internalWrapper}>
-          <div className={styles.grid} role="grid" aria-readonly="true">
+          {/* フォーカスは中のマスが受ける（roving tabindex）。表そのものは受けない */}
+          {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
+          <div
+            ref={gridRef}
+            className={styles.grid}
+            role="grid"
+            aria-readonly="true"
+            onKeyDown={handleKeyDown}
+            onFocus={(event) => setFocusedDate((event.target as HTMLElement).dataset.date ?? "")}
+          >
             <div className={styles.labels}>
               {dayLabels.map((day, i) => (
                 <span key={i}>
@@ -128,27 +185,15 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
             </div>
             {weeks.map((week, i) => (
               <div key={i} className={styles.week} role="row">
-                {week.map((day) => {
-                  const content = tooltipFormatter 
-                    ? tooltipFormatter(day.date, day.count)
-                    : `${day.date}: ${day.count} activities`;
-                    
-                  return (
-                    <Tooltip key={day.date}>
-                      <TooltipTrigger asChild>
-                        <div
-                          className={classNames(styles.cell, styles[`level${day.level}`])}
-                          data-date={day.date}
-                          data-count={day.count}
-                          role="gridcell"
-                          aria-label={`${day.count} activities on ${day.date}`}
-                          aria-selected={false}
-                        />
-                      </TooltipTrigger>
-                      <TooltipContent>{content}</TooltipContent>
-                    </Tooltip>
-                  );
-                })}
+                {week.map((day) => (
+                  <HeatmapCell
+                    key={day.date}
+                    {...day}
+                    label={t("calendar_heatmap.cell", { date: day.date, count: day.count })}
+                    tooltipFormatter={tooltipFormatter}
+                    isTabStop={day.date === tabStop}
+                  />
+                ))}
               </div>
             ))}
           </div>

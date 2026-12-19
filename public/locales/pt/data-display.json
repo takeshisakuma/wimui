@@ -30,6 +30,11 @@
   "infinite_scroll": {
     "loading": "Carregando mais…"
   },
+  "calendar_heatmap": {
+    "cell": "{{date}}, atividades: {{count}}",
+    "less": "Menos",
+    "more": "Mais"
+  },
   "kanban": {
     "moved": "Movido para {{column}}"
   },

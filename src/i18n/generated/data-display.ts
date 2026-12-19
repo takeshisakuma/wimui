@@ -14,6 +14,9 @@ export type DataDisplayKey =
   | "calendar.prev_years"
   | "calendar.title"
   | "calendar.years"
+  | "calendar_heatmap.cell"
+  | "calendar_heatmap.less"
+  | "calendar_heatmap.more"
   | "countdown.remaining"
   | "data_grid.empty"
   | "data_grid.radio_column"
@@ -57,6 +60,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "infinite_scroll": {
         "loading": "Loading more…"
       },
+      "calendar_heatmap": {
+        "cell": "{{date}}, activities: {{count}}",
+        "less": "Less",
+        "more": "More"
+      },
       "kanban": {
         "moved": "Moved to {{column}}"
       },
@@ -95,6 +103,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "infinite_scroll": {
         "loading": "さらに読み込み中…"
       },
+      "calendar_heatmap": {
+        "cell": "{{date}}、アクティビティ {{count}} 件",
+        "less": "少ない",
+        "more": "多い"
+      },
       "kanban": {
         "moved": "{{column}} へ移動しました"
       },
@@ -132,6 +145,11 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       },
       "infinite_scroll": {
         "loading": "Carregando mais…"
+      },
+      "calendar_heatmap": {
+        "cell": "{{date}}, atividades: {{count}}",
+        "less": "Menos",
+        "more": "Mais"
       },
       "kanban": {
         "moved": "Movido para {{column}}"

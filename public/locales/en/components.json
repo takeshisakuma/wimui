@@ -663,10 +663,6 @@
     "add_widget": "Add widget",
     "remove_widget": "Remove {{title}}"
   },
-  "calendar_heatmap": {
-    "less": "Less",
-    "more": "More"
-  },
   "command_palette": {
     "no_results": "No results found.",
     "label": "Command palette"

@@ -20,12 +20,11 @@ type Story = StoryObj<typeof CalendarHeatmap>;
 
 const generateMockData = (year: number) => {
   const data = [];
-  const start = new Date(year, 0, 1);
-  const end = new Date(year, 11, 31);
-  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+  const end = new Date(Date.UTC(year, 11, 31));
+  for (const d = new Date(Date.UTC(year, 0, 1)); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
     data.push({
       date: d.toISOString().split("T")[0],
-      count: (d.getDate() + d.getMonth()) % 10,
+      count: (d.getUTCDate() + d.getUTCMonth()) % 10,
     });
   }
   return data;
