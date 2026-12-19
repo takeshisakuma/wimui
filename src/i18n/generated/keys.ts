@@ -9,6 +9,7 @@ import type { DataDisplayKey } from "./data-display";
 import type { FormKey } from "./form";
 import type { LayoutKey } from "./layout";
 import type { NavigationKey } from "./navigation";
+import type { PasswordKey } from "./password";
 
 export type WimI18nKey =
   | AiKey
@@ -24,4 +25,6 @@ export type WimI18nKey =
   | LayoutKey
   | `layout:${LayoutKey}`
   | NavigationKey
-  | `navigation:${NavigationKey}`;
+  | `navigation:${NavigationKey}`
+  | PasswordKey
+  | `password:${PasswordKey}`;

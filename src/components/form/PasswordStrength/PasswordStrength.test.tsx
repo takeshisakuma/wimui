@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import { PasswordStrength } from "./PasswordStrength";
 
 vi.mock("react-i18next", async () => ({
@@ -10,6 +10,53 @@ vi.mock("react-i18next", async () => ({
 }));
 
 describe("PasswordStrength", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("exposes the score as a meter", () => {
+    const { rerender } = render(<PasswordStrength password="Abcdefg1" showLabel={false} />);
+    const meter = screen.getByRole("meter", { name: "Password strength" });
+    expect(meter).toHaveAttribute("aria-valuenow", "3");
+    expect(meter).toHaveAttribute("aria-valuemax", "4");
+    expect(meter).toHaveAttribute("aria-valuetext", "Strong");
+    rerender(<PasswordStrength password="" showLabel={false} />);
+    expect(meter).toHaveAttribute("aria-valuenow", "0");
+    expect(meter).not.toHaveAttribute("aria-valuetext");
+  });
+
+  it("announces a changed strength once typing pauses, and nothing on first render", () => {
+    vi.useFakeTimers();
+    const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+    const { rerender } = render(<PasswordStrength password="abc" />);
+    const status = screen.getByRole("status");
+    wait(5000);
+    expect(status).toBeEmptyDOMElement();
+
+    rerender(<PasswordStrength password="abcdefgh" />);
+    wait(900);
+    // 強さは同じでも、打ち続けているあいだは待ち直す
+    rerender(<PasswordStrength password="abcdefghi" />);
+    wait(900);
+    expect(status).toBeEmptyDOMElement();
+    wait(100);
+    expect(status).toHaveTextContent("Password strength: Weak");
+
+    rerender(<PasswordStrength password="" />);
+    wait(1000);
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  it("announces nothing when the strength returns to the same level before the pause", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<PasswordStrength password="abcdefgh" />);
+    rerender(<PasswordStrength password="Abcdefgh" />);
+    act(() => vi.advanceTimersByTime(500));
+    rerender(<PasswordStrength password="abcdefgh" />);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
   it("renders with a score and label", () => {
     render(<PasswordStrength score={0} />);
     expect(screen.getByText("Very weak")).toBeInTheDocument();

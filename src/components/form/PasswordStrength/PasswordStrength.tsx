@@ -1,8 +1,12 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
-import { formNs } from "@/i18n/generated/form";
+import { passwordNs } from "@/i18n/generated/password";
+import { useAnnounce } from "../../_internal/useAnnounce";
 import styles from "./password-strength.module.scss";
+
+// 打っているあいだは、文字の読み上げとぶつかるので告げない。入力が止まったとみなすまでの時間
+const TYPING_PAUSE_MS = 1000;
 
 export type PasswordStrengthLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -35,7 +39,7 @@ const defaultCalculateLevel = (password: string): PasswordStrengthLevel => {
  */
 export const PasswordStrength = React.forwardRef<HTMLDivElement, PasswordStrengthProps>(
   ({ password = "", score, showLabel = true, calculateLevel = defaultCalculateLevel, className, ...props }, ref) => {
-    const { t } = useWimTranslation(formNs);
+    const { t } = useWimTranslation(passwordNs);
     const currentScore = score !== undefined ? score : calculateLevel(password);
 
     const getLevelConfig = (lvl: number) => {
@@ -61,10 +65,33 @@ export const PasswordStrength = React.forwardRef<HTMLDivElement, PasswordStrengt
     };
 
     const config = getLevelConfig(currentScore);
+    const name = t("password_strength.name");
+    const level = password || score !== undefined ? config.label : "";
+
+    // 強さが変わったときだけ告げる。最初の描画では告げない
+    const { announce, clear, region } = useAnnounce();
+    const announced = useRef(level);
+    useEffect(() => {
+      if (level === announced.current) return;
+      const timer = setTimeout(() => {
+        announced.current = level;
+        if (level) announce(`${name}: ${level}`);
+        else clear();
+      }, TYPING_PAUSE_MS);
+      return () => clearTimeout(timer);
+    }, [password, level, name, announce, clear]);
 
     return (
       <div ref={ref} className={classNames("wim-password-strength", styles.root, className)} {...props}>
-        <div className={styles.meter}>
+        <div
+          className={styles.meter}
+          role="meter"
+          aria-label={name}
+          aria-valuemin={0}
+          aria-valuemax={4}
+          aria-valuenow={currentScore}
+          aria-valuetext={level || undefined}
+        >
           {[1, 2, 3, 4].map((step) => (
             <div
               key={step}
@@ -75,6 +102,7 @@ export const PasswordStrength = React.forwardRef<HTMLDivElement, PasswordStrengt
             />
           ))}
         </div>
+        {region}
         {showLabel && (password || score !== undefined) && (
           <div className={classNames(styles.label, styles[config.intent])}>
             {config.label}

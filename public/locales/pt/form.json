@@ -69,13 +69,6 @@
   "otp": {
     "digit": "Dígito {{index}}"
   },
-  "password_strength": {
-    "fair": "Razoável",
-    "strong": "Forte",
-    "very_strong": "Muito forte",
-    "very_weak": "Muito fraca",
-    "weak": "Fraca"
-  },
   "phone": {
     "number": "Número de telefone",
     "select_country": "Selecionar país",
