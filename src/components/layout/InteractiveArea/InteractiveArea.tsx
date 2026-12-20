@@ -94,6 +94,9 @@ export const InteractiveArea = React.forwardRef<HTMLDivElement, InteractiveAreaP
     },
     ref,
   ) => {
+    // aria-disabled を渡したときも無効の見た目にする（T462）。フォーカスは残し、押下は使う側が止める
+    const looksDisabled =
+      disabled || props["aria-disabled"] === true || props["aria-disabled"] === "true";
     return (
       <div
         ref={ref}
@@ -104,8 +107,8 @@ export const InteractiveArea = React.forwardRef<HTMLDivElement, InteractiveAreaP
           localStyles[size],
           align === "center" ? localStyles.alignCenter : localStyles.alignStart,
           isDragging && localStyles.dragging,
-          isClickable && !disabled && localStyles.clickable,
-          disabled && localStyles.disabled,
+          isClickable && !looksDisabled && localStyles.clickable,
+          looksDisabled && localStyles.disabled,
           className,
         )}
         data-variant={variant}

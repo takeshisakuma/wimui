@@ -117,4 +117,13 @@ describe("InteractiveArea", () => {
     expect(layer).toBeGreaterThanOrEqual(0);
     expect(childWidth).toBeGreaterThan(layer);
   });
+
+  // T462
+  it("looks disabled when aria-disabled is passed, and stays focusable", () => {
+    render(<InteractiveArea title="Drop" isClickable aria-disabled />);
+    const area = screen.getByRole("button");
+    expect(area).toHaveClass("disabled");
+    expect(area).not.toHaveClass("clickable");
+    expect(area).toHaveAttribute("tabindex", "0");
+  });
 });

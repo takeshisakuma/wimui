@@ -157,4 +157,10 @@ describe("TreeSelect", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveFocus();
   });
+
+  // T462: 開くのは、ツリーの入った dialog
+  it("announces the dialog it opens", () => {
+    render(<TreeSelect treeData={treeData} label="Node" />);
+    expect(screen.getByRole("combobox")).toHaveAttribute("aria-haspopup", "dialog");
+  });
 });

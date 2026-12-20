@@ -248,4 +248,12 @@ describe("SpeedDial", () => {
     expect(down?.[1]).toMatch(/inset-inline-end:\s*0/);
     expect(down?.[1]).toMatch(/align-items:\s*end/);
   });
+
+  // T462: 開くのはボタンの並びで、menu ではない
+  it("does not announce a menu it does not have", () => {
+    render(<SpeedDial actions={actions} />);
+    const trigger = screen.getByLabelText("Open menu");
+    expect(trigger).not.toHaveAttribute("aria-haspopup");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
 });

@@ -70,4 +70,21 @@ describe("SplitButton", () => {
       expect(screen.getByRole("button", { name })).toBeDisabled();
     }
   });
+
+  // T462: 以前は根の div に付くだけで、見た目にも読み上げにも出ず、メニューも開いた
+  it("passes aria-disabled to both halves and keeps the menu closed", async () => {
+    render(
+      <SplitButton actions={actions} aria-disabled toggleLabel="More save options">
+        Save
+      </SplitButton>,
+    );
+    for (const name of ["Save", "More save options"]) {
+      expect(screen.getByRole("button", { name })).toHaveAttribute("aria-disabled", "true");
+      expect(screen.getByRole("button", { name })).not.toBeDisabled();
+    }
+    screen.getByRole("button", { name: "More save options" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(screen.queryByText("Save as draft")).not.toBeInTheDocument();
+  });
 });
