@@ -372,6 +372,15 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 | # | 項目 | 優先 | 内容 | 検証方法 |
 |---|---|---|---|---|
 
+### MAINTENANCE 7-4 の一巡（2026-12-20 起票）
+
+| # | 改善 | 内容 | 状態 |
+|---|---|---|---|
+| T459 | **`Label` の文字を押すと、`Select`・`MultiSelect`・`TagInput` の値が消える** | 起票 2026-12-20（定期点検 7-4。Chromium で確認。公開済みの版で起きている）。`Label` は中身を `<label>` で包むので、ブラウザは中の最初のボタンを対象にする。`allowClear` の `Select` は「消去」、`MultiSelect` と `TagInput` は先頭の項目の削除が押される。`TreeSelect` も対象が欄ではなくアイコンのボタンになる。欄の名前も、`Select`・`MultiSelect`・`Cascader` は空になる（それぞれの `label` prop を使えば起きない）。名前に余計な文字が混ざる `Input` の `suffix`・`CounterTextarea`・`ColorInput`・`Combobox` も一緒に見る。<br>**終わりの条件**: `Label` を押しても値が変わらないことを、3 部品の E2E で確かめたとき | 未着手（すぐ直す） |
+| T460 | **繰り返す項目の操作ボタンと入れ物の名前を、項目ごとに区別する** | 起票 2026-12-20（定期点検 7-4）。`Kanban` の「Move card」・`Table` の「Select row」・`JsonViewer` の「Add item」・`QueryBuilder` の「Rule」「Add rule」「AND / OR / NOT」・`ChatUI` の評価ボタンは、並ぶとどれも同じ名前になる。`Carousel` は、無限に回すための複製のスライドが読み上げから隠れておらず、同じ名前のスライドが 3 つずつある。<br>**終わりの条件**: 同じ測り方で、部品が付ける名前の重なりが 0 になったとき | 未着手 |
+| T461 | **操作が無いのに Tab で止まる箇所を外す** | 起票 2026-12-20（定期点検 7-4）。`GaugeChart` は recharts の svg と弧の 2 か所で止まる（ほかのグラフは `CHART_HIDDEN_A11Y_PROPS` で切っている）。`Splitter` のパネルと `Breadcrumb` の現在地は、いつも止まる。`CodeBlock`・`CodeDiffViewer`・`JsonDiffViewer`・`ChatUI` は、はみ出していないときも止まる（はみ出したときは止まる必要がある）。<br>**終わりの条件**: `GaugeChart` で止まらず、ほかは止めるか残すかを決めて理由を書いたとき | 未着手 |
+| T462 | **役割と状態の小さな食い違い** | 起票 2026-12-20（定期点検 7-4）。①`Chip` に `onClick` と `onDelete` を両方渡すと、ボタンの中にボタンを描く ②`TreeSelect` は `aria-haspopup="tree"` で `dialog` が開く。`SpeedDial` は `aria-haspopup="true"` で menu が無い ③`SplitButton`・`Chip`・`FloatButton`・`InteractiveArea`・`AILabel` は、渡した `aria-disabled` が見た目に出ない ④`Dialog` は使わない `className` を型で受ける。<br>**終わりの条件**: 4 つとも直すか、直さない理由を書いたとき | 未着手 |
+
 ### コンポーネント追加の検討（2026-09-28 起票）
 
 ユーザーが持ち込んだ 5 候補（Swipeable List / Pivot Table / Rich Text Editor / Org Chart / Choropleth Map）を既存の部品と突き合わせた結果。**3 つは既存と重なっていた**（SwipeAction / RichTextEditor / NodeGraph・TreeView）。Choropleth Map は「採らない」と決めて `src/data/not-planned.json` と DESIGN.md「採らないチャート」に載せた（地図データの同梱が国境の政治的立場とサイズを負うこと・面積が値の大きさと一致しないこと。代わりは並べ替えた `BarChart`）。着手順は T275 → T276 → T277 → T278 → T279（T278 は 2026-09-28 にユーザー判断で ⓑ Tiptap に決定）。
