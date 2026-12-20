@@ -376,10 +376,10 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T459 | **`Label` の文字を押すと、`Select`・`MultiSelect`・`TagInput` の値が消える** | 起票 2026-12-20（定期点検 7-4。Chromium で確認。公開済みの版で起きている）。`Label` は中身を `<label>` で包むので、ブラウザは中の最初のボタンを対象にする。`allowClear` の `Select` は「消去」、`MultiSelect` と `TagInput` は先頭の項目の削除が押される。`TreeSelect` も対象が欄ではなくアイコンのボタンになる。欄の名前も、`Select`・`MultiSelect`・`Cascader` は空になる（それぞれの `label` prop を使えば起きない）。名前に余計な文字が混ざる `Input` の `suffix`・`CounterTextarea`・`ColorInput`・`Combobox` も一緒に見る。<br>**終わりの条件**: `Label` を押しても値が変わらないことを、3 部品の E2E で確かめたとき | 未着手（すぐ直す） |
 | T460 | **繰り返す項目の操作ボタンと入れ物の名前を、項目ごとに区別する** | 起票 2026-12-20（定期点検 7-4）。`Kanban` の「Move card」・`Table` の「Select row」・`JsonViewer` の「Add item」・`QueryBuilder` の「Rule」「Add rule」「AND / OR / NOT」・`ChatUI` の評価ボタンは、並ぶとどれも同じ名前になる。`Carousel` は、無限に回すための複製のスライドが読み上げから隠れておらず、同じ名前のスライドが 3 つずつある。<br>**終わりの条件**: 同じ測り方で、部品が付ける名前の重なりが 0 になったとき | 未着手 |
 | T461 | **操作が無いのに Tab で止まる箇所を外す** | 起票 2026-12-20（定期点検 7-4）。`GaugeChart` は recharts の svg と弧の 2 か所で止まる（ほかのグラフは `CHART_HIDDEN_A11Y_PROPS` で切っている）。`Splitter` のパネルと `Breadcrumb` の現在地は、いつも止まる。`CodeBlock`・`CodeDiffViewer`・`JsonDiffViewer`・`ChatUI` は、はみ出していないときも止まる（はみ出したときは止まる必要がある）。<br>**終わりの条件**: `GaugeChart` で止まらず、ほかは止めるか残すかを決めて理由を書いたとき | 未着手 |
 | T462 | **役割と状態の小さな食い違い** | 起票 2026-12-20（定期点検 7-4）。①`Chip` に `onClick` と `onDelete` を両方渡すと、ボタンの中にボタンを描く ②`TreeSelect` は `aria-haspopup="tree"` で `dialog` が開く。`SpeedDial` は `aria-haspopup="true"` で menu が無い ③`SplitButton`・`Chip`・`FloatButton`・`InteractiveArea`・`AILabel` は、渡した `aria-disabled` が見た目に出ない ④`Dialog` は使わない `className` を型で受ける。<br>**終わりの条件**: 4 つとも直すか、直さない理由を書いたとき | 未着手 |
+| T463 | **`Label` で囲んだ欄の、読み上げの名前を見出しの文字にそろえる** | 起票 2026-12-20（T459 から分けた）。`Select`・`MultiSelect`・`Cascader` は、`Label` で囲んでも名前が空になる（`<label>` が名前を付けるのは本物の入力欄とボタンだけで、`role="combobox"` の `div` には付かない）。`Input` の `suffix`・`CounterTextarea` の文字数・`ColorInput`・`Combobox` の「該当なし」は、見出しの後ろに余計な文字が混ざる。各部品の `label` prop か `aria-labelledby` を使えば起きない。直すには `Label` から見出しの id を各部品へ渡す仕組みが要り、サイズ予算（UMD の残り 10 B・フォーム画面の残り 8 B）にも触る。<br>**終わりの条件**: `Label` で囲んだだけで、名前が見出しの文字と一致するか、`label` prop を使うよう文書に書くと決めたとき | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
