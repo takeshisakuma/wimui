@@ -63,7 +63,7 @@
     "audio_token_radius_full": "Forma de pílula, botões circulares e thumbs do slider.",
     "audio_token_shadow": "Efeito de sombra no modo shadow.",
     "audio_token_text_secondary": "Cor do texto da legenda.",
-    "carousel_a11y_spec": "Suporta navegação com as teclas de seta e fornece rótulos apropriados (aria-label) para cada slide. Meios para os usuários pausarem durante a reprodução automática devem ser fornecidos.",
+    "carousel_a11y_spec": "Suporta navegação com as teclas de seta e fornece rótulos apropriados (aria-label) para cada slide. Meios para os usuários pausarem durante a reprodução automática devem ser fornecidos. Os slides fora da área visível, incluindo as cópias usadas no loop, ficam inertes: não são anunciados e o Tab passa por eles sem parar. Se o foco estiver em um slide que sai da área visível, ele vai para a região do carrossel.",
     "carousel_accessibility_desc": "Oferece navegação por teclado (teclas de seta). Os slides têm aria-label, e a reprodução automática pausa durante a interação.",
     "carousel_anatomy_indicators": "Pontos ou números que mostram a posição atual e a contagem total.",
     "carousel_anatomy_indicators_label": "Indicadores",

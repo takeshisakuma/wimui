@@ -1,6 +1,7 @@
 import React, {
   useState,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useRef,
   useMemo,
@@ -203,6 +204,12 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
     }
   };
 
+  // 枠の外へ出たスライドは inert になる。中にフォーカスがあると文書（body）へ落ちるので、領域へ移す
+  useLayoutEffect(() => {
+    const active = document.activeElement;
+    if (active?.closest("[inert]") && trackRef.current?.contains(active)) rootRef.current?.focus();
+  }, [currentIndex, displaySlides]);
+
   // 自動再生
   useEffect(() => {
     if (autoPlay && !isPaused && originalItemCount > displaySlides) {
@@ -322,6 +329,8 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
                 } as React.CSSProperties
               }
               role="group"
+              // ループ用の複製と枠の外のスライドを、読み上げと Tab から外す（T460）
+              inert={index < currentIndex || index >= currentIndex + displaySlides || undefined}
               aria-roledescription={t("carousel.slide_roledescription")}
               aria-label={mergedLabels.slideLabel((index % originalItemCount) + 1)}
             >
