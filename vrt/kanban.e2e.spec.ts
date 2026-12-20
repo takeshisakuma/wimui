@@ -33,8 +33,7 @@ test.describe("Kanban: moving a card from the keyboard", () => {
     // ふだんは見えない（ホバーもフォーカスも無い）
     await expect.poll(() => shownOpacity(firstMove)).toBe(0);
 
-    // 1 つ目の停止点は盤（横スクロールの領域）、2 つ目が最初のカードの移動ボタン
-    await page.keyboard.press("Tab");
+    // この幅では盤がはみ出さないので、盤では止まらず（T461）、最初のカードの移動ボタンが 1 つ目の停止点
     await page.keyboard.press("Tab");
     await expect(firstMove).toBeFocused();
     await expect.poll(() => shownOpacity(firstMove)).toBe(1);
@@ -69,7 +68,6 @@ test.describe("Kanban: moving a card from the keyboard", () => {
   });
 
   test("Escape closes the menu and returns focus to the move button", async ({ page }) => {
-    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     const firstMove = column(page, "To Do").getByRole("button", { name: "Move card" }).first();
     await expect(firstMove).toBeFocused();

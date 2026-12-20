@@ -46,3 +46,20 @@ test("Splitter: a panel becomes a Tab stop when its own content grows", async ({
   });
   await expect(panel).toHaveAttribute("tabindex", "0");
 });
+
+test("a box that starts to overflow when the web font arrives becomes a Tab stop", async ({ page }) => {
+  // 書体が届くと文字の幅だけが変わり、器の寸法は変わらない。ResizeObserver だけでは拾えず、
+  // スクロールできるのにキーボードで辿れない箱が残った（CI の a11y で検出）
+  await page.goto("/iframe.html?id=components-ai-codediffviewer--large-diff&viewMode=story&globals=locale:en");
+  const body = page.locator(".wim-code-diff-viewer [class*='_body_']").first();
+  const pane = body.locator("[class*='_splitPane_']").first();
+  await expect(pane).toBeVisible();
+  // 収まっている状態にしてから、再描画なしで文字の幅だけを変え、書体の完了を知らせる
+  await page.setViewportSize({ width: 2400, height: 800 });
+  await expect(pane).not.toHaveAttribute("tabindex");
+  await pane.evaluate((el) => {
+    for (const row of el.children) (row as HTMLElement).style.letterSpacing = "40px";
+    document.fonts.dispatchEvent(new Event("loadingdone"));
+  });
+  await expect(pane).toHaveAttribute("tabindex", "0");
+});
