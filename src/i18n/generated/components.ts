@@ -344,6 +344,8 @@ export type ComponentsKey =
   | "query.builder.field_last_name"
   | "query.builder.generated_json"
   | "query.builder.group_added"
+  | "query.builder.group_numbered"
+  | "query.builder.group_root"
   | "query.builder.not"
   | "query.builder.operator"
   | "query.builder.operators.after"
@@ -647,7 +649,9 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
             "before": "Before",
             "after_or_on": "After or on",
             "before_or_on": "Before or on"
-          }
+          },
+          "group_root": "{{combinator}} group",
+          "group_numbered": "Group {{number}}, {{combinator}}"
         }
       },
       "lightbox": {
@@ -804,7 +808,9 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
             "before": "次より前",
             "after_or_on": "以降",
             "before_or_on": "以前"
-          }
+          },
+          "group_root": "{{combinator}} グループ",
+          "group_numbered": "グループ {{number}}、{{combinator}}"
         }
       },
       "signature": {
@@ -940,7 +946,9 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
             "before": "Antes de",
             "after_or_on": "A partir de",
             "before_or_on": "Até"
-          }
+          },
+          "group_root": "Grupo {{combinator}}",
+          "group_numbered": "Grupo {{number}}, {{combinator}}"
         }
       },
       "signature": {

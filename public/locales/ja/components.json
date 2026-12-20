@@ -138,7 +138,7 @@
     "passwordStrength_desc": "パスワードの安全性を視覚的に表示するメーター。",
     "promptInput_desc": "AIプロンプトエンジニアリングに最適化された、複数行サポートとアクション・トリガーを備えた入力コンポーネント。",
     "queryBuilder_desc": "複雑な検索条件を視覚的に組み立てるためのビルダー。",
-    "querybuilder_a11y_desc": "ルート要素は role=\"region\" と aria-label を持ちます。各ルール行は role=\"group\"。フィールド・演算子・値の入力にはそれぞれ aria-label が付与されています。追加・削除の操作は aria-live=\"polite\" ライブリージョンでアナウンスされます。",
+    "querybuilder_a11y_desc": "ルート要素は role=\"region\" と aria-label を持ちます。各ルール行は role=\"group\"。フィールド・演算子・値の入力にはそれぞれ aria-label が付与されています。追加・削除の操作は aria-live=\"polite\" ライブリージョンでアナウンスされます。ルールと入れ子のグループには、上から順の番号が付きます（「ルール 2」「グループ 3、OR」「ルール 3.1」）。同じ項目の行が並んでも聞き分けられます。",
     "querybuilder_anatomy_combinator": "グループ内のルールの結合方法を決定する SegmentedControl（AND / OR）。",
     "querybuilder_anatomy_combinator_label": "結合子",
     "querybuilder_anatomy_group": "maxDepth レベルまでネスト可能なサブグループ。独自の AND/OR/NOT 結合子をサポート。",
@@ -417,7 +417,9 @@
         "before": "次より前",
         "after_or_on": "以降",
         "before_or_on": "以前"
-      }
+      },
+      "group_root": "{{combinator}} グループ",
+      "group_numbered": "グループ {{number}}、{{combinator}}"
     }
   },
   "rating": {

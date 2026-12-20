@@ -1506,7 +1506,7 @@
       "querybuilder_content_guideline_1": "Use concise, user-recognizable field labels. Avoid exposing raw technical identifiers as field names.",
       "querybuilder_content_guideline_2": "Limit maxDepth to 3 or fewer to prevent queries so complex they confuse users.",
       "querybuilder_motion_desc": "Group add/remove uses a subtle fade transition via --transition-fast. Hovering over group borders animates the border-color.",
-      "querybuilder_a11y_desc": "The root element carries role=\"region\" with aria-label. Each rule row has role=\"group\". Field, Operator, and Value inputs carry individual aria-labels. Add and remove actions are announced via an aria-live=\"polite\" live region.",
+      "querybuilder_a11y_desc": "The root element carries role=\"region\" with aria-label. Each rule row has role=\"group\". Field, Operator, and Value inputs carry individual aria-labels. Add and remove actions are announced via an aria-live=\"polite\" live region. Rules and nested groups are numbered by position (\"Rule 2\", \"Group 3, OR\", \"Rule 3.1\"), so rows on the same field can be told apart.",
       "querybuilder_scenario_1": "Admin dashboard search: Build multi-condition filters against a user table (e.g., age > 18 AND city = Tokyo).",
       "querybuilder_scenario_2": "Report generator: Let users define export conditions across multiple fields before generating a report.",
       "querybuilder_best_practice_1": "Always provide a defaultQuery so the component does not start in an empty state that may confuse first-time users.",
@@ -2033,7 +2033,9 @@
           "before": "Before",
           "after_or_on": "After or on",
           "before_or_on": "Before or on"
-        }
+        },
+        "group_root": "{{combinator}} group",
+        "group_numbered": "Group {{number}}, {{combinator}}"
       }
     },
     "operators": {
@@ -2168,6 +2170,9 @@
     "data_grid": {
       "radio_column": "Select row",
       "empty": "No data"
+    },
+    "json_viewer": {
+      "add_item_to": "Add item to {{name}}"
     }
   },
   "docs_actions": {
@@ -4090,7 +4095,7 @@
       "chatui_a11y_3": "Proper semantic HTML structure",
       "chatui_a11y_4": "Avatar images include alt text",
       "chatui_a11y_5": "Color contrast meets WCAG standards",
-      "chatui_a11y_desc": "The composer sends on Enter and inserts a newline on Shift+Enter, which is the convention people expect from a chat box but is not something a screen reader can discover, so state it in the surrounding copy if the surface is unfamiliar. The icon-only controls for attaching a file and sending take their names from the translations rather than from the glyph. Message bubbles are plain content: give the transcript region a name and, when messages arrive without the user acting, announce them through a live region you control.",
+      "chatui_a11y_desc": "The composer sends on Enter and inserts a newline on Shift+Enter, which is the convention people expect from a chat box but is not something a screen reader can discover, so state it in the surrounding copy if the surface is unfamiliar. The icon-only controls for attaching a file and sending take their names from the translations rather than from the glyph. Message bubbles are plain content: give the transcript region a name and, when messages arrive without the user acting, announce them through a live region you control. When several replies carry an AIResponseFeedback, pass each one an aria-label that says which reply it rates; its buttons have the same names in every reply.",
       "chatui_anatomy_content": "The primary area where main content or children are rendered.",
       "chatui_anatomy_content_label": "Content",
       "chatui_anatomy_root": "The outermost container managing state and layout.",
@@ -11903,7 +11908,9 @@
       "persona_name_3": "Hana Sato",
       "persona_role_3": "Support lead",
       "persona_name_long": "Maria Fernanda de Albuquerque Cavalcanti",
-      "persona_role_long": "Regional manager, Northeast Brazil and Portuguese-speaking Africa"
+      "persona_role_long": "Regional manager, Northeast Brazil and Portuguese-speaking Africa",
+      "table_select_row_named": "Select {{name}}",
+      "chat_feedback_on": "Feedback on reply {{number}}"
     }
   },
   "docs_stories_feedback": {

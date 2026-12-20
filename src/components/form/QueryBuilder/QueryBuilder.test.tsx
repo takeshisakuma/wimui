@@ -84,13 +84,13 @@ describe("QueryBuilder", () => {
 
   it("adds a rule when Add rule is clicked (uncontrolled)", async () => {
     await renderQB({});
-    expect(screen.queryByRole("group", { name: "Rule" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /^Rule \d/ })).not.toBeInTheDocument();
 
     act(() => {
       fireEvent.click(screen.getByText("Add rule"));
     });
 
-    expect(screen.getByRole("group", { name: "Rule" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /^Rule \d/ })).toBeInTheDocument();
   });
 
   it("calls onChange with a new rule when Add rule is clicked (controlled)", async () => {
@@ -113,12 +113,12 @@ describe("QueryBuilder", () => {
     act(() => {
       fireEvent.click(screen.getByText("Add rule"));
     });
-    expect(screen.getByRole("group", { name: "Rule" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /^Rule \d/ })).toBeInTheDocument();
 
     act(() => {
       fireEvent.click(screen.getByRole("button", { name: "Delete First Name" }));
     });
-    expect(screen.queryByRole("group", { name: "Rule" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /^Rule \d/ })).not.toBeInTheDocument();
   });
 
   // T453: 以前はどのルールでも「Remove」で、読み上げではどのルールを消すボタンか区別できなかった。
@@ -197,7 +197,7 @@ describe("QueryBuilder", () => {
     });
 
     // After adding a group, a "Remove group" button appears for the nested group
-    expect(screen.getByRole("button", { name: "Remove group" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Remove group/ })).toBeInTheDocument();
   });
 
   it("calls onChange with a nested group when Add group is clicked (controlled)", async () => {
@@ -220,13 +220,13 @@ describe("QueryBuilder", () => {
     act(() => {
       fireEvent.click(screen.getByText("Add group"));
     });
-    expect(screen.getByRole("button", { name: "Remove group" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Remove group/ })).toBeInTheDocument();
 
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Remove group" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Remove group/ }));
       await new Promise(r => setTimeout(r, 0));
     });
-    expect(screen.queryByRole("button", { name: "Remove group" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Remove group/ })).not.toBeInTheDocument();
   });
 
   // ─── maxDepth ─────────────────────────────────────────────────────────────────
@@ -445,7 +445,7 @@ describe("QueryBuilder", () => {
     });
     await renderQB({ query });
 
-    expect(screen.getAllByRole("group", { name: "Rule" })).toHaveLength(2);
+    expect(screen.getAllByRole("group", { name: /^Rule \d/ })).toHaveLength(2);
   });
 
   // ─── defaultQuery (uncontrolled initialisation) ───────────────────────────────
@@ -458,7 +458,7 @@ describe("QueryBuilder", () => {
     await renderQB({ defaultQuery });
 
     expect(screen.getByRole("group", { name: "OR group" })).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: "Rule" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /^Rule \d/ })).toBeInTheDocument();
   });
 // T124: 語彙の外の operator は Select に選択肢が無く、空のまま黙って描画されていた。
   describe("unknown operator", () => {
@@ -483,5 +483,30 @@ describe("QueryBuilder", () => {
       expect(warn).not.toHaveBeenCalled();
       warn.mockRestore();
     });
+  });
+
+  // T460: 以前はどの行も「Rule」、入れ子のグループも「AND group」で、読み上げでは区別できなかった
+  it("numbers rules and nested groups by position", async () => {
+    await renderQB({
+      query: makeGroup({
+        rules: [
+          { id: "r1", field: "firstName", operator: "=", value: "Alice" },
+          { id: "r2", field: "age", operator: ">", value: 18 },
+          makeGroup({ id: "g3", combinator: "or", rules: [{ id: "r4", field: "age", operator: ">", value: 1 }] }),
+        ],
+      }),
+    });
+    for (const name of ["AND group", "Rule 1", "Rule 2", "Group 3, OR", "Rule 3.1"]) {
+      expect(screen.getByRole("group", { name })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("button", { name: "Remove group 3" })).toBeInTheDocument();
+  });
+
+  it("appends the position to a custom rule label", async () => {
+    await renderQB({
+      labels: { ruleAriaLabel: "Condition" },
+      query: makeGroup({ rules: [{ id: "r1", field: "firstName", operator: "=", value: "Alice" }] }),
+    });
+    expect(screen.getByRole("group", { name: "Condition 1" })).toBeInTheDocument();
   });
 });

@@ -243,5 +243,13 @@ describe("JsonViewer", () => {
       fireEvent.click(buttons[buttons.length - 1]);
       expect(onChange).toHaveBeenCalledWith({ o: {} });
     });
+
+    // T460: 以前はどの階層も「Add item」で、読み上げでは区別できなかった
+    it("names each add button after the place it adds to", () => {
+      render(<JsonViewer data={{ items: [{ id: 1 }] }} editable expandDepth={3} />);
+      for (const name of ["Add item", "Add item to items", "Add item to items[0]"]) {
+        expect(screen.getByRole("button", { name })).toBeInTheDocument();
+      }
+    });
   });
 });

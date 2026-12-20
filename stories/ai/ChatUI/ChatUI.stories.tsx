@@ -125,8 +125,9 @@ export const Basic: Story = {
 export const WithActions: Story = {
   render: () => {
     const t = useChatT();
-    const feedback = (
-      <AIResponseFeedback showRegenerate />
+    // どの返信への評価かは部品にはわからないので、グループの名前を渡す（T460）
+    const feedback = (number: number) => (
+      <AIResponseFeedback showRegenerate aria-label={t("story.chat_feedback_on", { number })} />
     );
     return (
       <div style={{ height: "400px" }}>
@@ -137,7 +138,7 @@ export const WithActions: Story = {
               showAvatar
               avatar={<ChatAvatar fallback="A" tone="s5" />}
               senderName={t("story.chat_ai_assistant")}
-              actions={feedback}
+              actions={feedback(1)}
             >
               {t("story.chat_msg_1")}
             </ChatMessage>
@@ -146,7 +147,7 @@ export const WithActions: Story = {
               showAvatar
               avatar={<ChatAvatar fallback="A" tone="s5" />}
               senderName={t("story.chat_ai_assistant")}
-              actions={feedback}
+              actions={feedback(2)}
               actionsVisible={false}
             >
               {t("story.chat_msg_3")}

@@ -138,7 +138,7 @@
     "passwordStrength_desc": "Medidor visual para indicar o nível de segurança da senha.",
     "promptInput_desc": "Entrada interativa otimizada para engenharia de prompts de IA com suporte a múltiplas linhas e gatilhos de ação.",
     "queryBuilder_desc": "Construtor visual para criar consultas de pesquisa complexas.",
-    "querybuilder_a11y_desc": "O elemento raiz possui role=\"region\" com aria-label. Cada linha de regra tem role=\"group\". Campos, Operadores e Valores possuem aria-labels individuais. Adições e remoções são anunciadas via região aria-live=\"polite\".",
+    "querybuilder_a11y_desc": "O elemento raiz possui role=\"region\" com aria-label. Cada linha de regra tem role=\"group\". Campos, Operadores e Valores possuem aria-labels individuais. Adições e remoções são anunciadas via região aria-live=\"polite\". As regras e os grupos aninhados são numerados por posição (\"Regra 2\", \"Grupo 3, OR\", \"Regra 3.1\"), para que linhas do mesmo campo possam ser distinguidas.",
     "querybuilder_anatomy_combinator": "SegmentedControl (AND / OR) que determina como as regras dentro do grupo são unidas.",
     "querybuilder_anatomy_combinator_label": "Combinador",
     "querybuilder_anatomy_group": "Subgrupo que pode ser aninhado até maxDepth níveis. Suporta seu próprio combinador AND/OR/NOT.",
@@ -417,7 +417,9 @@
         "before": "Antes de",
         "after_or_on": "A partir de",
         "before_or_on": "Até"
-      }
+      },
+      "group_root": "Grupo {{combinator}}",
+      "group_numbered": "Grupo {{number}}, {{combinator}}"
     }
   },
   "rating": {

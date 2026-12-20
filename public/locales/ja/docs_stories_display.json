@@ -510,6 +510,8 @@
     "persona_name_3": "佐藤 花",
     "persona_role_3": "サポートの責任者",
     "persona_name_long": "Maria Fernanda de Albuquerque Cavalcanti",
-    "persona_role_long": "地域の責任者（ブラジル北東部とポルトガル語圏アフリカ）"
+    "persona_role_long": "地域の責任者（ブラジル北東部とポルトガル語圏アフリカ）",
+    "table_select_row_named": "{{name}} を選択",
+    "chat_feedback_on": "返信 {{number}} への評価"
   }
 }

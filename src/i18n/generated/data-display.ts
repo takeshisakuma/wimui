@@ -21,6 +21,7 @@ export type DataDisplayKey =
   | "data_grid.empty"
   | "data_grid.radio_column"
   | "infinite_scroll.loading"
+  | "json_viewer.add_item_to"
   | "kanban.moved"
   | "selection_bar.clear"
   | "selection_bar.cleared"
@@ -81,6 +82,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "data_grid": {
         "radio_column": "Select row",
         "empty": "No data"
+      },
+      "json_viewer": {
+        "add_item_to": "Add item to {{name}}"
       }
     },
     "ja": {
@@ -127,6 +131,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "data_grid": {
         "radio_column": "行を選択",
         "empty": "データがありません"
+      },
+      "json_viewer": {
+        "add_item_to": "{{name}} に項目を追加"
       }
     },
     "pt": {
@@ -173,6 +180,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "data_grid": {
         "radio_column": "Selecionar linha",
         "empty": "Nenhum dado"
+      },
+      "json_viewer": {
+        "add_item_to": "Adicionar item a {{name}}"
       }
     }
   },

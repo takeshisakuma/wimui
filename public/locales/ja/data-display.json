@@ -48,5 +48,8 @@
   "data_grid": {
     "radio_column": "行を選択",
     "empty": "データがありません"
+  },
+  "json_viewer": {
+    "add_item_to": "{{name}} に項目を追加"
   }
 }

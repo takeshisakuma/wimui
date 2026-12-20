@@ -88,7 +88,7 @@
     "querybuilder_content_guideline_1": "Use concise, user-recognizable field labels. Avoid exposing raw technical identifiers as field names.",
     "querybuilder_content_guideline_2": "Limit maxDepth to 3 or fewer to prevent queries so complex they confuse users.",
     "querybuilder_motion_desc": "Group add/remove uses a subtle fade transition via --transition-fast. Hovering over group borders animates the border-color.",
-    "querybuilder_a11y_desc": "The root element carries role=\"region\" with aria-label. Each rule row has role=\"group\". Field, Operator, and Value inputs carry individual aria-labels. Add and remove actions are announced via an aria-live=\"polite\" live region.",
+    "querybuilder_a11y_desc": "The root element carries role=\"region\" with aria-label. Each rule row has role=\"group\". Field, Operator, and Value inputs carry individual aria-labels. Add and remove actions are announced via an aria-live=\"polite\" live region. Rules and nested groups are numbered by position (\"Rule 2\", \"Group 3, OR\", \"Rule 3.1\"), so rows on the same field can be told apart.",
     "querybuilder_scenario_1": "Admin dashboard search: Build multi-condition filters against a user table (e.g., age > 18 AND city = Tokyo).",
     "querybuilder_scenario_2": "Report generator: Let users define export conditions across multiple fields before generating a report.",
     "querybuilder_best_practice_1": "Always provide a defaultQuery so the component does not start in an empty state that may confuse first-time users.",
@@ -615,7 +615,9 @@
         "before": "Before",
         "after_or_on": "After or on",
         "before_or_on": "Before or on"
-      }
+      },
+      "group_root": "{{combinator}} group",
+      "group_numbered": "Group {{number}}, {{combinator}}"
     }
   },
   "operators": {
