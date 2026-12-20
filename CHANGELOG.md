@@ -1,5 +1,32 @@
 # wimui
 
+## 0.94.4
+
+### Patch Changes
+
+- 5940ef7: `Label` で囲んだ欄の、読み上げの名前を見出しの文字にそろえた。
+
+  - `Select`・`MultiSelect`・`Cascader`・`Slider`・`Rating`・`PhoneInput`（電話番号の欄）は、`Label` で囲んでも名前が空だった。`TreeSelect` と `TagInput` は、見出しではなく部品の既定の文字が名前になっていた。
+  - `Input` の `suffix`・`ColorInput`・`CreditCardInput`・`CounterTextarea`・`Combobox` は、単位・文字数・「該当なし」などが名前に混ざっていた。単位とカードのブランドは、今までどおり説明として読まれる。
+  - 欄に `label`・`aria-label`・`aria-labelledby` を渡しているときは、今までどおりその名前を使う。`Label` に `htmlFor` を渡しているときも変わらない。
+
+  テストで、混ざった名前（例: `"Weight kg"`）で欄を探しているときは、見出しの文字だけに直す必要がある。
+
+- dfa2806: 役割と状態の食い違いを直しました。
+
+  - `Chip`: `onClick` と `onDelete` を両方渡したとき、ボタンの中にボタンを描いていたのを、並んだ 2 つのボタンにしました。このとき、`className`・`data-*`・`ref` はチップ全体の `span` に、`aria-*` と `tabIndex` は押すほうのボタンに付きます。`ref` でフォーカスを当てているときは、書き換えが要ります
+  - `TreeSelect`: 開くのは dialog なので、`aria-haspopup` を `"tree"` から `"dialog"` にしました
+  - `SpeedDial`: 開くのは menu ではないので、`aria-haspopup` を外しました
+  - `Chip`・`FloatButton`・`InteractiveArea`・`AILabel`・`SplitButton`: 渡した `aria-disabled` が、無効の見た目に出るようになりました。`SplitButton` では 2 つのボタンの両方に付き、メニューは開きません。`AILabel` の説明も開きません。`Dropdown` は、引き金が `aria-disabled` のあいだ開かなくなりました
+  - `JsonViewer`: 開閉のボタンの名前にデータの中の場所を入れ（「items[0]: { ... }」）、開いているかどうかを `aria-expanded` で伝えるようにしました
+  - `Dialog`: `className` は以前から効果が無いので、非推奨にしました。`Dialog.Content` に渡してください
+
+- 262a882: 押すものもスクロールする先も無いのに、Tab で止まっていた箇所を外しました。
+
+  - `CodeBlock`・`CodeDiffViewer`・`JsonDiffViewer`・`ChatToolCall`・`Terminal`・`Splitter.Panel`・`AppShell` の本文・`Kanban`: 中身がはみ出しているあいだだけ、Tab で止まります。はみ出していれば、これまでどおりキーボードでスクロールできます
+  - `Breadcrumb`: 現在のページは押せないので、`role="link"` と Tab の停止点を外しました。左右の矢印キーでも飛ばします。`aria-current="page"` は残ります。テストで現在のページをリンクとして探しているときは、書き換えが要ります
+  - `GaugeChart`: 弧と図の 2 か所で止まらなくなりました
+
 ## 0.94.3
 
 ### Patch Changes
