@@ -4,7 +4,8 @@
     "aria-prohibited-attr": "第三者ライブラリの内部マークアップ。react-flow の Controls（`Panel` に `aria-label` を直書きしており role を渡す口が無い）と FullCalendar の `fc-view-harness` / `fc-col-header-cell-cushion`。自前の分（Dashboard / JsonViewer / Kanban / SourceCitation / Stepper / Transfer / InteractiveArea / 見本の span）は T205 で直した。",
     "th-has-data-cells": "データ行が 0 の空状態テーブル（`DataGrid/Empty` と `Patterns/Admin` の「該当なし」）。見出しに対応するセルが無いのは空だからで、実装の誤りではない。",
     "frame-tested": "外部 iframe（Google Maps の埋め込み）。別オリジンなので axe が中に入れない ＝ 原理的に測れない。",
-    "aria-hidden-focus": "Floating UI の `FloatingFocusManager` が、非モーダルの浮き要素（`Popover`）の前後に**フォーカスガード**（`aria-hidden=\"true\"` かつ `tabindex=\"0\"` の span、`data-floating-ui-focus-guard`）を置く。axe は「今の状態でタブで届くか」を自分では決められないと言う。**実測（2026-09-30・#744）**: `Popover` の `Variants`（2 つを開いた状態）で Tab / Shift+Tab を 12 回ずつ押し、**フォーカスがガードの上で止まった回は 0**。対照としてガードに直接 `focus()` を当てても、その場に留まらず Popover の中身へ即座に送られた ── ガードは「通り道」で、読み上げが何も無い要素に止まることはない。**T280 で開いた状態の Popover を初めてストーリーに置くまで、どのストーリーにも出ていなかった**（実アプリで開いた時点でずっと出ていたものが初めて測られた形）。"
+    "aria-hidden-focus": "Floating UI の `FloatingFocusManager` が、非モーダルの浮き要素（`Popover`）の前後に**フォーカスガード**（`aria-hidden=\"true\"` かつ `tabindex=\"0\"` の span、`data-floating-ui-focus-guard`）を置く。axe は「今の状態でタブで届くか」を自分では決められないと言う。**実測（2026-09-30・#744）**: `Popover` の `Variants`（2 つを開いた状態）で Tab / Shift+Tab を 12 回ずつ押し、**フォーカスがガードの上で止まった回は 0**。対照としてガードに直接 `focus()` を当てても、その場に留まらず Popover の中身へ即座に送られた ── ガードは「通り道」で、読み上げが何も無い要素に止まることはない。**T280 で開いた状態の Popover を初めてストーリーに置くまで、どのストーリーにも出ていなかった**（実アプリで開いた時点でずっと出ていたものが初めて測られた形）。",
+    "aria-input-field-name": "`Label`（`<label>`）の中に `role=\"combobox\"` の欄があると、囲んでいる label の文字全体が名前に要るのかを axe が決められない。label の中には選んだ値と消去ボタンも入るので、名前は見出しの文字だけを `aria-labelledby` で指している。Chromium が計算した名前が見出しの文字と完全に一致することは `vrt/label-click.e2e.spec.ts` が確かめる（T459・2026-12-20）。"
   },
   "unstable": {
     "frame-tested": "外部 iframe（Google Maps）が**読み込めた回にだけ**出る。全量 2130 通りを 2 回測ったところ、1 回目は light / dark とも出て、2 回目は 3 リトライしても両方消えた（2026-08-17 実測）。VRT も同じ理由でこのストーリーを除外している（`vrt/nondeterministic-stories.js` の `components-layout-aspectratio--embed`）。**消えても落とさない。新しく出たほうは落とす。**"
@@ -343,6 +344,14 @@
       ],
       "dark": [
         "color-contrast"
+      ]
+    },
+    "components-form-layout-label--around-composite-fields": {
+      "light": [
+        "aria-input-field-name"
+      ],
+      "dark": [
+        "aria-input-field-name"
       ]
     },
     "components-layout-aspectratio--embed": {

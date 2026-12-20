@@ -484,6 +484,8 @@
     "themetoggle_scenario_2_title": "設定画面",
     "choice_cards_title": "カード",
     "radiogroup_cards_desc": "variant=\"card\" は、選択肢を 1 枚ずつのカードで描く。カードが選択肢のラベルなので、カードのどこを押しても選べる。矢印キーの操作とラジオグループの意味は変わらない。名前だけでは決められない選択肢（料金・日数）には description を付ける。入力から aria-describedby で指される。direction=\"horizontal\" では列に並び、幅が足りないと 1 列に落ちる。",
-    "checkboxgroup_cards_desc": "variant=\"card\" は、選択肢を 1 枚ずつのカードで描く。カードが選択肢のラベルなので、カードのどこを押しても切り替わる。description は必要な選択肢にだけ付ける。入力から aria-describedby で指される。"
+    "checkboxgroup_cards_desc": "variant=\"card\" は、選択肢を 1 枚ずつのカードで描く。カードが選択肢のラベルなので、カードのどこを押しても切り替わる。description は必要な選択肢にだけ付ける。入力から aria-describedby で指される。",
+    "label_composite_fields": "Select・MultiSelect・TagInput を囲む",
+    "label_composite_fields_desc": "ラベルの文字を押すと、欄へフォーカスが移ります。中にある消去や削除のボタンが押されることはありません。欄の名前をラベルの文字だけにするには、aria-labelledby を渡します。"
   }
 }

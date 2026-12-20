@@ -11,8 +11,25 @@ export interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement>,
   asChild?: boolean;
 }
 
+/**
+ * `<label>` の対象は、中の最初のボタンか入力欄。消去や項目の削除のボタンを持つ欄（Select・MultiSelect・
+ * TagInput）では、そのボタンが選ばれ、ラベルの文字を押すだけで値が消えていた（T459）。
+ * 対象がボタンで、ほかに欄があるときだけ、ボタンを押させずに欄へフォーカスを移す。
+ */
+const focusFieldInsteadOfButton = (e: React.MouseEvent<HTMLLabelElement>) => {
+  const root = e.currentTarget;
+  const target = e.target as Element;
+  // いちばん近いのがこの label でないとき（中のボタンや入力欄を押した・ポータルの中を押した）は、その動作に任せる
+  if (e.defaultPrevented || root.control?.tagName !== "BUTTON" || target.closest("label,button,a,input,select,textarea") !== root) return;
+  const field = root.querySelector<HTMLElement>("input:not([type=hidden]),select,textarea,[role=combobox]:not(button),[contenteditable=true]");
+  if (field) {
+    e.preventDefault();
+    if (!field.contains(target)) field.focus();
+  }
+};
+
 export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
-  ({ asChild = false, label, required = false, showOptional = false, className, children, htmlFor, ...props }, ref) => {
+  ({ asChild = false, label, required = false, showOptional = false, className, children, htmlFor, onClick, ...props }, ref) => {
     const Component = asChild ? Slot : "label";
 
     return (
@@ -20,6 +37,10 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
         className={classNames("wim-label", styles.root, className)}
         htmlFor={htmlFor}
         ref={ref}
+        onClick={(e: React.MouseEvent<HTMLLabelElement>) => {
+          onClick?.(e);
+          if (!htmlFor) focusFieldInsteadOfButton(e);
+        }}
         {...props}
       >
         <span className={styles.headerWrapper}>
