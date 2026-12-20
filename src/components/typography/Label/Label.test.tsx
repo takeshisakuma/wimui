@@ -18,6 +18,23 @@ describe("Label", () => {
     expect(screen.getByText("Optional")).toBeInTheDocument();
   });
 
+  // T465: 型には在るのに受け取らず、<label> の属性として DOM へ広げていた
+  it("uses requiredLabel and optionalLabel as the badge text, not as DOM attributes", () => {
+    const { container } = render(
+      <>
+        <Label label="Username" required requiredLabel="Must fill" />
+        <Label label="Nickname" showOptional optionalLabel="If you like" />
+      </>,
+    );
+    expect(screen.getByText("Must fill")).toBeInTheDocument();
+    expect(screen.getByText("If you like")).toBeInTheDocument();
+    expect(screen.queryByText("Required")).not.toBeInTheDocument();
+    expect(screen.queryByText("Optional")).not.toBeInTheDocument();
+    for (const root of container.querySelectorAll("label")) {
+      expect(root.getAttributeNames().filter((name) => /label$/i.test(name))).toEqual([]);
+    }
+  });
+
   it("renders children", () => {
     render(
       <Label label="Test">
