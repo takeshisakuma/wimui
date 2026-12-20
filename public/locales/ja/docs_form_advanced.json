@@ -332,7 +332,7 @@
     "transfer_scenario_1": "ロールの割り当て: ユーザーに対して、「利用可能」リストから「割り当て済み」リストへ権限を移動する。",
     "transfer_scenario_2": "データ同期: バックアッププロセスに含める特定のデータベーステーブルを選択する。",
     "treeSelect_desc": "ツリー構造からの選択",
-    "treeselect_a11y_desc": "トリガは role=\"combobox\" で、aria-haspopup=\"tree\"、aria-expanded、開いている間はドロップダウンを指す aria-controls を持ちます。名前はフィールドのラベルから aria-labelledby で取り、無ければ aria-label かプレースホルダにフォールバックします。エラー文言は aria-describedby で結線します。開いたときは検索が有効なら検索欄へ、無効ならツリーへフォーカスを移し、閉じたときはトリガへ戻します ── キーボード操作がページ先頭に投げ出されないようにするためです。",
+    "treeselect_a11y_desc": "トリガは role=\"combobox\" で、aria-haspopup=\"dialog\"、aria-expanded、開いている間はドロップダウンを指す aria-controls を持ちます。名前はフィールドのラベルから aria-labelledby で取り、無ければ aria-label かプレースホルダにフォールバックします。エラー文言は aria-describedby で結線します。開いたときは検索が有効なら検索欄へ、無効ならツリーへフォーカスを移し、閉じたときはトリガへ戻します ── キーボード操作がページ先頭に投げ出されないようにするためです。",
     "treeselect_anatomy_content": "コンテンツ：メインコンテンツまたは子要素がレンダリングされるプライマリエリア。",
     "treeselect_anatomy_content_label": "Content",
     "treeselect_anatomy_root": "ルート：状態とレイアウトを管理する最外部のコンテナ。",

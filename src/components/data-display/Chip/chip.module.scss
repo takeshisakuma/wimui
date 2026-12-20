@@ -101,6 +101,38 @@
     }
   }
 
+  /* 押せて削除もできるチップ（T462）。押すボタンの当たり判定はチップ全体に広げ、
+     削除ボタンをその上に重ねる ── 余白を押しても反応するのは、押せるだけのチップと同じ */
+  .split {
+    position: relative;
+
+    .delete {
+      position: relative;
+    }
+  }
+
+  .action {
+    display: inline-flex;
+    gap: inherit;
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    cursor: inherit;
+    background: transparent;
+    border: none;
+    border-radius: inherit;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      border-radius: inherit;
+    }
+  }
+
   .avatar {
     display: flex;
     align-items: center;

@@ -103,7 +103,7 @@
     "chip_deletable_desc": "Setting onDelete displays a delete button (×).",
     "chip_desc": "Filter/Selection tokens",
     "chip_design_intent": "Chip provides a consistent, reusable pattern for compact element for tags or selections, reducing implementation effort and ensuring design system compliance.",
-    "chip_keyboard_desc": "A chip with onClick is a button: Tab focuses it, and Enter or Space activates it. A chip with onDelete has its own delete button: Tab moves to it, and Enter or Space removes the chip. A chip with neither is plain text and is not focusable.",
+    "chip_keyboard_desc": "A chip with onClick is a button: Tab focuses it, and Enter or Space activates it. A chip with onDelete has its own delete button: Tab moves to it, and Enter or Space removes the chip. A chip with neither is plain text and is not focusable. A chip with both is drawn as two sibling buttons, never one inside the other: the first activates the chip and the second removes it.",
     "chip_long_desc": "Chips are interactive elements used for selection, filtering, or confirming input.",
     "chip_scenario_1": "Filter Chips: Toggling between 'Active', 'Pending', and 'Closed' status in a task list.",
     "chip_scenario_2": "Selection Tags: Managing multiple selected participants in an event invitation form.",

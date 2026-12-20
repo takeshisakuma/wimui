@@ -341,7 +341,7 @@
     "transfer_scenario_1": "Atribuição de Funções: Mover permissões de uma lista 'Disponível' para uma lista 'Atribuída' para um usuário.",
     "transfer_scenario_2": "Sincronização de Dados: Selecionar tabelas de base de dados específicas para serem incluídas num processo de cópia de segurança.",
     "treeSelect_desc": "Selecionar a partir de estrutura em árvore",
-    "treeselect_a11y_desc": "O gatilho é role=\"combobox\" com aria-haspopup=\"tree\", aria-expanded e aria-controls apontando para o dropdown enquanto ele está aberto. Seu nome vem do rótulo do campo via aria-labelledby, com fallback para aria-label ou o placeholder, e as mensagens de validação são ligadas por aria-describedby. Ao abrir, o foco vai para o campo de busca quando a busca está habilitada e para a árvore caso contrário; ao fechar, o foco volta para o gatilho, de modo que o teclado nunca é jogado de volta ao topo da página.",
+    "treeselect_a11y_desc": "O gatilho é role=\"combobox\" com aria-haspopup=\"dialog\", aria-expanded e aria-controls apontando para o dropdown enquanto ele está aberto. Seu nome vem do rótulo do campo via aria-labelledby, com fallback para aria-label ou o placeholder, e as mensagens de validação são ligadas por aria-describedby. Ao abrir, o foco vai para o campo de busca quando a busca está habilitada e para a árvore caso contrário; ao fechar, o foco volta para o gatilho, de modo que o teclado nunca é jogado de volta ao topo da página.",
     "treeselect_anatomy_content": "A área primária onde o conteúdo principal ou os filhos são renderizados.",
     "treeselect_anatomy_content_label": "Conteúdo",
     "treeselect_anatomy_root": "O contêiner mais externo que gere o estado e o esquema.",

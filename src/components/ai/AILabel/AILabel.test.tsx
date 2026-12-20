@@ -64,4 +64,11 @@ describe("AILabel", () => {
     render(<AILabel ref={ref}>Text</AILabel>);
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
   });
+
+  // T462
+  it("does not open the explanation while aria-disabled", () => {
+    render(<AILabel aria-disabled>Summarized by the assistant.</AILabel>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(screen.queryByText("Summarized by the assistant.")).not.toBeInTheDocument();
+  });
 });

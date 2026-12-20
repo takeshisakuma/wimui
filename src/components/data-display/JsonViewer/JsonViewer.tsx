@@ -4,6 +4,7 @@ import localStyles from "./json-viewer.module.scss";
 import { Icon } from "../../media/Icon/Icon";
 import { IconButton } from "../../form/IconButton/IconButton";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import { commonNs } from "@/i18n/generated/common";
 import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { PlusIcon, TrashIcon, ChevronDownIcon, ChevronRightIcon } from "@/icon";
@@ -269,7 +270,15 @@ const JsonNode = ({
     );
   }
 
-  const isEmpty = isArray ? (value as unknown[]).length === 0 : Object.keys(value as object).length === 0;
+  const size = isArray ? (value as unknown[]).length : Object.keys(value as object).length;
+  const isEmpty = size === 0;
+  const [openBracket, closeBracket] = isArray ? ["[", "]"] : ["{", "}"];
+  const count = `${size} ${isArray ? "items" : "keys"}`;
+  // 配列の要素はキーを持たず、同じキーも要素ごとに繰り返されるので、パスで呼ぶ（T464）。
+  // 見えている文字は、音声操作のために名前の後ろへそのまま残す
+  const visibleText = expanded
+    ? `${openBracket} ${count}`
+    : [openBracket, !isEmpty && "...", closeBracket].filter(Boolean).join(" ");
 
   return (
     <div className={localStyles.node}>
@@ -279,6 +288,8 @@ const JsonNode = ({
       <div
         role="button"
         tabIndex={isEmpty ? -1 : 0}
+        aria-expanded={isEmpty ? undefined : expanded}
+        aria-label={label ? `${formatPath(path)}: ${visibleText}` : undefined}
         className={classNames(localStyles.header, !isEmpty && localStyles.collapsible)}
         onClick={!isEmpty ? toggle : undefined}
         onKeyDown={(e) => {
@@ -295,13 +306,17 @@ const JsonNode = ({
             className={localStyles.toggle}
           />
         )}
-        {label && <span className={localStyles.key}>{label}:</span>}
-        <span className={localStyles.bracket}>{isArray ? "[" : "{"}</span>
-        {!expanded && !isEmpty && <span className={localStyles.ellipsis}>...</span>}
-        {!expanded && <span className={localStyles.bracket}>{isArray ? "]" : "}"}</span>}
+        {/* 配列の要素は、畳むと見えている文字が記号だけになり、aria-label では axe が照合できない。
+            場所を見えない文字で中身に入れる */}
+        {!label && path.length > 0 && <VisuallyHidden>{formatPath(path)}:</VisuallyHidden>}
+        {/* 間の空白は見た目には出ない。axe は子要素の文字を空白なしでつなぐので、無いと名前と食い違う */}
+        {label && <span className={localStyles.key}>{label}:</span>}{" "}
+        <span className={localStyles.bracket}>{openBracket}</span>{" "}
+        {!expanded && !isEmpty && <span className={localStyles.ellipsis}>...</span>}{" "}
+        {!expanded && <span className={localStyles.bracket}>{closeBracket}</span>}
         {expanded && (
           <span className={localStyles.count}>
-            {isArray ? `${(value as unknown[]).length} items` : `${Object.keys(value as object).length} keys`}
+            {count}
           </span>
         )}
       </div>

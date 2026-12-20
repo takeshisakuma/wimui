@@ -76,6 +76,7 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const open = controlledOpen ?? uncontrolledOpen;
     const actionsRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
     // キーボードで開いたときだけ、最初のアクションへフォーカスを移し、フォーカスが外へ出たら閉じる。
     // ホバーで開いたときにフォーカスを動かすと、ポインタの操作の途中でフォーカスが飛ぶ。
     const openedByKeyboard = useRef(false);
@@ -111,7 +112,7 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(
       e.preventDefault();
       openedByKeyboard.current = false;
       handleOpenChange(false);
-      e.currentTarget.querySelector<HTMLElement>("[aria-haspopup]")?.focus();
+      triggerRef.current?.focus();
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
@@ -129,7 +130,7 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(
       openedByKeyboard.current = false;
       // 閉じるとアクションは inert になる。フォーカスを持ったまま閉じると body へ落ちるので、先に引き金へ戻す
       if (actionsRef.current?.contains(document.activeElement)) {
-        actionsRef.current.parentElement?.querySelector<HTMLElement>("[aria-haspopup]")?.focus();
+        triggerRef.current?.focus();
       }
       handleOpenChange(false);
     };
@@ -185,12 +186,13 @@ export const SpeedDial = React.forwardRef<HTMLDivElement, SpeedDialProps>(
           ))}
         </div>
         <FloatButton
+          ref={triggerRef}
           iconName={open ? activeIcon : icon}
           onClick={handleClick}
           className={localStyles.trigger}
           position="inline"
+          // 開くのはボタンの並びで、role="menu" ではない。aria-haspopup は付けない（T462）
           aria-expanded={open}
-          aria-haspopup="true"
           // 名前を渡さないとアイコン名（「PlusIcon」）が名前になっていた。翻訳つきの既定の名前を使う。
           aria-label={ariaLabel ?? (open ? t("a11y.close_menu") : t("a11y.open_menu"))}
           onKeyDown={handleTriggerKeyDown}

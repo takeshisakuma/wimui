@@ -85,4 +85,36 @@ describe("Chip", () => {
     rerender(<Chip onDelete={() => {}} deleteAriaLabel="Remove filter">Design</Chip>);
     expect(screen.getByRole("button", { name: "Remove filter" })).toBeInTheDocument();
   });
+
+  // T462: 以前は、押せるチップの <button> の中に削除の <button> を描いていた
+  it("keeps the action and the delete button as siblings when both are given", () => {
+    const onClick = vi.fn();
+    const onDelete = vi.fn();
+    const ref = { current: null as HTMLElement | null };
+    render(
+      <Chip ref={ref} className="mine" data-testid="chip" aria-pressed onClick={onClick} onDelete={onDelete}>
+        Design
+      </Chip>,
+    );
+    const action = screen.getByRole("button", { name: "Design" });
+    const del = screen.getByRole("button", { name: "Delete Design" });
+    expect(document.querySelector("button button")).toBeNull();
+    // 根の class・data-*・ref はチップ全体に、aria-* は押すボタンに付く
+    expect(screen.getByTestId("chip")).toHaveClass("mine");
+    expect(ref.current).toBe(screen.getByTestId("chip"));
+    expect(action).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(action);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.click(del);
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("looks disabled when aria-disabled is passed", () => {
+    render(<Chip onClick={() => {}} aria-disabled>Design</Chip>);
+    const chip = screen.getByRole("button", { name: "Design" });
+    expect(chip).toHaveClass("disabled");
+    expect(chip).not.toHaveClass("clickable");
+    expect(chip).not.toBeDisabled();
+  });
 });

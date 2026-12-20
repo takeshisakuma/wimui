@@ -118,7 +118,8 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
     }, [backTop, handleScroll]);
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      if (backTop) {
+      const ariaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
+      if (backTop && !ariaDisabled) {
         window.scrollTo({
           top: 0,
           behavior: "smooth",

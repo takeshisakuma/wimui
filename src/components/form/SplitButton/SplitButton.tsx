@@ -83,6 +83,8 @@ export const SplitButton = React.forwardRef<HTMLDivElement, SplitButtonProps>(
       loading = false,
       toggleLabel,
       className,
+      // 根の div ではなく、2 つのボタンに付ける（T462。根に付けても、見た目にも読み上げにも出ない）
+      "aria-disabled": ariaDisabled,
       ...props
     },
     ref,
@@ -105,6 +107,7 @@ export const SplitButton = React.forwardRef<HTMLDivElement, SplitButtonProps>(
           size={size}
           disabled={disabled}
           loading={loading}
+          aria-disabled={ariaDisabled}
           onClick={onClick}
         >
           {children}
@@ -119,6 +122,7 @@ export const SplitButton = React.forwardRef<HTMLDivElement, SplitButtonProps>(
               size={size}
               disabled={disabled}
               aria-label={toggleLabel}
+              aria-disabled={ariaDisabled}
             >
               <Icon name="ChevronDownIcon" className={styles.chevron} />
             </Button>

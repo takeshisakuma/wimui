@@ -103,7 +103,7 @@
     "chip_deletable_desc": "Definir onDelete exibe um botão de exclusão (×).",
     "chip_desc": "Tokens de filtro/seleção",
     "chip_design_intent": "Chip fornece um padrão consistente e reutilizável para elemento compacto para tags ou seleções, reduzindo o esforço de implementação e garantindo conformidade com o design system.",
-    "chip_keyboard_desc": "Um chip com onClick é um botão: Tab o foca, e Enter ou Espaço o ativa. Um chip com onDelete tem seu próprio botão de exclusão: Tab move até ele, e Enter ou Espaço remove o chip. Um chip sem nenhum dos dois é texto simples e não recebe foco.",
+    "chip_keyboard_desc": "Um chip com onClick é um botão: Tab o foca, e Enter ou Espaço o ativa. Um chip com onDelete tem seu próprio botão de exclusão: Tab move até ele, e Enter ou Espaço remove o chip. Um chip sem nenhum dos dois é texto simples e não recebe foco. Um chip com ambos é desenhado como dois botões lado a lado, nunca um dentro do outro: o primeiro ativa o chip e o segundo o remove.",
     "chip_long_desc": "Chips são elementos interativos usados para seleção, filtragem ou confirmação de entrada.",
     "chip_scenario_1": "Chips de Filtro: Alternar entre os status 'Ativo', 'Pendente' e 'Fechado' em uma lista de tarefas.",
     "chip_scenario_2": "Tags de Seleção: Gerenciando vários participantes selecionados em um formulário de convite para eventos.",
