@@ -376,10 +376,7 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T461 | **操作が無いのに Tab で止まる箇所を外す** | 起票 2026-12-20（定期点検 7-4）。`GaugeChart` は recharts の svg と弧の 2 か所で止まる（ほかのグラフは `CHART_HIDDEN_A11Y_PROPS` で切っている）。`Splitter` のパネルと `Breadcrumb` の現在地は、いつも止まる。`CodeBlock`・`CodeDiffViewer`・`JsonDiffViewer`・`ChatUI` は、はみ出していないときも止まる（はみ出したときは止まる必要がある）。<br>**終わりの条件**: `GaugeChart` で止まらず、ほかは止めるか残すかを決めて理由を書いたとき | 未着手 |
-| T462 | **役割と状態の小さな食い違い** | 起票 2026-12-20（定期点検 7-4）。①`Chip` に `onClick` と `onDelete` を両方渡すと、ボタンの中にボタンを描く ②`TreeSelect` は `aria-haspopup="tree"` で `dialog` が開く。`SpeedDial` は `aria-haspopup="true"` で menu が無い ③`SplitButton`・`Chip`・`FloatButton`・`InteractiveArea`・`AILabel` は、渡した `aria-disabled` が見た目に出ない ④`Dialog` は使わない `className` を型で受ける。<br>**終わりの条件**: 4 つとも直すか、直さない理由を書いたとき | 未着手 |
-| T463 | **`Label` で囲んだ欄の、読み上げの名前を見出しの文字にそろえる** | 起票 2026-12-20（T459 から分けた）。`Select`・`MultiSelect`・`Cascader` は、`Label` で囲んでも名前が空になる（`<label>` が名前を付けるのは本物の入力欄とボタンだけで、`role="combobox"` の `div` には付かない）。`Input` の `suffix`・`CounterTextarea` の文字数・`ColorInput`・`Combobox` の「該当なし」は、見出しの後ろに余計な文字が混ざる。各部品の `label` prop か `aria-labelledby` を使えば起きない。直すには `Label` から見出しの id を各部品へ渡す仕組みが要り、サイズ予算（UMD の残り 10 B・フォーム画面の残り 8 B）にも触る。<br>**終わりの条件**: `Label` で囲んだだけで、名前が見出しの文字と一致するか、`label` prop を使うよう文書に書くと決めたとき | 未着手 |
-| T464 | **`JsonViewer` の開閉ボタンに、場所と開閉の状態を付ける** | 起票 2026-12-20（T460 から分けた）。配列の中のオブジェクトを畳むと、ボタンの名前がどれも「{ ... }」になり、読み上げで区別できない（測定で 1 ストーリー・2 つ）。開閉のボタンには `aria-expanded` も無く、開いているかどうかが伝わらない。追加・削除のボタンと同じ場所の書き方（`items[0]`）が使える。<br>**終わりの条件**: 同じ測り方で `JsonViewer` の名前の重なりが 0 になり、開閉の状態が `aria-expanded` で出たとき | 未着手 |
+| T465 | **`Label` の `requiredLabel`・`optionalLabel` を効かせる** | 起票 2026-12-20（T463 のときに気づいた）。型と props 表には在るが、`Label` は受け取らずに残りの props として `<label>` 要素へ広げている。渡しても「必須」「任意」の文言は変わらず、DOM に知らない属性が付く。同じ型を使う `Legend` は渡している。<br>**終わりの条件**: 2 つとも `Label` のバッジの文言に出て、DOM の属性に残らないことをテストで確かめたとき | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
