@@ -9419,6 +9419,12 @@
       "required": false,
       "type": "React.ReactNode"
     },
+    "ScrollPane.children": {
+      "type": "React.ReactNode"
+    },
+    "ScrollPane.className": {
+      "type": "string"
+    },
     "ScrollProgress.intent": {
       "required": false,
       "values": [
@@ -12129,6 +12135,9 @@
     "ToggleGroup.value": {
       "required": true,
       "type": "string | string[]"
+    },
+    "ToolCode.children": {
+      "type": "string"
     },
     "Toolbar.Group.asChild": {
       "required": false,

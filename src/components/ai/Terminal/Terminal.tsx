@@ -4,6 +4,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { CheckIcon, CopyIcon, CloseIcon } from "@/icon";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./terminal.module.scss";
 
 export interface TerminalLine {
@@ -133,6 +134,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
     const { t } = useWimTranslation(formNs);
     const [copied, setCopied] = React.useState(false);
     const bodyRef = useRef<HTMLDivElement>(null);
+    const bodyTabStop = useScrollTabStop(bodyRef);
 
     useEffect(() => {
       if (autoScroll && bodyRef.current) {
@@ -195,9 +197,9 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
           </div>
         </div>
 
-        {/* スクロール可能なログはキーボードで到達可能にする（axe: scrollable-region-focusable。
+        {/* スクロールするログは、はみ出しているときだけ Tab で止まる（T461・axe: scrollable-region-focusable。
             オーバーフローの有無はフォントメトリクス依存で CI Linux のみ発生し得る） */}
-        <div ref={bodyRef} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title)} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={0}>
+        <div ref={bodyRef} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title)} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={bodyTabStop}>
           {lines.map((line, i) => (
             <div
               key={line.id ?? i}

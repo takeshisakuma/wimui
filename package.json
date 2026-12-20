@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "229.2 kB"
+      "limit": "229.6 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "100 kB"
+      "limit": "100.1 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
@@ -273,13 +273,13 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "59 kB"
+      "limit": "59.1 kB"
     },
     {
       "name": "UMD Bundle (gzip)",
       "path": "dist/wimui.umd.js",
       "gzip": true,
-      "limit": "175.8 kB",
+      "limit": "176.2 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]

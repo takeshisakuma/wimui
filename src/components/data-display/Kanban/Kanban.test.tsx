@@ -40,13 +40,10 @@ describe("KanbanBoard", () => {
     expect(screen.getByRole("region")).toBeInTheDocument();
   });
 
-  // 根は `overflow-x: auto` のスクロール領域。フォーカスを受け取れないと
-  // キーボードで横スクロールできない（axe の `scrollable-region-focusable`）。
-  // **カードの中に focusable な要素があると規則は当たらない**ので、
-  // 単体では見えず 7 枚目の合成画面で初めて表に出た。ここで固定しておく。
-  it("keeps the scrollable board reachable by keyboard", () => {
+  // はみ出したときに止まることは _internal/scrollTabStop.consumers.test.tsx（jsdom は寸法を持たない）
+  it("is not a Tab stop while the board fits", () => {
     render(<DefaultBoard />);
-    expect(screen.getByRole("region")).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("region")).not.toHaveAttribute("tabindex");
   });
 
   // T211: 列見出しは素の `div` で、列そのものにもロールと名前が無かったため、
