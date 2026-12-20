@@ -1,5 +1,11 @@
 # wimui
 
+## 0.94.5
+
+### Patch Changes
+
+- c299209: `Label` の `requiredLabel` と `optionalLabel` が効くようになった。以前は渡しても「必須」「任意」の文言が変わらず、値が `<label>` 要素の属性として DOM に出ていた。
+
 ## 0.94.4
 
 ### Patch Changes
