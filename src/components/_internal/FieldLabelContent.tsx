@@ -53,14 +53,16 @@ export const FieldLabelContent = ({
   showOptional = false,
   optionalLabel,
   className,
-}: FieldLabelContentProps) => {
+  textId,
+  // textId は Label が渡す、バッジを除いた文字だけの id。公開の LabelProps が継ぐ型には足さない（T463）
+}: FieldLabelContentProps & { textId?: string }) => {
   const { t } = useWimTranslation(formNs);
   const resolvedRequired = requiredLabel ?? t("form.required");
   const resolvedOptional = optionalLabel ?? t("form.optional");
 
   return (
     <div className={className}>
-      <span className={styles.text}>{label}</span>
+      <span id={textId} className={styles.text}>{label}</span>
       {required ? (
         <Badge
           intent="danger"

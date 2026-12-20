@@ -2,6 +2,7 @@ import React from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import styles from "./textarea.module.scss";
 
@@ -61,6 +62,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const id = customId || `wim-textarea-${generatedId}`;
     const errorId = error ? `${id}-error` : undefined;
     const labelId = label ? `${id}-label` : undefined;
+    const wrappingLabelId = useWrappingLabel(props["aria-labelledby"], label || props["aria-label"]);
     const isSemanticWidth =
       typeof width === "string" && ["xs", "sm", "md", "lg", "xl"].includes(width);
     const effectiveHasCustomWidth = width !== undefined && !isSemanticWidth && !fullWidth;
@@ -99,9 +101,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           disabled={isDisabled}
           aria-invalid={currentIntent === "danger"}
           aria-describedby={errorId}
-          aria-labelledby={label ? labelId : undefined}
           aria-required={required}
           {...props}
+          aria-labelledby={wrappingLabelId ?? labelId}
           // style は、props を広げたあとに置く。先に置くと、広げた props の中の style（利用者が渡したもの）が、
           // ここで組んだ style を丸ごと置き換える（部品が入れた値が消える）。
           style={{

@@ -5,6 +5,7 @@ import { formNs } from "@/i18n/generated/form";
 import { Tag } from "../../data-display/Tag/Tag";
 import { InputBase } from "../InputBase/InputBase";
 import { FieldTemplate } from "../FieldTemplate/FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import styles from "./tag-input.module.scss";
@@ -75,7 +76,7 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
       className,
       id: customId,
       "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabelledBy,
+      "aria-labelledby": givenLabelledBy,
       "aria-describedby": ariaDescribedBy,
       ...props
     },
@@ -147,6 +148,7 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
 
     const { t } = useWimTranslation(formNs);
     const generatedId = useId();
+    const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
     const id = customId || `wim-tag-input-${generatedId}`;
     const errorId = error ? `${id}-error` : undefined;
     const labelId = label ? `${id}-label` : undefined;

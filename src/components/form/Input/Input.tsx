@@ -8,6 +8,7 @@ import { useFormReset } from "../../_internal/HiddenFormValue";
 import { Icon } from "../../media/Icon/Icon";
 import { InputBase, InputBaseIcon } from "../InputBase";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import styles from "./input.module.scss";
 
@@ -211,6 +212,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     // 回避に戻ってしまう。エラーと併記できるよう連結する。
     const describedBy = [errorId, suffixId].filter(Boolean).join(" ") || undefined;
     const labelId = label ? `${id}-label` : undefined;
+    const wrappingLabelId = useWrappingLabel(props["aria-labelledby"], label || props["aria-label"]);
 
     const Component = asChild ? Slot : "input";
 
@@ -260,9 +262,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             type={inputType}
             aria-invalid={currentIntent === "danger"}
             aria-describedby={describedBy}
-            aria-labelledby={label ? labelId : undefined}
             aria-required={required}
             {...props}
+            aria-labelledby={wrappingLabelId ?? labelId}
           >
             {asChild ? <Slottable>{children}</Slottable> : null}
           </Component>

@@ -9,6 +9,7 @@ import { InlinePortal } from "../../_internal/InlinePortal";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./cascader.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { FieldWidth } from "../../../types/tokens";
 import { ChevronRightIcon } from "@/icon";
@@ -94,13 +95,14 @@ export const Cascader = ({
   allowClear = false,
   "aria-label": ariaLabel,
   // 名前と説明の参照は、包みではなく引き金（combobox）へ届ける（T329）。
-  "aria-labelledby": ariaLabelledBy,
+  "aria-labelledby": givenLabelledBy,
   "aria-describedby": ariaDescribedBy,
   width,
   fullWidth = false,
   ...props
 }: CascaderProps) => {
   const generatedId = useId();
+  const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
   const id = customId || `wim-cascader-${generatedId}`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
