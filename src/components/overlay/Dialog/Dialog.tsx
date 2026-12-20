@@ -47,7 +47,8 @@ export interface DialogProps {
    */
   defaultOpen?: boolean;
   /**
-   * Additional CSS class name.
+   * Has no effect: Dialog itself renders no element. Pass className to Dialog.Content.
+   * @deprecated Use className on Dialog.Content.
    */
   className?: string;
   /**

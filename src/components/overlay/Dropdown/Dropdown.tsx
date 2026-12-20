@@ -305,7 +305,10 @@ export const DropdownTrigger = forwardRef<HTMLDivElement, DropdownTriggerProps>(
         ref={combinedRef}
         id={idProp ?? triggerId}
         className={classNames(styles.trigger, className)}
-        onClick={toggle}
+        // 引き金が aria-disabled のあいだは開かない（T462。disabled と違い、フォーカスは残る）
+        onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+          if (e.currentTarget.getAttribute("aria-disabled") !== "true") toggle();
+        }}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}
@@ -315,13 +318,13 @@ export const DropdownTrigger = forwardRef<HTMLDivElement, DropdownTriggerProps>(
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             // toggle() を直に呼ぶとクリックが起きず、ほかのボタンと違って押せる面の onClick に
-            // 届かなかった（T449）。クリックを起こし、開閉は onClick={toggle} に任せる。
+            // 届かなかった（T449）。クリックを起こし、開閉は onClick に任せる。
             e.currentTarget.click();
           } else if (e.key === "ArrowDown" && !isOpen) {
             // ↓ でも開く（最初の項目へフォーカス）。Menubar・選択系・DatePicker は ↓ で開くのに、
             // ここだけ Enter / Space しか見ていなかった（T303）。
             e.preventDefault();
-            toggle();
+            if (e.currentTarget.getAttribute("aria-disabled") !== "true") toggle();
           }
         }}
       >

@@ -67,6 +67,7 @@ export const AILabel = React.forwardRef<HTMLButtonElement, AILabelProps>(
     const { t } = useWimTranslation(aiNs);
     const titleId = React.useId();
     const name = t("ai_label.name");
+    const ariaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
 
     return (
       <Popover
@@ -85,6 +86,8 @@ export const AILabel = React.forwardRef<HTMLButtonElement, AILabelProps>(
             // 見えている「AI」が名前に含まれるように、名前は「AI が作成」（WCAG 2.5.3）。
             // 見えている文字だけだと、何の印かが読み上げで伝わらない。
             aria-label={ariaLabel ?? name}
+            // 説明は部品が自分で開くので、aria-disabled のあいだは部品が止める（T462）
+            onClickCapture={ariaDisabled ? (e) => e.stopPropagation() : props.onClickCapture}
           >
             <span className={localStyles.mark} data-part="mark" aria-hidden="true">
               {t("ai_label.text")}

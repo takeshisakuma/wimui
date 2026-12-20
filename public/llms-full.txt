@@ -2977,7 +2977,8 @@ anything is measured; long text is truncated and read in full by assistive techn
     - `onOpenChange: (open: boolean) => void` — Called with the next state when the dialog is opened or closed.
     - `defaultOpen: boolean` = false — Initial open state for uncontrolled usage.
 @default false
-    - `className: string` — Additional CSS class name.
+    - `className: string` — Has no effect: Dialog itself renders no element. Pass className to Dialog.Content.
+@deprecated Use className on Dialog.Content.
     - `closeOnOverlayClick: boolean` = role !== "alertdialog" — Whether clicking the overlay closes the dialog. Defaults to true, except
 when role is "alertdialog", where it defaults to false.
     - `role: "dialog" | "alertdialog"` = "dialog" — ARIA role of the dialog content. Use "alertdialog" for a dialog that

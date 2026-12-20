@@ -21,7 +21,7 @@
     "contextMenu_prop_menu": "Itens de menu a exibir no menu de contexto",
     "dialogFooter_prop_layout": "O layout do rodapé.\n- \"row\" (padrão): Botões lado a lado.\n- \"column\": Botões empilhados (comportamento padrão em mobile).",
     "dialog_prop_children": "Partes do diálogo (Dialog.Trigger, Dialog.Content etc.).",
-    "dialog_prop_className": "Nome de classe CSS adicional.",
+    "dialog_prop_className": "Não tem efeito: o próprio Dialog não renderiza nenhum elemento. Passe className para Dialog.Content.",
     "dialog_prop_closeOnOverlayClick": "Se clicar no overlay fecha o diálogo. O padrão é true, exceto quando role é \"alertdialog\", caso em que o padrão é false.",
     "dialog_prop_defaultOpen": "Estado de abertura inicial para uso não controlado.\n@default false",
     "dialog_prop_onOpenChange": "Chamado com o próximo estado quando o diálogo é aberto ou fechado.",

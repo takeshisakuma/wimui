@@ -367,7 +367,7 @@
     "json_viewer_content_guideline_1": "Use syntax highlighting to distinguish data types.",
     "json_viewer_content_guideline_2": "Allow toggling expansion of nested objects and arrays.",
     "json_viewer_motion_desc": "Subtle transitions for expanding and collapsing nodes.",
-    "json_viewer_a11y_desc": "Each node can be opened and closed from the keyboard.",
+    "json_viewer_a11y_desc": "Each node can be opened and closed from the keyboard. Each toggle is named after its place in the data (\"items[0]: { ... }\") and exposes whether it is open through aria-expanded.",
     "json_viewer_scenario_1": "Inspecting API responses in a developer portal.",
     "json_viewer_scenario_2": "Editing configuration files in a system admin panel.",
     "json_viewer_best_practice_1": "Include a search or filter for large JSON objects.",

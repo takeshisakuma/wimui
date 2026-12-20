@@ -21,7 +21,7 @@
     "contextMenu_prop_menu": "Menu items to display in the context menu",
     "dialogFooter_prop_layout": "The layout of the footer.\n- \"row\" (default): Buttons are side-by-side.\n- \"column\": Buttons are stacked (standard mobile behavior).",
     "dialog_prop_children": "Dialog parts (Dialog.Trigger, Dialog.Content, etc.).",
-    "dialog_prop_className": "Additional CSS class name.",
+    "dialog_prop_className": "Has no effect: Dialog itself renders no element. Pass className to Dialog.Content.",
     "dialog_prop_closeOnOverlayClick": "Whether clicking the overlay closes the dialog. Defaults to true, except when role is \"alertdialog\", where it defaults to false.",
     "dialog_prop_defaultOpen": "Initial open state for uncontrolled usage.\n@default false",
     "dialog_prop_onOpenChange": "Called with the next state when the dialog is opened or closed.",

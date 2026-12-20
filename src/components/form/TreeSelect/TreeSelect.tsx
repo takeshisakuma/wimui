@@ -323,7 +323,8 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(({
             tabIndex={disabled ? -1 : 0}
             role="combobox"
             aria-expanded={isOpen}
-            aria-haspopup="tree"
+            // 開くのは、ツリーの入った dialog（T462）
+            aria-haspopup="dialog"
             aria-controls={isOpen ? dropdownId : undefined}
             aria-disabled={disabled}
             aria-labelledby={labelId || ariaLabelledBy}

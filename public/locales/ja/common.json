@@ -221,7 +221,7 @@
     "i18n_title": "多言語化（i18n）の対応",
     "iconButton_desc": "テキストラベルのないアイコンのみを含む正方形のボタン。",
     "inputBase_a11y_desc": "インタラクティブなアイコンが正しいロールとラベルを持つことを保証します。",
-    "json_viewer_a11y_desc": "各ノードをキーボードで開閉できます。",
+    "json_viewer_a11y_desc": "各ノードをキーボードで開閉できます。開閉のボタンは、データの中の場所を名前に持ち（「items[0]: { ... }」）、開いているかどうかを aria-expanded で伝えます。",
     "json_viewer_best_practice_1": "巨大なJSONオブジェクトのために、検索やフィルタ機能を含めることを検討してください。",
     "json_viewer_best_practice_2": "クリップボードへのコピー機能をショートカットとして提供してください。",
     "json_viewer_choice_matrix_desc": "管理パネル、デバッグログ、またはデータ管理インターフェースで使用します。",

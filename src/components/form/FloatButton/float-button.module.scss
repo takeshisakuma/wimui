@@ -219,11 +219,11 @@
       left: 50%;
       transform: translateX(-50%);
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled="true"]) {
         transform: translateX(-50%) scale(1.05); /* component-slop-ok: 浮いている部品。浮き上がりがページから離れていることの合図 */
       }
 
-      &:active:not(:disabled) {
+      &:active:not(:disabled, [aria-disabled="true"]) {
         transform: translateX(-50%) scale(0.98);
       }
     }
@@ -309,11 +309,12 @@
       }
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled="true"]) {
       transform: scale(var(--wim-scale-active));
     }
 
-    &:disabled {
+    /* aria-disabled を渡したときも同じ見た目（T462。Button と同じ）。キーボードの押下は使う側が止める */
+    &:is(:disabled, [aria-disabled="true"]) {
       pointer-events: none;
       cursor: not-allowed;
       opacity: var(--wim-opacity-ghost);

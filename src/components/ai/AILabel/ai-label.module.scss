@@ -35,7 +35,8 @@
       @include pressed.ghost;
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
+      pointer-events: none;
       cursor: not-allowed;
       opacity: var(--wim-opacity-disabled);
     }

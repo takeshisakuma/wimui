@@ -220,7 +220,7 @@
     "i18n_title": "Internacionalização (i18n)",
     "iconButton_desc": "Um botão quadrado contendo apenas um ícone sem um rótulo de texto.",
     "inputBase_a11y_desc": "Garante que os ícones interativos tenham funções e rótulos corretos.",
-    "json_viewer_a11y_desc": "Cada nó pode ser aberto e fechado pelo teclado.",
+    "json_viewer_a11y_desc": "Cada nó pode ser aberto e fechado pelo teclado. Cada botão de abrir e fechar recebe o nome do seu lugar nos dados (\"items[0]: { ... }\") e informa se está aberto por aria-expanded.",
     "json_viewer_best_practice_1": "Inclua uma busca ou filtro para objetos JSON grandes.",
     "json_viewer_best_practice_2": "Forneça um atalho de copiar para a área de transferência.",
     "json_viewer_choice_matrix_desc": "Use em painéis administrativos, logs de depuração ou interfaces de gerenciamento de dados.",
