@@ -12,6 +12,7 @@ import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import styles from "./multiselect.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { FieldWidth } from "../../../types/tokens";
 import { CheckIcon } from "@/icon";
@@ -269,10 +270,11 @@ export const MultiSelect = ({
 
   const {
     "aria-label": ariaLabel,
-    "aria-labelledby": ariaLabelledBy,
+    "aria-labelledby": givenLabelledBy,
     "aria-describedby": ariaDescribedBy,
     ...wrapperProps
   } = props;
+  const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
 
   // 下に余地が無ければ上へ開き、画面の端からはみ出す分は内側へ寄せる（T342）。面は引き金の隣に
   // 描いたままで、向きと横のずれだけを受け取る。

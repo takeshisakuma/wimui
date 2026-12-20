@@ -2,6 +2,7 @@ import React from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { FieldLabelContent, FieldLabelContentProps } from "../../_internal/FieldLabelContent";
+import { WrappingLabelContext } from "../../_internal/wrappingLabel";
 import styles from "./label.module.scss";
 
 export interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement>, FieldLabelContentProps {
@@ -31,6 +32,9 @@ const focusFieldInsteadOfButton = (e: React.MouseEvent<HTMLLabelElement>) => {
 export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
   ({ asChild = false, label, required = false, showOptional = false, className, children, htmlFor, onClick, ...props }, ref) => {
     const Component = asChild ? Slot : "label";
+    const generatedId = React.useId();
+    // 囲んだ欄は、この見出しの文字だけを名前にする（T463）。`htmlFor` で別の欄を指すときは渡さない
+    const textId = label && children && !htmlFor ? generatedId : undefined;
 
     return (
       <Component
@@ -49,9 +53,12 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
             required={required}
             showOptional={showOptional}
             className={styles.header}
+            textId={textId}
           />
         </span>
-        <Slottable>{children}</Slottable>
+        <Slottable child={children}>
+          {(field) => <WrappingLabelContext.Provider value={textId}>{field}</WrappingLabelContext.Provider>}
+        </Slottable>
       </Component>
     );
   },

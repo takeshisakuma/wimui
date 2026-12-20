@@ -4,6 +4,7 @@ import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { largeStepOf, useSliderCommon } from "../../../utilities/slider-utils";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import styles from "./slider.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 
@@ -64,7 +65,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
       layout = "vertical",
       id: customId,
       "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabelledBy,
+      "aria-labelledby": givenLabelledBy,
       // 説明の参照は、包みではなくつまみへ届ける（T329）。包みは `role="presentation"` で、
       // フォーカスが当たらないので、そこに付いても読まれない。
       "aria-describedby": ariaDescribedBy,
@@ -89,6 +90,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const isDragging = useRef(false);
     const dragValueRef = useRef(currentValue);
     const generatedId = useId();
+    const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
     const id = customId || generatedId;
     const labelId = `wim-slider-label-${id}`;
     const errorId = `wim-slider-error-${id}`;

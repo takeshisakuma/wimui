@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { BaseListItem } from "../../_internal/BaseListItem";
 import { InputBase } from "../InputBase";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
@@ -90,6 +91,9 @@ export const Combobox = ({
   const id = customId || `wim-combobox-${generatedId}`;
   const listboxId = `${id}-list`;
   const labelId = label ? `${id}-label` : undefined;
+  // 型には無いが、残りの props は入力欄へ広がるので、利用者の aria-* も届く
+  const given = props as React.AriaAttributes;
+  const nameRef = useWrappingLabel(given["aria-labelledby"], label || given["aria-label"]) ?? labelId;
   const errorId = error ? `${id}-error` : undefined;
 
   const changeText = (text: string) => {
@@ -234,7 +238,6 @@ export const Combobox = ({
               aria-autocomplete="list"
               aria-expanded={isOpen}
               aria-controls={isOpen ? listboxId : undefined}
-              aria-labelledby={labelId}
               aria-describedby={errorId}
               required={required}
               aria-invalid={!!error}
@@ -244,6 +247,7 @@ export const Combobox = ({
                   : undefined
               }
               {...props}
+              aria-labelledby={nameRef}
             />
           </InputBase>
         {/* 一覧と「見つからない」は body へ出す（T432）。外側の overflow の箱で切れないように */}
@@ -254,7 +258,7 @@ export const Combobox = ({
               id={listboxId}
               className={styles.list}
               role="listbox"
-              aria-labelledby={labelId}
+              aria-labelledby={nameRef}
               // 項目はフォーカスを受けない。押した瞬間に入力欄からフォーカスが外れると、選んで一覧が閉じたあと
               // フォーカスが文書（body）へ落ちる（T411）。押してもフォーカスを入力欄に残す
               onMouseDown={(e) => e.preventDefault()}

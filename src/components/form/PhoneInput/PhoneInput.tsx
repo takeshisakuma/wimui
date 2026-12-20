@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useId, forwardRef } from "react";
 import classNames from "classnames";
 import { FieldTemplate } from "../FieldTemplate/FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { Icon } from "../../media/Icon/Icon";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
@@ -93,13 +94,14 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       // 名前と説明の参照は、ロールの無い包みではなく番号の入力欄へ届ける（T329）。国の引き金は、
       // 内蔵の名前（「国を選択」）を持つので、ここでは触らない。
       "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabelledBy,
+      "aria-labelledby": givenLabelledBy,
       "aria-describedby": ariaDescribedBy,
       ...props
     },
     ref,
   ) => {
     const generatedId = useId();
+    const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
     const inputId = `wim-phone-input-${generatedId}`;
     const labelId = label ? `${inputId}-label` : undefined;
     // 国の引き金と、開いたリストの両方に同じ名前を付ける。フィールドの label は番号の入力欄の名前なので、

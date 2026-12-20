@@ -22,8 +22,9 @@ test("CreditCardInput shows and announces the detected brand", async ({ page }) 
   const hidden = await input.evaluate((el) => el.scrollWidth - el.clientWidth);
   expect(hidden).toBe(0);
 
-  // Label に包まれた欄の名前に、告げた文字が残り続けない（末尾の文字の 1 回だけになる）
-  await expect(input).toHaveAccessibleName("Credit Card Number Mastercard", { timeout: 10_000 });
+  // Label に包まれた欄の名前は、見出しの文字だけ（T463）。ブランドは説明に入る
+  await expect(input).toHaveAccessibleName("Credit Card Number");
+  await expect(input).toHaveAccessibleDescription("Mastercard");
 
   await input.fill("");
   await expect(page.locator("#storybook-root .wim-credit-card-input svg")).toHaveCount(1);

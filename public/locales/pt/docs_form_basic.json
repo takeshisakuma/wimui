@@ -486,6 +486,6 @@
     "radiogroup_cards_desc": "variant=\"card\" desenha cada opção como um cartão que é selecionado por inteiro, porque o cartão é o rótulo da opção. As setas e o significado do grupo de rádio não mudam. Dê uma description às opções quando o nome sozinho não decide a escolha (preço, prazo); o campo aponta para ela com aria-describedby. Com direction=\"horizontal\" os cartões formam colunas e voltam a uma coluna quando falta espaço.",
     "checkboxgroup_cards_desc": "variant=\"card\" desenha cada opção como um cartão que alterna por inteiro, porque o cartão é o rótulo da opção. Dê description só às opções que precisam; o campo aponta para ela com aria-describedby.",
     "label_composite_fields": "Em volta de Select, MultiSelect e TagInput",
-    "label_composite_fields_desc": "Clicar no texto do rótulo move o foco para o campo, nunca para um botão de limpar ou excluir dentro dele. Passe aria-labelledby para que o campo receba o nome apenas do texto do rótulo."
+    "label_composite_fields_desc": "Clicar no texto do rótulo move o foco para o campo, nunca para um botão de limpar ou excluir dentro dele. Envolver o campo já basta para nomeá-lo: a tecnologia assistiva lê apenas o texto do rótulo, sem valores, unidades ou contadores ao redor. Um campo com label, aria-label ou aria-labelledby próprio mantém esse nome."
   }
 }

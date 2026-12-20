@@ -58,15 +58,10 @@ export const Optional: Story = {
 export const AroundCompositeFields: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
-    // 中のボタンの名前まで欄の名前に入らないように、ラベルの文字だけを aria-labelledby で指す（T442）
-    const selectLabelId = React.useId();
-    const multiSelectLabelId = React.useId();
-    const tagsLabelId = React.useId();
     return (
       <Stack gap="lg">
-        <Label label={<span id={selectLabelId}>{t("story.label_notify_about")}</span>}>
+        <Label label={t("story.label_notify_about")}>
           <Select
-            aria-labelledby={selectLabelId}
             allowClear
             defaultValue="opt1"
             options={[
@@ -75,9 +70,8 @@ export const AroundCompositeFields: Story = {
             ]}
           />
         </Label>
-        <Label label={<span id={multiSelectLabelId}>{t("story.multiselect_favorites")}</span>}>
+        <Label label={t("story.multiselect_favorites")}>
           <MultiSelect
-            aria-labelledby={multiSelectLabelId}
             defaultValue={["apple", "orange"]}
             options={[
               { label: t("story.multiselect_apple"), value: "apple" },
@@ -85,9 +79,9 @@ export const AroundCompositeFields: Story = {
             ]}
           />
         </Label>
-        <Label label={<span id={tagsLabelId}>{t("story.label_topics")}</span>}>
+        <Label label={t("story.label_topics")}>
           {/* タグの値は見本のデータ */}
-          <TagInput aria-labelledby={tagsLabelId} defaultValue={["React", "SCSS"]} />
+          <TagInput defaultValue={["React", "SCSS"]} />
         </Label>
       </Stack>
     );

@@ -9,6 +9,7 @@ import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
 import styles from "./tree-select.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { FieldWidth } from "../../../types/tokens";
 import { useMergedRef } from "../../../hooks/useMergedRef";
@@ -270,10 +271,11 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(({
 
   const {
     "aria-label": ariaLabel,
-    "aria-labelledby": ariaLabelledBy,
+    "aria-labelledby": givenLabelledBy,
     "aria-describedby": ariaDescribedBy,
     ...wrapperProps
   } = props;
+  const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
 
   const placeholderStr = typeof placeholder === "string" ? placeholder : "Select";
   const RootComponent = asChild ? Slot : "div";

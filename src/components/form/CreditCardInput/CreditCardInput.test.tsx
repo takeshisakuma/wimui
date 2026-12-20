@@ -125,7 +125,9 @@ describe("CreditCardInput", () => {
       act(() => vi.advanceTimersByTime(5000));
       expect(screen.getByRole("status")).toBeEmptyDOMElement();
       expect(screen.getByTestId("input-suffix")).toHaveTextContent("Visa");
-      expect(input).toHaveAccessibleName("Card Visa");
+      // ブランドは名前ではなく説明に入る（T463。囲みの Label は、見出しの文字だけを名前にする）
+      expect(input).toHaveAccessibleName("Card");
+      expect(input).toHaveAccessibleDescription("Visa");
     } finally {
       vi.useRealTimers();
     }

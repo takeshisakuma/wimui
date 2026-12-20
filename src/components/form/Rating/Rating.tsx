@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Icon } from "../../media/Icon/Icon";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { ComponentSizeBasic } from "../../../types/tokens";
 import styles from "./rating.module.scss";
@@ -83,6 +84,8 @@ export const Rating = ({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [hoverValue, setHoverValue] = useState<number | null>(null);
   const generatedId = useId();
+  const given = props as React.AriaAttributes;
+  const wrappingLabelId = useWrappingLabel(given["aria-labelledby"], label || given["aria-label"]);
   const labelId = `wim-rating-label-${generatedId}`;
   const errorId = `wim-rating-error-${generatedId}`;
   const starRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -242,7 +245,7 @@ export const Rating = ({
             ? readonly(currentValue, count)
             : undefined
         }
-        aria-labelledby={!readOnly && label ? labelId : undefined}
+        aria-labelledby={readOnly ? undefined : label ? labelId : wrappingLabelId}
         aria-disabled={!readOnly && disabled ? true : undefined}
         aria-required={!readOnly ? required : undefined}
         aria-describedby={!readOnly && error ? errorId : undefined}

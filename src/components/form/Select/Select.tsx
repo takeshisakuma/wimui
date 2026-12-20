@@ -9,6 +9,7 @@ import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
 import { FieldTemplate } from "../FieldTemplate";
+import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { InputBase } from "../InputBase";
 import localStyles from "./select.module.scss";
@@ -312,10 +313,11 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
 
     const {
       "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabelledBy,
+      "aria-labelledby": givenLabelledBy,
       "aria-describedby": ariaDescribedBy,
       ...wrapperProps
     } = props;
+    const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
 
     const RootComponent = asChild ? Slot : "div";
 
