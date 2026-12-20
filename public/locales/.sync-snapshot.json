@@ -9586,7 +9586,7 @@
       "audio_token_radius_full": "Pill shape, circular buttons, and slider thumbs.",
       "audio_token_shadow": "Shadow effect in shadow mode.",
       "audio_token_text_secondary": "Caption text color.",
-      "carousel_a11y_spec": "Support navigation with arrow keys and provide appropriate labels (aria-label) for each slide. A means for users to pause during auto-play must be provided.",
+      "carousel_a11y_spec": "Support navigation with arrow keys and provide appropriate labels (aria-label) for each slide. A means for users to pause during auto-play must be provided. Slides outside the viewport, including the copies used for looping, are inert: they are not announced and Tab skips them. If focus is inside a slide that moves out of view, it goes to the carousel region.",
       "carousel_accessibility_desc": "Supports keyboard navigation (arrow keys). slides carry aria-labels, and autoplay pauses on interaction.",
       "carousel_anatomy_indicators": "Dots or numbers showing the current position and total count.",
       "carousel_anatomy_indicators_label": "Indicators",

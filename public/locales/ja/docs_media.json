@@ -63,7 +63,7 @@
     "audio_token_radius_full": "ピル形状・円形ボタン・スライダーサム",
     "audio_token_shadow": "shadowモード時のシャドウエフェクト",
     "audio_token_text_secondary": "キャプションテキストの色",
-    "carousel_a11y_spec": "矢印キーで移動でき、各スライドには適切なラベル（aria-label）を付与してください。自動再生時はユーザーが一時停止できる手段を提供する必要があります。",
+    "carousel_a11y_spec": "矢印キーで移動でき、各スライドには適切なラベル（aria-label）を付与してください。自動再生時はユーザーが一時停止できる手段を提供する必要があります。枠の外のスライドは、ループ用の複製も含めて inert になり、読み上げられず、Tab も通りません。フォーカスのあるスライドが枠の外へ出ると、フォーカスはカルーセルの領域へ移ります。",
     "carousel_accessibility_desc": "矢印キーでスライドを移動でき、各スライドには aria-label が付与されています。autoplay 使用時はユーザー操作で一時停止できます。",
     "carousel_anatomy_indicators": "現在の表示位置と全枚数を示すドットや数字。",
     "carousel_anatomy_indicators_label": "インジケーター",

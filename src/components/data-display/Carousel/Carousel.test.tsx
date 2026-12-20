@@ -375,4 +375,34 @@ describe("Carousel", () => {
     const { container } = render(<Carousel />);
     expect(container.firstChild).toBeNull();
   });
+
+  // T460: ループ用の複製も、枠の外のスライドも、読み上げと Tab に残っていた
+  describe("slides outside the viewport", () => {
+    const reachable = () =>
+      screen
+        .getAllByRole("group", { name: /slide/i })
+        .filter((el) => !el.hasAttribute("inert"))
+        .map((el) => el.textContent);
+
+    it("leaves only the visible slide reachable in loop mode", () => {
+      render(<Carousel>{["A", "B", "C"].map((x) => <div key={x}>{x}</div>)}</Carousel>);
+      expect(reachable()).toEqual(["A"]);
+    });
+
+    it("leaves every visible slide reachable, including the copies shown when wrapping around", () => {
+      render(<Carousel slidesToShow={2}>{["A", "B", "C"].map((x) => <div key={x}>{x}</div>)}</Carousel>);
+      expect(reachable()).toEqual(["A", "B"]);
+      fireEvent.click(screen.getByRole("button", { name: "Go to slide 3" }));
+      expect(reachable()).toEqual(["C", "A"]);
+    });
+
+    it("moves focus to the region when the focused slide leaves the viewport", () => {
+      render(<Carousel loop={false}>{["A", "B"].map((x) => <a key={x} href="#x">{x}</a>)}</Carousel>);
+      const link = screen.getByText("A");
+      link.focus();
+      fireEvent.keyDown(link, { key: "ArrowRight" });
+      expect(reachable()).toEqual(["B"]);
+      expect(screen.getByRole("region")).toHaveFocus();
+    });
+  });
 });
