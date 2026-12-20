@@ -48,5 +48,8 @@
   "data_grid": {
     "radio_column": "Selecionar linha",
     "empty": "Nenhum dado"
+  },
+  "json_viewer": {
+    "add_item_to": "Adicionar item a {{name}}"
   }
 }

@@ -510,6 +510,8 @@
     "persona_name_3": "Hana Sato",
     "persona_role_3": "Support lead",
     "persona_name_long": "Maria Fernanda de Albuquerque Cavalcanti",
-    "persona_role_long": "Regional manager, Northeast Brazil and Portuguese-speaking Africa"
+    "persona_role_long": "Regional manager, Northeast Brazil and Portuguese-speaking Africa",
+    "table_select_row_named": "Select {{name}}",
+    "chat_feedback_on": "Feedback on reply {{number}}"
   }
 }

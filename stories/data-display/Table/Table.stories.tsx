@@ -328,7 +328,7 @@ export const RowSelection: Story = {
                 <Checkbox
                   checked={selectedIds.includes(row.id)}
                   onChange={() => toggleRow(row.id)}
-                  aria-label={t("story.table_select_row")}
+                  aria-label={t("story.table_select_row_named", { name: row.name })}
                 />
               </Table.Cell>
               <Table.Cell label={t("story.table_id")}>{row.id}</Table.Cell>

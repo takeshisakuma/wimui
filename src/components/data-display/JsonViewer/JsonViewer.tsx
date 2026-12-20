@@ -5,6 +5,7 @@ import { Icon } from "../../media/Icon/Icon";
 import { IconButton } from "../../form/IconButton/IconButton";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { PlusIcon, TrashIcon, ChevronDownIcon, ChevronRightIcon } from "@/icon";
 import { VisualUppercase } from "../../_internal/VisualUppercase";
 
@@ -190,7 +191,7 @@ const JsonNode = ({
   onDelete: (path: (string | number)[]) => void;
   onAdd: (path: (string | number)[]) => void;
 }) => {
-  const { t } = useWimTranslation(commonNs);
+  const { t } = useWimTranslation([commonNs, dataDisplayNs]);
   const [expanded, setExpanded] = useState(currentDepth < depth);
   const isObject = value !== null && typeof value === "object";
   const isArray = Array.isArray(value);
@@ -207,7 +208,8 @@ const JsonNode = ({
             className={localStyles.nodeAction} 
             onClick={(e) => { e.stopPropagation(); onAdd(path); }} 
             title={t("jsonViewer.addItem")}
-            aria-label={t("jsonViewer.addItem")}
+            // どこに足すかを名前に入れる（T460。削除ボタンと同じ呼び方）。根にはパスが無いので「Add item」だけ
+            aria-label={path.length ? t("json_viewer.add_item_to", { name: formatPath(path) }) : t("jsonViewer.addItem")}
           >
             <Icon component={PlusIcon} size="xs" />
           </button>

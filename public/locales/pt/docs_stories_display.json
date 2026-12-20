@@ -510,6 +510,8 @@
     "persona_name_3": "Hana Sato",
     "persona_role_3": "Líder de suporte",
     "persona_name_long": "Maria Fernanda de Albuquerque Cavalcanti",
-    "persona_role_long": "Gerente regional, Nordeste do Brasil e África lusófona"
+    "persona_role_long": "Gerente regional, Nordeste do Brasil e África lusófona",
+    "table_select_row_named": "Selecionar {{name}}",
+    "chat_feedback_on": "Avaliação da resposta {{number}}"
   }
 }

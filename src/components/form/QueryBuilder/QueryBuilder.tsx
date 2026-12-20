@@ -40,6 +40,7 @@ export interface QueryBuilderLabels {
   ruleAdded?: string;
   groupAdded?: string;
   removed?: string;
+  /** Accessible label for a rule row. Its position is appended ("Rule 2", "Rule 3.1"). */
   ruleAriaLabel?: string;
   fieldAriaLabel?: string;
   operatorAriaLabel?: string;
@@ -48,6 +49,7 @@ export interface QueryBuilderLabels {
   falseLabel?: string;
   /** Accessible label for every rule's remove button. By default each button names its field ("Delete {field}"). */
   removeRuleAriaLabel?: string;
+  /** Accessible label for a nested group's remove button. The group's position is appended ("Remove group 3"). */
   removeGroupAriaLabel?: string;
   addRuleLabel?: string;
   addGroupLabel?: string;
@@ -328,8 +330,12 @@ export const QueryBuilder = ({
     announce(removed);
   };
 
-  const renderGroup = (group: QueryGroup, depth: number, isExcluded: boolean) => {
-    const groupLabel = `${group.combinator.toUpperCase()} group`;
+  // `number` は上から順の番号（入れ子は「3.1」）。どの行も同じ名前だと、読み上げで区別できない（T460）
+  const renderGroup = (group: QueryGroup, depth: number, isExcluded: boolean, number = "") => {
+    const combinator = group.combinator.toUpperCase();
+    const groupLabel = number
+      ? t("query.builder.group_numbered", { number, combinator })
+      : t("query.builder.group_root", { combinator });
     return (
       <div
         key={group.id}
@@ -367,7 +373,7 @@ export const QueryBuilder = ({
           {depth > 0 && (
             <IconButton
               iconName="TrashIcon"
-              aria-label={removeGroupAriaLabel}
+              aria-label={`${removeGroupAriaLabel} ${number}`}
               variant="ghost"
               size="md"
               intent="danger"
@@ -377,11 +383,12 @@ export const QueryBuilder = ({
           )}
         </div>
         <div className={styles.ruleList}>
-          {group.rules.map((item) =>
-            "rules" in item
-              ? renderGroup(item, depth + 1, isExcluded)
-              : renderRule(item),
-          )}
+          {group.rules.map((item, index) => {
+            const itemNumber = number ? `${number}.${index + 1}` : `${index + 1}`;
+            return "rules" in item
+              ? renderGroup(item, depth + 1, isExcluded, itemNumber)
+              : renderRule(item, itemNumber);
+          })}
         </div>
         <div className={styles.groupActions}>
           <Button
@@ -407,7 +414,7 @@ export const QueryBuilder = ({
     );
   };
 
-  const renderRule = (rule: QueryRule) => {
+  const renderRule = (rule: QueryRule, number: string) => {
     const fieldDef = fields.find((f) => f.name === rule.field);
     const type = fieldDef?.type || "string";
     const operators = DEFAULT_OPERATORS[type].map(op => ({
@@ -437,7 +444,7 @@ export const QueryBuilder = ({
     const isUnaryOperator = rule.operator === "is_null" || rule.operator === "is_not_null";
 
     return (
-      <div key={rule.id} className={styles.rule} role="group" aria-label={ruleAriaLabel}>
+      <div key={rule.id} className={styles.rule} role="group" aria-label={`${ruleAriaLabel} ${number}`}>
         <div className={styles.ruleFields}>
           <Select
             className={styles.field}
