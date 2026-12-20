@@ -111,9 +111,8 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(({
                 styles.label,
                 isLast && styles.current,
               )}
+              // 現在地は押せないので、リンクとも名乗らず、Tab でも止まらない（T461）
               aria-current={isLast ? "page" : undefined}
-              tabIndex={isLast ? 0 : undefined}
-              role={isLast ? "link" : undefined}
             >
               {item.iconName && (
                 <Icon
@@ -139,7 +138,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(({
     const list = e.currentTarget;
     // 畳んだときは「…」も移動先。幅を測るための写し（aria-hidden）は除く
     const itemElements = Array.from(
-      list.querySelectorAll(`.${styles.link}, .${styles.label}.${styles.current}, button[aria-expanded]`),
+      list.querySelectorAll(`.${styles.link}, button[aria-expanded]`),
     ).filter((el) => !el.closest('[aria-hidden="true"]'));
     const currentIndex = itemElements.indexOf(document.activeElement as HTMLElement);
 

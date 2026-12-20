@@ -252,4 +252,18 @@ describe("JsonViewer", () => {
       }
     });
   });
+
+  // T464: 以前は、配列の中の畳んだ行がどれも「{ ... }」で、開いているかどうかも伝わらなかった
+  it("names each toggle after its place and exposes whether it is open", () => {
+    render(<JsonViewer data={{ items: [{ id: 1 }, { id: 2 }], none: {} }} expandDepth={2} />);
+    const first = screen.getByRole("button", { name: "items[0]: { ... }" });
+    expect(screen.getByRole("button", { name: "items[1]: { ... }" })).toBeInTheDocument();
+    expect(first).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(first).toHaveAccessibleName("items[0]: { 1 keys");
+    expect(screen.getByRole("button", { name: "items: [ 2 items" })).toHaveAttribute("aria-expanded", "true");
+    // 空の入れ物は開閉できないので、状態も付けない
+    expect(screen.getByRole("button", { name: /^none: / })).not.toHaveAttribute("aria-expanded");
+  });
 });

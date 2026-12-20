@@ -21,7 +21,7 @@
     "contextMenu_prop_menu": "コンテキストメニューに表示するメニュー項目",
     "dialogFooter_prop_layout": "フッターのレイアウト。\n- \"row\"（デフォルト）: ボタンを横並びにする。\n- \"column\": ボタンを縦に積む（モバイルの標準的な挙動）。",
     "dialog_prop_children": "ダイアログの構成要素（Dialog.Trigger、Dialog.Content など）。",
-    "dialog_prop_className": "追加の CSS クラス名。",
+    "dialog_prop_className": "効果はありません。Dialog 自身は要素を描かないためです。className は Dialog.Content に渡してください。",
     "dialog_prop_closeOnOverlayClick": "オーバーレイのクリックでダイアログを閉じるかどうか。既定は true。role が \"alertdialog\" のときだけ、既定は false になります。",
     "dialog_prop_defaultOpen": "非制御で使用する場合の初期の開閉状態。\n@default false",
     "dialog_prop_onOpenChange": "ダイアログの開閉時に次の状態を引数に呼び出されます。",

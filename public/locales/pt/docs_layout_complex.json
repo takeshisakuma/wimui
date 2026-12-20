@@ -105,7 +105,7 @@
     "splitter_desc": "Divide áreas da tela com divisores ajustáveis",
     "splitter_design_intent": "O Splitter permite que os usuários personalizem seu espaço de trabalho redimensionando painéis adjacentes. É ideal para ambientes complexos estilo IDE, dashboards ou visualizações de comparação de dados lado a lado onde o espaço da tela deve ser gerenciado de forma flexível.",
     "splitter_handle_props": "Propriedades de Splitter.Handle",
-    "splitter_keyboard_desc": "Tab foca o manipulador divisor do splitter. As teclas de seta redimensionam os painéis quando o divisor está focado. Home e End redefinem para os tamanhos mínimo e máximo respectivamente.",
+    "splitter_keyboard_desc": "Tab foca o manipulador divisor do splitter. As teclas de seta redimensionam os painéis quando o divisor está focado. Home e End redefinem para os tamanhos mínimo e máximo respectivamente. Um painel só recebe uma parada de Tab enquanto o conteúdo excede o espaço, para que possa ser rolado pelo teclado.",
     "splitter_long_desc": "O Splitter é um componente de layout que permite que vários painéis sejam redimensionados via operações de arrasto.",
     "splitter_multi": "Vários Painéis",
     "splitter_nested": "Aninhado",

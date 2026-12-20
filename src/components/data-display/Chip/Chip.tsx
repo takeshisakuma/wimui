@@ -79,7 +79,17 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
       );
     }
 
-    const Component = asChild ? Slot : (onClick ? "button" : "span");
+    // 押せて、削除もできるチップは、ボタンを 2 つ並べる。<button> の中に <button> は置けない（T462）
+    const split = !!onClick && !!onDelete && !disabled;
+    const Component = asChild ? Slot : (onClick && !split ? "button" : "span");
+    const ariaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
+    const looksDisabled = disabled || ariaDisabled;
+    // 並べるときは、aria-* と tabIndex は押すボタンの話なので、根（ただの span）ではなくそちらへ渡す
+    const rootProps: Record<string, unknown> = {};
+    const actionProps: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(props)) {
+      (split && (key.startsWith("aria-") || key === "tabIndex") ? actionProps : rootProps)[key] = value;
+    }
     const finalContent = content ?? children;
     // 何を消すかを名前に入れる。以前はどの Chip でも「Delete」で、MultiSelect の選んだ値のように
     // 並べると読み上げでは区別できなかった（T453。Tag の T441 と同じ形）。文字でない中身は「Delete」だけ
@@ -88,6 +98,12 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
       (finalContent && typeof finalContent != "object"
         ? t("a11y.delete_named", { name: finalContent })
         : t("a11y.delete"));
+
+    const leading = avatar ? (
+      <span className={styles.avatar}>{avatar}</span>
+    ) : icon ? (
+      <span className={styles.icon}>{icon}</span>
+    ) : null;
 
     return (
       <Component
@@ -98,24 +114,29 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(
           styles[variant],
           styles[size],
           selected && styles.selected,
-          onClick && !disabled && styles.clickable,
-          disabled && styles.disabled,
+          split && styles.split,
+          onClick && !looksDisabled && styles.clickable,
+          looksDisabled && styles.disabled,
           className,
         )}
-        onClick={!disabled ? onClick : undefined}
-        {...((!asChild && onClick) ? { disabled } : {})}
-        type={asChild ? undefined : (onClick ? "button" : undefined)}
-        {...(props as React.HTMLAttributes<HTMLElement>)}
+        onClick={!disabled && !split ? onClick : undefined}
+        {...((!asChild && onClick && !split) ? { disabled } : {})}
+        type={asChild ? undefined : (onClick && !split ? "button" : undefined)}
+        {...(rootProps as React.HTMLAttributes<HTMLElement>)}
       >
-        {avatar && <span className={styles.avatar}>{avatar}</span>}
-        {!avatar && icon && <span className={styles.icon}>{icon}</span>}
+        {!split && leading}
         {/*
-          Slottable は Slot の直下に置く（Button と同じ形）。
+          Slottable は Slot の直下に置く（Button と同じ形。Fragment で包んでも見つけられない）。
           以前は `<span class=label>` で包んでいたため、asChild 時に Slot が
           Slottable を見つけられず必ず落ちていた（T99）。
         */}
         {asChild ? (
           <Slottable>{finalContent}</Slottable>
+        ) : split ? (
+          <button type="button" className={styles.action} onClick={onClick} {...actionProps}>
+            {leading}
+            <span className={styles.label}>{finalContent}</span>
+          </button>
         ) : (
           <span className={styles.label}>{finalContent}</span>
         )}

@@ -92,6 +92,22 @@ export const Deletable: Story = {
   },
 };
 
+// T462: 押せて、削除もできるチップ。2 つのボタンは入れ子にせず並べる
+export const ClickableAndDeletable: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <div style={{ display: "flex", gap: "var(--wim-spacing-md)", alignItems: "center" }}>
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <Chip key={size} {...args} size={size} onClick={() => {}} onDelete={() => {}}>
+            {t("docs_stories_display:story.chip_clickable")}
+          </Chip>
+        ))}
+      </div>
+    );
+  },
+};
+
 export const WithAvatar: Story = {
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);

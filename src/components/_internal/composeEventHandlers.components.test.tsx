@@ -258,7 +258,7 @@ describe("同じイベントを渡しても、部品が動く（残りの 17 部
       />,
     );
     const root = container.firstChild as HTMLElement;
-    const trigger = root.querySelector("[aria-haspopup]") as HTMLElement;
+    const trigger = root.querySelector("[aria-expanded]") as HTMLElement;
     fireEvent.mouseEnter(root);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     fireEvent.mouseLeave(root);
@@ -271,7 +271,7 @@ describe("同じイベントを渡しても、部品が動く（残りの 17 部
     const onKeyDown = vi.fn();
     const { container } = render(<SpeedDial actions={[{ icon: "EditIcon", label: "Edit" }]} onKeyDown={onKeyDown} />);
     const root = container.firstChild as HTMLElement;
-    const trigger = root.querySelector("[aria-haspopup]") as HTMLElement;
+    const trigger = root.querySelector("[aria-expanded]") as HTMLElement;
     fireEvent.mouseEnter(root);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(root, { key: "Escape" });

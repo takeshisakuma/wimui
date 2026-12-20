@@ -105,7 +105,7 @@
     "splitter_desc": "Split and resize panels",
     "splitter_design_intent": "Splitter allows users to customize their workspace by resizing adjacent panels. It is ideal for complex IDE-like environments, dashboards, or side-by-side data comparison views where screen real estate must be managed flexibly.",
     "splitter_handle_props": "Splitter.Handle Properties",
-    "splitter_keyboard_desc": "Tab focuses the splitter divider handle. Arrow keys resize the panels when the divider is focused. Home and End reset to minimum and maximum sizes respectively.",
+    "splitter_keyboard_desc": "Tab focuses the splitter divider handle. Arrow keys resize the panels when the divider is focused. Home and End reset to minimum and maximum sizes respectively. A panel takes a Tab stop only while its content overflows, so it can be scrolled from the keyboard.",
     "splitter_long_desc": "The Splitter is a layout component that allows multiple panels to be resized via drag operations.",
     "splitter_multi": "Multiple Panels",
     "splitter_nested": "Nested",

@@ -9,6 +9,8 @@ import { Icon } from "../../media/Icon/Icon";
 import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import { useAnnounce } from "../../_internal/useAnnounce";
 import { useEscapeLayer } from "../../_internal/escapeStack";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./kanban.module.scss";
 import { MoreHorizontalIcon } from "@/icon";
 
@@ -158,6 +160,9 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
     };
 
     const Component = asChild ? Slot : "div";
+    const boardRef = React.useRef<HTMLDivElement>(null);
+    const mergedRef = useMergedRef(ref, boardRef);
+    const tabStop = useScrollTabStop(boardRef, { watchChildren: true });
 
     return (
       <KanbanContext.Provider
@@ -178,7 +183,7 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
       >
         <Component
           {...props}
-          ref={ref}
+          ref={mergedRef}
           className={classNames("wim-kanban", 
             styles.root,
             forceMobileUI && styles.touch,
@@ -196,8 +201,9 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
            * カラムが並ばず、カードの中に focusable な要素があれば規則自体が
            * 当たらないため。7 枚目の合成画面（`Patterns/Newsroom`）で、
            * AppShell の中に 4 カラムを置いて初めて表に出た。
+           * 収まっているあいだは止まらない（T461）。
            */
-          tabIndex={0}
+          tabIndex={tabStop}
         >
           <Slottable>{renderContent()}</Slottable>
           {region}

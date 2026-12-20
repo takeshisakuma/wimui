@@ -4,6 +4,7 @@ import styles from "./appshell.module.scss";
 import { warnDiscardedSidebarProp } from "./warn-discarded-sidebar";
 import { SkipLink } from "../../navigation/SkipLink/SkipLink";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 
 // 本文へ飛ぶリンクの飛び先（T418）。Props API の内蔵 `<main>` と `AppShell.Main` が同じ id を付ける。
 const AppShellMainIdContext = React.createContext<string | undefined>(undefined);
@@ -117,6 +118,8 @@ export const AppShellRoot = React.forwardRef<HTMLDivElement, AppShellProps>(
     const mainId = `${React.useId()}main`;
     const rootRef = React.useRef<HTMLDivElement>(null);
     const setRootRef = useMergedRef(rootRef, ref);
+    const mainRef = React.useRef<HTMLElement>(null);
+    const mainTabStop = useScrollTabStop(mainRef, { watchChildren: true });
 
     // 利用者が `AppShell.Main` に自分の id を付けると、上の id は付かない。そのときは
     // この AppShell の中の `<main>` へ飛ぶ。
@@ -167,13 +170,15 @@ export const AppShellRoot = React.forwardRef<HTMLDivElement, AppShellProps>(
               {sidebar && <div className={styles.sidebar}>{sidebar}</div>}
 
               <main
+                ref={mainRef}
                 id={mainId}
                 className={classNames(
                   styles.main,
                   padding && styles.padded,
                   centered && styles.centered,
                 )}
-                tabIndex={0}
+                // 収まっているあいだは Tab で止まらない（T461）。-1 は、本文へ飛ぶリンクが着くため
+                tabIndex={mainTabStop ?? -1}
               >
                 {centered ? (
                   <div className={styles.content}>{children}</div>
@@ -215,18 +220,22 @@ export interface AppShellMainProps extends Omit<
 export const AppShellMain = React.forwardRef<HTMLElement, AppShellMainProps>(
   ({ className, children, padding = true, centered, ...props }, ref) => {
     const mainId = React.useContext(AppShellMainIdContext);
+    const mainRef = React.useRef<HTMLElement>(null);
+    const mergedRef = useMergedRef(ref, mainRef);
+    const tabStop = useScrollTabStop(mainRef, { watchChildren: true });
     return (
       <main
         // 本文へ飛ぶリンクの飛び先。利用者の id があれば、下の props が上書きする
         id={mainId}
-        ref={ref}
+        ref={mergedRef}
         className={classNames(
           styles.main,
           padding && styles.padded,
           centered && styles.centered,
           className,
         )}
-        tabIndex={0}
+        // 収まっているあいだは Tab で止まらない（T461）。-1 は、本文へ飛ぶリンクが着くため
+        tabIndex={tabStop ?? -1}
         {...props}
       >
         {centered ? (

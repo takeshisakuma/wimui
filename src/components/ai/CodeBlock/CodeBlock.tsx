@@ -4,6 +4,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { CopyIcon, CheckIcon, ChevronDownIcon } from "@/icon";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./code-block.module.scss";
 
 export interface CodeBlockProps extends React.ComponentPropsWithoutRef<"div"> {
@@ -53,6 +54,8 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     const [copied, setCopied] = React.useState(false);
     const [expanded, setExpanded] = React.useState(false);
     const bodyId = useId();
+    const bodyRef = React.useRef<HTMLDivElement>(null);
+    const bodyTabStop = useScrollTabStop(bodyRef);
 
     const lineCount = code.split("\n").length;
     const isCollapsible = maxLines != null && lineCount > maxLines;
@@ -111,13 +114,14 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
           </div>
         )}
         <div
+          ref={bodyRef}
           id={bodyId}
           className={classNames(
             styles.body,
             isCollapsible && !expanded && styles.collapsed
           )}
           // 横スクロール領域はキーボードで到達可能にする（axe: scrollable-region-focusable）
-          tabIndex={0}
+          tabIndex={bodyTabStop}
           style={
             isCollapsible && !expanded
               ? ({ "--_max-lines": maxLines } as React.CSSProperties)

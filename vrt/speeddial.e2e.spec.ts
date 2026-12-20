@@ -16,7 +16,7 @@ test.describe("SpeedDial", () => {
 
   test("Tab reaches the trigger first while closed, never an invisible action", async ({ page }) => {
     await page.keyboard.press("Tab");
-    const trigger = page.locator('.wim-speed-dial [aria-haspopup="true"]');
+    const trigger = page.locator('.wim-speed-dial [aria-expanded]');
     await expect(trigger).toBeFocused();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     // 名前はアイコン名ではない
@@ -24,14 +24,14 @@ test.describe("SpeedDial", () => {
   });
 
   test("Enter opens it from the keyboard and focuses the first action; Escape returns to the trigger", async ({ page }) => {
-    const trigger = page.locator('.wim-speed-dial [aria-haspopup="true"]');
+    const trigger = page.locator('.wim-speed-dial [aria-expanded]');
     await trigger.focus();
     await page.keyboard.press("Enter");
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     const focusedInActions = () =>
       page.evaluate(() => {
         const active = document.activeElement;
-        return !!active && active !== document.body && !active.hasAttribute("aria-haspopup") && !!active.closest(".wim-speed-dial");
+        return !!active && active !== document.body && !active.hasAttribute("aria-expanded") && !!active.closest(".wim-speed-dial");
       });
     await expect.poll(focusedInActions).toBe(true);
 
@@ -49,7 +49,7 @@ test.describe("SpeedDial", () => {
     test(`running an action from the keyboard closes it and returns focus to the trigger (${mode})`, async ({ page }) => {
       await page.goto(storyUrl);
       await waitForStoryReady(page);
-      const trigger = page.locator('.wim-speed-dial [aria-haspopup="true"]');
+      const trigger = page.locator('.wim-speed-dial [aria-expanded]');
       await trigger.focus();
       await page.keyboard.press("Enter");
       await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -68,7 +68,7 @@ test.describe("SpeedDial", () => {
       next.textContent = "next";
       document.body.appendChild(next);
     });
-    const trigger = page.locator('.wim-speed-dial [aria-haspopup="true"]');
+    const trigger = page.locator('.wim-speed-dial [aria-expanded]');
     await trigger.focus();
     await page.keyboard.press("Enter");
     await expect(trigger).toHaveAttribute("aria-expanded", "true");

@@ -38,7 +38,7 @@ describe("Breadcrumb", () => {
     const nav = container.querySelector(`.${styles.root}`) as HTMLElement;
     
     // items rendered as Links are inside wim-breadcrumb__content (now styles.content)
-    const linkItems = container.querySelectorAll(`.${styles.link}, .${styles.label}.${styles.current}`) as NodeListOf<HTMLElement>;
+    const linkItems = container.querySelectorAll(`.${styles.link}`) as NodeListOf<HTMLElement>;
     
     linkItems[0].focus(); // Focus "Home"
     expect(document.activeElement).toBe(linkItems[0]);
@@ -47,26 +47,30 @@ describe("Breadcrumb", () => {
     fireEvent.keyDown(nav, { key: "ArrowRight" });
     expect(document.activeElement).toBe(linkItems[1]);
     
-    // Arrow Right -> Data
-    fireEvent.keyDown(nav, { key: "ArrowRight" });
-    expect(document.activeElement).toBe(linkItems[2]);
-    
     // Arrow Right -> loops to Home
     fireEvent.keyDown(nav, { key: "ArrowRight" });
     expect(document.activeElement).toBe(linkItems[0]);
 
-    // Arrow Left -> loops to Data
+    // Arrow Left -> loops to Library（現在地の Data は止まらない）
     fireEvent.keyDown(nav, { key: "ArrowLeft" });
-    expect(document.activeElement).toBe(linkItems[2]);
+    expect(document.activeElement).toBe(linkItems[1]);
 
     // Ignored keys
     fireEvent.keyDown(nav, { key: "Enter" });
-    expect(document.activeElement).toBe(linkItems[2]);
+    expect(document.activeElement).toBe(linkItems[1]);
 
     // Focus out and key down
-    linkItems[2].blur();
+    linkItems[1].blur();
     fireEvent.keyDown(nav, { key: "ArrowRight" }); // should just return, no change in focus
     expect(document.activeElement).not.toBe(linkItems[0]);
+  });
+
+  // T461: 以前は、押せないのにリンクと名乗り、Tab でも止まっていた
+  it("does not present the current page as a link or a Tab stop", () => {
+    const { container } = render(<Breadcrumb items={items} />);
+    const current = container.querySelector('[aria-current="page"]')!;
+    expect(current).not.toHaveAttribute("role");
+    expect(current).not.toHaveAttribute("tabindex");
   });
 
   it("applies small size class", () => {
@@ -194,8 +198,6 @@ describe('Breadcrumb overflow="collapse"', () => {
     screen.getByRole("link", { name: "Home" }).focus();
     fireEvent.keyDown(nav, { key: "ArrowRight" });
     expect(document.activeElement).toBe(screen.getByRole("button"));
-    fireEvent.keyDown(nav, { key: "ArrowRight" });
-    expect(document.activeElement).toHaveTextContent("Q3 summary");
     fireEvent.keyDown(nav, { key: "ArrowRight" });
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Home" }));
   });

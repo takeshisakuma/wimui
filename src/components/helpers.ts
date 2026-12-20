@@ -101,8 +101,8 @@ export type ChartAxisDomain = [
  * 同型になったため、各所に散らさずここへ集めた ── 片方だけ直して片方が腐る
  * のを避ける。
  *
- * **これは「隠した図」専用。** 図を隠していない `GaugeChart` には渡さない
- * （隠していないなら、フォーカスできること自体は違反ではない）。
+ * 図を隠していない `GaugeChart` にも渡す（T461）。違反ではないが、読むものも押すものも無い弧で
+ * Tab が 2 回止まっていた。
  */
 export const CHART_HIDDEN_A11Y_PROPS = {
   accessibilityLayer: false,
