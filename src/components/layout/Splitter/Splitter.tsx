@@ -12,6 +12,8 @@ import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
 import styles from "./splitter.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 
 type SplitterContextType = {
   orientation: "horizontal" | "vertical";
@@ -255,6 +257,11 @@ const SplitterPanel = ({
   children,
   ...props
 }: SplitterPanelProps) => {
+  // React 19 では、利用者の ref は props に入って届く
+  const { ref } = props as { ref?: React.Ref<HTMLDivElement> };
+  const panelRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRef(ref, panelRef);
+  const tabStop = useScrollTabStop(panelRef, { watchChildren: true });
   return (
     <div
       className={classNames(styles.panel, className)}
@@ -263,8 +270,9 @@ const SplitterPanel = ({
         ...style,
         flex: size !== undefined ? `0 0 ${size}%` : "1 1 0%",
       }}
-      tabIndex={0}
+      tabIndex={tabStop}
       {...props}
+      ref={mergedRef}
     >
       {children}
     </div>

@@ -296,11 +296,11 @@ describe("ChatToolCall", () => {
     expect(screen.getByText("ping").closest("[aria-busy]")).toHaveAttribute("aria-busy", "true");
   });
 
-  it("shows a string input as preformatted text reachable by keyboard", () => {
+  it("shows a string input as preformatted text, not a Tab stop while it fits", () => {
     render(<ChatToolCall name="ping" input={'{\n  "host": "a"\n}'} defaultExpanded />);
     const pre = screen.getByText(/"host": "a"/);
     expect(pre.tagName).toBe("PRE");
-    expect(pre).toHaveAttribute("tabindex", "0");
+    expect(pre).not.toHaveAttribute("tabindex");
   });
 
   it("starts expanded with defaultExpanded", () => {

@@ -1,6 +1,6 @@
 import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
-import { CHART_COLORS } from "../../helpers";
+import { CHART_COLORS, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
 
 export type GaugeChartProps = {
   /**
@@ -105,8 +105,10 @@ export const GaugeChart = ({
       )}
       <div className={styles.container} style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+          {/* 弧には読むものも押すものも無いので、recharts が付ける Tab の停止点（svg と弧の 2 つ）を切る（T461） */}
+          <PieChart {...CHART_HIDDEN_A11Y_PROPS}>
             <Pie
+              rootTabIndex={-1}
               data={data}
               cx="50%"
               cy="80%"

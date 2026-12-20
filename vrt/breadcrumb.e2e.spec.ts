@@ -62,11 +62,17 @@ test.describe('Breadcrumb overflow="collapse"', () => {
     await page.waitForLoadState("networkidle");
     const hidden = (await readRow(page)).hidden;
     const more = page.getByRole("button", { name: `Show hidden levels (${hidden})` });
+    // パンくずの次の停止点（現在のページは止まらない。T461）
+    await page.locator("nav").evaluate((nav) => {
+      const after = document.createElement("button");
+      after.textContent = "After";
+      nav.after(after);
+    });
     await more.click();
     await expect(more).toHaveAttribute("aria-expanded", "true");
-    // 一覧のリンクを全部 Tab で通り過ぎ、その次（現在のページ）へ出ると閉じる
+    // 一覧のリンクを全部 Tab で通り過ぎ、パンくずの外へ出ると閉じる
     for (let i = 0; i <= hidden; i++) await page.keyboard.press("Tab");
-    await expect(page.locator('[aria-current="page"]').first()).toBeFocused();
+    await expect(page.getByRole("button", { name: "After" })).toBeFocused();
     await expect(more).toHaveAttribute("aria-expanded", "false");
   });
 

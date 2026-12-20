@@ -6,6 +6,7 @@ import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { BREAKPOINTS } from "@/hooks/useBreakpoint";
 import { AlignJustifyIcon, CheckIcon, CloseIcon, ColumnsIcon, CopyIcon, SpinnerIcon } from "@/icon";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./code-diff-viewer.module.scss";
 
 export type DiffView = "split" | "unified";
@@ -149,6 +150,17 @@ function SplitRow({ line }: { line: SplitLine }) {
  * - Managed by: App consumption
  * - Scroll lock: No
  */
+/** 横にスクロールする器。はみ出しているときだけ Tab で止まる（T461。axe: scrollable-region-focusable） */
+const ScrollPane = ({ className, children }: { className?: string; children: React.ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const tabStop = useScrollTabStop(ref);
+  return (
+    <div ref={ref} className={className} tabIndex={tabStop}>
+      {children}
+    </div>
+  );
+};
+
 export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerProps>(
   (
     {
@@ -286,8 +298,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
           </div>
         </div>
 
-        {/* unified 表示時の横スクロール領域（axe: scrollable-region-focusable） */}
-        <div className={styles.body} tabIndex={0}>
+        <ScrollPane className={styles.body}>
           {currentView === "unified" ? (
             <div className={styles.unified}>
               {unifiedLines.map((line, i) => (
@@ -296,21 +307,20 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
             </div>
           ) : (
             <div className={styles.split}>
-              {/* 横スクロール領域はキーボードで到達可能にする（axe: scrollable-region-focusable） */}
-              <div className={styles.splitPane} tabIndex={0}>
+              <ScrollPane className={styles.splitPane}>
                 {splitLines.left.map((line, i) => (
                   <SplitRow key={i} line={line} />
                 ))}
-              </div>
+              </ScrollPane>
               <div className={styles.splitDivider} aria-hidden="true" />
-              <div className={styles.splitPane} tabIndex={0}>
+              <ScrollPane className={styles.splitPane}>
                 {splitLines.right.map((line, i) => (
                   <SplitRow key={i} line={line} />
                 ))}
-              </div>
+              </ScrollPane>
             </div>
           )}
-        </div>
+        </ScrollPane>
       </div>
     );
   }

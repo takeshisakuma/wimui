@@ -18,6 +18,7 @@ import {
 import { useAutoResize } from "../../../hooks/useAutoResize";
 import styles from "./chat-ui.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 
 export interface ChatContainerProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Chat content (message list, input, etc.) */
@@ -213,6 +214,17 @@ export interface ChatToolCallProps extends Omit<React.ComponentPropsWithoutRef<"
   className?: string;
 }
 
+/** 文字列の引数と結果。長いと内側でスクロールするので、そのときだけ Tab で止まる（T461。CodeBlock と同じ） */
+const ToolCode = ({ children }: { children: string }) => {
+  const ref = React.useRef<HTMLPreElement>(null);
+  const tabStop = useScrollTabStop(ref);
+  return (
+    <pre ref={ref} className={styles.toolCode} tabIndex={tabStop}>
+      {children}
+    </pre>
+  );
+};
+
 /**
  * One call the assistant made to a tool, with its arguments and result.
  *
@@ -287,19 +299,18 @@ export const ChatToolCall = ({
       ) : (
         <div className={styles.toolHeader}>{head}</div>
       )}
-      {/* 文字列の引数と結果は、長いと内側でスクロールする。キーボードで届くよう tabIndex={0}（CodeBlock と同じ。axe: scrollable-region-focusable） */}
       {hasBody && (
         <div id={bodyId} className={styles.toolBody} hidden={!expanded}>
           {input != null && (
             <div className={styles.toolSection}>
               <div className={styles.toolLabel}>{t("chat.tool_input")}</div>
-              {typeof input === "string" ? <pre className={styles.toolCode} tabIndex={0}>{input}</pre> : input}
+              {typeof input === "string" ? <ToolCode>{input}</ToolCode> : input}
             </div>
           )}
           {output != null && (
             <div className={styles.toolSection}>
               <div className={styles.toolLabel}>{t("chat.tool_output")}</div>
-              {typeof output === "string" ? <pre className={styles.toolCode} tabIndex={0}>{output}</pre> : output}
+              {typeof output === "string" ? <ToolCode>{output}</ToolCode> : output}
             </div>
           )}
         </div>
