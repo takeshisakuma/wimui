@@ -342,6 +342,8 @@ export const KanbanCard = ({
   const moveButtonRef = React.useRef<HTMLButtonElement>(null);
   const moveRef = React.useRef<HTMLDivElement>(null);
   const menuId = React.useId();
+  const moveButtonId = React.useId();
+  const contentId = React.useId();
   const menuOpen = activeMobileMenu === id;
   // 盤は横スクロールの領域（`overflow-x: auto`）なので、中に絶対配置で開くと端で切れる
   // （下の段のカードで、移動先の最後の列が見えなかった）。DOM の位置は変えずに（Tab の順はボタンの
@@ -394,7 +396,7 @@ export const KanbanCard = ({
       draggable={!disabled}
       onDragStart={(e) => colId && handleDragStart(e, id, colId)}
     >
-      <div className={styles.cardContent} data-part="card-content">{children}</div>
+      <div id={contentId} className={styles.cardContent} data-part="card-content">{children}</div>
 
       {/*
         マウスのドラッグ以外でカードを動かす入口（T379）。以前はタッチ端末でしか出さず
@@ -420,7 +422,10 @@ export const KanbanCard = ({
           className={styles.cardMoveBtn}
           data-part="move-button"
           onClick={() => setActiveMobileMenu(menuOpen ? null : id)}
+          id={moveButtonId}
           aria-label={t("a11y.move_card")}
+          // どのカードのボタンかを名前に入れる（「カードを移動」＋カードの中身。T460）
+          aria-labelledby={`${moveButtonId} ${contentId}`}
           aria-expanded={menuOpen}
           aria-controls={menuOpen ? menuId : undefined}
           disabled={disabled}

@@ -186,7 +186,7 @@ describe("KanbanBoard", () => {
 
   it("shows move menu when move button is clicked", async () => {
     render(<DefaultBoard />);
-    const moveBtns = screen.getAllByRole("button", { name: "Move card" });
+    const moveBtns = screen.getAllByRole("button", { name: /^Move card/ });
     fireEvent.click(moveBtns[0]);
     await waitFor(() => {
       expect(screen.getByRole("group", { name: "Move to column" })).toBeInTheDocument();
@@ -198,7 +198,7 @@ describe("KanbanBoard", () => {
     const onCardMove = vi.fn();
     render(<DefaultBoard onCardMove={onCardMove} />);
 
-    const moveBtns = screen.getAllByRole("button", { name: "Move card" });
+    const moveBtns = screen.getAllByRole("button", { name: /^Move card/ });
     fireEvent.click(moveBtns[0]);
 
     await waitFor(() => {
@@ -237,7 +237,7 @@ describe("KanbanBoard", () => {
 
     it("closes the menu with Escape and returns focus to the move button", async () => {
       render(<DefaultBoard />);
-      const moveBtn = screen.getAllByRole("button", { name: "Move card" })[0];
+      const moveBtn = screen.getAllByRole("button", { name: /^Move card/ })[0];
       fireEvent.click(moveBtn);
       const done = await screen.findByRole("button", { name: "Done" });
       done.focus();
@@ -249,18 +249,18 @@ describe("KanbanBoard", () => {
 
     it("keeps focus on the moved card's move button in its new column", async () => {
       render(<StatefulBoard />);
-      fireEvent.click(screen.getByRole("button", { name: "Move card" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Move card/ }));
       fireEvent.click(await screen.findByRole("button", { name: "Done" }));
 
       const doneColumn = screen.getByRole("group", { name: "Done" });
       await waitFor(() => {
-        expect(within(doneColumn).getByRole("button", { name: "Move card" })).toHaveFocus();
+        expect(within(doneColumn).getByRole("button", { name: /^Move card/ })).toHaveFocus();
       });
     });
 
     it("announces the destination column after the move", async () => {
       render(<StatefulBoard />);
-      fireEvent.click(screen.getByRole("button", { name: "Move card" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Move card/ }));
       fireEvent.click(await screen.findByRole("button", { name: "Done" }));
 
       // 文はフォーカスの読み上げと重ならないよう遅れて入る（内蔵の翻訳で英語になる）
@@ -274,7 +274,7 @@ describe("KanbanBoard", () => {
 
     it("keeps the move button in the tab order on pointer devices", () => {
       render(<DefaultBoard />);
-      for (const btn of screen.getAllByRole("button", { name: "Move card" })) {
+      for (const btn of screen.getAllByRole("button", { name: /^Move card/ })) {
         expect(btn).not.toHaveAttribute("tabindex", "-1");
         expect(btn).toBeEnabled();
       }
@@ -356,5 +356,19 @@ describe("KanbanBoard", () => {
     fireEvent.drop(doneColumn, { dataTransfer });
 
     expect(onMove).toHaveBeenCalledWith("card-1", "todo", "done");
+  });
+
+  // T460: 以前はどのカードの移動ボタンも「Move card」で、読み上げでは区別できなかった
+  it("names each move button after its card", () => {
+    render(
+      <KanbanBoard
+        columns={[
+          { id: "todo", title: "To Do", items: [{ id: "1", content: "Fix login" }, { id: "2", content: <><b>Write docs</b><span>Sato</span></> }] },
+          { id: "done", title: "Done", items: [] },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Move card Fix login" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Move card Write docs ?Sato$/ })).toBeInTheDocument();
   });
 });

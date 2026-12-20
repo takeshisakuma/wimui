@@ -46,7 +46,7 @@ const CASES: { name: string; ui: ReactNode; open: () => void; isOpen: () => bool
       </KanbanBoard>
     ),
     open: () => {
-      const button = screen.getByRole("button", { name: "Move card" });
+      const button = screen.getByRole("button", { name: /^Move card/ });
       button.focus();
       fireEvent.click(button);
     },
