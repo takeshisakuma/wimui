@@ -101,11 +101,11 @@ The list is checked on every build — see `npm run check:licenses`. It fails in
 both directions: a package that is bundled by either route without being listed
 here, and an entry here that is no longer bundled.
 
-  - @radix-ui/react-slot 1.5.3 — MIT — dist/node_modules/@radix-ui/react-slot/
-  - @radix-ui/react-compose-refs 1.1.7 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
-  - @radix-ui/utils 0.0.5 — MIT — dist/node_modules/@radix-ui/utils/
+  - @radix-ui/react-slot 1.5.4 — MIT — dist/node_modules/@radix-ui/react-slot/
+  - @radix-ui/react-compose-refs 1.1.9 — MIT — dist/node_modules/@radix-ui/react-compose-refs/
+  - @radix-ui/utils 0.0.6 — MIT — dist/node_modules/@radix-ui/utils/
     (only the react and type-checking entry points, used by @radix-ui/react-slot)
-  - @fullcalendar/react 7.1.5 — MIT — dist/styles.css
+  - @fullcalendar/react 7.2.0 — MIT — dist/styles.css
     (the stylesheets skeleton.css and themes/classic/theme.css, used by
     ScheduleView; the library itself is a peer dependency and is not bundled)
   - @xyflow/react 13.1.0 — MIT — dist/styles.css

@@ -120,6 +120,23 @@ describe("ScheduleView", () => {
     expect(src).toContain("todayHint={() => todayTextFor(locale)}");
   });
 
+  // skeleton.css のクラス名は FullCalendar の版ごとに変わる。CSS は styles.css に同梱し、JS は利用者の peer から来るので、
+  // 版が違うと骨組みが丸ごと崩れる（#1440）。リポジトリの中では必ず揃うため、宣言のほうを見る。
+  it("pins the FullCalendar peer to the exact version whose CSS is bundled (#1440)", () => {
+    const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+    const pkg = read("package.json");
+    const bundled = read("node_modules/@fullcalendar/react/package.json").version;
+    expect(pkg.devDependencies["@fullcalendar/react"]).toBe(bundled);
+    expect(pkg.peerDependencies["@fullcalendar/react"]).toBe(bundled);
+    for (const doc of ["README.md", "README.ja.md"]) {
+      const row = readFileSync(doc, "utf8")
+        .split("\n")
+        .find((line) => line.startsWith("| ScheduleView |"));
+      expect(row, doc).toContain(`\`${bundled}\``);
+    }
+    expect(readFileSync("NOTICE", "utf8")).toContain(`@fullcalendar/react ${bundled} `);
+  });
+
   it("maps every classic palette variable to a --wim-* token (T451)", () => {
     const scss = readFileSync(
       "src/components/data-display/ScheduleView/schedule-view.module.scss",

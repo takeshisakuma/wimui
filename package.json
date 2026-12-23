@@ -288,7 +288,7 @@
       "name": "styles.css — tokens + components (gzip)",
       "path": "dist/styles.css",
       "gzip": true,
-      "limit": "82.5 kB",
+      "limit": "83 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]
@@ -637,7 +637,7 @@
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "@fullcalendar/react": "^7.1.0",
+    "@fullcalendar/react": "7.2.0",
     "@hookform/resolvers": "^5.1.0 || ^6.0.0 || ^7.0.0",
     "@tiptap/core": "^3.7.0",
     "@tiptap/extension-image": "^3.7.0",
