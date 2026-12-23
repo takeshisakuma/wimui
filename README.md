@@ -305,7 +305,7 @@ Each peer-dependent component has its **own subpath** whose name documents its p
 | Markdown | `wimui/data-display/markdown` | `react-markdown` `remark-gfm` |
 | QRCode | `wimui/data-display/qr-code` | `qrcode.react` |
 | NodeGraph | `wimui/data-display/node-graph` | `@xyflow/react` (`^13`) |
-| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react` `temporal-polyfill` (`^7`. The stylesheets FullCalendar needs are already in wimui/styles.css. Loading it through CommonJS needs Node.js 22.12+) |
+| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react` (exactly `7.2.0`) `temporal-polyfill` (`^1.0.7`). The stylesheets FullCalendar needs are already in wimui/styles.css, and their class names change with every FullCalendar release, so any other version breaks the layout. Loading it through CommonJS needs Node.js 22.12+ |
 | JsonDiffViewer | `wimui/data-display/json-diff-viewer` | `diff` |
 | StreamingText | `wimui/ai/streaming-text` | `react-markdown` `remark-gfm` |
 | MarkdownRenderer | `wimui/ai/markdown-renderer` | `react-markdown` `remark-gfm` |

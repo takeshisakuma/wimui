@@ -307,7 +307,7 @@ peer 依存コンポーネントは**コンポーネント別の専用サブパ�
 | Markdown | `wimui/data-display/markdown` | `react-markdown` `remark-gfm` |
 | QRCode | `wimui/data-display/qr-code` | `qrcode.react` |
 | NodeGraph | `wimui/data-display/node-graph` | `@xyflow/react`（`^13`） |
-| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react` `temporal-polyfill`（`^7`。FullCalendar が要る CSS は wimui/styles.css に入っています。CommonJS で読むには Node.js 22.12 以上が要ります） |
+| ScheduleView | `wimui/data-display/schedule-view` | `@fullcalendar/react`（`7.2.0` ちょうど） `temporal-polyfill`（`^1.0.7`）。FullCalendar が要る CSS は wimui/styles.css に入っていて、そのクラス名は FullCalendar の版ごとに変わるので、ほかの版ではレイアウトが崩れます。CommonJS で読むには Node.js 22.12 以上が要ります |
 | JsonDiffViewer | `wimui/data-display/json-diff-viewer` | `diff` |
 | StreamingText | `wimui/ai/streaming-text` | `react-markdown` `remark-gfm` |
 | MarkdownRenderer | `wimui/ai/markdown-renderer` | `react-markdown` `remark-gfm` |
