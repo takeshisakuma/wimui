@@ -722,6 +722,12 @@
       "optional": true
     }
   },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
   "lint-staged": {
     "{src/data/a11y-screen-reader.json,src/data/components.json,MAINTENANCE.md,IMPROVEMENTS.md,docs/history/improvements-ledger.md}": [
       "node scripts/check-a11y-screen-reader.js"
