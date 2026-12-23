@@ -61,6 +61,13 @@ updates:
       # **marked（devDependencies と peerDependencies の範囲）と @tiptap/markdown を 1 PR で**上げること。
       - dependency-name: "marked"
         update-types: ["version-update:semver-major"]
+      # sass 2 は **vite が追随するまで上げられない**（2026-12-23・#1441）。
+      # vite@8.4.5（現行 latest）の peer は sass "^1.70.0" で、2 に上げると npm ci が ERESOLVE で落ちる
+      # （#1441 は、ほぼ全部のジョブがインストールの段で落ちた）。--legacy-peer-deps では通さない。
+      # vite が sass 2 を受けたら本 ignore を外す。そのとき、sass 2 の破壊的変更（`/` の除算の廃止・
+      # `lighten()` などの色関数の削除・続けて書いた結合子がエラーになる）を、ビルドと VRT で確かめること。
+      - dependency-name: "sass"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
