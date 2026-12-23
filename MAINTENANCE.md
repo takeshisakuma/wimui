@@ -44,6 +44,7 @@ minor / patch はグループ PR をマージしてよい（`AGENTS.md` の委�
 | `eslint` 10 | `eslint-plugin-jsx-a11y` / `eslint-plugin-react` の peer が `^9` まで。**宣言だけの壁ではない**（2026-10-09 に実測。`eslint-plugin-react@7.37.5` は、今の設定のまま ESLint 10 で例外を投げる。下の注記） | 両プラグインの peer 宣言。`eslint-plugin-react` は、宣言に加えて `lib/util/version.js` が `getFilename` を呼ばなくなったか |
 | `typescript` 7 | **`typescript-eslint` の peer が `>=4.8.4 <6.1.0`**（8.67.0 時点。TS 7 どころか 6.1 も範囲外） | `npm view typescript-eslint peerDependencies.typescript` の上限が動いたか |
 | `marked` 18 | `@tiptap/markdown@3.31.4` が dependencies に `marked: ^17.0.1` を持つ。こちらだけ上げると marked が 2 つ入り、RichTextEditor が作った `Marked` のインスタンス（18）を 17 向けの実装へ渡す形になる（2026-10-07・#883 は型チェックが TS2322 で落ちた。major の ignore は #884） | `npm view @tiptap/markdown dependencies.marked` が 18 を含んだか（含んだら、marked の devDependencies と peer のレンジ、`@tiptap/markdown` を 1 PR で） |
+| `svgo` の下の `css-select` / `css-what`（`package.json` の `overrides` で 7 / 8.1 に差し替え中） | `svgo` 4.1.0（2026-12-23 の `latest`）は `css-select ^6`・`css-what ^7` を要求し、その下の `domutils` 3 と `css-what` 7 に脆弱性の修正版が無い（alert #37・#41・#44・#45。どれも開発用で、配布物には入らない）。差し替えの前後で、SVG 177 個とセレクターの見本 21 個を 3 つの設定で最適化し、出力は全部一致した（Node 22 / 26・ESM / CJS） | `npm view svgo dependencies` の `css-select` が 7 以上・`css-what` が 8.1 以上になったら、`overrides` の `svgo` を消す。`svgo` の major を上げるときも、差し替えが残っていないかを見る |
 
 **解除したもの**:
 
