@@ -372,11 +372,12 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 | # | 項目 | 優先 | 内容 | 検証方法 |
 |---|---|---|---|---|
 
-### MAINTENANCE 7-4 の一巡（2026-12-20 起票）
+### 定期点検で起票した行（2026-12-20 から）
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T465 | **`Label` の `requiredLabel`・`optionalLabel` を効かせる** | 起票 2026-12-20（T463 のときに気づいた）。型と props 表には在るが、`Label` は受け取らずに残りの props として `<label>` 要素へ広げている。渡しても「必須」「任意」の文言は変わらず、DOM に知らない属性が付く。同じ型を使う `Legend` は渡している。<br>**終わりの条件**: 2 つとも `Label` のバッジの文言に出て、DOM の属性に残らないことをテストで確かめたとき | 未着手 |
+| T466 | **`useAutoResize` が、入れ物の幅と書体の変化で測り直さない** | 起票 2026-12-25（定期点検 7-4）。測り直すのは、値が変わったときと、窓の大きさが変わったときだけ。サイドバーの開閉などで入れ物だけが狭くなると、入力済みの文字が折り返して増えた分が隠れる。高さを測ったときに `overflow-y: hidden` にしているので、スクロールでも読めない（実測: ChatUI の `Basic` で入れ物を 330px に狭めると、高さ 54px のまま 88px 分が隠れる。窓の resize を送ると 142px に直る）。書体があとから届いたときも同じ。使っているのは ChatUI・PromptInput・SmartSearchInput と、公開しているフックの利用者。<br>**終わりの条件**: 入れ物の幅だけを変えたときと、書体が届いたときに、3 部品とも文字が隠れないことを E2E で確かめたとき（幅の変化だけを見る。自分が変えた高さに反応すると、測り直しが止まらなくなる） | 未着手 |
+| T467 | **VRT / a11y に一度も写っていない値（11 部品・29 値）** | 起票 2026-12-25（定期点検 6）。T354 のときの数え方は、`argTypes` の選択肢に書いてあるだけの値を「写っている」と数えていた。除いて数えると残るもの: 画面の隅を選ぶ位置が 21 値（Snackbar の `position` = top-left / top-center / top-right / bottom-left / bottom-right・ToastProvider の `position` = top-left / top-center / bottom-left / bottom-center・FloatButton の `position` = bottom-left / bottom-center / top-right / top-left・NotificationProvider の `placement` = topLeft / bottomRight / bottomLeft・Presence の `position` = top-right / top-left / bottom-left・Indicator の `position` = top-left / bottom-left）と、並びの 8 値（TabNavigation の `align` = center / end / justify・Flex の `align` = start / end・Grid と Group の `align` = stretch・Title の `align` = right）。<br>**終わりの条件**: 値ごとのストーリー（1 本に並べてよい）を足して、VRT と a11y に載ったとき | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 

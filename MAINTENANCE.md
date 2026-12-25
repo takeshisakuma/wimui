@@ -26,7 +26,7 @@ minor / patch はグループ PR をマージしてよい（`AGENTS.md` の委�
 
 ### 2. ブロック中の依存を、版番号ではなく**ブロッカーの実体**で再確認する
 
-**最後に実体で確認した日: 2026-12-19**（解けたものは無い: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで（eslint の `latest` は 10.17.0）・`typescript-eslint` 8.76.0 は `<6.1.0`（TS の `latest` は 7.1.2。CI では別名 `typescript7` で型チェックだけ 7 も流している・#1398）・`@tiptap/markdown` 3.35.3 は `marked: ^17.0.1`（marked の `latest` は 18.4.2）・`@storybook/addon-mcp` 11.0.7 の `initializeMCPServer` も `instructions` に `buildServerInstructions` の結果だけを渡す。**記録の取り残し**: `@fullcalendar/*` 7 は 2026-12-16 に済んでいたのに表に残っていたので、「解除したもの」へ移した。以下は 2026-12-14 の記録: **`i18next` 27 / `react-i18next` 18 は解けていた** ── 2026-12-13 の Storybook 11（#1366）で `storybook-react-i18next` 11.0.1 の peer が i18next `^27.0.1`・react-i18next `^18.0.0` になり、両方とも上げてあった。表と Dependabot の ignore だけが残っていた ── 下の「解除したもの」。**FullCalendar の判定材料は誤りだった**: v7 はプラグイン 3 つを `@fullcalendar/react` のサブパスに畳んだので、別パッケージのプラグインに 7 は出ない（`latest` は 6.1.22 のまま、core / react は 7.1.5）。行は T451 へ向けた。ほかは解けていない: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで（eslint の `latest` は 10.17.0、`maintenance` は 9.39.5）・`typescript-eslint` 8.75.0 は `<6.1.0`（TS の `latest` は 7.0.2）・`@tiptap/markdown` 3.35.2 は `marked: ^17.0.1`（marked の `latest` は 18.4.1）・`@storybook/addon-mcp` 11.0.5 の `initializeMCPServer` も `instructions` に `buildServerInstructions` の結果だけを渡す（`dist/_node-chunks/dev-server-*.js`。11 で getter ではなく引数になった）。以下は 2026-11-19 の記録: **`stylelint` 18 が解けた** ── `stylelint-config-recess-order` 7.10.1・`stylelint-order` 8.1.3・`stylelint-scss` 7.5.0・`stylelint-config-standard-scss` 18.0.0 の peer がどれも stylelint `^18` を含む。stylelint 18 自身は node `^22.22.2 || ^24.15.0 || >=26` を要る。2026-11-20 に上げた ── 下の「解除したもの」。ほかは解けていない: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`typescript-eslint` 8.73.0 は `<6.1.0`・`@tiptap/markdown` 3.34.0 は `marked: ^17.0.1`・FullCalendar のプラグイン 3 つは 6.1.22・`storybook-react-i18next` は i18next `^26` / react-i18next `^17` まで・`@storybook/addon-mcp` 10.6.7 の `get instructions()` も `buildServerInstructions` だけ・`@xyflow/react` 13 は 2026-11-20 に上げた（T403）。以下は 2026-11-09 の記録: どれも解けていない。動いた版は、宣言の変わらないものだけ: `@tiptap/markdown` 3.33.0 も `marked: ^17.0.1`・FullCalendar の core と react が 7.1.4（プラグイン 3 つは 6.1.22 のまま）・`@storybook/addon-mcp` 10.6.6 の `get instructions()` も `buildServerInstructions` だけを返す（tgz を展開して `dist/preset.js` を読んだ）。eslint の 2 プラグイン・`typescript-eslint` 8.72.1 は版も宣言も 10-31 と同じ。2026-11-02 は、10-31 から 1 つも動いていなかった。以下は 2026-10-31 の記録: どれも解けていない: `eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで・`eslint-plugin-react` 7.37.5 は `^9.7` まで（eslint の `latest` は 10.14.0、9 は `maintenance` タグの 9.39.5）・`typescript-eslint` 8.72.1 は `<6.1.0`（TS の `latest` は 7.0.2）・`@tiptap/markdown` 3.32.2 は `marked: ^17.0.1`・FullCalendar のプラグイン 3 つは 6.1.22（core と react は 7.1.3）・`@storybook/addon-mcp` 10.6.5 の `get instructions()` は今も `buildServerInstructions` だけを返す。以下は前回の記録。2026-10-09: 2026-10-09 は宣言を読み直しただけで、どれも解けていない。`eslint` 10 は、peer を外して実際に流した ── 下の注記。以下は 2026-10-07 の記録: `vitest` 5 が解けていたので上げた ── 下の「解除したもの」。`eslint` 10・`typescript` 7・FullCalendar 7・`marked` 18 は解けていない。addon-mcp の行は 2026-10-02 の実測のまま）。**確認は `npm view <ブロッカー> peerDependencies` で、
+**最後に実体で確認した日: 2026-12-25**（解けたものは無い。12-19 から動いたのは、宣言の変わらない版だけ: `typescript-eslint` 8.77.0 も `<6.1.0`・`marked` の `latest` は 18.4.4 で `@tiptap/markdown` 3.35.3 は `^17.0.1` のまま・`@storybook/addon-mcp` 11.1.0 の `initializeMCPServer` も `instructions` に `buildServerInstructions` の結果だけを渡す（tgz を展開して読んだ）。eslint の 2 プラグインと `svgo` 4.1.0 は版も宣言も同じ。以下は 2026-12-19 の記録: 解けたものは無い: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで（eslint の `latest` は 10.17.0）・`typescript-eslint` 8.76.0 は `<6.1.0`（TS の `latest` は 7.1.2。CI では別名 `typescript7` で型チェックだけ 7 も流している・#1398）・`@tiptap/markdown` 3.35.3 は `marked: ^17.0.1`（marked の `latest` は 18.4.2）・`@storybook/addon-mcp` 11.0.7 の `initializeMCPServer` も `instructions` に `buildServerInstructions` の結果だけを渡す。**記録の取り残し**: `@fullcalendar/*` 7 は 2026-12-16 に済んでいたのに表に残っていたので、「解除したもの」へ移した。以下は 2026-12-14 の記録: **`i18next` 27 / `react-i18next` 18 は解けていた** ── 2026-12-13 の Storybook 11（#1366）で `storybook-react-i18next` 11.0.1 の peer が i18next `^27.0.1`・react-i18next `^18.0.0` になり、両方とも上げてあった。表と Dependabot の ignore だけが残っていた ── 下の「解除したもの」。**FullCalendar の判定材料は誤りだった**: v7 はプラグイン 3 つを `@fullcalendar/react` のサブパスに畳んだので、別パッケージのプラグインに 7 は出ない（`latest` は 6.1.22 のまま、core / react は 7.1.5）。行は T451 へ向けた。ほかは解けていない: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで（eslint の `latest` は 10.17.0、`maintenance` は 9.39.5）・`typescript-eslint` 8.75.0 は `<6.1.0`（TS の `latest` は 7.0.2）・`@tiptap/markdown` 3.35.2 は `marked: ^17.0.1`（marked の `latest` は 18.4.1）・`@storybook/addon-mcp` 11.0.5 の `initializeMCPServer` も `instructions` に `buildServerInstructions` の結果だけを渡す（`dist/_node-chunks/dev-server-*.js`。11 で getter ではなく引数になった）。以下は 2026-11-19 の記録: **`stylelint` 18 が解けた** ── `stylelint-config-recess-order` 7.10.1・`stylelint-order` 8.1.3・`stylelint-scss` 7.5.0・`stylelint-config-standard-scss` 18.0.0 の peer がどれも stylelint `^18` を含む。stylelint 18 自身は node `^22.22.2 || ^24.15.0 || >=26` を要る。2026-11-20 に上げた ── 下の「解除したもの」。ほかは解けていない: `eslint-plugin-react` 7.37.5 は `^9.7` まで・`typescript-eslint` 8.73.0 は `<6.1.0`・`@tiptap/markdown` 3.34.0 は `marked: ^17.0.1`・FullCalendar のプラグイン 3 つは 6.1.22・`storybook-react-i18next` は i18next `^26` / react-i18next `^17` まで・`@storybook/addon-mcp` 10.6.7 の `get instructions()` も `buildServerInstructions` だけ・`@xyflow/react` 13 は 2026-11-20 に上げた（T403）。以下は 2026-11-09 の記録: どれも解けていない。動いた版は、宣言の変わらないものだけ: `@tiptap/markdown` 3.33.0 も `marked: ^17.0.1`・FullCalendar の core と react が 7.1.4（プラグイン 3 つは 6.1.22 のまま）・`@storybook/addon-mcp` 10.6.6 の `get instructions()` も `buildServerInstructions` だけを返す（tgz を展開して `dist/preset.js` を読んだ）。eslint の 2 プラグイン・`typescript-eslint` 8.72.1 は版も宣言も 10-31 と同じ。2026-11-02 は、10-31 から 1 つも動いていなかった。以下は 2026-10-31 の記録: どれも解けていない: `eslint-plugin-jsx-a11y` 6.10.2 は `^9` まで・`eslint-plugin-react` 7.37.5 は `^9.7` まで（eslint の `latest` は 10.14.0、9 は `maintenance` タグの 9.39.5）・`typescript-eslint` 8.72.1 は `<6.1.0`（TS の `latest` は 7.0.2）・`@tiptap/markdown` 3.32.2 は `marked: ^17.0.1`・FullCalendar のプラグイン 3 つは 6.1.22（core と react は 7.1.3）・`@storybook/addon-mcp` 10.6.5 の `get instructions()` は今も `buildServerInstructions` だけを返す。以下は前回の記録。2026-10-09: 2026-10-09 は宣言を読み直しただけで、どれも解けていない。`eslint` 10 は、peer を外して実際に流した ── 下の注記。以下は 2026-10-07 の記録: `vitest` 5 が解けていたので上げた ── 下の「解除したもの」。`eslint` 10・`typescript` 7・FullCalendar 7・`marked` 18 は解けていない。addon-mcp の行は 2026-10-02 の実測のまま）。**確認は `npm view <ブロッカー> peerDependencies` で、
 宣言の実物を読む** ── 「まだ無理だろう」で飛ばすと、解けたことに気づかないまま何か月も止まる。
 実際この日、`i18next-http-backend` は**解けていた**（`storybook-react-i18next` の peer が `^2 || ^3` から
 `^2 || ^3 || ^4` へ動いていた。メモには「2026-07-06 再確認、変化なし」と書いたまま放置されていた）。
@@ -155,7 +155,9 @@ for (const n of Object.keys(pkg.scripts).filter(k=>/^(check|audit)/.test(k))) {
 }'
 ```
 
-**2026-12-14 時点の実測**: CI で走る **95 件** ／ lint-staged だけ **0 件** ／ 失敗できない **0 件** ／ どこからも呼ばれない **1 件**（同じ `check:skills-mirror`）。架空の `check:zzz-fake` を足した版で「どこからも呼ばれない」に出ることを先に確かめた。
+**2026-12-25 時点の実測**: CI で走る **96 件** ／ lint-staged だけ **0 件** ／ 失敗できない **0 件** ／ どこからも呼ばれない **1 件**（同じ `check:skills-mirror`）。架空の `check:zzz-fake` を足した版で「どこからも呼ばれない」に出ることを先に確かめた。
+
+**旧: 2026-12-14 時点の実測**: CI で走る **95 件** ／ lint-staged だけ **0 件** ／ 失敗できない **0 件** ／ どこからも呼ばれない **1 件**（同じ `check:skills-mirror`）。架空の `check:zzz-fake` を足した版で「どこからも呼ばれない」に出ることを先に確かめた。
 
 **旧: 2026-11-09 時点の実測**: CI で走る **87 件** ／ lint-staged だけ **0 件** ／ 失敗できない **0 件** ／ どこからも呼ばれない **1 件**（同じ `check:skills-mirror`）。架空の `check:zzz-fake` を足した版で「どこからも呼ばれない」に出ることを先に確かめた。
 
@@ -216,6 +218,8 @@ npm run measure:doc-keyboard-claims   # キー操作の説明（2026-12-19 に�
 >
 > **2026-12-19 の実測（キー操作の説明を、はじめて全部品で測った）**: 229 部品の説明から候補を出し、公開中の Storybook（Chromium）で実際にキーを押して確かめた。**38 部品の説明が、実際の動作と違っていた**（Escape で閉じる・消すが 11、矢印での移動が 8、Delete / Backspace での削除が 3、Home / End、フォーカスの閉じ込め、一覧へのフォーカス、グラフ 13 種の共通の文）。HoverCard だけは docs が正しいとして実装を足し（WCAG 1.4.13）、残りは実装に合わせて docs を直した。直す前は 42 件、直したあとは 8 件で、どれも読み終えたもの（ラジオの矢印・スクロール領域・VirtualList はブラウザが受ける。HoverCard は別の PR で実装を足した） ── **次に数えて 7 件から増えていたら、増えた分を読む**。同じ日の `measure:doc-aria-claims` は 128 部品・371 件のうち 23 件で、前回と同じ
 >
+> **2026-12-25 の実測**: `measure:doc-aria-claims` は 128 部品・372 件のうち 23 件、`measure:doc-keyboard-claims` は 229 部品のうち 7 件で、どちらも増えていない。候補に出た 29 のキーは、en の文面が 2026-12-19 の main と全部同じ（入れ替わりが無い＝読む分は無い）。`check:doc-drift` もズレ 0。12-19 以降に足したコメントのうち、ほかの部品を名指しするものは 13 か所で、CodeBlock・GaugeChart と、前からある LoadingOverlay の `Card` はソースで合っていることを見た（Escape の件は JsonViewer・Mentions・HamburgerMenu をソースで見た。ContextMenu・ScheduleView と `Label` の件は E2E が見ている）
+>
 > **キー操作の一覧が拾えないもの**: 部品が import している別の部品が同じキーを受けていると、候補に出ない（JsonViewer の矢印・Pagination の矢印は、一覧ではなく読んで見つけた）。「一覧にフォーカスできる」のような、キーの名前が出ない文も出ない（ChatUI）。
 >
 > **2026-12-19 の実測（動作を言い切っている文を、全部品で読んだ。T456）**: 229 部品・約 2,400 文（英語。助言の文は除く）を 10 カテゴリすべてで読み、**34 件の説明が実際の動作と違っていた**（form・overlay・navigation で 14 件 #1405、残りの 7 カテゴリで 20 件 #1406。media は 0 件）。`FileUpload` はドロップできない、`Result` は見出しへフォーカスを移さない、`Title` に `level` は無い、など。どれも実装に合わせて en / ja / pt を直した。全文に目を通したが、ソースや公開中の Storybook で確かめたのは疑わしいものだけ。実装の側を直すか決める 7 件は T457、pt に残る仮の文字は T458。
@@ -240,6 +244,8 @@ for v in solid outline subtle; do printf "%-10s %s\n" "$v" "$(grep -rho "variant
 > **2026-11-09**: 全量は数え直していない（10-31 の T354 で写した直後）。10-31 以降に公開面が変わったのは Video の `width` と HoverCard の `sideOffset`（どちらも T350 で「受け取るだけ」から効くようにした）で、`width` はストーリーに写っているが、**`sideOffset` はどのストーリーにも出ない**（単体テストは CSS 変数が付くことまでで、向きごとの SCSS は見ていない）。合併型ではない数の prop なので、上の数え方には出ない。HoverCard を直す PR で、Placements に足す。**その SCSS を読んでいて、別の欠陥に気づいた**: `align="left"` のときだけ、出てくるアニメーションの途中の transform が無効な値になり、間隔 0 で描かれてから終わりに 8px 跳ぶ（下の 7-4 の候補に形を足した）
 
 > **2026-12-14 の実測**: 全量を数え直した。数え方は docgen の型から読む形にした（合併型の prop のリテラルを `src/data/docgen_*.json` から取り、部品名のディレクトリのストーリー → 既定値 → `stories/` 全体の `<部品 prop="値"` の順に除く）。対象は 59 部品・212 値（10-31 の 37 部品・135 値より広い ── `.tsx` の手読みより拾える型が多い）。写っていないのは 17 値で、うち 16 値は内部の部品（`StatusContent` / `IndicatorBase`。`_internal`）。**公開部品では `Stack` の `align="end"` の 1 値だけ**。対照: `Button.variant="solid"` を写っていない側に強制すると出ることを先に確かめた。11-09 の HoverCard の `sideOffset` は Placements に写っていた
+
+> **2026-12-25 の実測**: 12-14 と同じ形で数え直した。**これまでの数え方には穴があった** ── `argTypes` の `options: [...]` に値が書いてあるだけで「写っている」と数えていた（操作パネルの選択肢で、絵には写らない）。`options` を除いて数えると、105 部品・406 値のうち、公開部品で写っていないのは 31 値。うち 2 値（`Navbar.Menu` の `position`）は Drawer へ素通しで、Drawer のストーリーに写っている。**残りは 29 値**（T467。Snackbar 5・ToastProvider 4・FloatButton 4・NotificationProvider 3・Presence 3・TabNavigation 3・Indicator 2・Flex 2・Grid / Group / Title が 1 ずつ）。対照: `Button.variant="solid"` を写っていない側に強制すると出る。次に数えるときも `options` を除く
 
 > 実例: `Chip` の `subtle` は 3 つの variant のうちここだけ**どのストーリーにも出ていなかった**（2026-08-07 に追加）。`LoadingOverlay` は 8 ストーリーすべてが `position: relative` の親で包んでおり、**素直に書いたときの姿を一度も撮っていなかった**。
 
@@ -342,6 +348,8 @@ EOF
 
 > **2026-12-14 の実測**: 同じ 116 通りで **0 件**（4 判定。対照は同じく `patterns-ai--artifacts-canvas` の 390px に 3 つの違反を入れ、4 判定とも鳴ることを確かめた）。開けなかったもの 0。102 通りは `header` を持たず③は判定不能。間に Storybook 11（#1366）と Chromium 160（#1370）が入ったが、合成画面の狭い幅には出ていない
 
+> **2026-12-25 の実測**: 同じ 116 通りで **0 件**（4 判定。対照は同じく `patterns-ai--artifacts-canvas` の 390px に 3 つの違反を入れ、4 判定とも鳴ることを確かめた）。開けなかったもの 0。102 通りは `header` を持たず③は判定不能。main `923d4701f6` でビルドし直した Storybook で測った（間に、依存 32 件の更新の #1440 が入っている）
+
 > **この 3 つは「はみ出し」しか見ていない。「潰れ」は緑で通る。**（2026-08-11・9 枚目）
 > `Dashboard` が狭い幅で列を減らすのに span を畳まず、grid が
 > `0px 186.188px 151.812px` に壊れて**幅 30px のカードに 1 文字ずつ縦に折れて**いたが、
@@ -386,6 +394,8 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 > **2026-11-09**: リモートは同じく `main` と `gh-pages` だけ。手元の、追跡先が消えたブランチは 26 本で、PR の状態と照らすと 26 本ともマージ済みだった。**リモートの枝が消えても、手元の枝は残る** ── `git fetch --prune` が消すのは追跡先（`origin/…`）だけ。手元の掃除は `git branch -D` で、これもユーザー判断。
 >
 > **2026-12-14**: リモートは `main` / `gh-pages` / `changeset-release/main` のほかに `feat/portal-cascader`（#1291 はマージ済み）が 1 本残っていた。手元の、追跡先が消えたブランチは 96 本で、96 本ともマージ済みの PR のもの（REVIEW 0）
+>
+> **2026-12-25**: リモートは `main` と `gh-pages` だけ。手元の、追跡先が消えたブランチは 31 本で、31 本ともマージ済みの PR のもの（REVIEW 0）
 
 ### 7-4. 観点を 1 つ決めて、全部品を同じ手順で測る（デザインと操作の一貫性）
 
@@ -425,8 +435,6 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 
 **2026-10-11 の回で測り残した 5 つの候補**（省略記号の残り・開いた面の 5 部品・フォーカスの行き先の 3 部品・選択中の要素のホバー・ScrollProgress）は、2026-10-12 に測り終えた（下の表）。欠陥は ScrollProgress の 1 件。 残っていた候補 5 行も、同じ日に測った（表の下の 4 行。欠陥は Gallery の 1 件と、Affix / Tour の 2 件）。
 
-- 型と props 表に在るのに、実装が使わず DOM へ広がる prop（変更のときに気づいた・T463）。`Label` の `requiredLabel` がこの形だった（T465）。全部品の props を 1 つずつ渡し、知らない属性として DOM に出るものを数える
-- `ResizeObserver` だけで文字のはみ出しを測っている部品（変更のときに気づいた・T461）。書体が届くと、器の寸法は変わらずに文字の幅だけが変わる。woff2 を遅らせて開き、描き終えたあとの判定と実際のはみ出しを比べる
 - 実機のスクリーンリーダーで、まだ聞いていない部品（**人の手が要る**）。**聞いた記録の正本は `src/data/a11y-screen-reader.json`**（T400。ここには列挙を持たない ── 写しは片方だけ直して食い違う）。記録の無い部品が「まだ聞いていない部品」。聞いたら 1 件ずつ足す（部品・日付・読み上げソフト・ブラウザ・結果 `ok` / `fixed` / `fixed-unheard`・出典 `T123` か `MAINTENANCE 7-4 YYYY-MM-DD` か `#123`）。`check:a11y-screen-reader`（audit:docs）が、部品名の実在と出典をたどれることを見る。次に聞く部品は、記録の無い部品のうち、開く・選ぶで中身が変わるものから選ぶ。聞けるストーリーが無いもの: Alert が「あとから現れる」とき・Autosave が切り替わるとき（切り替わるストーリーを足せば聞ける）。**外れが出やすいのは、押してもフォーカスが動かず、中身だけが変わる操作**（2026-10-12 の 28 部品中の外れ 11 のうち 8）
 
 
@@ -513,6 +521,8 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 | 2026-12-20 | `aria-haspopup` と、開く面の役割 | `aria-haspopup` を持つ部品の引き金を押して、面の `role` と比べた（1 ストーリー 3 つまで） | 2（TreeSelect は `tree` と宣言して `dialog` が開く。SpeedDial は `true`＝menu と宣言して、menu が無い） | T462 |
 | 2026-12-20 | 渡した `aria-disabled` が見た目に出るか | 部品ごとに 3 ストーリーまで。`disabled` で見た目が変わり、`aria-disabled` も届いた 45 部品 | 出るのは Button・IconButton だけ。外れに数えるのは押す部品の 5（SplitButton・Chip・FloatButton・InteractiveArea・AILabel）。入力欄は `disabled` を使うものとして数えない | T462 |
 | 2026-12-20 | 渡した `className` を捨てる | 230 部品に `className` を渡した（届いた 190）。届かない 40 は、ストーリーが args を部品へ渡していないので、型とソースで見た（`className` を受ける 365 関数） | 1（`Dialog`。根は要素を描かないのに、型は `className` を受ける。型だけの食い違い） | T462 |
+| 2026-12-25 | 型と props 表に在るのに、実装が使わず DOM へ広がる prop（変更のときに気づいた・T463） | props を 1 つずつ渡して描き、prop 名がそのまま属性に出るものを数えた（描けた 302 部品・1,715 props。`className`・`on*`・`aria-*` などは除く）。描けない部品は、型の外で名前が使われているかをソースで見た。対照は、直す前の `Label` と同じ形の部品（鳴った） | **0 件**。属性に出たのは `disabled`・`src`・`placeholder` など、その要素の本物の属性だけ | なし |
+| 2026-12-25 | 書体があとから届いたときの測り直し（変更のときに気づいた・T461） | 文字の寸法を測る部品の 146 ストーリー × 390 / 1280px（292 通り）。幅の広い woff2 を止めたまま開き、入力欄に文字を入れてから届けて、届いたあとの姿と、窓の幅を動かして測り直させた姿を比べた。書体が使われたのは 286 通り、割り付けが変わったのは 253 通り。対照: `loadingdone` を聞けなくすると CodeDiffViewer・Terminal が鳴る。浮く面（Select など）は測っていない | **3 部品・31 通り**（ChatUI・PromptInput・SmartSearchInput。原因は共通の `useAutoResize` で、値と窓の大きさが変わったときしか測らない）。**書体より起きやすい形も同じ原因**: 窓はそのままで入れ物だけを 330px に狭めると、ChatUI の入力欄は高さ 54px のまま 88px 分の文字が隠れ、スクロールもできない | T466 |
 
 ---
 
