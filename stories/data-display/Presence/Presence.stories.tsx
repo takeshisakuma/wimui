@@ -139,3 +139,24 @@ export const Realistic: Story = {
     );
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const Positions: Story = {
+  render: function Render(args: PresenceProps) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Stack direction="row" gap="lg" align="center">
+        <Presence {...args} status="online" position="top-left">
+          <Avatar initials="AF" alt={t("story.presence_name_1")} intent="neutral" />
+        </Presence>
+        <Presence {...args} status="online" position="top-right">
+          <Avatar initials="TB" alt={t("story.presence_name_2")} intent="neutral" />
+        </Presence>
+        <Presence {...args} status="online" position="bottom-left">
+          <Avatar initials="NO" alt={t("story.presence_name_3")} intent="neutral" />
+        </Presence>
+      </Stack>
+    );
+  },
+};

@@ -229,6 +229,7 @@
     "transfer_type_money": "金額",
     "transfer_type_number": "数値",
     "transfer_type_flag": "はい / いいえ",
+    "tabnav_align_label": "タブ（揃え {{align}}）",
     "tabnav_size_label": "タブ（サイズ {{size}}）",
     "label_notify_about": "通知のタイミング",
     "label_topics": "トピック"

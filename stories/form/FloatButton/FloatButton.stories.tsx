@@ -314,3 +314,20 @@ const AutoShrinkDemo = (args: FloatButtonProps) => {
     </div>
   );
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const Positions: Story = {
+  parameters: { layout: "fullscreen" },
+  render: function Render() {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <>
+        <FloatButton iconName="PlusIcon" position="top-left" aria-label={t("story.floatbutton_create")} />
+        <FloatButton iconName="BellIcon" position="top-right" aria-label={t("story.floatbutton_notifications")} />
+        <FloatButton iconName="SquareIcon" position="bottom-left" aria-label={t("story.floatbutton_stop")} />
+        <FloatButton iconName="ChevronUpIcon" position="bottom-center" aria-label={t("story.floatbutton_back_to_top")} />
+      </>
+    );
+  },
+};

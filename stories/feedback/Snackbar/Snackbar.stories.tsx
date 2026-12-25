@@ -210,3 +210,46 @@ export const InteractiveDemo: Story = {
     );
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+// 1 本に並べないのは、包みが画面の横幅いっぱいで重なり、axe が文字の背景を決められなくなるため。
+export const TopLeft: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    position: "top-left",
+  },
+};
+
+export const TopCenter: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    position: "top-center",
+  },
+};
+
+export const TopRight: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    position: "top-right",
+  },
+};
+
+export const BottomLeft: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    position: "bottom-left",
+  },
+};
+
+export const BottomRight: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    position: "bottom-right",
+  },
+};

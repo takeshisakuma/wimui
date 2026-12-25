@@ -229,6 +229,7 @@
     "transfer_type_money": "Valor",
     "transfer_type_number": "Número",
     "transfer_type_flag": "Sim / Não",
+    "tabnav_align_label": "Abas, alinhamento {{align}}",
     "tabnav_size_label": "Abas, tamanho {{size}}",
     "label_notify_about": "Quando me notificar",
     "label_topics": "Tópicos"

@@ -76,3 +76,19 @@ export const AlignEnd: Story = {
     gap: 16,
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const AlignStretch: Story = {
+  args: {
+    align: "stretch",
+    children: (
+      <>
+        <DemoCell intent="primary" p={0} w={40} />
+        <DemoCell intent="success" p={0} w={40} h={80} />
+        <DemoCell intent="danger" p={0} w={40} />
+      </>
+    ),
+    gap: 16,
+  },
+};

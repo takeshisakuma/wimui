@@ -172,3 +172,22 @@ export const WithIcons: Story = {
     );
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const Alignments: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--wim-spacing-xl)" }}>
+        {(["center", "end", "justify"] as const).map((align) => (
+          <TabNavigation key={align} {...args} align={align} aria-label={t("story.tabnav_align_label", { align })}>
+            <TabNavigation.Item active href="#">{t("story.tabnav_overview")}</TabNavigation.Item>
+            <TabNavigation.Item href="#">{t("story.tabnav_integrations")}</TabNavigation.Item>
+            <TabNavigation.Item href="#">{t("story.tabnav_activity")}</TabNavigation.Item>
+          </TabNavigation>
+        ))}
+      </div>
+    );
+  },
+};

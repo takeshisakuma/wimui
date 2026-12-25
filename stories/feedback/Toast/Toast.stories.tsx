@@ -196,3 +196,40 @@ export const Interactive = {
     </ToastProvider>
   ),
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+const ShowToastOnMount = ({ title }: { title: string }) => {
+  const { show } = useToast();
+  const shown = React.useRef(false);
+  React.useEffect(() => {
+    if (shown.current) return;
+    shown.current = true;
+    // 閉じるまでの時間で絵が変わらないように、自動では閉じない
+    show({ title, duration: 0 });
+  }, [show, title]);
+  return null;
+};
+
+export const Positions: Story = {
+  parameters: { layout: "fullscreen" },
+  render: function Render() {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <>
+        <ToastProvider position="top-left">
+          <ShowToastOnMount title={t("story.toast_saved_title")} />
+        </ToastProvider>
+        <ToastProvider position="top-center">
+          <ShowToastOnMount title={t("story.toast_update_title")} />
+        </ToastProvider>
+        <ToastProvider position="bottom-left">
+          <ShowToastOnMount title={t("story.toast_connection_title")} />
+        </ToastProvider>
+        <ToastProvider position="bottom-center">
+          <ShowToastOnMount title={t("story.toast_upload_failed_title")} />
+        </ToastProvider>
+      </>
+    );
+  },
+};

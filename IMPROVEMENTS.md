@@ -376,7 +376,6 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T467 | **VRT / a11y に一度も写っていない値（11 部品・29 値）** | 起票 2026-12-25（定期点検 6）。T354 のときの数え方は、`argTypes` の選択肢に書いてあるだけの値を「写っている」と数えていた。除いて数えると残るもの: 画面の隅を選ぶ位置が 21 値（Snackbar の `position` = top-left / top-center / top-right / bottom-left / bottom-right・ToastProvider の `position` = top-left / top-center / bottom-left / bottom-center・FloatButton の `position` = bottom-left / bottom-center / top-right / top-left・NotificationProvider の `placement` = topLeft / bottomRight / bottomLeft・Presence の `position` = top-right / top-left / bottom-left・Indicator の `position` = top-left / bottom-left）と、並びの 8 値（TabNavigation の `align` = center / end / justify・Flex の `align` = start / end・Grid と Group の `align` = stretch・Title の `align` = right）。<br>**終わりの条件**: 値ごとのストーリー（1 本に並べてよい）を足して、VRT と a11y に載ったとき | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
