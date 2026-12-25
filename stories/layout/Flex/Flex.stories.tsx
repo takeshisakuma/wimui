@@ -114,3 +114,25 @@ export const Wrapped: Story = {
     style: { width: "200px", padding: "10px", border: "1px solid var(--wim-color-border)" },
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const AlignStartEnd: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Flex direction="column" gap={24}>
+        {(["start", "end"] as const).map((align) => (
+          <Flex key={align} {...args} align={align}>
+            <DemoCell intent="primary">{t("story.flex_item_1", "Unassigned")}</DemoCell>
+            <DemoCell intent="success" h={96}>{t("story.flex_item_2", "In review")}</DemoCell>
+            <DemoCell intent="warning">{t("story.flex_item_3", "Blocked")}</DemoCell>
+          </Flex>
+        ))}
+      </Flex>
+    );
+  },
+  args: {
+    gap: 16,
+  },
+};

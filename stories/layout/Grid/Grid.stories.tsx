@@ -85,3 +85,23 @@ export const Responsive: Story = {
     gap: 16,
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const AlignStretch: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Grid {...args}>
+        <DemoCell intent="primary">{t("story.grid_item", "1")}</DemoCell>
+        <DemoCell intent="success" h={96}>{t("story.grid_item", "2")}</DemoCell>
+        <DemoCell intent="warning">{t("story.grid_item", "3")}</DemoCell>
+      </Grid>
+    );
+  },
+  args: {
+    cols: 3,
+    gap: 16,
+    align: "stretch",
+  },
+};

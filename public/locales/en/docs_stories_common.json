@@ -229,6 +229,7 @@
     "transfer_type_money": "Money",
     "transfer_type_number": "Number",
     "transfer_type_flag": "Yes / No",
+    "tabnav_align_label": "Tabs, aligned {{align}}",
     "tabnav_size_label": "Tabs, size {{size}}",
     "label_notify_about": "Notify me about",
     "label_topics": "Topics"

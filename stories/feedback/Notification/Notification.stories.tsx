@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
-import { Notification, Button } from "wimui";
+import { Notification, NotificationProvider, Button, useNotification } from "wimui";
 
 
 const meta: Meta<typeof Notification> = {
@@ -138,6 +138,48 @@ export const Trigger: Story = {
           </div>
         )}
       </div>
+    );
+  },
+};
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+const ShowNotificationOnMount = ({ title, description }: { title: string; description: string }) => {
+  const { show } = useNotification();
+  const shown = React.useRef(false);
+  React.useEffect(() => {
+    if (shown.current) return;
+    shown.current = true;
+    show({ title, description });
+  }, [show, title, description]);
+  return null;
+};
+
+export const Placements: Story = {
+  parameters: { layout: "fullscreen" },
+  render: function Render() {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <>
+        <NotificationProvider placement="topLeft">
+          <ShowNotificationOnMount
+            title={t("story.notification_success_title")}
+            description={t("story.notification_success_desc")}
+          />
+        </NotificationProvider>
+        <NotificationProvider placement="bottomLeft">
+          <ShowNotificationOnMount
+            title={t("story.notification_warning_title")}
+            description={t("story.notification_warning_desc")}
+          />
+        </NotificationProvider>
+        <NotificationProvider placement="bottomRight">
+          <ShowNotificationOnMount
+            title={t("story.notification_info_title")}
+            description={t("story.notification_info_desc")}
+          />
+        </NotificationProvider>
+      </>
     );
   },
 };

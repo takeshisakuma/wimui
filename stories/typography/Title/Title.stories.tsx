@@ -140,3 +140,13 @@ export const HighlightTitle: Story = {
     decoration: "highlight",
   },
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const AlignRight: Story = {
+  ...H2Title,
+  args: {
+    ...H2Title.args,
+    align: "right",
+  },
+};

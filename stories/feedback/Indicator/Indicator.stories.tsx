@@ -101,3 +101,18 @@ export const WithIcons: Story = {
     </div>
   ),
 };
+
+// T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const Positions: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", gap: "20px" }}>
+      <Indicator {...args} color="danger" position="top-left">
+        <Avatar initials="TL" />
+      </Indicator>
+      <Indicator {...args} color="danger" position="bottom-left">
+        <Avatar initials="BL" />
+      </Indicator>
+    </div>
+  ),
+};
