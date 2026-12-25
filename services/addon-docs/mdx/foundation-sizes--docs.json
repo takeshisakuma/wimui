@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundation-sizes--docs": {
+      "id": "foundation-sizes--docs",
+      "name": "foundation-sizes--docs",
+      "docs": {
+        "foundation-sizes--docs": {
+          "id": "foundation-sizes--docs",
+          "name": "Docs",
+          "path": "./docs/Sizes.mdx",
+          "title": "Foundation/Sizes",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Foundation/Sizes\" />\n\n# <T k=\"sizes.title\" />\n\n<p><T k=\"sizes.desc\" /></p>\n\n---\n\n## <T k=\"sizes.scale_title\" />\n\n<p><T k=\"sizes.scale_desc\" /></p>\n\n## <T k=\"sizes.choose_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"sizes.col_size\" /></th>\n      <th><T k=\"sizes.col_when\" /></th>\n      <th><T k=\"sizes.col_not\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>sm</code></td>\n      <td><T k=\"sizes.sm_when\" /></td>\n      <td><T k=\"sizes.sm_not\" /></td>\n    </tr>\n    <tr>\n      <td><code>md</code></td>\n      <td><T k=\"sizes.md_when\" /></td>\n      <td><T k=\"sizes.md_not\" /></td>\n    </tr>\n    <tr>\n      <td><code>lg</code></td>\n      <td><T k=\"sizes.lg_when\" /></td>\n      <td><T k=\"sizes.lg_not\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"sizes.measured_title\" />\n\n<p><T k=\"sizes.measured_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"sizes.col_token\" /></th>\n      <th><T k=\"sizes.col_default\" /></th>\n      <th><T k=\"sizes.col_compact\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>--wim-height-xs</code></td>\n      <td>24px</td>\n      <td>20px</td>\n    </tr>\n    <tr>\n      <td><code>--wim-height-sm</code></td>\n      <td>32px</td>\n      <td>28px</td>\n    </tr>\n    <tr>\n      <td><code>--wim-height-md</code></td>\n      <td>42px</td>\n      <td>36px</td>\n    </tr>\n    <tr>\n      <td><code>--wim-height-lg</code></td>\n      <td>48px</td>\n      <td>40px</td>\n    </tr>\n    <tr>\n      <td><code>--wim-height-xl</code></td>\n      <td>64px</td>\n      <td>56px</td>\n    </tr>\n  </tbody>\n</table>\n\n### <T k=\"sizes.tap_title\" />\n\n<p><T k=\"sizes.tap_desc\" /></p>\n\n<table>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"sizes.tap_1\" /></strong></td>\n      <td><T k=\"sizes.tap_1_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"sizes.tap_2\" /></strong></td>\n      <td><T k=\"sizes.tap_2_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"sizes.tap_3\" /></strong></td>\n      <td><T k=\"sizes.tap_3_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"sizes.density_title\" />\n\n<p><T k=\"sizes.density_desc\" /></p>\n\n<p>\n  <T k=\"sizes.density_link\" />{\" \"}\n  <a href=\"./?path=/docs/token-density--docs\" target=\"_top\">\n    <T k=\"guide.density_title\" />\n  </a>\n</p>\n",
+          "summary": "# --- ## ## sm md lg --- ## --wim-height-xs 24px 20px --wim-height-sm 32px 28px --wim-heig..."
+        }
+      }
+    }
+  }
+}

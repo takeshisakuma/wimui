@@ -1,0 +1,32 @@
+{
+  "components": {
+    "components-utilities-markdown": {
+      "id": "components-utilities-markdown",
+      "name": "Markdown",
+      "path": "./stories/data-display/Markdown/Markdown.stories.tsx",
+      "import": "import { Markdown } from 'wimui';",
+      "stories": {
+        "components-utilities-markdown--default": {
+          "id": "components-utilities-markdown--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Markdown>{t(\"story.markdown_sample\")}</Markdown>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Markdown",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.markdown_sample\")}</Markdown>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

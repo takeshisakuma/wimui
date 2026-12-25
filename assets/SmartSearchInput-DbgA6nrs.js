@@ -1,0 +1,27 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{On as t}from"./iframe-CvmJBRe3.js";import{L as n,R as r,h as i,m as a,n as o,u as s}from"./blocks-DFWf2lBb.js";import{n as c,t as l}from"./T-C7G-Yh5N.js";import{n as u,t as d}from"./Docgen-p3t3bncE.js";import{n as f,r as p,t as m}from"./SmartSearchInput.stories-Bno0IO-6.js";function h(e){let t={h2:`h2`,h3:`h3`,...r(),...e.components};return _.jsxs(_.Fragment,{children:[_.jsx(s,{of:f}),`
+`,_.jsx(a,{}),`
+`,_.jsx(`p`,{style:{margin:`0 0 16px 0`,fontSize:`var(--wim-font-size-lg)`,lineHeight:`var(--wim-line-height-loose)`,color:`var(--wim-color-text-secondary)`},children:_.jsx(l,{k:`doc.smartsearchinput_title`})}),`
+`,_.jsx(`p`,{children:_.jsx(l,{k:`doc.smartsearchinput_long_desc`})}),`
+`,_.jsx(t.h2,{id:``,children:_.jsx(l,{k:`doc.design_intent_title`})}),`
+`,_.jsx(`p`,{children:_.jsx(l,{k:`doc.smartsearchinput_design_intent`})}),`
+`,_.jsx(t.h2,{id:`-1`,children:_.jsx(l,{k:`doc.choice_matrix_title`})}),`
+`,_.jsx(`p`,{children:_.jsx(l,{k:`doc.smartsearchinput_choice_matrix_desc`})}),`
+`,_.jsxs(`table`,{children:[_.jsx(`thead`,{children:_.jsxs(`tr`,{children:[_.jsx(`th`,{children:_.jsx(l,{k:`doc.component`})}),_.jsx(`th`,{children:_.jsx(l,{k:`doc.usage_scenario`})})]})}),_.jsxs(`tbody`,{children:[_.jsxs(`tr`,{children:[_.jsx(`td`,{children:_.jsx(`b`,{children:`SmartSearchInput`})}),_.jsx(`td`,{children:_.jsx(l,{k:`doc.smartsearchinput_choice_self_when`})})]}),_.jsxs(`tr`,{children:[_.jsx(`td`,{children:_.jsx(`b`,{children:`SearchInput`})}),_.jsx(`td`,{children:_.jsx(l,{k:`doc.smartsearchinput_choice_alt_when`})})]})]})]}),`
+`,_.jsx(d,{componentName:`SmartSearchInput`,section:`anatomy`}),`
+`,_.jsx(o,{of:m}),`
+`,_.jsx(d,{componentName:`SmartSearchInput`,section:`props`}),`
+`,_.jsx(t.h2,{id:`-2`,children:_.jsx(l,{k:`doc.guidelines_title`})}),`
+`,_.jsx(t.h3,{id:`-3`,children:_.jsx(l,{k:`doc.content_guidelines_title`})}),`
+`,_.jsx(`ul`,{children:_.jsx(`li`,{children:_.jsx(l,{k:`doc.smartsearchinput_content_placeholder`})})}),`
+`,_.jsx(t.h2,{id:`-4`,children:_.jsx(l,{k:`doc.best_practices_title`})}),`
+`,_.jsxs(`ul`,{children:[_.jsx(`li`,{children:_.jsx(l,{k:`doc.smartsearchinput_best_practice_1`})}),_.jsx(`li`,{children:_.jsx(l,{k:`doc.smartsearchinput_best_practice_2`})})]}),`
+`,_.jsx(t.h2,{id:`-5`,children:_.jsx(l,{k:`doc.a11y_spec_title`})}),`
+`,_.jsx(`p`,{children:_.jsx(l,{k:`doc.smartsearchinput_a11y_label`})}),`
+`,_.jsx(t.h2,{id:`-6`,children:_.jsx(l,{k:`doc.real_world_scenarios_title`})}),`
+`,_.jsxs(`table`,{children:[_.jsx(`thead`,{children:_.jsxs(`tr`,{children:[_.jsx(`th`,{children:_.jsx(l,{k:`doc.usage_scenario`})}),_.jsx(`th`,{children:_.jsx(l,{k:`doc.table_header_description`})})]})}),_.jsxs(`tbody`,{children:[_.jsxs(`tr`,{children:[_.jsx(`td`,{children:_.jsx(`strong`,{children:_.jsx(l,{k:`doc.scenario_ai_title`})})}),_.jsx(`td`,{children:_.jsx(l,{k:`doc.smartsearchinput_scenario_ai`})})]}),_.jsxs(`tr`,{children:[_.jsx(`td`,{children:_.jsx(`strong`,{children:_.jsx(l,{k:`doc.scenario_filter_title`})})}),_.jsx(`td`,{children:_.jsx(l,{k:`doc.smartsearchinput_scenario_filter`})})]})]})]}),`
+`,_.jsx(d,{componentName:`SmartSearchInput`,section:`tokens`}),`
+`,_.jsx(t.h2,{id:`-7`,children:_.jsx(l,{k:`doc.keyboard_nav_title`})}),`
+`,_.jsx(`p`,{children:_.jsx(l,{k:`doc.smartsearchinput_keyboard_desc`})}),`
+`,_.jsx(d,{componentName:`SmartSearchInput`,section:`i18n`}),`
+`,_.jsx(d,{componentName:`SmartSearchInput`,section:`test`})]})}function g(e={}){let{wrapper:t}={...r(),...e.components};return t?_.jsx(t,{...e,children:_.jsx(h,{...e})}):h(e)}var _;function v(){return(v=e((()=>{_=t(),n(),i(),p(),c(),u()})))()}v();export{g as default};

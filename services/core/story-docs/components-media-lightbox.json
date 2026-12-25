@@ -1,0 +1,45 @@
+{
+  "components": {
+    "components-media-lightbox": {
+      "id": "components-media-lightbox",
+      "name": "Lightbox",
+      "path": "./stories/media/Lightbox/Lightbox.stories.tsx",
+      "import": "import { Image, Lightbox, LightboxContent, LightboxGallery, LightboxTrigger } from 'wimui';",
+      "stories": {
+        "components-media-lightbox--default": {
+          "id": "components-media-lightbox--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[{ src: images[0].src, alt: images[0].alt }]}>\n      <LightboxTrigger src={images[0].src}>\n        <Image\n          src={images[0].src}\n          alt={images[0].alt}\n          width={300}\n          radius=\"md\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent />\n  </Lightbox>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[{ src: images[0].src, alt: images[0].alt }]}>\n      <LightboxTrigger src={images[0].src}>\n        <Image\n          src={images[0].src}\n          alt={images[0].alt}\n          width={300}\n          radius=\"md\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent />\n  </Lightbox>\n  );\n};"
+          ]
+        },
+        "components-media-lightbox--gallery": {
+          "id": "components-media-lightbox--gallery",
+          "name": "Gallery",
+          "snippet": "const Gallery = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={images}>\n      {images.map((item, index) => (\n        <LightboxTrigger key={index} index={index}>\n          <Image\n            src={item.src}\n            alt={item.alt}\n            width={200}\n            height={150}\n            radius=\"md\"\n            shadow\n            zoom\n          />\n        </LightboxTrigger>\n      ))}\n    </LightboxGallery>\n    <LightboxContent />\n  </Lightbox>\n  );\n};",
+          "template": [
+            "const Gallery = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={images}>\n      {images.map((item, index) => (\n        <LightboxTrigger key={index} index={index}>\n          <Image\n            src={item.src}\n            alt={item.alt}\n            width={200}\n            height={150}\n            radius=\"md\"\n            shadow\n            zoom\n          />\n        </LightboxTrigger>\n      ))}\n    </LightboxGallery>\n    <LightboxContent />\n  </Lightbox>\n  );\n};"
+          ]
+        },
+        "components-media-lightbox--with-captions": {
+          "id": "components-media-lightbox--with-captions",
+          "name": "With Captions",
+          "snippet": "const WithCaptions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[images[2]]}>\n      <LightboxTrigger src={images[2].src} title={t(\"story.lightbox_flower_title\")} caption={t(\"story.lightbox_flower_caption\")}>\n        <Image\n          src={images[2].src}\n          alt={t(\"story.lightbox_alt_flower\")}\n          width={400}\n          radius=\"lg\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent showCounter={false} />\n  </Lightbox>\n);\n};",
+          "template": [
+            "const WithCaptions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[images[2]]}>\n      <LightboxTrigger src={images[2].src} title={t(\"story.lightbox_flower_title\")} caption={t(\"story.lightbox_flower_caption\")}>\n        <Image\n          src={images[2].src}\n          alt={t(\"story.lightbox_alt_flower\")}\n          width={400}\n          radius=\"lg\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent showCounter={false} />\n  </Lightbox>\n);\n};"
+          ]
+        },
+        "components-media-lightbox--open": {
+          "id": "components-media-lightbox--open",
+          "name": "Open",
+          "snippet": "const Open = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[images[2]]}>\n      <LightboxTrigger src={images[2].src} title={t(\"story.lightbox_flower_title\")} caption={t(\"story.lightbox_flower_caption\")}>\n        <Image\n          src={images[2].src}\n          alt={t(\"story.lightbox_alt_flower\")}\n          width={400}\n          radius=\"lg\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent showCounter={false} />\n  </Lightbox>\n);\n};",
+          "template": [
+            "const Open = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const images = demoImages(t);\n  return (\n  <Lightbox>\n    <LightboxGallery items={[images[2]]}>\n      <LightboxTrigger src={images[2].src} title={t(\"story.lightbox_flower_title\")} caption={t(\"story.lightbox_flower_caption\")}>\n        <Image\n          src={images[2].src}\n          alt={t(\"story.lightbox_alt_flower\")}\n          width={400}\n          radius=\"lg\"\n          shadow\n        />\n      </LightboxTrigger>\n    </LightboxGallery>\n    <LightboxContent showCounter={false} />\n  </Lightbox>\n);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

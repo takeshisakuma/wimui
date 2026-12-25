@@ -1,0 +1,100 @@
+{
+  "components": {
+    "components-visualization-linechart": {
+      "id": "components-visualization-linechart",
+      "name": "LineChart",
+      "path": "./stories/charts/LineChart/LineChart.stories.tsx",
+      "import": "import { LineChart } from 'wimui';",
+      "stories": {
+        "components-visualization-linechart--default": {
+          "id": "components-visualization-linechart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <LineChart\n    data={[\n      { name: \"Mon\", users: 1500, active: 800 },\n      { name: \"Tue\", users: 2300, active: 1200 },\n      { name: \"Wed\", users: 1800, active: 1100 },\n      { name: \"Thu\", users: 3200, active: 1900 },\n      { name: \"Fri\", users: 2900, active: 2100 },\n      { name: \"Sat\", users: 4100, active: 2800 },\n      { name: \"Sun\", users: 3800, active: 2500 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"users\", \"active\"]}\n    title={t(\"story.chart_daily_users\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Mon\", users: 1500, active: 800 },\n      { name: \"Tue\", users: 2300, active: 1200 },\n      { name: \"Wed\", users: 1800, active: 1100 },\n      { name: \"Thu\", users: 3200, active: 1900 },\n      { name: \"Fri\", users: 2900, active: 2100 },\n      { name: \"Sat\", users: 4100, active: 2800 },\n      { name: \"Sun\", users: 3800, active: 2500 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"users\", \"active\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_daily_users\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-linechart--smooth": {
+          "id": "components-visualization-linechart--smooth",
+          "name": "Smooth",
+          "snippet": "const Smooth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <LineChart\n    data={[\n      { name: \"Mon\", users: 1500, active: 800 },\n      { name: \"Tue\", users: 2300, active: 1200 },\n      { name: \"Wed\", users: 1800, active: 1100 },\n      { name: \"Thu\", users: 3200, active: 1900 },\n      { name: \"Fri\", users: 2900, active: 2100 },\n      { name: \"Sat\", users: 4100, active: 2800 },\n      { name: \"Sun\", users: 3800, active: 2500 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"users\", \"active\"]}\n    smooth\n    title={t(\"story.chart_daily_users_smooth\")}\n  />;\n};",
+          "template": [
+            "const Smooth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Mon\", users: 1500, active: 800 },\n      { name: \"Tue\", users: 2300, active: 1200 },\n      { name: \"Wed\", users: 1800, active: 1100 },\n      { name: \"Thu\", users: 3200, active: 1900 },\n      { name: \"Fri\", users: 2900, active: 2100 },\n      { name: \"Sat\", users: 4100, active: 2800 },\n      { name: \"Sun\", users: 3800, active: 2500 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"users\", \"active\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "smooth",
+              "text": "\n    smooth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys",
+                "smooth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_daily_users_smooth\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

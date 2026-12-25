@@ -1,0 +1,35 @@
+{
+  "components": {
+    "components-internal-statuscontent": {
+      "id": "components-internal-statuscontent",
+      "name": "StatusContent",
+      "path": "./stories/internal/StatusContent/StatusContent.stories.tsx",
+      "import": "import { Button, Icon, StatusContent } from 'wimui';",
+      "stories": {
+        "components-internal-statuscontent--default": {
+          "id": "components-internal-statuscontent--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <StatusContent\n      icon={<Icon name=\"CheckCircleIcon\" size=\"lg\" />}\n      title={t(\"story.statuscontent_title\")}\n      description={t(\"story.statuscontent_desc\")}\n      actions={\n        <>\n          <Button variant=\"solid\">{t(\"story.statuscontent_continue\")}</Button>\n          <Button variant=\"outline\">{t(\"story.statuscontent_back\")}</Button>\n        </>\n      }\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <StatusContent",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "actions"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      icon={<Icon name=\"CheckCircleIcon\" size=\"lg\" />}\n      title={t(\"story.statuscontent_title\")}\n      description={t(\"story.statuscontent_desc\")}\n      actions={\n        <>\n          <Button variant=\"solid\">{t(\"story.statuscontent_continue\")}</Button>\n          <Button variant=\"outline\">{t(\"story.statuscontent_back\")}</Button>\n        </>\n      }\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

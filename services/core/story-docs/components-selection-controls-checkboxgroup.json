@@ -1,0 +1,106 @@
+{
+  "components": {
+    "components-selection-controls-checkboxgroup": {
+      "id": "components-selection-controls-checkboxgroup",
+      "name": "CheckboxGroup",
+      "path": "./stories/form/CheckboxGroup/CheckboxGroup.stories.tsx",
+      "import": "import { CheckboxGroup } from 'wimui';",
+      "stories": {
+        "components-selection-controls-checkboxgroup--default": {
+          "id": "components-selection-controls-checkboxgroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const options = useOptions();\n  return <CheckboxGroup options={options} defaultValue={[\"banana\"]} />;\n};",
+          "template": [
+            "const Default = () => {\n  const options = useOptions();\n  return <CheckboxGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " options={options} defaultValue={[\"banana\"]} />;\n};"
+          ]
+        },
+        "components-selection-controls-checkboxgroup--horizontal": {
+          "id": "components-selection-controls-checkboxgroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const options = useOptions();\n  return (\n    <CheckboxGroup\n      options={options}\n      direction=\"horizontal\"\n      defaultValue={[\"apple\", \"cherry\"]}\n    />\n  );\n};",
+          "template": [
+            "const Horizontal = () => {\n  const options = useOptions();\n  return (\n    <CheckboxGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "direction",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      direction=\"horizontal\"\n      defaultValue={[\"apple\", \"cherry\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkboxgroup--controlled": {
+          "id": "components-selection-controls-checkboxgroup--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useOptions();\n  const [value, setValue] = useState<string[]>([\"apple\"]);\n  return (\n    <div>\n      <div style={{ marginBottom: \"1rem\" }}>\n        {t(\"story.checkboxgroup_selected\")}: {value.join(\", \")}\n      </div>\n      <CheckboxGroup options={options} value={value} onChange={setValue} />\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useOptions();\n  const [value, setValue] = useState<string[]>([\"apple\"]);\n  return (\n    <div>\n      <div style={{ marginBottom: \"1rem\" }}>\n        {t(\"story.checkboxgroup_selected\")}: {value.join(\", \")}\n      </div>\n      <CheckboxGroup options={options} value={value} onChange={setValue} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkboxgroup--long-label": {
+          "id": "components-selection-controls-checkboxgroup--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CheckboxGroup\n      options={[\n        {\n          label: t(\"story.checkbox_long_label\"),\n          value: \"long1\",\n        },\n        {\n          label: t(\"story.checkbox_long_label\"), // Reusing similar text\n          value: \"long2\",\n        },\n      ]}\n      defaultValue={[\"long1\"]}\n    />\n  );\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CheckboxGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[\n        {\n          label: t(\"story.checkbox_long_label\"),\n          value: \"long1\",\n        },\n        {\n          label: t(\"story.checkbox_long_label\"), // Reusing similar text\n          value: \"long2\",\n        },\n      ]}\n      defaultValue={[\"long1\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkboxgroup--cards": {
+          "id": "components-selection-controls-checkboxgroup--cards",
+          "name": "Cards",
+          "snippet": "const Cards = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CheckboxGroup\n      variant=\"card\"\n      name=\"extras\"\n      label={t(\"story.checkbox_card_label\")}\n      defaultValue={[\"door\"]}\n      options={[\n        { label: t(\"story.checkbox_card_wrap\"), value: \"wrap\", description: t(\"story.checkbox_card_wrap_desc\") },\n        { label: t(\"story.checkbox_card_door\"), value: \"door\" },\n        { label: t(\"story.checkbox_card_receipt\"), value: \"receipt\", description: t(\"story.checkbox_card_receipt_desc\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Cards = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CheckboxGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "name",
+                "label",
+                "defaultValue",
+                "options"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      variant=\"card\"\n      name=\"extras\"\n      label={t(\"story.checkbox_card_label\")}\n      defaultValue={[\"door\"]}\n      options={[\n        { label: t(\"story.checkbox_card_wrap\"), value: \"wrap\", description: t(\"story.checkbox_card_wrap_desc\") },\n        { label: t(\"story.checkbox_card_door\"), value: \"door\" },\n        { label: t(\"story.checkbox_card_receipt\"), value: \"receipt\", description: t(\"story.checkbox_card_receipt_desc\") },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "カードで選ぶ（T365）。説明の無い選択肢も混ぜている（説明は必要な選択肢にだけ付ける）。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1175 @@
+{
+  "components": {
+    "components-media-image": {
+      "id": "components-media-image",
+      "path": "./stories/media/Image/Image.stories.tsx",
+      "name": "Image",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Image",
+        "exportName": "Image",
+        "filePath": "src/index.ts",
+        "props": {
+          "alt": {
+            "name": "alt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Alternative text for the image",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the image. With a `width` that is also a number or a px value, the two set the\naspect ratio instead: the image takes that shape before it loads and scales down with its\ncontainer. Alone, it is a fixed height.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"eager\" | \"lazy\"",
+              "value": [
+                {
+                  "value": "\"eager\""
+                },
+                {
+                  "value": "\"lazy\""
+                }
+              ]
+            },
+            "description": "Lazy-loading behavior",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Source URL of the image",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the image",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Corner radius size",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "shadow": {
+            "name": "shadow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a shadow",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "border": {
+            "name": "border",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a border",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "fit": {
+            "name": "fit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\"",
+              "value": [
+                {
+                  "value": "\"contain\""
+                },
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"fill\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"scale-down\""
+                }
+              ]
+            },
+            "description": "How the image fits its box",
+            "defaultValue": {
+              "value": "\"cover\""
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Caption shown below the image",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "filter": {
+            "name": "filter",
+            "required": false,
+            "type": {
+              "name": "ImageFilterOptions"
+            },
+            "description": "Filter applied to the image itself",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "hoverFilter": {
+            "name": "hoverFilter",
+            "required": false,
+            "type": {
+              "name": "ImageFilterOptions"
+            },
+            "description": "Filter applied on hover (when omitted, `filter` is kept)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "backdropFilter": {
+            "name": "backdropFilter",
+            "required": false,
+            "type": {
+              "name": "ImageFilterOptions"
+            },
+            "description": "Filter applied to the background (effective with transparent images)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "hoverBackdropFilter": {
+            "name": "hoverBackdropFilter",
+            "required": false,
+            "type": {
+              "name": "ImageFilterOptions"
+            },
+            "description": "Filter applied to the background on hover",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "transition": {
+            "name": "transition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"fast\" | \"normal\" | \"slow\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"fast\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"slow\""
+                }
+              ]
+            },
+            "description": "Animation speed when switching filters",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "noise": {
+            "name": "noise",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                },
+                {
+                  "value": "\"5xl\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Intensity of the film-grain (noise) effect",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "duotone": {
+            "name": "duotone",
+            "required": false,
+            "type": {
+              "name": "ImageDuotoneOptions"
+            },
+            "description": "Duotone settings",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "overlay": {
+            "name": "overlay",
+            "required": false,
+            "type": {
+              "name": "ImageOverlayOptions"
+            },
+            "description": "Overlay settings",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "zoom": {
+            "name": "zoom",
+            "required": false,
+            "type": {
+              "name": "number | boolean | undefined"
+            },
+            "description": "Zoom factor on hover (e.g. 1.1) or true (defaults to 1.05)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "tilt": {
+            "name": "tilt",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Tilt effect that follows the mouse",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "fadeIn": {
+            "name": "fadeIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to fade in when loading completes",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "blendMode": {
+            "name": "blendMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"-moz-initial\" | \"color\" | \"color-burn\" | \"color-dodge\" | \"darken\" | \"difference\" | \"exclusion\" | \"hard-light\" | \"hue\" | \"inherit\" | \"initial\" | \"lighten\" | \"luminosity\" | \"multiply\" | \"normal\" | \"overlay\" | \"plus-darker\" | \"plus-lighter\" | \"revert\" | \"revert-layer\" | \"saturation\" | \"screen\" | \"soft-light\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"-moz-initial\""
+                },
+                {
+                  "value": "\"color\""
+                },
+                {
+                  "value": "\"color-burn\""
+                },
+                {
+                  "value": "\"color-dodge\""
+                },
+                {
+                  "value": "\"darken\""
+                },
+                {
+                  "value": "\"difference\""
+                },
+                {
+                  "value": "\"exclusion\""
+                },
+                {
+                  "value": "\"hard-light\""
+                },
+                {
+                  "value": "\"hue\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"lighten\""
+                },
+                {
+                  "value": "\"luminosity\""
+                },
+                {
+                  "value": "\"multiply\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"overlay\""
+                },
+                {
+                  "value": "\"plus-darker\""
+                },
+                {
+                  "value": "\"plus-lighter\""
+                },
+                {
+                  "value": "\"revert\""
+                },
+                {
+                  "value": "\"revert-layer\""
+                },
+                {
+                  "value": "\"saturation\""
+                },
+                {
+                  "value": "\"screen\""
+                },
+                {
+                  "value": "\"soft-light\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "Blend mode of the image itself",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "bgColor": {
+            "name": "bgColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Background color used for blending",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "demoDelay": {
+            "name": "demoDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Demo only: milliseconds to intentionally delay load completion",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "priority": {
+            "name": "priority",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to raise loading priority (e.g. an LCP candidate; sets fetchpriority=\"high\")",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom element shown when loading fails",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/components/media/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Image/Image.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ImgHTMLAttributes",
+              "Attributes"
+            ],
+            "count": 286
+          }
+        ]
+      },
+      "argTypes": {
+        "alt": {
+          "name": "alt",
+          "description": "Alternative text for the image",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the image. With a `width` that is also a number or a px value, the two set the\naspect ratio instead: the image takes that shape before it loads and scales down with its\ncontainer. Alone, it is a fixed height.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Lazy-loading behavior",
+          "type": {
+            "required": false,
+            "raw": "\"eager\" | \"lazy\"",
+            "name": "enum",
+            "value": [
+              "eager",
+              "lazy"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"eager\" | \"lazy\""
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Source URL of the image",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the image",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Corner radius size",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "shadow": {
+          "name": "shadow",
+          "description": "Whether to show a shadow",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "Whether to show a border",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fit": {
+          "name": "fit",
+          "description": "How the image fits its box",
+          "type": {
+            "required": false,
+            "raw": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\"",
+            "name": "enum",
+            "value": [
+              "contain",
+              "cover",
+              "fill",
+              "none",
+              "scale-down"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\""
+            },
+            "defaultValue": {
+              "summary": "\"cover\""
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "Caption shown below the image",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "Filter applied to the image itself",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageFilterOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageFilterOptions"
+            }
+          }
+        },
+        "hoverFilter": {
+          "name": "hoverFilter",
+          "description": "Filter applied on hover (when omitted, `filter` is kept)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageFilterOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageFilterOptions"
+            }
+          }
+        },
+        "backdropFilter": {
+          "name": "backdropFilter",
+          "description": "Filter applied to the background (effective with transparent images)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageFilterOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageFilterOptions"
+            }
+          }
+        },
+        "hoverBackdropFilter": {
+          "name": "hoverBackdropFilter",
+          "description": "Filter applied to the background on hover",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageFilterOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageFilterOptions"
+            }
+          }
+        },
+        "transition": {
+          "name": "transition",
+          "description": "Animation speed when switching filters",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"fast\" | \"normal\" | \"slow\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "fast",
+              "normal",
+              "slow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"fast\" | \"normal\" | \"slow\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "noise": {
+          "name": "noise",
+          "description": "Intensity of the film-grain (noise) effect",
+          "type": {
+            "required": false,
+            "raw": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "3xl",
+              "4xl",
+              "5xl",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"none\""
+            }
+          }
+        },
+        "duotone": {
+          "name": "duotone",
+          "description": "Duotone settings",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageDuotoneOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageDuotoneOptions"
+            }
+          }
+        },
+        "overlay": {
+          "name": "overlay",
+          "description": "Overlay settings",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageOverlayOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageOverlayOptions"
+            }
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "description": "Zoom factor on hover (e.g. 1.1) or true (defaults to 1.05)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | boolean | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "tilt": {
+          "name": "tilt",
+          "description": "Tilt effect that follows the mouse",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fadeIn": {
+          "name": "fadeIn",
+          "description": "Whether to fade in when loading completes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "blendMode": {
+          "name": "blendMode",
+          "description": "Blend mode of the image itself",
+          "type": {
+            "required": false,
+            "raw": "\"-moz-initial\" | \"color\" | \"color-burn\" | \"color-dodge\" | \"darken\" | \"difference\" | \"exclusion\" | \"hard-light\" | \"hue\" | \"inherit\" | \"initial\" | \"lighten\" | \"luminosity\" | \"multiply\" | \"normal\" | \"overlay\" | \"plus-darker\" | \"plus-lighter\" | \"revert\" | \"revert-layer\" | \"saturation\" | \"screen\" | \"soft-light\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "-moz-initial",
+              "color",
+              "color-burn",
+              "color-dodge",
+              "darken",
+              "difference",
+              "exclusion",
+              "hard-light",
+              "hue",
+              "inherit",
+              "initial",
+              "lighten",
+              "luminosity",
+              "multiply",
+              "normal",
+              "overlay",
+              "plus-darker",
+              "plus-lighter",
+              "revert",
+              "revert-layer",
+              "saturation",
+              "screen",
+              "soft-light",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"-moz-initial\" | \"color\" | \"color-burn\" | \"color-dodge\" | \"darken\" | \"difference\" | \"exclusion\" | \"hard-light\" | \"hue\" | \"inherit\" | \"initial\" | \"lighten\" | \"luminosity\" | \"multiply\" | \"normal\" | \"overlay\" | \"plus-darker\" | \"plus-lighter\" | \"revert\" | \"revert-layer\" | \"saturation\" | \"screen\" | \"soft-light\" | \"unset\""
+            }
+          }
+        },
+        "bgColor": {
+          "name": "bgColor",
+          "description": "Background color used for blending",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "demoDelay": {
+          "name": "demoDelay",
+          "description": "Demo only: milliseconds to intentionally delay load completion",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "priority": {
+          "name": "priority",
+          "description": "Whether to raise loading priority (e.g. an LCP candidate; sets fetchpriority=\"high\")",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Custom element shown when loading fails",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-sourcecitation": {
+      "id": "components-ai-sourcecitation",
+      "name": "components-ai-sourcecitation",
+      "docs": {
+        "components-ai-sourcecitation--docs": {
+          "id": "components-ai-sourcecitation--docs",
+          "name": "Docs",
+          "path": "./stories/ai/SourceCitation/SourceCitation.mdx",
+          "title": "Components/AI/SourceCitation",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as SourceCitationStories from \"./SourceCitation.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SourceCitationStories} />\n\n<Title />\n\n<p><T k=\"docs_ai:doc.sourcecitation_intro\" /></p>\n\n<Canvas of={SourceCitationStories.List} />\n\n## <T k=\"common:doc.design_intent_title\" />\n\n<p><T k=\"docs_ai:doc.sourcecitation_design_intent\" /></p>\n\n## <T k=\"common:doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.usage\" /></th><th><T k=\"common:doc.recommendation\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><T k=\"docs_ai:doc.sourcecitation_choice_list\" /></td><td>SourceCitationList</td></tr>\n    <tr><td><T k=\"docs_ai:doc.sourcecitation_choice_single\" /></td><td>SourceCitation</td></tr>\n    <tr><td><T k=\"docs_ai:doc.sourcecitation_choice_table\" /></td><td>SourceCitationList + Pagination</td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"SourceCitation\" section=\"anatomy\" />\n\n## <T k=\"common:doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.sourcecitation_a11y_guideline_1\" /></li>\n  <li><T k=\"docs_ai:doc.sourcecitation_a11y_guideline_2\" /></li>\n  <li><T k=\"docs_ai:doc.sourcecitation_a11y_guideline_3\" /></li>\n</ul>\n\n## <T k=\"common:doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.scenario\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><strong><T k=\"docs_ai:doc.sourcecitation_scenario_rag\" /></strong></td><td><T k=\"docs_ai:doc.sourcecitation_scenario_rag\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.sourcecitation_scenario_assistant\" /></strong></td><td><T k=\"docs_ai:doc.sourcecitation_scenario_assistant\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.sourcecitation_scenario_wiki\" /></strong></td><td><T k=\"docs_ai:doc.sourcecitation_scenario_wiki\" /></td></tr>\n  </tbody>\n</table>\n\n## <T k=\"common:doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.sourcecitation_best_practice_1\" /></li>\n  <li><T k=\"docs_ai:doc.sourcecitation_best_practice_2\" /></li>\n  <li><T k=\"docs_ai:doc.sourcecitation_best_practice_3\" /></li>\n</ul>\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={SourceCitationStories.Default} />\n<Canvas of={SourceCitationStories.WithDescription} />\n<Canvas of={SourceCitationStories.NoLink} />\n\n<Docgen componentName=\"SourceCitation\" section=\"props\" />\n\n<Docgen componentName=\"SourceCitation\" section=\"tokens\" />\n\n## <T k=\"common:doc.keyboard_nav_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.key\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Tab</td><td><T k=\"docs_ai:doc.sourcecitation_keyboard_tab\" /></td></tr>\n    <tr><td>Enter</td><td><T k=\"docs_ai:doc.sourcecitation_keyboard_enter\" /></td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"SourceCitation\" section=\"i18n\" />\n\n<Docgen componentName=\"SourceCitation\" section=\"test\" />\n",
+          "summary": "## ## SourceCitationList SourceCitation SourceCitationList + Pagination ## ## ## ## ## Tab..."
+        }
+      }
+    }
+  }
+}

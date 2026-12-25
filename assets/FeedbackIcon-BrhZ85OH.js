@@ -1,0 +1,2 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{En as n,On as r,Pr as i,Qt as a,St as o,a as s,cn as c,wn as l}from"./iframe-CvmJBRe3.js";import{n as u,t as d}from"./Icon-B54jEslf.js";var f,p,m,h;function g(){return(g=t((()=>{f=e(i(),1),u(),s(),p=r(),m=({intent:e=`info`,icon:t,size:n=`sm`,className:r,tinted:i=!1})=>t&&f.isValidElement(t)?p.jsx(p.Fragment,{children:t}):t===!1?null:p.jsx(d,{component:h[e]??a,size:n,className:r,color:i?e:void 0}),h={success:c,danger:n,warning:l,info:o}})))()}export{g as n,m as t};

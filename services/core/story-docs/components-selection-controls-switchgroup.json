@@ -1,0 +1,74 @@
+{
+  "components": {
+    "components-selection-controls-switchgroup": {
+      "id": "components-selection-controls-switchgroup",
+      "name": "SwitchGroup",
+      "path": "./stories/form/SwitchGroup/SwitchGroup.stories.tsx",
+      "import": "import { SwitchGroup } from 'wimui';",
+      "stories": {
+        "components-selection-controls-switchgroup--default": {
+          "id": "components-selection-controls-switchgroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const options = useOptions();\n  return <SwitchGroup options={options} defaultValue={[\"wifi\"]} />;\n};",
+          "template": [
+            "const Default = () => {\n  const options = useOptions();\n  return <SwitchGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " options={options} defaultValue={[\"wifi\"]} />;\n};"
+          ]
+        },
+        "components-selection-controls-switchgroup--horizontal": {
+          "id": "components-selection-controls-switchgroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const options = useOptions();\n  return (\n    <SwitchGroup\n      options={options}\n      direction=\"horizontal\"\n      defaultValue={[\"wifi\"]}\n    />\n  );\n};",
+          "template": [
+            "const Horizontal = () => {\n  const options = useOptions();\n  return (\n    <SwitchGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "direction",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      direction=\"horizontal\"\n      defaultValue={[\"wifi\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-switchgroup--with-disabled-option": {
+          "id": "components-selection-controls-switchgroup--with-disabled-option",
+          "name": "With Disabled Option",
+          "snippet": "const WithDisabledOption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useOptions();\n  return (\n    <SwitchGroup\n      options={[\n        ...options,\n        {\n          label: `${t(\"story.mobile_data\")} ${t(\"story.option_disabled\")}`,\n          value: \"mobile_data\",\n          disabled: true,\n        },\n      ]}\n      defaultValue={[\"wifi\"]}\n    />\n  );\n};",
+          "template": [
+            "const WithDisabledOption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = useOptions();\n  return (\n    <SwitchGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[\n        ...options,\n        {\n          label: `${t(\"story.mobile_data\")} ${t(\"story.option_disabled\")}`,\n          value: \"mobile_data\",\n          disabled: true,\n        },\n      ]}\n      defaultValue={[\"wifi\"]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

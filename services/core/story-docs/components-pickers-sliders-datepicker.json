@@ -1,0 +1,151 @@
+{
+  "components": {
+    "components-pickers-sliders-datepicker": {
+      "id": "components-pickers-sliders-datepicker",
+      "name": "DatePicker",
+      "path": "./stories/form/DatePicker/DatePicker.stories.tsx",
+      "import": "import { DatePicker, Label } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-datepicker--default": {
+          "id": "components-pickers-sliders-datepicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_select\")}>\n      <DatePicker placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_select\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--outline": {
+          "id": "components-pickers-sliders-datepicker--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_outline\")}>\n      <DatePicker variant=\"outline\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_outline\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--ghost": {
+          "id": "components-pickers-sliders-datepicker--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_ghost\")}>\n      <DatePicker variant=\"ghost\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_ghost\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"ghost\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--danger": {
+          "id": "components-pickers-sliders-datepicker--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_error\")}>\n      <DatePicker intent=\"danger\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_error\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--disabled": {
+          "id": "components-pickers-sliders-datepicker--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_disabled\")}>\n      <DatePicker disabled placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_disabled\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--full-width": {
+          "id": "components-pickers-sliders-datepicker--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_fullwidth\")} style={{ width: \"100%\" }}>\n      <DatePicker fullWidth placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_fullwidth\")} style={{ width: \"100%\" }}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-datepicker--open": {
+          "id": "components-pickers-sliders-datepicker--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_select\")}>\n      <DatePicker placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.datepicker_select\")}>\n      <DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placeholder=\"2026-07-04\" />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "patterns-playground": {
+      "id": "patterns-playground",
+      "name": "Playground",
+      "path": "./stories/Patterns/Playground/Playground.stories.tsx",
+      "import": "import { Playground } from 'wimui';",
+      "stories": {
+        "patterns-playground--default": {
+          "id": "patterns-playground--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div\n    style={{\n      padding: \"var(--wim-spacing-4xl)\",\n      maxWidth: \"var(--wim-breakpoint-xl)\",\n      margin: \"0 auto\",\n      background: \"var(--wim-color-surface-app)\",\n    }}\n  >\n    <Playground />\n  </div>\n);",
+          "template": [
+            "const Default = () => (\n  <div\n    style={{\n      padding: \"var(--wim-spacing-4xl)\",\n      maxWidth: \"var(--wim-breakpoint-xl)\",\n      margin: \"0 auto\",\n      background: \"var(--wim-color-surface-app)\",\n    }}\n  >\n    <Playground />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,102 @@
+{
+  "components": {
+    "components-overlays-popover": {
+      "id": "components-overlays-popover",
+      "name": "Popover",
+      "path": "./stories/overlay/Popover/Popover.stories.tsx",
+      "import": "import {\n  Button,\n  Group,\n  IconButton,\n  Input,\n  Label,\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n  Text,\n} from 'wimui';",
+      "stories": {
+        "components-overlays-popover--default": {
+          "id": "components-overlays-popover--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popover>\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_open\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"10px\" }}>\n          <h4 style={{ margin: 0 }}>{t(\"story.popover_dimensions\")}</h4>\n          <p\n            style={{\n              margin: 0,\n              color: \"var(--wim-color-text-secondary)\",\n              fontSize: \"0.9rem\",\n            }}\n          >\n            {t(\"story.popover_set_dim\")}\n          </p>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}\n          >\n            <div>\n              <Label\n                label={t(\"story.popover_width\")}\n                htmlFor=\"width\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input id=\"width\" defaultValue=\"100%\" />\n            </div>\n            <div>\n              <Label\n                label={t(\"story.popover_height\")}\n                htmlFor=\"height\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input id=\"height\" defaultValue=\"25px\" />\n            </div>\n          </div>\n        </div>\n      </PopoverContent>\n    </Popover>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_open\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"10px\" }}>\n          <h4 style={{ margin: 0 }}>{t(\"story.popover_dimensions\")}</h4>\n          <p\n            style={{\n              margin: 0,\n              color: \"var(--wim-color-text-secondary)\",\n              fontSize: \"0.9rem\",\n            }}\n          >\n            {t(\"story.popover_set_dim\")}\n          </p>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}\n          >\n            <div>\n              <Label\n                label={t(\"story.popover_width\")}\n                htmlFor=\"width\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input id=\"width\" defaultValue=\"100%\" />\n            </div>\n            <div>\n              <Label\n                label={t(\"story.popover_height\")}\n                htmlFor=\"height\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input id=\"height\" defaultValue=\"25px\" />\n            </div>\n          </div>\n        </div>\n      </PopoverContent>\n    </Popover>\n  );\n};"
+          ]
+        },
+        "components-overlays-popover--variants": {
+          "id": "components-overlays-popover--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const headingId = React.useId();\n  return (\n    // 面は引き金の下に開くので、横に並べると面どうしが重なる（T407）。縦に積み、各引き金の下に面の高さを空ける\n    <div style={{ display: \"flex\", flexDirection: \"column\", alignItems: \"flex-start\" }}>\n      {([\"default\", \"glass\"] as const).map((variant) => (\n        <div key={variant} style={{ paddingBottom: \"calc(var(--wim-spacing-5xl) * 3)\" }}>\n          <Popover open variant={variant}>\n            <PopoverTrigger asChild>\n              <Button variant=\"outline\">{t(variant === \"glass\" ? \"story.overlay_variant_glass\" : \"common.default\")}</Button>\n            </PopoverTrigger>\n            <PopoverContent aria-labelledby={variant === \"glass\" ? `${headingId}${variant}` : undefined}>\n              <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xs)\" }}>\n                <h4 id={`${headingId}${variant}`} style={{ margin: 0 }}>{t(\"story.popover_dimensions\")}</h4>\n                <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>{t(\"story.popover_set_dim\")}</p>\n              </div>\n            </PopoverContent>\n          </Popover>\n        </div>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const headingId = React.useId();\n  return (\n    // 面は引き金の下に開くので、横に並べると面どうしが重なる（T407）。縦に積み、各引き金の下に面の高さを空ける\n    <div style={{ display: \"flex\", flexDirection: \"column\", alignItems: \"flex-start\" }}>\n      {([\"default\", \"glass\"] as const).map((variant) => (\n        <div key={variant} style={{ paddingBottom: \"calc(var(--wim-spacing-5xl) * 3)\" }}>\n          <Popover open variant={variant}>\n            <PopoverTrigger asChild>\n              <Button variant=\"outline\">{t(variant === \"glass\" ? \"story.overlay_variant_glass\" : \"common.default\")}</Button>\n            </PopoverTrigger>\n            <PopoverContent aria-labelledby={variant === \"glass\" ? `${headingId}${variant}` : undefined}>\n              <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xs)\" }}>\n                <h4 id={`${headingId}${variant}`} style={{ margin: 0 }}>{t(\"story.popover_dimensions\")}</h4>\n                <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>{t(\"story.popover_set_dim\")}</p>\n              </div>\n            </PopoverContent>\n          </Popover>\n        </div>\n      ))}\n    </div>\n  );\n};"
+          ],
+          "description": "開いた状態で既定と glass を並べる（T280: 面そのものがどのストーリーにも写っていなかった）。\n名前の 2 経路も a11y に載せる（T282）: 既定は名前を渡さずトリガーの文字が名前になり、glass は見出しを渡して渡した名前が勝つ。"
+        },
+        "components-overlays-popover--interactive": {
+          "id": "components-overlays-popover--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [width, setWidth] = useState(\"300px\");\n  const [height, setHeight] = useState(\"auto\");\n\n  return (\n    <Popover>\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_interactive\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent\n        className=\"custom-width-popover\"\n        style={{ width, height }}\n      >\n        <div\n          style={{ display: \"flex\", flexDirection: \"column\", gap: \"10px\" }}\n        >\n          <h4 style={{ margin: 0 }}>{t(\"story.popover_interactive_dim\")}</h4>\n          <p\n            style={{\n              margin: 0,\n              color: \"var(--wim-color-text-secondary)\",\n              fontSize: \"0.9rem\",\n            }}\n          >\n            {t(\"story.popover_change_val\")}\n          </p>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}\n          >\n            <div>\n              <Label\n                label={t(\"story.popover_width\")}\n                htmlFor=\"interactive-width\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input\n                id=\"interactive-width\"\n                value={width}\n                onChange={(e) => setWidth(e.target.value)}\n              />\n            </div>\n            <div>\n              <Label\n                label={t(\"story.popover_height\")}\n                htmlFor=\"interactive-height\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input\n                id=\"interactive-height\"\n                value={height}\n                onChange={(e) => setHeight(e.target.value)}\n              />\n            </div>\n          </div>\n        </div>\n      </PopoverContent>\n    </Popover>\n  );\n};",
+          "template": [
+            "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [width, setWidth] = useState(\"300px\");\n  const [height, setHeight] = useState(\"auto\");\n\n  return (\n    <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_interactive\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent\n        className=\"custom-width-popover\"\n        style={{ width, height }}\n      >\n        <div\n          style={{ display: \"flex\", flexDirection: \"column\", gap: \"10px\" }}\n        >\n          <h4 style={{ margin: 0 }}>{t(\"story.popover_interactive_dim\")}</h4>\n          <p\n            style={{\n              margin: 0,\n              color: \"var(--wim-color-text-secondary)\",\n              fontSize: \"0.9rem\",\n            }}\n          >\n            {t(\"story.popover_change_val\")}\n          </p>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}\n          >\n            <div>\n              <Label\n                label={t(\"story.popover_width\")}\n                htmlFor=\"interactive-width\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input\n                id=\"interactive-width\"\n                value={width}\n                onChange={(e) => setWidth(e.target.value)}\n              />\n            </div>\n            <div>\n              <Label\n                label={t(\"story.popover_height\")}\n                htmlFor=\"interactive-height\"\n                style={{ marginBottom: \"5px\" }}\n              />\n              <Input\n                id=\"interactive-height\"\n                value={height}\n                onChange={(e) => setHeight(e.target.value)}\n              />\n            </div>\n          </div>\n        </div>\n      </PopoverContent>\n    </Popover>\n  );\n};"
+          ]
+        },
+        "components-overlays-popover--alignment": {
+          "id": "components-overlays-popover--alignment",
+          "name": "Alignment",
+          "snippet": "const Alignment = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: \"40px\",\n        justifyContent: \"center\",\n        padding: \"40px 20px\",\n      }}\n    >\n      <Popover placement=\"bottom-start\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_left_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_left_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_center_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_center_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom-end\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_right_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_right_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n    </div>\n  );\n};",
+          "template": [
+            "const Alignment = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: \"40px\",\n        justifyContent: \"center\",\n        padding: \"40px 20px\",\n      }}\n    >\n      <Popover placement=\"bottom-start\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_left_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_left_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_center_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_center_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom-end\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_right_align\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_right_cont\")}</div>\n        </PopoverContent>\n      </Popover>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-popover--placement": {
+          "id": "components-overlays-popover--placement",
+          "name": "Placement",
+          "snippet": "const Placement = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"50px\",\n        padding: \"50px\",\n      }}\n    >\n      <Popover placement=\"top\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_top_place\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_appears_above\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_bottom_place\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_appears_below\")}</div>\n        </PopoverContent>\n      </Popover>\n    </div>\n  );\n};",
+          "template": [
+            "const Placement = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"50px\",\n        padding: \"50px\",\n      }}\n    >\n      <Popover placement=\"top\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_top_place\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_appears_above\")}</div>\n        </PopoverContent>\n      </Popover>\n      <Popover placement=\"bottom\">\n        <PopoverTrigger asChild>\n          <Button >{t(\"story.popover_bottom_place\")}</Button>\n        </PopoverTrigger>\n        <PopoverContent>\n          <div style={{ padding: \"10px\" }}>{t(\"story.popover_appears_below\")}</div>\n        </PopoverContent>\n      </Popover>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-popover--info-tip": {
+          "id": "components-overlays-popover--info-tip",
+          "name": "Info Tip",
+          "snippet": "const InfoTip = () => <InfoTipExample />;",
+          "template": [
+            "const InfoTip = () => <InfoTipExample />;"
+          ]
+        },
+        "components-overlays-popover--info-tip-open": {
+          "id": "components-overlays-popover--info-tip-open",
+          "name": "Info Tip Open",
+          "snippet": "const InfoTipOpen = function Render() {\n  const fontsLoaded = useFontsLoaded();\n  return <InfoTipExample key={String(fontsLoaded)} defaultOpen={fontsLoaded} />;\n};",
+          "template": [
+            "const InfoTipOpen = function Render() {\n  const fontsLoaded = useFontsLoaded();\n  return <InfoTipExample key={String(fontsLoaded)} defaultOpen={fontsLoaded} />;\n};"
+          ],
+          "description": "開いた姿（VRT と a11y に、開いた面を写すため）。docs ページには載せない（`defaultOpen` はページを開いた瞬間に開く）。"
+        },
+        "components-overlays-popover--long-content-open": {
+          "id": "components-overlays-popover--long-content-open",
+          "name": "Long Content Open",
+          "snippet": "const LongContentOpen = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fontsLoaded = useFontsLoaded();\n  return (\n    <Popover key={String(fontsLoaded)} defaultOpen={fontsLoaded} placement=\"bottom-start\">\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_open\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <Text size=\"sm\">{t(\"story.popover_long_body\")}</Text>\n      </PopoverContent>\n    </Popover>\n  );\n};",
+          "template": [
+            "const LongContentOpen = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fontsLoaded = useFontsLoaded();\n  return (\n    <Popover key={String(fontsLoaded)} defaultOpen={fontsLoaded} placement=\"bottom-start\">\n      <PopoverTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.popover_open\")}</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <Text size=\"sm\">{t(\"story.popover_long_body\")}</Text>\n      </PopoverContent>\n    </Popover>\n  );\n};"
+          ],
+          "description": "長い文を入れた開いた姿（T448）。面は `--wim-overlay-max-width-md`（448px）で折り返す。\n上限が無いと 1280px の画面で面が 1,264px まで伸び、1 行が 100 字を超える。docs ページには載せない。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

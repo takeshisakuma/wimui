@@ -1,0 +1,61 @@
+{
+  "components": {
+    "patterns-form-wholesale-account": {
+      "id": "patterns-form-wholesale-account",
+      "name": "Wholesaleaccount",
+      "path": "./stories/Patterns/Form/WholesaleApplication.stories.tsx",
+      "import": "import {\n  Alert,\n  Autosave,\n  Box,\n  Breadcrumb,\n  Button,\n  Card,\n  Cascader,\n  Checkbox,\n  CheckboxGroup,\n  Code,\n  Container,\n  CounterTextarea,\n  DatePicker,\n  DescriptionList,\n  DescriptionListDetails,\n  DescriptionListItem,\n  DescriptionListTerm,\n  Divider,\n  Dropzone,\n  Fieldset,\n  FileUpload,\n  Grid,\n  Group,\n  Icon,\n  IconButton,\n  Input,\n  InputMask,\n  Legend,\n  Link,\n  NumberInput,\n  OtpInput,\n  PageHeader,\n  PhoneInput,\n  RadioGroup,\n  Result,\n  SegmentedControl,\n  Stack,\n  Stepper,\n  Tag,\n  Text,\n  TimePicker,\n  Title,\n  TreeSelect,\n} from 'wimui';\nimport React from 'react';",
+      "stories": {
+        "patterns-form-wholesale-account--business": {
+          "id": "patterns-form-wholesale-account--business",
+          "name": "Wholesale account",
+          "snippet": "const Business = () => <WholesaleApplication />;",
+          "template": [
+            "const Business = () => <WholesaleApplication />;"
+          ]
+        },
+        "patterns-form-wholesale-account--business-invalid": {
+          "id": "patterns-form-wholesale-account--business-invalid",
+          "name": "Wholesale account / rejected on submit",
+          "snippet": "const BusinessInvalid = () => <WholesaleApplication invalid />;",
+          "template": [
+            "const BusinessInvalid = () => <WholesaleApplication invalid />;"
+          ]
+        },
+        "patterns-form-wholesale-account--delivery": {
+          "id": "patterns-form-wholesale-account--delivery",
+          "name": "Wholesale account / delivery terms",
+          "snippet": "const Delivery = () => <WholesaleApplication initialStep={1} />;",
+          "template": [
+            "const Delivery = () => <WholesaleApplication initialStep={1} />;"
+          ]
+        },
+        "patterns-form-wholesale-account--documents": {
+          "id": "patterns-form-wholesale-account--documents",
+          "name": "Wholesale account / documents",
+          "snippet": "const Documents = () => <WholesaleApplication initialStep={2} />;",
+          "template": [
+            "const Documents = () => <WholesaleApplication initialStep={2} />;"
+          ]
+        },
+        "patterns-form-wholesale-account--contact": {
+          "id": "patterns-form-wholesale-account--contact",
+          "name": "Wholesale account / code mismatch",
+          "snippet": "const Contact = () => <WholesaleApplication initialStep={3} codeMismatch />;",
+          "template": [
+            "const Contact = () => <WholesaleApplication initialStep={3} codeMismatch />;"
+          ]
+        },
+        "patterns-form-wholesale-account--accepted": {
+          "id": "patterns-form-wholesale-account--accepted",
+          "name": "Wholesale account / accepted",
+          "snippet": "const Accepted = () => <WholesaleApplication accepted />;",
+          "template": [
+            "const Accepted = () => <WholesaleApplication accepted />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,441 @@
+{
+  "components": {
+    "components-visualization-treediagram": {
+      "id": "components-visualization-treediagram",
+      "path": "./stories/data-display/TreeDiagram/TreeDiagram.stories.tsx",
+      "name": "TreeDiagram",
+      "description": "TreeDiagram — lays out a tree (an org chart, a site map, a taxonomy) from the data alone:\nno coordinates are passed. Parents sit centred over their children and sibling subtrees\nnever overlap. Subtrees can be collapsed.\n\nKeyboard follows the WAI-ARIA tree pattern, the same as `TreeView`: Up / Down move through\nthe visible nodes in reading order, Right expands or moves to the first child, Left\ncollapses or moves to the parent, Home / End jump to the first / last node, and Enter /\nSpace select when `onSelect` is given.\n\nOnly trees: every node has one parent. A family tree with two parents per person is a\ndifferent layout problem and is out of scope.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No (the diagram scrolls inside its own box when it is wider than it)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TreeDiagram",
+        "exportName": "TreeDiagram",
+        "filePath": "src/index.ts",
+        "props": {
+          "nodes": {
+            "name": "nodes",
+            "required": true,
+            "type": {
+              "name": "TreeDiagramNode[]",
+              "element": {
+                "name": "TreeDiagramNode"
+              }
+            },
+            "description": "The roots of the tree. Several roots are laid out side by side.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "`vertical` grows from top to bottom (an org chart). `horizontal` grows from left to\nright, which suits deep trees and narrow containers.",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "expandedValues": {
+            "name": "expandedValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Expanded nodes (controlled). A node that is not listed shows only itself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "defaultExpandedValues": {
+            "name": "defaultExpandedValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Expanded nodes on first render (uncontrolled). Defaults to every node that has children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(values: string[]) => void"
+            },
+            "description": "Called with the new list of expanded nodes when a node is expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "selectedValue": {
+            "name": "selectedValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Selected node (controlled). Pass `null` for none.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called when a node is chosen by click, Enter or Space. Nodes are only selectable when\nthis is given; without it the diagram is read-only.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "renderNode": {
+            "name": "renderNode",
+            "required": false,
+            "type": {
+              "name": "(node: TreeDiagramNode, state: TreeDiagramNodeState) => ReactNode"
+            },
+            "description": "Replaces the default card (label, description, avatar). The card frame stays.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "nodeWidth": {
+            "name": "nodeWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Card width in px. Every card has the same size so the layout is decided before\nanything is measured; long text is truncated and read in full by assistive technology.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "nodeHeight": {
+            "name": "nodeHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Card height in px.",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "TreeDiagramLabels"
+            },
+            "description": "Accessible names of the collapse / expand button, for when the built-in translations do not fit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeDiagramProps",
+              "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeDiagram/TreeDiagram.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "nodes": {
+          "name": "nodes",
+          "description": "The roots of the tree. Several roots are laid out side by side.",
+          "type": {
+            "required": true,
+            "raw": "TreeDiagramNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TreeDiagramNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TreeDiagramNode[]"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`vertical` grows from top to bottom (an org chart). `horizontal` grows from left to\nright, which suits deep trees and narrow containers.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "expandedValues": {
+          "name": "expandedValues",
+          "description": "Expanded nodes (controlled). A node that is not listed shows only itself.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultExpandedValues": {
+          "name": "defaultExpandedValues",
+          "description": "Expanded nodes on first render (uncontrolled). Defaults to every node that has children.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "Called with the new list of expanded nodes when a node is expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(values: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(values: string[]) => void"
+            }
+          }
+        },
+        "selectedValue": {
+          "name": "selectedValue",
+          "description": "Selected node (controlled). Pass `null` for none.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Called when a node is chosen by click, Enter or Space. Nodes are only selectable when\nthis is given; without it the diagram is read-only.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "renderNode": {
+          "name": "renderNode",
+          "description": "Replaces the default card (label, description, avatar). The card frame stays.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: TreeDiagramNode, state: TreeDiagramNodeState) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: TreeDiagramNode, state: TreeDiagramNodeState) => ReactNode"
+            }
+          }
+        },
+        "nodeWidth": {
+          "name": "nodeWidth",
+          "description": "Card width in px. Every card has the same size so the layout is decided before\nanything is measured; long text is truncated and read in full by assistive technology.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "nodeHeight": {
+          "name": "nodeHeight",
+          "description": "Card height in px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Accessible names of the collapse / expand button, for when the built-in translations do not fit.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TreeDiagramLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "TreeDiagramLabels"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "components": {
+    "components-visualization-sparkline": {
+      "id": "components-visualization-sparkline",
+      "name": "Sparkline",
+      "path": "./stories/charts/Sparkline/Sparkline.stories.tsx",
+      "import": "import { Sparkline } from 'wimui';",
+      "stories": {
+        "components-visualization-sparkline--default": {
+          "id": "components-visualization-sparkline--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Sparkline\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}\n    type=\"line\"\n    width={120}\n    height={32}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "type",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-visualization-sparkline--types": {
+          "id": "components-visualization-sparkline--types",
+          "name": "Types",
+          "snippet": "const Types = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n  <Sparkline\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}\n    width={120}\n    height={32}\n    type=\"line\"\n  />\n  <Sparkline\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}\n    width={120}\n    height={32}\n    type=\"area\"\n  />\n  <Sparkline\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}\n    width={120}\n    height={32}\n    type=\"bar\"\n  />\n</div>;",
+          "template": [
+            "const Types = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "data",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    type=\"line\"\n  />\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "data",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    type=\"area\"\n  />\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "data",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    type=\"bar\"\n  />\n</div>;"
+          ]
+        },
+        "components-visualization-sparkline--with-last-dot": {
+          "id": "components-visualization-sparkline--with-last-dot",
+          "name": "With Last Dot",
+          "snippet": "const WithLastDot = () => (\n  <Sparkline\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}\n    type=\"area\"\n    width={160}\n    height={40}\n    showLastDot\n  />\n);",
+          "template": [
+            "const WithLastDot = () => (\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[4, 6, 5, 8, 7, 10, 9, 12, 11, 14]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"area\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={160}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLastDot",
+              "text": "\n    showLastDot",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "type",
+                "width",
+                "height",
+                "showLastDot"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-visualization-sparkline--trends": {
+          "id": "components-visualization-sparkline--trends",
+          "name": "Trends",
+          "snippet": "const Trends = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n  <Sparkline\n    type=\"line\"\n    width={120}\n    height={32}\n    data={TREND}\n    color=\"var(--wim-color-success)\"\n    showLastDot\n  />\n  <Sparkline\n    type=\"line\"\n    width={120}\n    height={32}\n    data={DECLINE}\n    color=\"var(--wim-color-danger)\"\n    showLastDot\n  />\n  <Sparkline\n    type=\"line\"\n    width={120}\n    height={32}\n    data={VOLATILE}\n    color=\"var(--wim-color-info)\"\n  />\n</div>;",
+          "template": [
+            "const Trends = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "color",
+                "showLastDot",
+                "type",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    data={TREND}\n    color=\"var(--wim-color-success)\"\n    showLastDot\n  />\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "color",
+                "showLastDot",
+                "type",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    data={DECLINE}\n    color=\"var(--wim-color-danger)\"\n    showLastDot\n  />\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={120}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={32}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "color",
+                "type",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    data={VOLATILE}\n    color=\"var(--wim-color-info)\"\n  />\n</div>;"
+          ]
+        },
+        "components-visualization-sparkline--inline": {
+          "id": "components-visualization-sparkline--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"8px\", fontSize: \"14px\" }}>\n  1,248\n  <Sparkline\n    type=\"line\"\n    data={TREND}\n    width={80}\n    height={20}\n    color=\"var(--wim-color-success)\"\n  />\n  +12%\n</span>;",
+          "template": [
+            "const Inline = () => <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"8px\", fontSize: \"14px\" }}>\n  1,248\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "width",
+                "height",
+                "color",
+                "type"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    data={TREND}\n    width={80}\n    height={20}\n    color=\"var(--wim-color-success)\"\n  />\n  +12%\n</span>;"
+          ]
+        },
+        "components-visualization-sparkline--fill-container": {
+          "id": "components-visualization-sparkline--fill-container",
+          "name": "Fill Container",
+          "snippet": "const FillContainer = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n  <div\n    style={{\n      width: \"20rem\",\n      padding: \"var(--wim-spacing-md)\",\n      border: \"var(--wim-border-width-thin) solid var(--wim-color-border)\",\n      borderRadius: \"var(--wim-radius-md)\",\n    }}\n  >\n    <Sparkline\n      width={undefined}\n      height={32}\n      data={TREND}\n      type=\"area\"\n      color=\"var(--wim-color-success)\"\n      showLastDot\n    />\n  </div>\n  <Sparkline width={undefined} height={32} data={VOLATILE} type=\"line\" />\n</div>;",
+          "template": [
+            "const FillContainer = () => <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n  <div\n    style={{\n      width: \"20rem\",\n      padding: \"var(--wim-spacing-md)\",\n      border: \"var(--wim-border-width-thin) solid var(--wim-color-border)\",\n      borderRadius: \"var(--wim-radius-md)\",\n    }}\n  >\n    <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n      width={undefined}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n      height={32}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "type",
+                "color",
+                "showLastDot",
+                "width",
+                "height"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      data={TREND}\n      type=\"area\"\n      color=\"var(--wim-color-success)\"\n      showLastDot\n    />\n  </div>\n  <Sparkline",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={32}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "type",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " data={VOLATILE} type=\"line\" />\n</div>;"
+          ],
+          "description": "既定の幅（T287）。`width` を渡さないと `width=\"100%\"` になり、`ResponsiveContainer` が置き場の幅を測って合わせる\n（数値を渡したときとは別の経路）。この経路はほかのストーリーに写っていなかった ── 以前は撮影のときだけ 100px に\n固定されて実物と食い違っていたことがあり、壊れても赤が出ない形だった。幅の決まった置き場 2 つに置いて、潰れず\n置き場いっぱいに描かれることを絵で見せる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

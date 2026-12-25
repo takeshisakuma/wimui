@@ -1,0 +1,10 @@
+"use client";
+import{a as e,n as t,r as n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ln as r,On as i,Pr as a,Rn as o,Vn as s,zn as c}from"./iframe-CvmJBRe3.js";import{n as l,t as u}from"./Stack-CClPRfWx.js";import{n as d,t as f}from"./Text-BEOToWRc.js";import{n as p,r as m,t as h}from"./List-DrXzLgsf.js";import{n as g,t as _}from"./PullToRefresh-Vgns7dfA.js";var v=n({CustomThreshold:()=>w,Default:()=>C,__namedExportsOrder:()=>T,default:()=>x}),y,b,x,S,C,w,T;function E(){return(E=t((()=>{y=e(a(),1),c(),o(),g(),m(),l(),d(),b=i(),x={title:`Components/Utilities/PullToRefresh`,component:_},S=e=>{let{t}=s(r),[n,i]=y.useState([{id:1,text:t(`story.pull_item_slip`),meta:t(`story.pull_meta_slip`)},{id:2,text:t(`story.pull_item_locker`),meta:t(`story.pull_meta_locker`)},{id:3,text:t(`story.pull_item_pickup`),meta:t(`story.pull_meta_pickup`)}]),a=async()=>{await new Promise(e=>setTimeout(e,800)),i(e=>[{id:Date.now(),text:t(`story.pull_refreshed`),meta:t(`story.pull_meta_now`,{time:new Date().toLocaleTimeString()})},...e].slice(0,10))};return b.jsx(`div`,{style:{height:`400px`,border:`1px solid var(--wim-color-border)`,overflow:`auto`},children:b.jsx(_,{...e,onRefresh:a,children:b.jsx(`div`,{style:{padding:`16px`,background:`var(--wim-color-surface)`,minHeight:`100%`},children:b.jsx(h,{children:n.map(e=>b.jsx(p,{children:b.jsxs(u,{gap:`xs`,children:[b.jsx(f,{weight:`bold`,children:e.text}),b.jsx(f,{size:`sm`,color:`text-tertiary`,children:e.meta})]})},e.id))})})})})},C={render:e=>b.jsx(S,{...e})},w={args:{threshold:100,maxDistance:200},render:e=>b.jsx(S,{...e})},T=[`Default`,`CustomThreshold`],C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  render: (args) => <PullToRefreshWrapper {...args} />,
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  args: {
+    threshold: 100,
+    maxDistance: 200,
+  },
+  render: (args) => <PullToRefreshWrapper {...args} />,
+}`,...w.parameters?.docs?.source}}}})))()}export{v as n,E as r,C as t};

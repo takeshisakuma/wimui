@@ -1,0 +1,810 @@
+{
+  "components": {
+    "components-typography-icons-span": {
+      "id": "components-typography-icons-span",
+      "path": "./stories/typography/Span/Span.stories.tsx",
+      "name": "Span",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Span",
+        "exportName": "Span",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the span will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Font size of the text.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "WimColor | undefined"
+            },
+            "description": "Text color. Accepts a design token color name or any CSS color value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "weight": {
+            "name": "weight",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bold\" | \"medium\" | \"normal\" | \"semibold\"",
+              "value": [
+                {
+                  "value": "\"bold\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"semibold\""
+                }
+              ]
+            },
+            "description": "Font weight.",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "fontStyle": {
+            "name": "fontStyle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"normal\" | \"italic\"",
+              "value": [
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"italic\""
+                }
+              ]
+            },
+            "description": "Font style.",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "decoration": {
+            "name": "decoration",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"line-through\" | \"underline\" | \"highlight\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"line-through\""
+                },
+                {
+                  "value": "\"underline\""
+                },
+                {
+                  "value": "\"highlight\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Visual decoration applied to the text.",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the span. Alternative to children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "iconName": {
+            "name": "iconName",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Name of the icon displayed alongside the text.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          },
+          "iconPosition": {
+            "name": "iconPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Position of the icon relative to the text.",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "SpanProps",
+              "fileName": "src/components/typography/Span/Span.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpanProps",
+                "fileName": "src/components/typography/Span/Span.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the span will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Font size of the text.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              "xl",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Text color. Accepts a design token color name or any CSS color value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | undefined"
+            }
+          }
+        },
+        "weight": {
+          "name": "weight",
+          "description": "Font weight.",
+          "type": {
+            "required": false,
+            "raw": "\"bold\" | \"medium\" | \"normal\" | \"semibold\"",
+            "name": "enum",
+            "value": [
+              "bold",
+              "medium",
+              "normal",
+              "semibold"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bold\" | \"medium\" | \"normal\" | \"semibold\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "fontStyle": {
+          "name": "fontStyle",
+          "description": "Font style.",
+          "type": {
+            "required": false,
+            "raw": "\"normal\" | \"italic\"",
+            "name": "enum",
+            "value": [
+              "normal",
+              "italic"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"normal\" | \"italic\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "decoration": {
+          "name": "decoration",
+          "description": "Visual decoration applied to the text.",
+          "type": {
+            "required": false,
+            "raw": "\"line-through\" | \"underline\" | \"highlight\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "line-through",
+              "underline",
+              "highlight",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"line-through\" | \"underline\" | \"highlight\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Content of the span. Alternative to children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconName": {
+          "name": "iconName",
+          "description": "Name of the icon displayed alongside the text.",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            }
+          }
+        },
+        "iconPosition": {
+          "name": "iconPosition",
+          "description": "Position of the icon relative to the text.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

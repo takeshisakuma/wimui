@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-internal-overlaybase": {
+      "id": "components-internal-overlaybase",
+      "name": "OverlayBase",
+      "path": "./stories/internal/OverlayBase/OverlayBase.stories.tsx",
+      "import": "import { Button, OverlayBase } from 'wimui';",
+      "stories": {
+        "components-internal-overlaybase--default": {
+          "id": "components-internal-overlaybase--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>{t(\"story.overlaybase_open\")}</Button>\n      <OverlayBase\n        open={open}\n        onOpenChange={setOpen}\n        overlayClassName={demoStyles.overlay}\n        contentClassName={demoStyles.content}\n      >\n        <h3 style={{ margin: \"0 0 var(--wim-spacing-sm) 0\" }}>\n          {t(\"story.overlaybase_title\")}\n        </h3>\n        <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.overlaybase_desc\")}\n        </p>\n        <div className={demoStyles.actions}>\n          <Button variant=\"outline\" onClick={() => setOpen(false)}>\n            {t(\"story.iconbutton_close\")}\n          </Button>\n        </div>\n      </OverlayBase>\n    </>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>{t(\"story.overlaybase_open\")}</Button>\n      <OverlayBase\n        open={open}\n        onOpenChange={setOpen}\n        overlayClassName={demoStyles.overlay}\n        contentClassName={demoStyles.content}\n      >\n        <h3 style={{ margin: \"0 0 var(--wim-spacing-sm) 0\" }}>\n          {t(\"story.overlaybase_title\")}\n        </h3>\n        <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.overlaybase_desc\")}\n        </p>\n        <div className={demoStyles.actions}>\n          <Button variant=\"outline\" onClick={() => setOpen(false)}>\n            {t(\"story.iconbutton_close\")}\n          </Button>\n        </div>\n      </OverlayBase>\n    </>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

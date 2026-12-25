@@ -1,0 +1,550 @@
+{
+  "components": {
+    "components-basic-inputs-input": {
+      "id": "components-basic-inputs-input",
+      "name": "Input",
+      "path": "./stories/form/Input/Input.stories.tsx",
+      "import": "import { Input, Label } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-input--default": {
+          "id": "components-basic-inputs-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_name\")}>\n      <Input\n        width=\"md\"\n        fullWidth={false}\n        disabled={false}\n        placeholder={t(\"story.input_placeholder_name\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_name\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_name\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--select-like": {
+          "id": "components-basic-inputs-input--select-like",
+          "name": "Select Like",
+          "snippet": "const SelectLike = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const handleClick = () => alert(\"Dropdown or Modal would open here!\");\n  return (\n    <Label label={t(\"story.input_label_dept\")}>\n      <Input\n        width=\"md\" fullWidth={false} disabled={false} rightIcon=\"ChevronDownIcon\"\n        placeholder={t(\"story.input_placeholder_dept\")}\n        onClick={handleClick}\n        onRightIconClick={(e: React.MouseEvent) => {\n          e.stopPropagation(); // Prevent duplicate alert\n          handleClick();\n        }}\n        readOnly={true}\n        style={{ cursor: \"pointer\" }}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const SelectLike = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const handleClick = () => alert(\"Dropdown or Modal would open here!\");\n  return (\n    <Label label={t(\"story.input_label_dept\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rightIcon",
+              "text": " rightIcon=\"ChevronDownIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "onClick",
+                "onRightIconClick",
+                "readOnly",
+                "style",
+                "width",
+                "fullWidth",
+                "disabled",
+                "rightIcon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_dept\")}\n        onClick={handleClick}\n        onRightIconClick={(e: React.MouseEvent) => {\n          e.stopPropagation(); // Prevent duplicate alert\n          handleClick();\n        }}\n        readOnly={true}\n        style={{ cursor: \"pointer\" }}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--clearable": {
+          "id": "components-basic-inputs-input--clearable",
+          "name": "Clearable",
+          "snippet": "const Clearable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 消すボタンを持つ入力欄を Label で囲むと、ボタンの名前まで入力欄の名前に入る（「Keyword Clear」）。\n  // 見出しの文字だけを aria-labelledby で指す（T442）\n  const labelId = React.useId();\n  return (\n    <Label label={<span id={labelId}>{t(\"story.input_label_keyword\")}</span>}>\n      <Input\n        width=\"md\" fullWidth={false} disabled={false}\n        aria-labelledby={labelId}\n        allowClear\n        placeholder={t(\"story.input_placeholder_keyword\")}\n        defaultValue={t(\"story.input_value_keyword\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Clearable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 消すボタンを持つ入力欄を Label で囲むと、ボタンの名前まで入力欄の名前に入る（「Keyword Clear」）。\n  // 見出しの文字だけを aria-labelledby で指す（T442）\n  const labelId = React.useId();\n  return (\n    <Label label={<span id={labelId}>{t(\"story.input_label_keyword\")}</span>}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-labelledby",
+                "allowClear",
+                "placeholder",
+                "defaultValue",
+                "width",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        aria-labelledby={labelId}\n        allowClear\n        placeholder={t(\"story.input_placeholder_keyword\")}\n        defaultValue={t(\"story.input_value_keyword\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--outline": {
+          "id": "components-basic-inputs-input--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_company\")}>\n      <Input\n        width=\"md\"\n        fullWidth={false}\n        disabled={false}\n        variant=\"outline\"\n        placeholder={t(\"story.input_placeholder_company\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_company\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"outline\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled",
+                "variant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_company\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--ghost": {
+          "id": "components-basic-inputs-input--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_remarks\")}>\n      <Input\n        width=\"md\"\n        fullWidth={false}\n        disabled={false}\n        variant=\"ghost\"\n        placeholder={t(\"story.input_placeholder_remarks\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_remarks\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"ghost\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled",
+                "variant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_remarks\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--danger": {
+          "id": "components-basic-inputs-input--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // エラー文は `error` で渡す。入力欄の `aria-describedby` がエラー文を指し、`aria-invalid` が付く。\n    // Label ＋ Input ＋ 別に置いた FieldError、という組み方だと、見た目は同じでも入力欄から辿れない（T316）。\n    <Input\n      width=\"md\" fullWidth={false} disabled={false}\n      label={t(\"story.input_label_email\")}\n      required\n      error={t(\"story.input_error_email\")}\n      placeholder={t(\"story.input_placeholder_email\")}\n      defaultValue=\"invalid-email@\"\n    />\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // エラー文は `error` で渡す。入力欄の `aria-describedby` がエラー文を指し、`aria-invalid` が付く。\n    // Label ＋ Input ＋ 別に置いた FieldError、という組み方だと、見た目は同じでも入力欄から辿れない（T316）。\n    <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n      width=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required",
+                "error",
+                "placeholder",
+                "defaultValue",
+                "width",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.input_label_email\")}\n      required\n      error={t(\"story.input_error_email\")}\n      placeholder={t(\"story.input_placeholder_email\")}\n      defaultValue=\"invalid-email@\"\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--disabled": {
+          "id": "components-basic-inputs-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_userid\")}>\n      <Input\n        width=\"md\"\n        fullWidth={false}\n        disabled\n        placeholder={t(\"story.input_placeholder_userid\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_userid\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_userid\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--full-width": {
+          "id": "components-basic-inputs-input--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_contact\")} style={{ width: \"100%\" }}>\n      <Input\n        width=\"md\"\n        fullWidth\n        disabled={false}\n        placeholder={t(\"story.input_placeholder_contact\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_contact\")} style={{ width: \"100%\" }}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_contact\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--search-indicator": {
+          "id": "components-basic-inputs-input--search-indicator",
+          "name": "Search Indicator",
+          "snippet": "const SearchIndicator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_search\")}>\n      <Input\n        width=\"md\"\n        fullWidth={false}\n        disabled={false}\n        leftIcon=\"SearchIcon\"\n        placeholder={t(\"story.input_placeholder_search\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const SearchIndicator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.input_label_search\")}>\n      <Input",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n        fullWidth={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "leftIcon",
+              "text": "\n        leftIcon=\"SearchIcon\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width",
+                "fullWidth",
+                "disabled",
+                "leftIcon"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.input_placeholder_search\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-input--custom-width": {
+          "id": "components-basic-inputs-input--custom-width",
+          "name": "Custom Width",
+          "snippet": "const CustomWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\", width: \"100%\", maxWidth: \"800px\" }}>\n      <Label label={t(\"story.input_width_xs\")}>\n        <Input\n          fullWidth={false}\n          disabled={false}\n          width=\"xs\"\n          placeholder=\"000\"\n        />\n      </Label>\n      <Label label={t(\"story.input_width_sm\")}>\n        <Input\n          fullWidth={false}\n          disabled={false}\n          width=\"sm\"\n          placeholder=\"000-0000\"\n        />\n      </Label>\n      <Label label={t(\"story.input_width_md\")}>\n        <Input\n          fullWidth={false}\n          disabled={false}\n          width=\"md\"\n          placeholder={t(\"story.input_placeholder_name\")}\n        />\n      </Label>\n      <Label label={t(\"story.input_width_lg\")}>\n        <Input\n          fullWidth={false}\n          disabled={false}\n          width=\"lg\"\n          placeholder={t(\"story.input_placeholder_company\")}\n        />\n      </Label>\n      <Label label={t(\"story.input_width_custom\")}>\n        <Input\n          fullWidth={false}\n          disabled={false}\n          width=\"8ch\"\n          placeholder=\"12345678\"\n        />\n      </Label>\n    </div>\n  );\n};",
+          "template": [
+            "const CustomWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\", width: \"100%\", maxWidth: \"800px\" }}>\n      <Label label={t(\"story.input_width_xs\")}>\n        <Input",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n          fullWidth={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "placeholder",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          width=\"xs\"\n          placeholder=\"000\"\n        />\n      </Label>\n      <Label label={t(\"story.input_width_sm\")}>\n        <Input",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n          fullWidth={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "placeholder",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          width=\"sm\"\n          placeholder=\"000-0000\"\n        />\n      </Label>\n      <Label label={t(\"story.input_width_md\")}>\n        <Input",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n          fullWidth={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "placeholder",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          width=\"md\"\n          placeholder={t(\"story.input_placeholder_name\")}\n        />\n      </Label>\n      <Label label={t(\"story.input_width_lg\")}>\n        <Input",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n          fullWidth={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "placeholder",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          width=\"lg\"\n          placeholder={t(\"story.input_placeholder_company\")}\n        />\n      </Label>\n      <Label label={t(\"story.input_width_custom\")}>\n        <Input",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n          fullWidth={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "placeholder",
+                "fullWidth",
+                "disabled"
+              ],
+              "separator": "\n          ",
+              "text": "",
+              "space": "\n          "
+            },
+            "\n          width=\"8ch\"\n          placeholder=\"12345678\"\n        />\n      </Label>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

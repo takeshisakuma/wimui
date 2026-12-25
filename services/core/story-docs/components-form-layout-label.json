@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-form-layout-label": {
+      "id": "components-form-layout-label",
+      "name": "Label",
+      "path": "./stories/typography/Label/Label.stories.tsx",
+      "import": "import { Input, Label, MultiSelect, Select, Stack, TagInput } from 'wimui';",
+      "stories": {
+        "components-form-layout-label--default": {
+          "id": "components-form-layout-label--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Label label=\"Username\">\n    <Input placeholder=\"johndoe\" />\n  </Label>\n);",
+          "template": [
+            "const Default = () => (\n  <Label",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Username\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Input placeholder=\"johndoe\" />",
+              "space": "\n    "
+            },
+            "\n  </Label>\n);"
+          ]
+        },
+        "components-form-layout-label--required": {
+          "id": "components-form-layout-label--required",
+          "name": "Required",
+          "snippet": "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label required label={t(\"story.label_email_address\")}><Input type=\"email\" placeholder=\"email@example.com\" /></Label>;\n};",
+          "template": [
+            "const Required = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.label_email_address\")}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<Input type=\"email\" placeholder=\"email@example.com\" />"
+            },
+            "</Label>;\n};"
+          ]
+        },
+        "components-form-layout-label--optional": {
+          "id": "components-form-layout-label--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label showOptional label={t(\"story.label_phone_number\")}><Input type=\"tel\" placeholder=\"000-0000-0000\" /></Label>;\n};",
+          "template": [
+            "const Optional = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Label",
+            {
+              "kind": "attr",
+              "arg": "showOptional",
+              "text": " showOptional",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "showOptional",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.label_phone_number\")}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<Input type=\"tel\" placeholder=\"000-0000-0000\" />"
+            },
+            "</Label>;\n};"
+          ]
+        },
+        "components-form-layout-label--around-composite-fields": {
+          "id": "components-form-layout-label--around-composite-fields",
+          "name": "Around Composite Fields",
+          "snippet": "const AroundCompositeFields = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      <Label label={t(\"story.label_notify_about\")}>\n        <Select\n          allowClear\n          defaultValue=\"opt1\"\n          options={[\n            { label: t(\"story.select_opt1\"), value: \"opt1\" },\n            { label: t(\"story.select_opt2\"), value: \"opt2\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.multiselect_favorites\")}>\n        <MultiSelect\n          defaultValue={[\"apple\", \"orange\"]}\n          options={[\n            { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n            { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.label_topics\")}>\n        {/* タグの値は見本のデータ */}\n        <TagInput defaultValue={[\"React\", \"SCSS\"]} />\n      </Label>\n    </Stack>\n  );\n};",
+          "template": [
+            "const AroundCompositeFields = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      <Label label={t(\"story.label_notify_about\")}>\n        <Select\n          allowClear\n          defaultValue=\"opt1\"\n          options={[\n            { label: t(\"story.select_opt1\"), value: \"opt1\" },\n            { label: t(\"story.select_opt2\"), value: \"opt2\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.multiselect_favorites\")}>\n        <MultiSelect\n          defaultValue={[\"apple\", \"orange\"]}\n          options={[\n            { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n            { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.label_topics\")}>\n        {/* タグの値は見本のデータ */}\n        <TagInput defaultValue={[\"React\", \"SCSS\"]} />\n      </Label>\n    </Stack>\n  );\n};"
+          ],
+          "description": "中にボタンを持つ欄。ラベルの文字を押したとき、ブラウザは中の最初のボタンを対象に選ぶので、\n消去や項目の削除が押されていた（T459）。E2E（vrt/label-click.e2e.spec.ts）がこの画面で確かめる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

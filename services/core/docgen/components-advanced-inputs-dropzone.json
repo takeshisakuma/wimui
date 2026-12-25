@@ -1,0 +1,957 @@
+{
+  "components": {
+    "components-advanced-inputs-dropzone": {
+      "id": "components-advanced-inputs-dropzone",
+      "path": "./stories/form/Dropzone/Dropzone.stories.tsx",
+      "name": "Dropzone",
+      "description": "Component for uploading files by drag and drop or by clicking.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dropzone",
+        "exportName": "Dropzone",
+        "filePath": "src/index.ts",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description text shown in the drag-and-drop area.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accepted file types (e.g. \".jpg,.png\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether multiple files can be selected.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Names of the files the area should list — typically ones that already\nexist on the server, from an earlier session or an earlier step.\n\nControlled: while this is set, it is what the area lists, and dropping or\npicking a file only fires `onChange`. Pass the new names back to show\nthem. Leave it undefined to let the area track its own selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(files: FileList | null) => void"
+            },
+            "description": "Callback when files are selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "iconName": {
+            "name": "iconName",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Icon name shown in the drop area.",
+            "defaultValue": {
+              "value": "\"UploadIcon\""
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the drop area",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the drop area when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the drop area when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the drop area. Announced together with the error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Dropzone/Dropzone.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Field label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description text shown in the drag-and-drop area.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Accepted file types (e.g. \".jpg,.png\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Whether multiple files can be selected.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Names of the files the area should list — typically ones that already\nexist on the server, from an earlier session or an earlier step.\n\nControlled: while this is set, it is what the area lists, and dropping or\npicking a file only fires `onChange`. Pass the new names back to show\nthem. Leave it undefined to let the area track its own selection.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when files are selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: FileList | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: FileList | null) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "iconName": {
+          "name": "iconName",
+          "description": "Icon name shown in the drop area.",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            },
+            "defaultValue": {
+              "summary": "\"UploadIcon\""
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the drop area",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the drop area when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the drop area when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the drop area. Announced together with the error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

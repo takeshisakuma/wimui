@@ -1,0 +1,18 @@
+{
+  "components": {
+    "getting-started-registry--docs": {
+      "id": "getting-started-registry--docs",
+      "name": "getting-started-registry--docs",
+      "docs": {
+        "getting-started-registry--docs": {
+          "id": "getting-started-registry--docs",
+          "name": "Docs",
+          "path": "./docs/componentList.mdx",
+          "title": "Getting Started/Registry",
+          "content": "import { Command } from \"../stories/Command\";\nimport { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\nimport { ComponentDashboard } from \"../stories/ComponentDashboard\";\nimport componentData from \"../src/data/components.json\";\n\n<Meta title=\"Getting Started/Registry\" />\n\n<ComponentDashboard data={componentData} />\n\n---\n\n## <T k=\"doc.std_summary_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th style={{ width: '30%' }}><T k=\"doc.std_summary_item\" /></th>\n      <th><T k=\"doc.std_summary_desc\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.global_standards_title\" /></strong></td>\n      <td><T k=\"doc.global_standards_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.test_title\" /></strong></td>\n      <td><Command>npm run i18n:check</Command></td>\n    </tr>\n  </tbody>\n</table>\n\n",
+          "summary": "--- ## npm run i18n:check"
+        }
+      }
+    }
+  }
+}

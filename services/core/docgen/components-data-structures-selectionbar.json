@@ -1,0 +1,229 @@
+{
+  "components": {
+    "components-data-structures-selectionbar": {
+      "id": "components-data-structures-selectionbar",
+      "path": "./stories/data-display/SelectionBar/SelectionBar.stories.tsx",
+      "name": "SelectionBar",
+      "description": "SelectionBar shows the number of selected rows, the actions for them and a way to clear the\nselection. Place it above the Table / DataGrid / List it acts on, and keep it mounted.\n\n- The count is announced from a status region that is always present, both when it changes\n  and when the selection is cleared.\n- When the bar closes after focus was in it, focus moves to `returnFocusRef` or to the first\n  focusable element after the bar, instead of falling to the top of the page.\n\nComposition Contract:\n- Managed by: App consumption (the selection state stays with the caller)\n- Scroll lock: No\n- Does not own action semantics — compose Button / IconButton / Popconfirm as children",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SelectionBar",
+        "exportName": "SelectionBar",
+        "filePath": "src/components/data-display/SelectionBar/SelectionBar.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of selected items. The bar shows while it is above 0. Keep the component mounted\nwhile the count is 0 as well: it holds the status region that announces the count, and a\nregion that appears together with its text is not read by screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called by the built-in \"Clear selection\" button. Leave it out to render no clear button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions for the selected items (`Button size=\"sm\"`, `IconButton`, `Popconfirm` ...). They\nare placed in a `Toolbar`, so the arrow keys move between them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          },
+          "countLabel": {
+            "name": "countLabel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => ReactNode"
+            },
+            "description": "Text that states the count. Defaults to the built-in \"{count} selected\" (en / ja / pt).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label of the clear button. Defaults to the built-in \"Clear selection\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          },
+          "returnFocusRef": {
+            "name": "returnFocusRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "Where focus goes when the bar closes after focus was in it — after the clear button, or\nafter a confirmation opened from the bar (`Popconfirm`) whose trigger is gone. Without it,\nfocus moves to the first focusable element after the bar (with `DataGrid`, the grid).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectionBarProps",
+              "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/SelectionBar/SelectionBar.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "Number of selected items. The bar shows while it is above 0. Keep the component mounted\nwhile the count is 0 as well: it holds the status region that announces the count, and a\nregion that appears together with its text is not read by screen readers.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Called by the built-in \"Clear selection\" button. Leave it out to render no clear button.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Actions for the selected items (`Button size=\"sm\"`, `IconButton`, `Popconfirm` ...). They\nare placed in a `Toolbar`, so the arrow keys move between them.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "countLabel": {
+          "name": "countLabel",
+          "description": "Text that states the count. Defaults to the built-in \"{count} selected\" (en / ja / pt).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => ReactNode"
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "Label of the clear button. Defaults to the built-in \"Clear selection\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "returnFocusRef": {
+          "name": "returnFocusRef",
+          "description": "Where focus goes when the bar closes after focus was in it — after the clear button, or\nafter a confirmation opened from the bar (`Popconfirm`) whose trigger is gone. Without it,\nfocus moves to the first focusable element after the bar (with `DataGrid`, the grid).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

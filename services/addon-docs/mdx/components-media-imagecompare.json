@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-media-imagecompare": {
+      "id": "components-media-imagecompare",
+      "name": "components-media-imagecompare",
+      "docs": {
+        "components-media-imagecompare--docs": {
+          "id": "components-media-imagecompare--docs",
+          "name": "Docs",
+          "path": "./stories/media/ImageCompare/ImageCompare.mdx",
+          "title": "Components/Media/ImageCompare",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as ImageCompareStories from \"./ImageCompare.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ImageCompareStories} />\n\n<Title />\n\n<p><T k=\"imagecompare_doc.subtitle\" /></p>\n\n<Canvas of={ImageCompareStories.WithLabels} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<p><T k=\"imagecompare_doc.design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<p><T k=\"imagecompare_doc.choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>ImageCompare</td>\n      <td><T k=\"imagecompare_doc.choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td>ImageCropper</td>\n      <td><T k=\"imagecompare_doc.choice_cropper_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ImageCompare\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"imagecompare_doc.a11y_spec_1\" /></li>\n  <li><T k=\"imagecompare_doc.a11y_spec_2\" /></li>\n  <li><T k=\"imagecompare_doc.a11y_spec_3\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"imagecompare_doc.scenario_1\" /></li>\n  <li><T k=\"imagecompare_doc.scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"imagecompare_doc.best_practice_1\" /></li>\n  <li><T k=\"imagecompare_doc.best_practice_2\" /></li>\n  <li><T k=\"imagecompare_doc.best_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n<Canvas of={ImageCompareStories.Vertical} />\n<Canvas of={ImageCompareStories.Controlled} />\n\n<Docgen componentName=\"ImageCompare\" section=\"props\" />\n\n<Docgen componentName=\"ImageCompare\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"doc.key\" /></th><th><T k=\"doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td>← / → · ↑ / ↓</td><td><T k=\"imagecompare_doc.keyboard_arrows\" /></td></tr>\n    <tr><td>Home / End</td><td><T k=\"imagecompare_doc.keyboard_ends\" /></td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ImageCompare\" section=\"i18n\" />\n\n<Docgen componentName=\"ImageCompare\" section=\"test\" />\n",
+          "summary": "## ## ImageCompare ImageCropper ## ## ## ## ## ← / → · ↑ / ↓ Home / End"
+        }
+      }
+    }
+  }
+}

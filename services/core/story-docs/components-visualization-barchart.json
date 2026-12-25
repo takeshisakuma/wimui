@@ -1,0 +1,100 @@
+{
+  "components": {
+    "components-visualization-barchart": {
+      "id": "components-visualization-barchart",
+      "name": "BarChart",
+      "path": "./stories/charts/BarChart/BarChart.stories.tsx",
+      "import": "import { BarChart } from 'wimui';",
+      "stories": {
+        "components-visualization-barchart--default": {
+          "id": "components-visualization-barchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BarChart\n    data={[\n      { name: \"Jan\", sales: 4000, profit: 2400 },\n      { name: \"Feb\", sales: 3000, profit: 1398 },\n      { name: \"Mar\", sales: 2000, profit: 9800 },\n      { name: \"Apr\", sales: 2780, profit: 3908 },\n      { name: \"May\", sales: 1890, profit: 4800 },\n      { name: \"Jun\", sales: 2390, profit: 3800 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"sales\", \"profit\"]}\n    title={t(\"story.chart_monthly_sales\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Jan\", sales: 4000, profit: 2400 },\n      { name: \"Feb\", sales: 3000, profit: 1398 },\n      { name: \"Mar\", sales: 2000, profit: 9800 },\n      { name: \"Apr\", sales: 2780, profit: 3908 },\n      { name: \"May\", sales: 1890, profit: 4800 },\n      { name: \"Jun\", sales: 2390, profit: 3800 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"sales\", \"profit\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_monthly_sales\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-barchart--stacked": {
+          "id": "components-visualization-barchart--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BarChart\n    data={[\n      { name: \"Jan\", sales: 4000, profit: 2400 },\n      { name: \"Feb\", sales: 3000, profit: 1398 },\n      { name: \"Mar\", sales: 2000, profit: 9800 },\n      { name: \"Apr\", sales: 2780, profit: 3908 },\n      { name: \"May\", sales: 1890, profit: 4800 },\n      { name: \"Jun\", sales: 2390, profit: 3800 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"sales\", \"profit\"]}\n    stacked\n    title={t(\"story.chart_monthly_sales_stacked\")}\n  />;\n};",
+          "template": [
+            "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Jan\", sales: 4000, profit: 2400 },\n      { name: \"Feb\", sales: 3000, profit: 1398 },\n      { name: \"Mar\", sales: 2000, profit: 9800 },\n      { name: \"Apr\", sales: 2780, profit: 3908 },\n      { name: \"May\", sales: 1890, profit: 4800 },\n      { name: \"Jun\", sales: 2390, profit: 3800 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"sales\", \"profit\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stacked",
+              "text": "\n    stacked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys",
+                "stacked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_monthly_sales_stacked\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

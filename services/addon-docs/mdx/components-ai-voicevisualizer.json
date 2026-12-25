@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-voicevisualizer": {
+      "id": "components-ai-voicevisualizer",
+      "name": "components-ai-voicevisualizer",
+      "docs": {
+        "components-ai-voicevisualizer--docs": {
+          "id": "components-ai-voicevisualizer--docs",
+          "name": "Docs",
+          "path": "./stories/ai/VoiceVisualizer/VoiceVisualizer.mdx",
+          "title": "Components/AI/VoiceVisualizer",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as VoiceVisualizerStories from \"./VoiceVisualizer.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={VoiceVisualizerStories} />\n\n<Title />\n\n<p><T k=\"docs_ai:doc.voicevisualizer_intro\" /></p>\n\n<Canvas of={VoiceVisualizerStories.BarsWithData} />\n\n## <T k=\"common:doc.design_intent_title\" />\n\n<p><T k=\"docs_ai:doc.voicevisualizer_design_intent\" /></p>\n\n## <T k=\"common:doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.usage\" /></th><th><T k=\"common:doc.recommendation\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><T k=\"docs_ai:doc.voicevisualizer_choice_self\" /></td><td>VoiceVisualizer</td></tr>\n    <tr><td><T k=\"docs_ai:doc.voicevisualizer_choice_agentstatus\" /></td><td>AgentStatus</td></tr>\n    <tr><td><T k=\"docs_ai:doc.voicevisualizer_choice_streaming\" /></td><td>StreamingText</td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"VoiceVisualizer\" section=\"anatomy\" />\n\n## <T k=\"common:doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.voicevisualizer_a11y_1\" /></li>\n  <li><T k=\"docs_ai:doc.voicevisualizer_a11y_2\" /></li>\n</ul>\n\n## <T k=\"common:doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.scenario\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><strong><T k=\"docs_ai:doc.voicevisualizer_scenario_1_title\" /></strong></td><td><T k=\"docs_ai:doc.voicevisualizer_scenario_1_desc\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.voicevisualizer_scenario_2_title\" /></strong></td><td><T k=\"docs_ai:doc.voicevisualizer_scenario_2_desc\" /></td></tr>\n  </tbody>\n</table>\n\n## <T k=\"common:doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.voicevisualizer_practice_1\" /></li>\n  <li><T k=\"docs_ai:doc.voicevisualizer_practice_2\" /></li>\n</ul>\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={VoiceVisualizerStories.BarsIdle} />\n<Canvas of={VoiceVisualizerStories.WaveformIdle} />\n<Canvas of={VoiceVisualizerStories.WaveformWithData} />\n<Canvas of={VoiceVisualizerStories.Inactive} />\n<Canvas of={VoiceVisualizerStories.Disabled} />\n<Canvas of={VoiceVisualizerStories.Playback} />\n<Canvas of={VoiceVisualizerStories.FillHeight} />\n<Canvas of={VoiceVisualizerStories.LargeHeight} />\n\n<Docgen componentName=\"VoiceVisualizer\" section=\"props\" />\n\n<Docgen componentName=\"VoiceVisualizer\" section=\"tokens\" />\n\n## <T k=\"common:doc.keyboard_nav_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.key\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><code>Tab</code></td><td><T k=\"docs_ai:doc.voicevisualizer_kb_tab\" /></td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"VoiceVisualizer\" section=\"i18n\" />\n\n<Docgen componentName=\"VoiceVisualizer\" section=\"test\" />\n",
+          "summary": "## ## VoiceVisualizer AgentStatus StreamingText ## ## ## ## ## Tab"
+        }
+      }
+    }
+  }
+}

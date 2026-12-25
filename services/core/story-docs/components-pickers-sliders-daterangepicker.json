@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-pickers-sliders-daterangepicker": {
+      "id": "components-pickers-sliders-daterangepicker",
+      "name": "DateRangePicker",
+      "path": "./stories/form/DateRangePicker/DateRangePicker.stories.tsx",
+      "import": "import { DateRangePicker } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-daterangepicker--default": {
+          "id": "components-pickers-sliders-daterangepicker--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <DateRangePicker\n      startProps={{\n        placeholder: t(\"story.daterangepicker_start\"),\n        ...args.startProps,\n      }}\n      endProps={{\n        placeholder: t(\"story.daterangepicker_end\"),\n        ...args.endProps,\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <DateRangePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "startProps",
+                "endProps"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      startProps={{\n        placeholder: t(\"story.daterangepicker_start\"),\n        ...args.startProps,\n      }}\n      endProps={{\n        placeholder: t(\"story.daterangepicker_end\"),\n        ...args.endProps,\n      }}\n    />\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-daterangepicker--open": {
+          "id": "components-pickers-sliders-daterangepicker--open",
+          "name": "Open",
+          "snippet": "const Open = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <DateRangePicker\n      startProps={{\n        placeholder: t(\"story.daterangepicker_start\"),\n        ...args.startProps,\n      }}\n      endProps={{\n        placeholder: t(\"story.daterangepicker_end\"),\n        ...args.endProps,\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Open = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <DateRangePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "startProps",
+                "endProps"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      startProps={{\n        placeholder: t(\"story.daterangepicker_start\"),\n        ...args.startProps,\n      }}\n      endProps={{\n        placeholder: t(\"story.daterangepicker_end\"),\n        ...args.endProps,\n      }}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

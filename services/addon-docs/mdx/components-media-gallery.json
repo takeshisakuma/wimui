@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-media-gallery": {
+      "id": "components-media-gallery",
+      "name": "components-media-gallery",
+      "docs": {
+        "components-media-gallery--docs": {
+          "id": "components-media-gallery--docs",
+          "name": "Docs",
+          "path": "./stories/media/Gallery/Gallery.mdx",
+          "title": "Components/Media/Gallery",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as GalleryStories from \"./Gallery.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={GalleryStories} />\n\n<Title />\n\n<T k=\"gallery_doc.subtitle\" />\n\n<Canvas of={GalleryStories.Default} />\n<Controls of={GalleryStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"gallery_doc.design_intent\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"gallery_doc.choice_matrix_desc\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"gallery_doc.choice_header_component\" /></th>\n      <th><T k=\"gallery_doc.choice_header_usage\" /></th>\n      <th><T k=\"gallery_doc.choice_header_selection\" /></th>\n      <th><T k=\"gallery_doc.choice_header_criteria\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Gallery</td>\n      <td><T k=\"gallery_doc.choice_gallery_usage\" /></td>\n      <td><T k=\"gallery_doc.choice_gallery_selection\" /></td>\n      <td><T k=\"gallery_doc.choice_gallery_when\" /></td>\n    </tr>\n    <tr>\n      <td>Masonry</td>\n      <td><T k=\"gallery_doc.choice_masonry_usage\" /></td>\n      <td><T k=\"gallery_doc.choice_masonry_selection\" /></td>\n      <td><T k=\"gallery_doc.choice_masonry_when\" /></td>\n    </tr>\n    <tr>\n      <td>Lightbox</td>\n      <td><T k=\"gallery_doc.choice_lightbox_usage\" /></td>\n      <td><T k=\"gallery_doc.choice_lightbox_selection\" /></td>\n      <td><T k=\"gallery_doc.choice_lightbox_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Gallery\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"gallery_doc.a11y_spec_1\" /></li>\n  <li><T k=\"gallery_doc.a11y_spec_2\" /></li>\n  <li><T k=\"gallery_doc.a11y_spec_3\" /></li>\n  <li><T k=\"gallery_doc.a11y_spec_4\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"gallery_doc.scenario_1\" /></li>\n  <li><T k=\"gallery_doc.scenario_2\" /></li>\n  <li><T k=\"gallery_doc.scenario_3\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"gallery_doc.best_practice_1\" /></li>\n  <li><T k=\"gallery_doc.best_practice_2\" /></li>\n  <li><T k=\"gallery_doc.best_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"gallery_doc.variation_selectable\" />\n\n<Canvas of={GalleryStories.Selectable} />\n\n<T k=\"gallery_doc.variation_selectable_desc\" />\n\n### <T k=\"gallery_doc.variation_landscape\" />\n\n<Canvas of={GalleryStories.LandscapeAspect} />\n\n### <T k=\"gallery_doc.variation_four_col\" />\n\n<Canvas of={GalleryStories.FourColumns} />\n\n### <T k=\"gallery_doc.variation_captions\" />\n\n<Canvas of={GalleryStories.WithCaptions} />\n\n<Docgen componentName=\"Gallery\" section=\"props\" />\n\n<Docgen componentName=\"Gallery\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"gallery_doc.keyboard_desc\" />\n\n<Docgen componentName=\"Gallery\" section=\"i18n\" />\n\n<Docgen componentName=\"Gallery\" section=\"test\" />\n",
+          "summary": "## ## Gallery Masonry Lightbox ## ## ## ## ### ### ### ### ##"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "components": {
+    "components-buttons-iconbutton": {
+      "id": "components-buttons-iconbutton",
+      "name": "IconButton",
+      "path": "./stories/form/IconButton/IconButton.stories.tsx",
+      "import": "import { IconButton } from 'wimui';",
+      "stories": {
+        "components-buttons-iconbutton--default": {
+          "id": "components-buttons-iconbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <IconButton\n    iconName=\"SearchIcon\"\n    aria-label={t(\"story.iconbutton_search\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <IconButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "iconName",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    iconName=\"SearchIcon\"\n    aria-label={t(\"story.iconbutton_search\")}\n  />;\n};"
+          ]
+        },
+        "components-buttons-iconbutton--close": {
+          "id": "components-buttons-iconbutton--close",
+          "name": "Close",
+          "snippet": "const Close = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <IconButton\n      variant=\"ghost\"\n      iconName=\"CloseIcon\"\n      aria-label={t(\"story.iconbutton_close\")}\n    />\n  );\n};",
+          "template": [
+            "const Close = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <IconButton",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n      variant=\"ghost\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "iconName",
+                "aria-label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      iconName=\"CloseIcon\"\n      aria-label={t(\"story.iconbutton_close\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-buttons-iconbutton--variants": {
+          "id": "components-buttons-iconbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <IconButton key={variant} {...args} variant={variant} iconName=\"SearchIcon\" aria-label={t(\"story.iconbutton_search\")} />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <IconButton key={variant} {...args} variant={variant} iconName=\"SearchIcon\" aria-label={t(\"story.iconbutton_search\")} />\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-buttons-iconbutton--sizes": {
+          "id": "components-buttons-iconbutton--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <IconButton key={size} {...args} size={size} iconName=\"SearchIcon\" aria-label={t(\"story.iconbutton_search\")} />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <IconButton key={size} {...args} size={size} iconName=\"SearchIcon\" aria-label={t(\"story.iconbutton_search\")} />\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

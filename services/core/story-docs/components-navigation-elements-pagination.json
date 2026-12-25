@@ -1,0 +1,261 @@
+{
+  "components": {
+    "components-navigation-elements-pagination": {
+      "id": "components-navigation-elements-pagination",
+      "name": "Pagination",
+      "path": "./stories/navigation/Pagination/Pagination.stories.tsx",
+      "import": "import { Pagination } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-pagination--default": {
+          "id": "components-navigation-elements-pagination--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return <Pagination total={50} current={1} pageSize={10} />;\n};",
+          "template": [
+            "const Default = () => {\n  return <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "total",
+                "current",
+                "pageSize"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;\n};"
+          ]
+        },
+        "components-navigation-elements-pagination--wide-pages": {
+          "id": "components-navigation-elements-pagination--wide-pages",
+          "name": "Wide Pages",
+          "snippet": "const WidePages = () => {\n  return <Pagination total={47} current={3} pageSize={8} />;\n};",
+          "template": [
+            "const WidePages = () => {\n  return <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={47}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={8}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "total",
+                "current",
+                "pageSize"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;\n};"
+          ],
+          "description": "Wide: page numbers, not the mobile \"1 / 2\" (T188)."
+        },
+        "components-navigation-elements-pagination--many-pages": {
+          "id": "components-navigation-elements-pagination--many-pages",
+          "name": "Many Pages",
+          "snippet": "const ManyPages = () => {\n  return <Pagination total={1000} current={5} pageSize={10} />;\n};",
+          "template": [
+            "const ManyPages = () => {\n  return <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={1000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "total",
+                "current",
+                "pageSize"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;\n};"
+          ]
+        },
+        "components-navigation-elements-pagination--large-sibling-count": {
+          "id": "components-navigation-elements-pagination--large-sibling-count",
+          "name": "Large Sibling Count",
+          "snippet": "const LargeSiblingCount = () => {\n  return <Pagination total={1000} current={10} pageSize={10} siblingCount={2} />;\n};",
+          "template": [
+            "const LargeSiblingCount = () => {\n  return <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={1000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "siblingCount",
+              "text": " siblingCount={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "total",
+                "current",
+                "pageSize",
+                "siblingCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;\n};"
+          ]
+        },
+        "components-navigation-elements-pagination--interactive": {
+          "id": "components-navigation-elements-pagination--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const [currentPage, setCurrentPage] = useState(1);\n  return (\n    <Pagination\n      total={100} pageSize={10}\n      current={currentPage}\n      onChange={(page) => setCurrentPage(page)}\n    />\n  );\n};",
+          "template": [
+            "const Interactive = () => {\n  const [currentPage, setCurrentPage] = useState(1);\n  return (\n    <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n      total={100}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageSize",
+              "text": " pageSize={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "current",
+                "onChange",
+                "total",
+                "pageSize"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      current={currentPage}\n      onChange={(page) => setCurrentPage(page)}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-pagination--full-features": {
+          "id": "components-navigation-elements-pagination--full-features",
+          "name": "Full Features",
+          "snippet": "const FullFeatures = () => {\n  const [current, setCurrent] = useState(1);\n  const [pageSize, setPageSize] = useState(10);\n  return (\n    <Pagination\n      total={100} showSizeChanger showQuickJumper showTotal={(total) => `Total ${total} items`}\n      current={current}\n      pageSize={pageSize}\n      onChange={(page) => setCurrent(page)}\n      onPageSizeChange={(size) => setPageSize(size)}\n    />\n  );\n};",
+          "template": [
+            "const FullFeatures = () => {\n  const [current, setCurrent] = useState(1);\n  const [pageSize, setPageSize] = useState(10);\n  return (\n    <Pagination",
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n      total={100}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSizeChanger",
+              "text": " showSizeChanger",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showQuickJumper",
+              "text": " showQuickJumper",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTotal",
+              "text": " showTotal={(total) => `Total ${total} items`}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "current",
+                "pageSize",
+                "onChange",
+                "onPageSizeChange",
+                "total",
+                "showSizeChanger",
+                "showQuickJumper",
+                "showTotal"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      current={current}\n      pageSize={pageSize}\n      onChange={(page) => setCurrent(page)}\n      onPageSizeChange={(size) => setPageSize(size)}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

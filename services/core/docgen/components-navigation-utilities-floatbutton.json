@@ -1,0 +1,688 @@
+{
+  "components": {
+    "components-navigation-utilities-floatbutton": {
+      "id": "components-navigation-utilities-floatbutton",
+      "path": "./stories/form/FloatButton/FloatButton.stories.tsx",
+      "name": "FloatButton",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FloatButton",
+        "exportName": "FloatButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the button will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "iconName": {
+            "name": "iconName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Icon name from the library",
+            "defaultValue": {
+              "value": "\"CircleIcon\""
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"glass\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"glass\""
+                }
+              ]
+            },
+            "description": "見た目の強さ。既定（未指定）は intent の塗り。\n\n以前は `\"default\" | \"primary\" | \"glass\"` だったが、3 つとも実態とずれていた（T114）:\n`primary` は variant 未指定とまったく同じ規則に落ちる重複、\n`default` は**既定の見た目ではなく枠線のある outline** で名前が逆、\nSCSS には誰も付けない `.default_intent` が「temporary name」のまま残っていた。",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "Intent of the button (semantic meaning)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"circle\" | \"square\"",
+              "value": [
+                {
+                  "value": "\"circle\""
+                },
+                {
+                  "value": "\"square\""
+                }
+              ]
+            },
+            "description": "Shape of the button",
+            "defaultValue": {
+              "value": "\"circle\""
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the button",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text for extended FAB",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "shrink": {
+            "name": "shrink",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to shrink the extended FAB (hide label)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"bottom-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"bottom-center\""
+                },
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "Position of the button",
+            "defaultValue": {
+              "value": "\"bottom-right\""
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description for tooltip",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "badge": {
+            "name": "badge",
+            "required": false,
+            "type": {
+              "name": "number | boolean | undefined"
+            },
+            "description": "Badge content (number or dot). A count of `0` (or less) hides the badge.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "backTop": {
+            "name": "backTop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the button will scroll to the top of the page when clicked",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "visibilityHeight": {
+            "name": "visibilityHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Visibility threshold for backTop (in pixels)",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Style attribute",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name. Required when there is no string `label`: an icon-only button has no\ntext to take a name from, and the icon name is not used as one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FloatButtonProps",
+              "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FloatButtonProps",
+                "fileName": "src/components/form/FloatButton/FloatButton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 287
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the button will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "iconName": {
+          "name": "iconName",
+          "description": "Icon name from the library",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"CircleIcon\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "見た目の強さ。既定（未指定）は intent の塗り。\n\n以前は `\"default\" | \"primary\" | \"glass\"` だったが、3 つとも実態とずれていた（T114）:\n`primary` は variant 未指定とまったく同じ規則に落ちる重複、\n`default` は**既定の見た目ではなく枠線のある outline** で名前が逆、\nSCSS には誰も付けない `.default_intent` が「temporary name」のまま残っていた。",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"glass\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "glass"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"glass\""
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent of the button (semantic meaning)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "Shape of the button",
+          "type": {
+            "required": false,
+            "raw": "\"circle\" | \"square\"",
+            "name": "enum",
+            "value": [
+              "circle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"circle\" | \"square\""
+            },
+            "defaultValue": {
+              "summary": "\"circle\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the button",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text for extended FAB",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "shrink": {
+          "name": "shrink",
+          "description": "Whether to shrink the extended FAB (hide label)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Position of the button",
+          "type": {
+            "required": false,
+            "raw": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "bottom-right",
+              "bottom-left",
+              "bottom-center",
+              "top-right",
+              "top-left",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom-right\" | \"bottom-left\" | \"bottom-center\" | \"top-right\" | \"top-left\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-right\""
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description for tooltip",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "badge": {
+          "name": "badge",
+          "description": "Badge content (number or dot). A count of `0` (or less) hides the badge.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | boolean | undefined"
+            }
+          }
+        },
+        "backTop": {
+          "name": "backTop",
+          "description": "If true, the button will scroll to the top of the page when clicked",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "visibilityHeight": {
+          "name": "visibilityHeight",
+          "description": "Visibility threshold for backTop (in pixels)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style attribute",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name. Required when there is no string `label`: an icon-only button has no\ntext to take a name from, and the icon name is not used as one.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

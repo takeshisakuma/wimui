@@ -1,0 +1,328 @@
+{
+  "components": {
+    "components-overlays-tooltip": {
+      "id": "components-overlays-tooltip",
+      "path": "./stories/overlay/Tooltip/Tooltip.stories.tsx",
+      "name": "Tooltip",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tooltip",
+        "exportName": "Tooltip",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Tooltip parts (TooltipTrigger and TooltipContent).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "delay": {
+            "name": "delay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Delay before showing the tooltip in ms.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If provided, controls the open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback when open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"bottom-end\""
+                },
+                {
+                  "value": "\"bottom-start\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"left-end\""
+                },
+                {
+                  "value": "\"left-start\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"right-end\""
+                },
+                {
+                  "value": "\"right-start\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"top-end\""
+                },
+                {
+                  "value": "\"top-start\""
+                }
+              ]
+            },
+            "description": "Preferred placement of the tooltip.",
+            "defaultValue": {
+              "value": "\"top\""
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"glass\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"glass\""
+                }
+              ]
+            },
+            "description": "The variant of the tooltip content.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Tooltip/Tooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Tooltip parts (TooltipTrigger and TooltipContent).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "delay": {
+          "name": "delay",
+          "description": "Delay before showing the tooltip in ms.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "If provided, controls the open state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback when open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Preferred placement of the tooltip.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "bottom-end",
+              "bottom-start",
+              "left",
+              "left-end",
+              "left-start",
+              "right",
+              "right-end",
+              "right-start",
+              "top",
+              "top-end",
+              "top-start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\""
+            },
+            "defaultValue": {
+              "summary": "\"top\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the tooltip content.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"glass\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "glass"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"glass\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

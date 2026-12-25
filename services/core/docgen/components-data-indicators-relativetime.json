@@ -1,0 +1,354 @@
+{
+  "components": {
+    "components-data-indicators-relativetime": {
+      "id": "components-data-indicators-relativetime",
+      "path": "./stories/data-display/RelativeTime/RelativeTime.stories.tsx",
+      "name": "RelativeTime",
+      "description": "RelativeTime displays a timestamp as a localized relative phrase\n(\"3 minutes ago\", \"yesterday\") using Intl.RelativeTimeFormat, and keeps\nitself up to date as time passes. It renders a semantic <time> element\nwith a machine-readable dateTime attribute and an absolute-time tooltip.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n- Timers: Owns its own refresh timer (cleared on unmount). Set live={false}\n  or provide baseDate to render a static snapshot.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RelativeTime",
+        "exportName": "RelativeTime",
+        "filePath": "src/components/data-display/RelativeTime/RelativeTime.tsx",
+        "props": {
+          "date": {
+            "name": "date",
+            "required": true,
+            "type": {
+              "name": "RelativeTimeInput"
+            },
+            "description": "The date to display, as a Date object, ISO 8601 string, or epoch milliseconds.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "baseDate": {
+            "name": "baseDate",
+            "required": false,
+            "type": {
+              "name": "RelativeTimeInput | undefined"
+            },
+            "description": "Reference point used as \"now\". When set, live updates are disabled.",
+            "defaultValue": {
+              "value": "current time"
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "BCP 47 locale override (e.g. \"en\", \"ja\", \"pt-BR\").",
+            "defaultValue": {
+              "value": "current i18next language"
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "numeric": {
+            "name": "numeric",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"auto\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "\"auto\" allows idiomatic phrases like \"yesterday\"; \"always\" always uses numbers (\"1 day ago\").",
+            "defaultValue": {
+              "value": "\"auto\""
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "Length of the formatted message (\"long\" | \"short\" | \"narrow\").",
+            "defaultValue": {
+              "value": "\"long\""
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "live": {
+            "name": "live",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Automatically re-render as time passes. Ignored when baseDate is set.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content shown when the date cannot be parsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RelativeTimeProps",
+              "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/RelativeTime/RelativeTime.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "date": {
+          "name": "date",
+          "description": "The date to display, as a Date object, ISO 8601 string, or epoch milliseconds.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "RelativeTimeInput"
+          },
+          "table": {
+            "type": {
+              "summary": "RelativeTimeInput"
+            }
+          }
+        },
+        "baseDate": {
+          "name": "baseDate",
+          "description": "Reference point used as \"now\". When set, live updates are disabled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RelativeTimeInput | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RelativeTimeInput | undefined"
+            },
+            "defaultValue": {
+              "summary": "current time"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "BCP 47 locale override (e.g. \"en\", \"ja\", \"pt-BR\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "current i18next language"
+            }
+          }
+        },
+        "numeric": {
+          "name": "numeric",
+          "description": "\"auto\" allows idiomatic phrases like \"yesterday\"; \"always\" always uses numbers (\"1 day ago\").",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"auto\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"auto\""
+            },
+            "defaultValue": {
+              "summary": "\"auto\""
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Length of the formatted message (\"long\" | \"short\" | \"narrow\").",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            },
+            "defaultValue": {
+              "summary": "\"long\""
+            }
+          }
+        },
+        "live": {
+          "name": "live",
+          "description": "Automatically re-render as time passes. Ignored when baseDate is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Content shown when the date cannot be parsed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

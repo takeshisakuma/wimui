@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-typography-icons-kbd": {
+      "id": "components-typography-icons-kbd",
+      "name": "Kbd",
+      "path": "./stories/typography/Kbd/Kbd.stories.tsx",
+      "import": "import { Kbd } from 'wimui';",
+      "stories": {
+        "components-typography-icons-kbd--primary": {
+          "id": "components-typography-icons-kbd--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Kbd size=\"md\">⌘</Kbd>;",
+          "template": [
+            "const Primary = () => <Kbd",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "⌘"
+            },
+            "</Kbd>;"
+          ]
+        },
+        "components-typography-icons-kbd--small": {
+          "id": "components-typography-icons-kbd--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Kbd size=\"sm\">K</Kbd>;",
+          "template": [
+            "const Small = () => <Kbd",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "K"
+            },
+            "</Kbd>;"
+          ]
+        },
+        "components-typography-icons-kbd--large": {
+          "id": "components-typography-icons-kbd--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Kbd size=\"lg\">K</Kbd>;",
+          "template": [
+            "const Large = () => <Kbd",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "K"
+            },
+            "</Kbd>;"
+          ]
+        },
+        "components-typography-icons-kbd--combined": {
+          "id": "components-typography-icons-kbd--combined",
+          "name": "Combined",
+          "snippet": "const Combined = () => (\n  <div style={{ display: \"flex\", gap: \"var(--wim-spacing-xs)\", alignItems: \"center\" }}>\n    <Kbd>⌘</Kbd>\n    <span>+</span>\n    <Kbd>K</Kbd>\n  </div>\n);",
+          "template": [
+            "const Combined = () => (\n  <div style={{ display: \"flex\", gap: \"var(--wim-spacing-xs)\", alignItems: \"center\" }}>\n    <Kbd>⌘</Kbd>\n    <span>+</span>\n    <Kbd>K</Kbd>\n  </div>\n);"
+          ]
+        },
+        "components-typography-icons-kbd--keyboard-symbols": {
+          "id": "components-typography-icons-kbd--keyboard-symbols",
+          "name": "Keyboard Symbols",
+          "snippet": "const KeyboardSymbols = () => (\n  <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", flexWrap: \"wrap\" }}>\n    <Kbd>Shift</Kbd>\n    <Kbd>Ctrl</Kbd>\n    <Kbd>Option</Kbd>\n    <Kbd>Command</Kbd>\n    <Kbd>Enter</Kbd>\n    <Kbd>⌫</Kbd>\n    <Kbd>⎋</Kbd>\n  </div>\n);",
+          "template": [
+            "const KeyboardSymbols = () => (\n  <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", flexWrap: \"wrap\" }}>\n    <Kbd>Shift</Kbd>\n    <Kbd>Ctrl</Kbd>\n    <Kbd>Option</Kbd>\n    <Kbd>Command</Kbd>\n    <Kbd>Enter</Kbd>\n    <Kbd>⌫</Kbd>\n    <Kbd>⎋</Kbd>\n  </div>\n);"
+          ]
+        },
+        "components-typography-icons-kbd--as-child": {
+          "id": "components-typography-icons-kbd--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => <Kbd asChild><button type=\"button\">Esc</button></Kbd>;",
+          "template": [
+            "const AsChild = () => <Kbd",
+            {
+              "kind": "attr",
+              "arg": "asChild",
+              "text": " asChild",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<button type=\"button\">Esc</button>"
+            },
+            "</Kbd>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

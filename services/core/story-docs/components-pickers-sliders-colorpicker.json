@@ -1,0 +1,195 @@
+{
+  "components": {
+    "components-pickers-sliders-colorpicker": {
+      "id": "components-pickers-sliders-colorpicker",
+      "name": "ColorPicker",
+      "path": "./stories/form/ColorPicker/ColorPicker.stories.tsx",
+      "import": "import { ColorPicker, Label } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-colorpicker--default": {
+          "id": "components-pickers-sliders-colorpicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_label\")}>\n      <ColorPicker defaultValue=\"#3b82f6\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_label\")}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#3b82f6\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--outline": {
+          "id": "components-pickers-sliders-colorpicker--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_outline\")}>\n      <ColorPicker defaultValue=\"#10b981\" variant=\"outline\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_outline\")}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#10b981\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--ghost": {
+          "id": "components-pickers-sliders-colorpicker--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_ghost\")}>\n      <ColorPicker defaultValue=\"#f59e0b\" variant=\"ghost\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_ghost\")}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#f59e0b\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"ghost\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--danger": {
+          "id": "components-pickers-sliders-colorpicker--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_error\")}>\n      <ColorPicker defaultValue=\"#ef4444\" intent=\"danger\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_error\")}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#ef4444\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--disabled": {
+          "id": "components-pickers-sliders-colorpicker--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_disabled\")}>\n      <ColorPicker defaultValue=\"#6b7280\" disabled />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_disabled\")}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#6b7280\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--full-width": {
+          "id": "components-pickers-sliders-colorpicker--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_fullwidth\")} style={{ width: \"100%\" }}>\n      <ColorPicker defaultValue=\"#8b5cf6\" fullWidth />\n    </Label>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.colorpicker_fullwidth\")} style={{ width: \"100%\" }}>\n      <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"#8b5cf6\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-colorpicker--swatches": {
+          "id": "components-pickers-sliders-colorpicker--swatches",
+          "name": "Swatches",
+          "snippet": "const Swatches = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 見本のボタンは <label> の中に置かない（入力欄の名前に見本の名前が混ざる）。label prop で渡す\n    <ColorPicker\n      defaultValue=\"#10b981\"\n      label={t(\"story.colorpicker_swatches\")}\n      swatches={[\n        { value: \"#3b82f6\", label: t(\"story.colorpicker_swatch_blue\") },\n        { value: \"#10b981\", label: t(\"story.colorpicker_swatch_green\") },\n        { value: \"#f59e0b\", label: t(\"story.colorpicker_swatch_amber\") },\n        { value: \"#ef4444\", label: t(\"story.colorpicker_swatch_red\") },\n        { value: \"#8b5cf6\", label: t(\"story.colorpicker_swatch_violet\") },\n        { value: \"#6b7280\", label: t(\"story.colorpicker_swatch_gray\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Swatches = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 見本のボタンは <label> の中に置かない（入力欄の名前に見本の名前が混ざる）。label prop で渡す\n    <ColorPicker",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n      defaultValue=\"#10b981\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "swatches",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.colorpicker_swatches\")}\n      swatches={[\n        { value: \"#3b82f6\", label: t(\"story.colorpicker_swatch_blue\") },\n        { value: \"#10b981\", label: t(\"story.colorpicker_swatch_green\") },\n        { value: \"#f59e0b\", label: t(\"story.colorpicker_swatch_amber\") },\n        { value: \"#ef4444\", label: t(\"story.colorpicker_swatch_red\") },\n        { value: \"#8b5cf6\", label: t(\"story.colorpicker_swatch_violet\") },\n        { value: \"#6b7280\", label: t(\"story.colorpicker_swatch_gray\") },\n      ]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

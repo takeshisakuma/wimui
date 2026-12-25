@@ -1,0 +1,532 @@
+{
+  "components": {
+    "components-data-display-comment": {
+      "id": "components-data-display-comment",
+      "path": "./stories/data-display/Comment/Comment.stories.tsx",
+      "name": "Comment",
+      "description": "Comment renders one comment in a discussion — the author, when it was\nwritten, the text, the actions on it, and any replies nested underneath.\n\n**The reply box and the edit form are slots, not state.** Which one is open\nis passed in (`replyingTo` / `editingId`) and the form itself is passed in\n(`composer` / `editor`), so the surrounding app keeps ownership of drafts,\nvalidation, and submission — the parts that differ in every product. What\nthis component owns is the part that is the same everywhere and easy to get\nwrong: the heading structure, the nesting semantics, and the fact that an\nedited comment says so.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Comment",
+        "exportName": "Comment",
+        "filePath": "src/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies this comment. The `replyingTo` / `editingId` props are compared\nagainst it, and the callbacks pass it back.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "author": {
+            "name": "author",
+            "required": true,
+            "type": {
+              "name": "CommentAuthor"
+            },
+            "description": "Who wrote it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "timestamp": {
+            "name": "timestamp",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "When it was written. Pass a `RelativeTime`, or any node — this component\ndoes not format dates, because the surrounding page decides whether\n\"3 hours ago\" or an absolute date is the useful thing to read.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The comment itself. Any node — Markdown, mentions, attachments.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "replies": {
+            "name": "replies",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Nested replies: `Comment` elements. The nesting is drawn as a list, so\nassistive tech reads the depth rather than inferring it from indentation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "edited": {
+            "name": "edited",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the comment as changed since it was posted. A comment that was\nsilently rewritten reads as if it always said the new thing.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "replyingTo": {
+            "name": "replyingTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the comment whose reply box is open. When it equals `id`, `composer`\nis rendered below this comment.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "editingId": {
+            "name": "editingId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the comment being edited. When it equals `id`, `editor` replaces the\nbody rather than appearing alongside it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "composer": {
+            "name": "composer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The reply box. Rendered only while `replyingTo` equals `id`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "editor": {
+            "name": "editor",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The edit form. Rendered only while `editingId` equals `id`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "onReply": {
+            "name": "onReply",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Shows a Reply button when set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "onEdit": {
+            "name": "onEdit",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Shows an Edit button when set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "onDelete": {
+            "name": "onDelete",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Shows a Delete button when set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra actions, placed after the built-in ones.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommentProps",
+              "fileName": "src/components/data-display/Comment/Comment.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Comment/Comment.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Identifies this comment. The `replyingTo` / `editingId` props are compared\nagainst it, and the callbacks pass it back.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "author": {
+          "name": "author",
+          "description": "Who wrote it.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "CommentAuthor"
+          },
+          "table": {
+            "type": {
+              "summary": "CommentAuthor"
+            }
+          }
+        },
+        "timestamp": {
+          "name": "timestamp",
+          "description": "When it was written. Pass a `RelativeTime`, or any node — this component\ndoes not format dates, because the surrounding page decides whether\n\"3 hours ago\" or an absolute date is the useful thing to read.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The comment itself. Any node — Markdown, mentions, attachments.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "replies": {
+          "name": "replies",
+          "description": "Nested replies: `Comment` elements. The nesting is drawn as a list, so\nassistive tech reads the depth rather than inferring it from indentation.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "edited": {
+          "name": "edited",
+          "description": "Marks the comment as changed since it was posted. A comment that was\nsilently rewritten reads as if it always said the new thing.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "replyingTo": {
+          "name": "replyingTo",
+          "description": "Id of the comment whose reply box is open. When it equals `id`, `composer`\nis rendered below this comment.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "editingId": {
+          "name": "editingId",
+          "description": "Id of the comment being edited. When it equals `id`, `editor` replaces the\nbody rather than appearing alongside it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "composer": {
+          "name": "composer",
+          "description": "The reply box. Rendered only while `replyingTo` equals `id`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "editor": {
+          "name": "editor",
+          "description": "The edit form. Rendered only while `editingId` equals `id`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onReply": {
+          "name": "onReply",
+          "description": "Shows a Reply button when set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onEdit": {
+          "name": "onEdit",
+          "description": "Shows an Edit button when set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onDelete": {
+          "name": "onDelete",
+          "description": "Shows a Delete button when set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Extra actions, placed after the built-in ones.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

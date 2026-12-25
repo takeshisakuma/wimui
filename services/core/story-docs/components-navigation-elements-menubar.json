@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-navigation-elements-menubar": {
+      "id": "components-navigation-elements-menubar",
+      "name": "Menubar",
+      "path": "./stories/navigation/Menubar/Menubar.stories.tsx",
+      "import": "import { Icon, Menubar } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-menubar--default": {
+          "id": "components-navigation-elements-menubar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menubar aria-label={t(\"story.menubar_application\")}>\n      <Menubar.Menu value=\"file\">\n        <Menubar.Trigger>{t(\"story.menubar_file\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item icon={<Icon name=\"DocumentIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_new\")}\n          </Menubar.Item>\n          <Menubar.Item icon={<Icon name=\"ProjectIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_open\")}\n          </Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.ks_save\")}</Menubar.Item>\n          <Menubar.Item disabled>{t(\"story.menubar_save_as\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"edit\">\n        <Menubar.Trigger>{t(\"story.dropdown_edit\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.ks_undo\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.ks_redo\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.toolbar_copy\")}\n          </Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_paste\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"view\">\n        <Menubar.Trigger>{t(\"story.toolbar_view\")}</Menubar.Trigger>\n        <Menubar.Content align=\"end\">\n          <Menubar.Item>{t(\"story.menubar_zoom_in\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_zoom_out\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.menubar_fullscreen\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"help\" disabled>\n        <Menubar.Trigger disabled>{t(\"story.menubar_help\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.menubar_docs\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n    </Menubar>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label={t(\"story.menubar_application\")}>\n      <Menubar.Menu value=\"file\">\n        <Menubar.Trigger>{t(\"story.menubar_file\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item icon={<Icon name=\"DocumentIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_new\")}\n          </Menubar.Item>\n          <Menubar.Item icon={<Icon name=\"ProjectIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_open\")}\n          </Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.ks_save\")}</Menubar.Item>\n          <Menubar.Item disabled>{t(\"story.menubar_save_as\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"edit\">\n        <Menubar.Trigger>{t(\"story.dropdown_edit\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.ks_undo\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.ks_redo\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.toolbar_copy\")}\n          </Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_paste\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"view\">\n        <Menubar.Trigger>{t(\"story.toolbar_view\")}</Menubar.Trigger>\n        <Menubar.Content align=\"end\">\n          <Menubar.Item>{t(\"story.menubar_zoom_in\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_zoom_out\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.menubar_fullscreen\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"help\" disabled>\n        <Menubar.Trigger disabled>{t(\"story.menubar_help\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.menubar_docs\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n    </Menubar>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-menubar--open": {
+          "id": "components-navigation-elements-menubar--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menubar aria-label={t(\"story.menubar_application\")}>\n      <Menubar.Menu value=\"file\">\n        <Menubar.Trigger>{t(\"story.menubar_file\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item icon={<Icon name=\"DocumentIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_new\")}\n          </Menubar.Item>\n          <Menubar.Item icon={<Icon name=\"ProjectIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_open\")}\n          </Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.ks_save\")}</Menubar.Item>\n          <Menubar.Item disabled>{t(\"story.menubar_save_as\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"edit\">\n        <Menubar.Trigger>{t(\"story.dropdown_edit\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.ks_undo\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.ks_redo\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.toolbar_copy\")}\n          </Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_paste\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"view\">\n        <Menubar.Trigger>{t(\"story.toolbar_view\")}</Menubar.Trigger>\n        <Menubar.Content align=\"end\">\n          <Menubar.Item>{t(\"story.menubar_zoom_in\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_zoom_out\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.menubar_fullscreen\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"help\" disabled>\n        <Menubar.Trigger disabled>{t(\"story.menubar_help\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.menubar_docs\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n    </Menubar>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label={t(\"story.menubar_application\")}>\n      <Menubar.Menu value=\"file\">\n        <Menubar.Trigger>{t(\"story.menubar_file\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item icon={<Icon name=\"DocumentIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_new\")}\n          </Menubar.Item>\n          <Menubar.Item icon={<Icon name=\"ProjectIcon\" size=\"sm\" />}>\n            {t(\"story.menubar_open\")}\n          </Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.ks_save\")}</Menubar.Item>\n          <Menubar.Item disabled>{t(\"story.menubar_save_as\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"edit\">\n        <Menubar.Trigger>{t(\"story.dropdown_edit\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.ks_undo\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.ks_redo\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item icon={<Icon name=\"CopyIcon\" size=\"sm\" />}>\n            {t(\"story.toolbar_copy\")}\n          </Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_paste\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"view\">\n        <Menubar.Trigger>{t(\"story.toolbar_view\")}</Menubar.Trigger>\n        <Menubar.Content align=\"end\">\n          <Menubar.Item>{t(\"story.menubar_zoom_in\")}</Menubar.Item>\n          <Menubar.Item>{t(\"story.menubar_zoom_out\")}</Menubar.Item>\n          <Menubar.Separator />\n          <Menubar.Item>{t(\"story.menubar_fullscreen\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n      <Menubar.Menu value=\"help\" disabled>\n        <Menubar.Trigger disabled>{t(\"story.menubar_help\")}</Menubar.Trigger>\n        <Menubar.Content>\n          <Menubar.Item>{t(\"story.menubar_docs\")}</Menubar.Item>\n        </Menubar.Content>\n      </Menubar.Menu>\n    </Menubar>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

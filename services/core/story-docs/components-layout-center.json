@@ -1,0 +1,62 @@
+{
+  "components": {
+    "components-layout-center": {
+      "id": "components-layout-center",
+      "name": "Center",
+      "path": "./stories/layout/Center/Center.stories.tsx",
+      "import": "import { Center, DemoCell, Icon } from 'wimui';",
+      "stories": {
+        "components-layout-center--default": {
+          "id": "components-layout-center--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Center h={200} bg=\"var(--wim-color-surface-variant)\">\n      <DemoCell intent=\"primary\" p=\"xl\">\n        {t(\"story.center_content\")}\n      </DemoCell>\n    </Center>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Center",
+            {
+              "kind": "attr",
+              "arg": "h",
+              "text": " h={200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": " bg=\"var(--wim-color-surface-variant)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "h",
+                "bg",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\" p=\"xl\">\n        {t(\"story.center_content\")}\n      </DemoCell>\n    </Center>\n  );\n};"
+          ]
+        },
+        "components-layout-center--inline": {
+          "id": "components-layout-center--inline",
+          "name": "Inline",
+          "snippet": "const Inline = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ border: \"1px solid var(--wim-color-border)\", padding: \"10px\" }}>\n      Text before\n      <Center inline bg=\"var(--wim-color-danger-subtle)\" px={10} mx={5} radius={4}>\n        {t(\"story.center_inline\")}\n      </Center>\n      {t(\"story.center_text_after\")}\n    </div>\n  );\n};",
+          "template": [
+            "const Inline = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ border: \"1px solid var(--wim-color-border)\", padding: \"10px\" }}>\n      Text before\n      <Center inline bg=\"var(--wim-color-danger-subtle)\" px={10} mx={5} radius={4}>\n        {t(\"story.center_inline\")}\n      </Center>\n      {t(\"story.center_text_after\")}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-layout-center--icons": {
+          "id": "components-layout-center--icons",
+          "name": "Icons",
+          "snippet": "const Icons = () => (\n  <Center w={40} h={40} bg=\"primary\" color=\"text-on-primary\" radius=\"full\">\n    <Icon name=\"PlusIcon\" />\n  </Center>\n);",
+          "template": [
+            "const Icons = () => (\n  <Center w={40} h={40} bg=\"primary\" color=\"text-on-primary\" radius=\"full\">\n    <Icon name=\"PlusIcon\" />\n  </Center>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

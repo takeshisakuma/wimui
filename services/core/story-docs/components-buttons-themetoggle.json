@@ -1,0 +1,409 @@
+{
+  "components": {
+    "components-buttons-themetoggle": {
+      "id": "components-buttons-themetoggle",
+      "name": "ThemeToggle",
+      "path": "./stories/form/ThemeToggle/ThemeToggle.stories.tsx",
+      "import": "import { ThemeToggle } from 'wimui';",
+      "stories": {
+        "components-buttons-themetoggle--default": {
+          "id": "components-buttons-themetoggle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ThemeToggle applyToDocument={false} storageKey={null} />;",
+          "template": [
+            "const Default = () => <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": " applyToDocument={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "applyToDocument",
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-buttons-themetoggle--with-system": {
+          "id": "components-buttons-themetoggle--with-system",
+          "name": "With System",
+          "snippet": "const WithSystem = () => (\n  <ThemeToggle\n    applyToDocument={false}\n    storageKey={null}\n    modes={[\"light\", \"dark\", \"system\"]}\n    defaultValue=\"system\"\n  />\n);",
+          "template": [
+            "const WithSystem = () => (\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n    applyToDocument={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n    storageKey={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modes",
+              "text": "\n    modes={[\"light\", \"dark\", \"system\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"system\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "applyToDocument",
+                "storageKey",
+                "modes",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-buttons-themetoggle--segmented": {
+          "id": "components-buttons-themetoggle--segmented",
+          "name": "Segmented",
+          "snippet": "const Segmented = () => (\n  <ThemeToggle\n    applyToDocument={false}\n    storageKey={null}\n    variant=\"segmented\"\n    modes={[\"light\", \"dark\", \"system\"]}\n    defaultValue=\"light\"\n  />\n);",
+          "template": [
+            "const Segmented = () => (\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n    applyToDocument={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n    storageKey={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"segmented\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modes",
+              "text": "\n    modes={[\"light\", \"dark\", \"system\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"light\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "applyToDocument",
+                "storageKey",
+                "variant",
+                "modes",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-buttons-themetoggle--sizes": {
+          "id": "components-buttons-themetoggle--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: \"flex\", alignItems: \"center\", gap: \"16px\" }}>\n  <ThemeToggle applyToDocument={false} storageKey={null} size=\"sm\" />\n  <ThemeToggle applyToDocument={false} storageKey={null} size=\"md\" />\n  <ThemeToggle applyToDocument={false} storageKey={null} size=\"lg\" />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: \"flex\", alignItems: \"center\", gap: \"16px\" }}>\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": " applyToDocument={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" />\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": " applyToDocument={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" />\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": " applyToDocument={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" />\n</div>;"
+          ]
+        },
+        "components-buttons-themetoggle--segmented-sizes": {
+          "id": "components-buttons-themetoggle--segmented-sizes",
+          "name": "Segmented Sizes",
+          "snippet": "const SegmentedSizes = () => <div style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: \"16px\" }}>\n  <ThemeToggle\n    applyToDocument={false}\n    storageKey={null}\n    variant=\"segmented\"\n    modes={[\"light\", \"dark\", \"system\"]}\n    defaultValue=\"light\"\n    size=\"sm\"\n  />\n  <ThemeToggle\n    applyToDocument={false}\n    storageKey={null}\n    variant=\"segmented\"\n    modes={[\"light\", \"dark\", \"system\"]}\n    defaultValue=\"light\"\n    size=\"md\"\n  />\n  <ThemeToggle\n    applyToDocument={false}\n    storageKey={null}\n    variant=\"segmented\"\n    modes={[\"light\", \"dark\", \"system\"]}\n    defaultValue=\"light\"\n    size=\"lg\"\n  />\n</div>;",
+          "template": [
+            "const SegmentedSizes = () => <div style={{ display: \"flex\", flexWrap: \"wrap\", alignItems: \"center\", gap: \"16px\" }}>\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n    applyToDocument={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n    storageKey={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"segmented\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modes",
+              "text": "\n    modes={[\"light\", \"dark\", \"system\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"light\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey",
+                "variant",
+                "modes",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"sm\"\n  />\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n    applyToDocument={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n    storageKey={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"segmented\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modes",
+              "text": "\n    modes={[\"light\", \"dark\", \"system\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"light\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey",
+                "variant",
+                "modes",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"md\"\n  />\n  <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n    applyToDocument={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n    storageKey={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"segmented\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modes",
+              "text": "\n    modes={[\"light\", \"dark\", \"system\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"light\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "applyToDocument",
+                "storageKey",
+                "variant",
+                "modes",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    size=\"lg\"\n  />\n</div>;"
+          ]
+        },
+        "components-buttons-themetoggle--live-preview": {
+          "id": "components-buttons-themetoggle--live-preview",
+          "name": "Live Preview",
+          "snippet": "const LivePreview = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mode, setMode] = useState<ThemeMode>(\"light\");\n  // @ts-expect-error: __VRT__ is a custom global flag for testing\n  const isVrt = typeof window !== \"undefined\" && window.__VRT__;\n  const title = isVrt ? \"Appearance\" : t(\"story.themetoggle_preview_title\");\n  const body = isVrt\n    ? \"Switch themes without affecting Storybook's toolbar theme.\"\n    : t(\"story.themetoggle_preview_body\");\n  return (\n    <div\n      data-theme={mode === \"system\" ? undefined : mode}\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"16px\",\n        width: \"320px\",\n        padding: \"24px\",\n        background: \"var(--wim-color-surface)\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"12px\",\n      }}\n    >\n      <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\" }}>\n        <strong style={{ color: \"var(--wim-color-text-primary)\" }}>{title}</strong>\n        <ThemeToggle\n          applyToDocument={false} storageKey={null}\n          variant=\"segmented\"\n          modes={[\"light\", \"dark\"]}\n          value={mode}\n          onChange={setMode}\n        />\n      </div>\n      <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n        {body}\n      </p>\n    </div>\n  );\n};",
+          "template": [
+            "const LivePreview = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mode, setMode] = useState<ThemeMode>(\"light\");\n  // @ts-expect-error: __VRT__ is a custom global flag for testing\n  const isVrt = typeof window !== \"undefined\" && window.__VRT__;\n  const title = isVrt ? \"Appearance\" : t(\"story.themetoggle_preview_title\");\n  const body = isVrt\n    ? \"Switch themes without affecting Storybook's toolbar theme.\"\n    : t(\"story.themetoggle_preview_body\");\n  return (\n    <div\n      data-theme={mode === \"system\" ? undefined : mode}\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"16px\",\n        width: \"320px\",\n        padding: \"24px\",\n        background: \"var(--wim-color-surface)\",\n        border: \"1px solid var(--wim-color-border)\",\n        borderRadius: \"12px\",\n      }}\n    >\n      <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\" }}>\n        <strong style={{ color: \"var(--wim-color-text-primary)\" }}>{title}</strong>\n        <ThemeToggle",
+            {
+              "kind": "attr",
+              "arg": "applyToDocument",
+              "text": "\n          applyToDocument={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "modes",
+                "value",
+                "onChange",
+                "applyToDocument",
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          variant=\"segmented\"\n          modes={[\"light\", \"dark\"]}\n          value={mode}\n          onChange={setMode}\n        />\n      </div>\n      <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n        {body}\n      </p>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

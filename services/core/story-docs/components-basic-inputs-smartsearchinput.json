@@ -1,0 +1,63 @@
+{
+  "components": {
+    "components-basic-inputs-smartsearchinput": {
+      "id": "components-basic-inputs-smartsearchinput",
+      "name": "SmartSearchInput",
+      "path": "./stories/form/SmartSearchInput/SmartSearchInput.stories.tsx",
+      "import": "import { SmartSearchInput } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-smartsearchinput--default": {
+          "id": "components-basic-inputs-smartsearchinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <SmartSearchInput\n    width=\"md\"\n    placeholder={t(\"story.smartsearchinput_placeholder\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <SmartSearchInput",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    placeholder={t(\"story.smartsearchinput_placeholder\")}\n  />;\n};"
+          ]
+        },
+        "components-basic-inputs-smartsearchinput--interactive": {
+          "id": "components-basic-inputs-smartsearchinput--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [submitted, setSubmitted] = useState<string[]>([]);\n\n  const handleSubmit = (val: string) => {\n    setSubmitted((prev) => [val, ...prev]);\n    setValue(\"\");\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\", display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n      <div>\n        <p style={{ marginBottom: \"8px\", fontSize: \"14px\", color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.smartsearchinput_interactive_hint\")}\n        </p>\n        <SmartSearchInput\n          value={value}\n          onChange={setValue}\n          onSubmit={handleSubmit}\n          placeholder={t(\"story.smartsearchinput_ai_placeholder\")}\n          allowClear\n          fullWidth\n        />\n      </div>\n      {submitted.length > 0 && (\n        <div>\n          <p style={{ marginBottom: \"8px\", fontSize: \"13px\", fontWeight: 600, color: \"var(--wim-color-text-secondary)\" }}>\n            {t(\"story.smartsearchinput_submitted_label\")}\n          </p>\n          <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n            {submitted.map((s, i) => (\n              <div\n                key={i}\n                style={{\n                  padding: \"8px 12px\",\n                  background: \"var(--wim-color-ghost-bg)\",\n                  borderRadius: \"var(--wim-radius-md)\",\n                  fontSize: \"14px\",\n                  border: \"1px solid var(--wim-color-border)\",\n                  overflowWrap: \"break-word\",\n                  minWidth: 0,\n                }}\n              >\n                {s}\n              </div>\n            ))}\n          </div>\n        </div>\n      )}\n    </div>\n  );\n};",
+          "template": [
+            "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const [submitted, setSubmitted] = useState<string[]>([]);\n\n  const handleSubmit = (val: string) => {\n    setSubmitted((prev) => [val, ...prev]);\n    setValue(\"\");\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\", display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n      <div>\n        <p style={{ marginBottom: \"8px\", fontSize: \"14px\", color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.smartsearchinput_interactive_hint\")}\n        </p>\n        <SmartSearchInput\n          value={value}\n          onChange={setValue}\n          onSubmit={handleSubmit}\n          placeholder={t(\"story.smartsearchinput_ai_placeholder\")}\n          allowClear\n          fullWidth\n        />\n      </div>\n      {submitted.length > 0 && (\n        <div>\n          <p style={{ marginBottom: \"8px\", fontSize: \"13px\", fontWeight: 600, color: \"var(--wim-color-text-secondary)\" }}>\n            {t(\"story.smartsearchinput_submitted_label\")}\n          </p>\n          <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n            {submitted.map((s, i) => (\n              <div\n                key={i}\n                style={{\n                  padding: \"8px 12px\",\n                  background: \"var(--wim-color-ghost-bg)\",\n                  borderRadius: \"var(--wim-radius-md)\",\n                  fontSize: \"14px\",\n                  border: \"1px solid var(--wim-color-border)\",\n                  overflowWrap: \"break-word\",\n                  minWidth: 0,\n                }}\n              >\n                {s}\n              </div>\n            ))}\n          </div>\n        </div>\n      )}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-smartsearchinput--variants": {
+          "id": "components-basic-inputs-smartsearchinput--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\", width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <SmartSearchInput variant=\"outline\" placeholder={t(\"story.smartsearchinput_placeholder\")} fullWidth />\n      <SmartSearchInput variant=\"ghost\" placeholder={t(\"story.smartsearchinput_placeholder\")} fullWidth />\n      <SmartSearchInput intent=\"danger\" error={t(\"story.smartsearch_error_invalid\")} defaultValue=\"error example\" fullWidth />\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\", width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <SmartSearchInput variant=\"outline\" placeholder={t(\"story.smartsearchinput_placeholder\")} fullWidth />\n      <SmartSearchInput variant=\"ghost\" placeholder={t(\"story.smartsearchinput_placeholder\")} fullWidth />\n      <SmartSearchInput intent=\"danger\" error={t(\"story.smartsearch_error_invalid\")} defaultValue=\"error example\" fullWidth />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-smartsearchinput--with-max-length": {
+          "id": "components-basic-inputs-smartsearchinput--with-max-length",
+          "name": "With Max Length",
+          "snippet": "const WithMaxLength = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SmartSearchInput\n      placeholder={t(\"story.smartsearchinput_placeholder\")}\n      maxLength={200}\n      fullWidth\n    />\n  );\n};",
+          "template": [
+            "const WithMaxLength = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SmartSearchInput\n      placeholder={t(\"story.smartsearchinput_placeholder\")}\n      maxLength={200}\n      fullWidth\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

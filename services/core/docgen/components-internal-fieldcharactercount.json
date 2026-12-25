@@ -1,0 +1,190 @@
+{
+  "components": {
+    "components-internal-fieldcharactercount": {
+      "id": "components-internal-fieldcharactercount",
+      "path": "./stories/internal/FieldCharacterCount/FieldCharacterCount.stories.tsx",
+      "name": "FieldCharacterCount",
+      "description": "Internal component to display character counts consistently across form elements.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FieldCharacterCount",
+        "exportName": "FieldCharacterCount",
+        "filePath": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current character count",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldCharacterCountProps",
+              "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldCharacterCountProps",
+                "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum allowed characters",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldCharacterCountProps",
+              "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldCharacterCountProps",
+                "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+              }
+            ]
+          },
+          "alwaysShow": {
+            "name": "alwaysShow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the count even if count is 0",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldCharacterCountProps",
+              "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldCharacterCountProps",
+                "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldCharacterCountProps",
+              "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldCharacterCountProps",
+                "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Error state (count exceeds maxLength)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldCharacterCountProps",
+              "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldCharacterCountProps",
+                "fileName": "src/components/_internal/FieldCharacterCount/FieldCharacterCount.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "Current character count",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "Maximum allowed characters",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "alwaysShow": {
+          "name": "alwaysShow",
+          "description": "Whether to show the count even if count is 0",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Error state (count exceeds maxLength)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

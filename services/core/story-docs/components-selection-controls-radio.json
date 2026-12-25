@@ -1,0 +1,141 @@
+{
+  "components": {
+    "components-selection-controls-radio": {
+      "id": "components-selection-controls-radio",
+      "name": "Radio",
+      "path": "./stories/form/Radio/Radio.stories.tsx",
+      "import": "import { Radio } from 'wimui';",
+      "stories": {
+        "components-selection-controls-radio--default": {
+          "id": "components-selection-controls-radio--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Radio value=\"standard\">{t(\"story.radio_ship_standard\")}</Radio>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Radio",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"standard\">{t(\"story.radio_ship_standard\")}</Radio>;\n};"
+          ]
+        },
+        "components-selection-controls-radio--checked": {
+          "id": "components-selection-controls-radio--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio\n      checked\n      value=\"checked\"\n    >\n      {t(\"story.radio_checked\")}\n    </Radio>\n  );\n};",
+          "template": [
+            "const Checked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio",
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": "\n      checked",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value=\"checked\"\n    >\n      {t(\"story.radio_checked\")}\n    </Radio>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radio--disabled": {
+          "id": "components-selection-controls-radio--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio\n      disabled\n      value=\"disabled\"\n    >\n      {t(\"story.radio_disabled\")}\n    </Radio>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value=\"disabled\"\n    >\n      {t(\"story.radio_disabled\")}\n    </Radio>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radio--disabled-checked": {
+          "id": "components-selection-controls-radio--disabled-checked",
+          "name": "Disabled Checked",
+          "snippet": "const DisabledChecked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio\n      disabled checked\n      value=\"disabled-checked\"\n    >\n      {t(\"story.radio_dis_checked\")}\n    </Radio>\n  );\n};",
+          "template": [
+            "const DisabledChecked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Radio",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": " checked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "disabled",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value=\"disabled-checked\"\n    >\n      {t(\"story.radio_dis_checked\")}\n    </Radio>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-radio--long-label": {
+          "id": "components-selection-controls-radio--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Radio value=\"long\">{t(\"story.radio_long_label\")}</Radio>;\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Radio",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value=\"long\">{t(\"story.radio_long_label\")}</Radio>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

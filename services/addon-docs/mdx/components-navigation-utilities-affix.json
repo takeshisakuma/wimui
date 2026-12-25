@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-affix": {
+      "id": "components-navigation-utilities-affix",
+      "name": "components-navigation-utilities-affix",
+      "docs": {
+        "components-navigation-utilities-affix--docs": {
+          "id": "components-navigation-utilities-affix--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/Affix/Affix.mdx",
+          "title": "Components/Navigation Utilities/Affix",
+          "content": "import { Canvas, Meta, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as AffixStories from \"./Affix.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={AffixStories} />\n\n<Title />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.affix_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.affix_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Affix</b></td>\n      <td><T k=\"doc.affix_choice_affix_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Sticky Header</b></td>\n      <td><T k=\"doc.affix_choice_sticky_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Anchor</b></td>\n      <td><T k=\"doc.affix_choice_anchor_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Affix\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.affix_a11y_spec\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_toc_title\" /></b></td>\n      <td><T k=\"doc.affix_scenario_toc\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_cta_title\" /></b></td>\n      <td><T k=\"doc.affix_scenario_cta\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_stats_title\" /></b></td>\n      <td><T k=\"doc.affix_scenario_stats\" /></td>\n    </tr>\n  </tbody>\n</table>\n## <T k=\"doc.guidelines_title\" />\n\n### <T k=\"doc.guideline_best_practices\" />\n<ul>\n  <li><T k=\"doc.affix_best_practice_1\" /></li>\n  <li><T k=\"doc.affix_best_practice_2\" /></li>\n  <li><T k=\"doc.affix_best_practice_3\" /></li>\n  <li><T k=\"doc.affix_best_practice_4\" /></li>\n</ul>\n\n<p><T k=\"doc.affix_long_desc\" /></p>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.affix_best_practice_1\" /></li>\n  <li><T k=\"doc.affix_best_practice_2\" /></li>\n  <li><T k=\"doc.affix_best_practice_4\" /></li>\n</ul>\n\n## <T k=\"doc.usage_examples\" />\n\n### <T k=\"doc.basic_usage\" />\n\n<p><T k=\"doc.affix_basic_desc\" /></p>\n\n<Canvas of={AffixStories.Basic} />\n\n### <T k=\"doc.affix_bottom\" />\n\n<p><T k=\"doc.affix_bottom_desc\" /></p>\n\n<Canvas of={AffixStories.OffsetBottom} />\n\n<Docgen componentName=\"Affix\" section=\"props\" />\n\n<Docgen componentName=\"Affix\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.affix_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Affix\" section=\"i18n\" />\n\n<Docgen componentName=\"Affix\" section=\"test\" />\n",
+          "summary": "## ## Affix Sticky Header Anchor ## ## ## ### ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

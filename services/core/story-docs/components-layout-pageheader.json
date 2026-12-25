@@ -1,0 +1,49 @@
+{
+  "components": {
+    "components-layout-pageheader": {
+      "id": "components-layout-pageheader",
+      "name": "PageHeader",
+      "path": "./stories/layout/PageHeader/PageHeader.stories.tsx",
+      "import": "import { Badge, Breadcrumb, Button, PageHeader, TabNavigation } from 'wimui';",
+      "stories": {
+        "components-layout-pageheader--default": {
+          "id": "components-layout-pageheader--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title\")}\n      description={t(\"story.page_header_desc\")}\n      actions={\n        <>\n          <Button variant=\"outline\">{t(\"story.page_header_action_export\")}</Button>\n          <Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>\n        </>\n      }\n    />\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title\")}\n      description={t(\"story.page_header_desc\")}\n      actions={\n        <>\n          <Button variant=\"outline\">{t(\"story.page_header_action_export\")}</Button>\n          <Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>\n        </>\n      }\n    />\n  );\n};"
+          ],
+          "description": "一覧画面の頭。パンくず・題・要約・操作。primary の面は「新しい申請」の 1 つだけにする。"
+        },
+        "components-layout-pageheader--with-status-and-tabs": {
+          "id": "components-layout-pageheader--with-status-and-tabs",
+          "name": "With Status And Tabs",
+          "snippet": "const WithStatusAndTabs = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [view, setView] = React.useState(\"submitted\");\n  const tabs = [\n    [\"submitted\", \"story.page_header_tab_submitted\"],\n    [\"drafts\", \"story.page_header_tab_drafts\"],\n    [\"returned\", \"story.page_header_tab_returned\"],\n  ] as const;\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title\")}\n      status={<Badge content={t(\"story.page_header_status\")} intent=\"warning\" variant=\"subtle\" size=\"sm\" />}\n      description={t(\"story.page_header_desc\")}\n      actions={<Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>}\n      tabs={\n        <TabNavigation>\n          {tabs.map(([id, key]) => (\n            <TabNavigation.Item\n              key={id}\n              href=\"#\"\n              active={view === id}\n              onClick={(e: React.MouseEvent) => {\n                e.preventDefault();\n                setView(id);\n              }}\n            >\n              {t(key)}\n            </TabNavigation.Item>\n          ))}\n        </TabNavigation>\n      }\n    />\n  );\n};",
+          "template": [
+            "const WithStatusAndTabs = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [view, setView] = React.useState(\"submitted\");\n  const tabs = [\n    [\"submitted\", \"story.page_header_tab_submitted\"],\n    [\"drafts\", \"story.page_header_tab_drafts\"],\n    [\"returned\", \"story.page_header_tab_returned\"],\n  ] as const;\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title\")}\n      status={<Badge content={t(\"story.page_header_status\")} intent=\"warning\" variant=\"subtle\" size=\"sm\" />}\n      description={t(\"story.page_header_desc\")}\n      actions={<Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>}\n      tabs={\n        <TabNavigation>\n          {tabs.map(([id, key]) => (\n            <TabNavigation.Item\n              key={id}\n              href=\"#\"\n              active={view === id}\n              onClick={(e: React.MouseEvent) => {\n                e.preventDefault();\n                setView(id);\n              }}\n            >\n              {t(key)}\n            </TabNavigation.Item>\n          ))}\n        </TabNavigation>\n      }\n    />\n  );\n};"
+          ],
+          "description": "題の隣に状態、いちばん下にページの中の切り替え。"
+        },
+        "components-layout-pageheader--long-title": {
+          "id": "components-layout-pageheader--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title_long\")}\n      status={<Badge content={t(\"story.page_header_status\")} intent=\"warning\" variant=\"subtle\" size=\"sm\" />}\n      actions={\n        <>\n          <Button variant=\"ghost\">{t(\"story.page_header_action_policy\")}</Button>\n          <Button variant=\"outline\">{t(\"story.page_header_action_export\")}</Button>\n          <Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>\n        </>\n      }\n    />\n  );\n};",
+          "template": [
+            "const LongTitle = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <PageHeader\n      breadcrumb={useCrumbs()}\n      title={t(\"story.page_header_title_long\")}\n      status={<Badge content={t(\"story.page_header_status\")} intent=\"warning\" variant=\"subtle\" size=\"sm\" />}\n      actions={\n        <>\n          <Button variant=\"ghost\">{t(\"story.page_header_action_policy\")}</Button>\n          <Button variant=\"outline\">{t(\"story.page_header_action_export\")}</Button>\n          <Button variant=\"solid\">{t(\"story.page_header_action_new\")}</Button>\n        </>\n      }\n    />\n  );\n};"
+          ],
+          "description": "長い題は省略せず折り返す。操作は題の右に入りきらないので、次の行へ回る。"
+        },
+        "components-layout-pageheader--title-only": {
+          "id": "components-layout-pageheader--title-only",
+          "name": "Title Only",
+          "snippet": "const TitleOnly = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PageHeader title={t(\"story.page_header_title\")} />;\n};",
+          "template": [
+            "const TitleOnly = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <PageHeader title={t(\"story.page_header_title\")} />;\n};"
+          ],
+          "description": "題だけ。パンくずも操作も無いページ（設定の 1 ページなど）。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

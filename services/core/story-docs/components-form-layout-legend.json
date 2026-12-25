@@ -1,0 +1,51 @@
+{
+  "components": {
+    "components-form-layout-legend": {
+      "id": "components-form-layout-legend",
+      "name": "Legend",
+      "path": "./stories/typography/Legend/Legend.stories.tsx",
+      "import": "import { Legend } from 'wimui';",
+      "stories": {
+        "components-form-layout-legend--default": {
+          "id": "components-form-layout-legend--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Legend>{t(\"story.legend_title\")}</Legend>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Legend",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.legend_title\")}</Legend>;\n};"
+          ]
+        },
+        "components-form-layout-legend--long-text": {
+          "id": "components-form-layout-legend--long-text",
+          "name": "Long Text",
+          "snippet": "const LongText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Legend>{t(\"story.legend_long\")}</Legend>;\n};",
+          "template": [
+            "const LongText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Legend",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.legend_long\")}</Legend>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

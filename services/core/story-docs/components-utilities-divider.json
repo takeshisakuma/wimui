@@ -1,0 +1,63 @@
+{
+  "components": {
+    "components-utilities-divider": {
+      "id": "components-utilities-divider",
+      "name": "Divider",
+      "path": "./stories/layout/Divider/Divider.stories.tsx",
+      "import": "import { Divider } from 'wimui';",
+      "stories": {
+        "components-utilities-divider--default": {
+          "id": "components-utilities-divider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Divider orientation=\"horizontal\" />;",
+          "template": [
+            "const Default = () => <Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-utilities-divider--vertical": {
+          "id": "components-utilities-divider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Divider orientation=\"vertical\" />;",
+          "template": [
+            "const Vertical = () => <Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

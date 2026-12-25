@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-internal-indicatorbase": {
+      "id": "components-internal-indicatorbase",
+      "name": "components-internal-indicatorbase",
+      "docs": {
+        "components-internal-indicatorbase--docs": {
+          "id": "components-internal-indicatorbase--docs",
+          "name": "Docs",
+          "path": "./stories/internal/IndicatorBase/IndicatorBase.mdx",
+          "title": "Components/Internal/IndicatorBase",
+          "content": "import { Meta, Canvas, Title } from \"@storybook/addon-docs/blocks\";\nimport { T } from \"../../T\";\nimport * as IndicatorBaseStories from \"./IndicatorBase.stories\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={IndicatorBaseStories} />\n\n<Title />\n\n<p><T k=\"doc.indicatorBase_long_desc\" /></p>\n\n---\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.indicatorBase_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.indicatorBase_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>IndicatorBase</b></td>\n      <td><T k=\"doc.indicatorBase_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Badge / Chip / Tag</b></td>\n      <td><T k=\"doc.indicatorBase_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"IndicatorBase\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.indicatorBase_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<ul>\n  <li>\n    <strong><T k=\"doc.scenario_settings_title\" />:</strong> <T k=\"doc.indicatorBase_scenario_1\" />\n  </li>\n  <li>\n    <strong><T k=\"doc.scenario_form_title\" />:</strong> <T k=\"doc.indicatorBase_scenario_2\" />\n  </li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.indicatorBase_best_practice_1\" /></li>\n  <li><T k=\"doc.indicatorBase_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"IndicatorBase\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.indicatorBase_keyboard_desc\" /></p>\n\n<Docgen componentName=\"IndicatorBase\" section=\"i18n\" />\n\n<Docgen componentName=\"IndicatorBase\" section=\"test\" />\n\n---\n\n<Docgen componentName=\"IndicatorBase\" section=\"props\" />\n\n---\n\n## <T k=\"doc.stories\" />\n\n### <T k=\"doc.story_default\" />\n<Canvas of={IndicatorBaseStories.Default} />\n\n### <T k=\"doc.intents\" />\n<Canvas of={IndicatorBaseStories.Intents} />\n\n### <T k=\"doc.variants\" />\n<Canvas of={IndicatorBaseStories.Variants} />\n\n---\n",
+          "summary": "--- ## ## IndicatorBase Badge / Chip / Tag ## ## : : ## ## --- --- ## ### ### ### ---"
+        }
+      }
+    }
+  }
+}

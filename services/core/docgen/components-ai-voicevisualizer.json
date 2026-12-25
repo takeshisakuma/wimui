@@ -1,0 +1,432 @@
+{
+  "components": {
+    "components-ai-voicevisualizer": {
+      "id": "components-ai-voicevisualizer",
+      "path": "./stories/ai/VoiceVisualizer/VoiceVisualizer.stories.tsx",
+      "name": "VoiceVisualizer",
+      "description": "VoiceVisualizer renders an SVG audio-level indicator.\nIn bars mode it shows animated vertical bars; in waveform mode it shows\na smooth time-domain waveform. Both modes accept live amplitude data from\nthe Web Audio API AnalyserNode, and fall back to a looping idle animation\nwhen no data is provided. With `progress` it shows how far a recorded clip\nhas been played.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VoiceVisualizer",
+        "exportName": "VoiceVisualizer",
+        "filePath": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx",
+        "props": {
+          "mode": {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bars\" | \"waveform\"",
+              "value": [
+                {
+                  "value": "\"bars\""
+                },
+                {
+                  "value": "\"waveform\""
+                }
+              ]
+            },
+            "description": "Visualization style",
+            "defaultValue": {
+              "value": "\"bars\""
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Normalized amplitude values (0–1) per slot.\nWhen omitted, a looping idle animation plays.\nFor bars: one value per bar (with `barCount=\"auto\"` the values are resampled to the bar count).\nFor waveform: time-domain samples.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "isActive": {
+            "name": "isActive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether audio is live (recording or playing). When false the visualizer holds still\nat full strength — a finished recording is not dimmed. Use `disabled` to dim it.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Dims the visualizer to show that no audio can be captured or played\n(e.g. microphone permission not granted)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "progress": {
+            "name": "progress",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Playback position (0–1) of a recorded clip. The part before it is drawn in the\nsentiment color and the rest in a neutral color. Has effect only with `data`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "barCount": {
+            "name": "barCount",
+            "required": false,
+            "type": {
+              "name": "number | \"auto\" | undefined"
+            },
+            "description": "Number of bars — bars mode only. `\"auto\"` fits as many bars as the width allows\n(bar width and gap stay fixed); a number draws that many bars as a centered cluster.",
+            "defaultValue": {
+              "value": "\"auto\""
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number | \"fill\" | undefined"
+            },
+            "description": "Rendered height in pixels, or `\"fill\"` to follow the parent's height\n(the parent needs a definite height)",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "sentiment": {
+            "name": "sentiment",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"positive\" | \"caution\" | \"negative\" | \"informative\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"positive\""
+                },
+                {
+                  "value": "\"caution\""
+                },
+                {
+                  "value": "\"negative\""
+                },
+                {
+                  "value": "\"informative\""
+                }
+              ]
+            },
+            "description": "Sentiment context for coloring (default 'neutral')",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label describing the audio; when omitted the visualizer is\nhidden from assistive tech",
+            "defaultValue": null,
+            "parent": {
+              "name": "VoiceVisualizerProps",
+              "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VoiceVisualizerProps",
+                "fileName": "src/components/ai/VoiceVisualizer/VoiceVisualizer.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 485
+          }
+        ]
+      },
+      "argTypes": {
+        "mode": {
+          "name": "mode",
+          "description": "Visualization style",
+          "type": {
+            "required": false,
+            "raw": "\"bars\" | \"waveform\"",
+            "name": "enum",
+            "value": [
+              "bars",
+              "waveform"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bars\" | \"waveform\""
+            },
+            "defaultValue": {
+              "summary": "\"bars\""
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "Normalized amplitude values (0–1) per slot.\nWhen omitted, a looping idle animation plays.\nFor bars: one value per bar (with `barCount=\"auto\"` the values are resampled to the bar count).\nFor waveform: time-domain samples.",
+          "type": {
+            "required": false,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "isActive": {
+          "name": "isActive",
+          "description": "Whether audio is live (recording or playing). When false the visualizer holds still\nat full strength — a finished recording is not dimmed. Use `disabled` to dim it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Dims the visualizer to show that no audio can be captured or played\n(e.g. microphone permission not granted)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "progress": {
+          "name": "progress",
+          "description": "Playback position (0–1) of a recorded clip. The part before it is drawn in the\nsentiment color and the rest in a neutral color. Has effect only with `data`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "barCount": {
+          "name": "barCount",
+          "description": "Number of bars — bars mode only. `\"auto\"` fits as many bars as the width allows\n(bar width and gap stay fixed); a number draws that many bars as a centered cluster.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | \"auto\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | \"auto\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"auto\""
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Rendered height in pixels, or `\"fill\"` to follow the parent's height\n(the parent needs a definite height)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | \"fill\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | \"fill\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sentiment": {
+          "name": "sentiment",
+          "description": "Sentiment context for coloring (default 'neutral')",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"positive\" | \"caution\" | \"negative\" | \"informative\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "positive",
+              "caution",
+              "negative",
+              "informative"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"positive\" | \"caution\" | \"negative\" | \"informative\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible label describing the audio; when omitted the visualizer is\nhidden from assistive tech",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Pr as t}from"./iframe-CvmJBRe3.js";var n,r,i,a;function o(){return(o=e((()=>{n=t(),r=(e,t,n)=>Math.max(t,Math.min(e,n)),i=(e,t,n)=>Math.max(n,Math.round((t-e)/10/n)*n),a=(e,t,i)=>{let a=n.useCallback(n=>{let a=Math.round((n-e)/i);return r(e+a*i,e,t)},[e,t,i]),o=n.useCallback((n,i)=>{if(!i)return e;let o=i.getBoundingClientRect(),s=e+r((n-o.left)/o.width,0,1)*(t-e);return a(s)},[a,t,e]);return{clamp:r,alignToStep:a,calculateValue:o}}})))()}export{i as n,a as r,o as t};

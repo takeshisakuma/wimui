@@ -1,0 +1,414 @@
+{
+  "components": {
+    "components-buttons-splitbutton": {
+      "id": "components-buttons-splitbutton",
+      "path": "./stories/form/SplitButton/SplitButton.stories.tsx",
+      "name": "SplitButton",
+      "description": "A main action with a menu of related actions behind a toggle.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No\n\n`ButtonGroup` + `Dropdown` で組める形ではあるが、**組み方に落とし穴がある**ので\n部品にした（T47 ②）。落とし穴は 2 つ:\n\n  1. **トグル側にアクセシブル名が無くなる**。矢印しか描かないので、\n     名前を与えないと `button` が無名になる。`toggleLabel` を必須にして\n     型で防ぐ（T53 で `Progress` に入れたのと同じ考え方）\n  2. **2 つのボタンが 1 つのコントロールに見えない**。角丸と枠が二重になるので、\n     隣り合う辺の角丸を落とし、境界の枠を 1 本に見せる必要がある\n\n主ボタンとトグルは同じ `variant` / `intent` / `size` を受け取る。片方だけ\n変えられると「1 つのコントロール」という前提が崩れるため、個別指定は持たない。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SplitButton",
+        "exportName": "SplitButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLDivElement> & MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Called when the main action is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the main action.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": true,
+            "type": {
+              "name": "SplitButtonAction[]",
+              "element": {
+                "name": "SplitButtonAction"
+              }
+            },
+            "description": "Secondary actions listed behind the toggle.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style, applied to both halves so they read as one control.",
+            "defaultValue": {
+              "value": "\"solid\""
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "Intent (semantic color), applied to both halves.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of both halves.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable the whole control.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show a loading state on the main action.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          },
+          "toggleLabel": {
+            "name": "toggleLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the toggle half. The main half is named by its own text,\nbut the toggle only shows a chevron, so it needs one of its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SplitButtonProps",
+              "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SplitButton/SplitButton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "onClick": {
+          "name": "onClick",
+          "description": "Called when the main action is pressed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLDivElement> & MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLDivElement> & MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Text of the main action.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Secondary actions listed behind the toggle.",
+          "type": {
+            "required": true,
+            "raw": "SplitButtonAction[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SplitButtonAction"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SplitButtonAction[]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style, applied to both halves so they read as one control.",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic color), applied to both halves.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of both halves.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disable the whole control.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Show a loading state on the main action.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "toggleLabel": {
+          "name": "toggleLabel",
+          "description": "Accessible name for the toggle half. The main half is named by its own text,\nbut the toggle only shows a chevron, so it needs one of its own.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

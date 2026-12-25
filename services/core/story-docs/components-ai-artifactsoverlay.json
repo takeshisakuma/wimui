@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-ai-artifactsoverlay": {
+      "id": "components-ai-artifactsoverlay",
+      "name": "ArtifactsOverlay",
+      "path": "./stories/ai/ArtifactsOverlay/ArtifactsOverlay.stories.tsx",
+      "import": "import { ArtifactsOverlay, Button, MarkdownRenderer } from 'wimui';",
+      "stories": {
+        "components-ai-artifactsoverlay--default": {
+          "id": "components-ai-artifactsoverlay--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <div style={{ display: \"grid\", placeItems: \"center\", height: \"100vh\" }}>\n      <Button onClick={() => setOpen(true)}>{t(\"story.artifacts_overlay_open_btn\")}</Button>\n      <ArtifactsOverlay\n        open={open}\n        onOpenChange={setOpen}\n        title={t(\"story.artifacts_overlay_title\")}\n        subtitle={t(\"story.artifacts_overlay_subtitle\")}\n        showFullscreenToggle\n      >\n        <MarkdownRenderer content={t(\"story.artifacts_overlay_content\")} />\n      </ArtifactsOverlay>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <div style={{ display: \"grid\", placeItems: \"center\", height: \"100vh\" }}>\n      <Button onClick={() => setOpen(true)}>{t(\"story.artifacts_overlay_open_btn\")}</Button>\n      <ArtifactsOverlay\n        open={open}\n        onOpenChange={setOpen}\n        title={t(\"story.artifacts_overlay_title\")}\n        subtitle={t(\"story.artifacts_overlay_subtitle\")}\n        showFullscreenToggle\n      >\n        <MarkdownRenderer content={t(\"story.artifacts_overlay_content\")} />\n      </ArtifactsOverlay>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

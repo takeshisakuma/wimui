@@ -1,0 +1,296 @@
+{
+  "components": {
+    "components-ai-thoughtprocess": {
+      "id": "components-ai-thoughtprocess",
+      "path": "./stories/ai/ThoughtProcess/ThoughtProcess.stories.tsx",
+      "name": "ThoughtProcess",
+      "description": "ThoughtProcess visualizes AI reasoning steps using the Timeline design language.\nSupports collapsible panels with accessible aria-expanded/aria-controls.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThoughtProcess",
+        "exportName": "ThoughtProcess",
+        "filePath": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Reasoning steps to display (typically ThoughtStep elements)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Header title",
+            "defaultValue": {
+              "value": "\"Thinking Process\""
+            },
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "titleLevel": {
+            "name": "titleLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Heading level of the title when `isCollapsible` is false. Match it to the\npage: under an `h1` use `2`, under an `h3` use `4`. Has no effect when\n`isCollapsible` is true, where the title is a toggle button, not a heading.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "isCollapsible": {
+            "name": "isCollapsible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the body can be collapsed",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "defaultExpanded": {
+            "name": "defaultExpanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial expanded state (only relevant when isCollapsible is true)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          },
+          "isThinking": {
+            "name": "isThinking",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the AI is currently thinking (shows a pulsating background)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThoughtProcessProps",
+              "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThoughtProcessProps",
+                "fileName": "src/components/ai/ThoughtProcess/ThoughtProcess.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Reasoning steps to display (typically ThoughtStep elements)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Header title",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Thinking Process\""
+            }
+          }
+        },
+        "titleLevel": {
+          "name": "titleLevel",
+          "description": "Heading level of the title when `isCollapsible` is false. Match it to the\npage: under an `h1` use `2`, under an `h3` use `4`. Has no effect when\n`isCollapsible` is true, where the title is a toggle button, not a heading.",
+          "type": {
+            "required": false,
+            "raw": "2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isCollapsible": {
+          "name": "isCollapsible",
+          "description": "Whether the body can be collapsed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "defaultExpanded": {
+          "name": "defaultExpanded",
+          "description": "Initial expanded state (only relevant when isCollapsible is true)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "isThinking": {
+          "name": "isThinking",
+          "description": "Whether the AI is currently thinking (shows a pulsating background)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

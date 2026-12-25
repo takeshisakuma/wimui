@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-keyboardshortcuts": {
+      "id": "components-navigation-utilities-keyboardshortcuts",
+      "name": "components-navigation-utilities-keyboardshortcuts",
+      "docs": {
+        "components-navigation-utilities-keyboardshortcuts--docs": {
+          "id": "components-navigation-utilities-keyboardshortcuts--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/KeyboardShortcuts/KeyboardShortcuts.mdx",
+          "title": "Components/Navigation Utilities/KeyboardShortcuts",
+          "content": "import { Meta, Canvas, Controls, Title, Primary } from \"@storybook/blocks\";\nimport * as KeyboardShortcutsStories from \"./KeyboardShortcuts.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={KeyboardShortcutsStories} />\n\n<Title />\n\n<p style={{ margin: \"0 0 16px\", fontSize: \"var(--wim-font-size-lg)\", lineHeight: \"var(--wim-line-height-loose)\", color: \"var(--wim-color-text-secondary)\" }}>\n  <T k=\"doc.ks_desc\" />\n</p>\n\n<p><T k=\"doc.ks_long_desc\" /></p>\n\n<Primary />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.ks_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.ks_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>KeyboardShortcuts</b></td>\n      <td><T k=\"doc.ks_choice_use_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Tooltip</b></td>\n      <td><T k=\"doc.ks_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"KeyboardShortcuts\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.ks_a11y_spec\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Help Dialog</b></td>\n      <td><T k=\"doc.ks_scenario_help\" /></td>\n    </tr>\n    <tr>\n      <td><b>Settings</b></td>\n      <td><T k=\"doc.ks_scenario_settings\" /></td>\n    </tr>\n    <tr>\n      <td><b>Onboarding</b></td>\n      <td><T k=\"doc.ks_scenario_onboarding\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.ks_best_practice_1\" /></li>\n  <li><T k=\"doc.ks_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"KeyboardShortcuts\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.default\" />\n<Canvas of={KeyboardShortcutsStories.Default} />\n\n### <T k=\"doc.keyboardshortcuts_with_title\" />\n<Canvas of={KeyboardShortcutsStories.WithTitle} />\n\n### <T k=\"doc.sizes\" />\n<Canvas of={KeyboardShortcutsStories.Small} />\n<Canvas of={KeyboardShortcutsStories.Large} />\n\n### <T k=\"doc.keyboardshortcuts_mac_style\" />\n<Canvas of={KeyboardShortcutsStories.MacStyle} />\n\n<Docgen componentName=\"KeyboardShortcuts\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.ks_keyboard_desc\" /></p>\n\n<Docgen componentName=\"KeyboardShortcuts\" section=\"i18n\" />\n\n<Docgen componentName=\"KeyboardShortcuts\" section=\"test\" />\n",
+          "summary": "## ## KeyboardShortcuts Tooltip ## ## Help Dialog Settings Onboarding ## ## ### ### ### ##..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "components": {
+    "components-form-layout-label": {
+      "id": "components-form-layout-label",
+      "path": "./stories/typography/Label/Label.stories.tsx",
+      "name": "Label",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Label",
+        "exportName": "Label",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the Label will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LabelProps",
+              "fileName": "src/components/typography/Label/Label.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LabelProps",
+                "fileName": "src/components/typography/Label/Label.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The main label text or element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldLabelContentProps",
+              "fileName": "src/components/_internal/FieldLabelContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/FieldLabelContent.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is mandatory. If true, displays a required badge.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldLabelContentProps",
+              "fileName": "src/components/_internal/FieldLabelContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/FieldLabelContent.tsx"
+              }
+            ]
+          },
+          "requiredLabel": {
+            "name": "requiredLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom text or element for the required badge.\nDefaults to the localized `form.required` string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldLabelContentProps",
+              "fileName": "src/components/_internal/FieldLabelContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/FieldLabelContent.tsx"
+              }
+            ]
+          },
+          "showOptional": {
+            "name": "showOptional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display an optional badge when `required` is false.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldLabelContentProps",
+              "fileName": "src/components/_internal/FieldLabelContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/FieldLabelContent.tsx"
+              }
+            ]
+          },
+          "optionalLabel": {
+            "name": "optionalLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom text or element for the optional badge.\nDefaults to the localized `form.optional` string.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldLabelContentProps",
+              "fileName": "src/components/_internal/FieldLabelContent.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/_internal/FieldLabelContent.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "LabelHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 282
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the Label will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The main label text or element.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the field is mandatory. If true, displays a required badge.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "requiredLabel": {
+          "name": "requiredLabel",
+          "description": "Custom text or element for the required badge.\nDefaults to the localized `form.required` string.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "showOptional": {
+          "name": "showOptional",
+          "description": "Whether to display an optional badge when `required` is false.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "optionalLabel": {
+          "name": "optionalLabel",
+          "description": "Custom text or element for the optional badge.\nDefaults to the localized `form.optional` string.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-loading-states-loadingoverlay": {
+      "id": "components-loading-states-loadingoverlay",
+      "name": "components-loading-states-loadingoverlay",
+      "docs": {
+        "components-loading-states-loadingoverlay--docs": {
+          "id": "components-loading-states-loadingoverlay--docs",
+          "name": "Docs",
+          "path": "./stories/feedback/LoadingOverlay/LoadingOverlay.mdx",
+          "title": "Components/Loading States/LoadingOverlay",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as LoadingOverlayStories from \"./LoadingOverlay.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={LoadingOverlayStories} />\n\n<Title />\n\n<p><T k=\"doc.loadingoverlay_long_desc\" /></p>\n\n<Primary />\n\n<Docgen componentName=\"LoadingOverlay\" section=\"props\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.loadingoverlay_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.loadingoverlay_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>LoadingOverlay</b></td>\n      <td><T k=\"doc.loadingoverlay_choice_loadingoverlay_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Skeleton</b></td>\n      <td><T k=\"doc.loadingoverlay_choice_skeleton_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Spinner</b></td>\n      <td><T k=\"doc.loadingoverlay_choice_spinner_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"LoadingOverlay\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.loadingoverlay_a11y_busy\" /></li>\n  <li><T k=\"doc.loadingoverlay_a11y_3\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_form_title\" /></b></td>\n      <td><T k=\"doc.loadingoverlay_scenario_form\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_init_title\" /></b></td>\n      <td><T k=\"doc.loadingoverlay_scenario_init\" /></td>\n    </tr>\n  </tbody>\n</table>\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.loadingoverlay_best_practice_1\" /></li>\n  <li><T k=\"doc.loadingoverlay_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.example\" />\n\n### <T k=\"doc.loadingoverlay_with_message\" />\n<p><T k=\"doc.loadingoverlay_ex_message\" /></p>\n<Canvas of={LoadingOverlayStories.WithMessage} />\n\n### <T k=\"doc.full_screen\" />\n<p><T k=\"doc.loadingoverlay_ex_full\" /></p>\n<Canvas of={LoadingOverlayStories.FullScreen} />\n\n<Docgen componentName=\"LoadingOverlay\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.loadingoverlay_keyboard_desc\" /></p>\n\n<Docgen componentName=\"LoadingOverlay\" section=\"i18n\" />\n\n<Docgen componentName=\"LoadingOverlay\" section=\"test\" />\n",
+          "summary": "## ## LoadingOverlay Skeleton Spinner ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

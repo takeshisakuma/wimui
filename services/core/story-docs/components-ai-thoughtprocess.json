@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-ai-thoughtprocess": {
+      "id": "components-ai-thoughtprocess",
+      "name": "ThoughtProcess",
+      "path": "./stories/ai/ThoughtProcess/ThoughtProcess.stories.tsx",
+      "import": "import { ThoughtProcess, ThoughtStep } from 'wimui';",
+      "stories": {
+        "components-ai-thoughtprocess--basic": {
+          "id": "components-ai-thoughtprocess--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_basic\")}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step3_label\")} status=\"pending\">\n          {t(\"story.thoughtprocess_step3_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step4_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_step4_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_basic\")}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step3_label\")} status=\"pending\">\n          {t(\"story.thoughtprocess_step3_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step4_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_step4_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-thoughtprocess--complex-reasoning": {
+          "id": "components-ai-thoughtprocess--complex-reasoning",
+          "name": "Complex Reasoning",
+          "snippet": "const ComplexReasoning = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_complex\")} defaultExpanded={true}>\n        <ThoughtStep label={t(\"story.thoughtprocess_intent_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_intent_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_retrieval_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_retrieval_content\")}\n          {/* i18n-ignore-start — 実在リソースの固有名詞のため英語のまま */}\n          <ul>\n            <li>State of JS 2023</li>\n            <li>React 19 release notes</li>\n            <li>Vue 3.4 performance benchmarks</li>\n          </ul>\n          {/* i18n-ignore-end */}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_conflict_label\")} status=\"error\">\n          {t(\"story.thoughtprocess_conflict_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_correction_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_correction_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_synthesis_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_synthesis_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};",
+          "template": [
+            "const ComplexReasoning = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_complex\")} defaultExpanded={true}>\n        <ThoughtStep label={t(\"story.thoughtprocess_intent_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_intent_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_retrieval_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_retrieval_content\")}\n          {/* i18n-ignore-start — 実在リソースの固有名詞のため英語のまま */}\n          <ul>\n            <li>State of JS 2023</li>\n            <li>React 19 release notes</li>\n            <li>Vue 3.4 performance benchmarks</li>\n          </ul>\n          {/* i18n-ignore-end */}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_conflict_label\")} status=\"error\">\n          {t(\"story.thoughtprocess_conflict_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_correction_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_correction_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_synthesis_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_synthesis_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-thoughtprocess--static": {
+          "id": "components-ai-thoughtprocess--static",
+          "name": "Static",
+          "snippet": "const Static = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess isCollapsible={false} title={t(\"story.thoughtprocess_title_static\")}>\n        <ThoughtStep status=\"completed\">{t(\"story.thoughtprocess_static1\")}</ThoughtStep>\n        <ThoughtStep status=\"completed\">{t(\"story.thoughtprocess_static2\")}</ThoughtStep>\n        <ThoughtStep status=\"completed\" isLast>{t(\"story.thoughtprocess_static3\")}</ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};",
+          "template": [
+            "const Static = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess isCollapsible={false} title={t(\"story.thoughtprocess_title_static\")}>\n        <ThoughtStep status=\"completed\">{t(\"story.thoughtprocess_static1\")}</ThoughtStep>\n        <ThoughtStep status=\"completed\">{t(\"story.thoughtprocess_static2\")}</ThoughtStep>\n        <ThoughtStep status=\"completed\" isLast>{t(\"story.thoughtprocess_static3\")}</ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-thoughtprocess--thinking": {
+          "id": "components-ai-thoughtprocess--thinking",
+          "name": "Thinking",
+          "snippet": "const Thinking = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_thinking\")} isThinking={true}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};",
+          "template": [
+            "const Thinking = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_thinking\")} isThinking={true}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"pending\" isLast>\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-thoughtprocess--streaming": {
+          "id": "components-ai-thoughtprocess--streaming",
+          "name": "Streaming",
+          "snippet": "const Streaming = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_streaming\")}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"pending\" isStreaming={true} isLast>\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};",
+          "template": [
+            "const Streaming = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <ThoughtProcess title={t(\"story.thoughtprocess_title_streaming\")}>\n        <ThoughtStep label={t(\"story.thoughtprocess_step1_label\")} status=\"completed\">\n          {t(\"story.thoughtprocess_step1_content\")}\n        </ThoughtStep>\n        <ThoughtStep label={t(\"story.thoughtprocess_step2_label\")} status=\"pending\" isStreaming={true} isLast>\n          {t(\"story.thoughtprocess_step2_content\")}\n        </ThoughtStep>\n      </ThoughtProcess>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

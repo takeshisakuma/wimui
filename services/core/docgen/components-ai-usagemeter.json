@@ -1,0 +1,365 @@
+{
+  "components": {
+    "components-ai-usagemeter": {
+      "id": "components-ai-usagemeter",
+      "path": "./stories/ai/UsageMeter/UsageMeter.stories.tsx",
+      "name": "UsageMeter",
+      "description": "UsageMeter (also exported as TokenCounter) visualizes token consumption\nagainst a budget such as a model's context window — a labeled bar plus a\nnumeric readout that shifts to warning and danger colors near the limit.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UsageMeter",
+        "exportName": "UsageMeter",
+        "filePath": "src/components/ai/UsageMeter/UsageMeter.tsx",
+        "props": {
+          "used": {
+            "name": "used",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of tokens used so far",
+            "defaultValue": null,
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum available tokens (e.g. the context window). Omit for a counter-only display.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the meter",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "showBar": {
+            "name": "showBar",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render the progress bar (requires `max`)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "showPercentage": {
+            "name": "showPercentage",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the percentage instead of the raw count in the readout",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "warnThreshold": {
+            "name": "warnThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Fraction (0–1) at which the meter turns to the warning color",
+            "defaultValue": {
+              "value": "0.75"
+            },
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "dangerThreshold": {
+            "name": "dangerThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Fraction (0–1) at which the meter turns to the danger color",
+            "defaultValue": {
+              "value": "0.9"
+            },
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "UsageMeterLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": null,
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "UsageMeterProps",
+              "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UsageMeterProps",
+                "fileName": "src/components/ai/UsageMeter/UsageMeter.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "used": {
+          "name": "used",
+          "description": "Number of tokens used so far",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum available tokens (e.g. the context window). Omit for a counter-only display.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the meter",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "showBar": {
+          "name": "showBar",
+          "description": "Whether to render the progress bar (requires `max`)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showPercentage": {
+          "name": "showPercentage",
+          "description": "Whether to show the percentage instead of the raw count in the readout",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "warnThreshold": {
+          "name": "warnThreshold",
+          "description": "Fraction (0–1) at which the meter turns to the warning color",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.75"
+            }
+          }
+        },
+        "dangerThreshold": {
+          "name": "dangerThreshold",
+          "description": "Fraction (0–1) at which the meter turns to the danger color",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.9"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "UsageMeterLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "UsageMeterLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

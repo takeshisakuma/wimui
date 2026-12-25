@@ -1,0 +1,599 @@
+{
+  "components": {
+    "components-selection-controls-chip": {
+      "id": "components-selection-controls-chip",
+      "path": "./stories/data-display/Chip/Chip.stories.tsx",
+      "name": "Chip",
+      "description": "Selection Controls/Chip Component",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Chip",
+        "exportName": "Chip",
+        "filePath": "src/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            },
+            "description": "Content to display (alternative to children)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLElement> & ((e: MouseEvent<HTMLButtonElement | HTMLSpanElement, MouseEvent>) => void)"
+            },
+            "description": "Click event. When provided, the chip behaves as a button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the chip will be rendered as its child, merging its props onto that child.\nCannot be combined with `onDelete` (T99).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "onDelete": {
+            "name": "onDelete",
+            "required": false,
+            "type": {
+              "name": "(e: SyntheticEvent<Element, Event>) => void"
+            },
+            "description": "Delete event. When provided, a × button is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Avatar (e.g. an image or initials)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the chip is selected",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the chip is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "Intent (semantic state)",
+            "defaultValue": {
+              "value": "\"neutral\""
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"subtle\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"subtle\""
+                }
+              ]
+            },
+            "description": "Visual style variant",
+            "defaultValue": {
+              "value": "\"solid\""
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          },
+          "deleteAriaLabel": {
+            "name": "deleteAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the delete button. By default it names a text chip (\"Delete {content}\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/data-display/Chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Chip/Chip.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 276
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Content to display (alternative to children)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>) | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to display",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Click event. When provided, the chip behaves as a button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLElement> & ((e: MouseEvent<HTMLButtonElement | HTMLSpanElement, MouseEvent>) => void)"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLElement> & ((e: MouseEvent<HTMLButtonElement | HTMLSpanElement, MouseEvent>) => void)"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the chip will be rendered as its child, merging its props onto that child.\nCannot be combined with `onDelete` (T99).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onDelete": {
+          "name": "onDelete",
+          "description": "Delete event. When provided, a × button is shown.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: SyntheticEvent<Element, Event>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: SyntheticEvent<Element, Event>) => void"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "Avatar (e.g. an image or initials)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Whether the chip is selected",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the chip is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic state)",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"neutral\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"subtle\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "subtle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"subtle\""
+            },
+            "defaultValue": {
+              "summary": "\"solid\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "deleteAriaLabel": {
+          "name": "deleteAriaLabel",
+          "description": "Accessible label for the delete button. By default it names a text chip (\"Delete {content}\").",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

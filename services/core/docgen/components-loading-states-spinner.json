@@ -1,0 +1,215 @@
+{
+  "components": {
+    "components-loading-states-spinner": {
+      "id": "components-loading-states-spinner",
+      "path": "./stories/feedback/Spinner/Spinner.stories.tsx",
+      "name": "Spinner",
+      "description": "Rotating indicator that shows something is loading.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/index.ts",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the spinner. Accepts a design token color name or \"currentColor\".",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Size of the spinner.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text label displayed next to the spinner.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "labelPosition": {
+            "name": "labelPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"right\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Position of the label relative to the spinner.",
+            "defaultValue": {
+              "value": "\"right\""
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Spinner/Spinner.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Color of the spinner. Accepts a design token color name or \"currentColor\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the spinner.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text label displayed next to the spinner.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labelPosition": {
+          "name": "labelPosition",
+          "description": "Position of the label relative to the spinner.",
+          "type": {
+            "required": false,
+            "raw": "\"right\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "right",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"right\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "\"right\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

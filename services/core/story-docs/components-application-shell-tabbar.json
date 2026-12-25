@@ -1,0 +1,73 @@
+{
+  "components": {
+    "components-application-shell-tabbar": {
+      "id": "components-application-shell-tabbar",
+      "name": "TabBar",
+      "path": "./stories/navigation/TabBar/TabBar.stories.tsx",
+      "import": "import { Icon, TabBar } from 'wimui';",
+      "stories": {
+        "components-application-shell-tabbar--default": {
+          "id": "components-application-shell-tabbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div\n      style={{ height: \"100vh\", background: \"var(--wim-color-surface-variant)\", position: \"relative\" }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        {t(\"story.tabbar_content_prefix\")} {activeTab} {t(\"story.tabbar_tab\")}\n      </div>\n      <TabBar style={{}}>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"CircleIcon\" />}\n          label={t(\"story.common_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          label={t(\"story.common_search\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"notifications\"}\n          onClick={() => setActiveTab(\"notifications\")}\n          icon={<Icon name=\"StarIcon\" />}\n          label={t(\"story.common_alerts\")}\n          badge=\"3\"\n        />\n        <TabBar.Item\n          active={activeTab === \"profile\"}\n          onClick={() => setActiveTab(\"profile\")}\n          icon={<Icon name=\"SquareIcon\" />}\n          label={t(\"story.common_profile\")}\n        />\n      </TabBar>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div\n      style={{ height: \"100vh\", background: \"var(--wim-color-surface-variant)\", position: \"relative\" }}\n    >\n      <div style={{ padding: \"20px\" }}>\n        {t(\"story.tabbar_content_prefix\")} {activeTab} {t(\"story.tabbar_tab\")}\n      </div>\n      <TabBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{}}>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"CircleIcon\" />}\n          label={t(\"story.common_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          label={t(\"story.common_search\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"notifications\"}\n          onClick={() => setActiveTab(\"notifications\")}\n          icon={<Icon name=\"StarIcon\" />}\n          label={t(\"story.common_alerts\")}\n          badge=\"3\"\n        />\n        <TabBar.Item\n          active={activeTab === \"profile\"}\n          onClick={() => setActiveTab(\"profile\")}\n          icon={<Icon name=\"SquareIcon\" />}\n          label={t(\"story.common_profile\")}\n        />\n      </TabBar>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-application-shell-tabbar--without-labels": {
+          "id": "components-application-shell-tabbar--without-labels",
+          "name": "Without Labels",
+          "snippet": "const WithoutLabels = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div\n      style={{ height: \"100vh\", background: \"var(--wim-color-surface-variant)\", position: \"relative\" }}\n    >\n      <TabBar style={{}}>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"CircleIcon\" />}\n          aria-label={t(\"story.tabbar_aria_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"grid\"}\n          onClick={() => setActiveTab(\"grid\")}\n          icon={<Icon name=\"MaximizeIcon\" />}\n          aria-label={t(\"story.tabbar_aria_grid\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          aria-label={t(\"action.search\")}\n        />\n      </TabBar>\n    </div>\n  );\n};",
+          "template": [
+            "const WithoutLabels = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div\n      style={{ height: \"100vh\", background: \"var(--wim-color-surface-variant)\", position: \"relative\" }}\n    >\n      <TabBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{}}>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"CircleIcon\" />}\n          aria-label={t(\"story.tabbar_aria_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"grid\"}\n          onClick={() => setActiveTab(\"grid\")}\n          icon={<Icon name=\"MaximizeIcon\" />}\n          aria-label={t(\"story.tabbar_aria_grid\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          aria-label={t(\"action.search\")}\n        />\n      </TabBar>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-application-shell-tabbar--fixed": {
+          "id": "components-application-shell-tabbar--fixed",
+          "name": "Fixed",
+          "snippet": "const Fixed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div style={{ background: \"var(--wim-color-surface-variant)\", minHeight: \"100vh\" }}>\n      <div style={{ padding: \"20px\", paddingBottom: \"100px\" }}>\n        <h2>{t(\"story.tabbar_fixed_title\")}</h2>\n        <p>{t(\"story.tabbar_fixed_desc\")}</p>\n        {Array.from({ length: 20 }).map((_, i) => (\n          <p key={i}>\n            {t(\"story.tabbar_line\")} {i + 1} {t(\"story.tabbar_long_content\")}\n          </p>\n        ))}\n      </div>\n      <TabBar fixed>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"HomeIcon\" />}\n          label={t(\"story.common_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          label={t(\"story.common_search\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"profile\"}\n          onClick={() => setActiveTab(\"profile\")}\n          icon={<Icon name=\"UserIcon\" />}\n          label={t(\"story.common_profile\")}\n        />\n      </TabBar>\n    </div>\n  );\n};",
+          "template": [
+            "const Fixed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [activeTab, setActiveTab] = React.useState(\"home\");\n  return (\n    <div style={{ background: \"var(--wim-color-surface-variant)\", minHeight: \"100vh\" }}>\n      <div style={{ padding: \"20px\", paddingBottom: \"100px\" }}>\n        <h2>{t(\"story.tabbar_fixed_title\")}</h2>\n        <p>{t(\"story.tabbar_fixed_desc\")}</p>\n        {Array.from({ length: 20 }).map((_, i) => (\n          <p key={i}>\n            {t(\"story.tabbar_line\")} {i + 1} {t(\"story.tabbar_long_content\")}\n          </p>\n        ))}\n      </div>\n      <TabBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fixed",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fixed>\n        <TabBar.Item\n          active={activeTab === \"home\"}\n          onClick={() => setActiveTab(\"home\")}\n          icon={<Icon name=\"HomeIcon\" />}\n          label={t(\"story.common_home\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"search\"}\n          onClick={() => setActiveTab(\"search\")}\n          icon={<Icon name=\"SearchIcon\" />}\n          label={t(\"story.common_search\")}\n        />\n        <TabBar.Item\n          active={activeTab === \"profile\"}\n          onClick={() => setActiveTab(\"profile\")}\n          icon={<Icon name=\"UserIcon\" />}\n          label={t(\"story.common_profile\")}\n        />\n      </TabBar>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

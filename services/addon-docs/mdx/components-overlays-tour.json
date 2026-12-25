@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-overlays-tour": {
+      "id": "components-overlays-tour",
+      "name": "components-overlays-tour",
+      "docs": {
+        "components-overlays-tour--docs": {
+          "id": "components-overlays-tour--docs",
+          "name": "Docs",
+          "path": "./stories/feedback/Tour/Tour.mdx",
+          "title": "Components/Overlays/Tour",
+          "content": "import {\n  Meta,\n  Title,\n  Description,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as TourStories from \"./Tour.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={TourStories} />\n\n<Title />\n\n<Description>\n  <p><T k=\"doc.tour_feature_desc\" /></p>\n</Description>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.tour_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Tour</b></td>\n      <td><T k=\"doc.tour_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Tooltip</b></td>\n      <td><T k=\"doc.tour_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Tour\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.tour_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.tour_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_nav_title\" /></strong></td>\n      <td><T k=\"doc.tour_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.tour_best_practice_1\" /></li>\n  <li><T k=\"doc.tour_best_practice_2\" /></li>\n</ul>\n\n<Primary />\n\n<Docgen componentName=\"Tour\" section=\"props\" />\n\n## <T k=\"doc.usage\" />\n<p>\n  <T k=\"doc.tour_usage_desc\" />\n</p>\n\n<Canvas of={TourStories.Default} />\n\n<Docgen componentName=\"Tour\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.tour_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Tour\" section=\"i18n\" />\n\n<Docgen componentName=\"Tour\" section=\"test\" />\n",
+          "summary": "## ## Tour Tooltip ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

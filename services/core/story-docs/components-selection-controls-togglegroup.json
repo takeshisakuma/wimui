@@ -1,0 +1,223 @@
+{
+  "components": {
+    "components-selection-controls-togglegroup": {
+      "id": "components-selection-controls-togglegroup",
+      "name": "ToggleGroup",
+      "path": "./stories/form/ToggleGroup/ToggleGroup.stories.tsx",
+      "import": "import { ToggleGroup } from 'wimui';",
+      "stories": {
+        "components-selection-controls-togglegroup--single-selection": {
+          "id": "components-selection-controls-togglegroup--single-selection",
+          "name": "Single Selection",
+          "snippet": "const SingleSelection = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup\n      options={options}\n      selectionMode=\"single\"\n      defaultValue=\"left\"\n    />\n  );\n};",
+          "template": [
+            "const SingleSelection = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      selectionMode=\"single\"\n      defaultValue=\"left\"\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-togglegroup--multiple-selection": {
+          "id": "components-selection-controls-togglegroup--multiple-selection",
+          "name": "Multiple Selection",
+          "snippet": "const MultipleSelection = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup\n      options={options}\n      selectionMode=\"multiple\"\n      defaultValue={[\"left\", \"right\"]}\n    />\n  );\n};",
+          "template": [
+            "const MultipleSelection = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      selectionMode=\"multiple\"\n      defaultValue={[\"left\", \"right\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-togglegroup--icon-only": {
+          "id": "components-selection-controls-togglegroup--icon-only",
+          "name": "Icon Only",
+          "snippet": "const IconOnly = () => (\n  <ToggleGroup\n    options={[\n      { value: \"bold\", iconName: \"CircleIcon\" },\n      { value: \"italic\", iconName: \"SquareIcon\" },\n      { value: \"underline\", iconName: \"LoadingIcon\" },\n    ]}\n    selectionMode=\"multiple\"\n    defaultValue={[\"bold\"]}\n  />\n);",
+          "template": [
+            "const IconOnly = () => (\n  <ToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n      { value: \"bold\", iconName: \"CircleIcon\" },\n      { value: \"italic\", iconName: \"SquareIcon\" },\n      { value: \"underline\", iconName: \"LoadingIcon\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n    selectionMode=\"multiple\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\"bold\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-selection-controls-togglegroup--sizes": {
+          "id": "components-selection-controls-togglegroup--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const options = useDefaultOptions();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\", alignItems: \"flex-start\" }}>\n      <ToggleGroup\n        selectionMode=\"single\"\n        defaultValue=\"center\"\n        options={options}\n        size=\"sm\"\n      />\n      <ToggleGroup\n        selectionMode=\"single\"\n        defaultValue=\"center\"\n        options={options}\n        size=\"md\"\n      />\n      <ToggleGroup\n        selectionMode=\"single\"\n        defaultValue=\"center\"\n        options={options}\n        size=\"lg\"\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const options = useDefaultOptions();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\", alignItems: \"flex-start\" }}>\n      <ToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n        selectionMode=\"single\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n        defaultValue=\"center\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "size",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        options={options}\n        size=\"sm\"\n      />\n      <ToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n        selectionMode=\"single\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n        defaultValue=\"center\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "size",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        options={options}\n        size=\"md\"\n      />\n      <ToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n        selectionMode=\"single\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n        defaultValue=\"center\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "size",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        options={options}\n        size=\"lg\"\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-togglegroup--full-width": {
+          "id": "components-selection-controls-togglegroup--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup\n      options={options}\n      selectionMode=\"single\"\n      defaultValue=\"center\"\n      fullWidth={true}\n    />\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const options = useDefaultOptions();\n  return (\n    <ToggleGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "selectionMode",
+                "defaultValue",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      selectionMode=\"single\"\n      defaultValue=\"center\"\n      fullWidth={true}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-togglegroup--disabled-options": {
+          "id": "components-selection-controls-togglegroup--disabled-options",
+          "name": "Disabled Options",
+          "snippet": "const DisabledOptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ToggleGroup\n      options={[\n        { label: t(\"story.toggle_available\"), value: \"avail\" },\n        { label: t(\"story.toggle_disabled\"), value: \"disabled\", disabled: true },\n        {\n          label: t(\"story.toggle_selected_disabled\"),\n          value: \"sel-disabled\",\n          disabled: true,\n        },\n      ]}\n      selectionMode=\"multiple\"\n      defaultValue={[\"sel-disabled\"]}\n    />\n  );\n};",
+          "template": [
+            "const DisabledOptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ToggleGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "selectionMode",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[\n        { label: t(\"story.toggle_available\"), value: \"avail\" },\n        { label: t(\"story.toggle_disabled\"), value: \"disabled\", disabled: true },\n        {\n          label: t(\"story.toggle_selected_disabled\"),\n          value: \"sel-disabled\",\n          disabled: true,\n        },\n      ]}\n      selectionMode=\"multiple\"\n      defaultValue={[\"sel-disabled\"]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

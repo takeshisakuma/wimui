@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-alerts-notifications-autosave": {
+      "id": "components-alerts-notifications-autosave",
+      "name": "Autosave",
+      "path": "./stories/feedback/Autosave/Autosave.stories.tsx",
+      "import": "import { Autosave } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-autosave--saving": {
+          "id": "components-alerts-notifications-autosave--saving",
+          "name": "Saving",
+          "snippet": "const Saving = () => <Autosave status=\"saving\" />;",
+          "template": [
+            "const Saving = () => <Autosave",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"saving\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-alerts-notifications-autosave--saved": {
+          "id": "components-alerts-notifications-autosave--saved",
+          "name": "Saved",
+          "snippet": "const Saved = () => <Autosave status=\"saved\" />;",
+          "template": [
+            "const Saved = () => <Autosave",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"saved\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-alerts-notifications-autosave--saved-with-time": {
+          "id": "components-alerts-notifications-autosave--saved-with-time",
+          "name": "Saved With Time",
+          "snippet": "const SavedWithTime = () => <Autosave status=\"saved\" savedAt={new Date()} />;",
+          "template": [
+            "const SavedWithTime = () => <Autosave",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"saved\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "savedAt",
+              "text": " savedAt={new Date()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "savedAt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-alerts-notifications-autosave--error": {
+          "id": "components-alerts-notifications-autosave--error",
+          "name": "Error",
+          "snippet": "const Error = () => <Autosave status=\"error\" />;",
+          "template": [
+            "const Error = () => <Autosave",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-alerts-notifications-autosave--error-custom-message": {
+          "id": "components-alerts-notifications-autosave--error-custom-message",
+          "name": "Error Custom Message",
+          "snippet": "const ErrorCustomMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Autosave\n      status=\"error\"\n      errorMessage={t(\"story.autosave_error_connection\")}\n    />\n  );\n};",
+          "template": [
+            "const ErrorCustomMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Autosave",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "errorMessage"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      status=\"error\"\n      errorMessage={t(\"story.autosave_error_connection\")}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

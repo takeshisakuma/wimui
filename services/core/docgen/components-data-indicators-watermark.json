@@ -1,0 +1,410 @@
+{
+  "components": {
+    "components-data-indicators-watermark": {
+      "id": "components-data-indicators-watermark",
+      "path": "./stories/layout/Watermark/Watermark.stories.tsx",
+      "name": "Watermark",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Watermark",
+        "exportName": "Watermark",
+        "filePath": "src/index.ts",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Text content of the watermark (a string or multiple lines)",
+            "defaultValue": null,
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "image": {
+            "name": "image",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Image URL used as the watermark instead of text",
+            "defaultValue": null,
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of a single watermark tile (px)",
+            "defaultValue": {
+              "value": "125"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of a single watermark tile (px)",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "rotate": {
+            "name": "rotate",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Rotation angle of the watermark (degrees)",
+            "defaultValue": {
+              "value": "-22"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "zIndex": {
+            "name": "zIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "z-index of the watermark layer",
+            "defaultValue": {
+              "value": "9"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "opacity": {
+            "name": "opacity",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Opacity of the watermark",
+            "defaultValue": {
+              "value": "0.15"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "Gap between watermark tiles [x, y] (px)",
+            "defaultValue": {
+              "value": "[100, 100]"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "[number, number]"
+            },
+            "description": "Offset of the watermark pattern [x, y] (px)",
+            "defaultValue": {
+              "value": "[50, 50]"
+            },
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content overlaid by the watermark",
+            "defaultValue": null,
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "WatermarkProps",
+              "fileName": "src/components/layout/Watermark/Watermark.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Watermark/Watermark.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "Text content of the watermark (a string or multiple lines)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "image": {
+          "name": "image",
+          "description": "Image URL used as the watermark instead of text",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of a single watermark tile (px)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "125"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of a single watermark tile (px)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "rotate": {
+          "name": "rotate",
+          "description": "Rotation angle of the watermark (degrees)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "-22"
+            }
+          }
+        },
+        "zIndex": {
+          "name": "zIndex",
+          "description": "z-index of the watermark layer",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "9"
+            }
+          }
+        },
+        "opacity": {
+          "name": "opacity",
+          "description": "Opacity of the watermark",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.15"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between watermark tiles [x, y] (px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            },
+            "defaultValue": {
+              "summary": "[100, 100]"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "Offset of the watermark pattern [x, y] (px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[number, number]"
+          },
+          "table": {
+            "type": {
+              "summary": "[number, number]"
+            },
+            "defaultValue": {
+              "summary": "[50, 50]"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content overlaid by the watermark",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

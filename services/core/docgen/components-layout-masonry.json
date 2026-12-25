@@ -1,0 +1,108 @@
+{
+  "components": {
+    "components-layout-masonry": {
+      "id": "components-layout-masonry",
+      "path": "./stories/layout/Masonry/Masonry.stories.tsx",
+      "name": "Masonry",
+      "description": "Masonry layout component.\nIt arranges items in columns, filling in gaps to minimize empty space.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Masonry",
+        "exportName": "Masonry",
+        "filePath": "src/index.ts",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of columns. Pick it from how many items there are — three columns\nholding four cards leaves a ragged row that reads as a template, not a choice.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "MasonryProps",
+              "fileName": "src/components/layout/Masonry/Masonry.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Masonry/Masonry.tsx"
+              }
+            ]
+          },
+          "spacing": {
+            "name": "spacing",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Gap between items: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw number\nof pixels. Prefer the token so the gap follows the theme.",
+            "defaultValue": {
+              "value": "\"2xl\""
+            },
+            "parent": {
+              "name": "MasonryProps",
+              "fileName": "src/components/layout/Masonry/Masonry.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Masonry/Masonry.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "Number of columns. Pick it from how many items there are — three columns\nholding four cards leaves a ragged row that reads as a template, not a choice.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "spacing": {
+          "name": "spacing",
+          "description": "Gap between items: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw number\nof pixels. Prefer the token so the gap follows the theme.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"2xl\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

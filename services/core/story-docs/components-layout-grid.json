@@ -1,0 +1,152 @@
+{
+  "components": {
+    "components-layout-grid": {
+      "id": "components-layout-grid",
+      "name": "Grid",
+      "path": "./stories/layout/Grid/Grid.stories.tsx",
+      "import": "import { DemoCell, Grid } from 'wimui';",
+      "stories": {
+        "components-layout-grid--basic": {
+          "id": "components-layout-grid--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Grid cols={3} gap={16}>\n      <DemoCell intent=\"primary\">{t(\"story.grid_item\", \"1\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.grid_item\", \"2\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.grid_item\", \"3\")}</DemoCell>\n      <DemoCell intent=\"danger\">{t(\"story.grid_item\", \"4\")}</DemoCell>\n      <DemoCell intent=\"neutral\">{t(\"story.grid_item\", \"5\")}</DemoCell>\n      <DemoCell intent=\"info\">{t(\"story.grid_item\", \"6\")}</DemoCell>\n    </Grid>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Grid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\">{t(\"story.grid_item\", \"1\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.grid_item\", \"2\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.grid_item\", \"3\")}</DemoCell>\n      <DemoCell intent=\"danger\">{t(\"story.grid_item\", \"4\")}</DemoCell>\n      <DemoCell intent=\"neutral\">{t(\"story.grid_item\", \"5\")}</DemoCell>\n      <DemoCell intent=\"info\">{t(\"story.grid_item\", \"6\")}</DemoCell>\n    </Grid>\n  );\n};"
+          ]
+        },
+        "components-layout-grid--custom-columns": {
+          "id": "components-layout-grid--custom-columns",
+          "name": "Custom Columns",
+          "snippet": "const CustomColumns = () => {\n  return (\n    <Grid cols=\"1fr 2fr 1fr\" gap=\"1rem\">\n      <DemoCell intent=\"primary\">1fr</DemoCell>\n      <DemoCell intent=\"success\">2fr</DemoCell>\n      <DemoCell intent=\"warning\">1fr</DemoCell>\n    </Grid>\n  );\n};",
+          "template": [
+            "const CustomColumns = () => {\n  return (\n    <Grid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols=\"1fr 2fr 1fr\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"1rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\">1fr</DemoCell>\n      <DemoCell intent=\"success\">2fr</DemoCell>\n      <DemoCell intent=\"warning\">1fr</DemoCell>\n    </Grid>\n  );\n};"
+          ]
+        },
+        "components-layout-grid--responsive": {
+          "id": "components-layout-grid--responsive",
+          "name": "Responsive",
+          "snippet": "const Responsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const intents: DemoCellIntent[] = Array.from({ length: 8 }, (_, i) => demoCellIntent(i));\n  return (\n    <Grid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} gap={16}>\n      {intents.map((intent, i) => (\n        <DemoCell key={i} intent={intent}>{t(\"story.grid_item\", String(i + 1))}</DemoCell>\n      ))}\n    </Grid>\n  );\n};",
+          "template": [
+            "const Responsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const intents: DemoCellIntent[] = Array.from({ length: 8 }, (_, i) => demoCellIntent(i));\n  return (\n    <Grid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols={{ base: 1, sm: 2, md: 3, lg: 4 }}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {intents.map((intent, i) => (\n        <DemoCell key={i} intent={intent}>{t(\"story.grid_item\", String(i + 1))}</DemoCell>\n      ))}\n    </Grid>\n  );\n};"
+          ]
+        },
+        "components-layout-grid--align-stretch": {
+          "id": "components-layout-grid--align-stretch",
+          "name": "Align Stretch",
+          "snippet": "const AlignStretch = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Grid cols={3} gap={16} align=\"stretch\">\n      <DemoCell intent=\"primary\">{t(\"story.grid_item\", \"1\")}</DemoCell>\n      <DemoCell intent=\"success\" h={96}>{t(\"story.grid_item\", \"2\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.grid_item\", \"3\")}</DemoCell>\n    </Grid>\n  );\n};",
+          "template": [
+            "const AlignStretch = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Grid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={16}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"stretch\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "gap",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\">{t(\"story.grid_item\", \"1\")}</DemoCell>\n      <DemoCell intent=\"success\" h={96}>{t(\"story.grid_item\", \"2\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.grid_item\", \"3\")}</DemoCell>\n    </Grid>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

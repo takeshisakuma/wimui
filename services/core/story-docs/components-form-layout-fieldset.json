@@ -1,0 +1,103 @@
+{
+  "components": {
+    "components-form-layout-fieldset": {
+      "id": "components-form-layout-fieldset",
+      "name": "Fieldset",
+      "path": "./stories/form/Fieldset/Fieldset.stories.tsx",
+      "import": "import { CheckboxGroup, Fieldset, Input, Label, Legend } from 'wimui';",
+      "stories": {
+        "components-form-layout-fieldset--default": {
+          "id": "components-form-layout-fieldset--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset>\n      <Legend label={t(\"story.fieldset_basic\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_name_placeholder\")} />\n      </Label>\n      <Label label={t(\"story.header_contact\")}>\n        <Input type=\"email\" placeholder=\"example@wim.ui\" />\n      </Label>\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Legend label={t(\"story.fieldset_basic\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_name_placeholder\")} />\n      </Label>\n      <Label label={t(\"story.header_contact\")}>\n        <Input type=\"email\" placeholder=\"example@wim.ui\" />\n      </Label>\n    </Fieldset>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldset--full-width": {
+          "id": "components-form-layout-fieldset--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset variant=\"full-width\">\n      <Legend label={t(\"story.fieldset_basic\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_name_placeholder\")} />\n      </Label>\n      <Label label={t(\"story.header_contact\")}>\n        <Input type=\"email\" placeholder=\"example@wim.ui\" />\n      </Label>\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"full-width\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Legend label={t(\"story.fieldset_basic\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_name_placeholder\")} />\n      </Label>\n      <Label label={t(\"story.header_contact\")}>\n        <Input type=\"email\" placeholder=\"example@wim.ui\" />\n      </Label>\n    </Fieldset>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldset--with-checkbox-group": {
+          "id": "components-form-layout-fieldset--with-checkbox-group",
+          "name": "With Checkbox Group",
+          "snippet": "const WithCheckboxGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset>\n      <Legend label={t(\"story.fieldset_notif\")} />\n      <CheckboxGroup\n        options={[\n          { label: t(\"story.fieldset_notif_email\"), value: \"email\" },\n          { label: t(\"story.fieldset_notif_push\"), value: \"push\" },\n          { label: t(\"story.fieldset_notif_sms\"), value: \"sms\" },\n        ]}\n        defaultValue={[\"email\"]}\n      />\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const WithCheckboxGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Legend label={t(\"story.fieldset_notif\")} />\n      <CheckboxGroup\n        options={[\n          { label: t(\"story.fieldset_notif_email\"), value: \"email\" },\n          { label: t(\"story.fieldset_notif_push\"), value: \"push\" },\n          { label: t(\"story.fieldset_notif_sms\"), value: \"sms\" },\n        ]}\n        defaultValue={[\"email\"]}\n      />\n    </Fieldset>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldset--disabled": {
+          "id": "components-form-layout-fieldset--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset disabled>\n      <Legend label={t(\"story.fieldset_disabled_sec\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_disabled_placeholder\")} />\n      </Label>\n      <CheckboxGroup\n        options={[\n          { label: t(\"story.fieldset_opt1\"), value: \"1\" },\n          { label: t(\"story.fieldset_opt2\"), value: \"2\" },\n        ]}\n      />\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Legend label={t(\"story.fieldset_disabled_sec\")} />\n      <Label label={t(\"story.fieldset_name\")}>\n        <Input placeholder={t(\"story.fieldset_disabled_placeholder\")} />\n      </Label>\n      <CheckboxGroup\n        options={[\n          { label: t(\"story.fieldset_opt1\"), value: \"1\" },\n          { label: t(\"story.fieldset_opt2\"), value: \"2\" },\n        ]}\n      />\n    </Fieldset>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

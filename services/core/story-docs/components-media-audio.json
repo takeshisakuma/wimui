@@ -1,0 +1,388 @@
+{
+  "components": {
+    "components-media-audio": {
+      "id": "components-media-audio",
+      "name": "Audio",
+      "path": "./stories/media/Audio/Audio.stories.tsx",
+      "import": "import { Audio, Button } from 'wimui';\nimport audioSample from '@/media/audiosample.mp3';",
+      "stories": {
+        "components-media-audio--default": {
+          "id": "components-media-audio--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Audio src={audioSample} controls radius=\"none\" />;",
+          "template": [
+            "const Default = () => <Audio",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": " src={audioSample}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "controls",
+              "text": " controls",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"none\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "controls",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-media-audio--with-caption": {
+          "id": "components-media-audio--with-caption",
+          "name": "With Caption",
+          "snippet": "const WithCaption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Audio\n    src={audioSample}\n    controls\n    radius=\"none\"\n    caption={t(\"story.audio_caption\")}\n  />;\n};",
+          "template": [
+            "const WithCaption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Audio",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={audioSample}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "controls",
+              "text": "\n    controls",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"none\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "caption",
+                "src",
+                "controls",
+                "radius"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    caption={t(\"story.audio_caption\")}\n  />;\n};"
+          ]
+        },
+        "components-media-audio--auto-play": {
+          "id": "components-media-audio--auto-play",
+          "name": "Auto Play",
+          "snippet": "const AutoPlay = () => <Audio src={audioSample} controls autoPlay muted />;",
+          "template": [
+            "const AutoPlay = () => <Audio",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": " src={audioSample}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "controls",
+              "text": " controls",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoPlay",
+              "text": " autoPlay",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "muted",
+              "text": " muted",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "controls",
+                "autoPlay",
+                "muted"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-media-audio--rounded": {
+          "id": "components-media-audio--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = () => (\n  <Audio\n    src={audioSample}\n    customControls\n    controls={false}\n    radius=\"full\"\n    shadow\n    border\n  />\n);",
+          "template": [
+            "const Rounded = () => (\n  <Audio",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={audioSample}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "customControls",
+              "text": "\n    customControls",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "controls",
+              "text": "\n    controls={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": "\n    shadow",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n    border",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "customControls",
+                "controls",
+                "radius",
+                "shadow",
+                "border"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-media-audio--custom-controls": {
+          "id": "components-media-audio--custom-controls",
+          "name": "Custom Design",
+          "snippet": "const CustomControls = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Audio\n    customControls\n    showMetadata\n    radius=\"md\"\n    shadow\n    border\n    src={{ src: audioSample, title: t(\"story.audio_custom_player\"), artist: \"Wim UI\" }}\n  />;\n};",
+          "template": [
+            "const CustomControls = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Audio",
+            {
+              "kind": "attr",
+              "arg": "customControls",
+              "text": "\n    customControls",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMetadata",
+              "text": "\n    showMetadata",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": "\n    shadow",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n    border",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "customControls",
+                "showMetadata",
+                "radius",
+                "shadow",
+                "border"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    src={{ src: audioSample, title: t(\"story.audio_custom_player\"), artist: \"Wim UI\" }}\n  />;\n};"
+          ]
+        },
+        "components-media-audio--full-featured": {
+          "id": "components-media-audio--full-featured",
+          "name": "Full Featured",
+          "snippet": "const FullFeatured = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Audio\n      customControls radius=\"md\" shadow border visualizer showMetadata fadeIn={1500} fadeOut={1500} crossfade={2000} playbackRate hotkeys presets sleepTimer\n      src={[\n        { src: audioSample, title: t(\"story.audio_sample_web_api\"), artist: \"Wim UI\" },\n        { src: audioSample, title: t(\"story.audio_track_2\"), artist: \"Wim UI\" },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const FullFeatured = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Audio",
+            {
+              "kind": "attr",
+              "arg": "customControls",
+              "text": "\n      customControls",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": " shadow",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": " border",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "visualizer",
+              "text": " visualizer",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMetadata",
+              "text": " showMetadata",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeIn",
+              "text": " fadeIn={1500}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fadeOut",
+              "text": " fadeOut={1500}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "crossfade",
+              "text": " crossfade={2000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "playbackRate",
+              "text": " playbackRate",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hotkeys",
+              "text": " hotkeys",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "presets",
+              "text": " presets",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sleepTimer",
+              "text": " sleepTimer",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "customControls",
+                "radius",
+                "shadow",
+                "border",
+                "visualizer",
+                "showMetadata",
+                "fadeIn",
+                "fadeOut",
+                "crossfade",
+                "playbackRate",
+                "hotkeys",
+                "presets",
+                "sleepTimer"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      src={[\n        { src: audioSample, title: t(\"story.audio_sample_web_api\"), artist: \"Wim UI\" },\n        { src: audioSample, title: t(\"story.audio_track_2\"), artist: \"Wim UI\" },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-audio--premium-features": {
+          "id": "components-media-audio--premium-features",
+          "name": "Premium Features",
+          "snippet": "const PremiumFeatures = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [audioKey, setAudioKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.audio_premium_features_lazy_load\")}</p>\n        <div style={{ marginBottom: \"1rem\" }}>\n          <Button\n            variant=\"solid\"\n            onClick={() => setAudioKey((prev) => prev + 1)}\n            icon=\"RefreshIcon\"\n\n          >{t(\"story.audio_premium_features_reload\")}</Button>\n        </div>\n        <Audio\n          key={audioKey}\n          src={audioSample}\n          customControls\n          showMetadata\n          demoDelay={2000}\n          radius=\"md\"\n          shadow\n          caption={t(\"story.audio_premium_features_caption\")}\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const PremiumFeatures = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [audioKey, setAudioKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.audio_premium_features_lazy_load\")}</p>\n        <div style={{ marginBottom: \"1rem\" }}>\n          <Button\n            variant=\"solid\"\n            onClick={() => setAudioKey((prev) => prev + 1)}\n            icon=\"RefreshIcon\"\n\n          >{t(\"story.audio_premium_features_reload\")}</Button>\n        </div>\n        <Audio",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "src",
+                "customControls",
+                "showMetadata",
+                "demoDelay",
+                "radius",
+                "shadow",
+                "caption"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          key={audioKey}\n          src={audioSample}\n          customControls\n          showMetadata\n          demoDelay={2000}\n          radius=\"md\"\n          shadow\n          caption={t(\"story.audio_premium_features_caption\")}\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

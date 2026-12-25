@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-buttons-splitbutton": {
+      "id": "components-buttons-splitbutton",
+      "name": "SplitButton",
+      "path": "./stories/form/SplitButton/SplitButton.stories.tsx",
+      "import": "import { Group, SplitButton } from 'wimui';",
+      "stories": {
+        "components-buttons-splitbutton--default": {
+          "id": "components-buttons-splitbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "toggleLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};"
+          ]
+        },
+        "components-buttons-splitbutton--variants": {
+          "id": "components-buttons-splitbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <SplitButton\n          key={variant}\n          {...args}\n          variant={variant}\n          actions={actions}\n          toggleLabel={toggleLabel}\n        >\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};",
+          "template": [
+            "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <SplitButton\n          key={variant}\n          {...args}\n          variant={variant}\n          actions={actions}\n          toggleLabel={toggleLabel}\n        >\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-buttons-splitbutton--sizes": {
+          "id": "components-buttons-splitbutton--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <SplitButton\n          key={size}\n          {...args}\n          size={size}\n          actions={actions}\n          toggleLabel={toggleLabel}\n        >\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <SplitButton\n          key={size}\n          {...args}\n          size={size}\n          actions={actions}\n          toggleLabel={toggleLabel}\n        >\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-buttons-splitbutton--disabled": {
+          "id": "components-buttons-splitbutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton\n      disabled\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "toggleLabel",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};"
+          ]
+        },
+        "components-buttons-splitbutton--intents": {
+          "id": "components-buttons-splitbutton--intents",
+          "name": "Intents",
+          "snippet": "const Intents = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"default\", \"danger\", \"success\"] as const).map((intent) => (\n        <SplitButton key={intent} {...args} intent={intent} actions={actions} toggleLabel={toggleLabel}>\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};",
+          "template": [
+            "const Intents = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const actions = useActions();\n  const toggleLabel = t(\"story.splitbutton_toggle\");\n  return (\n    <Group gap=\"lg\" align=\"center\">\n      {([\"default\", \"danger\", \"success\"] as const).map((intent) => (\n        <SplitButton key={intent} {...args} intent={intent} actions={actions} toggleLabel={toggleLabel}>\n          {t(\"story.splitbutton_main\")}\n        </SplitButton>\n      ))}\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-buttons-splitbutton--open": {
+          "id": "components-buttons-splitbutton--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SplitButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "toggleLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      actions={useActions()}\n      toggleLabel={t(\"story.splitbutton_toggle\")}\n    >\n      {t(\"story.splitbutton_main\")}\n    </SplitButton>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-media-lightbox": {
+      "id": "components-media-lightbox",
+      "name": "components-media-lightbox",
+      "docs": {
+        "components-media-lightbox--docs": {
+          "id": "components-media-lightbox--docs",
+          "name": "Docs",
+          "path": "./stories/media/Lightbox/Lightbox.mdx",
+          "title": "Components/Media/Lightbox",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as LightboxStories from \"./Lightbox.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={LightboxStories} />\n\n<Title />\n\n<T k=\"doc.lightbox_desc\" />\n\n<Canvas of={LightboxStories.Default} />\n<Controls of={LightboxStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"doc.lightbox_design_intent\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"doc.lightbox_choice_matrix_desc\" />\n\n### <T k=\"doc.usage_scenario\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"common.usage\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Lightbox</strong></td>\n      <td><T k=\"doc.lightbox_choice_use_when\" /></td>\n    </tr>\n    <tr>\n      <td><strong>Image</strong></td>\n      <td><T k=\"doc.lightbox_choice_alt_inline\" /></td>\n    </tr>\n    <tr>\n      <td><strong>Dialog</strong></td>\n      <td><T k=\"doc.lightbox_choice_alt_modal\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Lightbox\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<T k=\"doc.lightbox_a11y_desc\" />\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_gallery_title\" /></strong></td>\n      <td><T k=\"doc.lightbox_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_detail_title\" /></strong></td>\n      <td><T k=\"doc.lightbox_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.lightbox_best_practice_1\" /></li>\n  <li><T k=\"doc.lightbox_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.lightbox_gallery\" />\n<Canvas of={LightboxStories.Gallery} />\n\n### <T k=\"doc.lightbox_with_captions\" />\n<Canvas of={LightboxStories.WithCaptions} />\n\n<Docgen componentName=\"Lightbox\" section=\"props\" />\n\n<Docgen componentName=\"Lightbox\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"doc.lightbox_keyboard_desc\" />\n\n<Docgen componentName=\"Lightbox\" section=\"i18n\" />\n\n<Docgen componentName=\"Lightbox\" section=\"test\" />\n",
+          "summary": "## ## ### Lightbox Image Dialog ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

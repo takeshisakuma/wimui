@@ -1,0 +1,122 @@
+{
+  "components": {
+    "components-visualization-treediagram": {
+      "id": "components-visualization-treediagram",
+      "name": "TreeDiagram",
+      "path": "./stories/data-display/TreeDiagram/TreeDiagram.stories.tsx",
+      "import": "import { Avatar, Text, TreeDiagram } from 'wimui';",
+      "stories": {
+        "components-visualization-treediagram--default": {
+          "id": "components-visualization-treediagram--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const nodes = useOrg();\n  return <TreeDiagram nodes={nodes} />;\n};",
+          "template": [
+            "const Default = () => {\n  const nodes = useOrg();\n  return <TreeDiagram",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nodes"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " nodes={nodes} />;\n};"
+          ]
+        },
+        "components-visualization-treediagram--horizontal": {
+          "id": "components-visualization-treediagram--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const nodes = useOrg();\n  return <TreeDiagram orientation=\"horizontal\" nodes={nodes} />;\n};",
+          "template": [
+            "const Horizontal = () => {\n  const nodes = useOrg();\n  return <TreeDiagram",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nodes",
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " nodes={nodes} />;\n};"
+          ],
+          "description": "左から右へ。深い木や、横幅の狭い置き場に向く。"
+        },
+        "components-visualization-treediagram--collapsed": {
+          "id": "components-visualization-treediagram--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => {\n  const nodes = useOrg();\n  return <TreeDiagram\n    nodes={nodes}\n    defaultExpandedValues={[\"mariana\", \"tomas\"]}\n  />;\n};",
+          "template": [
+            "const Collapsed = () => {\n  const nodes = useOrg();\n  return <TreeDiagram",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nodes",
+                "defaultExpandedValues"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    nodes={nodes}\n    defaultExpandedValues={[\"mariana\", \"tomas\"]}\n  />;\n};"
+          ],
+          "description": "開いておく部分木を選ぶ。畳んだノードは、隠れている人数をボタンに出す。"
+        },
+        "components-visualization-treediagram--selectable": {
+          "id": "components-visualization-treediagram--selectable",
+          "name": "Selectable",
+          "snippet": "const Selectable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = useOrg();\n  const [selected, setSelected] = useState<string | null>(\"kenji\");\n  const find = (list: TreeDiagramNode[]): TreeDiagramNode | undefined =>\n    list.reduce<TreeDiagramNode | undefined>((hit, n) => hit ?? (n.value === selected ? n : find(n.children ?? [])), undefined);\n  const chosen = find(nodes);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      <TreeDiagram\n        nodes={nodes}\n        selectedValue={selected}\n        onSelect={setSelected}\n      />\n      <Text size=\"sm\" color=\"text-tertiary\" aria-live=\"polite\">\n        {t(\"story.treediagram_selected\", { name: chosen?.label ?? \"\", role: chosen?.description ?? \"\" })}\n      </Text>\n    </div>\n  );\n};",
+          "template": [
+            "const Selectable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = useOrg();\n  const [selected, setSelected] = useState<string | null>(\"kenji\");\n  const find = (list: TreeDiagramNode[]): TreeDiagramNode | undefined =>\n    list.reduce<TreeDiagramNode | undefined>((hit, n) => hit ?? (n.value === selected ? n : find(n.children ?? [])), undefined);\n  const chosen = find(nodes);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      <TreeDiagram",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nodes",
+                "selectedValue",
+                "onSelect"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        nodes={nodes}\n        selectedValue={selected}\n        onSelect={setSelected}\n      />\n      <Text size=\"sm\" color=\"text-tertiary\" aria-live=\"polite\">\n        {t(\"story.treediagram_selected\", { name: chosen?.label ?? \"\", role: chosen?.description ?? \"\" })}\n      </Text>\n    </div>\n  );\n};"
+          ],
+          "description": "`onSelect` を渡すと選べる（渡さなければ読み取り専用）。"
+        },
+        "components-visualization-treediagram--with-avatars": {
+          "id": "components-visualization-treediagram--with-avatars",
+          "name": "With Avatars",
+          "snippet": "const WithAvatars = () => {\n  const nodes = useOrg(true);\n  return <TreeDiagram nodes={nodes} nodeWidth={220} />;\n};",
+          "template": [
+            "const WithAvatars = () => {\n  const nodes = useOrg(true);\n  return <TreeDiagram",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nodes",
+                "nodeWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " nodes={nodes} nodeWidth={220} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

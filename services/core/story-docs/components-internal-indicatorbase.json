@@ -1,0 +1,83 @@
+{
+  "components": {
+    "components-internal-indicatorbase": {
+      "id": "components-internal-indicatorbase",
+      "name": "IndicatorBase",
+      "path": "./stories/internal/IndicatorBase/IndicatorBase.stories.tsx",
+      "import": "import { IndicatorBase } from 'wimui';\nimport demoStyles from './indicator-base-demo.module.scss';",
+      "stories": {
+        "components-internal-indicatorbase--default": {
+          "id": "components-internal-indicatorbase--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <IndicatorBase styles={demoStyles} intent=\"primary\" variant=\"solid\" size=\"md\">\n    Label\n  </IndicatorBase>\n);",
+          "template": [
+            "const Default = () => (\n  <IndicatorBase",
+            {
+              "kind": "attr",
+              "arg": "styles",
+              "text": " styles={demoStyles}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "styles",
+                "intent",
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Label",
+              "space": "\n    "
+            },
+            "\n  </IndicatorBase>\n);"
+          ]
+        },
+        "components-internal-indicatorbase--intents": {
+          "id": "components-internal-indicatorbase--intents",
+          "name": "Intents",
+          "snippet": "const Intents = () => (\n  <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-sm)\", alignItems: \"center\" }}>\n    {intents.map((intent) => (\n      <IndicatorBase key={intent} styles={demoStyles} intent={intent} variant=\"solid\">\n        {intent}\n      </IndicatorBase>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Intents = () => (\n  <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-sm)\", alignItems: \"center\" }}>\n    {intents.map((intent) => (\n      <IndicatorBase key={intent} styles={demoStyles} intent={intent} variant=\"solid\">\n        {intent}\n      </IndicatorBase>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-internal-indicatorbase--variants": {
+          "id": "components-internal-indicatorbase--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n    {variants.map((variant) => (\n      <div\n        key={variant}\n        style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-sm)\", alignItems: \"center\" }}\n      >\n        {intents.map((intent) => (\n          <IndicatorBase key={`${variant}-${intent}`} styles={demoStyles} intent={intent} variant={variant}>\n            {variant}\n          </IndicatorBase>\n        ))}\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n    {variants.map((variant) => (\n      <div\n        key={variant}\n        style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-sm)\", alignItems: \"center\" }}\n      >\n        {intents.map((intent) => (\n          <IndicatorBase key={`${variant}-${intent}`} styles={demoStyles} intent={intent} variant={variant}>\n            {variant}\n          </IndicatorBase>\n        ))}\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

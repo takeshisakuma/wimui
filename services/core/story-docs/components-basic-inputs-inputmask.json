@@ -1,0 +1,215 @@
+{
+  "components": {
+    "components-basic-inputs-inputmask": {
+      "id": "components-basic-inputs-inputmask",
+      "name": "InputMask",
+      "path": "./stories/form/InputMask/InputMask.stories.tsx",
+      "import": "import { InputMask, Label } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-inputmask--zip-code": {
+          "id": "components-basic-inputs-inputmask--zip-code",
+          "name": "Zip Code",
+          "snippet": "const ZipCode = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_zip\")}>\n      <InputMask disabled={false} mask=\"999-9999\" placeholder=\"000-0000\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const ZipCode = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_zip\")}>\n      <InputMask",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "mask",
+              "text": " mask=\"999-9999\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"000-0000\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "mask",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-inputmask--phone": {
+          "id": "components-basic-inputs-inputmask--phone",
+          "name": "Phone",
+          "snippet": "const Phone = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_phone\")}>\n      <InputMask\n        disabled={false}\n        mask=\"(99) 9999-9999\"\n        placeholder=\"(03) 1234-5678\"\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Phone = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_phone\")}>\n      <InputMask",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "mask",
+              "text": "\n        mask=\"(99) 9999-9999\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"(03) 1234-5678\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "mask",
+                "placeholder"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-inputmask--credit-card": {
+          "id": "components-basic-inputs-inputmask--credit-card",
+          "name": "Credit Card",
+          "snippet": "const CreditCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_credit\")}>\n      <InputMask\n        disabled={false}\n        mask=\"9999-9999-9999-9999\"\n        placeholder=\"0000-0000-0000-0000\"\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const CreditCard = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_credit\")}>\n      <InputMask",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "mask",
+              "text": "\n        mask=\"9999-9999-9999-9999\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"0000-0000-0000-0000\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "mask",
+                "placeholder"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-inputmask--custom-mask": {
+          "id": "components-basic-inputs-inputmask--custom-mask",
+          "name": "Custom Mask",
+          "snippet": "const CustomMask = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_custom\")}>\n      <InputMask\n        disabled={false}\n        mask=\"aaaa-9999-*\"\n        placeholder=\"ABCD-1234-X\"\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const CustomMask = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_custom\")}>\n      <InputMask",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "mask",
+              "text": "\n        mask=\"aaaa-9999-*\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"ABCD-1234-X\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "mask",
+                "placeholder"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-inputmask--ghost": {
+          "id": "components-basic-inputs-inputmask--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_zip\")}>\n      <InputMask\n        disabled={false}\n        mask=\"999-9999\"\n        placeholder=\"000-0000\"\n        variant=\"ghost\"\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.inputmask_zip\")}>\n      <InputMask",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "mask",
+              "text": "\n        mask=\"999-9999\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n        placeholder=\"000-0000\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"ghost\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "mask",
+                "placeholder",
+                "variant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n      />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

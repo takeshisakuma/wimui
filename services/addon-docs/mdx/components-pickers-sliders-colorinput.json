@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-pickers-sliders-colorinput": {
+      "id": "components-pickers-sliders-colorinput",
+      "name": "components-pickers-sliders-colorinput",
+      "docs": {
+        "components-pickers-sliders-colorinput--docs": {
+          "id": "components-pickers-sliders-colorinput--docs",
+          "name": "Docs",
+          "path": "./stories/form/ColorInput/ColorInput.mdx",
+          "title": "Components/Pickers & Sliders/ColorInput",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as ColorInputStories from \"./ColorInput.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ColorInputStories} />\n\n<Title />\n\n<p><T k=\"doc.colorinput_long_desc\" /></p>\n\n## <T k=\"doc.usage_examples\" />\n\n<Canvas of={ColorInputStories.Default} />\n\n### <T k=\"doc.variants\" />\n\n<Canvas of={ColorInputStories.Ghost} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.colorinput_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>ColorInput</b></td>\n      <td><T k=\"doc.colorinput_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>ColorPicker</b></td>\n      <td><T k=\"doc.colorinput_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ColorInput\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.colorinput_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_form_title\" /></strong></td>\n      <td><T k=\"doc.colorinput_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.colorinput_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.colorinput_best_practice_1\" /></li>\n  <li><T k=\"doc.colorinput_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"ColorInput\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.colorinput_keyboard_desc\" /></p>\n\n<Docgen componentName=\"ColorInput\" section=\"i18n\" />\n\n<Docgen componentName=\"ColorInput\" section=\"test\" />\n\n<Docgen componentName=\"ColorInput\" section=\"props\" />\n",
+          "summary": "## ### ## ## ColorInput ColorPicker ## ## ## ##"
+        }
+      }
+    }
+  }
+}

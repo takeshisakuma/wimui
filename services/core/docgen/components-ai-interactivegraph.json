@@ -1,0 +1,293 @@
+{
+  "components": {
+    "components-ai-interactivegraph": {
+      "id": "components-ai-interactivegraph",
+      "path": "./stories/ai/InteractiveGraph/InteractiveGraph.stories.tsx",
+      "name": "InteractiveGraph",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InteractiveGraph",
+        "exportName": "InteractiveGraph",
+        "filePath": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx",
+        "props": {
+          "nodes": {
+            "name": "nodes",
+            "required": true,
+            "type": {
+              "name": "Node[]",
+              "element": {
+                "name": "Node"
+              }
+            },
+            "description": "Initial nodes",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "edges": {
+            "name": "edges",
+            "required": true,
+            "type": {
+              "name": "Edge[]",
+              "element": {
+                "name": "Edge"
+              }
+            },
+            "description": "Initial edges",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the container",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the container",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "showGrid": {
+            "name": "showGrid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the background grid",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "showMiniMap": {
+            "name": "showMiniMap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the minimap",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          },
+          "showControls": {
+            "name": "showControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show controls",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveGraphProps",
+              "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InteractiveGraphProps",
+                "fileName": "src/components/ai/InteractiveGraph/InteractiveGraph.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "nodes": {
+          "name": "nodes",
+          "description": "Initial nodes",
+          "type": {
+            "required": true,
+            "raw": "Node[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Node"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Node[]"
+            }
+          }
+        },
+        "edges": {
+          "name": "edges",
+          "description": "Initial edges",
+          "type": {
+            "required": true,
+            "raw": "Edge[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Edge"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Edge[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the container",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the container",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showGrid": {
+          "name": "showGrid",
+          "description": "Whether to show the background grid",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "showMiniMap": {
+          "name": "showMiniMap",
+          "description": "Whether to show the minimap",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "showControls": {
+          "name": "showControls",
+          "description": "Whether to show controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

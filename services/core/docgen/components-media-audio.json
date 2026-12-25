@@ -1,0 +1,987 @@
+{
+  "components": {
+    "components-media-audio": {
+      "id": "components-media-audio",
+      "path": "./stories/media/Audio/Audio.stories.tsx",
+      "name": "Audio",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Audio",
+        "exportName": "Audio",
+        "filePath": "src/index.ts",
+        "props": {
+          "autoPlay": {
+            "name": "autoPlay",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to start playing automatically",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "controls": {
+            "name": "controls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show playback controls",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "loop": {
+            "name": "loop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to loop playback",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "muted": {
+            "name": "muted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to start muted",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "preload": {
+            "name": "preload",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"metadata\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"metadata\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Preload behavior",
+            "defaultValue": null,
+            "parent": {
+              "name": "MediaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MediaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string | string[] | AudioTrack | AudioTrack[] | undefined"
+            },
+            "description": "Source: a URL, list of URLs, or track object(s)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Corner radius size",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "shadow": {
+            "name": "shadow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a shadow",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "border": {
+            "name": "border",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a border",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "caption": {
+            "name": "caption",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Caption shown below the player",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "customControls": {
+            "name": "customControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to use the custom control bar instead of native controls",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "visualizer": {
+            "name": "visualizer",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the audio visualizer",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "showMetadata": {
+            "name": "showMetadata",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show track metadata (title, artist, cover art)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "fadeIn": {
+            "name": "fadeIn",
+            "required": false,
+            "type": {
+              "name": "number | boolean | undefined"
+            },
+            "description": "Whether to fade in when playback starts (or the duration in seconds)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "fadeOut": {
+            "name": "fadeOut",
+            "required": false,
+            "type": {
+              "name": "number | boolean | undefined"
+            },
+            "description": "Whether to fade out when playback ends (or the duration in seconds)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "crossfade": {
+            "name": "crossfade",
+            "required": false,
+            "type": {
+              "name": "number | boolean | undefined"
+            },
+            "description": "Whether to crossfade between tracks (or the duration in seconds)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "playbackRate": {
+            "name": "playbackRate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the playback-rate control",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "hotkeys": {
+            "name": "hotkeys",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable keyboard hotkeys",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "presets": {
+            "name": "presets",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show equalizer presets",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "sleepTimer": {
+            "name": "sleepTimer",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the sleep timer",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"eager\" | \"lazy\"",
+              "value": [
+                {
+                  "value": "\"eager\""
+                },
+                {
+                  "value": "\"lazy\""
+                }
+              ]
+            },
+            "description": "Loading behavior. With \"lazy\", an Intersection Observer is enabled.",
+            "defaultValue": {
+              "value": "\"lazy\""
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "demoDelay": {
+            "name": "demoDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Demo only: milliseconds to intentionally delay load completion",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "AudioLabels"
+            },
+            "description": "Labels for manual translation",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          },
+          "tracks": {
+            "name": "tracks",
+            "required": false,
+            "type": {
+              "name": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]",
+              "element": {
+                "name": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">"
+              }
+            },
+            "description": "Subtitle/caption tracks passed as <track> elements (kind, src, srcLang, label).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AudioProps",
+              "fileName": "src/components/media/Audio/Audio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/media/Audio/Audio.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "MediaHTMLAttributes",
+              "Attributes"
+            ],
+            "count": 283
+          }
+        ]
+      },
+      "argTypes": {
+        "autoPlay": {
+          "name": "autoPlay",
+          "description": "Whether to start playing automatically",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "controls": {
+          "name": "controls",
+          "description": "Whether to show playback controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "Whether to loop playback",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "muted": {
+          "name": "muted",
+          "description": "Whether to start muted",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "preload": {
+          "name": "preload",
+          "description": "Preload behavior",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"metadata\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "metadata",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"metadata\" | \"none\""
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Source: a URL, list of URLs, or track object(s)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | AudioTrack | AudioTrack[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | AudioTrack | AudioTrack[] | undefined"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Corner radius size",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "shadow": {
+          "name": "shadow",
+          "description": "Whether to show a shadow",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "Whether to show a border",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "caption": {
+          "name": "caption",
+          "description": "Caption shown below the player",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "customControls": {
+          "name": "customControls",
+          "description": "Whether to use the custom control bar instead of native controls",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "visualizer": {
+          "name": "visualizer",
+          "description": "Whether to show the audio visualizer",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showMetadata": {
+          "name": "showMetadata",
+          "description": "Whether to show track metadata (title, artist, cover art)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fadeIn": {
+          "name": "fadeIn",
+          "description": "Whether to fade in when playback starts (or the duration in seconds)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | boolean | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fadeOut": {
+          "name": "fadeOut",
+          "description": "Whether to fade out when playback ends (or the duration in seconds)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | boolean | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "crossfade": {
+          "name": "crossfade",
+          "description": "Whether to crossfade between tracks (or the duration in seconds)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | boolean | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "playbackRate": {
+          "name": "playbackRate",
+          "description": "Whether to show the playback-rate control",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hotkeys": {
+          "name": "hotkeys",
+          "description": "Whether to enable keyboard hotkeys",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "presets": {
+          "name": "presets",
+          "description": "Whether to show equalizer presets",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sleepTimer": {
+          "name": "sleepTimer",
+          "description": "Whether to show the sleep timer",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Loading behavior. With \"lazy\", an Intersection Observer is enabled.",
+          "type": {
+            "required": false,
+            "raw": "\"eager\" | \"lazy\"",
+            "name": "enum",
+            "value": [
+              "eager",
+              "lazy"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"eager\" | \"lazy\""
+            },
+            "defaultValue": {
+              "summary": "\"lazy\""
+            }
+          }
+        },
+        "demoDelay": {
+          "name": "demoDelay",
+          "description": "Demo only: milliseconds to intentionally delay load completion",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for manual translation",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AudioLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "AudioLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "tracks": {
+          "name": "tracks",
+          "description": "Subtitle/caption tracks passed as <track> elements (kind, src, srcLang, label).",
+          "type": {
+            "required": false,
+            "raw": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<DetailedHTMLProps<TrackHTMLAttributes<HTMLTrackElement>, HTMLTrackElement>, \"ref\">[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

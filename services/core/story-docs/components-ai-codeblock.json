@@ -1,0 +1,367 @@
+{
+  "components": {
+    "components-ai-codeblock": {
+      "id": "components-ai-codeblock",
+      "name": "CodeBlock",
+      "path": "./stories/ai/CodeBlock/CodeBlock.stories.tsx",
+      "import": "import { CodeBlock } from 'wimui';",
+      "stories": {
+        "components-ai-codeblock--default": {
+          "id": "components-ai-codeblock--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CodeBlock\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}\n    language=\"tsx\"\n    showCopy\n    showLineNumbers={false}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy",
+                "showLineNumbers"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--with-line-numbers": {
+          "id": "components-ai-codeblock--with-line-numbers",
+          "name": "With Line Numbers",
+          "snippet": "const WithLineNumbers = () => (\n  <CodeBlock\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}\n    language=\"tsx\"\n    showLineNumbers\n    showCopy\n  />\n);",
+          "template": [
+            "const WithLineNumbers = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showLineNumbers",
+                "showCopy"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--with-filename": {
+          "id": "components-ai-codeblock--with-filename",
+          "name": "With Filename",
+          "snippet": "const WithFilename = () => (\n  <CodeBlock\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}\n    filename=\"Button.tsx\"\n    showLineNumbers\n    showCopy\n  />\n);",
+          "template": [
+            "const WithFilename = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"Button.tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "filename",
+                "showLineNumbers",
+                "showCopy"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--collapsible": {
+          "id": "components-ai-codeblock--collapsible",
+          "name": "Collapsible",
+          "snippet": "const Collapsible = () => (\n  <CodeBlock\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}\n    language=\"tsx\"\n    showCopy\n    maxLines={5}\n  />\n);",
+          "template": [
+            "const Collapsible = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLines",
+              "text": "\n    maxLines={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy",
+                "maxLines"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--bash": {
+          "id": "components-ai-codeblock--bash",
+          "name": "Bash",
+          "snippet": "const Bash = () => (\n  <CodeBlock\n    code={`# Install dependencies\nnpm install\n\n# Start development server\nnpm run dev\n\n# Build for production\nnpm run build`}\n    language=\"bash\"\n    showCopy\n  />\n);",
+          "template": [
+            "const Bash = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`# Install dependencies\nnpm install\n\n# Start development server\nnpm run dev\n\n# Build for production\nnpm run build`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--json": {
+          "id": "components-ai-codeblock--json",
+          "name": "JSON",
+          "snippet": "const JSON = () => (\n  <CodeBlock\n    code={`{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"react\": \"^18.0.0\",\n    \"react-dom\": \"^18.0.0\"\n  }\n}`}\n    language=\"json\"\n    showCopy\n    showLineNumbers\n  />\n);",
+          "template": [
+            "const JSON = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"react\": \"^18.0.0\",\n    \"react-dom\": \"^18.0.0\"\n  }\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"json\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLineNumbers",
+              "text": "\n    showLineNumbers",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy",
+                "showLineNumbers"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--custom-max-lines": {
+          "id": "components-ai-codeblock--custom-max-lines",
+          "name": "Custom Max Lines",
+          "snippet": "const CustomMaxLines = () => (\n  <CodeBlock\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}\n    language=\"tsx\"\n    showCopy\n    maxLines={10}\n  />\n);",
+          "template": [
+            "const CustomMaxLines = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={`import React from \"react\";\n\ninterface ButtonProps {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n}\n\nexport const Button = ({ label, onClick, disabled = false }: ButtonProps) => (\n  <button\n    className=\"btn\"\n    onClick={onClick}\n    disabled={disabled}\n  >\n    {label}\n  </button>\n);`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"tsx\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": "\n    showCopy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLines",
+              "text": "\n    maxLines={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy",
+                "maxLines"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codeblock--no-copy-button": {
+          "id": "components-ai-codeblock--no-copy-button",
+          "name": "No Copy Button",
+          "snippet": "const NoCopyButton = () => (\n  <CodeBlock code=\"const x = 1;\" language=\"js\" showCopy={false} />\n);",
+          "template": [
+            "const NoCopyButton = () => (\n  <CodeBlock",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": " code=\"const x = 1;\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"js\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopy",
+              "text": " showCopy={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "language",
+                "showCopy"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

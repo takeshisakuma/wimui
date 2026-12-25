@@ -1,0 +1,96 @@
+{
+  "components": {
+    "components-buttons-copybutton": {
+      "id": "components-buttons-copybutton",
+      "name": "CopyButton",
+      "path": "./stories/form/CopyButton/CopyButton.stories.tsx",
+      "import": "import { CopyButton } from 'wimui';",
+      "stories": {
+        "components-buttons-copybutton--default": {
+          "id": "components-buttons-copybutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <CopyButton value={t(\"story.copybutton_value\")} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <CopyButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={t(\"story.copybutton_value\")} />;\n};"
+          ]
+        },
+        "components-buttons-copybutton--small": {
+          "id": "components-buttons-copybutton--small",
+          "name": "Small",
+          "snippet": "const Small = () => <CopyButton value=\"Small CopyButton\" size=\"sm\" />;",
+          "template": [
+            "const Small = () => <CopyButton",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"Small CopyButton\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-buttons-copybutton--large": {
+          "id": "components-buttons-copybutton--large",
+          "name": "Large",
+          "snippet": "const Large = () => <CopyButton value=\"Large CopyButton\" size=\"lg\" />;",
+          "template": [
+            "const Large = () => <CopyButton",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"Large CopyButton\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

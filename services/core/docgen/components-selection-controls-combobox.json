@@ -1,0 +1,625 @@
+{
+  "components": {
+    "components-selection-controls-combobox": {
+      "id": "components-selection-controls-combobox",
+      "path": "./stories/form/Combobox/Combobox.stories.tsx",
+      "name": "Combobox",
+      "description": "Combobox component combining an input with a suggestion list.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Combobox",
+        "exportName": "Combobox",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "ComboboxOption[]",
+              "element": {
+                "name": "ComboboxOption"
+              }
+            },
+            "description": "List of suggestion options",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(option: ComboboxOption) => void"
+            },
+            "description": "Callback when an option is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "onInputChange": {
+            "name": "onInputChange",
+            "required": false,
+            "type": {
+              "name": "(text: string) => void"
+            },
+            "description": "Callback with the text in the input whenever it changes: typing, selecting an option, clearing, or a form reset. Use it to receive values that are not in the options",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder for the input",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "showSearchIcon": {
+            "name": "showSearchIcon",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the search icon",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "allowClear": {
+            "name": "allowClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when value is present",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initial input value (uncontrolled)",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field name used when a surrounding `<form>` is submitted. The text in the input is sent.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the field is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "ComboboxLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "ComboboxProps",
+              "fileName": "src/components/form/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Combobox/Combobox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "List of suggestion options",
+          "type": {
+            "required": true,
+            "raw": "ComboboxOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ComboboxOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ComboboxOption[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when an option is selected",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: ComboboxOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: ComboboxOption) => void"
+            }
+          }
+        },
+        "onInputChange": {
+          "name": "onInputChange",
+          "description": "Callback with the text in the input whenever it changes: typing, selecting an option, clearing, or a form reset. Use it to receive values that are not in the options",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(text: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder for the input",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "showSearchIcon": {
+          "name": "showSearchIcon",
+          "description": "Whether to show the search icon",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "allowClear": {
+          "name": "allowClear",
+          "description": "Whether to show a clear button when value is present",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initial input value (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Field name used when a surrounding `<form>` is submitted. The text in the input is sent.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the field is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComboboxLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "ComboboxLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

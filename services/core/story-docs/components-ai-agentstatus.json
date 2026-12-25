@@ -1,0 +1,201 @@
+{
+  "components": {
+    "components-ai-agentstatus": {
+      "id": "components-ai-agentstatus",
+      "name": "AgentStatus",
+      "path": "./stories/ai/AgentStatus/AgentStatus.stories.tsx",
+      "import": "import { AgentStatus } from 'wimui';",
+      "stories": {
+        "components-ai-agentstatus--default": {
+          "id": "components-ai-agentstatus--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AgentStatus status=\"idle\" showLabel size=\"md\" />;",
+          "template": [
+            "const Default = () => <AgentStatus",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"idle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": " showLabel",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-ai-agentstatus--all-statuses": {
+          "id": "components-ai-agentstatus--all-statuses",
+          "name": "All Statuses",
+          "snippet": "const AllStatuses = () => {\n  const statuses: AgentStatusValue[] = [\"idle\", \"thinking\", \"running\", \"waiting\", \"done\", \"error\"];\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n      {statuses.map((s) => (\n        <AgentStatus key={s} status={s} />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const AllStatuses = () => {\n  const statuses: AgentStatusValue[] = [\"idle\", \"thinking\", \"running\", \"waiting\", \"done\", \"error\"];\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n      {statuses.map((s) => (\n        <AgentStatus key={s} status={s} />\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-agentstatus--with-custom-message": {
+          "id": "components-ai-agentstatus--with-custom-message",
+          "name": "With Custom Message",
+          "snippet": "const WithCustomMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n      <AgentStatus status=\"thinking\" message={t(\"story.agent_status_thinking_msg\")} />\n      <AgentStatus status=\"running\" message={t(\"story.agent_status_running_msg\")} />\n      <AgentStatus status=\"waiting\" message={t(\"story.agent_status_waiting_msg\")} />\n    </div>\n  );\n};",
+          "template": [
+            "const WithCustomMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n      <AgentStatus status=\"thinking\" message={t(\"story.agent_status_thinking_msg\")} />\n      <AgentStatus status=\"running\" message={t(\"story.agent_status_running_msg\")} />\n      <AgentStatus status=\"waiting\" message={t(\"story.agent_status_waiting_msg\")} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-agentstatus--sizes": {
+          "id": "components-ai-agentstatus--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n    <AgentStatus status=\"running\" size=\"sm\" />\n    <AgentStatus status=\"running\" size=\"md\" />\n    <AgentStatus status=\"running\" size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}>\n    <AgentStatus status=\"running\" size=\"sm\" />\n    <AgentStatus status=\"running\" size=\"md\" />\n    <AgentStatus status=\"running\" size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "components-ai-agentstatus--without-label": {
+          "id": "components-ai-agentstatus--without-label",
+          "name": "Without Label",
+          "snippet": "const WithoutLabel = () => (\n  <AgentStatus status=\"thinking\" showLabel={false} size=\"md\" />\n);",
+          "template": [
+            "const WithoutLabel = () => (\n  <AgentStatus",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"thinking\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": " showLabel={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-ai-agentstatus--cycling": {
+          "id": "components-ai-agentstatus--cycling",
+          "name": "Cycling",
+          "snippet": "const Cycling = () => {\n  const [index, setIndex] = useState(0);\n\n  useEffect(() => {\n    // @ts-expect-error: __VRT__ is a custom global flag for testing\n    if (typeof window !== \"undefined\" && window.__VRT__) return;\n    const id = setInterval(() => {\n      setIndex((i) => (i + 1) % CYCLE_SEQUENCE.length);\n    }, 1800);\n    return () => clearInterval(id);\n  }, []);\n\n  return <AgentStatus status={CYCLE_SEQUENCE[index]} />;\n};",
+          "template": [
+            "const Cycling = () => {\n  const [index, setIndex] = useState(0);\n\n  useEffect(() => {\n    // @ts-expect-error: __VRT__ is a custom global flag for testing\n    if (typeof window !== \"undefined\" && window.__VRT__) return;\n    const id = setInterval(() => {\n      setIndex((i) => (i + 1) % CYCLE_SEQUENCE.length);\n    }, 1800);\n    return () => clearInterval(id);\n  }, []);\n\n  return <AgentStatus status={CYCLE_SEQUENCE[index]} />;\n};"
+          ]
+        },
+        "components-ai-agentstatus--error-state": {
+          "id": "components-ai-agentstatus--error-state",
+          "name": "Error State",
+          "snippet": "const ErrorState = () => <AgentStatus status=\"error\" showLabel size=\"md\" />;",
+          "template": [
+            "const ErrorState = () => <AgentStatus",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": " showLabel",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-ai-agentstatus--done-state": {
+          "id": "components-ai-agentstatus--done-state",
+          "name": "Done State",
+          "snippet": "const DoneState = () => <AgentStatus status=\"done\" showLabel size=\"md\" />;",
+          "template": [
+            "const DoneState = () => <AgentStatus",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"done\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": " showLabel",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "showLabel",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

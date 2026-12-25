@@ -1,0 +1,148 @@
+{
+  "components": {
+    "components-data-structures-stats": {
+      "id": "components-data-structures-stats",
+      "name": "Stats",
+      "path": "./stories/data-display/Stats/Stats.stories.tsx",
+      "import": "import { Stats } from 'wimui';",
+      "stories": {
+        "components-data-structures-stats--default": {
+          "id": "components-data-structures-stats--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats>\n      <Stats.Label>{t('story.stats_total_users')}</Stats.Label>\n      <Stats.Value>1,234</Stats.Value>\n      <Stats.Description>{t('story.stats_desc_users')}</Stats.Description>\n    </Stats>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Stats.Label>{t('story.stats_total_users')}</Stats.Label>\n      <Stats.Value>1,234</Stats.Value>\n      <Stats.Description>{t('story.stats_desc_users')}</Stats.Description>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--with-trend": {
+          "id": "components-data-structures-stats--with-trend",
+          "name": "With Trend",
+          "snippet": "const WithTrend = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats>\n      <Stats.Label>{t('story.stats_revenue')}</Stats.Label>\n      <Stats.Value>$45,231.89</Stats.Value>\n      <Stats.Trend direction=\"up\">{t(\"story.trend_vs_last_month\", { value: \"+20.1%\" })}</Stats.Trend>\n    </Stats>\n  );\n};",
+          "template": [
+            "const WithTrend = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Stats.Label>{t('story.stats_revenue')}</Stats.Label>\n      <Stats.Value>$45,231.89</Stats.Value>\n      <Stats.Trend direction=\"up\">{t(\"story.trend_vs_last_month\", { value: \"+20.1%\" })}</Stats.Trend>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--negative-trend": {
+          "id": "components-data-structures-stats--negative-trend",
+          "name": "Negative Trend",
+          "snippet": "const NegativeTrend = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats>\n      <Stats.Label>{t('story.stats_conversion_rate')}</Stats.Label>\n      <Stats.Value>3.2%</Stats.Value>\n      <Stats.Trend direction=\"down\">{t(\"story.trend_vs_last_month\", { value: \"-5%\" })}</Stats.Trend>\n    </Stats>\n  );\n};",
+          "template": [
+            "const NegativeTrend = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Stats.Label>{t('story.stats_conversion_rate')}</Stats.Label>\n      <Stats.Value>3.2%</Stats.Value>\n      <Stats.Trend direction=\"down\">{t(\"story.trend_vs_last_month\", { value: \"-5%\" })}</Stats.Trend>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--rising-cost": {
+          "id": "components-data-structures-stats--rising-cost",
+          "name": "Rising Cost",
+          "snippet": "const RisingCost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats>\n      <Stats.Label>{t(\"story.stats_cloud_cost\")}</Stats.Label>\n      <Stats.Value>$12,480</Stats.Value>\n      <Stats.Trend direction=\"up\" intent=\"danger\">{t(\"story.trend_vs_last_month\", { value: \"+18%\" })}</Stats.Trend>\n    </Stats>\n  );\n};",
+          "template": [
+            "const RisingCost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Stats.Label>{t(\"story.stats_cloud_cost\")}</Stats.Label>\n      <Stats.Value>$12,480</Stats.Value>\n      <Stats.Trend direction=\"up\" intent=\"danger\">{t(\"story.trend_vs_last_month\", { value: \"+18%\" })}</Stats.Trend>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--falling-alerts": {
+          "id": "components-data-structures-stats--falling-alerts",
+          "name": "Falling Alerts",
+          "snippet": "const FallingAlerts = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats>\n      <Stats.Label>{t(\"story.stats_open_alerts\")}</Stats.Label>\n      <Stats.Value>14</Stats.Value>\n      <Stats.Trend direction=\"down\" intent=\"success\">-32%</Stats.Trend>\n    </Stats>\n  );\n};",
+          "template": [
+            "const FallingAlerts = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Stats.Label>{t(\"story.stats_open_alerts\")}</Stats.Label>\n      <Stats.Value>14</Stats.Value>\n      <Stats.Trend direction=\"down\" intent=\"success\">-32%</Stats.Trend>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--outline": {
+          "id": "components-data-structures-stats--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats variant=\"outline\">\n      <Stats.Label>{t('story.stats_page_views')}</Stats.Label>\n      <Stats.Value>12,456</Stats.Value>\n      <Stats.Trend direction=\"neutral\">0%</Stats.Trend>\n    </Stats>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\">\n      <Stats.Label>{t('story.stats_page_views')}</Stats.Label>\n      <Stats.Value>12,456</Stats.Value>\n      <Stats.Trend direction=\"neutral\">0%</Stats.Trend>\n    </Stats>\n  );\n};"
+          ]
+        },
+        "components-data-structures-stats--flat": {
+          "id": "components-data-structures-stats--flat",
+          "name": "Flat",
+          "snippet": "const Flat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats variant=\"flat\">\n      <Stats.Label>{t('story.stats_avg_session')}</Stats.Label>\n      <Stats.Value>2m 34s</Stats.Value>\n      <Stats.Description>{t('story.stats_desc_session')}</Stats.Description>\n    </Stats>\n  );\n};",
+          "template": [
+            "const Flat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"flat\">\n      <Stats.Label>{t('story.stats_avg_session')}</Stats.Label>\n      <Stats.Value>2m 34s</Stats.Value>\n      <Stats.Description>{t('story.stats_desc_session')}</Stats.Description>\n    </Stats>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

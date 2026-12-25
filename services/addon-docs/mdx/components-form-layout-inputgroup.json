@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-form-layout-inputgroup": {
+      "id": "components-form-layout-inputgroup",
+      "name": "components-form-layout-inputgroup",
+      "docs": {
+        "components-form-layout-inputgroup--docs": {
+          "id": "components-form-layout-inputgroup--docs",
+          "name": "Docs",
+          "path": "./stories/form/InputGroup/InputGroup.mdx",
+          "title": "Components/Form Layout/InputGroup",
+          "content": "import {\n  Meta,\n  Title,\n  Description,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as InputGroupStories from \"./InputGroup.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={InputGroupStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.inputgroup_long_desc\" />\n</p>\n\n> <T k=\"doc.inputgroup_note\" />\n\n## <T k=\"doc.basic_usage\" />\n\n<p><T k=\"doc.inputgroup_basic_desc\" /></p>\n\n<Canvas of={InputGroupStories.Basic} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.inputgroup_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>InputGroup</b></td>\n      <td><T k=\"doc.inputgroup_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Fieldset</b></td>\n      <td><T k=\"doc.inputgroup_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"InputGroup\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.inputgroup_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_form_title\" /></b></td>\n      <td><T k=\"doc.inputgroup_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_admin_title\" /></b></td>\n      <td><T k=\"doc.inputgroup_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.inputgroup_best_practice_1\" /></li>\n  <li><T k=\"doc.inputgroup_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.inputgroup_with_button\" />\n\n<p><T k=\"doc.inputgroup_with_button_desc\" /></p>\n\n<Canvas of={InputGroupStories.WithButton} />\n\n## <T k=\"doc.inputgroup_suffix\" />\n\n<p><T k=\"doc.inputgroup_suffix_desc\" /></p>\n\n<Canvas of={InputGroupStories.Suffix} />\n\n## <T k=\"doc.inputgroup_multi\" />\n\n<p><T k=\"doc.inputgroup_multi_desc\" /></p>\n\n<Canvas of={InputGroupStories.MultipleAddons} />\n\n## <T k=\"doc.full_width\" />\n\n<p><T k=\"doc.inputgroup_fullwidth_desc\" /></p>\n\n<Canvas of={InputGroupStories.FullWidth} />\n\n<Docgen componentName=\"InputGroup\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.inputgroup_keyboard_desc\" /></p>\n\n<Docgen componentName=\"InputGroup\" section=\"i18n\" />\n\n<Docgen componentName=\"InputGroup\" section=\"test\" />\n\n<Docgen componentName=\"InputGroup\" section=\"props\" />\n",
+          "summary": "> ## ## ## InputGroup Fieldset ## ## ## ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

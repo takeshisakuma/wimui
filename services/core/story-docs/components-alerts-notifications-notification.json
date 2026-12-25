@@ -1,0 +1,191 @@
+{
+  "components": {
+    "components-alerts-notifications-notification": {
+      "id": "components-alerts-notifications-notification",
+      "name": "Notification",
+      "path": "./stories/feedback/Notification/Notification.stories.tsx",
+      "import": "import { Button, Notification, NotificationProvider } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-notification--default": {
+          "id": "components-alerts-notifications-notification--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"default\"\n      title={args.title || t(\"story.notification_title\")}\n      description={args.description || t(\"story.notification_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"default\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_title\")}\n      description={args.description || t(\"story.notification_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--success": {
+          "id": "components-alerts-notifications-notification--success",
+          "name": "Success",
+          "snippet": "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"success\"\n      title={args.title || t(\"story.notification_success_title\")}\n      description={args.description || t(\"story.notification_success_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"success\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_success_title\")}\n      description={args.description || t(\"story.notification_success_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--warning": {
+          "id": "components-alerts-notifications-notification--warning",
+          "name": "Warning",
+          "snippet": "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"warning\"\n      title={args.title || t(\"story.notification_warning_title\")}\n      description={args.description || t(\"story.notification_warning_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_warning_title\")}\n      description={args.description || t(\"story.notification_warning_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--danger": {
+          "id": "components-alerts-notifications-notification--danger",
+          "name": "Danger",
+          "snippet": "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"danger\"\n      title={args.title || t(\"story.notification_error_title\")}\n      description={args.description || t(\"story.notification_error_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"danger\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_error_title\")}\n      description={args.description || t(\"story.notification_error_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--info": {
+          "id": "components-alerts-notifications-notification--info",
+          "name": "Info",
+          "snippet": "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"info\"\n      title={args.title || t(\"story.notification_info_title\")}\n      description={args.description || t(\"story.notification_info_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_info_title\")}\n      description={args.description || t(\"story.notification_info_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--long-content": {
+          "id": "components-alerts-notifications-notification--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification\n      intent=\"danger\"\n      title={args.title || t(\"story.notification_error_title\")}\n      description={args.description || t(\"story.notification_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Notification",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"danger\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.notification_error_title\")}\n      description={args.description || t(\"story.notification_desc\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--trigger": {
+          "id": "components-alerts-notifications-notification--trigger",
+          "name": "Trigger",
+          "snippet": "const Trigger = function Render() {\n  const [visible, setVisible] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"24px\" }}>\n      <Button onClick={() => setVisible(true)}>{t(\"story.notification_show\")}</Button>\n      {visible && (\n        <div style={{ marginTop: \"24px\" }}>\n          <Notification\n            intent=\"success\"\n            title={t(\"story.notification_success_title\")}\n            description={t(\"story.notification_triggered_desc\")}\n            onClose={() => setVisible(false)}\n          />\n        </div>\n      )}\n    </div>\n  );\n};",
+          "template": [
+            "const Trigger = function Render() {\n  const [visible, setVisible] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"24px\" }}>\n      <Button onClick={() => setVisible(true)}>{t(\"story.notification_show\")}</Button>\n      {visible && (\n        <div style={{ marginTop: \"24px\" }}>\n          <Notification\n            intent=\"success\"\n            title={t(\"story.notification_success_title\")}\n            description={t(\"story.notification_triggered_desc\")}\n            onClose={() => setVisible(false)}\n          />\n        </div>\n      )}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-notification--placements": {
+          "id": "components-alerts-notifications-notification--placements",
+          "name": "Placements",
+          "snippet": "const Placements = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <NotificationProvider placement=\"topLeft\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_success_title\")}\n          description={t(\"story.notification_success_desc\")}\n        />\n      </NotificationProvider>\n      <NotificationProvider placement=\"bottomLeft\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_warning_title\")}\n          description={t(\"story.notification_warning_desc\")}\n        />\n      </NotificationProvider>\n      <NotificationProvider placement=\"bottomRight\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_info_title\")}\n          description={t(\"story.notification_info_desc\")}\n        />\n      </NotificationProvider>\n    </>\n  );\n};",
+          "template": [
+            "const Placements = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <NotificationProvider placement=\"topLeft\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_success_title\")}\n          description={t(\"story.notification_success_desc\")}\n        />\n      </NotificationProvider>\n      <NotificationProvider placement=\"bottomLeft\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_warning_title\")}\n          description={t(\"story.notification_warning_desc\")}\n        />\n      </NotificationProvider>\n      <NotificationProvider placement=\"bottomRight\">\n        <ShowNotificationOnMount\n          title={t(\"story.notification_info_title\")}\n          description={t(\"story.notification_info_desc\")}\n        />\n      </NotificationProvider>\n    </>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

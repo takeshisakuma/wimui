@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-overview--docs": {
+      "id": "components-ai-overview--docs",
+      "name": "components-ai-overview--docs",
+      "docs": {
+        "components-ai-overview--docs": {
+          "id": "components-ai-overview--docs",
+          "name": "Docs",
+          "path": "./docs/AISelection.mdx",
+          "title": "Components/AI/Overview",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Components/AI/Overview\" />\n\n# <T k=\"cat.ai\" />\n\n<p><T k=\"cat.ai_desc\" /></p>\n\n---\n\n## <T k=\"doc.ai_components_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.ai_table_component\" /></th>\n      <th><T k=\"doc.ai_table_usage\" /></th>\n      <th><T k=\"doc.ai_table_props\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.comp_prompt_input\" /></strong></td>\n      <td><T k=\"doc.prompt_input_usage\" /></td>\n      <td>`onSubmit`, `loading`, `showAttach`, `maxLength`, `maxRows`</td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.comp_smart_search_input\" /></strong></td>\n      <td><T k=\"doc.smart_search_input_usage\" /></td>\n      <td>`onSubmit`, `onChange`, `allowClear`, `maxRows`</td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.comp_streaming_text\" /></strong></td>\n      <td><T k=\"doc.streaming_text_usage\" /></td>\n      <td>`content`, `isStreaming`, `components`</td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.comp_thought_process\" /></strong></td>\n      <td><T k=\"doc.thought_process_usage\" /></td>\n      <td>`title`, `isCollapsible`, `ThoughtStep` (children)</td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.ai_patterns_title\" />\n\n<p><T k=\"doc.ai_patterns_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.ai_patterns_table_usecase\" /></th>\n      <th><T k=\"doc.ai_patterns_table_config\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><T k=\"doc.ai_patterns_chat\" /></td>\n      <td>`PromptInput`（入力） + `ThoughtProcess`（推論） + `StreamingText`（応答表示）</td>\n    </tr>\n    <tr>\n      <td><T k=\"doc.ai_patterns_search\" /></td>\n      <td>`SmartSearchInput`（入力） + `StreamingText`（結果要約）</td>\n    </tr>\n    <tr>\n      <td><T k=\"doc.ai_patterns_assistant\" /></td>\n      <td>`PromptInput`（添付あり） + `StreamingText`（コードブロック強調）</td>\n    </tr>\n    <tr>\n      <td><T k=\"doc.ai_patterns_doc_gen\" /></td>\n      <td>`PromptInput` + `StreamingText` + 保存ボタン</td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.ai_best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.ai_best_practices_loading\" /></li>\n  <li><T k=\"doc.ai_best_practices_streaming\" /></li>\n  <li><T k=\"doc.ai_best_practices_error\" /></li>\n</ul>\n",
+          "summary": "# --- ## `onSubmit`, `loading`, `showAttach`, `maxLength`, `maxRows` `onSubmit`, `onChange..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "components": {
+    "components-layout-interactivearea": {
+      "id": "components-layout-interactivearea",
+      "name": "InteractiveArea",
+      "path": "./stories/layout/InteractiveArea/InteractiveArea.stories.tsx",
+      "import": "import { Button, ContextMenu, ContextMenuItem, Icon, InteractiveArea } from 'wimui';",
+      "stories": {
+        "components-layout-interactivearea--default": {
+          "id": "components-layout-interactivearea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--variants": {
+          "id": "components-layout-interactivearea--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\" }}>\n      {([\"dashed\", \"solid\", \"none\"] as const).map((variant) => (\n        <InteractiveArea\n          key={variant}\n          variant={variant}\n          icon={<Icon name=\"DocumentIcon\" />}\n          title={t(\"doc.ia_empty_title\")}\n          description={t(\"doc.ia_empty_desc\")}\n        />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\" }}>\n      {([\"dashed\", \"solid\", \"none\"] as const).map((variant) => (\n        <InteractiveArea\n          key={variant}\n          variant={variant}\n          icon={<Icon name=\"DocumentIcon\" />}\n          title={t(\"doc.ia_empty_title\")}\n          description={t(\"doc.ia_empty_desc\")}\n        />\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--clickable": {
+          "id": "components-layout-interactivearea--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" isClickable \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_clickable_desc\")} \n    />\n  );\n};",
+          "template": [
+            "const Clickable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isClickable",
+              "text": " isClickable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "variant",
+                "isClickable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_clickable_desc\")} \n    />\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--with-actions": {
+          "id": "components-layout-interactivearea--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n      actions={\n        <>\n          <Button variant=\"solid\">{t(\"upload\")}</Button>\n          <Button variant=\"outline\">{t(\"learn.more\")}</Button>\n        </>\n      }\n    />\n  );\n};",
+          "template": [
+            "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions",
+                "icon",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n      actions={\n        <>\n          <Button variant=\"solid\">{t(\"upload\")}</Button>\n          <Button variant=\"outline\">{t(\"learn.more\")}</Button>\n        </>\n      }\n    />\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--large": {
+          "id": "components-layout-interactivearea--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" size=\"lg\" \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--small": {
+          "id": "components-layout-interactivearea--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" size=\"sm\" \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_compact_desc\")} \n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_compact_desc\")} \n    />\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--with-context-menu": {
+          "id": "components-layout-interactivearea--with-context-menu",
+          "name": "With Context Menu",
+          "snippet": "const WithContextMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem icon={<Icon name=\"EditIcon\" size=\"xl\" />}>{t(\"a11y.edit\") || \"Edit\"}</ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"TrashIcon\" size=\"xl\" />} danger>{t(\"a11y.delete\") || \"Delete\"}</ContextMenuItem>\n        </>\n      }\n    >\n      <InteractiveArea \n        variant=\"solid\" bgVariant=\"muted\" \n        title={t(\"doc.ia_context_title\")} \n        description={t(\"doc.ia_context_desc\")} \n      />\n    </ContextMenu>\n  );\n};",
+          "template": [
+            "const WithContextMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ContextMenu\n      menu={\n        <>\n          <ContextMenuItem icon={<Icon name=\"EditIcon\" size=\"xl\" />}>{t(\"a11y.edit\") || \"Edit\"}</ContextMenuItem>\n          <ContextMenuItem icon={<Icon name=\"TrashIcon\" size=\"xl\" />} danger>{t(\"a11y.delete\") || \"Delete\"}</ContextMenuItem>\n        </>\n      }\n    >\n      <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " \n        variant=\"solid\"",
+              "space": " \n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "bgVariant",
+              "text": " bgVariant=\"muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "variant",
+                "bgVariant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n        title={t(\"doc.ia_context_title\")} \n        description={t(\"doc.ia_context_desc\")} \n      />\n    </ContextMenu>\n  );\n};"
+          ]
+        },
+        "components-layout-interactivearea--align-start": {
+          "id": "components-layout-interactivearea--align-start",
+          "name": "Align Start",
+          "snippet": "const AlignStart = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea \n      icon={<Icon name=\"DocumentIcon\" />} variant=\"dashed\" align=\"start\" \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};",
+          "template": [
+            "const AlignStart = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InteractiveArea",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " \n      icon={<Icon name=\"DocumentIcon\" />}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"dashed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"start\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "variant",
+                "align"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      title={t(\"doc.ia_empty_title\")} \n      description={t(\"doc.ia_empty_desc\")} \n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

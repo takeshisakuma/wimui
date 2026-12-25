@@ -1,0 +1,217 @@
+{
+  "components": {
+    "components-data-structures-descriptionlist": {
+      "id": "components-data-structures-descriptionlist",
+      "name": "DescriptionList",
+      "path": "./stories/data-display/DescriptionList/DescriptionList.stories.tsx",
+      "import": "import {\n  DescriptionList,\n  DescriptionListDetails,\n  DescriptionListItem,\n  DescriptionListTerm,\n} from 'wimui';",
+      "stories": {
+        "components-data-structures-descriptionlist--horizontal": {
+          "id": "components-data-structures-descriptionlist--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <DescriptionList layout=\"horizontal\">\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const Horizontal = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        },
+        "components-data-structures-descriptionlist--vertical": {
+          "id": "components-data-structures-descriptionlist--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <DescriptionList layout=\"vertical\">\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const Vertical = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        },
+        "components-data-structures-descriptionlist--compact": {
+          "id": "components-data-structures-descriptionlist--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n  <DescriptionList layout=\"compact\">\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const Compact = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"compact\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        },
+        "components-data-structures-descriptionlist--with-border": {
+          "id": "components-data-structures-descriptionlist--with-border",
+          "name": "With Border",
+          "snippet": "const WithBorder = () => (\n  <DescriptionList border>\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const WithBorder = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": " border",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "border",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        },
+        "components-data-structures-descriptionlist--small": {
+          "id": "components-data-structures-descriptionlist--small",
+          "name": "Small",
+          "snippet": "const Small = () => (\n  <DescriptionList size=\"sm\">\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const Small = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        },
+        "components-data-structures-descriptionlist--large": {
+          "id": "components-data-structures-descriptionlist--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <DescriptionList size=\"lg\">\n    <DescriptionListContent />\n  </DescriptionList>\n);",
+          "template": [
+            "const Large = () => (\n  <DescriptionList",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DescriptionListContent />",
+              "space": "\n    "
+            },
+            "\n  </DescriptionList>\n);"
+          ],
+          "warning": "Incomplete snippet: `DescriptionListContent` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

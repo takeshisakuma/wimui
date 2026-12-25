@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-codeblock": {
+      "id": "components-ai-codeblock",
+      "name": "components-ai-codeblock",
+      "docs": {
+        "components-ai-codeblock--docs": {
+          "id": "components-ai-codeblock--docs",
+          "name": "Docs",
+          "path": "./stories/ai/CodeBlock/CodeBlock.mdx",
+          "title": "Components/AI/CodeBlock",
+          "content": "import { Meta, Canvas, Controls, Title } from \"@storybook/blocks\";\nimport * as CodeBlockStories from \"./CodeBlock.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={CodeBlockStories} />\n\n<Title />\n\n<Title />\n\n<p><T k=\"docs_ai:doc.codeblock_intro\" /></p>\n\n<Canvas of={CodeBlockStories.Default} />\n\n## <T k=\"common:doc.design_intent_title\" />\n\n<p><T k=\"docs_ai:doc.codeblock_design_intent\" /></p>\n\n## <T k=\"common:doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.usage\" /></th><th><T k=\"common:doc.recommendation\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><T k=\"docs_ai:doc.codeblock_choice_self_short\" /></td><td>CodeBlock</td></tr>\n    <tr><td><T k=\"docs_ai:doc.codeblock_choice_self_long\" /></td><td>CodeBlock with `isCollapsible`</td></tr>\n    <tr><td><T k=\"docs_ai:doc.codeblock_choice_inline\" /></td><td>Code (typography category)</td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"CodeBlock\" section=\"anatomy\" />\n\n## <T k=\"common:doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.codeblock_a11y_1\" /></li>\n  <li><T k=\"docs_ai:doc.codeblock_a11y_2\" /></li>\n  <li><T k=\"docs_ai:doc.codeblock_a11y_3\" /></li>\n  <li><T k=\"docs_ai:doc.codeblock_a11y_4\" /></li>\n</ul>\n\n## <T k=\"common:doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.scenario\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><strong><T k=\"docs_ai:doc.codeblock_scenario_1_title\" /></strong></td><td><T k=\"docs_ai:doc.codeblock_scenario_1_desc\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.codeblock_scenario_2_title\" /></strong></td><td><T k=\"docs_ai:doc.codeblock_scenario_2_desc\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.codeblock_scenario_3_title\" /></strong></td><td><T k=\"docs_ai:doc.codeblock_scenario_3_desc\" /></td></tr>\n  </tbody>\n</table>\n\n## <T k=\"common:doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.codeblock_practice_1\" /></li>\n  <li><T k=\"docs_ai:doc.codeblock_practice_2\" /></li>\n  <li><T k=\"docs_ai:doc.codeblock_practice_3\" /></li>\n</ul>\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={CodeBlockStories.WithLineNumbers} />\n<Canvas of={CodeBlockStories.Collapsible} />\n<Canvas of={CodeBlockStories.CustomMaxLines} />\n\n<Docgen componentName=\"CodeBlock\" section=\"props\" />\n\n<Docgen componentName=\"CodeBlock\" section=\"tokens\" />\n\n## <T k=\"common:doc.keyboard_nav_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.key\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Tab</td><td><T k=\"docs_ai:doc.codeblock_kb_tab\" /></td></tr>\n    <tr><td>Enter / Space</td><td><T k=\"docs_ai:doc.codeblock_kb_activate\" /></td></tr>\n    <tr><td><T k=\"docs_ai:doc.codeblock_kb_arrows\" /></td><td><T k=\"docs_ai:doc.codeblock_kb_arrows\" /></td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"CodeBlock\" section=\"i18n\" />\n\n<Docgen componentName=\"CodeBlock\" section=\"test\" />\n",
+          "summary": "## ## CodeBlock CodeBlock with `isCollapsible` Code (typography category) ## ## ## ## ## T..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "components": {
+    "components-selection-controls-select": {
+      "id": "components-selection-controls-select",
+      "name": "Select",
+      "path": "./stories/form/Select/Select.stories.tsx",
+      "import": "import { Select } from 'wimui';",
+      "stories": {
+        "components-selection-controls-select--default": {
+          "id": "components-selection-controls-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select\n    disabled={false}\n    options={options}\n    placeholder={t(\"story.select_placeholder\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    placeholder={t(\"story.select_placeholder\")}\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-select--with-label": {
+          "id": "components-selection-controls-select--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return (\n    <Select\n      disabled={false}\n      label={t(\"story.select_label\")}\n      options={options}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.select_label\")}\n      options={options}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--preselected": {
+          "id": "components-selection-controls-select--preselected",
+          "name": "Preselected",
+          "snippet": "const Preselected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select\n    disabled={false}\n    options={options}\n    label={t(\"story.select_label\")}\n    defaultValue=\"opt2\"\n  />;\n};",
+          "template": [
+            "const Preselected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    label={t(\"story.select_label\")}\n    defaultValue=\"opt2\"\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-select--disabled": {
+          "id": "components-selection-controls-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select\n    options={options}\n    label={t(\"story.select_label\")}\n    disabled={true}\n    defaultValue=\"opt1\"\n  />;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    label={t(\"story.select_label\")}\n    disabled={true}\n    defaultValue=\"opt1\"\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-select--with-separator": {
+          "id": "components-selection-controls-select--with-separator",
+          "name": "With Separator",
+          "snippet": "const WithSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const optionsWithSeparators: SelectOption[] = [\n    { label: t(\"story.select_settings\"), value: \"settings\" },\n    { label: t(\"story.select_profile\"), value: \"profile\" },\n    { type: \"separator\" },\n    { label: t(\"story.select_help\"), value: \"help\" },\n    { label: t(\"story.select_about\"), value: \"about\" },\n    { type: \"separator\" },\n    { label: t(\"story.select_logout\"), value: \"logout\" },\n  ];\n  return (\n    <Select\n      disabled={false}\n      options={optionsWithSeparators}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const WithSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const optionsWithSeparators: SelectOption[] = [\n    { label: t(\"story.select_settings\"), value: \"settings\" },\n    { label: t(\"story.select_profile\"), value: \"profile\" },\n    { type: \"separator\" },\n    { label: t(\"story.select_help\"), value: \"help\" },\n    { label: t(\"story.select_about\"), value: \"about\" },\n    { type: \"separator\" },\n    { label: t(\"story.select_logout\"), value: \"logout\" },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={optionsWithSeparators}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--with-clear-button": {
+          "id": "components-selection-controls-select--with-clear-button",
+          "name": "With Clear Button",
+          "snippet": "const WithClearButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return (\n    <Select\n      disabled={false}\n      options={options}\n      allowClear={true}\n      defaultValue=\"opt1\"\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const WithClearButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "allowClear",
+                "defaultValue",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      allowClear={true}\n      defaultValue=\"opt1\"\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--searchable": {
+          "id": "components-selection-controls-select--searchable",
+          "name": "Searchable",
+          "snippet": "const Searchable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n    { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n    { label: t(\"story.select_opt_cherry\"), value: \"cherry\" },\n    { label: t(\"story.select_opt_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt_orange\"), value: \"orange\" },\n  ];\n  return (\n    <Select\n      disabled={false}\n      options={options}\n      searchable={true}\n      searchPlaceholder={t(\"story.select_placeholder\")}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Searchable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n    { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n    { label: t(\"story.select_opt_cherry\"), value: \"cherry\" },\n    { label: t(\"story.select_opt_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt_orange\"), value: \"orange\" },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "searchable",
+                "searchPlaceholder",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      searchable={true}\n      searchPlaceholder={t(\"story.select_placeholder\")}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--grouped": {
+          "id": "components-selection-controls-select--grouped",
+          "name": "Grouped",
+          "snippet": "const Grouped = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const groupedOptions = [\n    {\n      label: t(\"story.select_group_fruits\"),\n      options: [\n        { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n        { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n      ],\n    },\n    {\n      label: t(\"story.select_group_veggies\"),\n      options: [\n        { label: t(\"story.select_opt_carrot\"), value: \"carrot\" },\n        { label: t(\"story.select_opt_potato\"), value: \"potato\" },\n      ],\n    },\n  ];\n  return (\n    <Select\n      disabled={false}\n      options={groupedOptions}\n      grouped={true}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Grouped = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const groupedOptions = [\n    {\n      label: t(\"story.select_group_fruits\"),\n      options: [\n        { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n        { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n      ],\n    },\n    {\n      label: t(\"story.select_group_veggies\"),\n      options: [\n        { label: t(\"story.select_opt_carrot\"), value: \"carrot\" },\n        { label: t(\"story.select_opt_potato\"), value: \"potato\" },\n      ],\n    },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "grouped",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={groupedOptions}\n      grouped={true}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--advanced-search": {
+          "id": "components-selection-controls-select--advanced-search",
+          "name": "Advanced Search",
+          "snippet": "const AdvancedSearch = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const groupedOptions = [\n    {\n      label: t(\"story.select_group_fruits\"),\n      options: [\n        { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n        { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n      ],\n    },\n    {\n      label: t(\"story.select_group_veggies\"),\n      options: [\n        { label: t(\"story.select_opt_carrot\"), value: \"carrot\" },\n        { label: t(\"story.select_opt_potato\"), value: \"potato\" },\n      ],\n    },\n  ];\n  return (\n    <Select\n      disabled={false}\n      options={groupedOptions}\n      grouped={true}\n      searchable={true}\n      searchPlaceholder={t(\"story.select_placeholder\")}\n      allowClear={true}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const AdvancedSearch = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const groupedOptions = [\n    {\n      label: t(\"story.select_group_fruits\"),\n      options: [\n        { label: t(\"story.select_opt_apple\"), value: \"apple\" },\n        { label: t(\"story.select_opt_banana\"), value: \"banana\" },\n      ],\n    },\n    {\n      label: t(\"story.select_group_veggies\"),\n      options: [\n        { label: t(\"story.select_opt_carrot\"), value: \"carrot\" },\n        { label: t(\"story.select_opt_potato\"), value: \"potato\" },\n      ],\n    },\n  ];\n  return (\n    <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "grouped",
+                "searchable",
+                "searchPlaceholder",
+                "allowClear",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={groupedOptions}\n      grouped={true}\n      searchable={true}\n      searchPlaceholder={t(\"story.select_placeholder\")}\n      allowClear={true}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-select--open": {
+          "id": "components-selection-controls-select--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select\n    disabled={false}\n    options={options}\n    placeholder={t(\"story.select_placeholder\")}\n  />;\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.select_opt1\"), value: \"opt1\" },\n    { label: t(\"story.select_opt2\"), value: \"opt2\" },\n    { label: t(\"story.select_opt3\"), value: \"opt3\" },\n    { label: t(\"story.select_opt4\"), value: \"opt4\", disabled: true },\n    { label: t(\"story.select_opt5\"), value: \"opt5\" },\n  ];\n  return <Select",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    placeholder={t(\"story.select_placeholder\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

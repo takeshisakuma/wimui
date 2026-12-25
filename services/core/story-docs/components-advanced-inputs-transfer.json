@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-advanced-inputs-transfer": {
+      "id": "components-advanced-inputs-transfer",
+      "name": "Transfer",
+      "path": "./stories/form/Transfer/Transfer.stories.tsx",
+      "import": "import { Transfer } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-transfer--default": {
+          "id": "components-advanced-inputs-transfer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DefaultTransfer />;",
+          "template": [
+            "const Default = () => <DefaultTransfer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-advanced-inputs-transfer--controlled": {
+          "id": "components-advanced-inputs-transfer--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <TransferWrapper />;",
+          "template": [
+            "const Controlled = () => <TransferWrapper />;"
+          ]
+        },
+        "components-advanced-inputs-transfer--custom-titles": {
+          "id": "components-advanced-inputs-transfer--custom-titles",
+          "name": "Custom Titles",
+          "snippet": "const CustomTitles = () => <CustomTitlesTransfer />;",
+          "template": [
+            "const CustomTitles = () => <CustomTitlesTransfer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-advanced-inputs-transfer--disabled": {
+          "id": "components-advanced-inputs-transfer--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <DisabledTransfer />;",
+          "template": [
+            "const Disabled = () => <DisabledTransfer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-advanced-inputs-transfer--long-text": {
+          "id": "components-advanced-inputs-transfer--long-text",
+          "name": "Long Text",
+          "snippet": "const LongText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const dataSource = [\n    {\n      key: \"1\",\n      title: t(\"story.transfer_long_title\"),\n      description: t(\"story.transfer_long_desc\"),\n    },\n    {\n      key: \"2\",\n      title: t(\"story.transfer_short_title\"),\n      description: t(\"story.transfer_short_desc\"),\n    },\n  ];\n  return <Transfer\n    dataSource={dataSource}\n    titles={[\"Very Long Title for the Source Panel Header\", \"Very Long Title for the Target Panel Header\"]}\n  />;\n};",
+          "template": [
+            "const LongText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const dataSource = [\n    {\n      key: \"1\",\n      title: t(\"story.transfer_long_title\"),\n      description: t(\"story.transfer_long_desc\"),\n    },\n    {\n      key: \"2\",\n      title: t(\"story.transfer_short_title\"),\n      description: t(\"story.transfer_short_desc\"),\n    },\n  ];\n  return <Transfer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dataSource",
+                "titles"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    dataSource={dataSource}\n    titles={[\"Very Long Title for the Source Panel Header\", \"Very Long Title for the Target Panel Header\"]}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,258 @@
+{
+  "components": {
+    "components-media-video": {
+      "id": "components-media-video",
+      "name": "Video",
+      "path": "./stories/media/Video/Video.stories.tsx",
+      "import": "import { Button, Video } from 'wimui';\nimport sampleCaptions from '@/media/videosample.en.vtt?url';\nimport sampleVideo from '@/media/videosample.mp4';\nimport videoPoster from '@/media/video_poster.webp';",
+      "stories": {
+        "components-media-video--default": {
+          "id": "components-media-video--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Video\n    tracks={[\n      {\n        kind: \"captions\",\n        src: sampleCaptions,\n        srcLang: \"en\",\n        label: \"English\",\n      },\n    ]}\n    src={sampleVideo}\n    poster={videoPoster}\n    width={600}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n    tracks={[\n      {\n        kind: \"captions\",\n        src: sampleCaptions,\n        srcLang: \"en\",\n        label: \"English\",\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={sampleVideo}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "poster",
+              "text": "\n    poster={videoPoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={600}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tracks",
+                "src",
+                "poster",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-media-video--auto-play": {
+          "id": "components-media-video--auto-play",
+          "name": "Auto Play",
+          "snippet": "const AutoPlay = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}\n      src={sampleVideo}\n      poster={videoPoster}\n      width={600}\n      autoPlay={true}\n      muted={true}\n      loop={true}\n      controls={false}\n      caption={t(\"story.video_autoplay_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const AutoPlay = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "poster",
+                "width",
+                "autoPlay",
+                "muted",
+                "loop",
+                "controls",
+                "caption",
+                "tracks"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      src={sampleVideo}\n      poster={videoPoster}\n      width={600}\n      autoPlay={true}\n      muted={true}\n      loop={true}\n      controls={false}\n      caption={t(\"story.video_autoplay_caption\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-video--rounded": {
+          "id": "components-media-video--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = () => (\n  <Video\n    tracks={[\n      {\n        kind: \"captions\",\n        src: sampleCaptions,\n        srcLang: \"en\",\n        label: \"English\",\n      },\n    ]}\n    src={sampleVideo}\n    poster={videoPoster}\n    width={400}\n    radius=\"lg\"\n    shadow\n  />\n);",
+          "template": [
+            "const Rounded = () => (\n  <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n    tracks={[\n      {\n        kind: \"captions\",\n        src: sampleCaptions,\n        srcLang: \"en\",\n        label: \"English\",\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={sampleVideo}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "poster",
+              "text": "\n    poster={videoPoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={400}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": "\n    shadow",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tracks",
+                "src",
+                "poster",
+                "width",
+                "radius",
+                "shadow"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-media-video--custom-controls": {
+          "id": "components-media-video--custom-controls",
+          "name": "Custom Controls",
+          "snippet": "const CustomControls = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}\n      src={sampleVideo}\n      poster={videoPoster}\n      width={600}\n      customControls={true}\n      radius=\"md\"\n      shadow={true}\n      caption={t(\"story.video_custom_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const CustomControls = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "poster",
+                "width",
+                "customControls",
+                "radius",
+                "shadow",
+                "caption",
+                "tracks"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      src={sampleVideo}\n      poster={videoPoster}\n      width={600}\n      customControls={true}\n      radius=\"md\"\n      shadow={true}\n      caption={t(\"story.video_custom_caption\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-video--full-featured": {
+          "id": "components-media-video--full-featured",
+          "name": "Full Featured",
+          "snippet": "const FullFeatured = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}\n      width={800}\n      videoId=\"sample-demo-vid\"\n      resumePlayback={true}\n      autoPlayNext={true}\n      controls={false}\n      radius=\"lg\"\n      shadow={true}\n      border={true}\n      fit=\"cover\"\n      preload=\"auto\"\n      caption={t(\"story.video_full_caption\")}\n      customControls={true}\n      advancedControls={true}\n      qualities={[\n        { label: \"1080p\", src: sampleVideo },\n        { label: \"720p\", src: sampleVideo },\n        { label: \"Auto\", src: sampleVideo },\n      ]}\n      playlist={[\n        {\n          src: sampleVideo,\n          title: t(\"story.video_ep1\"),\n          poster: videoPoster,\n        },\n        { src: sampleVideo, title: t(\"story.video_ep2\"), poster: videoPoster },\n        { src: sampleVideo, title: t(\"story.video_ep3\"), poster: videoPoster },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const FullFeatured = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n      tracks={[\n        {\n          kind: \"captions\",\n          src: sampleCaptions,\n          srcLang: \"en\",\n          label: \"English\",\n        },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "videoId",
+                "resumePlayback",
+                "autoPlayNext",
+                "controls",
+                "radius",
+                "shadow",
+                "border",
+                "fit",
+                "preload",
+                "caption",
+                "customControls",
+                "advancedControls",
+                "qualities",
+                "playlist",
+                "tracks"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      width={800}\n      videoId=\"sample-demo-vid\"\n      resumePlayback={true}\n      autoPlayNext={true}\n      controls={false}\n      radius=\"lg\"\n      shadow={true}\n      border={true}\n      fit=\"cover\"\n      preload=\"auto\"\n      caption={t(\"story.video_full_caption\")}\n      customControls={true}\n      advancedControls={true}\n      qualities={[\n        { label: \"1080p\", src: sampleVideo },\n        { label: \"720p\", src: sampleVideo },\n        { label: \"Auto\", src: sampleVideo },\n      ]}\n      playlist={[\n        {\n          src: sampleVideo,\n          title: t(\"story.video_ep1\"),\n          poster: videoPoster,\n        },\n        { src: sampleVideo, title: t(\"story.video_ep2\"), poster: videoPoster },\n        { src: sampleVideo, title: t(\"story.video_ep3\"), poster: videoPoster },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-video--premium-features": {
+          "id": "components-media-video--premium-features",
+          "name": "Premium Features",
+          "snippet": "const PremiumFeatures = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [videoKey, setVideoKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.video_premium_features_lazy_load\")}</p>\n        <div style={{ marginBottom: \"1rem\" }}>\n          <Button\n            variant=\"solid\"\n            onClick={() => setVideoKey((prev) => prev + 1)}\n            icon=\"RefreshIcon\"\n\n          >{t(\"story.video_premium_features_reload\")}</Button>\n        </div>\n        <Video\n          tracks={[\n            {\n              kind: \"captions\",\n              src: sampleCaptions,\n              srcLang: \"en\",\n              label: \"English\",\n            },\n          ]}\n          key={videoKey}\n          src={`${sampleVideo}?k=${videoKey}`}\n          poster={videoPoster}\n          width={600}\n          fadeIn\n          demoDelay={2000}\n          radius=\"md\"\n          shadow\n          caption={t(\"story.video_premium_features_caption\")}\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const PremiumFeatures = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [videoKey, setVideoKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.video_premium_features_lazy_load\")}</p>\n        <div style={{ marginBottom: \"1rem\" }}>\n          <Button\n            variant=\"solid\"\n            onClick={() => setVideoKey((prev) => prev + 1)}\n            icon=\"RefreshIcon\"\n\n          >{t(\"story.video_premium_features_reload\")}</Button>\n        </div>\n        <Video",
+            {
+              "kind": "attr",
+              "arg": "tracks",
+              "text": "\n          tracks={[\n            {\n              kind: \"captions\",\n              src: sampleCaptions,\n              srcLang: \"en\",\n              label: \"English\",\n            },\n          ]}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "src",
+                "poster",
+                "width",
+                "fadeIn",
+                "demoDelay",
+                "radius",
+                "shadow",
+                "caption",
+                "tracks"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          key={videoKey}\n          src={`${sampleVideo}?k=${videoKey}`}\n          poster={videoPoster}\n          width={600}\n          fadeIn\n          demoDelay={2000}\n          radius=\"md\"\n          shadow\n          caption={t(\"story.video_premium_features_caption\")}\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

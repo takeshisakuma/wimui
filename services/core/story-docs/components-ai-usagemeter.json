@@ -1,0 +1,274 @@
+{
+  "components": {
+    "components-ai-usagemeter": {
+      "id": "components-ai-usagemeter",
+      "name": "UsageMeter",
+      "path": "./stories/ai/UsageMeter/UsageMeter.stories.tsx",
+      "import": "import { UsageMeter } from 'wimui';",
+      "stories": {
+        "components-ai-usagemeter--default": {
+          "id": "components-ai-usagemeter--default",
+          "name": "Default",
+          "snippet": "const Default = () => <UsageMeter\n  used={3200}\n  max={8000}\n  size=\"md\"\n  labels={useLabels()}\n/>;",
+          "template": [
+            "const Default = () => <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "used",
+              "text": "\n  used={3200}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n  max={8000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "labels",
+                "used",
+                "max",
+                "size"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  labels={useLabels()}\n/>;"
+          ]
+        },
+        "components-ai-usagemeter--thresholds": {
+          "id": "components-ai-usagemeter--thresholds",
+          "name": "Thresholds",
+          "snippet": "const Thresholds = () => {\n  const labels = useLabels();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\", width: \"320px\" }}>\n      <UsageMeter max={8000} size=\"md\" used={2000} labels={labels} />\n      <UsageMeter max={8000} size=\"md\" used={6400} labels={labels} />\n      <UsageMeter max={8000} size=\"md\" used={7600} labels={labels} />\n    </div>\n  );\n};",
+          "template": [
+            "const Thresholds = () => {\n  const labels = useLabels();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\", width: \"320px\" }}>\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "used",
+                "labels",
+                "max",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " used={2000} labels={labels} />\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "used",
+                "labels",
+                "max",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " used={6400} labels={labels} />\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "used",
+                "labels",
+                "max",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " used={7600} labels={labels} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-ai-usagemeter--percentage": {
+          "id": "components-ai-usagemeter--percentage",
+          "name": "Percentage",
+          "snippet": "const Percentage = () => <UsageMeter\n  used={3200}\n  max={8000}\n  size=\"md\"\n  showPercentage\n  labels={useLabels()}\n/>;",
+          "template": [
+            "const Percentage = () => <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "used",
+              "text": "\n  used={3200}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n  max={8000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showPercentage",
+                "labels",
+                "used",
+                "max",
+                "size"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  showPercentage\n  labels={useLabels()}\n/>;"
+          ]
+        },
+        "components-ai-usagemeter--counter-only": {
+          "id": "components-ai-usagemeter--counter-only",
+          "name": "Counter Only",
+          "snippet": "const CounterOnly = () => <UsageMeter used={4200} labels={useLabels()} />;",
+          "template": [
+            "const CounterOnly = () => <UsageMeter used={4200} labels={useLabels()} />;"
+          ]
+        },
+        "components-ai-usagemeter--sizes": {
+          "id": "components-ai-usagemeter--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const labels = useLabels();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\", width: \"320px\" }}>\n      <UsageMeter used={3200} max={8000} size=\"sm\" labels={labels} />\n      <UsageMeter used={3200} max={8000} size=\"md\" labels={labels} />\n      <UsageMeter used={3200} max={8000} size=\"lg\" labels={labels} />\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const labels = useLabels();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\", width: \"320px\" }}>\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "used",
+              "text": " used={3200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "labels",
+                "used",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" labels={labels} />\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "used",
+              "text": " used={3200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "labels",
+                "used",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" labels={labels} />\n      <UsageMeter",
+            {
+              "kind": "attr",
+              "arg": "used",
+              "text": " used={3200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={8000}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "labels",
+                "used",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" labels={labels} />\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

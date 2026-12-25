@@ -1,0 +1,383 @@
+{
+  "components": {
+    "components-ai-codediffviewer": {
+      "id": "components-ai-codediffviewer",
+      "path": "./stories/ai/CodeDiffViewer/CodeDiffViewer.stories.tsx",
+      "name": "CodeDiffViewer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeDiffViewer",
+        "exportName": "CodeDiffViewer",
+        "filePath": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx",
+        "props": {
+          "before": {
+            "name": "before",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Code before the change",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "after": {
+            "name": "after",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Code after the change",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "language": {
+            "name": "language",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Language label shown in header",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "filename": {
+            "name": "filename",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Filename shown in header (takes precedence over language)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "view": {
+            "name": "view",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"split\" | \"unified\"",
+              "value": [
+                {
+                  "value": "\"split\""
+                },
+                {
+                  "value": "\"unified\""
+                }
+              ]
+            },
+            "description": "Display mode",
+            "defaultValue": {
+              "value": "\"split\""
+            },
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "onApply": {
+            "name": "onApply",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when user clicks Apply",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "onReject": {
+            "name": "onReject",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when user clicks Reject",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "isApplying": {
+            "name": "isApplying",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the change is currently being applied",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          },
+          "isApplied": {
+            "name": "isApplied",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the change has been successfully applied",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CodeDiffViewerProps",
+              "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeDiffViewerProps",
+                "fileName": "src/components/ai/CodeDiffViewer/CodeDiffViewer.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "before": {
+          "name": "before",
+          "description": "Code before the change",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "after": {
+          "name": "after",
+          "description": "Code after the change",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "language": {
+          "name": "language",
+          "description": "Language label shown in header",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "filename": {
+          "name": "filename",
+          "description": "Filename shown in header (takes precedence over language)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "view": {
+          "name": "view",
+          "description": "Display mode",
+          "type": {
+            "required": false,
+            "raw": "\"split\" | \"unified\"",
+            "name": "enum",
+            "value": [
+              "split",
+              "unified"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"split\" | \"unified\""
+            },
+            "defaultValue": {
+              "summary": "\"split\""
+            }
+          }
+        },
+        "onApply": {
+          "name": "onApply",
+          "description": "Called when user clicks Apply",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onReject": {
+          "name": "onReject",
+          "description": "Called when user clicks Reject",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isApplying": {
+          "name": "isApplying",
+          "description": "Whether the change is currently being applied",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isApplied": {
+          "name": "isApplied",
+          "description": "Whether the change has been successfully applied",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

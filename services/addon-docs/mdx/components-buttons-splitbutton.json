@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-buttons-splitbutton": {
+      "id": "components-buttons-splitbutton",
+      "name": "components-buttons-splitbutton",
+      "docs": {
+        "components-buttons-splitbutton--docs": {
+          "id": "components-buttons-splitbutton--docs",
+          "name": "Docs",
+          "path": "./stories/form/SplitButton/SplitButton.mdx",
+          "title": "Components/Buttons/SplitButton",
+          "content": "import { Meta, Canvas, Controls, Title, Primary } from \"@storybook/addon-docs/blocks\";\nimport * as SplitButtonStories from \"./SplitButton.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SplitButtonStories} />\n\n<Title />\n\n<p><T k=\"doc.splitbutton_long_desc\" /></p>\n\n<Canvas of={SplitButtonStories.Default} />\n\n## <T k=\"doc.intents\" />\n\n<Canvas of={SplitButtonStories.Intents} />\n<Controls of={SplitButtonStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<p><T k=\"doc.splitbutton_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<p><T k=\"doc.splitbutton_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.when_to_use\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>SplitButton</code></td>\n      <td><T k=\"doc.splitbutton_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><code>ButtonGroup</code></td>\n      <td><T k=\"doc.splitbutton_choice_alt_peers\" /></td>\n    </tr>\n    <tr>\n      <td><code>Dropdown</code></td>\n      <td><T k=\"doc.splitbutton_choice_alt_no_default\" /></td>\n    </tr>\n    <tr>\n      <td><code>SpeedDial</code></td>\n      <td><T k=\"doc.splitbutton_choice_alt_touch\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"SplitButton\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<p><T k=\"doc.splitbutton_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"doc.splitbutton_scenario_1\" /></li>\n  <li><T k=\"doc.splitbutton_scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.splitbutton_best_practice_1\" /></li>\n  <li><T k=\"doc.splitbutton_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"SplitButton\" section=\"props\" />\n\n<Docgen componentName=\"SplitButton\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<p><T k=\"doc.splitbutton_keyboard_desc\" /></p>\n\n## <T k=\"doc.i18n_title\" />\n\n<Docgen componentName=\"SplitButton\" section=\"i18n\" />\n\n<Docgen componentName=\"SplitButton\" section=\"test\" />\n\n<Primary />\n",
+          "summary": "## ## ## SplitButton ButtonGroup Dropdown SpeedDial ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

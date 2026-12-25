@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-navigation-elements-tabs": {
+      "id": "components-navigation-elements-tabs",
+      "name": "Tabs",
+      "path": "./stories/navigation/Tabs/Tabs.stories.tsx",
+      "import": "import { Tabs } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-tabs--default": {
+          "id": "components-navigation-elements-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs defaultValue=\"1\">\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_gen_settings\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_user_profile\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_notif_center\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_sec_privacy\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"5\">{t(\"story.tabs_app_integ\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">{t(\"story.tabs_gen_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_user_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_notif_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_sec_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"5\">{t(\"story.tabs_app_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs defaultValue=\"1\">\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_gen_settings\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_user_profile\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_notif_center\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_sec_privacy\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"5\">{t(\"story.tabs_app_integ\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">{t(\"story.tabs_gen_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_user_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_notif_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_sec_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"5\">{t(\"story.tabs_app_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabs--vertical": {
+          "id": "components-navigation-elements-tabs--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs\n      defaultValue=\"1\"\n      orientation=\"vertical\"\n      style={{ minHeight: \"200px\" }}\n    >\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_dash_v\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_ana_v\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_sys_logs\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_help_doc\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">\n        <h3 style={{ marginTop: 0 }}>{t(\"story.tabs_dash_title\")}</h3>\n        <p>{t(\"story.tabs_dash_desc\")}</p>\n      </Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_ana_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_sys_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_help_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};",
+          "template": [
+            "const Vertical = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs\n      defaultValue=\"1\"\n      orientation=\"vertical\"\n      style={{ minHeight: \"200px\" }}\n    >\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_dash_v\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_ana_v\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_sys_logs\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_help_doc\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">\n        <h3 style={{ marginTop: 0 }}>{t(\"story.tabs_dash_title\")}</h3>\n        <p>{t(\"story.tabs_dash_desc\")}</p>\n      </Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_ana_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_sys_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_help_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabs--scrolling": {
+          "id": "components-navigation-elements-tabs--scrolling",
+          "name": "Scrolling",
+          "snippet": "const Scrolling = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs defaultValue=\"1\" style={{ width: \"min(800px, 100%)\" }}>\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_scroll_profile\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_scroll_notifications\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_scroll_security\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_scroll_apps\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"5\">{t(\"story.tabs_scroll_billing\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">{t(\"story.tabs_scroll_profile_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_scroll_notifications_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_scroll_security_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_scroll_apps_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"5\">{t(\"story.tabs_scroll_billing_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};",
+          "template": [
+            "const Scrolling = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tabs defaultValue=\"1\" style={{ width: \"min(800px, 100%)\" }}>\n      <Tabs.List>\n        <Tabs.Trigger value=\"1\">{t(\"story.tabs_scroll_profile\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"2\">{t(\"story.tabs_scroll_notifications\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"3\">{t(\"story.tabs_scroll_security\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"4\">{t(\"story.tabs_scroll_apps\")}</Tabs.Trigger>\n        <Tabs.Trigger value=\"5\">{t(\"story.tabs_scroll_billing\")}</Tabs.Trigger>\n      </Tabs.List>\n      <Tabs.Content value=\"1\">{t(\"story.tabs_scroll_profile_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"2\">{t(\"story.tabs_scroll_notifications_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"3\">{t(\"story.tabs_scroll_security_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"4\">{t(\"story.tabs_scroll_apps_desc\")}</Tabs.Content>\n      <Tabs.Content value=\"5\">{t(\"story.tabs_scroll_billing_desc\")}</Tabs.Content>\n    </Tabs>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

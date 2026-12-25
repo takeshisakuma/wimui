@@ -1,0 +1,18 @@
+{
+  "components": {
+    "patterns-playground": {
+      "id": "patterns-playground",
+      "path": "./stories/Patterns/Playground/Playground.stories.tsx",
+      "name": "Playground",
+      "description": "The Getting Started/Playground gallery, rendered as a story so it lands in\nVRT — which in turn makes it scorable by `npm run judge:slop` (the judge\nreads `vrt/vrt.spec.ts-snapshots/light-patterns-*.png`).\n\nThe docs page owns the page chrome (heading, intro, note); this story is the\ngallery itself, which is the part the composition rules apply to.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Playground",
+        "exportName": "Playground",
+        "filePath": "sandbox/Playground.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

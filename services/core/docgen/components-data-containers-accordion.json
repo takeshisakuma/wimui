@@ -1,0 +1,373 @@
+{
+  "components": {
+    "components-data-containers-accordion": {
+      "id": "components-data-containers-accordion",
+      "path": "./stories/data-display/Accordion/Accordion.stories.tsx",
+      "name": "Accordion",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/index.ts",
+        "props": {
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "Whether one or multiple items can be open at a time",
+            "defaultValue": {
+              "value": "\"single\""
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Initially open item value(s) (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "Open item value(s) (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | string[]) => void"
+            },
+            "description": "Callback when the open items change",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "collapsible": {
+            "name": "collapsible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the open item can be collapsed (type=\"single\")",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Accordion.Item elements",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/data-display/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "type": {
+          "name": "type",
+          "description": "Whether one or multiple items can be open at a time",
+          "type": {
+            "required": false,
+            "raw": "\"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"multiple\""
+            },
+            "defaultValue": {
+              "summary": "\"single\""
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially open item value(s) (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Open item value(s) (controlled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the open items change",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string | string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | string[]) => void"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "collapsible",
+          "description": "Whether the open item can be collapsed (type=\"single\")",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Accordion.Item elements",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

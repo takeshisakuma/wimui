@@ -1,0 +1,295 @@
+{
+  "components": {
+    "components-utilities-infinitescroll": {
+      "id": "components-utilities-infinitescroll",
+      "path": "./stories/data-display/InfiniteScroll/InfiniteScroll.stories.tsx",
+      "name": "InfiniteScroll",
+      "description": "Infinite-scroll component that automatically loads content when the user\nreaches the bottom of the page.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InfiniteScroll",
+        "exportName": "InfiniteScroll",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to display.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "hasMore": {
+            "name": "hasMore",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether there is more data to load.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether data is currently loading.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "onLoadMore": {
+            "name": "onLoadMore",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback to load the next batch of data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "loader": {
+            "name": "loader",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element shown while loading. Defaults to a spinner with a localized \"Loading more…\" text. Its text is announced to screen readers when loading starts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "threshold": {
+            "name": "threshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Scroll threshold (px). onLoadMore is called when the scroll position gets this close to the bottom.",
+            "defaultValue": {
+              "value": "250"
+            },
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "Target whose scroll events are observed (defaults to window).",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfiniteScrollProps",
+              "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfiniteScrollProps",
+                "fileName": "src/components/data-display/InfiniteScroll/InfiniteScroll.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content to display.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "hasMore": {
+          "name": "hasMore",
+          "description": "Whether there is more data to load.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Whether data is currently loading.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onLoadMore": {
+          "name": "onLoadMore",
+          "description": "Callback to load the next batch of data.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "loader": {
+          "name": "loader",
+          "description": "Element shown while loading. Defaults to a spinner with a localized \"Loading more…\" text. Its text is announced to screen readers when loading starts.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "threshold": {
+          "name": "threshold",
+          "description": "Scroll threshold (px). onLoadMore is called when the scroll position gets this close to the bottom.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "250"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "Target whose scroll events are observed (defaults to window).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

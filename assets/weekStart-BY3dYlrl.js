@@ -1,0 +1,2 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n;function r(){return(r=e((()=>{t=e=>{try{let t=new Intl.Locale(e);return+((typeof t.getWeekInfo==`function`?t.getWeekInfo():t.weekInfo)?.firstDay===1)}catch{return 0}},n=(e,t)=>{try{return Intl.getCanonicalLocales(e)[0]??t}catch{return t}}})))()}export{r as n,n as r,t};

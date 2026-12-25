@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-layout-dashboard": {
+      "id": "components-layout-dashboard",
+      "name": "components-layout-dashboard",
+      "docs": {
+        "components-layout-dashboard--docs": {
+          "id": "components-layout-dashboard--docs",
+          "name": "Docs",
+          "path": "./stories/layout/Dashboard/Dashboard.mdx",
+          "title": "Components/Layout/Dashboard",
+          "content": "import { Meta, Canvas, Title } from \"@storybook/blocks\";\nimport * as DashboardStories from \"./Dashboard.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={DashboardStories} />\n\n<Title />\n\n<T k=\"dashboard_doc.subtitle\" />\n\n<Canvas of={DashboardStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"dashboard_doc.design_intent\" />\n\n<T k=\"dashboard_doc.columns_guidance\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"dashboard_doc.choice_matrix_desc\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"dashboard_doc.choice_header_component\" /></th>\n      <th><T k=\"dashboard_doc.choice_header_usage\" /></th>\n      <th><T k=\"dashboard_doc.choice_header_management\" /></th>\n      <th><T k=\"dashboard_doc.choice_header_criteria\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Dashboard</td>\n      <td><T k=\"dashboard_doc.choice_dashboard_usage\" /></td>\n      <td><T k=\"dashboard_doc.choice_dashboard_management\" /></td>\n      <td><T k=\"dashboard_doc.choice_dashboard_when\" /></td>\n    </tr>\n    <tr>\n      <td>BentoGrid</td>\n      <td><T k=\"dashboard_doc.choice_bentogrid_usage\" /></td>\n      <td><T k=\"dashboard_doc.choice_bentogrid_management\" /></td>\n      <td><T k=\"dashboard_doc.choice_bentogrid_when\" /></td>\n    </tr>\n    <tr>\n      <td>Grid / SimpleGrid</td>\n      <td><T k=\"dashboard_doc.choice_grid_usage\" /></td>\n      <td><T k=\"dashboard_doc.choice_grid_management\" /></td>\n      <td><T k=\"dashboard_doc.choice_grid_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Dashboard\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"dashboard_doc.a11y_spec_1\" /></li>\n  <li><T k=\"dashboard_doc.a11y_spec_2\" /></li>\n  <li><T k=\"dashboard_doc.a11y_spec_3\" /></li>\n  <li><T k=\"dashboard_doc.a11y_spec_4\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"dashboard_doc.scenario_1\" /></li>\n  <li><T k=\"dashboard_doc.scenario_2\" /></li>\n  <li><T k=\"dashboard_doc.scenario_3\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"dashboard_doc.best_practice_1\" /></li>\n  <li><T k=\"dashboard_doc.best_practice_2\" /></li>\n  <li><T k=\"dashboard_doc.best_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"dashboard_doc.variation_editable\" />\n\n<Canvas of={DashboardStories.Editable} />\n\n<T k=\"dashboard_doc.variation_editable_desc\" />\n\n### <T k=\"dashboard_doc.variation_two_col\" />\n\n<Canvas of={DashboardStories.TwoColumns} />\n\n<Docgen componentName=\"Dashboard\" section=\"props\" />\n\n<Docgen componentName=\"Dashboard\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"dashboard_doc.keyboard_desc\" />\n\n<Docgen componentName=\"Dashboard\" section=\"i18n\" />\n\n<Docgen componentName=\"Dashboard\" section=\"test\" />\n",
+          "summary": "## ## Dashboard BentoGrid Grid / SimpleGrid ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

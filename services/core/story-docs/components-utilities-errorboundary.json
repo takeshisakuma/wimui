@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-utilities-errorboundary": {
+      "id": "components-utilities-errorboundary",
+      "name": "ErrorBoundary",
+      "path": "./stories/feedback/ErrorBoundary/ErrorBoundary.stories.tsx",
+      "import": "import { Alert, Button, Container, ErrorBoundary, Stack } from 'wimui';",
+      "stories": {
+        "components-utilities-errorboundary--default": {
+          "id": "components-utilities-errorboundary--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const [shouldThrow, setShouldThrow] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container size=\"sm\" py=\"xl\">\n      <Stack align=\"center\" gap=\"lg\">\n        <p>{t(\"story.errorboundary_desc\")}</p>\n        <Button\n          onClick={() => setShouldThrow(true)}\n          variant=\"solid\"\n\n        >{t(\"story.errorboundary_btn_trigger\")}</Button>\n        <ErrorBoundary onReset={() => setShouldThrow(false)}>\n          {shouldThrow ? (\n            <BuggyComponent />\n          ) : (\n            <Alert intent=\"info\" title={t(\"story.errorboundary_status_ok\")} />\n          )}\n        </ErrorBoundary>\n      </Stack>\n    </Container>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const [shouldThrow, setShouldThrow] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container size=\"sm\" py=\"xl\">\n      <Stack align=\"center\" gap=\"lg\">\n        <p>{t(\"story.errorboundary_desc\")}</p>\n        <Button\n          onClick={() => setShouldThrow(true)}\n          variant=\"solid\"\n\n        >{t(\"story.errorboundary_btn_trigger\")}</Button>\n        <ErrorBoundary onReset={() => setShouldThrow(false)}>\n          {shouldThrow ? (\n            <BuggyComponent />\n          ) : (\n            <Alert intent=\"info\" title={t(\"story.errorboundary_status_ok\")} />\n          )}\n        </ErrorBoundary>\n      </Stack>\n    </Container>\n  );\n};"
+          ]
+        },
+        "components-utilities-errorboundary--custom-fallback": {
+          "id": "components-utilities-errorboundary--custom-fallback",
+          "name": "Custom Fallback",
+          "snippet": "const CustomFallback = function Render() {\n  const [shouldThrow, setShouldThrow] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container size=\"sm\" py=\"xl\">\n      <Stack align=\"center\" gap=\"lg\">\n        <Button\n          onClick={() => setShouldThrow(true)}\n          variant=\"solid\"\n\n        >{t(\"story.errorboundary_btn_trigger_custom\")}</Button>\n        <ErrorBoundary\n          onReset={() => setShouldThrow(false)}\n          fallback={(error, _info, reset) => (\n            <Alert\n              intent=\"danger\"\n              title={t(\"story.errorboundary_oops\")}\n              description={error.message}\n            >\n              <div style={{ marginTop: \"1rem\" }}>\n                <Button onClick={reset} variant=\"outline\"\n                  size=\"sm\">{t(\"story.errorboundary_btn_reset\")}</Button>\n              </div>\n            </Alert>\n          )}\n        >\n          {shouldThrow ? (\n            <BuggyComponent />\n          ) : (\n            <Alert intent=\"success\" title={t(\"story.errorboundary_status_stable\")} />\n          )}\n        </ErrorBoundary>\n      </Stack>\n    </Container>\n  );\n};",
+          "template": [
+            "const CustomFallback = function Render() {\n  const [shouldThrow, setShouldThrow] = useState(false);\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container size=\"sm\" py=\"xl\">\n      <Stack align=\"center\" gap=\"lg\">\n        <Button\n          onClick={() => setShouldThrow(true)}\n          variant=\"solid\"\n\n        >{t(\"story.errorboundary_btn_trigger_custom\")}</Button>\n        <ErrorBoundary\n          onReset={() => setShouldThrow(false)}\n          fallback={(error, _info, reset) => (\n            <Alert\n              intent=\"danger\"\n              title={t(\"story.errorboundary_oops\")}\n              description={error.message}\n            >\n              <div style={{ marginTop: \"1rem\" }}>\n                <Button onClick={reset} variant=\"outline\"\n                  size=\"sm\">{t(\"story.errorboundary_btn_reset\")}</Button>\n              </div>\n            </Alert>\n          )}\n        >\n          {shouldThrow ? (\n            <BuggyComponent />\n          ) : (\n            <Alert intent=\"success\" title={t(\"story.errorboundary_status_stable\")} />\n          )}\n        </ErrorBoundary>\n      </Stack>\n    </Container>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

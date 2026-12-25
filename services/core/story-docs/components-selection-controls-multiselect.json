@@ -1,0 +1,174 @@
+{
+  "components": {
+    "components-selection-controls-multiselect": {
+      "id": "components-selection-controls-multiselect",
+      "name": "MultiSelect",
+      "path": "./stories/form/MultiSelect/MultiSelect.stories.tsx",
+      "import": "import { MultiSelect } from 'wimui';",
+      "stories": {
+        "components-selection-controls-multiselect--default": {
+          "id": "components-selection-controls-multiselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect\n    disabled={false}\n    options={options}\n    placeholder={t(\"story.multiselect_fruits\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    placeholder={t(\"story.multiselect_fruits\")}\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-multiselect--with-label": {
+          "id": "components-selection-controls-multiselect--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return (\n    <MultiSelect\n      disabled={false}\n      label={t(\"story.multiselect_favorites\")}\n      options={options}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return (\n    <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.multiselect_favorites\")}\n      options={options}\n      placeholder={t(\"story.select_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-multiselect--multiple-selected": {
+          "id": "components-selection-controls-multiselect--multiple-selected",
+          "name": "Multiple Selected",
+          "snippet": "const MultipleSelected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect\n    disabled={false}\n    options={options}\n    label={t(\"story.multiselect_favorites\")}\n    defaultValue={[\"apple\", \"orange\"]}\n  />;\n};",
+          "template": [
+            "const MultipleSelected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    label={t(\"story.multiselect_favorites\")}\n    defaultValue={[\"apple\", \"orange\"]}\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-multiselect--disabled": {
+          "id": "components-selection-controls-multiselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect\n    options={options}\n    label={t(\"story.multiselect_favorites\")}\n    disabled={true}\n    defaultValue={[\"banana\"]}\n  />;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    label={t(\"story.multiselect_favorites\")}\n    disabled={true}\n    defaultValue={[\"banana\"]}\n  />;\n};"
+          ]
+        },
+        "components-selection-controls-multiselect--with-clear-button": {
+          "id": "components-selection-controls-multiselect--with-clear-button",
+          "name": "With Clear Button",
+          "snippet": "const WithClearButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return (\n    <MultiSelect\n      disabled={false}\n      options={options}\n      allowClear={true}\n      defaultValue={[\"apple\", \"banana\"]}\n      placeholder={t(\"story.multiselect_fruits\")}\n    />\n  );\n};",
+          "template": [
+            "const WithClearButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return (\n    <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "allowClear",
+                "defaultValue",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      allowClear={true}\n      defaultValue={[\"apple\", \"banana\"]}\n      placeholder={t(\"story.multiselect_fruits\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-multiselect--open": {
+          "id": "components-selection-controls-multiselect--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect\n    disabled={false}\n    options={options}\n    placeholder={t(\"story.multiselect_fruits\")}\n  />;\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options = [\n    { label: t(\"story.multiselect_apple\"), value: \"apple\" },\n    { label: t(\"story.multiselect_banana\"), value: \"banana\" },\n    { label: t(\"story.multiselect_orange\"), value: \"orange\" },\n    { label: t(\"story.multiselect_grape\"), value: \"grape\" },\n    { label: t(\"story.select_opt4\"), value: \"disabled\", disabled: true },\n  ];\n  return <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    options={options}\n    placeholder={t(\"story.multiselect_fruits\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

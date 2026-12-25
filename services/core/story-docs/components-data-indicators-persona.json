@@ -1,0 +1,71 @@
+{
+  "components": {
+    "components-data-indicators-persona": {
+      "id": "components-data-indicators-persona",
+      "name": "Persona",
+      "path": "./stories/data-display/Persona/Persona.stories.tsx",
+      "import": "import { Group, Persona, Stack } from 'wimui';",
+      "stories": {
+        "components-data-indicators-persona--default": {
+          "id": "components-data-indicators-persona--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Persona\n      name={t(\"story.persona_name\")}\n      description={t(\"story.persona_role\")}\n      avatar={{ initials: \"PR\" }}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Persona",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "description",
+                "avatar"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      name={t(\"story.persona_name\")}\n      description={t(\"story.persona_role\")}\n      avatar={{ initials: \"PR\" }}\n    />\n  );\n};"
+          ],
+          "description": "名前と、変わらない補足（役職）。アバターはイニシャル。"
+        },
+        "components-data-indicators-persona--with-presence": {
+          "id": "components-data-indicators-persona--with-presence",
+          "name": "With Presence",
+          "snippet": "const WithPresence = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Persona\n      name={t(\"story.persona_name\")}\n      description={t(\"story.persona_role\")}\n      secondaryDescription={t(\"story.persona_activity\")}\n      avatar={{ initials: \"PR\" }}\n      presence=\"online\"\n    />\n  );\n};",
+          "template": [
+            "const WithPresence = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Persona\n      name={t(\"story.persona_name\")}\n      description={t(\"story.persona_role\")}\n      secondaryDescription={t(\"story.persona_activity\")}\n      avatar={{ initials: \"PR\" }}\n      presence=\"online\"\n    />\n  );\n};"
+          ],
+          "description": "在席の状態と、変わる補足（最後の応答）を 2 行目に。読み上げは「名前、オンライン」の順。"
+        },
+        "components-data-indicators-persona--sizes": {
+          "id": "components-data-indicators-persona--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Persona\n          key={size}\n          size={size}\n          name={t(\"story.persona_name\")}\n          description={t(\"story.persona_role\")}\n          secondaryDescription={t(\"story.persona_activity\")}\n          avatar={{ initials: \"PR\" }}\n          presence=\"online\"\n        />\n      ))}\n    </Stack>\n  );\n};",
+          "template": [
+            "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Persona\n          key={size}\n          size={size}\n          name={t(\"story.persona_name\")}\n          description={t(\"story.persona_role\")}\n          secondaryDescription={t(\"story.persona_activity\")}\n          avatar={{ initials: \"PR\" }}\n          presence=\"online\"\n        />\n      ))}\n    </Stack>\n  );\n};"
+          ],
+          "description": "大きさ 3 段。名前と補足の文字の大きさ・間隔は、アバターの大きさに合わせて部品が決める。"
+        },
+        "components-data-indicators-persona--text-below": {
+          "id": "components-data-indicators-persona--text-below",
+          "name": "Text Below",
+          "snippet": "const TextBelow = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group gap=\"xl\" align=\"start\">\n      <Persona\n        size=\"lg\"\n        textPosition=\"below\"\n        name={t(\"story.persona_name_2\")}\n        description={t(\"story.persona_role_2\")}\n        avatar={{ initials: \"TO\" }}\n        presence=\"away\"\n      />\n      <Persona\n        size=\"lg\"\n        textPosition=\"below\"\n        name={t(\"story.persona_name_3\")}\n        description={t(\"story.persona_role_3\")}\n        secondaryDescription={t(\"story.persona_activity\")}\n        avatar={{ initials: \"HS\" }}\n        presence=\"busy\"\n      />\n    </Group>\n  );\n};",
+          "template": [
+            "const TextBelow = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group gap=\"xl\" align=\"start\">\n      <Persona\n        size=\"lg\"\n        textPosition=\"below\"\n        name={t(\"story.persona_name_2\")}\n        description={t(\"story.persona_role_2\")}\n        avatar={{ initials: \"TO\" }}\n        presence=\"away\"\n      />\n      <Persona\n        size=\"lg\"\n        textPosition=\"below\"\n        name={t(\"story.persona_name_3\")}\n        description={t(\"story.persona_role_3\")}\n        secondaryDescription={t(\"story.persona_activity\")}\n        avatar={{ initials: \"HS\" }}\n        presence=\"busy\"\n      />\n    </Group>\n  );\n};"
+          ],
+          "description": "文字を下に置く形（プロフィールのカードなど）。"
+        },
+        "components-data-indicators-persona--long-name": {
+          "id": "components-data-indicators-persona--long-name",
+          "name": "Long Name",
+          "snippet": "const LongName = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"var(--wim-width-md)\" }}>\n      <Persona\n        name={t(\"story.persona_name_long\")}\n        description={t(\"story.persona_role_long\")}\n        avatar={{ initials: \"MF\" }}\n        presence=\"offline\"\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const LongName = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"var(--wim-width-md)\" }}>\n      <Persona\n        name={t(\"story.persona_name_long\")}\n        description={t(\"story.persona_role_long\")}\n        avatar={{ initials: \"MF\" }}\n        presence=\"offline\"\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "長い名前と補足は、省略せずに折り返す。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

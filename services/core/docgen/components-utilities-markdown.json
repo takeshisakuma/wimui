@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-utilities-markdown": {
+      "id": "components-utilities-markdown",
+      "path": "./stories/data-display/Markdown/Markdown.stories.tsx",
+      "name": "Markdown",
+      "description": "Renders a Markdown string as HTML styled according to wim UI.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Markdown",
+        "exportName": "Markdown",
+        "filePath": "src/data-display/markdown.ts",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Markdown string to render. Provide either `content` or `children`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownProps",
+              "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownProps",
+                "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Markdown string to render (when passed as children).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownProps",
+              "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownProps",
+                "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+              }
+            ]
+          },
+          "gfm": {
+            "name": "gfm",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable GitHub Flavored Markdown (default: true).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MarkdownProps",
+              "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownProps",
+                "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownProps",
+              "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownProps",
+                "fileName": "src/components/data-display/Markdown/Markdown.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "Markdown string to render. Provide either `content` or `children`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Markdown string to render (when passed as children).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "gfm": {
+          "name": "gfm",
+          "description": "Whether to enable GitHub Flavored Markdown (default: true).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "components": {
+    "components-layout-interactivearea": {
+      "id": "components-layout-interactivearea",
+      "path": "./stories/layout/InteractiveArea/InteractiveArea.stories.tsx",
+      "name": "InteractiveArea",
+      "description": "A base component for creating interactive surfaces like Dropzones, EmptyStates, etc.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InteractiveArea",
+        "exportName": "InteractiveArea",
+        "filePath": "src/index.ts",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Area title",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Area description",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Action elements (buttons, etc.)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dashed\" | \"solid\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"dashed\""
+                },
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Border variant",
+            "defaultValue": {
+              "value": "\"dashed\""
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "bgVariant": {
+            "name": "bgVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"transparent\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"transparent\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "Background variant",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size variation",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                }
+              ]
+            },
+            "description": "Horizontal alignment of the icon, text and actions. Centred content only reads\nas deliberate when the area is the one thing in its region — a drop target or a\nwhole result page. Inside a card, a table or a column of prose, use `\"start\"`\nso the block lines up with the text around it.",
+            "defaultValue": {
+              "value": "\"center\""
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "isDragging": {
+            "name": "isDragging",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the area is currently in a dragging state (for dropzone)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "isClickable": {
+            "name": "isClickable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the area is clickable",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the area is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ inner?: string | undefined; icon?: string | undefined; title?: string | undefined; description?: string | undefined; content?: string | undefined; actions?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "InteractiveAreaProps",
+              "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/InteractiveArea/InteractiveArea.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Area title",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Area description",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon to display",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Action elements (buttons, etc.)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Border variant",
+          "type": {
+            "required": false,
+            "raw": "\"dashed\" | \"solid\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "dashed",
+              "solid",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dashed\" | \"solid\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"dashed\""
+            }
+          }
+        },
+        "bgVariant": {
+          "name": "bgVariant",
+          "description": "Background variant",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"transparent\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "transparent",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"transparent\" | \"muted\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size variation",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Horizontal alignment of the icon, text and actions. Centred content only reads\nas deliberate when the area is the one thing in its region — a drop target or a\nwhole result page. Inside a card, a table or a column of prose, use `\"start\"`\nso the block lines up with the text around it.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\""
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            }
+          }
+        },
+        "isDragging": {
+          "name": "isDragging",
+          "description": "Whether the area is currently in a dragging state (for dropzone)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isClickable": {
+          "name": "isClickable",
+          "description": "Whether the area is clickable",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the area is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ inner?: string | undefined; icon?: string | undefined; title?: string | undefined; description?: string | undefined; content?: string | undefined; actions?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ inner?: string | undefined; icon?: string | undefined; title?: string | undefined; description?: string | undefined; content?: string | undefined; actions?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-utilities-scrollarea": {
+      "id": "components-utilities-scrollarea",
+      "name": "ScrollArea",
+      "path": "./stories/layout/ScrollArea/ScrollArea.stories.tsx",
+      "import": "import { ScrollArea } from 'wimui';",
+      "stories": {
+        "components-utilities-scrollarea--default": {
+          "id": "components-utilities-scrollarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea scrollAxis=\"y\" maxHeight=\"10rem\">\n      <div style={{ padding: \"var(--wim-spacing-md)\" }}>\n        <p>{t(\"story.scrollarea_custom_desc\")}</p>\n        <ul>\n          {[...Array(10)].map((_, i) => (\n            <li key={i}>{t(\"story.scrollarea_row\", { count: i + 1 })}</li>\n          ))}\n        </ul>\n        <p>{t(\"story.scrollarea_scrolling_works\")}</p>\n      </div>\n    </ScrollArea>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea",
+            {
+              "kind": "attr",
+              "arg": "scrollAxis",
+              "text": " scrollAxis=\"y\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"10rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scrollAxis",
+                "maxHeight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <div style={{ padding: \"var(--wim-spacing-md)\" }}>\n        <p>{t(\"story.scrollarea_custom_desc\")}</p>\n        <ul>\n          {[...Array(10)].map((_, i) => (\n            <li key={i}>{t(\"story.scrollarea_row\", { count: i + 1 })}</li>\n          ))}\n        </ul>\n        <p>{t(\"story.scrollarea_scrolling_works\")}</p>\n      </div>\n    </ScrollArea>\n  );\n};"
+          ]
+        },
+        "components-utilities-scrollarea--horizontal-scroll": {
+          "id": "components-utilities-scrollarea--horizontal-scroll",
+          "name": "Horizontal Scroll",
+          "snippet": "const HorizontalScroll = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea\n      scrollAxis=\"x\"\n      style={{ width: \"100%\", maxWidth: \"80vw\" }}\n    >\n      <div\n        style={{\n          width: \"150rem\",\n          background: \"var(--wim-color-primary)\",\n          padding: \"var(--wim-spacing-md)\",\n          color: \"var(--wim-color-text-on-primary)\",\n        }}\n      >\n        {/* 埋め草は Select の選択肢を借りていた（T255 でその文言が\n            「週 1 回（Business プラン）」に変わり、ここだけ意味が通らなくなった）。\n            画面に属する文として、この story 専用のキーを 2 つ交互に置く。 */}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}{\" \"}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}{\" \"}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}\n      </div>\n    </ScrollArea>\n  );\n};",
+          "template": [
+            "const HorizontalScroll = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scrollAxis",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      scrollAxis=\"x\"\n      style={{ width: \"100%\", maxWidth: \"80vw\" }}\n    >\n      <div\n        style={{\n          width: \"150rem\",\n          background: \"var(--wim-color-primary)\",\n          padding: \"var(--wim-spacing-md)\",\n          color: \"var(--wim-color-text-on-primary)\",\n        }}\n      >\n        {/* 埋め草は Select の選択肢を借りていた（T255 でその文言が\n            「週 1 回（Business プラン）」に変わり、ここだけ意味が通らなくなった）。\n            画面に属する文として、この story 専用のキーを 2 つ交互に置く。 */}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}{\" \"}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}{\" \"}\n        {t(\"story.scrollarea_wide_content\")} {t(\"story.scrollarea_wide_content_2\")}\n      </div>\n    </ScrollArea>\n  );\n};"
+          ]
+        },
+        "components-utilities-scrollarea--with-children": {
+          "id": "components-utilities-scrollarea--with-children",
+          "name": "With Children",
+          "snippet": "const WithChildren = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea scrollAxis=\"y\" maxHeight=\"12rem\">\n      <div style={{ padding: \"var(--wim-spacing-md)\" }}>\n        <h4 style={{ margin: \"0 0 1rem 0\" }}>{t(\"story.scrollarea_custom_title\")}</h4>\n        <p>{t(\"story.scrollarea_custom_desc\")}</p>\n        <ul>\n          <li>{t(\"story.scrollarea_row\", { count: 1 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 2 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 3 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 4 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 5 })}</li>\n        </ul>\n        <p>{t(\"story.scrollarea_scrolling_works\")}</p>\n      </div>\n    </ScrollArea>\n  );\n};",
+          "template": [
+            "const WithChildren = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea",
+            {
+              "kind": "attr",
+              "arg": "scrollAxis",
+              "text": " scrollAxis=\"y\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight=\"12rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scrollAxis",
+                "maxHeight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <div style={{ padding: \"var(--wim-spacing-md)\" }}>\n        <h4 style={{ margin: \"0 0 1rem 0\" }}>{t(\"story.scrollarea_custom_title\")}</h4>\n        <p>{t(\"story.scrollarea_custom_desc\")}</p>\n        <ul>\n          <li>{t(\"story.scrollarea_row\", { count: 1 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 2 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 3 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 4 })}</li>\n          <li>{t(\"story.scrollarea_row\", { count: 5 })}</li>\n        </ul>\n        <p>{t(\"story.scrollarea_scrolling_works\")}</p>\n      </div>\n    </ScrollArea>\n  );\n};"
+          ]
+        },
+        "components-utilities-scrollarea--both": {
+          "id": "components-utilities-scrollarea--both",
+          "name": "Both",
+          "snippet": "const Both = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea\n      scrollAxis=\"both\"\n      maxHeight=\"20rem\"\n      style={{ width: \"100%\", maxWidth: \"80vw\" }}\n    >\n      <div\n        style={{\n          width: \"150rem\",\n          height: \"40rem\",\n          background: \"var(--wim-color-glass-bg)\",\n          padding: \"var(--wim-spacing-md)\",\n        }}\n      >\n        <h4 style={{ color: \"var(--wim-color-text-primary)\" }}>{t(\"story.scrollarea_both_title\")}</h4>\n        <p style={{ color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.scrollarea_both_desc\")}\n        </p>\n        <div\n          style={{\n            marginTop: \"var(--wim-spacing-lg)\",\n            display: \"grid\",\n            gridTemplateColumns: \"repeat(15, 8rem)\",\n            gap: \"var(--wim-spacing-md)\",\n          }}\n        >\n          {[...Array(30)].map((_, i) => (\n            <div\n              key={i}\n              style={{\n                background: \"var(--wim-color-surface)\",\n                padding: \"var(--wim-spacing-md)\",\n                borderRadius: \"var(--wim-radius-md)\",\n              }}\n            >\n              {t(\"story.scrollarea_seat\", { count: i + 1 })}\n            </div>\n          ))}\n        </div>\n      </div>\n    </ScrollArea>\n  );\n};",
+          "template": [
+            "const Both = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScrollArea",
+            {
+              "kind": "attr",
+              "arg": "scrollAxis",
+              "text": "\n      scrollAxis=\"both\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n      maxHeight=\"20rem\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n      style={{ width: \"100%\", maxWidth: \"80vw\" }}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scrollAxis",
+                "maxHeight",
+                "style",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n    >\n      <div\n        style={{\n          width: \"150rem\",\n          height: \"40rem\",\n          background: \"var(--wim-color-glass-bg)\",\n          padding: \"var(--wim-spacing-md)\",\n        }}\n      >\n        <h4 style={{ color: \"var(--wim-color-text-primary)\" }}>{t(\"story.scrollarea_both_title\")}</h4>\n        <p style={{ color: \"var(--wim-color-text-secondary)\" }}>\n          {t(\"story.scrollarea_both_desc\")}\n        </p>\n        <div\n          style={{\n            marginTop: \"var(--wim-spacing-lg)\",\n            display: \"grid\",\n            gridTemplateColumns: \"repeat(15, 8rem)\",\n            gap: \"var(--wim-spacing-md)\",\n          }}\n        >\n          {[...Array(30)].map((_, i) => (\n            <div\n              key={i}\n              style={{\n                background: \"var(--wim-color-surface)\",\n                padding: \"var(--wim-spacing-md)\",\n                borderRadius: \"var(--wim-radius-md)\",\n              }}\n            >\n              {t(\"story.scrollarea_seat\", { count: i + 1 })}\n            </div>\n          ))}\n        </div>\n      </div>\n    </ScrollArea>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

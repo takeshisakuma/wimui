@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-layout-dashboard": {
+      "id": "components-layout-dashboard",
+      "name": "Dashboard",
+      "path": "./stories/layout/Dashboard/Dashboard.stories.tsx",
+      "import": "import { Dashboard, Sparkline } from 'wimui';",
+      "stories": {
+        "components-layout-dashboard--default": {
+          "id": "components-layout-dashboard--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DefaultDashboard columns={3} gap=\"md\" />;",
+          "template": [
+            "const Default = () => <DefaultDashboard",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "gap"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-layout-dashboard--editable": {
+          "id": "components-layout-dashboard--editable",
+          "name": "Editable",
+          "snippet": "const Editable = () => <EditableDashboard\n  columns={3}\n  gap=\"md\"\n  defaultEditable\n/>;",
+          "template": [
+            "const Editable = () => <EditableDashboard",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n  columns={3}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n  gap=\"md\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultEditable",
+              "text": "\n  defaultEditable",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "gap",
+                "defaultEditable"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "components-layout-dashboard--two-columns": {
+          "id": "components-layout-dashboard--two-columns",
+          "name": "Two Columns",
+          "snippet": "const TwoColumns = () => <TwoColumnsDashboard columns={2} gap=\"lg\" />;",
+          "template": [
+            "const TwoColumns = () => <TwoColumnsDashboard",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "gap"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

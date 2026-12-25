@@ -1,0 +1,143 @@
+{
+  "components": {
+    "components-advanced-inputs-cascader": {
+      "id": "components-advanced-inputs-cascader",
+      "name": "Cascader",
+      "path": "./stories/form/Cascader/Cascader.stories.tsx",
+      "import": "import { Cascader } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-cascader--default": {
+          "id": "components-advanced-inputs-cascader--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-cascader--with-label": {
+          "id": "components-advanced-inputs-cascader--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      label={t(\"story.cascader_placeholder\")}\n      placeholder={t(\"story.cascader_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const WithLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "label",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      label={t(\"story.cascader_placeholder\")}\n      placeholder={t(\"story.cascader_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-cascader--hover-expand": {
+          "id": "components-advanced-inputs-cascader--hover-expand",
+          "name": "Hover Expand",
+          "snippet": "const HoverExpand = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      expandTrigger=\"hover\"\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const HoverExpand = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "expandTrigger",
+                "placeholder",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      expandTrigger=\"hover\"\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-cascader--disabled": {
+          "id": "components-advanced-inputs-cascader--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      disabled\n      defaultValue={[\"tokyo\", \"shibuya\"]}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "disabled",
+                "defaultValue",
+                "placeholder",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      disabled\n      defaultValue={[\"tokyo\", \"shibuya\"]}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-cascader--custom-separator": {
+          "id": "components-advanced-inputs-cascader--custom-separator",
+          "name": "Custom Separator",
+          "snippet": "const CustomSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      separator=\" > \"\n      defaultValue={[\"tokyo\", \"shibuya\", \"dogenzaka\"]}\n      aria-label={t(\"story.cascader_location\")}\n    />\n  );\n};",
+          "template": [
+            "const CustomSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "separator",
+                "defaultValue",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      separator=\" > \"\n      defaultValue={[\"tokyo\", \"shibuya\", \"dogenzaka\"]}\n      aria-label={t(\"story.cascader_location\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-cascader--open": {
+          "id": "components-advanced-inputs-cascader--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader\n      options={options}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const options: CascaderOption[] = [\n    {\n      label: t(\"story.cascader_tokyo\"),\n      value: \"tokyo\",\n      children: [\n        {\n          label: t(\"story.cascader_shibuya\"),\n          value: \"shibuya\",\n          children: [\n            {\n              label: t(\"story.cascader_dogenzaka\"),\n              value: \"dogenzaka\",\n            },\n          ],\n        },\n      ],\n    },\n    {\n      label: t(\"story.cascader_osaka\"),\n      value: \"osaka\",\n      children: [\n        {\n          label: t(\"story.cascader_osaka_city\"),\n          value: \"osaka_city\",\n          children: [\n            {\n              label: t(\"story.cascader_umeda\"),\n              value: \"umeda\",\n            },\n          ],\n        },\n      ],\n    },\n  ];\n  return (\n    <Cascader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      placeholder={t(\"story.cascader_placeholder\")}\n      aria-label={t(\"story.cascader_placeholder\")}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

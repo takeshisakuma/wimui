@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-visualization-candlestickchart": {
+      "id": "components-visualization-candlestickchart",
+      "path": "./stories/charts/CandlestickChart/CandlestickChart.stories.tsx",
+      "name": "CandlestickChart",
+      "description": "Shows how a value opened, ranged, and closed within each period — a price\nseries, a daily temperature range, a load metric per hour.\n\n**Each mark carries four numbers, not one**, which is what a `LineChart` of\nclosing values drops: the line says where the period ended and nothing about\nhow far it travelled to get there.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CandlestickChart",
+        "exportName": "CandlestickChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "Candle[]",
+              "element": {
+                "name": "Candle"
+              }
+            },
+            "description": "One entry per period, oldest first.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CandlestickChartProps",
+              "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/CandlestickChart/CandlestickChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "One entry per period, oldest first.",
+          "type": {
+            "required": true,
+            "raw": "Candle[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Candle"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Candle[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

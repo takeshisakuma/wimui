@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-utilities-infinitescroll": {
+      "id": "components-utilities-infinitescroll",
+      "name": "components-utilities-infinitescroll",
+      "docs": {
+        "components-utilities-infinitescroll--docs": {
+          "id": "components-utilities-infinitescroll--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/InfiniteScroll/InfiniteScroll.mdx",
+          "title": "Components/Utilities/InfiniteScroll",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as InfiniteScrollStories from \"./InfiniteScroll.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={InfiniteScrollStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.infiniteScroll_desc\" />\n</p>\n\n## <T k=\"doc.example\" />\n\n<Canvas of={InfiniteScrollStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.infinitescroll_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>InfiniteScroll</b></td>\n      <td><T k=\"doc.infinitescroll_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Pagination</b></td>\n      <td><T k=\"doc.infinitescroll_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"InfiniteScroll\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.infinitescroll_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_feed_title\" /></strong></td>\n      <td><T k=\"doc.infinitescroll_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_ec_title\" /></strong></td>\n      <td><T k=\"doc.infinitescroll_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.infinitescroll_best_practice_1\" /></li>\n  <li><T k=\"doc.infinitescroll_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"InfiniteScroll\" section=\"props\" />\n\n## <T k=\"doc.overview\" />\n\n<p><T k=\"doc.infiniteScroll_long_desc\" /></p>\n\n## <T k=\"doc.example\" />\n\n<ul>\n  <li><T k=\"doc.infiniteScroll_usage_1\" /></li>\n  <li><T k=\"doc.infiniteScroll_usage_2\" /></li>\n</ul>\n\n## <T k=\"doc.infiniteScroll_notes\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.item\" /></th>\n      <th><T k=\"doc.content\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.accessibility\" /></strong></td>\n      <td><T k=\"doc.infiniteScroll_access_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.performance\" /></strong></td>\n      <td><T k=\"doc.infiniteScroll_perf_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"InfiniteScroll\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.infinitescroll_keyboard_desc\" /></p>\n\n<Docgen componentName=\"InfiniteScroll\" section=\"i18n\" />\n\n<Docgen componentName=\"InfiniteScroll\" section=\"test\" />\n",
+          "summary": "## ## ## InfiniteScroll Pagination ## ## ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

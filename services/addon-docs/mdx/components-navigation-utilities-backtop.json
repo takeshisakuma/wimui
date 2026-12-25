@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-backtop": {
+      "id": "components-navigation-utilities-backtop",
+      "name": "components-navigation-utilities-backtop",
+      "docs": {
+        "components-navigation-utilities-backtop--docs": {
+          "id": "components-navigation-utilities-backtop--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/BackTop/BackTop.mdx",
+          "title": "Components/Navigation Utilities/BackTop",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as BackTopStories from \"./BackTop.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={BackTopStories} />\n\n<Title />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.backtop_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.backtop_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>BackTop</b></td>\n      <td><T k=\"doc.backtop_choice_backtop_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Sticky Header</b></td>\n      <td><T k=\"doc.backtop_choice_sticky_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Pagination</b></td>\n      <td><T k=\"doc.backtop_choice_pagination_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"BackTop\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.backtop_a11y_spec\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_article_title\" /></strong></td>\n      <td><T k=\"doc.backtop_scenario_article\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_feed_title\" /></strong></td>\n      <td><T k=\"doc.backtop_scenario_feed\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.backtop_scenario_dashboard\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.backtop_best_practice_1\" /></li>\n  <li><T k=\"doc.backtop_best_practice_2\" /></li>\n  <li><T k=\"doc.backtop_best_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.usage_guidelines_title\" />\n<ul>\n  <li><T k=\"doc.backtop_usage_1\" /></li>\n  <li><T k=\"doc.backtop_usage_2\" /></li>\n</ul>\n\n<Docgen componentName=\"BackTop\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.basic\" />\n<p><T k=\"doc.backtop_basic_desc\" /></p>\n<Canvas of={BackTopStories.Basic} />\n\n### <T k=\"doc.backtop_custom_title\" />\n<p><T k=\"doc.backtop_custom_desc\" /></p>\n<Canvas of={BackTopStories.CustomElement} />\n\n### <T k=\"doc.backtop_target_title\" />\n<p><T k=\"doc.backtop_target_desc\" /></p>\n<Canvas of={BackTopStories.SpecificTarget} />\n\n<Docgen componentName=\"BackTop\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.backtop_keyboard_desc\" /></p>\n\n<Docgen componentName=\"BackTop\" section=\"i18n\" />\n\n<Docgen componentName=\"BackTop\" section=\"test\" />\n",
+          "summary": "## ## BackTop Sticky Header Pagination ## ## ## ## ## ### ### ### ##"
+        }
+      }
+    }
+  }
+}

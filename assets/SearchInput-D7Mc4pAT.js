@@ -1,0 +1,2 @@
+"use client";
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{On as n,Pr as r}from"./iframe-CvmJBRe3.js";import{t as i}from"./classnames-CNnCuON2.js";import{n as a,t as o}from"./Input-B96GbmNH.js";var s,c,l;function u(){return(u=t((()=>{r(),s=e(i(),1),a(),c=n(),l=e=>c.jsx(o,{leftIcon:`SearchIcon`,allowClear:!0,...e,className:(0,s.default)(`wim-search-input`,e.className)})})))()}export{u as n,l as t};

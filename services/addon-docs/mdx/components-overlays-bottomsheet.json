@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-overlays-bottomsheet": {
+      "id": "components-overlays-bottomsheet",
+      "name": "components-overlays-bottomsheet",
+      "docs": {
+        "components-overlays-bottomsheet--docs": {
+          "id": "components-overlays-bottomsheet--docs",
+          "name": "Docs",
+          "path": "./stories/overlay/BottomSheet/BottomSheet.mdx",
+          "title": "Components/Overlays/BottomSheet",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as BottomSheetStories from \"./BottomSheet.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={BottomSheetStories} />\n\n<Title />\n\n<p><T k=\"doc.bottomsheet_long_desc\" /></p>\n\n<Primary />\n\n<Docgen componentName=\"BottomSheet\" section=\"props\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.bottomsheet_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.bottomsheet_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>BottomSheet</b></td>\n      <td><T k=\"doc.bottomsheet_choice_bottomsheet_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Dialog</b></td>\n      <td><T k=\"doc.bottomsheet_choice_dialog_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Drawer</b></td>\n      <td><T k=\"doc.bottomsheet_choice_drawer_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<br />\n\n<Docgen componentName=\"BottomSheet\" section=\"anatomy\" />\n\n## <T k=\"doc.guidelines_title\" />\n<ul>\n  <li><T k=\"doc.bottomsheet_best_practice_1\" /></li>\n  <li><T k=\"doc.bottomsheet_best_practice_2\" /></li>\n  <li><T k=\"doc.bottomsheet_best_practice_3\" /></li>\n  <li><T k=\"doc.bottomsheet_content_limit\" /></li>\n</ul>\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.bottomsheet_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_form_title\" /></strong></td>\n      <td><T k=\"doc.bottomsheet_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_filter_title\" /></strong></td>\n      <td><T k=\"doc.bottomsheet_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.bottomsheet_best_practice_1\" /></li>\n  <li><T k=\"doc.bottomsheet_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"BottomSheet\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.bottomsheet_keyboard_desc\" /></p>\n\n<Docgen componentName=\"BottomSheet\" section=\"i18n\" />\n\n<Docgen componentName=\"BottomSheet\" section=\"test\" />\n\n<Stories title={<T k=\"doc.usage_examples\" />} />\n",
+          "summary": "## ## BottomSheet Dialog Drawer ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

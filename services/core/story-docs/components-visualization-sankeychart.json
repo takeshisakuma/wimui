@@ -1,0 +1,80 @@
+{
+  "components": {
+    "components-visualization-sankeychart": {
+      "id": "components-visualization-sankeychart",
+      "name": "SankeyChart",
+      "path": "./stories/charts/SankeyChart/SankeyChart.stories.tsx",
+      "import": "import { SankeyChart } from 'wimui';",
+      "stories": {
+        "components-visualization-sankeychart--default": {
+          "id": "components-visualization-sankeychart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // `nodes` の並び順が色の並び順なので、5 番目は CHART_COLORS の danger に当たる。\n  // 「登録」をそこに置くと成功の出口が赤くなるため、離脱のほうを先に置く。\n  const nodes = [\n    t(\"story.sankey_node_search\"),\n    t(\"story.sankey_node_direct\"),\n    t(\"story.sankey_node_newsletter\"),\n    t(\"story.sankey_node_pricing\"),\n    t(\"story.sankey_node_left\"),\n    t(\"story.sankey_node_signup\"),\n  ];\n  const [search, direct, newsletter, pricing, left, signedUp] = nodes;\n  return (\n    <SankeyChart\n      title={t(\"story.sankey_title_traffic\")}\n      nodes={nodes}\n      links={[\n        { source: search, target: pricing, value: 2840 },\n        { source: search, target: left, value: 1160 },\n        { source: direct, target: pricing, value: 910 },\n        { source: direct, target: left, value: 430 },\n        { source: newsletter, target: pricing, value: 260 },\n        { source: pricing, target: signedUp, value: 1490 },\n        { source: pricing, target: left, value: 2520 },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // `nodes` の並び順が色の並び順なので、5 番目は CHART_COLORS の danger に当たる。\n  // 「登録」をそこに置くと成功の出口が赤くなるため、離脱のほうを先に置く。\n  const nodes = [\n    t(\"story.sankey_node_search\"),\n    t(\"story.sankey_node_direct\"),\n    t(\"story.sankey_node_newsletter\"),\n    t(\"story.sankey_node_pricing\"),\n    t(\"story.sankey_node_left\"),\n    t(\"story.sankey_node_signup\"),\n  ];\n  const [search, direct, newsletter, pricing, left, signedUp] = nodes;\n  return (\n    <SankeyChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "nodes",
+                "links"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.sankey_title_traffic\")}\n      nodes={nodes}\n      links={[\n        { source: search, target: pricing, value: 2840 },\n        { source: search, target: left, value: 1160 },\n        { source: direct, target: pricing, value: 910 },\n        { source: direct, target: left, value: 430 },\n        { source: newsletter, target: pricing, value: 260 },\n        { source: pricing, target: signedUp, value: 1490 },\n        { source: pricing, target: left, value: 2520 },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-visualization-sankeychart--multiple-stages": {
+          "id": "components-visualization-sankeychart--multiple-stages",
+          "name": "Multiple Stages",
+          "snippet": "const MultipleStages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = [\n    t(\"story.sankey_node_ordered\"),\n    t(\"story.sankey_node_picked\"),\n    t(\"story.sankey_node_backorder\"),\n    t(\"story.sankey_node_shipped\"),\n    t(\"story.sankey_node_returned\"),\n    t(\"story.sankey_node_kept\"),\n  ];\n  const [ordered, picked, backordered, shipped, returned, kept] = nodes;\n  return (\n    <SankeyChart\n      title={t(\"story.sankey_title_fulfilment\")}\n      height={340}\n      nodes={nodes}\n      links={[\n        { source: ordered, target: picked, value: 1284 },\n        { source: ordered, target: backordered, value: 147 },\n        { source: backordered, target: picked, value: 118 },\n        { source: picked, target: shipped, value: 1402 },\n        { source: shipped, target: returned, value: 96 },\n        { source: shipped, target: kept, value: 1306 },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const MultipleStages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = [\n    t(\"story.sankey_node_ordered\"),\n    t(\"story.sankey_node_picked\"),\n    t(\"story.sankey_node_backorder\"),\n    t(\"story.sankey_node_shipped\"),\n    t(\"story.sankey_node_returned\"),\n    t(\"story.sankey_node_kept\"),\n  ];\n  const [ordered, picked, backordered, shipped, returned, kept] = nodes;\n  return (\n    <SankeyChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "height",
+                "nodes",
+                "links"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.sankey_title_fulfilment\")}\n      height={340}\n      nodes={nodes}\n      links={[\n        { source: ordered, target: picked, value: 1284 },\n        { source: ordered, target: backordered, value: 147 },\n        { source: backordered, target: picked, value: 118 },\n        { source: picked, target: shipped, value: 1402 },\n        { source: shipped, target: returned, value: 96 },\n        { source: shipped, target: kept, value: 1306 },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "段が 3 つ以上あっても読めるか。**帯の太さがそのまま量**なので、\n細い経路（返品）が太い経路（配送済み）と同じ声量にならない。"
+        },
+        "components-visualization-sankeychart--without-title": {
+          "id": "components-visualization-sankeychart--without-title",
+          "name": "Without Title",
+          "snippet": "const WithoutTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = [\n    t(\"story.sankey_node_search\"),\n    t(\"story.sankey_node_direct\"),\n    t(\"story.sankey_node_pricing\"),\n    t(\"story.sankey_node_signup\"),\n  ];\n  const [search, direct, pricing, signedUp] = nodes;\n  return (\n    <SankeyChart\n      aria-label={t(\"story.sankey_title_traffic\")}\n      height={220}\n      nodes={nodes}\n      links={[\n        { source: search, target: pricing, value: 2840 },\n        { source: direct, target: pricing, value: 910 },\n        { source: pricing, target: signedUp, value: 1490 },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const WithoutTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const nodes = [\n    t(\"story.sankey_node_search\"),\n    t(\"story.sankey_node_direct\"),\n    t(\"story.sankey_node_pricing\"),\n    t(\"story.sankey_node_signup\"),\n  ];\n  const [search, direct, pricing, signedUp] = nodes;\n  return (\n    <SankeyChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "height",
+                "nodes",
+                "links"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      aria-label={t(\"story.sankey_title_traffic\")}\n      height={220}\n      nodes={nodes}\n      links={[\n        { source: search, target: pricing, value: 2840 },\n        { source: direct, target: pricing, value: 910 },\n        { source: pricing, target: signedUp, value: 1490 },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "名前だけのとき（`title` を渡さない）。図には名前が要るので、\n見出しを別に持っている画面では `aria-label` で渡す。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

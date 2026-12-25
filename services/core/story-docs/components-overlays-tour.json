@@ -1,0 +1,46 @@
+{
+  "components": {
+    "components-overlays-tour": {
+      "id": "components-overlays-tour",
+      "name": "Tour",
+      "path": "./stories/feedback/Tour/Tour.stories.tsx",
+      "import": "import { Box, Button, Group, SearchInput, Stack, Stats, Tour } from 'wimui';",
+      "stories": {
+        "components-overlays-tour--default": {
+          "id": "components-overlays-tour--default",
+          "name": "Default",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/feedback/Tour/Tour.stories.tsx: (95:10)\n> 95 |   render: renderTour(false),\n     |           ^"
+          }
+        },
+        "components-overlays-tour--open": {
+          "id": "components-overlays-tour--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Tour />;",
+          "template": [
+            "const Open = () => <Tour",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-overlays-tour--open-left": {
+          "id": "components-overlays-tour--open-left",
+          "name": "Open Left",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/feedback/Tour/Tour.stories.tsx: (109:10)\n> 109 |   render: renderTour(true),\n      |           ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

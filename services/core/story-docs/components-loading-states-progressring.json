@@ -1,0 +1,212 @@
+{
+  "components": {
+    "components-loading-states-progressring": {
+      "id": "components-loading-states-progressring",
+      "name": "ProgressRing",
+      "path": "./stories/feedback/ProgressRing/ProgressRing.stories.tsx",
+      "import": "import { Group, ProgressRing } from 'wimui';",
+      "stories": {
+        "components-loading-states-progressring--default": {
+          "id": "components-loading-states-progressring--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing\n    value={50}\n    showValue\n    label={t(\"story.progress_label_processing\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={50}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": "\n    showValue",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "showValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.progress_label_processing\")}\n  />;\n};"
+          ]
+        },
+        "components-loading-states-progressring--sizes": {
+          "id": "components-loading-states-progressring--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group gap=\"2xl\" align=\"center\">\n      <ProgressRing\n        size=\"sm\"\n        value={25}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n      <ProgressRing\n        size=\"md\"\n        value={60}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n      <ProgressRing\n        size=\"lg\"\n        value={90}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n    </Group>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Group gap=\"2xl\" align=\"center\">\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        size=\"sm\"\n        value={25}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        size=\"md\"\n        value={60}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        size=\"lg\"\n        value={90}\n        showValue\n        label={t(\"story.progress_label_uploading\")}\n      />\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-loading-states-progressring--intents": {
+          "id": "components-loading-states-progressring--intents",
+          "name": "Intents",
+          "snippet": "const Intents = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const label = t(\"story.progress_label_processing\");\n  return (\n    <Group gap=\"2xl\" align=\"center\">\n      <ProgressRing intent=\"primary\" value={70} showValue label={label} />\n      <ProgressRing intent=\"success\" value={100} showValue label={label} />\n      <ProgressRing intent=\"warning\" value={45} showValue label={label} />\n      <ProgressRing intent=\"danger\" value={15} showValue label={label} />\n    </Group>\n  );\n};",
+          "template": [
+            "const Intents = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const label = t(\"story.progress_label_processing\");\n  return (\n    <Group gap=\"2xl\" align=\"center\">\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"primary\" value={70} showValue label={label} />\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"success\" value={100} showValue label={label} />\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"warning\" value={45} showValue label={label} />\n      <ProgressRing",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "showValue",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" value={15} showValue label={label} />\n    </Group>\n  );\n};"
+          ]
+        },
+        "components-loading-states-progressring--without-value": {
+          "id": "components-loading-states-progressring--without-value",
+          "name": "Without Value",
+          "snippet": "const WithoutValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing value={35} label={t(\"story.progress_label_uploading\")} />;\n};",
+          "template": [
+            "const WithoutValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={35}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.progress_label_uploading\")} />;\n};"
+          ]
+        },
+        "components-loading-states-progressring--indeterminate": {
+          "id": "components-loading-states-progressring--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing\n    indeterminate\n    label={t(\"story.progress_label_processing\")}\n  />;\n};",
+          "template": [
+            "const Indeterminate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <ProgressRing",
+            {
+              "kind": "attr",
+              "arg": "indeterminate",
+              "text": "\n    indeterminate",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "indeterminate"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.progress_label_processing\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

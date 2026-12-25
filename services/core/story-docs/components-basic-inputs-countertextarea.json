@@ -1,0 +1,41 @@
+{
+  "components": {
+    "components-basic-inputs-countertextarea": {
+      "id": "components-basic-inputs-countertextarea",
+      "name": "CounterTextarea",
+      "path": "./stories/form/CounterTextarea/CounterTextarea.stories.tsx",
+      "import": "import { CounterTextarea, Label } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-countertextarea--default": {
+          "id": "components-basic-inputs-countertextarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: 800, margin: \"0 auto\" }}>\n      <Label label={t(\"story.counter_textarea_label\")}>\n        <CounterTextarea\n          placeholder={t(\"story.counter_textarea_placeholder\")}\n          maxLength={100}\n        />\n      </Label>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: 800, margin: \"0 auto\" }}>\n      <Label label={t(\"story.counter_textarea_label\")}>\n        <CounterTextarea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "maxLength"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          placeholder={t(\"story.counter_textarea_placeholder\")}\n          maxLength={100}\n        />\n      </Label>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-countertextarea--variants": {
+          "id": "components-basic-inputs-countertextarea--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\", width: \"100%\", maxWidth: 800, margin: \"0 auto\" }}>\n      {([\"outline\", \"ghost\"] as const).map((variant) => (\n        <Label key={variant} label={t(\"story.counter_textarea_label\")}>\n          <CounterTextarea {...args} variant={variant} placeholder={t(\"story.counter_textarea_placeholder\")} maxLength={100} />\n        </Label>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\", width: \"100%\", maxWidth: 800, margin: \"0 auto\" }}>\n      {([\"outline\", \"ghost\"] as const).map((variant) => (\n        <Label key={variant} label={t(\"story.counter_textarea_label\")}>\n          <CounterTextarea {...args} variant={variant} placeholder={t(\"story.counter_textarea_placeholder\")} maxLength={100} />\n        </Label>\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

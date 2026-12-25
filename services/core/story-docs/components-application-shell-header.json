@@ -1,0 +1,135 @@
+{
+  "components": {
+    "components-application-shell-header": {
+      "id": "components-application-shell-header",
+      "name": "Header",
+      "path": "./stories/layout/Header/Header.stories.tsx",
+      "import": "import { Button, Header } from 'wimui';",
+      "stories": {
+        "components-application-shell-header--default": {
+          "id": "components-application-shell-header--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header>\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};"
+          ]
+        },
+        "components-application-shell-header--bordered": {
+          "id": "components-application-shell-header--bordered",
+          "name": "Bordered",
+          "snippet": "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header bordered>\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};",
+          "template": [
+            "const Bordered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " bordered>\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};"
+          ]
+        },
+        "components-application-shell-header--glass": {
+          "id": "components-application-shell-header--glass",
+          "name": "Glass",
+          "snippet": "const Glass = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header glass background=\"transparent\">\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};",
+          "template": [
+            "const Glass = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Header",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "glass",
+                "background",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " glass background=\"transparent\">\n      <Header.Section align=\"start\">\n        {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n      </Header.Section>\n      <Header.Section align=\"center\">\n        <nav style={{ display: \"flex\", gap: \"20px\" }}>\n          <a href=\"/\">{t(\"story.header_home\")}</a>\n          <a href=\"/\">{t(\"story.header_about\")}</a>\n          <a href=\"/\">{t(\"story.header_contact\")}</a>\n        </nav>\n      </Header.Section>\n      <Header.Section align=\"end\">\n        <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n      </Header.Section>\n    </Header>\n  );\n};"
+          ]
+        },
+        "components-application-shell-header--sticky": {
+          "id": "components-application-shell-header--sticky",
+          "name": "Sticky",
+          "snippet": "const Sticky = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"200vh\",\n        background: \"linear-gradient(to bottom, var(--wim-color-surface-variant), var(--wim-color-surface-tertiary))\",\n      }}\n    >\n      <Header sticky bordered>\n        <Header.Section align=\"start\">\n          <div style={{ fontWeight: \"bold\" }}>{t(\"story.header_sticky_title\")}</div>\n        </Header.Section>\n        <Header.Section align=\"end\">\n          <Button size=\"sm\">{t(\"story.header_action\")}</Button>\n        </Header.Section>\n      </Header>\n      <div style={{ padding: \"20px\" }}>\n        <p>{t(\"story.header_scroll_desc\")}</p>\n        {Array.from({ length: 10 }).map((_, i) => (\n          <p key={i} style={{ margin: \"20px 0\" }}>\n            {t(\"story.header_content_block\")} {i + 1}\n          </p>\n        ))}\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Sticky = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"200vh\",\n        background: \"linear-gradient(to bottom, var(--wim-color-surface-variant), var(--wim-color-surface-tertiary))\",\n      }}\n    >\n      <Header",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sticky",
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " sticky bordered>\n        <Header.Section align=\"start\">\n          <div style={{ fontWeight: \"bold\" }}>{t(\"story.header_sticky_title\")}</div>\n        </Header.Section>\n        <Header.Section align=\"end\">\n          <Button size=\"sm\">{t(\"story.header_action\")}</Button>\n        </Header.Section>\n      </Header>\n      <div style={{ padding: \"20px\" }}>\n        <p>{t(\"story.header_scroll_desc\")}</p>\n        {Array.from({ length: 10 }).map((_, i) => (\n          <p key={i} style={{ margin: \"20px 0\" }}>\n            {t(\"story.header_content_block\")} {i + 1}\n          </p>\n        ))}\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-application-shell-header--playground": {
+          "id": "components-application-shell-header--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"300px\",\n        position: \"relative\",\n        border: \"1px dashed var(--wim-color-border)\",\n      }}\n    >\n      <Header\n        bordered glass={false} background=\"surface\"\n        style={{ position: \"absolute\", top: 0, left: 0, width: \"100%\" }}\n      >\n        <Header.Section align=\"start\">\n          {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n        </Header.Section>\n        <Header.Section align=\"center\">\n          <nav style={{ display: \"flex\", gap: \"20px\" }}>\n            <a href=\"/\">{t(\"story.header_home\")}</a>\n            <a href=\"/\">{t(\"story.header_about\")}</a>\n            <a href=\"/\">{t(\"story.header_contact\")}</a>\n          </nav>\n        </Header.Section>\n        <Header.Section align=\"end\">\n          <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n        </Header.Section>\n      </Header>\n      <div style={{ padding: \"100px 20px 20px\" }}>\n        <p>{t(\"story.header_playground_desc\")}</p>\n        <p>{t(\"story.header_control_desc\")}</p>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Playground = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"300px\",\n        position: \"relative\",\n        border: \"1px dashed var(--wim-color-border)\",\n      }}\n    >\n      <Header",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n        bordered",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "glass",
+              "text": " glass={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": " background=\"surface\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "bordered",
+                "glass",
+                "background",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        style={{ position: \"absolute\", top: 0, left: 0, width: \"100%\" }}\n      >\n        <Header.Section align=\"start\">\n          {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>\n        </Header.Section>\n        <Header.Section align=\"center\">\n          <nav style={{ display: \"flex\", gap: \"20px\" }}>\n            <a href=\"/\">{t(\"story.header_home\")}</a>\n            <a href=\"/\">{t(\"story.header_about\")}</a>\n            <a href=\"/\">{t(\"story.header_contact\")}</a>\n          </nav>\n        </Header.Section>\n        <Header.Section align=\"end\">\n          <Button size=\"sm\">{t(\"story.header_login\")}</Button>\n        </Header.Section>\n      </Header>\n      <div style={{ padding: \"100px 20px 20px\" }}>\n        <p>{t(\"story.header_playground_desc\")}</p>\n        <p>{t(\"story.header_control_desc\")}</p>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

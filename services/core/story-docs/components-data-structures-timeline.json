@@ -1,0 +1,110 @@
+{
+  "components": {
+    "components-data-structures-timeline": {
+      "id": "components-data-structures-timeline",
+      "name": "Timeline",
+      "path": "./stories/data-display/Timeline/Timeline.stories.tsx",
+      "import": "import {\n  Icon,\n  Timeline,\n  TimelineConnector,\n  TimelineContent,\n  TimelineItem,\n  TimelineOppositeContent,\n  TimelinePoint,\n  TimelineSeparator,\n} from 'wimui';",
+      "stories": {
+        "components-data-structures-timeline--left-aligned": {
+          "id": "components-data-structures-timeline--left-aligned",
+          "name": "Left Aligned",
+          "snippet": "const LeftAligned = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline align=\"left\">\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_repeat\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};",
+          "template": [
+            "const LeftAligned = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline",
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_repeat\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};"
+          ]
+        },
+        "components-data-structures-timeline--alternate": {
+          "id": "components-data-structures-timeline--alternate",
+          "name": "Alternate",
+          "snippet": "const Alternate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline align=\"alternate\">\n      <TimelineItem>\n        <TimelineOppositeContent>09:00 AM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineOppositeContent>10:00 AM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineOppositeContent>12:00 PM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};",
+          "template": [
+            "const Alternate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline",
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"alternate\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TimelineItem>\n        <TimelineOppositeContent>09:00 AM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineOppositeContent>10:00 AM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineOppositeContent>12:00 PM</TimelineOppositeContent>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};"
+          ]
+        },
+        "components-data-structures-timeline--with-icons": {
+          "id": "components-data-structures-timeline--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\">\n            <Icon name=\"CheckIcon\" size=\"sm\" />\n          </TimelinePoint>\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step1_comp\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\">\n            <Icon name=\"CircleIcon\" size=\"sm\" />\n          </TimelinePoint>\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step2_proc\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"danger\">\n            <Icon name=\"CloseIcon\" size=\"sm\" />\n          </TimelinePoint>\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step3_err\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\">\n            <Icon name=\"CheckIcon\" size=\"sm\" />\n          </TimelinePoint>\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step1_comp\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\">\n            <Icon name=\"CircleIcon\" size=\"sm\" />\n          </TimelinePoint>\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step2_proc\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"danger\">\n            <Icon name=\"CloseIcon\" size=\"sm\" />\n          </TimelinePoint>\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_step3_err\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};"
+          ]
+        },
+        "components-data-structures-timeline--right-aligned": {
+          "id": "components-data-structures-timeline--right-aligned",
+          "name": "Right Aligned",
+          "snippet": "const RightAligned = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline align=\"right\">\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_repeat\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};",
+          "template": [
+            "const RightAligned = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Timeline",
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"primary\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_eat\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"neutral\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_code\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint intent=\"success\" />\n          <TimelineConnector />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_sleep\")}</TimelineContent>\n      </TimelineItem>\n      <TimelineItem>\n        <TimelineSeparator>\n          <TimelinePoint />\n        </TimelineSeparator>\n        <TimelineContent>{t(\"story.timeline_repeat\")}</TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

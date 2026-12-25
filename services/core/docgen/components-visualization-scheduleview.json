@@ -1,0 +1,613 @@
+{
+  "components": {
+    "components-visualization-scheduleview": {
+      "id": "components-visualization-scheduleview",
+      "path": "./stories/data-display/ScheduleView/ScheduleView.stories.tsx",
+      "name": "ScheduleView",
+      "description": "ScheduleView renders a time-grid calendar (week/day/month) powered by FullCalendar.\n\nComposition Contract:\n- Managed by: App consumption; FullCalendar manages its own DOM\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScheduleView",
+        "exportName": "ScheduleView",
+        "filePath": "src/components/data-display/ScheduleView/ScheduleView.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": false,
+            "type": {
+              "name": "EventInput[]",
+              "element": {
+                "name": "EventInput"
+              }
+            },
+            "description": "List of calendar events",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "initialView": {
+            "name": "initialView",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"timeGridWeek\" | \"timeGridDay\" | \"dayGridMonth\"",
+              "value": [
+                {
+                  "value": "\"timeGridWeek\""
+                },
+                {
+                  "value": "\"timeGridDay\""
+                },
+                {
+                  "value": "\"dayGridMonth\""
+                }
+              ]
+            },
+            "description": "Initial view mode",
+            "defaultValue": {
+              "value": "\"timeGridWeek\""
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "editable": {
+            "name": "editable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether events can be dragged to new times",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "selectable": {
+            "name": "selectable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether date ranges can be selected by clicking/dragging",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "onEventClick": {
+            "name": "onEventClick",
+            "required": false,
+            "type": {
+              "name": "(arg: EventClickInfo) => void"
+            },
+            "description": "Called when an event is clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "onEventDrop": {
+            "name": "onEventDrop",
+            "required": false,
+            "type": {
+              "name": "(arg: EventDropInfo) => void"
+            },
+            "description": "Called when an event is dropped to a new time",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "onEventChange": {
+            "name": "onEventChange",
+            "required": false,
+            "type": {
+              "name": "(arg: EventChangeInfo) => void"
+            },
+            "description": "Called when an event is resized",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "onDateSelect": {
+            "name": "onDateSelect",
+            "required": false,
+            "type": {
+              "name": "(arg: DateSelectInfo) => void"
+            },
+            "description": "Called when a date/time range is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "slotMinTime": {
+            "name": "slotMinTime",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "First hour displayed in the time grid (e.g. \"08:00:00\")",
+            "defaultValue": {
+              "value": "\"08:00:00\""
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "slotMaxTime": {
+            "name": "slotMaxTime",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Last hour displayed in the time grid (e.g. \"20:00:00\")",
+            "defaultValue": {
+              "value": "\"20:00:00\""
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "slotDuration": {
+            "name": "slotDuration",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Duration of each time slot, e.g. \"00:30:00\"",
+            "defaultValue": {
+              "value": "\"00:30:00\""
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Locale string, e.g. \"ja\", \"pt\"",
+            "defaultValue": {
+              "value": "\"en\""
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "unselectAuto": {
+            "name": "unselectAuto",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether clicking elsewhere on the page will clear the current selection",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the schedule region",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScheduleViewProps",
+              "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScheduleViewProps",
+                "fileName": "src/components/data-display/ScheduleView/ScheduleView.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "List of calendar events",
+          "type": {
+            "required": false,
+            "raw": "EventInput[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "EventInput"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "EventInput[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "initialView": {
+          "name": "initialView",
+          "description": "Initial view mode",
+          "type": {
+            "required": false,
+            "raw": "\"timeGridWeek\" | \"timeGridDay\" | \"dayGridMonth\"",
+            "name": "enum",
+            "value": [
+              "timeGridWeek",
+              "timeGridDay",
+              "dayGridMonth"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"timeGridWeek\" | \"timeGridDay\" | \"dayGridMonth\""
+            },
+            "defaultValue": {
+              "summary": "\"timeGridWeek\""
+            }
+          }
+        },
+        "editable": {
+          "name": "editable",
+          "description": "Whether events can be dragged to new times",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "selectable": {
+          "name": "selectable",
+          "description": "Whether date ranges can be selected by clicking/dragging",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onEventClick": {
+          "name": "onEventClick",
+          "description": "Called when an event is clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(arg: EventClickInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(arg: EventClickInfo) => void"
+            }
+          }
+        },
+        "onEventDrop": {
+          "name": "onEventDrop",
+          "description": "Called when an event is dropped to a new time",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(arg: EventDropInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(arg: EventDropInfo) => void"
+            }
+          }
+        },
+        "onEventChange": {
+          "name": "onEventChange",
+          "description": "Called when an event is resized",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(arg: EventChangeInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(arg: EventChangeInfo) => void"
+            }
+          }
+        },
+        "onDateSelect": {
+          "name": "onDateSelect",
+          "description": "Called when a date/time range is selected",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(arg: DateSelectInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(arg: DateSelectInfo) => void"
+            }
+          }
+        },
+        "slotMinTime": {
+          "name": "slotMinTime",
+          "description": "First hour displayed in the time grid (e.g. \"08:00:00\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"08:00:00\""
+            }
+          }
+        },
+        "slotMaxTime": {
+          "name": "slotMaxTime",
+          "description": "Last hour displayed in the time grid (e.g. \"20:00:00\")",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"20:00:00\""
+            }
+          }
+        },
+        "slotDuration": {
+          "name": "slotDuration",
+          "description": "Duration of each time slot, e.g. \"00:30:00\"",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"00:30:00\""
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "Locale string, e.g. \"ja\", \"pt\"",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"en\""
+            }
+          }
+        },
+        "unselectAuto": {
+          "name": "unselectAuto",
+          "description": "Whether clicking elsewhere on the page will clear the current selection",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the schedule region",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

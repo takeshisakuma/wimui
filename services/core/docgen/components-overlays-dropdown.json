@@ -1,0 +1,194 @@
+{
+  "components": {
+    "components-overlays-dropdown": {
+      "id": "components-overlays-dropdown",
+      "path": "./stories/overlay/Dropdown/Dropdown.stories.tsx",
+      "name": "Dropdown",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dropdown",
+        "exportName": "Dropdown",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Dropdown parts (Dropdown.Trigger and Dropdown.Menu).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the dropdown will be rendered as its child, merging its props onto that child.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu starts open. Use it for a screenshot, a test, or a menu that should\nalready be showing. Ignored once `open` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls the open state from the outside. Pass it together with `onOpenChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called with the next open state, both when the trigger is used and when the menu is\ndismissed by an outside click or Escape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownProps",
+              "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownProps",
+                "fileName": "src/components/overlay/Dropdown/Dropdown.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Dropdown parts (Dropdown.Trigger and Dropdown.Menu).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the dropdown will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the menu starts open. Use it for a screenshot, a test, or a menu that should\nalready be showing. Ignored once `open` is provided.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Controls the open state from the outside. Pass it together with `onOpenChange`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called with the next open state, both when the trigger is used and when the menu is\ndismissed by an outside click or Escape.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

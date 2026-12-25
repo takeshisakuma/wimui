@@ -1,0 +1,143 @@
+{
+  "components": {
+    "components-selection-controls-combobox": {
+      "id": "components-selection-controls-combobox",
+      "name": "Combobox",
+      "path": "./stories/form/Combobox/Combobox.stories.tsx",
+      "import": "import { Combobox } from 'wimui';",
+      "stories": {
+        "components-selection-controls-combobox--default": {
+          "id": "components-selection-controls-combobox--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox\n      disabled={false}\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "labels",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-combobox--with-icon": {
+          "id": "components-selection-controls-combobox--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox\n      disabled={false} showSearchIcon\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSearchIcon",
+              "text": " showSearchIcon",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "labels",
+                "disabled",
+                "showSearchIcon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-combobox--disabled": {
+          "id": "components-selection-controls-combobox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox\n      disabled defaultValue=\"apple\"\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"apple\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "labels",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-combobox--open": {
+          "id": "components-selection-controls-combobox--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox\n      disabled={false}\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const sampleOptions = useSampleOptions();\n  const labels = {\n    noResults: t(\"form:combobox.no_results\"),\n  };\n  return (\n    <Combobox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled={false}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "placeholder",
+                "labels",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.combobox_label\")}\n      options={sampleOptions}\n      placeholder={t(\"story.combobox_placeholder\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

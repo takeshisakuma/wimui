@@ -1,0 +1,49 @@
+{
+  "components": {
+    "components-application-shell-footer": {
+      "id": "components-application-shell-footer",
+      "name": "Footer",
+      "path": "./stories/layout/Footer/Footer.stories.tsx",
+      "import": "import { Footer, SimpleGrid } from 'wimui';",
+      "stories": {
+        "components-application-shell-footer--default": {
+          "id": "components-application-shell-footer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FooterDemo />;",
+          "template": [
+            "const Default = () => <FooterDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-application-shell-footer--dark": {
+          "id": "components-application-shell-footer--dark",
+          "name": "Dark",
+          "snippet": "const Dark = () => <FooterDemo background=\"inverse\" />;",
+          "template": [
+            "const Dark = () => <FooterDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "background"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " background=\"inverse\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

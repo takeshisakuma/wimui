@@ -1,0 +1,141 @@
+{
+  "components": {
+    "components-selection-controls-radio": {
+      "id": "components-selection-controls-radio",
+      "path": "./stories/form/Radio/Radio.stories.tsx",
+      "name": "Radio",
+      "description": "Radio component for single selection from a list.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Radio",
+        "exportName": "Radio",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/form/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/form/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label content rendered next to the radio",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/form/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/form/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display as an error state (aria-invalid is not supported on the radio role, so it is applied on the RadioGroup side)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/form/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/form/Radio/Radio.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 310
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Label content rendered next to the radio",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Whether to display as an error state (aria-invalid is not supported on the radio role, so it is applied on the RadioGroup side)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

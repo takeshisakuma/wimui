@@ -1,0 +1,473 @@
+{
+  "components": {
+    "components-loading-states-loadingoverlay": {
+      "id": "components-loading-states-loadingoverlay",
+      "path": "./stories/feedback/LoadingOverlay/LoadingOverlay.stories.tsx",
+      "name": "LoadingOverlay",
+      "description": "Overlays the whole screen or a specific element to display a loading state.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LoadingOverlay",
+        "exportName": "LoadingOverlay",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom loading content, replacing the default indicator.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "visible": {
+            "name": "visible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is shown.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "loaderType": {
+            "name": "loaderType",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"spinner\" | \"bars\" | \"dots\" | \"pulse\"",
+              "value": [
+                {
+                  "value": "\"spinner\""
+                },
+                {
+                  "value": "\"bars\""
+                },
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"pulse\""
+                }
+              ]
+            },
+            "description": "Type of the loading indicator.",
+            "defaultValue": {
+              "value": "\"spinner\""
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "loaderSize": {
+            "name": "loaderSize",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Size of the loading indicator.",
+            "defaultValue": {
+              "value": "\"lg\""
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "loaderColor": {
+            "name": "loaderColor",
+            "required": false,
+            "type": {
+              "name": "WimColor | \"currentColor\" | undefined"
+            },
+            "description": "渡した値はそのまま `Spinner` / `Loader` の `color` へ流れる。\n以前はここだけが独自の閉じた集合を持っており、同じ値が 3 段で違う型を\n通っていた（T118）。委譲先と同じ型にそろえる。",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "backdropVariant": {
+            "name": "backdropVariant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"light\" | \"dark\"",
+              "value": [
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                }
+              ]
+            },
+            "description": "Background style of the overlay.",
+            "defaultValue": {
+              "value": "\"dark\""
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "blur": {
+            "name": "blur",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Strength of the backdrop blur effect.",
+            "defaultValue": {
+              "value": "\"sm\""
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Loading message displayed below the indicator. Without a message (and without children),\na built-in \"Loading\" text is read to assistive technology in its place.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to use position: fixed (covers the whole screen).\n\nWhen `false` (the default) the overlay is `position: absolute`, so it covers\nthe nearest positioned ancestor — not necessarily the element you wrapped.\nGive that element a position explicitly, e.g. `<Box position=\"relative\">`.\n\n`Card` sets `position: relative` for this reason (T88), so\n`<Card><LoadingOverlay /></Card>` covers the card. A plain `<div>` does not,\nand the overlay will spread to the viewport — measured at 1280x800 from the\norigin while the card it was meant to cover was 1248x75.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          },
+          "zIndex": {
+            "name": "zIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "z-index of the overlay.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingOverlayProps",
+              "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/LoadingOverlay/LoadingOverlay.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Custom loading content, replacing the default indicator.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "visible": {
+          "name": "visible",
+          "description": "Whether the overlay is shown.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loaderType": {
+          "name": "loaderType",
+          "description": "Type of the loading indicator.",
+          "type": {
+            "required": false,
+            "raw": "\"spinner\" | \"bars\" | \"dots\" | \"pulse\"",
+            "name": "enum",
+            "value": [
+              "spinner",
+              "bars",
+              "dots",
+              "pulse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"spinner\" | \"bars\" | \"dots\" | \"pulse\""
+            },
+            "defaultValue": {
+              "summary": "\"spinner\""
+            }
+          }
+        },
+        "loaderSize": {
+          "name": "loaderSize",
+          "description": "Size of the loading indicator.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"lg\""
+            }
+          }
+        },
+        "loaderColor": {
+          "name": "loaderColor",
+          "description": "渡した値はそのまま `Spinner` / `Loader` の `color` へ流れる。\n以前はここだけが独自の閉じた集合を持っており、同じ値が 3 段で違う型を\n通っていた（T118）。委譲先と同じ型にそろえる。",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | \"currentColor\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | \"currentColor\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "backdropVariant": {
+          "name": "backdropVariant",
+          "description": "Background style of the overlay.",
+          "type": {
+            "required": false,
+            "raw": "\"light\" | \"dark\"",
+            "name": "enum",
+            "value": [
+              "light",
+              "dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"light\" | \"dark\""
+            },
+            "defaultValue": {
+              "summary": "\"dark\""
+            }
+          }
+        },
+        "blur": {
+          "name": "blur",
+          "description": "Strength of the backdrop blur effect.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "\"sm\""
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Loading message displayed below the indicator. Without a message (and without children),\na built-in \"Loading\" text is read to assistive technology in its place.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fixed": {
+          "name": "fixed",
+          "description": "Whether to use position: fixed (covers the whole screen).\n\nWhen `false` (the default) the overlay is `position: absolute`, so it covers\nthe nearest positioned ancestor — not necessarily the element you wrapped.\nGive that element a position explicitly, e.g. `<Box position=\"relative\">`.\n\n`Card` sets `position: relative` for this reason (T88), so\n`<Card><LoadingOverlay /></Card>` covers the card. A plain `<div>` does not,\nand the overlay will spread to the viewport — measured at 1280x800 from the\norigin while the card it was meant to cover was 1248x75.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "zIndex": {
+          "name": "zIndex",
+          "description": "z-index of the overlay.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

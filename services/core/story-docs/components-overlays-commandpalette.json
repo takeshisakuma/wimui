@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-overlays-commandpalette": {
+      "id": "components-overlays-commandpalette",
+      "name": "CommandPalette",
+      "path": "./stories/navigation/CommandPalette/CommandPalette.stories.tsx",
+      "import": "import {\n  CommandPalette,\n  CommandPaletteContent,\n  CommandPaletteEmpty,\n  CommandPaletteFooter,\n  CommandPaletteGroup,\n  CommandPaletteInput,\n  CommandPaletteItem,\n  CommandPaletteList,\n  CommandPaletteTrigger,\n  Icon,\n  Kbd,\n} from 'wimui';",
+      "stories": {
+        "components-overlays-commandpalette--default": {
+          "id": "components-overlays-commandpalette--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DefaultTemplate />;",
+          "template": [
+            "const Default = () => <DefaultTemplate />;"
+          ]
+        },
+        "components-overlays-commandpalette--controlled": {
+          "id": "components-overlays-commandpalette--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledTemplate />;",
+          "template": [
+            "const Controlled = () => <ControlledTemplate />;"
+          ]
+        },
+        "components-overlays-commandpalette--open": {
+          "id": "components-overlays-commandpalette--open",
+          "name": "Open",
+          "snippet": "const Open = () => <ControlledTemplate />;",
+          "template": [
+            "const Open = () => <ControlledTemplate />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

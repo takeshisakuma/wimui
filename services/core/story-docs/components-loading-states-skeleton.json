@@ -1,0 +1,294 @@
+{
+  "components": {
+    "components-loading-states-skeleton": {
+      "id": "components-loading-states-skeleton",
+      "name": "Skeleton",
+      "path": "./stories/feedback/Skeleton/Skeleton.stories.tsx",
+      "import": "import { Skeleton } from 'wimui';",
+      "stories": {
+        "components-loading-states-skeleton--default": {
+          "id": "components-loading-states-skeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Skeleton width=\"100%\" />;",
+          "template": [
+            "const Default = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"100%\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading-states-skeleton--text": {
+          "id": "components-loading-states-skeleton--text",
+          "name": "Text",
+          "snippet": "const Text = () => <div style={{ maxWidth: \"300px\", width: \"100%\" }}>\n  <Skeleton variant=\"text\" width=\"100%\" />\n  <Skeleton variant=\"text\" width=\"80%\" />\n  <Skeleton variant=\"text\" width=\"60%\" />\n</div>;",
+          "template": [
+            "const Text = () => <div style={{ maxWidth: \"300px\", width: \"100%\" }}>\n  <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"100%\" />\n  <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"80%\" />\n  <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"60%\" />\n</div>;"
+          ]
+        },
+        "components-loading-states-skeleton--circle": {
+          "id": "components-loading-states-skeleton--circle",
+          "name": "Circle",
+          "snippet": "const Circle = () => <Skeleton variant=\"circle\" width={40} height={40} />;",
+          "template": [
+            "const Circle = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"circle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={40}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={40}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading-states-skeleton--rect": {
+          "id": "components-loading-states-skeleton--rect",
+          "name": "Rect",
+          "snippet": "const Rect = () => <Skeleton variant=\"rect\" width={200} height={100} />;",
+          "template": [
+            "const Rect = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"rect\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={100}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading-states-skeleton--wave-animation": {
+          "id": "components-loading-states-skeleton--wave-animation",
+          "name": "Wave Animation",
+          "snippet": "const WaveAnimation = () => <Skeleton animation=\"wave\" width=\"100%\" />;",
+          "template": [
+            "const WaveAnimation = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": " animation=\"wave\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"100%\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-loading-states-skeleton--card-example": {
+          "id": "components-loading-states-skeleton--card-example",
+          "name": "Card Example",
+          "snippet": "const CardExample = () => <div\n  style={{\n    display: \"flex\",\n    flexDirection: \"column\",\n    gap: \"16px\",\n    maxWidth: \"300px\",\n    width: \"100%\",\n    padding: \"16px\",\n    border: \"1px solid var(--wim-color-border)\",\n    borderRadius: \"8px\",\n  }}\n>\n  <div style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}>\n    <Skeleton variant=\"circle\" width={40} height={40} />\n    <div style={{ flex: 1 }}>\n      <Skeleton variant=\"text\" width=\"60%\" />\n      <Skeleton variant=\"text\" width=\"40%\" />\n    </div>\n  </div>\n  <Skeleton variant=\"rect\" width=\"100%\" height={150} />\n  <div>\n    <Skeleton variant=\"text\" width=\"100%\" />\n    <Skeleton variant=\"text\" width=\"90%\" />\n    <Skeleton variant=\"text\" width=\"70%\" />\n  </div>\n</div>;",
+          "template": [
+            "const CardExample = () => <div\n  style={{\n    display: \"flex\",\n    flexDirection: \"column\",\n    gap: \"16px\",\n    maxWidth: \"300px\",\n    width: \"100%\",\n    padding: \"16px\",\n    border: \"1px solid var(--wim-color-border)\",\n    borderRadius: \"8px\",\n  }}\n>\n  <div style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}>\n    <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"circle\" width={40} height={40} />\n    <div style={{ flex: 1 }}>\n      <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"60%\" />\n      <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"40%\" />\n    </div>\n  </div>\n  <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"rect\" width=\"100%\" height={150} />\n  <div>\n    <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"100%\" />\n    <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"90%\" />\n    <Skeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"text\" width=\"70%\" />\n  </div>\n</div>;"
+          ]
+        },
+        "components-loading-states-skeleton--loading-toggle": {
+          "id": "components-loading-states-skeleton--loading-toggle",
+          "name": "Loading Toggle",
+          "snippet": "const LoadingToggle = function Render(args) {\n  const [loading, setLoading] = React.useState(true);\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <button\n        onClick={() => setLoading(!loading)}\n        style={{\n          padding: \"8px 16px\",\n          borderRadius: \"4px\",\n          border: \"1px solid var(--wim-color-border)\",\n          cursor: \"pointer\",\n          width: \"fit-content\",\n          color: \"var(--wim-color-text-primary)\",\n          background: \"var(--wim-color-surface)\",\n        }}\n      >\n        {loading ? t(\"story.skeleton_show_content\") : t(\"story.skeleton_show_skeleton\")}\n      </button>\n\n      <div\n        style={{\n          padding: \"20px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"12px\",\n          maxWidth: \"350px\",\n          width: \"100%\",\n          boxSizing: \"border-box\",\n        }}\n      >\n        {loading ? (\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}\n          >\n            <div\n              style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}\n            >\n              <Skeleton {...args} variant=\"circle\" width={48} height={48} />\n              <div style={{ flex: 1 }}>\n                <Skeleton {...args} variant=\"text\" width=\"50%\" />\n                <Skeleton {...args} variant=\"text\" width=\"30%\" />\n              </div>\n            </div>\n            <Skeleton {...args} variant=\"rect\" width=\"100%\" height={120} />\n            <div\n              style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}\n            >\n              <Skeleton {...args} variant=\"text\" />\n              <Skeleton {...args} variant=\"text\" />\n              <Skeleton {...args} variant=\"text\" width=\"60%\" />\n            </div>\n          </div>\n        ) : (\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}\n          >\n            <div\n              style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}\n            >\n              <div\n                style={{\n                  width: 48,\n                  height: 48,\n                  borderRadius: \"50%\",\n                  backgroundColor: \"var(--wim-color-primary)\",\n                  display: \"flex\",\n                  alignItems: \"center\",\n                  justifyContent: \"center\",\n                  color: \"var(--wim-color-text-on-primary)\",\n                  fontWeight: \"bold\",\n                }}\n              >\n                MS\n              </div>\n              <div style={{ flex: 1 }}>\n                <div style={{ fontWeight: \"bold\", fontSize: \"1.1rem\" }}>\n                  {t(\"story.skeleton_sample_name\")}\n                </div>\n                <div style={{ color: \"var(--wim-color-text-secondary)\", fontSize: \"0.9rem\" }}>\n                  {t(\"story.skeleton_sample_role\")}\n                </div>\n              </div>\n            </div>\n            <img\n              src={sceneLandscape}\n              alt={t(\"common.content\")}\n              style={{\n                width: \"100%\",\n                height: \"120px\",\n                objectFit: \"cover\",\n                borderRadius: \"4px\",\n              }}\n            />\n            <div style={{ lineHeight: \"1.6\", color: \"var(--wim-color-text-secondary)\" }}>\n              {t(\"story.skeleton_demo_desc\")}\n            </div>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const LoadingToggle = function Render(args) {\n  const [loading, setLoading] = React.useState(true);\n  const { t } = useTranslation(ALL_NAMESPACES);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <button\n        onClick={() => setLoading(!loading)}\n        style={{\n          padding: \"8px 16px\",\n          borderRadius: \"4px\",\n          border: \"1px solid var(--wim-color-border)\",\n          cursor: \"pointer\",\n          width: \"fit-content\",\n          color: \"var(--wim-color-text-primary)\",\n          background: \"var(--wim-color-surface)\",\n        }}\n      >\n        {loading ? t(\"story.skeleton_show_content\") : t(\"story.skeleton_show_skeleton\")}\n      </button>\n\n      <div\n        style={{\n          padding: \"20px\",\n          border: \"1px solid var(--wim-color-border)\",\n          borderRadius: \"12px\",\n          maxWidth: \"350px\",\n          width: \"100%\",\n          boxSizing: \"border-box\",\n        }}\n      >\n        {loading ? (\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}\n          >\n            <div\n              style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}\n            >\n              <Skeleton {...args} variant=\"circle\" width={48} height={48} />\n              <div style={{ flex: 1 }}>\n                <Skeleton {...args} variant=\"text\" width=\"50%\" />\n                <Skeleton {...args} variant=\"text\" width=\"30%\" />\n              </div>\n            </div>\n            <Skeleton {...args} variant=\"rect\" width=\"100%\" height={120} />\n            <div\n              style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}\n            >\n              <Skeleton {...args} variant=\"text\" />\n              <Skeleton {...args} variant=\"text\" />\n              <Skeleton {...args} variant=\"text\" width=\"60%\" />\n            </div>\n          </div>\n        ) : (\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\" }}\n          >\n            <div\n              style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}\n            >\n              <div\n                style={{\n                  width: 48,\n                  height: 48,\n                  borderRadius: \"50%\",\n                  backgroundColor: \"var(--wim-color-primary)\",\n                  display: \"flex\",\n                  alignItems: \"center\",\n                  justifyContent: \"center\",\n                  color: \"var(--wim-color-text-on-primary)\",\n                  fontWeight: \"bold\",\n                }}\n              >\n                MS\n              </div>\n              <div style={{ flex: 1 }}>\n                <div style={{ fontWeight: \"bold\", fontSize: \"1.1rem\" }}>\n                  {t(\"story.skeleton_sample_name\")}\n                </div>\n                <div style={{ color: \"var(--wim-color-text-secondary)\", fontSize: \"0.9rem\" }}>\n                  {t(\"story.skeleton_sample_role\")}\n                </div>\n              </div>\n            </div>\n            <img\n              src={sceneLandscape}\n              alt={t(\"common.content\")}\n              style={{\n                width: \"100%\",\n                height: \"120px\",\n                objectFit: \"cover\",\n                borderRadius: \"4px\",\n              }}\n            />\n            <div style={{ lineHeight: \"1.6\", color: \"var(--wim-color-text-secondary)\" }}>\n              {t(\"story.skeleton_demo_desc\")}\n            </div>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

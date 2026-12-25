@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-navigation-elements-tabnavigation": {
+      "id": "components-navigation-elements-tabnavigation",
+      "name": "TabNavigation",
+      "path": "./stories/navigation/TabNavigation/TabNavigation.stories.tsx",
+      "import": "import { Icon, TabNavigation } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-tabnavigation--default": {
+          "id": "components-navigation-elements-tabnavigation--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"overview\");\n  return (\n    <TabNavigation>\n      <TabNavigation.Item\n        active={active === \"overview\"}\n        onClick={() => setActive(\"overview\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_overview\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"integrations\"}\n        onClick={() => setActive(\"integrations\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_integrations\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"activity\"}\n        onClick={() => setActive(\"activity\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_activity\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"settings\"}\n        onClick={() => setActive(\"settings\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_settings\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"overview\");\n  return (\n    <TabNavigation",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TabNavigation.Item\n        active={active === \"overview\"}\n        onClick={() => setActive(\"overview\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_overview\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"integrations\"}\n        onClick={() => setActive(\"integrations\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_integrations\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"activity\"}\n        onClick={() => setActive(\"activity\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_activity\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"settings\"}\n        onClick={() => setActive(\"settings\")}\n        href=\"#\"\n      >\n        {t(\"story.tabnav_settings\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabnavigation--sizes": {
+          "id": "components-navigation-elements-tabnavigation--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xl)\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <TabNavigation key={size} {...args} size={size} aria-label={t(\"story.tabnav_size_label\", { size })}>\n          <TabNavigation.Item active href=\"#\">{t(\"story.tabnav_overview\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_integrations\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_activity\")}</TabNavigation.Item>\n        </TabNavigation>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xl)\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <TabNavigation key={size} {...args} size={size} aria-label={t(\"story.tabnav_size_label\", { size })}>\n          <TabNavigation.Item active href=\"#\">{t(\"story.tabnav_overview\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_integrations\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_activity\")}</TabNavigation.Item>\n        </TabNavigation>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabnavigation--pills": {
+          "id": "components-navigation-elements-tabnavigation--pills",
+          "name": "Pills",
+          "snippet": "const Pills = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"all\");\n  return (\n    <TabNavigation variant=\"pill\">\n      <TabNavigation.Item\n        active={active === \"all\"}\n        onClick={() => setActive(\"all\")}\n      >\n        {t(\"story.tabnav_all\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"unread\"}\n        onClick={() => setActive(\"unread\")}\n      >\n        {t(\"story.tabnav_unread\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"archived\"}\n        onClick={() => setActive(\"archived\")}\n      >\n        {t(\"story.tabnav_archived\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};",
+          "template": [
+            "const Pills = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"all\");\n  return (\n    <TabNavigation",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"pill\">\n      <TabNavigation.Item\n        active={active === \"all\"}\n        onClick={() => setActive(\"all\")}\n      >\n        {t(\"story.tabnav_all\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"unread\"}\n        onClick={() => setActive(\"unread\")}\n      >\n        {t(\"story.tabnav_unread\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"archived\"}\n        onClick={() => setActive(\"archived\")}\n      >\n        {t(\"story.tabnav_archived\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabnavigation--contained": {
+          "id": "components-navigation-elements-tabnavigation--contained",
+          "name": "Contained",
+          "snippet": "const Contained = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"daily\");\n  return (\n    <TabNavigation variant=\"contained\">\n      <TabNavigation.Item\n        active={active === \"daily\"}\n        onClick={() => setActive(\"daily\")}\n      >\n        {t(\"story.tabnav_daily\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"weekly\"}\n        onClick={() => setActive(\"weekly\")}\n      >\n        {t(\"story.tabnav_weekly\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"monthly\"}\n        onClick={() => setActive(\"monthly\")}\n      >\n        {t(\"story.tabnav_monthly\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};",
+          "template": [
+            "const Contained = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"daily\");\n  return (\n    <TabNavigation",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"contained\">\n      <TabNavigation.Item\n        active={active === \"daily\"}\n        onClick={() => setActive(\"daily\")}\n      >\n        {t(\"story.tabnav_daily\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"weekly\"}\n        onClick={() => setActive(\"weekly\")}\n      >\n        {t(\"story.tabnav_weekly\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"monthly\"}\n        onClick={() => setActive(\"monthly\")}\n      >\n        {t(\"story.tabnav_monthly\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabnavigation--with-icons": {
+          "id": "components-navigation-elements-tabnavigation--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"code\");\n  return (\n    <TabNavigation>\n      <TabNavigation.Item\n        active={active === \"code\"}\n        onClick={() => setActive(\"code\")}\n        icon={<Icon name=\"ChevronRightIcon\" />}\n      >\n        {t(\"story.tabnav_code\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"issues\"}\n        onClick={() => setActive(\"issues\")}\n        icon={<Icon name=\"CircleIcon\" />}\n      >\n        {t(\"story.tabnav_issues\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"pulls\"}\n        onClick={() => setActive(\"pulls\")}\n        icon={<Icon name=\"CopyIcon\" />}\n      >\n        {t(\"story.tabnav_pull_requests\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [active, setActive] = React.useState(\"code\");\n  return (\n    <TabNavigation",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TabNavigation.Item\n        active={active === \"code\"}\n        onClick={() => setActive(\"code\")}\n        icon={<Icon name=\"ChevronRightIcon\" />}\n      >\n        {t(\"story.tabnav_code\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"issues\"}\n        onClick={() => setActive(\"issues\")}\n        icon={<Icon name=\"CircleIcon\" />}\n      >\n        {t(\"story.tabnav_issues\")}\n      </TabNavigation.Item>\n      <TabNavigation.Item\n        active={active === \"pulls\"}\n        onClick={() => setActive(\"pulls\")}\n        icon={<Icon name=\"CopyIcon\" />}\n      >\n        {t(\"story.tabnav_pull_requests\")}\n      </TabNavigation.Item>\n    </TabNavigation>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-tabnavigation--alignments": {
+          "id": "components-navigation-elements-tabnavigation--alignments",
+          "name": "Alignments",
+          "snippet": "const Alignments = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xl)\" }}>\n      {([\"center\", \"end\", \"justify\"] as const).map((align) => (\n        <TabNavigation key={align} {...args} align={align} aria-label={t(\"story.tabnav_align_label\", { align })}>\n          <TabNavigation.Item active href=\"#\">{t(\"story.tabnav_overview\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_integrations\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_activity\")}</TabNavigation.Item>\n        </TabNavigation>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Alignments = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xl)\" }}>\n      {([\"center\", \"end\", \"justify\"] as const).map((align) => (\n        <TabNavigation key={align} {...args} align={align} aria-label={t(\"story.tabnav_align_label\", { align })}>\n          <TabNavigation.Item active href=\"#\">{t(\"story.tabnav_overview\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_integrations\")}</TabNavigation.Item>\n          <TabNavigation.Item href=\"#\">{t(\"story.tabnav_activity\")}</TabNavigation.Item>\n        </TabNavigation>\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

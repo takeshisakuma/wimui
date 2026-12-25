@@ -1,0 +1,163 @@
+{
+  "components": {
+    "components-navigation-elements-stepper": {
+      "id": "components-navigation-elements-stepper",
+      "name": "Stepper",
+      "path": "./stories/navigation/Stepper/Stepper.stories.tsx",
+      "import": "import { Icon, Stepper } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-stepper--default": {
+          "id": "components-navigation-elements-stepper--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const steps = useDefaultSteps();\n  return <Stepper steps={steps} current={1} />;\n};",
+          "template": [
+            "const Default = () => {\n  const steps = useDefaultSteps();\n  return <Stepper",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " steps={steps} current={1} />;\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--vertical": {
+          "id": "components-navigation-elements-stepper--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n  const steps = useDefaultSteps();\n  return <Stepper direction=\"vertical\" steps={steps} current={1} />;\n};",
+          "template": [
+            "const Vertical = () => {\n  const steps = useDefaultSteps();\n  return <Stepper",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current",
+                "direction"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " steps={steps} current={1} />;\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--label-vertical": {
+          "id": "components-navigation-elements-stepper--label-vertical",
+          "name": "Label Vertical",
+          "snippet": "const LabelVertical = () => {\n  const steps = useDefaultSteps();\n  return <Stepper labelPlacement=\"vertical\" steps={steps} current={1} />;\n};",
+          "template": [
+            "const LabelVertical = () => {\n  const steps = useDefaultSteps();\n  return <Stepper",
+            {
+              "kind": "attr",
+              "arg": "labelPlacement",
+              "text": " labelPlacement=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current",
+                "labelPlacement"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " steps={steps} current={1} />;\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--error-status": {
+          "id": "components-navigation-elements-stepper--error-status",
+          "name": "Error Status",
+          "snippet": "const ErrorStatus = () => {\n  const steps = useDefaultSteps();\n  return <Stepper intent=\"error\" steps={steps} current={1} />;\n};",
+          "template": [
+            "const ErrorStatus = () => {\n  const steps = useDefaultSteps();\n  return <Stepper",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": " intent=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " steps={steps} current={1} />;\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--intents": {
+          "id": "components-navigation-elements-stepper--intents",
+          "name": "Intents",
+          "snippet": "const Intents = function Render(args) {\n  const steps = useDefaultSteps();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n      {([\"wait\", \"process\", \"finish\", \"error\"] as const).map((intent) => (\n        <Stepper key={intent} {...args} steps={steps} current={1} intent={intent} />\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Intents = function Render(args) {\n  const steps = useDefaultSteps();\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-2xl)\" }}>\n      {([\"wait\", \"process\", \"finish\", \"error\"] as const).map((intent) => (\n        <Stepper key={intent} {...args} steps={steps} current={1} intent={intent} />\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--custom-icons": {
+          "id": "components-navigation-elements-stepper--custom-icons",
+          "name": "Custom Icons",
+          "snippet": "const CustomIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stepper\n      steps={[\n        {\n          title: t(\"story.stepper_login\"),\n          icon: <Icon name=\"EyeIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_verification\"),\n          icon: <Icon name=\"LoadingIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_pay\"),\n          icon: <Icon name=\"StarIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_done\"),\n          icon: <Icon name=\"CheckIcon\" size=\"sm\" />,\n        },\n      ]}\n      current={1}\n    />\n  );\n};",
+          "template": [
+            "const CustomIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stepper",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      steps={[\n        {\n          title: t(\"story.stepper_login\"),\n          icon: <Icon name=\"EyeIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_verification\"),\n          icon: <Icon name=\"LoadingIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_pay\"),\n          icon: <Icon name=\"StarIcon\" size=\"sm\" />,\n        },\n        {\n          title: t(\"story.stepper_done\"),\n          icon: <Icon name=\"CheckIcon\" size=\"sm\" />,\n        },\n      ]}\n      current={1}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-stepper--interactive": {
+          "id": "components-navigation-elements-stepper--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [current, setCurrent] = useState(0);\n  const steps = Array.from({ length: 4 }, (_, i) => ({\n    title: `${t(\"story.stepper_step\")} ${i + 1}`,\n    description: `${t(\"story.stepper_step_desc\")} ${i + 1}`,\n  }));\n  return (\n    <Stepper\n      steps={steps}\n      current={current}\n      onChange={(index) => setCurrent(index)}\n    />\n  );\n};",
+          "template": [
+            "const Interactive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [current, setCurrent] = useState(0);\n  const steps = Array.from({ length: 4 }, (_, i) => ({\n    title: `${t(\"story.stepper_step\")} ${i + 1}`,\n    description: `${t(\"story.stepper_step_desc\")} ${i + 1}`,\n  }));\n  return (\n    <Stepper",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      steps={steps}\n      current={current}\n      onChange={(index) => setCurrent(index)}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

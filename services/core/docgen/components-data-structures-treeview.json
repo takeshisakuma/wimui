@@ -1,0 +1,721 @@
+{
+  "components": {
+    "components-data-structures-treeview": {
+      "id": "components-data-structures-treeview",
+      "path": "./stories/data-display/TreeView/TreeView.stories.tsx",
+      "name": "TreeView",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TreeView",
+        "exportName": "TreeView",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "JSX-based items (children API). Use this when not using `nodes`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "nodes": {
+            "name": "nodes",
+            "required": false,
+            "type": {
+              "name": "TreeViewNode[]",
+              "element": {
+                "name": "TreeViewNode"
+              }
+            },
+            "description": "Node array for data-driven mode.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "multiSelect": {
+            "name": "multiSelect",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether multiple nodes can be selected",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "checkable": {
+            "name": "checkable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether nodes show checkboxes",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "checkStrategy": {
+            "name": "checkStrategy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"cascade\" | \"exclusive\"",
+              "value": [
+                {
+                  "value": "\"cascade\""
+                },
+                {
+                  "value": "\"exclusive\""
+                }
+              ]
+            },
+            "description": "Check selection behavior.\n- cascade: checking a parent selects all children; partially checked children make the parent indeterminate\n- exclusive: parent and children are mutually exclusive",
+            "defaultValue": {
+              "value": "\"cascade\""
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "searchable": {
+            "name": "searchable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a search input for filtering nodes",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "defaultExpandedValues": {
+            "name": "defaultExpandedValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Values of the nodes expanded initially",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "defaultSelectedValues": {
+            "name": "defaultSelectedValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Values of the nodes selected initially",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "defaultCheckedValues": {
+            "name": "defaultCheckedValues",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Values of the nodes checked initially",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "onCheckedChange": {
+            "name": "onCheckedChange",
+            "required": false,
+            "type": {
+              "name": "(checked: string[]) => void"
+            },
+            "description": "Callback when the checked values change",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "onSelectedChange": {
+            "name": "onSelectedChange",
+            "required": false,
+            "type": {
+              "name": "(selected: string[]) => void"
+            },
+            "description": "Callback when the selected values change",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the tree (CSS value or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "virtualThreshold": {
+            "name": "virtualThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Node count threshold at which virtualization kicks in.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "TreeViewLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "labelId": {
+            "name": "labelId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessibility label ID",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the tree. Takes precedence over `labels.treeAriaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the tree. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; item?: string | undefined; search?: string | undefined; searchInput?: string | undefined; labelContainer?: string | undefined; iconWrapper?: string | undefined; expandBtn?: string | undefined; checkbox?: string | undefined; icon?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "TreeViewProps",
+              "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/TreeView/TreeView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "JSX-based items (children API). Use this when not using `nodes`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "nodes": {
+          "name": "nodes",
+          "description": "Node array for data-driven mode.",
+          "type": {
+            "required": false,
+            "raw": "TreeViewNode[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TreeViewNode"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TreeViewNode[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiSelect": {
+          "name": "multiSelect",
+          "description": "Whether multiple nodes can be selected",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "checkable": {
+          "name": "checkable",
+          "description": "Whether nodes show checkboxes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "checkStrategy": {
+          "name": "checkStrategy",
+          "description": "Check selection behavior.\n- cascade: checking a parent selects all children; partially checked children make the parent indeterminate\n- exclusive: parent and children are mutually exclusive",
+          "type": {
+            "required": false,
+            "raw": "\"cascade\" | \"exclusive\"",
+            "name": "enum",
+            "value": [
+              "cascade",
+              "exclusive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cascade\" | \"exclusive\""
+            },
+            "defaultValue": {
+              "summary": "\"cascade\""
+            }
+          }
+        },
+        "searchable": {
+          "name": "searchable",
+          "description": "Whether to show a search input for filtering nodes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultExpandedValues": {
+          "name": "defaultExpandedValues",
+          "description": "Values of the nodes expanded initially",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "defaultSelectedValues": {
+          "name": "defaultSelectedValues",
+          "description": "Values of the nodes selected initially",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "defaultCheckedValues": {
+          "name": "defaultCheckedValues",
+          "description": "Values of the nodes checked initially",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onCheckedChange": {
+          "name": "onCheckedChange",
+          "description": "Callback when the checked values change",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: string[]) => void"
+            }
+          }
+        },
+        "onSelectedChange": {
+          "name": "onSelectedChange",
+          "description": "Callback when the selected values change",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(selected: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selected: string[]) => void"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the tree (CSS value or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "virtualThreshold": {
+          "name": "virtualThreshold",
+          "description": "Node count threshold at which virtualization kicks in.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TreeViewLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "TreeViewLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "labelId": {
+          "name": "labelId",
+          "description": "Accessibility label ID",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the tree. Takes precedence over `labels.treeAriaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the tree. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; item?: string | undefined; search?: string | undefined; searchInput?: string | undefined; labelContainer?: string | undefined; iconWrapper?: string | undefined; expandBtn?: string | undefined; checkbox?: string | undefined; icon?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; item?: string | undefined; search?: string | undefined; searchInput?: string | undefined; labelContainer?: string | undefined; iconWrapper?: string | undefined; expandBtn?: string | undefined; checkbox?: string | undefined; icon?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "components": {
+    "components-advanced-inputs-imagecropper": {
+      "id": "components-advanced-inputs-imagecropper",
+      "name": "ImageCropper",
+      "path": "./stories/form/ImageCropper/ImageCropper.stories.tsx",
+      "import": "import { ImageCropper, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-imagecropper--default": {
+          "id": "components-advanced-inputs-imagecropper--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ImageCropper\n    src=\"./images/sample-landscape.png\"\n    aspectRatio={1}\n    onCrop={(data) => console.log(\"Cropped data:\", data)}\n    onApply={(data) => console.log(\"Applied crop:\", data)}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ImageCropper",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"./images/sample-landscape.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspectRatio",
+              "text": "\n    aspectRatio={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCrop",
+              "text": "\n    onCrop={(data) => console.log(\"Cropped data:\", data)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={(data) => console.log(\"Applied crop:\", data)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "aspectRatio",
+                "onCrop",
+                "onApply"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-advanced-inputs-imagecropper--landscape": {
+          "id": "components-advanced-inputs-imagecropper--landscape",
+          "name": "Landscape",
+          "snippet": "const Landscape = () => (\n  <ImageCropper\n    src=\"./images/sample-landscape.png\"\n    aspectRatio={16 / 9}\n    onApply={(data) => console.log(\"Applied landscape crop:\", data)}\n  />\n);",
+          "template": [
+            "const Landscape = () => (\n  <ImageCropper",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"./images/sample-landscape.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspectRatio",
+              "text": "\n    aspectRatio={16 / 9}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={(data) => console.log(\"Applied landscape crop:\", data)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "aspectRatio",
+                "onApply"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-advanced-inputs-imagecropper--circular": {
+          "id": "components-advanced-inputs-imagecropper--circular",
+          "name": "Circular",
+          "snippet": "const Circular = () => (\n  <ImageCropper\n    src=\"./images/sample-landscape.png\"\n    aspectRatio={1}\n    circular\n    onApply={(data) => console.log(\"Applied circular crop:\", data)}\n  />\n);",
+          "template": [
+            "const Circular = () => (\n  <ImageCropper",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"./images/sample-landscape.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspectRatio",
+              "text": "\n    aspectRatio={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "circular",
+              "text": "\n    circular",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={(data) => console.log(\"Applied circular crop:\", data)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "aspectRatio",
+                "circular",
+                "onApply"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-advanced-inputs-imagecropper--crop-result": {
+          "id": "components-advanced-inputs-imagecropper--crop-result",
+          "name": "Crop Result",
+          "snippet": "const CropResult = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [result, setResult] = useState<{ dataUrl: string; detail: ImageCropDetail } | null>(null);\n  return (\n    <Stack gap=\"md\">\n      <ImageCropper\n        src=\"./images/sample-landscape.png\"\n        aspectRatio={1}\n        onApply={(dataUrl, detail) => setResult({ dataUrl, detail })}\n      />\n      {result && (\n        <Stack gap=\"sm\">\n          <img src={result.dataUrl} alt={t(\"story.imagecropper_result_alt\")} data-testid=\"crop-output\" />\n          <Text size=\"sm\" data-testid=\"crop-detail\" data-detail={JSON.stringify(result.detail)}>\n            {t(\"story.imagecropper_result_size\", { width: result.detail.width, height: result.detail.height })}\n          </Text>\n        </Stack>\n      )}\n    </Stack>\n  );\n};",
+          "template": [
+            "const CropResult = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [result, setResult] = useState<{ dataUrl: string; detail: ImageCropDetail } | null>(null);\n  return (\n    <Stack gap=\"md\">\n      <ImageCropper",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n        src=\"./images/sample-landscape.png\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "aspectRatio",
+              "text": "\n        aspectRatio={1}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onApply",
+                "src",
+                "aspectRatio"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        onApply={(dataUrl, detail) => setResult({ dataUrl, detail })}\n      />\n      {result && (\n        <Stack gap=\"sm\">\n          <img src={result.dataUrl} alt={t(\"story.imagecropper_result_alt\")} data-testid=\"crop-output\" />\n          <Text size=\"sm\" data-testid=\"crop-detail\" data-detail={JSON.stringify(result.detail)}>\n            {t(\"story.imagecropper_result_size\", { width: result.detail.width, height: result.detail.height })}\n          </Text>\n        </Stack>\n      )}\n    </Stack>\n  );\n};"
+          ],
+          "description": "切り抜いた結果を、その場に出す。`onApply` には、切り抜いた画像（data URL）と、切り抜きの数値が渡る。\n出力は元の画像の解像度で、`maxOutputSize` で長いほうの辺の上限を決められる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

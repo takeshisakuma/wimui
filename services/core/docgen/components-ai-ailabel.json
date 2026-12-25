@@ -1,0 +1,343 @@
+{
+  "components": {
+    "components-ai-ailabel": {
+      "id": "components-ai-ailabel",
+      "path": "./stories/ai/AILabel/AILabel.stories.tsx",
+      "name": "AILabel",
+      "description": "AILabel marks a value or a block as produced by AI. It is a small button\nthat reads \"AI\"; pressing it opens an explanation the app provides.\n\nComposition Contract:\n- Managed by: App consumption (the explanation is the app's content)\n- Portal: The explanation renders through Popover (FloatingPortal)\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AILabel",
+        "exportName": "AILabel",
+        "filePath": "src/components/ai/AILabel/AILabel.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "What the AI did, shown when the label is pressed — for example which model\nproduced the value, from what, and how to check or replace it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the explanation. Defaults to the localized \"AI-generated\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the mark. `sm` fits inside a field or a table cell; `md` sits next\nto a heading or in the corner of a card.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"bottom-end\""
+                },
+                {
+                  "value": "\"bottom-start\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"left-end\""
+                },
+                {
+                  "value": "\"left-start\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"right-end\""
+                },
+                {
+                  "value": "\"right-start\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"top-end\""
+                },
+                {
+                  "value": "\"top-start\""
+                }
+              ]
+            },
+            "description": "Preferred placement of the explanation.",
+            "defaultValue": {
+              "value": "\"bottom-start\""
+            },
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Opens the explanation on the first render (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls whether the explanation is open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the explanation opens or closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AILabelProps",
+              "fileName": "src/components/ai/AILabel/AILabel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ai/AILabel/AILabel.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 287
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "What the AI did, shown when the label is pressed — for example which model\nproduced the value, from what, and how to check or replace it.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Heading of the explanation. Defaults to the localized \"AI-generated\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the mark. `sm` fits inside a field or a table cell; `md` sits next\nto a heading or in the corner of a card.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Preferred placement of the explanation.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "bottom-end",
+              "bottom-start",
+              "left",
+              "left-end",
+              "left-start",
+              "right",
+              "right-end",
+              "right-start",
+              "top",
+              "top-end",
+              "top-start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-start\""
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Opens the explanation on the first render (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Controls whether the explanation is open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the explanation opens or closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

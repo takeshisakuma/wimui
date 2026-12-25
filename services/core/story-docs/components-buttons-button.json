@@ -1,0 +1,423 @@
+{
+  "components": {
+    "components-buttons-button": {
+      "id": "components-buttons-button",
+      "name": "Button",
+      "path": "./stories/form/Button/Button.stories.tsx",
+      "import": "import { Button } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-buttons-button--large-primary-button": {
+          "id": "components-buttons-button--large-primary-button",
+          "name": "Large Primary Button",
+          "snippet": "const LargePrimaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"lg\" variant=\"solid\">{t(\"button.label\")}</Button>;\n};",
+          "template": [
+            "const LargePrimaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"button.label\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--medium-secondary-button": {
+          "id": "components-buttons-button--medium-secondary-button",
+          "name": "Medium Secondary Button",
+          "snippet": "const MediumSecondaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"md\" variant=\"outline\">{t(\"button.label\")}</Button>;\n};",
+          "template": [
+            "const MediumSecondaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"button.label\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--small-tertiary-button": {
+          "id": "components-buttons-button--small-tertiary-button",
+          "name": "Small Tertiary Button",
+          "snippet": "const SmallTertiaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"sm\" variant=\"ghost\">{t(\"button.label\")}</Button>;\n};",
+          "template": [
+            "const SmallTertiaryButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"button.label\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--small-tertiary-destructive-with-circle-icon-button": {
+          "id": "components-buttons-button--small-tertiary-destructive-with-circle-icon-button",
+          "name": "Small Tertiary Destructive With Circle Icon Button",
+          "snippet": "const SmallTertiaryDestructiveWithCircleIconButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button\n    onClick={fn()}\n    size=\"sm\"\n    variant=\"ghost\"\n    intent=\"danger\"\n    icon=\"CircleIcon\"\n    iconPosition=\"left\"\n    disabled\n  >{t(\"button.label\")}</Button>;\n};",
+          "template": [
+            "const SmallTertiaryDestructiveWithCircleIconButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"ghost\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n    intent=\"danger\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": "\n    iconPosition=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "intent",
+                "icon",
+                "iconPosition",
+                "disabled",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >{t(\"button.label\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--disabled-button": {
+          "id": "components-buttons-button--disabled-button",
+          "name": "Disabled Button",
+          "snippet": "const DisabledButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"md\" variant=\"solid\" disabled>{t(\"button.label\")}</Button>;\n};",
+          "template": [
+            "const DisabledButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"button.label\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--medium-primary-loading-processing-button": {
+          "id": "components-buttons-button--medium-primary-loading-processing-button",
+          "name": "Medium Primary Loading Processing Button",
+          "snippet": "const MediumPrimaryLoadingProcessingButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"md\" variant=\"solid\" loading>{t(\"processing\")}</Button>;\n};",
+          "template": [
+            "const MediumPrimaryLoadingProcessingButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"processing\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--medium-secondary-loading-saving-button": {
+          "id": "components-buttons-button--medium-secondary-loading-saving-button",
+          "name": "Medium Secondary Loading Saving Button",
+          "snippet": "const MediumSecondaryLoadingSavingButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button onClick={fn()} size=\"md\" variant=\"outline\" loading>{t(\"saving\")}</Button>;\n};",
+          "template": [
+            "const MediumSecondaryLoadingSavingButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "variant",
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"saving\")}</Button>;\n};"
+          ]
+        },
+        "components-buttons-button--medium-primary-interactive-loading-button": {
+          "id": "components-buttons-button--medium-primary-interactive-loading-button",
+          "name": "Medium Primary Interactive Loading Button",
+          "snippet": "const MediumPrimaryInteractiveLoadingButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = useState(false);\n\n  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {\n    if (args.onClick) args.onClick(e);\n    setLoading(true);\n    setTimeout(() => {\n      setLoading(false);\n    }, 2000);\n  };\n\n  return (\n    <Button\n      size=\"md\" variant=\"solid\"\n      loading={loading}\n      onClick={handleClick}\n    >\n      {t(\"button.label\")}\n    </Button>\n  );\n};",
+          "template": [
+            "const MediumPrimaryInteractiveLoadingButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = useState(false);\n\n  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {\n    if (args.onClick) args.onClick(e);\n    setLoading(true);\n    setTimeout(() => {\n      setLoading(false);\n    }, 2000);\n  };\n\n  return (\n    <Button",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "onClick",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      loading={loading}\n      onClick={handleClick}\n    >\n      {t(\"button.label\")}\n    </Button>\n  );\n};"
+          ]
+        },
+        "components-buttons-button--medium-secondary-interactive-loading-with-icon-button": {
+          "id": "components-buttons-button--medium-secondary-interactive-loading-with-icon-button",
+          "name": "Medium Secondary Interactive Loading With Icon Button",
+          "snippet": "const MediumSecondaryInteractiveLoadingWithIconButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = useState(false);\n\n  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {\n    if (args.onClick) args.onClick(e);\n    setLoading(true);\n    setTimeout(() => {\n      setLoading(false);\n    }, 2000);\n  };\n\n  return (\n    <Button\n      size=\"md\" variant=\"outline\"\n      loading={loading}\n      onClick={handleClick}\n      icon=\"CircleIcon\"\n      iconPosition=\"left\"\n    >\n      {t(\"button.label\")}\n    </Button>\n  );\n};",
+          "template": [
+            "const MediumSecondaryInteractiveLoadingWithIconButton = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [loading, setLoading] = useState(false);\n\n  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {\n    if (args.onClick) args.onClick(e);\n    setLoading(true);\n    setTimeout(() => {\n      setLoading(false);\n    }, 2000);\n  };\n\n  return (\n    <Button",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "onClick",
+                "icon",
+                "iconPosition",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      loading={loading}\n      onClick={handleClick}\n      icon=\"CircleIcon\"\n      iconPosition=\"left\"\n    >\n      {t(\"button.label\")}\n    </Button>\n  );\n};"
+          ]
+        },
+        "components-buttons-button--with-children": {
+          "id": "components-buttons-button--with-children",
+          "name": "With Children",
+          "snippet": "const WithChildren = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Button variant=\"solid\" size=\"md\">\n      {t(\"story.button_click_me\")}\n    </Button>\n  );\n};",
+          "template": [
+            "const WithChildren = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Button variant=\"solid\" size=\"md\">\n      {t(\"story.button_click_me\")}\n    </Button>\n  );\n};"
+          ],
+          "description": "children を使ったボタン（label prop の代替）"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

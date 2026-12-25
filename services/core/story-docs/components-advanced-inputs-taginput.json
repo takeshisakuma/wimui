@@ -1,0 +1,121 @@
+{
+  "components": {
+    "components-advanced-inputs-taginput": {
+      "id": "components-advanced-inputs-taginput",
+      "name": "TagInput",
+      "path": "./stories/form/TagInput/TagInput.stories.tsx",
+      "import": "import { TagInput } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-taginput--default": {
+          "id": "components-advanced-inputs-taginput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Tag values are sample data / brand names, shared across locales.\n  return (\n    <TagInput\n      placeholder={t(\"story.taginput_placeholder_default\")}\n      defaultValue={[\"React\", \"TypeScript\", \"SCSS\"]}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Tag values are sample data / brand names, shared across locales.\n  return (\n    <TagInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      placeholder={t(\"story.taginput_placeholder_default\")}\n      defaultValue={[\"React\", \"TypeScript\", \"SCSS\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-taginput--controlled": {
+          "id": "components-advanced-inputs-taginput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [tags, setTags] = React.useState([\"WIM UI\", \"Premium\", \"Modern\"]);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      <p style={{ margin: 0, fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-secondary)\" }}>\n        {t(\"story.taginput_current_tags\")} {tags.join(\", \")}\n      </p>\n      {/* placeholder \"frontend\" is a generic example tag, kept verbatim. i18n-ignore-next-line */}\n      <TagInput value={tags} onChange={setTags} placeholder=\"frontend\" />\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [tags, setTags] = React.useState([\"WIM UI\", \"Premium\", \"Modern\"]);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\" }}>\n      <p style={{ margin: 0, fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-secondary)\" }}>\n        {t(\"story.taginput_current_tags\")} {tags.join(\", \")}\n      </p>\n      {/* placeholder \"frontend\" is a generic example tag, kept verbatim. i18n-ignore-next-line */}\n      <TagInput value={tags} onChange={setTags} placeholder=\"frontend\" />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-taginput--max-tags": {
+          "id": "components-advanced-inputs-taginput--max-tags",
+          "name": "Max Tags",
+          "snippet": "const MaxTags = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <TagInput\n      maxTags={5}\n      placeholder={t(\"story.taginput_placeholder_max\")}\n      defaultValue={[\"One\", \"Two\", \"Three\"]}\n    />\n  );\n};",
+          "template": [
+            "const MaxTags = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <TagInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxTags",
+                "placeholder",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      maxTags={5}\n      placeholder={t(\"story.taginput_placeholder_max\")}\n      defaultValue={[\"One\", \"Two\", \"Three\"]}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-taginput--disabled": {
+          "id": "components-advanced-inputs-taginput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <TagInput disabled defaultValue={[\"Locked\", \"Tags\"]} />;",
+          "template": [
+            "const Disabled = () => <TagInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[\"Locked\", \"Tags\"]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-advanced-inputs-taginput--ghost": {
+          "id": "components-advanced-inputs-taginput--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Tag values are sample data / brand names, shared across locales.\n  return (\n    <TagInput\n      variant=\"ghost\"\n      placeholder={t(\"story.taginput_placeholder_default\")}\n      defaultValue={[\"React\", \"TypeScript\", \"SCSS\"]}\n    />\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Tag values are sample data / brand names, shared across locales.\n  return (\n    <TagInput",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n      variant=\"ghost\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "defaultValue",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      placeholder={t(\"story.taginput_placeholder_default\")}\n      defaultValue={[\"React\", \"TypeScript\", \"SCSS\"]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

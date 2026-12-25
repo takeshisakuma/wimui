@@ -1,0 +1,18 @@
+{
+  "components": {
+    "token-theme--docs": {
+      "id": "token-theme--docs",
+      "name": "token-theme--docs",
+      "docs": {
+        "token-theme--docs": {
+          "id": "token-theme--docs",
+          "name": "Docs",
+          "path": "./docs/Theme.mdx",
+          "title": "Token/Theme",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\nimport { Command } from \"../stories/Command\";\n\n<Meta title=\"Token/Theme\" />\n\n<h1><T k=\"guide.theme_title\" /></h1>\n<p><T k=\"guide.theme_desc\" /></p>\n\n<hr />\n\n<h2><T k=\"guide.theme_attr_title\" /></h2>\n<p><T k=\"guide.theme_attr_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"guide.theme_value\" /></th>\n      <th><T k=\"guide.theme_effect\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>data-theme=\"dark\"</code></td>\n      <td><T k=\"guide.theme_dark_effect\" /></td>\n    </tr>\n    <tr>\n      <td><code>data-theme=\"light\"</code></td>\n      <td><T k=\"guide.theme_light_effect\" /></td>\n    </tr>\n    <tr>\n      <td><T k=\"guide.theme_omit\" /></td>\n      <td><T k=\"guide.theme_omit_effect\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Command>{`<html data-theme=\"dark\">\n<html data-theme=\"light\">\n<html> <!-- follow prefers-color-scheme -->`}</Command>\n\n<p><T k=\"guide.theme_nested_desc\" /></p>\n\n<hr />\n\n<h2><T k=\"guide.theme_toggle_title\" /></h2>\n<p><T k=\"guide.theme_toggle_desc\" /></p>\n\n<hr />\n\n<h2><T k=\"guide.theme_impl_title\" /></h2>\n<p><T k=\"guide.theme_impl_desc\" /></p>\n",
+          "summary": "data-theme=\"dark\" data-theme=\"light\""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "components": {
+    "components-form-layout-fieldtemplate": {
+      "id": "components-form-layout-fieldtemplate",
+      "name": "FieldTemplate",
+      "path": "./stories/form/FieldTemplate/FieldTemplate.stories.tsx",
+      "import": "import { FieldTemplate, Input } from 'wimui';",
+      "stories": {
+        "components-form-layout-fieldtemplate--default": {
+          "id": "components-form-layout-fieldtemplate--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  return (\n    // FieldTemplate は枠だけで、中の入力欄を知らない。ラベルは `htmlFor` と入力欄の `id` で結ぶ\n    // （結ばないと、入力欄の名前がプレースホルダだけになる）。\n    <FieldTemplate\n      required\n      label={args.label || t(\"doc.ft_email_label\")}\n      htmlFor={fieldId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth />\n    </FieldTemplate>\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  return (\n    // FieldTemplate は枠だけで、中の入力欄を知らない。ラベルは `htmlFor` と入力欄の `id` で結ぶ\n    // （結ばないと、入力欄の名前がプレースホルダだけになる）。\n    <FieldTemplate",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n      required",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "htmlFor",
+                "required",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      label={args.label || t(\"doc.ft_email_label\")}\n      htmlFor={fieldId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth />\n    </FieldTemplate>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldtemplate--horizontal": {
+          "id": "components-form-layout-fieldtemplate--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  return (\n    <FieldTemplate\n      required\n      label={t(\"doc.ft_email_label\")}\n      layout=\"horizontal\"\n      htmlFor={fieldId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth />\n    </FieldTemplate>\n  );\n};",
+          "template": [
+            "const Horizontal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  return (\n    <FieldTemplate",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n      required",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "layout",
+                "htmlFor",
+                "required",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      label={t(\"doc.ft_email_label\")}\n      layout=\"horizontal\"\n      htmlFor={fieldId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth />\n    </FieldTemplate>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldtemplate--with-error": {
+          "id": "components-form-layout-fieldtemplate--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  const errorId = useId();\n  return (\n    // FieldTemplate は枠だけなので、中の入力欄とラベル・エラー文は自分で結ぶ: `htmlFor` と `id`、`errorId` を渡し、\n    // 入力欄の `aria-describedby` に同じ id を、`intent=\"danger\"`（`aria-invalid`）と一緒に付ける（T316）。\n    <FieldTemplate\n      required\n      label={t(\"doc.ft_email_label\")}\n      error={t(\"doc.ft_email_error\")}\n      htmlFor={fieldId}\n      errorId={errorId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth intent=\"danger\" aria-describedby={errorId} />\n    </FieldTemplate>\n  );\n};",
+          "template": [
+            "const WithError = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const fieldId = useId();\n  const errorId = useId();\n  return (\n    // FieldTemplate は枠だけなので、中の入力欄とラベル・エラー文は自分で結ぶ: `htmlFor` と `id`、`errorId` を渡し、\n    // 入力欄の `aria-describedby` に同じ id を、`intent=\"danger\"`（`aria-invalid`）と一緒に付ける（T316）。\n    <FieldTemplate",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n      required",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "error",
+                "htmlFor",
+                "errorId",
+                "required",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      label={t(\"doc.ft_email_label\")}\n      error={t(\"doc.ft_email_error\")}\n      htmlFor={fieldId}\n      errorId={errorId}\n    >\n      <Input id={fieldId} placeholder=\"example@example.com\" fullWidth intent=\"danger\" aria-describedby={errorId} />\n    </FieldTemplate>\n  );\n};"
+          ]
+        },
+        "components-form-layout-fieldtemplate--no-label": {
+          "id": "components-form-layout-fieldtemplate--no-label",
+          "name": "No Label",
+          "snippet": "const NoLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FieldTemplate>\n      <Input placeholder={t(\"doc.ft_no_label\")} fullWidth />\n    </FieldTemplate>\n  );\n};",
+          "template": [
+            "const NoLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FieldTemplate",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Input placeholder={t(\"doc.ft_no_label\")} fullWidth />\n    </FieldTemplate>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

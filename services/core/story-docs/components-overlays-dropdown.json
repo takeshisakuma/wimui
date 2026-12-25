@@ -1,0 +1,71 @@
+{
+  "components": {
+    "components-overlays-dropdown": {
+      "id": "components-overlays-dropdown",
+      "name": "Dropdown",
+      "path": "./stories/overlay/Dropdown/Dropdown.stories.tsx",
+      "import": "import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Icon } from 'wimui';",
+      "stories": {
+        "components-overlays-dropdown--basic": {
+          "id": "components-overlays-dropdown--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropdown>\n      <DropdownTrigger asChild>\n        <Button >{t(\"story.dropdown_open\")}</Button>\n      </DropdownTrigger>\n      <DropdownMenu>\n        <DropdownItem onClick={() => console.log(\"Profile clicked\")}>\n          {t(\"story.dropdown_profile\")}\n        </DropdownItem>\n        <DropdownItem onClick={() => console.log(\"Settings clicked\")}>\n          {t(\"story.dropdown_settings\")}\n        </DropdownItem>\n        <DropdownItem onClick={() => console.log(\"Logout clicked\")}>\n          {t(\"story.dropdown_logout\")}\n        </DropdownItem>\n      </DropdownMenu>\n    </Dropdown>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropdown",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DropdownTrigger asChild>\n        <Button >{t(\"story.dropdown_open\")}</Button>\n      </DropdownTrigger>\n      <DropdownMenu>\n        <DropdownItem onClick={() => console.log(\"Profile clicked\")}>\n          {t(\"story.dropdown_profile\")}\n        </DropdownItem>\n        <DropdownItem onClick={() => console.log(\"Settings clicked\")}>\n          {t(\"story.dropdown_settings\")}\n        </DropdownItem>\n        <DropdownItem onClick={() => console.log(\"Logout clicked\")}>\n          {t(\"story.dropdown_logout\")}\n        </DropdownItem>\n      </DropdownMenu>\n    </Dropdown>\n  );\n};"
+          ]
+        },
+        "components-overlays-dropdown--with-icons": {
+          "id": "components-overlays-dropdown--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropdown>\n      <DropdownTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dropdown_options\")}</Button>\n      </DropdownTrigger>\n      <DropdownMenu>\n        <DropdownItem>\n          <Icon name=\"CheckIcon\" size=\"sm\" /> {t(\"story.dropdown_edit\")}\n        </DropdownItem>\n        <DropdownItem>\n          <Icon name=\"CopyIcon\" size=\"sm\" /> {t(\"story.dropdown_duplicate\")}\n        </DropdownItem>\n        <DropdownItem disabled>\n          <Icon name=\"CloseIcon\" size=\"sm\" /> {t(\"story.dropdown_delete\")}\n        </DropdownItem>\n      </DropdownMenu>\n    </Dropdown>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dropdown",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DropdownTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dropdown_options\")}</Button>\n      </DropdownTrigger>\n      <DropdownMenu>\n        <DropdownItem>\n          <Icon name=\"CheckIcon\" size=\"sm\" /> {t(\"story.dropdown_edit\")}\n        </DropdownItem>\n        <DropdownItem>\n          <Icon name=\"CopyIcon\" size=\"sm\" /> {t(\"story.dropdown_duplicate\")}\n        </DropdownItem>\n        <DropdownItem disabled>\n          <Icon name=\"CloseIcon\" size=\"sm\" /> {t(\"story.dropdown_delete\")}\n        </DropdownItem>\n      </DropdownMenu>\n    </Dropdown>\n  );\n};"
+          ]
+        },
+        "components-overlays-dropdown--alignment-right": {
+          "id": "components-overlays-dropdown--alignment-right",
+          "name": "Alignment Right",
+          "snippet": "const AlignmentRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 左の余白は、右端そろえの面が左へ伸びる場所。狭い画面では、引き金とページの余白の分（14rem）を残して縮める（T439）。\n    // 中央寄せの配置では入れ物の幅が中身で決まるので、% ではなく画面の幅で測る（% だと 1280px でも縮んだ）\n    <div style={{ paddingLeft: \"min(200px, max(0px, 100vw - 14rem))\" }}>\n      {/* 見せ場は右端そろえなので、開いた状態で置く。閉じたままだと VRT も\n          ドキュメントの読み手も、この配置を一度も見ないことになる（T264）。 */}\n      <Dropdown defaultOpen>\n        <DropdownTrigger asChild>\n          <Button >{t(\"story.dropdown_right_aligned\")}</Button>\n        </DropdownTrigger>\n        <DropdownMenu align=\"right\">\n          <DropdownItem>{t(\"story.dropdown_rename\")}</DropdownItem>\n          <DropdownItem>{t(\"story.dropdown_copy_link\")}</DropdownItem>\n          <DropdownItem>{t(\"story.dropdown_archive\")}</DropdownItem>\n        </DropdownMenu>\n      </Dropdown>\n    </div>\n  );\n};",
+          "template": [
+            "const AlignmentRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 左の余白は、右端そろえの面が左へ伸びる場所。狭い画面では、引き金とページの余白の分（14rem）を残して縮める（T439）。\n    // 中央寄せの配置では入れ物の幅が中身で決まるので、% ではなく画面の幅で測る（% だと 1280px でも縮んだ）\n    <div style={{ paddingLeft: \"min(200px, max(0px, 100vw - 14rem))\" }}>\n      {/* 見せ場は右端そろえなので、開いた状態で置く。閉じたままだと VRT も\n          ドキュメントの読み手も、この配置を一度も見ないことになる（T264）。 */}\n      <Dropdown",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultOpen>\n        <DropdownTrigger asChild>\n          <Button >{t(\"story.dropdown_right_aligned\")}</Button>\n        </DropdownTrigger>\n        <DropdownMenu align=\"right\">\n          <DropdownItem>{t(\"story.dropdown_rename\")}</DropdownItem>\n          <DropdownItem>{t(\"story.dropdown_copy_link\")}</DropdownItem>\n          <DropdownItem>{t(\"story.dropdown_archive\")}</DropdownItem>\n        </DropdownMenu>\n      </Dropdown>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

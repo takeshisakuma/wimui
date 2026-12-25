@@ -1,0 +1,24 @@
+"use client";
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{On as t}from"./iframe-CvmJBRe3.js";import{L as n,R as r,h as i,u as a}from"./blocks-DFWf2lBb.js";import{n as o,t as s}from"./T-C7G-Yh5N.js";function c(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,hr:`hr`,...r(),...e.components};return u.jsxs(u.Fragment,{children:[u.jsx(a,{title:`Foundation/Variants`}),`
+`,u.jsx(t.h1,{id:``,children:u.jsx(s,{k:`variants.title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.desc`})}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-1`,children:u.jsx(s,{k:`variants.vocab_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.vocab_desc`})}),`
+`,u.jsxs(`table`,{children:[u.jsx(`thead`,{children:u.jsxs(`tr`,{children:[u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_variant`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_look`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_use`})})]})}),u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`solid`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.solid_look`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.solid_use`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`outline`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.outline_look`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.outline_use`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`subtle`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.subtle_look`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.subtle_use`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(`code`,{children:`ghost`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.ghost_look`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.ghost_use`})})]})]})]}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-2`,children:u.jsx(s,{k:`variants.families_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.families_desc`})}),`
+`,u.jsxs(`table`,{children:[u.jsx(`thead`,{children:u.jsxs(`tr`,{children:[u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_family`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_type`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_values`})})]})}),u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_button`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`ButtonVariant`})}),u.jsxs(`td`,{children:[u.jsx(`code`,{children:`solid`}),` · `,u.jsx(`code`,{children:`outline`}),` · `,u.jsx(`code`,{children:`ghost`})]})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_field`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`FieldVariant`})}),u.jsxs(`td`,{children:[u.jsx(`code`,{children:`outline`}),` · `,u.jsx(`code`,{children:`ghost`})]})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_indicator`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`IndicatorVariant`})}),u.jsxs(`td`,{children:[u.jsx(`code`,{children:`solid`}),` · `,u.jsx(`code`,{children:`outline`}),` · `,u.jsx(`code`,{children:`subtle`})]})]})]})]}),`
+`,u.jsx(t.h3,{id:`-3`,children:u.jsx(s,{k:`variants.why_title`})}),`
+`,u.jsxs(`ul`,{children:[u.jsx(`li`,{children:u.jsx(s,{k:`variants.why_no_subtle`})}),u.jsx(`li`,{children:u.jsx(s,{k:`variants.why_no_ghost`})})]}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-4`,children:u.jsx(s,{k:`variants.outline_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.outline_desc`})}),`
+`,u.jsxs(`table`,{children:[u.jsx(`thead`,{children:u.jsxs(`tr`,{children:[u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_family`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_background`})}),u.jsx(`th`,{children:u.jsx(s,{k:`variants.col_reason`})})]})}),u.jsxs(`tbody`,{children:[u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_field`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`surface`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.outline_field`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_indicator`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`transparent`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.outline_indicator`})})]}),u.jsxs(`tr`,{children:[u.jsx(`td`,{children:u.jsx(s,{k:`variants.family_button`})}),u.jsx(`td`,{children:u.jsx(`code`,{children:`surface`})}),u.jsx(`td`,{children:u.jsx(s,{k:`variants.outline_button`})})]})]})]}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.outline_note`})}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsx(t.h2,{id:`-5`,children:u.jsx(s,{k:`variants.measured_title`})}),`
+`,u.jsx(`p`,{children:u.jsx(s,{k:`variants.measured_desc`})}),`
+`,u.jsx(t.hr,{}),`
+`,u.jsxs(`p`,{children:[u.jsx(s,{k:`variants.intents_link`}),` `,u.jsx(`a`,{href:`./?path=/docs/foundation-intents--docs`,target:`_top`,children:u.jsx(s,{k:`intents.title`})})]})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?u.jsx(t,{...e,children:u.jsx(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),i(),o()})))()}d();export{l as default};

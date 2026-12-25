@@ -1,0 +1,513 @@
+{
+  "components": {
+    "components-data-indicators-calendar": {
+      "id": "components-data-indicators-calendar",
+      "path": "./stories/data-display/Calendar/Calendar.stories.tsx",
+      "name": "Calendar",
+      "description": "Calendar component that lets users select a single date or a range.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Calendar",
+        "exportName": "Calendar",
+        "filePath": "src/index.ts",
+        "props": {
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Default selected date (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Selected date (controlled)\nSelected date (controlled, single mode)",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "minDate": {
+            "name": "minDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Earliest selectable date",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "maxDate": {
+            "name": "maxDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Latest selectable date",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "disabledDates": {
+            "name": "disabledDates",
+            "required": false,
+            "type": {
+              "name": "Date[]",
+              "element": {
+                "name": "Date"
+              }
+            },
+            "description": "Dates that cannot be selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "isDateDisabled": {
+            "name": "isDateDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: Date) => boolean"
+            },
+            "description": "Function returning whether a given date is disabled",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "First day of the week (0 = Sunday, 1 = Monday). In `Calendar`, it defaults\nto the locale's first day (`en-GB` and `de` start on Monday; a locale that\nstarts on Saturday, or a browser without `Intl.Locale` week info, falls back to Sunday).",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseCalendarProps",
+              "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+            },
+            "declarations": [
+              {
+                "name": "UseCalendarProps",
+                "fileName": "src/components/data-display/Calendar/useCalendar.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the calendar is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(date: Date) => void"
+            },
+            "description": "Callback when a date is selected (single mode)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "rangeMode": {
+            "name": "rangeMode",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to enable range selection mode",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "range": {
+            "name": "range",
+            "required": false,
+            "type": {
+              "name": "CalendarRange"
+            },
+            "description": "Selected range (controlled, range mode)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "defaultRange": {
+            "name": "defaultRange",
+            "required": false,
+            "type": {
+              "name": "CalendarRange"
+            },
+            "description": "Default selected range (uncontrolled, range mode)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          },
+          "onRangeChange": {
+            "name": "onRangeChange",
+            "required": false,
+            "type": {
+              "name": "(range: CalendarRange) => void"
+            },
+            "description": "Callback when the range changes (range mode)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/Calendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Default selected date (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected date (controlled)\nSelected date (controlled, single mode)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "minDate": {
+          "name": "minDate",
+          "description": "Earliest selectable date",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "maxDate": {
+          "name": "maxDate",
+          "description": "Latest selectable date",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "disabledDates": {
+          "name": "disabledDates",
+          "description": "Dates that cannot be selected",
+          "type": {
+            "required": false,
+            "raw": "Date[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Date"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Date[]"
+            }
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "Function returning whether a given date is disabled",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date) => boolean"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First day of the week (0 = Sunday, 1 = Monday). In `Calendar`, it defaults\nto the locale's first day (`en-GB` and `de` start on Monday; a locale that\nstarts on Saturday, or a browser without `Intl.Locale` week info, falls back to Sunday).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the calendar is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when a date is selected (single mode)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date) => void"
+            }
+          }
+        },
+        "rangeMode": {
+          "name": "rangeMode",
+          "description": "Whether to enable range selection mode",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "range": {
+          "name": "range",
+          "description": "Selected range (controlled, range mode)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CalendarRange"
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarRange"
+            }
+          }
+        },
+        "defaultRange": {
+          "name": "defaultRange",
+          "description": "Default selected range (uncontrolled, range mode)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CalendarRange"
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarRange"
+            }
+          }
+        },
+        "onRangeChange": {
+          "name": "onRangeChange",
+          "description": "Callback when the range changes (range mode)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(range: CalendarRange) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(range: CalendarRange) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

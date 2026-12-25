@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-visualization-calendarheatmap": {
+      "id": "components-visualization-calendarheatmap",
+      "name": "components-visualization-calendarheatmap",
+      "docs": {
+        "components-visualization-calendarheatmap--docs": {
+          "id": "components-visualization-calendarheatmap--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/CalendarHeatmap/CalendarHeatmap.mdx",
+          "title": "Components/Visualization/CalendarHeatmap",
+          "content": "import { Meta, Title, Primary, Stories, Canvas } from \"@storybook/blocks\";\nimport * as CalendarHeatmapStories from \"./CalendarHeatmap.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={CalendarHeatmapStories} />\n\n<Title />\n<p style={{ margin: \"0 0 16px 0\", fontSize: \"var(--wim-font-size-lg)\", lineHeight: \"var(--wim-line-height-loose)\", color: \"var(--wim-color-text-secondary)\" }}>\n  <T k=\"doc.calendarHeatmap_desc\" />\n</p>\n\n<p><T k=\"doc.calendarHeatmap_long_desc\" /></p>\n\n<Primary />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.calendarHeatmap_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>CalendarHeatmap</b></td>\n      <td><T k=\"doc.calendarHeatmap_desc\" /></td>\n    </tr>\n    <tr>\n      <td><b>BarChart</b></td>\n      <td><T k=\"doc.charts_barchart_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"CalendarHeatmap\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.calendarHeatmap_a11y_spec\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_profile_title\" /></strong></td>\n      <td><T k=\"doc.calendarHeatmap_scenario_github\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_stats_title\" /></strong></td>\n      <td><T k=\"doc.calendarHeatmap_scenario_density\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.calendarHeatmap_content_guidelines\" /></li>\n</ul>\n\n<Docgen componentName=\"CalendarHeatmap\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.calendarHeatmap_keyboard_desc\" /></p>\n\n<Docgen componentName=\"CalendarHeatmap\" section=\"test\" />\n\n<Docgen componentName=\"CalendarHeatmap\" section=\"i18n\" />\n\n<Docgen componentName=\"CalendarHeatmap\" section=\"props\" />\n",
+          "summary": "## ## CalendarHeatmap BarChart ## ## ## ##"
+        }
+      }
+    }
+  }
+}

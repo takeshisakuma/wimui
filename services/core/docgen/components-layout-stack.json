@@ -1,0 +1,1031 @@
+{
+  "components": {
+    "components-layout-stack": {
+      "id": "components-layout-stack",
+      "path": "./stories/layout/Stack/Stack.stories.tsx",
+      "name": "Stack",
+      "description": "Stack component is used to distribute space between elements in a vertical or horizontal layout.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stack",
+        "exportName": "Stack",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the box will be rendered as its child, merging its props onto that child.\nWhether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "p": {
+            "name": "p",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "pt": {
+            "name": "pt",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding top",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "pr": {
+            "name": "pr",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding right",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "pb": {
+            "name": "pb",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding bottom",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "pl": {
+            "name": "pl",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding left",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "px": {
+            "name": "px",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding horizontal",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "py": {
+            "name": "py",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Padding vertical",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "m": {
+            "name": "m",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "mt": {
+            "name": "mt",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin top",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "mr": {
+            "name": "mr",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin right",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "mb": {
+            "name": "mb",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin bottom",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "ml": {
+            "name": "ml",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin left",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "mx": {
+            "name": "mx",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin horizontal",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "my": {
+            "name": "my",
+            "required": false,
+            "type": {
+              "name": "number | WimSpacing | undefined"
+            },
+            "description": "Margin vertical",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "bg": {
+            "name": "bg",
+            "required": false,
+            "type": {
+              "name": "WimColor | undefined"
+            },
+            "description": "Background color",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text color",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              },
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "w": {
+            "name": "w",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Width",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "h": {
+            "name": "h",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Height",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "number | WimRadius | undefined"
+            },
+            "description": "Border radius",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "shadow": {
+            "name": "shadow",
+            "required": false,
+            "type": {
+              "name": "WimShadow | undefined"
+            },
+            "description": "Box shadow",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "display": {
+            "name": "display",
+            "required": false,
+            "type": {
+              "name": "Display | undefined"
+            },
+            "description": "Display",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"-moz-initial\" | \"-webkit-sticky\" | \"absolute\" | \"fixed\" | \"inherit\" | \"initial\" | \"relative\" | \"revert\" | \"revert-layer\" | \"static\" | \"sticky\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"-moz-initial\""
+                },
+                {
+                  "value": "\"-webkit-sticky\""
+                },
+                {
+                  "value": "\"absolute\""
+                },
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"relative\""
+                },
+                {
+                  "value": "\"revert\""
+                },
+                {
+                  "value": "\"revert-layer\""
+                },
+                {
+                  "value": "\"static\""
+                },
+                {
+                  "value": "\"sticky\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "Position",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/layout/Box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Box/Box.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Gap between children. Can be a number (px) or a spacing token (e.g., 'sm', 'md', 'lg').",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/layout/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<\"row\" | \"column\"> | undefined"
+            },
+            "description": "Stack direction",
+            "defaultValue": {
+              "value": "\"column\""
+            },
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/layout/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "AlignItems | undefined"
+            },
+            "description": "Align-items",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/layout/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "\"between\" | \"around\" | \"evenly\" | JustifyContent | undefined"
+            },
+            "description": "Justify-content",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/layout/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean | FlexWrap | undefined"
+            },
+            "description": "Whether children should wrap",
+            "defaultValue": null,
+            "parent": {
+              "name": "StackProps",
+              "fileName": "src/components/layout/Stack/Stack.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Stack/Stack.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the box will be rendered as its child, merging its props onto that child.\nWhether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "p": {
+          "name": "p",
+          "description": "Padding",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "pt": {
+          "name": "pt",
+          "description": "Padding top",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "pr": {
+          "name": "pr",
+          "description": "Padding right",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "pb": {
+          "name": "pb",
+          "description": "Padding bottom",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "pl": {
+          "name": "pl",
+          "description": "Padding left",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "px": {
+          "name": "px",
+          "description": "Padding horizontal",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "py": {
+          "name": "py",
+          "description": "Padding vertical",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "m": {
+          "name": "m",
+          "description": "Margin",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "mt": {
+          "name": "mt",
+          "description": "Margin top",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "mr": {
+          "name": "mr",
+          "description": "Margin right",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "mb": {
+          "name": "mb",
+          "description": "Margin bottom",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "ml": {
+          "name": "ml",
+          "description": "Margin left",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "mx": {
+          "name": "mx",
+          "description": "Margin horizontal",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "my": {
+          "name": "my",
+          "description": "Margin vertical",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimSpacing | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimSpacing | undefined"
+            }
+          }
+        },
+        "bg": {
+          "name": "bg",
+          "description": "Background color",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | undefined"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Text color",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "w": {
+          "name": "w",
+          "description": "Width",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "h": {
+          "name": "h",
+          "description": "Height",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Border radius",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | WimRadius | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | WimRadius | undefined"
+            }
+          }
+        },
+        "shadow": {
+          "name": "shadow",
+          "description": "Box shadow",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimShadow | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimShadow | undefined"
+            }
+          }
+        },
+        "display": {
+          "name": "display",
+          "description": "Display",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Display | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Display | undefined"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Position",
+          "type": {
+            "required": false,
+            "raw": "\"-moz-initial\" | \"-webkit-sticky\" | \"absolute\" | \"fixed\" | \"inherit\" | \"initial\" | \"relative\" | \"revert\" | \"revert-layer\" | \"static\" | \"sticky\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "-moz-initial",
+              "-webkit-sticky",
+              "absolute",
+              "fixed",
+              "inherit",
+              "initial",
+              "relative",
+              "revert",
+              "revert-layer",
+              "static",
+              "sticky",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"-moz-initial\" | \"-webkit-sticky\" | \"absolute\" | \"fixed\" | \"inherit\" | \"initial\" | \"relative\" | \"revert\" | \"revert-layer\" | \"static\" | \"sticky\" | \"unset\""
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between children. Can be a number (px) or a spacing token (e.g., 'sm', 'md', 'lg').",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Stack direction",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<\"row\" | \"column\"> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<\"row\" | \"column\"> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"column\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Align-items",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AlignItems | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AlignItems | undefined"
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Justify-content",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"between\" | \"around\" | \"evenly\" | JustifyContent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"between\" | \"around\" | \"evenly\" | JustifyContent | undefined"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Whether children should wrap",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | FlexWrap | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | FlexWrap | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

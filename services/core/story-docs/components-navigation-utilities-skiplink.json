@@ -1,0 +1,47 @@
+{
+  "components": {
+    "components-navigation-utilities-skiplink": {
+      "id": "components-navigation-utilities-skiplink",
+      "name": "SkipLink",
+      "path": "./stories/navigation/SkipLink/SkipLink.stories.tsx",
+      "import": "import { Group, Link, SkipLink, Text, Title } from 'wimui';",
+      "stories": {
+        "components-navigation-utilities-skiplink--default": {
+          "id": "components-navigation-utilities-skiplink--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Page />;",
+          "template": [
+            "const Default = () => <Page",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-navigation-utilities-skiplink--focused": {
+          "id": "components-navigation-utilities-skiplink--focused",
+          "name": "Focused",
+          "snippet": "const Focused = () => <Page />;",
+          "template": [
+            "const Focused = () => <Page",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
