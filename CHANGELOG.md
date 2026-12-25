@@ -1,5 +1,11 @@
 # wimui
 
+## 0.94.7
+
+### Patch Changes
+
+- 7384ea4: `ChatUI`・`PromptInput`・`SmartSearchInput` の入力欄と、公開している `useAutoResize` が、入れ物の幅だけが変わったとき（サイドバーの開閉など）と、Web フォントがあとから届いたときにも、高さを測り直すようにした。以前は値か窓の大きさが変わるまで古い高さのままで、折り返して増えた行が隠れ、スクロールでも読めなかった。
+
 ## 0.94.6
 
 ### Patch Changes
