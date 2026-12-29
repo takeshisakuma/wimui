@@ -11,6 +11,7 @@ import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import { VirtualList } from "../../data-display/VirtualList/VirtualList";
 import styles from "./transfer.module.scss";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 export type TransferLabels = {
   noData?: React.ReactNode;
@@ -295,6 +296,7 @@ export const Transfer = ({
   const id = `wim-transfer-${generatedId}`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const [requiredId, requiredHint] = useRequiredHint(required, id);
 
   // Controlled vs Uncontrolled targetKeys
   const isControlled = typeof targetKeys !== "undefined" && !!onChange;
@@ -447,6 +449,7 @@ export const Transfer = ({
       errorId={errorId}
       className={className}
     >
+      {requiredHint}
       <div className={classNames(styles.container, "wim-transfer")}>
         {statusRegion}
         <div
@@ -459,7 +462,7 @@ export const Transfer = ({
           role="group"
           aria-labelledby={label ? labelId : ariaLabelledBy}
           aria-label={label || ariaLabelledBy ? undefined : ariaLabel}
-          aria-describedby={[ariaDescribedBy, errorId].filter(Boolean).join(" ") || undefined}
+          aria-describedby={[ariaDescribedBy, errorId, requiredId].filter(Boolean).join(" ") || undefined}
         >
           <TransferList
             className="wim-transfer__list"

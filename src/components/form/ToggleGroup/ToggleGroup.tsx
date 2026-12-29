@@ -9,6 +9,7 @@ import { ComponentSizeBasic } from "../../../types/tokens";
 import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import styles from "./toggle-group.module.scss";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 export type Option = {
   label?: string;
@@ -94,6 +95,9 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(({
   const id = customId || `wim-toggle-group-${generatedId}`;
   const labelId = `${id}-label`;
   const errorId = `${id}-error`;
+  // 1 つだけ選ぶときは `radiogroup` で、属性で渡せる。複数選ぶときの `toolbar` は持てない
+  const isSingle = selectionMode === "single";
+  const [requiredId, requiredHint] = useRequiredHint(required && !isSingle, id);
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<string | string[]>(
     defaultValue ?? (selectionMode === "multiple" ? [] : ""),
@@ -182,7 +186,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(({
   };
 
   // single: radiogroup / multiple: toolbar
-  const containerRole = selectionMode === "single" ? "radiogroup" : "toolbar";
+  const containerRole = isSingle ? "radiogroup" : "toolbar";
   const firstItemId = `${id}-item-0`;
   const Component = asChild ? Slot : "div";
 
@@ -197,6 +201,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(({
       errorId={errorId}
       className={className}
     >
+      {requiredHint}
       <Component
         ref={useMergedRef(containerRef, ref)}
         id={id}
@@ -212,8 +217,9 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(({
         aria-label={ariaLabel}
         aria-labelledby={label ? labelId : ariaLabelledBy}
         aria-orientation="horizontal"
+        aria-required={(isSingle && required) || undefined}
         aria-invalid={error ? true : undefined}
-        aria-describedby={[ariaDescribedBy, error ? errorId : undefined].filter(Boolean).join(" ") || undefined}
+        aria-describedby={[ariaDescribedBy, error ? errorId : undefined, requiredId].filter(Boolean).join(" ") || undefined}
       >
       <div
         className={classNames(

@@ -170,6 +170,7 @@ export const SmartSearchInput = forwardRef<HTMLTextAreaElement, SmartSearchInput
               // label も placeholder も無い利用で名無しにならないよう内蔵ラベル（axe: label）
               aria-label={ariaLabel ?? (label ? undefined : t("smart_search.input_label"))}
               aria-invalid={currentIntent === "danger"}
+              aria-required={required}
               {...props}
               aria-describedby={joinIds(props["aria-describedby"], errorId)}
               onKeyDown={composeEventHandlers(props.onKeyDown, handleKeyDown)}
