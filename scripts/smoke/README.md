@@ -15,6 +15,7 @@ npm run smoke            # build → bare プロファイル（react/react-dom �
 npm run smoke:full       # build → full プロファイル（全 optional peer 導入）
 npm run smoke:pnpm       # build → bare を pnpm(strict) で install（peer 宣言漏れを露呈）
 npm run smoke:treeshake  # build → bare + tree-shaking 検証（下記）
+npm run smoke:css        # build → bare + CSS の読み込み順の検証（下記）
 npm run smoke:nobuild    # 既存 dist で bare（ローカル反復用）
 SMOKE_KEEP=1 npm run smoke:nobuild   # 失敗調査用に一時ディレクトリを残す
 
@@ -30,6 +31,13 @@ node scripts/smoke/run.mjs --treeshake        # tree-shaking 検証を追加
 tree-shaking が効いていれば未 install の optional peer を解決しにいかないので bundle が成功し、
 出力に optional-peer マーカー（`recharts` / `AreaChart` / `MarkdownRenderer` 等）が含まれない。
 効いていなければ未解決 import で bundle が失敗する＝「Button だけ欲しいのに recharts が入る」事故を検出。
+
+## CSS の読み込み順（`--css`）
+
+公開する CSS を、`styles.css` だけ・`styles.css` → `reset.css`（README の順）・その逆、の 3 通りで
+実際のブラウザに読ませ、部品のクラスを付けた要素の computed style がどれでも同じかを見る。
+0.94.11 までは README の順で部品の余白が消えた。Storybook と VRT は `src` の CSS を決まった順で読むので、
+どちらにも映らない。公開済みの版など、手元の `dist` を直接見るとき: `node scripts/smoke/css-order.mjs <dist>`。
 
 ## パッケージマネージャ（`--pm npm|pnpm|yarn`）
 
