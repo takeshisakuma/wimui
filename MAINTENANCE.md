@@ -436,7 +436,6 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 **2026-10-11 の回で測り残した 5 つの候補**（省略記号の残り・開いた面の 5 部品・フォーカスの行き先の 3 部品・選択中の要素のホバー・ScrollProgress）は、2026-10-12 に測り終えた（下の表）。欠陥は ScrollProgress の 1 件。 残っていた候補 5 行も、同じ日に測った（表の下の 4 行。欠陥は Gallery の 1 件と、Affix / Tour の 2 件）。
 
 - 実機のスクリーンリーダーで、まだ聞いていない部品（**人の手が要る**）。**聞いた記録の正本は `src/data/a11y-screen-reader.json`**（T400。ここには列挙を持たない ── 写しは片方だけ直して食い違う）。記録の無い部品が「まだ聞いていない部品」。聞いたら 1 件ずつ足す（部品・日付・読み上げソフト・ブラウザ・結果 `ok` / `fixed` / `fixed-unheard`・出典 `T123` か `MAINTENANCE 7-4 YYYY-MM-DD` か `#123`）。`check:a11y-screen-reader`（audit:docs）が、部品名の実在と出典をたどれることを見る。次に聞く部品は、記録の無い部品のうち、開く・選ぶで中身が変わるものから選ぶ。聞けるストーリーが無いもの: Alert が「あとから現れる」とき・Autosave が切り替わるとき（切り替わるストーリーを足せば聞ける）。**外れが出やすいのは、押してもフォーカスが動かず、中身だけが変わる操作**（2026-10-12 の 28 部品中の外れ 11 のうち 8）
-- 利用者の `aria-describedby` と `error` を両方渡したとき、片方が捨てられないか（変更のときに気づいた・2026-12-29 の `CounterTextarea` の修正）。`FieldTemplate` を使う部品などに両方渡して、参照先の文が両方読めるかを数える。下測りでは、エラー文が落ちる部品（`Input`・`Textarea`・`Combobox`・`DatePicker` など 10）と、利用者の説明が落ちる部品（`Select`・`MultiSelect`・`TreeSelect`・`RichTextEditor`）があった。あわせて、`error` を渡しても `aria-invalid` が真にならない入力欄（下測りでは `SmartSearchInput`）も数える
 
 
 **測り終えた観点の分け先**（2026-10-10・ユーザーとの相談で決めた）。観点は、基本的に 1 回きりの掃除である。直したあとに同じ手順を隔週で流し直しても、ほぼ毎回 0 件になる。**毎回流す価値があるものは、人ではなく CI に流させる。** 測り終えたら、次の 3 つのどれかに分ける。
@@ -524,6 +523,7 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 | 2026-12-20 | 渡した `className` を捨てる | 230 部品に `className` を渡した（届いた 190）。届かない 40 は、ストーリーが args を部品へ渡していないので、型とソースで見た（`className` を受ける 365 関数） | 1（`Dialog`。根は要素を描かないのに、型は `className` を受ける。型だけの食い違い） | T462 |
 | 2026-12-25 | 型と props 表に在るのに、実装が使わず DOM へ広がる prop（変更のときに気づいた・T463） | props を 1 つずつ渡して描き、prop 名がそのまま属性に出るものを数えた（描けた 302 部品・1,715 props。`className`・`on*`・`aria-*` などは除く）。描けない部品は、型の外で名前が使われているかをソースで見た。対照は、直す前の `Label` と同じ形の部品（鳴った） | **0 件**。属性に出たのは `disabled`・`src`・`placeholder` など、その要素の本物の属性だけ | なし |
 | 2026-12-25 | 書体があとから届いたときの測り直し（変更のときに気づいた・T461） | 文字の寸法を測る部品の 146 ストーリー × 390 / 1280px（292 通り）。幅の広い woff2 を止めたまま開き、入力欄に文字を入れてから届けて、届いたあとの姿と、窓の幅を動かして測り直させた姿を比べた。書体が使われたのは 286 通り、割り付けが変わったのは 253 通り。対照: `loadingdone` を聞けなくすると CodeDiffViewer・Terminal が鳴る。浮く面（Select など）は測っていない | **3 部品・31 通り**（ChatUI・PromptInput・SmartSearchInput。原因は共通の `useAutoResize` で、値と窓の大きさが変わったときしか測らない）。**書体より起きやすい形も同じ原因**: 窓はそのままで入れ物だけを 330px に狭めると、ChatUI の入力欄は高さ 54px のまま 88px 分の文字が隠れ、スクロールもできない | T466 |
+| 2026-12-29 | 利用者の `aria-describedby` と `error` を両方渡したとき、片方が捨てられないか。あわせて、`error` を渡しても `aria-invalid` が真にならない入力欄（変更のときに気づいた・`CounterTextarea` の修正） | `FieldTemplate` を使う部品と、`Input` / `Textarea` を土台にする部品の 32（エラーを持たない `InlineEdit` を除く） | **15 部品**。エラー文が落ちる 10（`Input`・`Textarea`・`NumberInput`・`Combobox`・`DatePicker`・`TimePicker`・`ColorPicker`・`Mentions`・`Rating`・`SmartSearchInput`）、説明が落ちる 5（`Select`・`MultiSelect`・`TreeSelect`・`RichTextEditor`・`SignaturePad`）。`aria-invalid` は `SmartSearchInput`（`SignaturePad` と `Transfer` は、ロールが持てない）。CI の検査に昇格した（`field.consumers.test.tsx`。一覧に無い部品が増えると落ちる） | なし（その場で直した） |
 
 ---
 

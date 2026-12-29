@@ -9,6 +9,7 @@ import { ComponentSizeBasic } from "../../../types/tokens";
 import styles from "./rating.module.scss";
 import { StarIcon } from "@/icon";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { joinIds } from "../../_internal/joinIds";
 
 export type RatingLabels = {
   star?: (count: number) => string;
@@ -248,9 +249,9 @@ export const Rating = ({
         aria-labelledby={readOnly ? undefined : label ? labelId : wrappingLabelId}
         aria-disabled={!readOnly && disabled ? true : undefined}
         aria-required={!readOnly ? required : undefined}
-        aria-describedby={!readOnly && error ? errorId : undefined}
         aria-invalid={!readOnly && error ? true : undefined}
         {...props}
+        aria-describedby={joinIds(props["aria-describedby"], !readOnly && error && errorId)}
         onMouseLeave={composeEventHandlers(props.onMouseLeave, readOnly ? undefined : handleMouseLeave)}
       >
         {stars}

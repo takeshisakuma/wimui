@@ -16,6 +16,7 @@ import localStyles from "./select.module.scss";
 import { useSelect } from "./useSelect";
 import { type FieldIntent, type FieldWidth } from "../../../types/tokens";
 import { VisualUppercase } from "../../_internal/VisualUppercase";
+import { joinIds } from "../../_internal/joinIds";
 
 export type SelectOption = {
   label?: React.ReactNode;
@@ -381,7 +382,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                   ? placeholder
                   : undefined
               }
-              aria-describedby={errorId || ariaDescribedBy}
+              aria-describedby={joinIds(ariaDescribedBy, errorId)}
               aria-required={required ? "true" : undefined}
               aria-invalid={currentIntent === "danger" ? "true" : "false"}
               aria-activedescendant={isOpen ? activeDescendant : undefined}

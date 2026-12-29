@@ -1,4 +1,4 @@
-// 入力の部品に渡した `id` が、画面の要素に付くか。
+// 入力の部品に渡した `id`・説明・エラーが、画面の要素に付くか。
 //
 // 2026-12-29 に、11 部品（Select・Slider・FileUpload など）で、渡した `id` がどの要素にも付いていないと分かった
 // （派生の id を作る材料にだけ使う・受ける口が無い）。エラーの一覧から欄へ移る、ページ内リンクで指す、
@@ -29,7 +29,7 @@ const options = [
   { label: "Beta", value: "b" },
 ];
 
-type FieldProps = { id: string; label?: string; error?: string };
+type FieldProps = { id?: string; label?: string; error?: string; "aria-describedby"?: string };
 type Case = { target: "control" | "group"; el: (p: FieldProps) => React.ReactElement };
 
 const control = (el: Case["el"]): Case => ({ target: "control", el });
@@ -95,6 +95,31 @@ describe("the id given to a field reaches the DOM", () => {
         for (const ref of node.getAttribute(attribute)!.split(/\s+/)) expect(ids).toContain(ref);
       }
     }
+  });
+});
+
+/** エラー文を持たないもの */
+const NO_ERROR = ["InlineEdit"];
+/** 操作する要素のロールが `aria-invalid` を持てないもの（`img` と `group`）。エラー文だけで伝える */
+const NO_INVALID = ["SignaturePad", "Transfer"];
+
+// 2026-12-29 に、説明（利用者の `aria-describedby`）とエラーを両方渡すと、片方が捨てられる部品が
+// 15 あると分かった（スプレッドがエラー文を上書きする・`errorId || ariaDescribedBy` で片方を選ぶ・口が無い）。
+describe("a field with both a description and an error announces both", () => {
+  it.each(Object.entries(CASES).filter(([name]) => !NO_ERROR.includes(name)))("%s", (name, { el }) => {
+    const { container } = render(
+      <>
+        <p id="hint">Use 8 or more characters</p>
+        {el({ label: "Billing", error: "Too short", "aria-describedby": "hint" })}
+      </>,
+    );
+    const textOf = (id: string) => container.querySelector(`[id="${id}"]`)?.textContent ?? "";
+    const descriptions = [...container.querySelectorAll("[aria-describedby]")].map((node) =>
+      node.getAttribute("aria-describedby")!.split(/\s+/).map(textOf).join(" | "),
+    );
+    // 両方が、同じ要素に付いている
+    expect(descriptions).toContainEqual(expect.stringMatching(/Use 8 or more characters.*Too short/));
+    if (!NO_INVALID.includes(name)) expect(container.querySelector('[aria-invalid="true"]')).not.toBeNull();
   });
 });
 

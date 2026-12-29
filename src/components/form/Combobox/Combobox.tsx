@@ -11,6 +11,7 @@ import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import { isComposingKey } from "../../_internal/composingKey";
 import { useAnnounceAppearance } from "../../_internal/useAnnounce";
+import { joinIds } from "../../_internal/joinIds";
 import styles from "./combobox.module.scss";
 
 export type ComboboxOption = {
@@ -55,6 +56,8 @@ export type ComboboxProps = {
   fullWidth?: boolean;
   /** Unique ID for the component */
   id?: string;
+  /** ID of the element that describes the input. Announced together with the error message. */
+  "aria-describedby"?: string;
   /** Labels for internationalization */
   labels?: ComboboxLabels;
 };
@@ -240,7 +243,6 @@ export const Combobox = ({
               aria-autocomplete="list"
               aria-expanded={isOpen}
               aria-controls={isOpen ? listboxId : undefined}
-              aria-describedby={errorId}
               required={required}
               aria-invalid={!!error}
               aria-activedescendant={
@@ -249,6 +251,7 @@ export const Combobox = ({
                   : undefined
               }
               {...props}
+              aria-describedby={joinIds(props["aria-describedby"], errorId)}
               aria-labelledby={nameRef}
             />
           </InputBase>

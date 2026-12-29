@@ -37,6 +37,7 @@ import {
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import { isSafeImageUrl, isSafeLinkUrl } from "./safeUrl";
 import { createMarkdownExtensions, markdownToHtml } from "./markdown";
+import { joinIds } from "../../_internal/joinIds";
 import styles from "./rich-text-editor.module.scss";
 
 // ---- Types ----
@@ -161,6 +162,8 @@ export type RichTextEditorProps = {
   "aria-label"?: string;
   /** ID of the element that labels the editor */
   "aria-labelledby"?: string;
+  /** ID of the element that describes the editor. Announced together with the error message. */
+  "aria-describedby"?: string;
   /**
    * Uploads an image file and resolves to its URL (http, https or relative). When given, the image dialog offers a file picker
    * and image files pasted or dropped into the editor are uploaded and inserted. The editor stores only the URL it gets back.
@@ -295,6 +298,7 @@ export const RichTextEditor = ({
   labels = {},
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedBy,
   onImageUpload,
   format = "html",
 }: RichTextEditorProps) => {
@@ -366,12 +370,13 @@ export const RichTextEditor = ({
     if (resolvedAriaLabel) attrs["aria-label"] = resolvedAriaLabel;
     if (resolvedLabelledby) attrs["aria-labelledby"] = resolvedLabelledby;
     if (currentIntent === "danger") attrs["aria-invalid"] = "true";
-    if (errorId) attrs["aria-describedby"] = errorId;
+    const describedBy = joinIds(ariaDescribedBy, errorId);
+    if (describedBy) attrs["aria-describedby"] = describedBy;
     if (required) attrs["aria-required"] = "true";
     if (isDisabled) attrs["aria-disabled"] = "true";
     if (placeholder) attrs["aria-placeholder"] = placeholder;
     return attrs;
-  }, [id, minHeight, isDisabled, ariaLabel, label, ariaLabelledby, labelId, currentIntent, errorId, required, placeholder, t]);
+  }, [id, minHeight, isDisabled, ariaLabel, label, ariaLabelledby, labelId, currentIntent, ariaDescribedBy, errorId, required, placeholder, t]);
 
   // ---- 画像の貼り付け・ドロップ（onImageUpload があるときだけ） ----
   const onImageUploadRef = React.useRef(onImageUpload);

@@ -10,6 +10,7 @@ import { InputBase, InputBaseIcon } from "../InputBase";
 import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
+import { joinIds } from "../../_internal/joinIds";
 import styles from "./input.module.scss";
 
 export interface InputProps extends Omit<React.ComponentPropsWithoutRef<"input">, "prefix"> {
@@ -210,7 +211,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const suffixId = hasSuffix ? `${id}-suffix` : undefined;
     // 単位が見えているのに読み上げられないと、ラベルに「（kg）」と書き足す
     // 回避に戻ってしまう。エラーと併記できるよう連結する。
-    const describedBy = [errorId, suffixId].filter(Boolean).join(" ") || undefined;
+    const describedBy = joinIds(props["aria-describedby"], errorId, suffixId);
     const labelId = label ? `${id}-label` : undefined;
     const wrappingLabelId = useWrappingLabel(props["aria-labelledby"], label || props["aria-label"]);
 
@@ -261,9 +262,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             onChange={handleInputChange}
             type={inputType}
             aria-invalid={currentIntent === "danger"}
-            aria-describedby={describedBy}
             aria-required={required}
             {...props}
+            aria-describedby={describedBy}
             aria-labelledby={wrappingLabelId ?? labelId}
           >
             {asChild ? <Slottable>{children}</Slottable> : null}

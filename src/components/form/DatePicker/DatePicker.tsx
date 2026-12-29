@@ -17,6 +17,7 @@ import { componentsNs } from "@/i18n/generated/components";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useFormReset } from "../../_internal/HiddenFormValue";
+import { joinIds } from "../../_internal/joinIds";
 
 export type DatePickerLabels = {
   placeholder?: string;
@@ -289,10 +290,10 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
               aria-expanded={isOpen}
               aria-controls={isOpen ? dropdownId : undefined}
               aria-invalid={currentIntent === "danger"}
-              aria-describedby={errorId}
               aria-labelledby={labelId}
               aria-required={required}
               {...props}
+              aria-describedby={joinIds(props["aria-describedby"], errorId)}
               onClick={composeEventHandlers(props.onClick, handleInputClick)}
               onKeyDown={composeEventHandlers(props.onKeyDown, handleInputKeyDown)}
             />

@@ -6,6 +6,7 @@ import { formNs } from "@/i18n/generated/form";
 import classNames from "classnames";
 import { Button } from "../../form/Button/Button";
 import { FieldTemplate } from "../FieldTemplate";
+import { joinIds } from "../../_internal/joinIds";
 import styles from "./signature-pad.module.scss";
 
 export type SignaturePadProps = {
@@ -43,6 +44,8 @@ export type SignaturePadProps = {
   "aria-label"?: string;
   /** ID of the element that labels the canvas when no visible `label` is provided. */
   "aria-labelledby"?: string;
+  /** ID of the element that describes the canvas. Announced together with the error message. */
+  "aria-describedby"?: string;
 };
 
 /**
@@ -67,6 +70,7 @@ export const SignaturePad = ({
   // 標準の属性でも名前を付けられる（T341）。以前は受ける口が無く、渡しても黙って捨てられていた。
   "aria-label": ariaLabelAttr,
   "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
 }: SignaturePadProps) => {
   const { t } = useWimTranslation([commonNs, componentsNs, formNs]);
   const resolvedClearLabel = clearLabel ?? t("signature.clear", { ns: "components", defaultValue: t("button.clear") });
@@ -252,7 +256,7 @@ export const SignaturePad = ({
             onTouchEnd={stopDrawing}
             // 見えるラベルがあるときは、それが名前（T328 と同じ決め方）。無いときは、標準の属性 → canvasAriaLabel → 内蔵の名前。
             aria-labelledby={label ? labelId : ariaLabelledBy}
-            aria-describedby={errorId}
+            aria-describedby={joinIds(ariaDescribedBy, errorId)}
             role="img"
             aria-label={label || ariaLabelledBy ? undefined : (ariaLabelAttr ?? resolvedCanvasAriaLabel)}
           />

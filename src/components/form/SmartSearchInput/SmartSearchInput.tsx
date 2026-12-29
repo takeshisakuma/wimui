@@ -11,6 +11,7 @@ import styles from "./smart-search-input.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { isComposingKey } from "../../_internal/composingKey";
 import { useFormReset } from "../../_internal/HiddenFormValue";
+import { joinIds } from "../../_internal/joinIds";
 
 export interface SmartSearchInputProps extends Omit<React.ComponentPropsWithoutRef<"textarea">, "onChange" | "onSubmit"> {
   /** Semantic intent of the field (e.g. error state) */
@@ -168,7 +169,9 @@ export const SmartSearchInput = forwardRef<HTMLTextAreaElement, SmartSearchInput
               maxLength={maxLength}
               // label も placeholder も無い利用で名無しにならないよう内蔵ラベル（axe: label）
               aria-label={ariaLabel ?? (label ? undefined : t("smart_search.input_label"))}
+              aria-invalid={currentIntent === "danger"}
               {...props}
+              aria-describedby={joinIds(props["aria-describedby"], errorId)}
               onKeyDown={composeEventHandlers(props.onKeyDown, handleKeyDown)}
             />
           </InputBase>
