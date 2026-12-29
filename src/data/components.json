@@ -252,7 +252,8 @@
         "pc": true,
         "mobile": true,
         "aliases": [
-          "Password Toggle Field"
+          "Password Toggle Field",
+          "Password Field"
         ]
       },
       {
@@ -330,7 +331,8 @@
         "pc": true,
         "mobile": true,
         "aliases": [
-          "Masked Input"
+          "Masked Input",
+          "Mask Input"
         ]
       },
       {
@@ -1057,7 +1059,8 @@
           "Inline Loading",
           "Loading",
           "Progress Spinner",
-          "Spin"
+          "Spin",
+          "Loading Indicator"
         ]
       },
       {
@@ -1216,7 +1219,8 @@
           "Progress Indicator",
           "Steps",
           "Wizard",
-          "Progress Tracker"
+          "Progress Tracker",
+          "Progress List"
         ]
       },
       {
@@ -1806,7 +1810,8 @@
         "mobile": true,
         "aliases": [
           "Ticker",
-          "Infinite Moving Cards"
+          "Infinite Moving Cards",
+          "Infinite Carousel"
         ]
       },
       {
