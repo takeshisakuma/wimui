@@ -192,6 +192,20 @@ export const Disabled: Story = {
   },
 };
 
+export const ReadOnly: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Label label={t("story.input_label_userid")}>
+        <Input {...args} defaultValue={"wim-2048"} />
+      </Label>
+    );
+  },
+  args: {
+    readOnly: true,
+  },
+};
+
 export const FullWidth: Story = {
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);

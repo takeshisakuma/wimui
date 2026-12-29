@@ -77,6 +77,11 @@
       }
     }
 
+    // 読み取り専用の欄は、枠を点線にする（`InputBase` と同じ・T476）
+    &[readonly] {
+      border-style: dashed;
+    }
+
     &.disabled {
       color: var(--wim-color-text-on-disabled);
       cursor: not-allowed;
