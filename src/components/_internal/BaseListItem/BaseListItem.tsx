@@ -81,6 +81,9 @@ export const BaseListItem = React.forwardRef<HTMLElement, BaseListItemProps>(
                     className,
                 )}
                 aria-disabled={disabled}
+                // `data-keyboard-nav="true"` の一覧の中で、輪を付ける 1 項目。`active` が同時に複数ある部品
+                // （Cascader）は、この属性を渡して上書きする。prop にすると Dropdown.Item などの公開 API に出る
+                data-current={active || undefined}
                 {...props}
             >
                 {icon && <span className={styles.icon}>{icon}</span>}

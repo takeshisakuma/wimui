@@ -499,6 +499,8 @@ export const Cascader = ({
                       isSelected && styles.selected,
                     )}
                     active={isFocused || isActive}
+                    // 開いた道すじの項目も `active` なので、輪はいまの 1 項目だけに付ける
+                    data-current={isFocused || undefined}
                     disabled={option.disabled}
                     onClick={(e: React.MouseEvent) => {
                       e.stopPropagation();

@@ -24,6 +24,16 @@
         box-shadow: var(--wim-shadow-focus);
     }
 
+    // 一覧の中をキーボードで動いているときの、いまの 1 項目。フォーカスは入力欄に残るので `:focus-visible` は
+    // 当たらない。以前は一覧を持つ部品がそれぞれ書いていて、全項目に輪が付くもの（Select・Combobox）と、
+    // 付けていないクラスを探して 1 つも付かないもの（MultiSelect・Cascader・CommandPalette）があった。
+    [data-keyboard-nav="true"] &[data-current] {
+        @include focus.forced-colors-outline;
+
+        z-index: 1;
+        box-shadow: var(--wim-shadow-focus);
+    }
+
     border-radius: var(--wim-radius-component);
     transition:
       color var(--wim-duration-fast) var(--wim-easing-standard),
