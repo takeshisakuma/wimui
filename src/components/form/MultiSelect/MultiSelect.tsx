@@ -15,6 +15,7 @@ import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { FieldWidth } from "../../../types/tokens";
+import { joinIds } from "../../_internal/joinIds";
 import { CheckIcon } from "@/icon";
 
 export type MultiSelectOption = {
@@ -329,7 +330,7 @@ export const MultiSelect = ({
             aria-controls={isOpen ? listId : undefined}
             aria-disabled={disabled}
             aria-labelledby={labelId || ariaLabelledBy}
-            aria-describedby={errorId || ariaDescribedBy}
+            aria-describedby={joinIds(ariaDescribedBy, errorId)}
             aria-required={required}
             aria-invalid={!!error}
             aria-label={label ? undefined : ariaLabel || placeholder}

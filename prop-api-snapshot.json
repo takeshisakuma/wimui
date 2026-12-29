@@ -2720,6 +2720,9 @@
       "required": false,
       "type": "boolean"
     },
+    "Combobox.aria-describedby": {
+      "type": "string"
+    },
     "Combobox.className": {
       "required": false,
       "type": "string"
@@ -8994,6 +8997,9 @@
       "required": false,
       "type": "ReactNode"
     },
+    "RichTextEditor.aria-describedby": {
+      "type": "string"
+    },
     "RichTextEditor.aria-label": {
       "type": "string"
     },
@@ -9890,6 +9896,9 @@
     "Sidebar.width": {
       "required": false,
       "type": "number | string"
+    },
+    "SignaturePad.aria-describedby": {
+      "type": "string"
     },
     "SignaturePad.aria-label": {
       "type": "string"

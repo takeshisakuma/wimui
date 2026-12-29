@@ -1143,6 +1143,7 @@ so the unit does not have to be repeated in the label.
     - `disabled: boolean` = false — Whether the field is disabled
     - `fullWidth: boolean` = false — Whether to take full width of parent
     - `id: string` — Unique ID for the component
+    - `aria-describedby: string` — ID of the element that describes the input. Announced together with the error message.
     - `labels: { noResults?: React.ReactNode; }` = {} — Labels for internationalization
 - **CopyButton** — Copy to clipboard (aka Copy, Clipboard)
     - `value: string` (required) — Text copied to the clipboard
@@ -1701,6 +1702,7 @@ editor is created; changing it later does not convert the content.
     - `labels: { bold?: string; italic?: string; underline?: string; strikethrough?: string; h1?: string; h2?: string; h3?: string; ul?: string; ol?: string; link?: string; unlink?: string; removeFormat?: string; toolbar?: string; linkPrompt?: string; linkApply?: string; linkCancel?: string; /** Error shown in the link dialog when the URL is not allowed (only http, https, mailto and relative URLs are). */ linkInvalid?: string; /** Title of the image button and the image dialog. */ image?: string; /** Label of the image URL field. */ imageUrl?: string; /** Label of the alternative text field. */ imageAlt?: string; /** Hint under the alternative text field. */ imageAltHint?: string; /** Label of the button that picks a file (shown only with onImageUpload). */ imageUpload?: string; /** Error shown when onImageUpload rejects or returns a URL that is not allowed. */ imageUploadFailed?: string; /** Error shown in the image dialog when the URL is not allowed (only http, https and relative URLs are). */ imageInvalid?: string; }` = {} — Labels for internationalization
     - `aria-label: string` — Accessible label when no visible label is provided
     - `aria-labelledby: string` — ID of the element that labels the editor
+    - `aria-describedby: string` — ID of the element that describes the editor. Announced together with the error message.
     - `onImageUpload: (file: File) => Promise<string>` — Uploads an image file and resolves to its URL (http, https or relative). When given, the image dialog offers a file picker
 and image files pasted or dropped into the editor are uploaded and inserted. The editor stores only the URL it gets back.
 - **SearchInput** — Search with clear button (aka Search Field, Search Bar, Search Box)
@@ -1797,6 +1799,7 @@ so the unit does not have to be repeated in the label.
     - `id: string` — ID of the element that wraps the canvas and the clear button
     - `aria-label: string` — Accessible name for the canvas when no visible `label` is provided. Takes precedence over `canvasAriaLabel`.
     - `aria-labelledby: string` — ID of the element that labels the canvas when no visible `label` is provided.
+    - `aria-describedby: string` — ID of the element that describes the canvas. Announced together with the error message.
 - **Slider** — An input to capture a numeric value from a specified range by dragging a knob (aka Range, Range Input)
     - `value: number` — Current value (controlled)
     - `defaultValue: number` = 0 — Default value (uncontrolled)

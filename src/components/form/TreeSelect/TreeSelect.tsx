@@ -14,6 +14,7 @@ import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import { isComposingKey } from "../../_internal/composingKey";
 import { FieldWidth } from "../../../types/tokens";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { joinIds } from "../../_internal/joinIds";
 
 /** treeData の label をそのまま使ってツリーを再構築する */
 function resolveLabels(
@@ -332,7 +333,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(({
             aria-disabled={disabled}
             aria-labelledby={labelId || ariaLabelledBy}
             aria-label={label ? undefined : (ariaLabel || placeholderStr)}
-            aria-describedby={errorId || ariaDescribedBy}
+            aria-describedby={joinIds(ariaDescribedBy, errorId)}
             aria-required={required}
             aria-invalid={!!error}
             ref={triggerRef}
