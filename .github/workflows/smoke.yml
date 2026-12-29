@@ -70,12 +70,16 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Build
         run: npm run build
-      - name: Smoke (bare profile) + tree-shaking + recipes
+      # CSS の読み込み順の検査（--css）が使う。見た目は Node の版で変わらないので 22 だけ
+      - name: Install Chromium
+        if: matrix.node == 22
+        run: npx playwright install chromium --only-shell
+      - name: Smoke (bare profile) + tree-shaking + recipes + CSS order
         # --treeshake は bare の全アサート + esbuild による tree-shaking 検証
         # （Button 単体 import が未使用 optional-peer コードを引き込まないこと）
         # --recipes は sandbox/recipes/*.tsx を公開物だけで bundle できるか検証（T35）。
         # レシピは core のみを使うので bare プロファイルで足りる。
-        run: node scripts/smoke/run.mjs --treeshake --recipes
+        run: node scripts/smoke/run.mjs --treeshake --recipes ${{ matrix.node == 22 && '--css' || '' }}
 
   pnpm:
     name: Smoke (pnpm strict)

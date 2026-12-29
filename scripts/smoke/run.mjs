@@ -16,6 +16,7 @@
  *                            pnpm は strict な node_modules で peer 宣言漏れを露呈させる
  *   --treeshake           … tree-shaking 検証（bare 相当の install が前提）
  *   --recipes             … sandbox/recipes/*.tsx が公開物だけで bundle できるか検証（T35）
+ *   --css                 … CSS を 3 通りの順番で読み、部品の見た目が同じか検証（Playwright の chromium が要る）
  *
  * 前提: dist/ がビルド済みであること（npm run smoke は build を前段に連結）。
  * 環境変数 SMOKE_KEEP=1 で失敗調査用に一時ディレクトリを残す。
@@ -25,6 +26,7 @@ import { mkdtempSync, cpSync, writeFileSync, readFileSync, rmSync, existsSync } 
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkCssOrder } from "./css-order.mjs";
 import { checkTypes } from "./types.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,6 +35,7 @@ const argv = process.argv.slice(2);
 const profile = argv.includes("--full") ? "full" : "bare";
 const treeshake = argv.includes("--treeshake");
 const recipes = argv.includes("--recipes");
+const css = argv.includes("--css");
 const pmArg = argv.find((a) => a.startsWith("--pm"));
 const pm = pmArg ? (pmArg.includes("=") ? pmArg.split("=")[1] : argv[argv.indexOf(pmArg) + 1]) : "npm";
 if (!["npm", "pnpm", "yarn"].includes(pm)) {
@@ -259,6 +262,11 @@ try {
 
   if (recipes) {
     const ok = await runRecipes(consumer);
+    if (!ok) failed = true;
+  }
+
+  if (css) {
+    const ok = await checkCssOrder(join(consumer, "node_modules", "wimui", "dist"));
     if (!ok) failed = true;
   }
 } finally {

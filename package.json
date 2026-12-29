@@ -409,6 +409,7 @@
     "smoke:full": "npm run build && node scripts/smoke/run.mjs --full",
     "smoke:pnpm": "npm run build && node scripts/smoke/run.mjs --pm pnpm",
     "smoke:treeshake": "npm run build && node scripts/smoke/run.mjs --treeshake",
+    "smoke:css": "npm run build && node scripts/smoke/run.mjs --css",
     "smoke:recipes": "npm run build && node scripts/smoke/run.mjs --recipes",
     "smoke:nobuild": "node scripts/smoke/run.mjs",
     "audit-mdx": "node scripts/audit-mdx.js",
