@@ -48,7 +48,8 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(({
   });
 
   // Xボタンが表示されない場合（allowClear無効 or 値なし）はClockIconを表示
-  const showClearButton = allowClear && !!currentValue && !disabled;
+  const { readOnly } = props;
+  const showClearButton = allowClear && !!currentValue && !disabled && !readOnly;
   const rightIcon = showClearButton ? undefined : "ClockIcon";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,14 +78,14 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(({
       defaultValue={defaultValue}
       onChange={handleChange}
       rightIcon={rightIcon}
-      rightIconColor={disabled || showClearButton ? undefined : "primary"}
+      rightIconColor={disabled || readOnly || showClearButton ? undefined : "primary"}
       // 時計はブラウザの選択画面を開くだけ。時刻そのものは入力欄のキー操作で入れられる
       rightIconDecorative
       {...props}
       // スプレッドのあとに置き、利用者の処理と両方を呼ぶ（T347）。消すボタンが出ているあいだは、
-      // 時計の処理は付けない（これまでどおり）。
+      // 時計の処理は付けない（これまでどおり）。読み取り専用のときも付けない（showPicker() が例外を投げる）。
       onRightIconClick={
-        showClearButton ? props.onRightIconClick : composeEventHandlers(props.onRightIconClick, handleClockClick)
+        showClearButton || readOnly ? props.onRightIconClick : composeEventHandlers(props.onRightIconClick, handleClockClick)
       }
     />
   );
