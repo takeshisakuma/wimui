@@ -392,6 +392,7 @@
     "check:doc-token-usage": "node scripts/check-doc-token-usage.js",
     "prove:doc-token-usage": "node scripts/prove-doc-token-usage.mjs",
     "check:audit-coverage": "node scripts/check-audit-coverage.js",
+    "check:react-node-props": "node scripts/check-react-node-props.mjs",
     "check:scss-layer": "node scripts/check-scss-layer.js",
     "check:licenses": "node scripts/check-bundled-licenses.js",
     "check:imports": "node scripts/check-imports.js",

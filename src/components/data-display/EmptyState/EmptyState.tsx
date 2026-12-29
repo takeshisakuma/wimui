@@ -2,7 +2,8 @@ import React from "react";
 import { StatusContent } from "../../_internal/StatusContent";
 import classNames from "classnames";
 
-type EmptyStateProps = React.ComponentPropsWithoutRef<"div"> & {
+// HTML の `title`（文字列）を外さないと、「文字列かつ ReactNode」になり、要素を渡せない（T474）
+type EmptyStateProps = Omit<React.ComponentPropsWithoutRef<"div">, "title"> & {
   /** Title to display. */
   title: React.ReactNode;
   /** Description text to display. */

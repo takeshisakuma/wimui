@@ -3,6 +3,12 @@ import { describe, it, expect } from "vitest";
 import { EmptyState } from "./EmptyState";
 
 describe("EmptyState", () => {
+  // T474: 型も通ること（以前は文字列しか渡せなかった）
+  it("accepts an element as title", () => {
+    render(<EmptyState title={<em>No beans</em>} />);
+    expect(screen.getByText("No beans").tagName).toBe("EM");
+  });
+
   it("renders title and description", () => {
     render(<EmptyState title="No Data" description="Try creating new item" />);
     expect(screen.getByText("No Data")).toBeInTheDocument();

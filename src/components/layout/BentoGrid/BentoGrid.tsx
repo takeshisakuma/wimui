@@ -54,7 +54,8 @@ export const BentoGrid = ({
 
 BentoGrid.displayName = "BentoGrid";
 
-export type BentoGridItemProps = React.ComponentPropsWithoutRef<"div"> & {
+// HTML の `title`（文字列）を外さないと、「文字列かつ ReactNode」になり、要素を渡せない（T474）
+export type BentoGridItemProps = Omit<React.ComponentPropsWithoutRef<"div">, "title"> & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   header?: React.ReactNode;
