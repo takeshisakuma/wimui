@@ -1,5 +1,21 @@
 # wimui
 
+## 0.94.10
+
+### Patch Changes
+
+- 57bacdf: `CounterTextarea` に `error` を渡しても、エラー文が出るだけで、欄そのものにエラーの状態が付かなかったのを直した。`Textarea` と同じく、枠がエラーの色になり、`aria-invalid` が `true` になる。
+- e64995f: 入力の部品に `aria-describedby` と `error` を両方渡すと、片方が欄に結び付かなかったのを直した。両方が、説明・エラー文の順で結び付く。
+
+  - エラー文が落ちていた: `Input`・`Textarea`・`NumberInput`・`Combobox`・`DatePicker`・`TimePicker`・`ColorPicker`・`Mentions`・`Rating`・`SmartSearchInput`
+  - `aria-describedby` が落ちていた: `Select`・`MultiSelect`・`TreeSelect`・`RichTextEditor`・`SignaturePad`（後の 2 つには、受ける prop が無かったので足した）
+
+  `SmartSearchInput` は、`error` を渡しても `aria-invalid` が `true` にならなかったのも直した。
+
+- 7fa97a1: 入力の部品に渡した `id` が、画面のどの要素にも付かなかったのを直した。操作する要素が 1 つの `Select`・`MultiSelect`・`Cascader`・`TreeSelect`・`Slider`・`FileUpload`・`Dropzone` は、その要素に付く。複数ある `DateRangePicker`・`RangeSlider`・`Transfer`・`SignaturePad` は、まとまりの枠に付く。`DateRangePicker`・`Dropzone`・`FileUpload`・`SignaturePad`・`Transfer` には、`id` を受ける prop が無かったので足した。
+
+  `Select`・`MultiSelect`・`Cascader`・`TreeSelect` に `id="x"` を渡していたとき、引き金の要素の id は `x-trigger` から `x` に変わる。`x-trigger` を CSS やテストで指していたら、`x` に直すこと。
+
 ## 0.94.9
 
 ### Patch Changes
