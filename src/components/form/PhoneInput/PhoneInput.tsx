@@ -395,6 +395,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             disabled={disabled}
             className={styles.number}
             aria-invalid={!!error}
+            aria-required={required || undefined}
             // 見えるラベルがあるときは、`htmlFor` で結んだラベルが名前になる。無いときだけ、利用者の名前を通す。
             aria-label={label ? undefined : ariaLabel}
             aria-labelledby={label ? undefined : ariaLabelledBy}

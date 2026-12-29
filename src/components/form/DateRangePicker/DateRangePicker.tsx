@@ -70,6 +70,9 @@ export const DateRangePicker = ({
    * `aria-label` と `aria-labelledby` が並び、accname では後者が勝つのに
    * 前者が残る（テストで気付いた）。
    */
+  // まとまり（`role="group"`）は必須を持てないので、2 つの欄に付ける。`required` で渡すと、それぞれの
+  // ラベルにも印が出る。必須でないときは、`startProps.required` を打ち消さないよう何も渡さない
+  const requiredProps = required ? { "aria-required": true } : undefined;
   const startName = startProps?.label ? undefined : t("daterangepicker.start");
   const endName = endProps?.label ? undefined : t("daterangepicker.end");
 
@@ -94,6 +97,7 @@ export const DateRangePicker = ({
         <div className={styles.pickerWrapper}>
           <DatePicker
             aria-label={startName}
+            {...requiredProps}
             {...startProps}
             intent={error ? "danger" : startProps?.intent}
             fullWidth
@@ -103,6 +107,7 @@ export const DateRangePicker = ({
         <div className={styles.pickerWrapper}>
           <DatePicker
             aria-label={endName}
+            {...requiredProps}
             {...endProps}
             intent={error ? "danger" : endProps?.intent}
             fullWidth

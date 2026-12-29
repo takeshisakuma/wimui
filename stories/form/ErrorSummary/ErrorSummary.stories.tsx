@@ -70,7 +70,7 @@ const ApplicationForm = () => {
           fullWidth
           placeholder={m("bean_placeholder")}
           options={[
-            { label: m("bean_placeholder"), value: "yirgacheffe" },
+            { label: m("bean_ethiopia"), value: "yirgacheffe" },
             { label: m("bean_guatemala"), value: "antigua" },
             { label: m("bean_brazil"), value: "cerrado" },
           ]}

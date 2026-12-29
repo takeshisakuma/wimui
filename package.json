@@ -180,7 +180,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "25 kB"
+      "limit": "25.1 kB"
     },
     {
       "name": "ルートバレル全部 — 最悪ケース (gzip)",

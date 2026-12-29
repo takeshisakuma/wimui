@@ -4,6 +4,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Switch } from "../../form/Switch/Switch";
 import styles from "./switch-group.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 type Option = {
   label: string;
@@ -65,6 +66,7 @@ export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(
     const id = `wim-switch-group-${generatedId}`;
     const labelId = `${id}-label`;
     const errorId = error ? `${id}-error` : undefined;
+    const [requiredId, requiredHint] = useRequiredHint(required, id);
 
     const currentValue = isControlled ? value : internalValue;
 
@@ -96,6 +98,7 @@ export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(
         errorId={errorId}
         className={className}
       >
+        {requiredHint}
         <Component
           {...props}
           ref={ref}
@@ -107,7 +110,7 @@ export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(
           // 利用者が渡した参照を捨てない（T328）。以前はここで固定の値を書いていて、ラベルやエラーを
           // prop で渡さないとき、外の見出しや説明文への参照が `undefined` で上書きされていた。
           aria-labelledby={label ? labelId : props["aria-labelledby"]}
-          aria-describedby={[props["aria-describedby"], errorId].filter(Boolean).join(" ") || undefined}
+          aria-describedby={[props["aria-describedby"], errorId, requiredId].filter(Boolean).join(" ") || undefined}
         >
           {options.map((option) => (
             <Switch

@@ -7,6 +7,7 @@ import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import styles from "./slider.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<"div">, "onChange" | "defaultValue"> {
   /** Current value (controlled) */
@@ -94,6 +95,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const id = customId || generatedId;
     const labelId = `wim-slider-label-${id}`;
     const errorId = `wim-slider-error-${id}`;
+    const [requiredId, requiredHint] = useRequiredHint(required, id);
 
     const { calculateValue } = useSliderCommon(min, max, step);
 
@@ -216,6 +218,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
         className={className}
         styles={stylesProp}
       >
+        {requiredHint}
         <Component
           role="presentation"
           className={classNames("wim-slider", styles.root, disabled && styles.disabled, error && styles.danger)}
@@ -242,7 +245,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
               aria-disabled={disabled}
               aria-labelledby={label ? labelId : ariaLabelledBy}
               aria-label={label ? undefined : ariaLabel}
-              aria-describedby={[ariaDescribedBy, error ? errorId : undefined].filter(Boolean).join(" ") || undefined}
+              aria-describedby={[ariaDescribedBy, error ? errorId : undefined, requiredId].filter(Boolean).join(" ") || undefined}
               aria-invalid={error ? true : undefined}
               tabIndex={disabled ? -1 : 0}
               onKeyDown={handleKeyDown}

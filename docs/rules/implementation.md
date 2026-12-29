@@ -151,6 +151,7 @@ return <div>{region}{/* 中身 */}</div>; // 領域は部品の中に、いつ�
 - インタラクティブ要素には適切な `role` 属性を付与してください。
 - 視覚的なラベルがない要素には `aria-label` または `aria-labelledby` を必ず付与してください。
 - 補足説明が必要な要素には `aria-describedby` を使用してください。
+- 入力部品の `required` は、見える「必須」の印（aria-hidden）だけで終わらせず、欄にも伝えてください。`textbox`・`combobox`・`radiogroup` などは `aria-required`、持てない役割（`group`・`slider`・`button`・日付や色の `input`）は `useRequiredHint`（`src/components/_internal/`）で説明として結び付けます。`field.consumers.test.tsx` が全部品で見張ります。
 - モーダルやドロップダウンなどフォーカスを閉じ込める必要がある場合は、フォーカストラップを実装してください。
 - カラーコントラスト比はWCAG AA基準を満たしてください（通常テキスト: 4.5:1以上、大テキスト: 3:1以上）。
 - セマンティックカラートークンを使用していればコントラスト比は自動的に確保されます。

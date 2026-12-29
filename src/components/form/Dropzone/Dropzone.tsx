@@ -7,6 +7,7 @@ import { InteractiveArea, InteractiveAreaProps } from "../../layout/InteractiveA
 import { FieldTemplate } from "../FieldTemplate";
 import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import styles from "./dropzone.module.scss";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 type DropzoneProps = {
   /** Field label. */
@@ -82,6 +83,7 @@ export const Dropzone = ({
   const id = `wim-dropzone-${generatedId}`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const [requiredId, requiredHint] = useRequiredHint(required, id);
   // ラベルや aria-label で名前を付けるときも、領域に見えている文字（説明と選んだファイル名）を名前の後ろに
   // 残す。それだけを名前にすると、見えている文字で音声操作できない（WCAG 2.5.3 /
   // axe: label-content-name-mismatch）。aria-label の文字は、見えない要素に置いて参照する。
@@ -160,6 +162,7 @@ export const Dropzone = ({
         aria-hidden="true"
         tabIndex={-1}
       />
+      {requiredHint}
       {nameSource === nameId && <VisuallyHidden id={nameId}>{ariaLabel}</VisuallyHidden>}
       <InteractiveArea
         id={customId}
@@ -181,8 +184,7 @@ export const Dropzone = ({
             ? [nameSource, descriptionId, displayNames.length > 0 && fileListId].filter(Boolean).join(" ")
             : undefined
         }
-        aria-describedby={[ariaDescribedBy, errorId].filter(Boolean).join(" ") || undefined}
-        aria-required={required}
+        aria-describedby={[ariaDescribedBy, errorId, requiredId].filter(Boolean).join(" ") || undefined}
         aria-invalid={!!error}
         icon={
           iconName && (
