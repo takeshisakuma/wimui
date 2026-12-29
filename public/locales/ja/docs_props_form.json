@@ -789,6 +789,10 @@
     "rating_prop_name": "素のフォームで送る名前。評価を隠した input で送る。制御していなければ、フォームの reset で defaultValue に戻る",
     "segmentedControl_prop_name": "素のフォームで送る名前。選んだ値を隠した input で送る。制御だけの部品なので、フォームの reset のときの値は利用者が持つ",
     "tagInput_prop_name": "素のフォームで送る名前。タグを 1 つずつ隠した input で送る（FormData.getAll で読む）。制御していなければ、フォームの reset で defaultValue に戻る",
-    "otpInput_prop_name": "素のフォームで送る名前。コード全体を 1 つの隠した input で送る。制御していなければ、フォームの reset で欄が空になる"
+    "otpInput_prop_name": "素のフォームで送る名前。コード全体を 1 つの隠した input で送る。制御していなければ、フォームの reset で欄が空になる",
+    "errorSummary_prop_errors": "一覧に出す問題。欄が画面に並ぶ順で渡します。空のあいだは何も描きません。",
+    "errorSummary_prop_attempt": "フォームを送信した回数。エラーがある状態で増えるたびに、一覧へフォーカスが移ります。`errors` を入れるのと同じ更新で増やしてください。`0` か省略なら、フォーカスは移りません。",
+    "errorSummary_prop_title": "一覧の見出し。省略すると、表示言語に合わせた内蔵の文になります。",
+    "errorSummary_prop_titleTag": "見出しに使う HTML タグ。ページの見出しの構造に載せたいときだけ、`h2` などを渡します。"
   }
 }

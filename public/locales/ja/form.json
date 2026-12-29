@@ -52,7 +52,8 @@
   },
   "form": {
     "optional": "任意",
-    "required": "必須"
+    "required": "必須",
+    "error_summary_title": "入力内容に問題があります"
   },
   "image_cropper": {
     "apply": "クロップを適用",

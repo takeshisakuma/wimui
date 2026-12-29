@@ -1,0 +1,157 @@
+import { Meta, Canvas, Title } from "@storybook/addon-docs/blocks";
+import * as ErrorSummaryStories from "./ErrorSummary.stories";
+import { T } from "../../T";
+import { Docgen } from "../../Docgen";
+
+<Meta of={ErrorSummaryStories} />
+
+<Title />
+
+<p><T k="doc.errorSummary_desc" /></p>
+
+<Canvas of={ErrorSummaryStories.Default} />
+
+## <T k="doc.design_intent_title" />
+<p><T k="doc.errorsummary_design_intent" /></p>
+
+## <T k="doc.choice_matrix_title" />
+<p><T k="doc.errorsummary_choice_matrix_desc" /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th><T k="doc.component" /></th>
+      <th><T k="doc.usage_scenario" /></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>ErrorSummary</b></td>
+      <td><T k="doc.errorsummary_choice_self_when" /></td>
+    </tr>
+    <tr>
+      <td><b>FieldError</b></td>
+      <td><T k="doc.errorsummary_choice_fielderror_when" /></td>
+    </tr>
+    <tr>
+      <td><b>Alert</b></td>
+      <td><T k="doc.errorsummary_choice_alert_when" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<Docgen componentName="ErrorSummary" section="anatomy" />
+
+## <T k="doc.a11y_spec_title" />
+<ul>
+  <li><T k="doc.errorsummary_a11y_1" /></li>
+  <li><T k="doc.errorsummary_a11y_2" /></li>
+  <li><T k="doc.errorsummary_a11y_3" /></li>
+</ul>
+
+## <T k="doc.real_world_scenarios_title" />
+<table>
+  <thead>
+    <tr>
+      <th><T k="doc.usage_scenario" /></th>
+      <th><T k="doc.table_header_description" /></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><T k="doc.scenario_form_title" /></strong></td>
+      <td><T k="doc.errorsummary_scenario_1" /></td>
+    </tr>
+    <tr>
+      <td><strong><T k="doc.scenario_admin_title" /></strong></td>
+      <td><T k="doc.errorsummary_scenario_2" /></td>
+    </tr>
+  </tbody>
+</table>
+
+## <T k="doc.best_practices_title" />
+<ul>
+  <li><T k="doc.errorsummary_best_practice_1" /></li>
+  <li><T k="doc.errorsummary_best_practice_2" /></li>
+  <li><T k="doc.errorsummary_best_practice_3" /></li>
+  <li><T k="doc.errorsummary_best_practice_4" /></li>
+</ul>
+
+## <T k="doc.usage" />
+
+```tsx
+import { useState } from "react";
+import { Button, ErrorSummary, Input } from "wimui";
+
+export function SignUp() {
+  const [mail, setMail] = useState("");
+  const [error, setError] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
+
+  return (
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        setError(mail ? undefined : "Enter your email address");
+        setAttempt((count) => count + 1);
+      }}
+    >
+      <ErrorSummary attempt={attempt} errors={error ? [{ targetId: "mail", message: error }] : []} />
+      <Input id="mail" label="Email" value={mail} onChange={(e) => setMail(e.target.value)} error={error} />
+      <Button type="submit">Sign up</Button>
+    </form>
+  );
+}
+```
+
+### <T k="doc.errorsummary_rhf_title" />
+<p><T k="doc.errorsummary_rhf_desc" /></p>
+
+```tsx
+import { useForm } from "react-hook-form";
+import { Button, ErrorSummary, Input } from "wimui";
+import { getFieldErrorMessage } from "wimui/rhf";
+
+type Values = { shop: string; mail: string };
+// In the order the fields appear on the page
+const fields = ["shop", "mail"] as const;
+
+export function Application({ onSave }: { onSave: (values: Values) => void }) {
+  const { register, handleSubmit, formState } = useForm<Values>({ shouldFocusError: false });
+  const { errors, submitCount } = formState;
+  const errorOf = (name: keyof Values) => getFieldErrorMessage(errors[name]);
+
+  return (
+    <form noValidate onSubmit={handleSubmit(onSave)}>
+      <ErrorSummary
+        attempt={submitCount}
+        errors={fields.flatMap((name) => {
+          const message = errorOf(name);
+          return message ? [{ targetId: name, message }] : [];
+        })}
+      />
+      <Input id="shop" label="Shop name" error={errorOf("shop")} {...register("shop", { required: "Enter the shop name" })} />
+      <Input id="mail" label="Email" error={errorOf("mail")} {...register("mail", { required: "Enter your email address" })} />
+      <Button type="submit">Apply</Button>
+    </form>
+  );
+}
+```
+
+<Docgen componentName="ErrorSummary" section="props" />
+
+## <T k="doc.variations" />
+
+### <T k="doc.errorsummary_submitted_title" />
+<p><T k="doc.errorsummary_submitted_desc" /></p>
+<Canvas of={ErrorSummaryStories.Submitted} />
+
+<Docgen componentName="ErrorSummary" section="tokens" />
+
+## <T k="doc.keyboard_nav_title" />
+<p><T k="doc.errorsummary_keyboard_desc" /></p>
+
+<Docgen componentName="ErrorSummary" section="i18n" />
+
+<Docgen componentName="ErrorSummary" section="test" />

@@ -52,7 +52,8 @@
   },
   "form": {
     "optional": "Opcional",
-    "required": "Obrigatório"
+    "required": "Obrigatório",
+    "error_summary_title": "Há um problema no formulário"
   },
   "image_cropper": {
     "apply": "Aplicar recorte",

@@ -1,0 +1,47 @@
+@use "../../../styles/focus-mixins" as focus;
+
+@layer component {
+  .root {
+    border-radius: var(--wim-radius-overlay);
+
+    // `:focus-visible` ではなく `:focus`。送信ボタンをマウスで押したあとにもフォーカスが移るので、
+    // どこへ移ったかを常に見せる
+    &:focus {
+      outline: var(--wim-focus-outline-width) solid var(--wim-color-danger);
+      outline-offset: var(--wim-focus-outline-offset);
+    }
+  }
+
+  .list {
+    display: grid;
+    gap: var(--wim-spacing-2xs);
+    padding-inline-start: var(--wim-spacing-3xl);
+    margin: 0;
+    font-size: var(--wim-font-size-md);
+    line-height: var(--wim-line-height-snug-jp);
+
+    // `break-word` は最小幅の計算に効かず、中身で幅が決まる器では、長い 1 語（URL・メールアドレス）の
+    // ぶんだけページごと横へはみ出す
+    overflow-wrap: anywhere;
+
+    // reset.css を読むと印が消え、字下げだけが残る。折り返した文の切れ目も、印が無いと見分けにくい
+    list-style: disc;
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: var(--wim-decoration-underline);
+    text-underline-offset: var(--wim-text-underline-offset);
+    border-radius: var(--wim-radius-sm);
+
+    &:hover {
+      text-decoration-thickness: var(--wim-border-width-thick);
+    }
+
+    &:focus-visible {
+      @include focus.forced-colors-outline;
+
+      box-shadow: var(--wim-shadow-focus);
+    }
+  }
+}

@@ -130,6 +130,7 @@
   "label_ai_prompt": "AI Prompt",
   "label_ai_response_feedback": "AIResponseFeedback",
   "label_ai_smart_search": "AI Smart Search",
+  "label_error_summary": "Error summary",
   "label_alert": "Alert",
   "label_alignment": "Alignment Check",
   "label_app_shell": "AppShell",

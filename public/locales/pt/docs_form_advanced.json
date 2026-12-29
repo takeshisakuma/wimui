@@ -359,6 +359,25 @@
     "richtexteditor_markdown_title": "Markdown",
     "richtexteditor_markdown_desc": "Com format=\"markdown\", value, defaultValue e onChange usam Markdown em vez de HTML. A saída contém apenas o que a barra de ferramentas consegue criar. Markdown não tem sintaxe para sublinhado, então um editor em Markdown não tem sublinhado: o botão de sublinhado fica oculto, e a entrada sublinhada (<u>, sublinhado colado) mantém apenas o texto.",
     "richtexteditor_markdown_input": "A entrada em Markdown passa pelo mesmo schema e pelas mesmas regras de URL que o HTML: URLs inseguras de links e imagens e HTML bruto que o schema não permite são removidos. Estruturas que a barra de ferramentas não cria (código, tabelas, citações, títulos abaixo de h3, listas de tarefas) mantêm o texto como parágrafos simples. ++texto++ não é lido como sublinhado, então textos como C++ ficam como foram digitados.",
-    "richtexteditor_markdown_fixed": "format é lido quando o editor é criado. Alterá-lo depois não converte o conteúdo; para trocar de formato, monte um novo editor (por exemplo, mudando a key)."
+    "richtexteditor_markdown_fixed": "format é lido quando o editor é criado. Alterá-lo depois não converte o conteúdo; para trocar de formato, monte um novo editor (por exemplo, mudando a key).",
+    "errorsummary_design_intent": "Quando um formulário longo falha, os campos a corrigir podem estar fora da tela, e ir direto ao primeiro esconde quantos faltam. O resumo reúne todos em um só lugar, diz como corrigir cada um e leva a pessoa até o campo.",
+    "errorsummary_choice_matrix_desc": "Escolha pela relação entre a mensagem e o campo a que ela se refere.",
+    "errorsummary_choice_self_when": "Um envio falhou e um ou mais campos precisam de correção. Mantenha também o erro abaixo de cada campo.",
+    "errorsummary_choice_fielderror_when": "Um campo está incorreto enquanto a pessoa ainda preenche o formulário. A prop error de cada campo o exibe.",
+    "errorsummary_choice_alert_when": "O problema não é de um campo: a conexão falhou ou a sessão expirou.",
+    "errorsummary_a11y_1": "Quando um envio falha, o foco do teclado vai para o resumo e o leitor de tela lê o título. Ele não tem o papel `alert`: cada erro de campo já tem, e o mesmo texto seria anunciado duas vezes.",
+    "errorsummary_a11y_2": "Pressionar um item move o foco, não só a rolagem. Quando o `id` está em um grupo, como RadioGroup ou DateRangePicker, o foco vai para o controle inválido dentro dele ou para o primeiro.",
+    "errorsummary_a11y_3": "O foco só se move no envio. Erros que surgem ou somem durante a digitação nunca o tiram do lugar.",
+    "errorsummary_scenario_1": "Um cadastro de atacado com contato, escolha de produtos e termos. Três dos doze campos estão errados, e dois estão fora da tela.",
+    "errorsummary_scenario_2": "Uma página de configurações em que o servidor recusa um valor ao salvar. Coloque a mensagem em `errors` e aumente `attempt` quando a resposta chegar.",
+    "errorsummary_best_practice_1": "Use o mesmo texto do erro abaixo do campo e diga como corrigir: “Escolha uma data de entrega”, não “Data inválida”.",
+    "errorsummary_best_practice_2": "Liste os erros na ordem dos campos e mostre o resumo mesmo quando houver apenas um.",
+    "errorsummary_best_practice_3": "Coloque-o no topo do formulário e adicione noValidate ao formulário para que o navegador não interrompa o envio antes.",
+    "errorsummary_best_practice_4": "Após um envio com erro, comece o título da página com “Erro:”. O componente não altera o título da página, então isso cabe ao aplicativo.",
+    "errorsummary_submitted_title": "Após o envio",
+    "errorsummary_submitted_desc": "O resumo recebe o foco, e um contorno mostra para onde ele foi.",
+    "errorsummary_rhf_title": "Com react-hook-form",
+    "errorsummary_rhf_desc": "Desative shouldFocusError. Caso contrário, a biblioteca disputa o foco levando-o ao primeiro campo.",
+    "errorsummary_keyboard_desc": "Após um envio com erro, o foco está no resumo. Tab vai para o primeiro item, Enter leva ao campo, e o próximo Tab continua dali."
   }
 }

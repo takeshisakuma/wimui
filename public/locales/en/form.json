@@ -37,7 +37,8 @@
   },
   "form": {
     "optional": "Optional",
-    "required": "Required"
+    "required": "Required",
+    "error_summary_title": "There is a problem with the form"
   },
   "phone": {
     "number": "Phone number",
