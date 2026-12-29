@@ -12,6 +12,8 @@
  *
  * 対象外: `role="treeitem"`。Enter は選ぶ・開閉は → ← という APG の tree の作法なので、Enter で開かないのが正しい。
  *
+ * `aria-readonly="true"` の引き金も外す。読み取り専用の DatePicker は、値を変えられないように開かないのが正しい（#1475）。
+ *
  * 待ち方: 決まった時間だけ待って測ると、閉じたあとフォーカスを戻すのが遅い部品を外れと読む
  * （11-23 に 180ms 待ちで Popover 系 27 件の誤検出が出た。実際は 250ms 以内に戻っていた）。
  * `expect.poll` で、状態が変わるまで待つ。
@@ -53,6 +55,7 @@ const markTriggers = (page: Page) =>
           s.visibility !== "hidden" &&
           !(e as HTMLButtonElement).disabled &&
           e.getAttribute("aria-disabled") !== "true" &&
+          e.getAttribute("aria-readonly") !== "true" &&
           e.getAttribute("role") !== "treeitem"
         );
       });

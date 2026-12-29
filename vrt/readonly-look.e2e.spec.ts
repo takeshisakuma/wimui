@@ -15,6 +15,10 @@ const frameStyle = async (page: Page, story: string, args = "") => {
   return frame.evaluate((el) => getComputedStyle(el).borderTopStyle);
 };
 
+test("Input: a field that opens something keeps a solid frame even though it cannot be typed in", async ({ page }) => {
+  expect(await frameStyle(page, "components-basic-inputs-input--select-like")).toBe("solid");
+});
+
 for (const [name, story] of [
   ["Input", "components-basic-inputs-input--read-only"],
   ["Textarea", "components-basic-inputs-textarea--read-only"],
