@@ -21,7 +21,7 @@
     "persistent": "Persistent",
     "persistent_manual": "Persistent (Manual close)",
     "placement": "Placement",
-    "popconfirm_usage": "Final confirmation before irreversible operations like deletion.",
+    "popconfirm_usage": "Confirming an action that affects a single item, such as deleting one entry, right before it runs.",
     "result_usage": "Highlighting results like completion, failure, or 404.",
     "snackbar_usage": "Short notifications like action success.",
     "temp_auto": "Temporary (Auto close)",
