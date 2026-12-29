@@ -94,6 +94,20 @@ export const Disabled: Story = {
   },
 };
 
+export const ReadOnly: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Label label={t("story.textarea_label_remarks")}>
+        <Textarea {...args} defaultValue={t("story.textarea_readonly_value")} />
+      </Label>
+    );
+  },
+  args: {
+    readOnly: true,
+  },
+};
+
 export const FullWidth: Story = {
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);

@@ -235,6 +235,7 @@
     "textarea_label_message": "メッセージ",
     "textarea_label_motivation": "志望動機",
     "textarea_label_remarks": "備考",
+    "textarea_readonly_value": "平日の午前に配達してください",
     "textarea_placeholder_asap": "なるべく早く回答をお願いします。",
     "textarea_placeholder_engineer": "フロントエンドエンジニアとして3年の経験があり、主にReactとTypeScriptを使用しています。",
     "textarea_placeholder_error": "不明なエラーにより処理が中断されましたと表示されてしまい、使用できません。",

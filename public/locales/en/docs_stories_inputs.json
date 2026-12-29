@@ -228,6 +228,7 @@
     "textarea_label_message": "Message",
     "textarea_label_motivation": "Motive for application",
     "textarea_label_remarks": "Remarks",
+    "textarea_readonly_value": "Deliver on weekday mornings",
     "textarea_placeholder_asap": "Please reply as soon as possible.",
     "textarea_placeholder_engineer": "I have 3 years of experience as a frontend engineer, mainly using React and TypeScript.",
     "textarea_placeholder_error": "It says the process was interrupted due to an unknown error and I can't use it.",
