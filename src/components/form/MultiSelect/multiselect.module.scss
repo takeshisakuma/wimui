@@ -63,10 +63,6 @@
         color: inherit;
       }
 
-      .icon {
-        color: inherit;
-      }
-
       :global(.wim-chip) {
         color: var(--wim-color-text-on-disabled);
       }
@@ -124,31 +120,5 @@
       color: var(--wim-color-text-accent);
       background-color: oklch(from var(--wim-color-primary) l c h / 0.1);
     }
-  }
-
-  .icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--wim-color-text-secondary);
-  }
-
-  .clear {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--wim-spacing-xs);
-    color: var(--wim-color-text-secondary);
-    cursor: pointer;
-    background: none;
-    border: none;
-    border-radius: var(--wim-radius-sm);
-    transition:
-      color var(--wim-transition-base),
-      background-color var(--wim-transition-base),
-      border-color var(--wim-transition-base),
-      box-shadow var(--wim-transition-base),
-      outline-color var(--wim-transition-base),
-      opacity var(--wim-transition-base);
   }
 }

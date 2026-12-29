@@ -72,10 +72,6 @@
       .value.placeholder {
         color: inherit;
       }
-
-      .icon {
-        color: inherit;
-      }
     }
   }
 
@@ -88,44 +84,6 @@
 
     &.placeholder {
       color: var(--wim-color-text-placeholder);
-    }
-  }
-
-  .icons {
-    display: flex;
-    gap: var(--wim-spacing-xs);
-    align-items: center;
-    margin-left: var(--wim-spacing-sm);
-  }
-
-  .icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--wim-color-text-secondary);
-  }
-
-  .clear {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--wim-spacing-xs);
-    color: var(--wim-color-text-secondary);
-    cursor: pointer;
-    background: none;
-    border: none;
-    border-radius: var(--wim-radius-sm);
-    transition:
-      color var(--wim-transition-base),
-      background-color var(--wim-transition-base),
-      border-color var(--wim-transition-base),
-      box-shadow var(--wim-transition-base),
-      outline-color var(--wim-transition-base),
-      opacity var(--wim-transition-base);
-
-    &:hover {
-      color: var(--wim-color-danger);
-      background-color: var(--wim-color-ghost-bg-hover);
     }
   }
 
@@ -228,68 +186,5 @@
     overflow: hidden;
     background-color: var(--wim-color-line);
     opacity: var(--wim-opacity-dim);
-  }
-
-  /* Native Select Styles */
-  .native {
-    .nativeWrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .select {
-      box-sizing: border-box;
-      width: 100%;
-      min-height: var(--wim-height-md);
-      padding: var(--wim-spacing-md) calc(var(--wim-spacing-md) * 2.5) var(--wim-spacing-md) var(--wim-spacing-md);
-      font-family: inherit;
-      font-size: var(--wim-font-size-md);
-      line-height: var(--wim-line-height-normal);
-      color: var(--wim-color-text-primary);
-      appearance: none;
-      cursor: pointer;
-      background-color: var(--wim-color-surface);
-      border: var(--wim-border-width-thin) solid var(--wim-color-line);
-      border-radius: var(--wim-radius-component);
-      transition:
-        border-color var(--wim-transition-fast),
-        box-shadow var(--wim-transition-fast);
-
-      &:hover:not(:disabled) {
-        border-color: var(--wim-color-primary);
-      }
-
-      &:focus {
-        @include focus.forced-colors-outline;
-
-        border-color: var(--wim-color-focus-outline);
-        box-shadow: var(--wim-shadow-field-focus);
-      }
-
-      &:disabled {
-        color: var(--wim-color-text-on-disabled);
-        cursor: not-allowed;
-        background-color: var(--wim-color-disabled);
-        border-color: var(--wim-color-disabled);
-
-        &::placeholder {
-          color: var(--wim-color-text-on-disabled);
-        }
-      }
-    }
-
-    .icon {
-      position: absolute;
-      right: var(--wim-spacing-md);
-      color: var(--wim-color-text-secondary);
-      pointer-events: none;
-    }
-
-    .select:disabled ~ .icon,
-    .nativeWrapper:has(.select:disabled) .icon {
-      color: var(--wim-color-text-on-disabled);
-    }
   }
 }
