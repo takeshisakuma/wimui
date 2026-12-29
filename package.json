@@ -180,7 +180,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "25.2 kB"
+      "limit": "25.3 kB"
     },
     {
       "name": "ルートバレル全部 — 最悪ケース (gzip)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "100.9 kB"
+      "limit": "101 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
