@@ -87,6 +87,8 @@ export const CounterTextarea = React.forwardRef<HTMLTextAreaElement, CounterText
             fullWidth={fullWidth}
             label={undefined}
             error={undefined}
+            // エラー文は外の枠が出す。中には、エラーの状態（枠の色と aria-invalid）だけを渡す
+            intent={props.error ? "danger" : props.intent}
             className={styles.textarea}
             // 利用者が渡した参照を捨てない（T328）
             aria-labelledby={labelId ?? props["aria-labelledby"]}

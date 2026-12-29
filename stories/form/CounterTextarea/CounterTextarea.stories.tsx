@@ -47,3 +47,21 @@ export const Variants: Story = {
     );
   },
 };
+
+// 上限を超えた文章を、保存済みの値として受け取った姿。エラーは欄の枠・文・aria-invalid の 3 つで伝わる。
+export const Danger: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <div style={{ width: "100%", maxWidth: 800, margin: "0 auto" }}>
+        <CounterTextarea
+          {...args}
+          label={t("story.counter_textarea_label")}
+          error={t("story.textarea_error_10chars")}
+          defaultValue={t("story.counter_textarea_placeholder")}
+          maxLength={10}
+        />
+      </div>
+    );
+  },
+};
