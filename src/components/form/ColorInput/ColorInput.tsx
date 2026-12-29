@@ -119,6 +119,10 @@ export const ColorInput = ({
           className={styles.swatch}
           value={swatchValue}
           onChange={handleSwatch}
+          // HTML の readonly は type="color" に効かないので、選ぶ面を開くところで止める
+          onClick={(e) => {
+            if (props.readOnly) e.preventDefault();
+          }}
           disabled={props.disabled}
           aria-label={t("colorinput.swatch")}
           tabIndex={-1}
