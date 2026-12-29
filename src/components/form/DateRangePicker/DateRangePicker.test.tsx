@@ -15,6 +15,21 @@ describe("DateRangePicker", () => {
     expect(screen.getByText("~")).toBeInTheDocument();
   });
 
+  // T475
+  it("disables both fields and the group, even when one side asks to stay enabled", () => {
+    render(<DateRangePicker disabled startProps={{ placeholder: "Start", disabled: false }} endProps={{ placeholder: "End" }} />);
+    expect(screen.getByPlaceholderText("Start")).toBeDisabled();
+    expect(screen.getByPlaceholderText("End")).toBeDisabled();
+    expect(screen.getByRole("group")).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("still lets one side be disabled on its own", () => {
+    render(<DateRangePicker startProps={{ placeholder: "Start" }} endProps={{ placeholder: "End", disabled: true }} />);
+    expect(screen.getByPlaceholderText("Start")).toBeEnabled();
+    expect(screen.getByPlaceholderText("End")).toBeDisabled();
+    expect(screen.getByRole("group")).not.toHaveAttribute("aria-disabled");
+  });
+
   it("propagates error state to both inputs and the group", () => {
     render(
       <DateRangePicker

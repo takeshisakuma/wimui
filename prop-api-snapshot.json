@@ -3760,6 +3760,10 @@
       "required": false,
       "type": "string"
     },
+    "DateRangePicker.disabled": {
+      "required": false,
+      "type": "boolean"
+    },
     "DateRangePicker.endProps": {
       "required": false,
       "type": "React.ComponentProps<typeof DatePicker>"

@@ -20,6 +20,8 @@ type DateRangePickerProps = {
   error?: string;
   /** Whether to show the required indicator */
   required?: boolean;
+  /** Whether both date fields are disabled. To disable only one, use `startProps` or `endProps`. */
+  disabled?: boolean;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
   /** ID of the group of the two date fields. To give an ID to one field, use `startProps` or `endProps`. */
@@ -42,6 +44,7 @@ export const DateRangePicker = ({
   label,
   error,
   required,
+  disabled,
   layout = "vertical",
   id: customId,
   // 見えるラベルを置かないときに、まとまり（`role="group"`）へ名前と説明を付ける口（T329）。
@@ -90,6 +93,7 @@ export const DateRangePicker = ({
         id={customId}
         className={styles.root}
         role="group"
+        aria-disabled={disabled || undefined}
         aria-labelledby={labelId ?? ariaLabelledBy}
         aria-label={label || ariaLabelledBy ? undefined : ariaLabel}
         aria-describedby={[ariaDescribedBy, errorId].filter(Boolean).join(" ") || undefined}
@@ -99,6 +103,7 @@ export const DateRangePicker = ({
             aria-label={startName}
             {...requiredProps}
             {...startProps}
+            disabled={disabled || startProps?.disabled}
             intent={error ? "danger" : startProps?.intent}
             fullWidth
           />
@@ -109,6 +114,7 @@ export const DateRangePicker = ({
             aria-label={endName}
             {...requiredProps}
             {...endProps}
+            disabled={disabled || endProps?.disabled}
             intent={error ? "danger" : endProps?.intent}
             fullWidth
           />

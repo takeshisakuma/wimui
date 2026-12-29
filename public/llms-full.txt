@@ -1234,6 +1234,7 @@ so the unit does not have to be repeated in the label.
     - `label: string` — Field label
     - `error: string` — Error message
     - `required: boolean` — Whether to show the required indicator
+    - `disabled: boolean` — Whether both date fields are disabled. To disable only one, use `startProps` or `endProps`.
     - `layout: "vertical" | "horizontal"` = "vertical" — Layout direction of label and field
     - `id: string` — ID of the group of the two date fields. To give an ID to one field, use `startProps` or `endProps`.
     - `aria-label: string` — Accessible name for the group of the two date fields when no visible `label` is provided.

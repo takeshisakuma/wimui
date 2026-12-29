@@ -189,6 +189,7 @@
     "dateRangePicker_prop_aria-label": "Nome acessível para o grupo dos dois campos de data quando nenhum `label` visível é fornecido.",
     "dateRangePicker_prop_aria-labelledby": "ID do elemento que rotula o grupo dos dois campos de data quando nenhum `label` visível é fornecido.",
     "dateRangePicker_prop_className": "Nomes de classe adicionais",
+    "dateRangePicker_prop_disabled": "Se os dois campos de data ficam desativados. Para desativar apenas um, use `startProps` ou `endProps`.",
     "dateRangePicker_prop_endProps": "Props passadas ao DatePicker da data final",
     "dateRangePicker_prop_error": "Mensagem de erro",
     "dateRangePicker_prop_label": "Rótulo do campo",
