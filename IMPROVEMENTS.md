@@ -376,8 +376,6 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T469 | **ChatUI のツール呼び出しのボタンで、強制カラーのときフォーカスが見えない** | 起票 2026-12-29（定期点検 12-4）。`chat-ui.module.scss` の `button.toolHeader:focus-visible` が、`@include focus.forced-colors-outline` のすぐ下で `outline: none` を書いて打ち消している。残るのは影だけで、強制カラーでは影が描かれない（実測: `ToolCalls` は通常 4,080 画素 → 強制カラー 0、`ToolCallStates` は 1,070 → 0）。2026-11-09 の #1087 から。`check:focus-indicator` は mixin が在ることだけを見て緑を返す。同じ形は `src` の SCSS でこの 1 か所だけ。<br>**終わりの条件**: ①`outline: none` を外し、`npm run measure:focus-forced-colors -- --only chatui` で nothing が 0 ②`check:focus-indicator` が「mixin のあとで outline を消す」形を落とし、直す前のコードで鳴ることを確かめたとき | 未着手 |
-| T468 | **`LoadingOverlay` の作例 `BackdropVariants` の見出しが、白に近い面に白い文字で読めない** | 起票 2026-12-29（定期点検 12-3）。`stories/feedback/LoadingOverlay/LoadingOverlay.stories.tsx` の 2 つの見出しが `--wim-color-text-on-primary`（主色の上に置く文字の色・白）を使い、面は `--wim-color-glass-bg`（light では白に近い）。「Light Backdrop」は light で比 1.01（地 `rgb(253,253,253)`）。「Dark Backdrop」は暗い幕の下で測ると通るが、文字の指定は同じ。部品ではなく作例の問題で、公開物には影響しない。<br>**終わりの条件**: 2 つの見出しを面に合う文字色（`--wim-color-text-primary`）にし、VRT のベースラインを更新したとき | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
