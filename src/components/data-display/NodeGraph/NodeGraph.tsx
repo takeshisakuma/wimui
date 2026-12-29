@@ -23,6 +23,7 @@ import { Icon } from "../../media/Icon/Icon";
 import { PlusIcon, TrashIcon } from "@/icon";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./node-graph.module.scss";
 
 export type { Node as NodeGraphNode, Edge as NodeGraphEdge };
@@ -179,6 +180,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     const handleNameKey = useCallback(
       (event: React.KeyboardEvent<HTMLInputElement>) => {
         event.stopPropagation();
+        if (isComposingKey(event)) return;
         if (event.key === "Enter") {
           event.preventDefault();
           commitAdd();

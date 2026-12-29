@@ -8,6 +8,7 @@ import { Select } from "../../form/Select/Select";
 import { Input } from "../../form/Input/Input";
 import { Button } from "../../form/Button/Button";
 import { useAnnounce } from "../../_internal/useAnnounce";
+import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./pagination.module.scss";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/icon";
 
@@ -243,6 +244,7 @@ export const Pagination = ({
   };
 
   const handleQuickJump = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (isComposingKey(e)) return;
     if (e.key === "Enter") {
       executeJump();
     }

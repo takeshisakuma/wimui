@@ -7,6 +7,7 @@ import { InputBase } from "../InputBase/InputBase";
 import { FieldTemplate } from "../FieldTemplate/FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
+import { isComposingKey } from "../../_internal/composingKey";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import styles from "./tag-input.module.scss";
 
@@ -134,6 +135,7 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (isComposingKey(e)) return;
       if (e.key === "Enter" || e.key === ",") {
         e.preventDefault();
         addTags(inputValue);

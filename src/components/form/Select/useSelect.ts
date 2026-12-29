@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import type { SelectOption, SelectOptionGroup, SelectProps } from "./Select";
 import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
+import { isComposingKey } from "../../_internal/composingKey";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 
 type UseSelectParams = Pick<
@@ -140,6 +141,7 @@ export function useSelect({
   const typeahead = useTypeahead();
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (isComposingKey(e)) return;
     setIsKeyboardNavigating(true);
     if (disabled) return;
 

@@ -11,6 +11,7 @@ import styles from "./tree-select.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
+import { isComposingKey } from "../../_internal/composingKey";
 import { FieldWidth } from "../../../types/tokens";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 
@@ -369,7 +370,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(({
                 aria-labelledby={labelId || ariaLabelledBy}
                 aria-label={label ? undefined : (ariaLabel || placeholderStr)}
                 onKeyDown={(e) => {
-                  if (e.key !== "Escape") return;
+                  if (e.key !== "Escape" || isComposingKey(e)) return;
                   e.preventDefault();
                   e.stopPropagation();
                   setIsOpen(false);

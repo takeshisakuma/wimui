@@ -16,6 +16,7 @@ import { Icon } from "../../media/Icon/Icon";
 import { FocusTrap } from "../../overlay/FocusTrap/FocusTrap";
 import { BaseListItem } from "../../_internal/BaseListItem";
 import { useEscapeLayer } from "../../_internal/escapeStack";
+import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./command-palette.module.scss";
 import { SearchIcon } from "@/icon";
 
@@ -281,6 +282,7 @@ export const CommandPaletteContent = ({
                   onMouseMove={handleMouseMove}
                   data-keyboard-nav={isKeyboardNavigating}
                   onKeyDown={(e) => {
+                    if (isComposingKey(e)) return;
                     setIsKeyboardNavigating(true);
                     
                     // Query items in the DOM to get the most accurate count

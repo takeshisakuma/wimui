@@ -3,6 +3,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Textarea } from "../../form/Textarea/Textarea";
 import { BaseListItem } from "../../_internal/BaseListItem";
 import { mergeRefs } from "../../_internal/mergeRefs";
+import { isComposingKey } from "../../_internal/composingKey";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import styles from "./mentions.module.scss";
 
@@ -156,6 +157,7 @@ export const Mentions = forwardRef<HTMLDivElement, MentionsProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (isComposingKey(e)) return;
       if (isOpen && filteredOptions.length > 0) {
         if (e.key === "ArrowDown") {
           e.preventDefault();

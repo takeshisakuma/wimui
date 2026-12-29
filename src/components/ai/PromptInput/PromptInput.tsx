@@ -6,6 +6,7 @@ import { Icon } from "../../media/Icon/Icon";
 import { SendIcon, PaperclipIcon } from "@/icon";
 import { useAutoResize } from "../../../hooks/useAutoResize";
 import { FieldCharacterCount } from "../../_internal/FieldCharacterCount/FieldCharacterCount";
+import { isComposingKey } from "../../_internal/composingKey";
 import { FieldTemplate } from "../../form/FieldTemplate";
 import styles from "./prompt-input.module.scss";
 
@@ -117,6 +118,7 @@ export const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProp
 
     const handleKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (isComposingKey(e)) return;
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
           handleSubmit();
