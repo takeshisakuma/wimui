@@ -167,19 +167,6 @@
   }
 
   .menuItem {
-    // Handling focus state for keyboard navigation
-    // This is applied on top of BaseListItem via :global
-    // 一覧は body の影の箱にあるので、部品の根（.root）からは辿れない。一覧の側の属性で見る（T432）
-    .dropdown[data-keyboard-nav="true"] &.active {
-      z-index: 1;
-      box-shadow: var(--wim-shadow-focus);
-    }
-
-    &.active {
-      font-weight: var(--wim-font-weight-medium);
-      color: var(--wim-color-text-accent);
-    }
-
     &.selected {
       font-weight: var(--wim-font-weight-medium);
       color: var(--wim-color-text-accent);
