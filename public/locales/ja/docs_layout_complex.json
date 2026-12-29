@@ -12,6 +12,7 @@
     "accordion_best_practice_1": "トリガー（見出し）には、中身を推測しやすい明確なラベルを付けてください。",
     "accordion_best_practice_2": "重要な通知や、ユーザーが見逃してはならない必須の操作などは、アコーディオンの中に隠さないようにしてください。",
     "accordion_choice_accordion_when": "FAQや詳細設定など、複数の関連トピックを縦に並べ、ユーザーが必要なものだけを選んで読めるようにしたい場合。",
+    "accordion_choice_disclosure_when_label": "1 か所だけの開閉",
     "accordion_choice_disclosure_when": "「詳細を表示」のような、単一の断片的な情報を開閉したいだけの非常にシンプルな場合。",
     "accordion_choice_matrix_desc": "情報の優先順位と、ページ上の占有スペースの許容度に応じて選択します。",
     "accordion_choice_tabs_when": "各トピックの重要度が非常に高く、かつ情報の種類が明確に分かれており、素早く切り替えて比較したい場合。",

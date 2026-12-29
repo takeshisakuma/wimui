@@ -256,6 +256,7 @@
     "passwordStrength_choice_passwordinput_when": "When only hidden input is required without visual feedback.",
     "passwordStrength_choice_passwordstrength_when": "When password security is a priority for the application.",
     "passwordStrength_design_intent": "To encourage users to create stronger passwords by providing immediate visual feedback during the registration or password change process.",
+    "passwordstrength_interactive_example_desc": "Linked with a password input to show real-time updates.",
     "passwordstrength_interactive_example": "Interactive Example",
     "passwordStrength_keyboard_desc": "It does not receive keyboard focus. It updates as the linked input changes.",
     "passwordStrength_level_0_desc": "Very vulnerable. Extremely short or simple.",

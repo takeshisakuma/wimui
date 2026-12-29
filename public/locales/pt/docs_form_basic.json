@@ -268,6 +268,7 @@
     "passwordinput_scenario_account": "Definições de Conta: Confirmar palavras-passe atuais ou definir novas.",
     "passwordinput_scenario_login": "Formulário de Login: Entrada de senha.",
     "passwordinput_title": "Entrada de Senha",
+    "passwordstrength_interactive_example_desc": "Ligado a um campo de senha para mostrar a atualização em tempo real.",
     "passwordstrength_interactive_example": "Exemplo interativo",
     "radioGroup_desc": "Botões de rádio com estado compartilhado",
     "radio_a11y_group": "Envolva em role=\"radiogroup\" para informar as tecnologias de apoio que as escolhas estão relacionadas.",
