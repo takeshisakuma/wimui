@@ -15491,6 +15491,7 @@
       "dateRangePicker_prop_aria-label": "Accessible name for the group of the two date fields when no visible `label` is provided.",
       "dateRangePicker_prop_aria-labelledby": "ID of the element that labels the group of the two date fields when no visible `label` is provided.",
       "dateRangePicker_prop_className": "Additional class names",
+      "dateRangePicker_prop_disabled": "Whether both date fields are disabled. To disable only one, use `startProps` or `endProps`.",
       "dateRangePicker_prop_endProps": "Props passed to the end-date DatePicker",
       "dateRangePicker_prop_error": "Error message",
       "dateRangePicker_prop_label": "Field label",

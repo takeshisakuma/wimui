@@ -189,6 +189,7 @@
     "dateRangePicker_prop_aria-label": "見えるラベル（`label`）を渡さないときの、2 つの日付欄のまとまりの名前。",
     "dateRangePicker_prop_aria-labelledby": "見えるラベル（`label`）を渡さないときに、2 つの日付欄のまとまりの名前になる要素の ID。",
     "dateRangePicker_prop_className": "追加のクラス名",
+    "dateRangePicker_prop_disabled": "2 つの日付の欄を、どちらも無効にするか。片方だけなら `startProps` か `endProps` で渡す",
     "dateRangePicker_prop_endProps": "終了日の DatePicker に渡す props",
     "dateRangePicker_prop_error": "エラーメッセージ",
     "dateRangePicker_prop_label": "フィールドのラベル",

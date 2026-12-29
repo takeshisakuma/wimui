@@ -34,6 +34,11 @@ export const Default: Story = {
   },
 };
 
+export const Disabled: Story = {
+  ...Default,
+  args: { disabled: true },
+};
+
 // 開いた姿。ほかのストーリーは閉じたまま撮られるので、開いた中身を変えても VRT と a11y の CI が
 // 動かなかった。docs ページでは play が走らず閉じた姿になるので、載せても意味がない。
 export const Open: Story = {
