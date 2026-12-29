@@ -367,4 +367,31 @@ describe("Select", () => {
     fireEvent.keyDown(trigger, { key: "o" });
     expect(screen.queryByRole("listbox")).toBeNull();
   });
+
+  it("検索欄では空白を打てる。候補にいても選ばず、Enter で選ぶ", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const cities = [
+      { value: "newark", label: "Newark" },
+      { value: "ny", label: "New York" },
+    ];
+    render(<Select options={cities} searchable searchPlaceholder="Search..." onChange={onChange} />);
+
+    await user.click(screen.getByRole("combobox"));
+    const search = screen.getByPlaceholderText("Search...");
+    await user.type(search, "New{ArrowDown} Y");
+
+    expect(search).toHaveValue("New Y");
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("検索できる設定でも、引き金の上の空白は一覧を開く", async () => {
+    render(<Select options={options} searchable searchPlaceholder="Search..." />);
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: " " });
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeNull());
+  });
 });
