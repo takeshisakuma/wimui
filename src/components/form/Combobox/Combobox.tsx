@@ -9,6 +9,7 @@ import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useFormReset } from "../../_internal/HiddenFormValue";
+import { isComposingKey } from "../../_internal/composingKey";
 import { useAnnounceAppearance } from "../../_internal/useAnnounce";
 import styles from "./combobox.module.scss";
 
@@ -144,6 +145,7 @@ export const Combobox = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (isComposingKey(e)) return;
     setIsKeyboardNavigating(true);
     if (!isOpen && e.key === "ArrowDown") {
       setIsOpen(true);

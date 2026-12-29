@@ -5,6 +5,7 @@ import { commonNs } from "@/i18n/generated/common";
 import { Input } from "../Input/Input";
 import { IconButton } from "../IconButton/IconButton";
 import { FieldTemplate } from "../FieldTemplate";
+import { isComposingKey } from "../../_internal/composingKey";
 import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import localStyles from "./inline-edit.module.scss";
 
@@ -116,6 +117,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (isComposingKey(e)) return;
       if (e.key === "Enter") {
         e.preventDefault();
         handleSave();

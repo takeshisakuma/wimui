@@ -9,6 +9,7 @@ import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import { FieldCharacterCount } from "../../_internal/FieldCharacterCount/FieldCharacterCount";
 import styles from "./smart-search-input.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { isComposingKey } from "../../_internal/composingKey";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 
 export interface SmartSearchInputProps extends Omit<React.ComponentPropsWithoutRef<"textarea">, "onChange" | "onSubmit"> {
@@ -110,6 +111,7 @@ export const SmartSearchInput = forwardRef<HTMLTextAreaElement, SmartSearchInput
 
     const handleKeyDown = useCallback(
       (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (isComposingKey(e)) return;
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
           handleSubmit();

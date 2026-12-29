@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { isComposingKey } from "./composingKey";
 
 /**
  * Escape で閉じる層の重なり（T408）。開いた面の中でさらに面を開いたとき、Escape を受けるのは
@@ -17,7 +18,8 @@ type Layer = { onEscape: (event: KeyboardEvent) => void };
 const layers: Layer[] = [];
 
 const handleKeyDown = (event: KeyboardEvent) => {
-  if (event.key !== "Escape" || event.defaultPrevented) return;
+  // 変換を取り消す Escape で、入力欄を囲む面まで閉じない
+  if (event.key !== "Escape" || event.defaultPrevented || isComposingKey(event)) return;
   const top = layers[layers.length - 1];
   if (!top) return;
   event.preventDefault();

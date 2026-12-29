@@ -9,6 +9,7 @@ import { commonNs } from "@/i18n/generated/common";
 import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { PlusIcon, TrashIcon, ChevronDownIcon, ChevronRightIcon } from "@/icon";
 import { VisualUppercase } from "../../_internal/VisualUppercase";
+import { isComposingKey } from "../../_internal/composingKey";
 
 export interface JsonViewerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The JSON data to display */
@@ -153,6 +154,7 @@ const EditableValue = ({
       onChange={(e) => setTempValue(e.target.value)}
       onBlur={handleBlur}
       onKeyDown={(e) => {
+        if (isComposingKey(e)) return;
         if (e.key === "Enter") handleBlur();
         if (e.key === "Escape") {
           // 止めないと、外側の Dialog まで同じ Escape で閉じる

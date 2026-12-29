@@ -18,6 +18,7 @@ import {
 import { useAutoResize } from "../../../hooks/useAutoResize";
 import styles from "./chat-ui.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { isComposingKey } from "../../_internal/composingKey";
 import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 
 export interface ChatContainerProps extends React.ComponentPropsWithoutRef<"div"> {
@@ -464,6 +465,7 @@ export const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (isComposingKey(e)) return;
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
         handleSend();
