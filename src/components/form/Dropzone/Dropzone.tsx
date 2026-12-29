@@ -42,6 +42,8 @@ type DropzoneProps = {
   layout?: "vertical" | "horizontal";
   /** Size of the drop area */
   size?: InteractiveAreaProps["size"];
+  /** ID of the drop area, the element that takes focus */
+  id?: string;
   /** Accessible name for the drop area when no visible `label` is provided. */
   "aria-label"?: string;
   /** ID of the element that labels the drop area when no visible `label` is provided. */
@@ -67,6 +69,7 @@ export const Dropzone = ({
   required,
   layout = "vertical",
   size = "md",
+  id: customId,
   // 見えるラベルを置かないときに、操作要素へ名前と説明を付ける口（T340）。以前は受ける口が無く、
   // 渡しても黙って捨てられていた。
   "aria-label": ariaLabel,
@@ -159,6 +162,7 @@ export const Dropzone = ({
       />
       {nameSource === nameId && <VisuallyHidden id={nameId}>{ariaLabel}</VisuallyHidden>}
       <InteractiveArea
+        id={customId}
         size={size}
         isDragging={isDragging}
         disabled={disabled}

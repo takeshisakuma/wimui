@@ -35,7 +35,7 @@ export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<"div">,
   required?: boolean;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
-  /** Custom ID */
+  /** ID of the slider handle, the element that takes focus */
   id?: string;
   /** Whether to render as a child element. */
   asChild?: boolean;
@@ -234,6 +234,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
               ref={thumbRef}
               className={styles.thumb}
               style={{ left: `${percentage}%` }}
+              id={customId}
               role="slider"
               aria-valuemin={min}
               aria-valuemax={max}

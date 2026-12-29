@@ -52,7 +52,7 @@ export type MultiSelectProps = {
   defaultValue?: string[];
   /** Whether to show a clear button to remove all selections */
   allowClear?: boolean;
-  /** Unique ID for the component */
+  /** ID of the trigger, the element that takes focus */
   id?: string;
   /** Accessible label for the trigger when no visible label is provided */
   "aria-label"?: string;
@@ -101,7 +101,7 @@ export const MultiSelect = ({
   const listId = `${id}-list`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const triggerId = `${id}-trigger`;
+  const triggerId = customId || `${id}-trigger`;
 
   const isControlled = value !== undefined;
   const currentValues = isControlled ? value : internalValue;

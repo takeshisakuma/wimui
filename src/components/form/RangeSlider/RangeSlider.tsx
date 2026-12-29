@@ -40,7 +40,7 @@ type RangeSliderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | 
   required?: boolean;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
-  /** Custom ID */
+  /** ID of the element that wraps the two handles */
   id?: string;
   /** Accessible label when no visible label is provided */
   "aria-label"?: string;
@@ -302,6 +302,7 @@ export const RangeSlider = ({
       className={className}
     >
       <Component
+        id={customId}
         role="presentation"
         data-testid="range-slider-root"
         className={classNames(

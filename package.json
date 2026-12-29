@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "230.3 kB"
+      "limit": "230.4 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "100.6 kB"
+      "limit": "100.7 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
