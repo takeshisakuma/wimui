@@ -13,6 +13,8 @@
     "heading_design_intent": "Headingは、コンテンツの階層構造を明確にするためのスタイリングされたテキストを提供します。セマンティックなHTML要素（h1〜h6）を使用し、アクセシビリティとSEOを考慮した設計になっています。",
     "heading_keyboard_desc": "標準的な Tab フォーカス以外、特定のキーボードインタラクションを必要としません。",
     "heading_levels": "見出しレベル",
+    "heading_wrapping": "長い見出し",
+    "heading_wrapping_desc": "折り返す見出しは、行の長さがそろいます。最後の行に 1〜2 文字だけが残りません。日本語は、対応しているブラウザーでは言葉の途中ではなく文節で区切れます。自分で決めたいときは、`style` で `text-wrap` を上書きします。",
     "heading_levels_desc": "見出しの水準は、tag プロパティで h1 から h6 まで選べます。",
     "heading_long_desc": "見出しコンポーネントの詳細情報と使用方法について説明します。",
     "heading_scenario_1": "記事のタイトルや章の見出しとして使用する。",

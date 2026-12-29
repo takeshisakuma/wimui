@@ -13,6 +13,8 @@
     "heading_design_intent": "O Heading fornece texto estilizado para esclarecer as hierarquias de conteúdo. Ele usa elementos HTML semânticos (h1-h6) e foi projetado com acessibilidade e SEO em mente.",
     "heading_keyboard_desc": "Este componente não requer interação específica do teclado além do foco padrão do Tab.",
     "heading_levels": "Níveis de Cabeçalho",
+    "heading_wrapping": "Títulos longos",
+    "heading_wrapping_desc": "Um título que quebra em várias linhas fica com linhas de comprimento parecido, sem uma palavra curta sozinha na última. Em japonês, a quebra ocorre entre expressões, e não dentro de uma palavra, nos navegadores compatíveis. Para definir as quebras, sobrescreva `text-wrap` em `style`.",
     "heading_levels_desc": "Escolha o nível do título com a prop tag, de h1 a h6.",
     "heading_long_desc": "Fornece informações detalhadas e uso para o componente Heading.",
     "heading_scenario_1": "Usado para títulos de artigos ou cabeçalhos de capítulos.",

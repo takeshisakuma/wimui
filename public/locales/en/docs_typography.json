@@ -13,6 +13,8 @@
     "heading_design_intent": "Heading provides styled text for clarifying content hierarchies. It uses semantic HTML elements (h1-h6) and is designed with accessibility and SEO in mind.",
     "heading_keyboard_desc": "This component does not require specific keyboard interaction beyond standard Tab focus.",
     "heading_levels": "Heading Levels",
+    "heading_wrapping": "Long headings",
+    "heading_wrapping_desc": "A heading that wraps gets lines of similar length, so the last line does not end up with a single short word. Japanese headings also break between phrases, not inside a word, in browsers that support it. To set the breaks yourself, override `text-wrap` in `style`.",
     "heading_levels_desc": "Choose the heading level with the tag prop, from h1 to h6.",
     "heading_long_desc": "Provides detailed information and usage for the Heading component.",
     "heading_scenario_1": "Used for article titles or chapter headings.",

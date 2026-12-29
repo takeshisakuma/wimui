@@ -47,9 +47,18 @@ $line-heights: (
     /* 見出しは自動ハイフネーション（lang.scss の hyphens: auto）の対象外 */
     hyphens: manual;
 
+    /* 折り返す見出しの、行の長さをそろえる。最後の行に 1〜2 文字だけ残らない（T476）。1 行の見出しは変わらない */
+    text-wrap: balance;
+
     &:lang(ja) {
       line-height: var(--wim-line-height-snug-jp);
       letter-spacing: var(--wim-letter-spacing-normal);
+
+      /* 日本語はどの文字の間でも折り返せるので、長さをそろえるだけだと「オンボーディン / グ」のように
+         言葉の途中で切れる。文節で区切る（未対応のブラウザーは読み飛ばし、これまでどおり折り返す）。
+         1 行に入りきらない長い言葉がはみ出さないよう、そのときだけ途中で折り返す */
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
     }
 
     /* テキスト段の最小サイズは詰めない（本文相当で詰めると可読性が落ちる） */
