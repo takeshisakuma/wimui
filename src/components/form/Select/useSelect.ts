@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import type { SelectOption, SelectOptionGroup, SelectProps } from "./Select";
 import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import { isComposingKey } from "../../_internal/composingKey";
@@ -99,14 +99,30 @@ export function useSelect({
     }
   }, [focusedIndex]);
 
+  // 開いた時点で、いまの項目を決めておく（T473）。選択済みがあればその項目、無ければ最初の選べる項目。
+  // 以前はどの項目も選ばれておらず、開いた直後の Enter では何も起きなかった（MultiSelect / Combobox /
+  // Cascader は、最初の項目から始まる）
+  const openList = () => {
+    const canStart = (option: SelectOption) => !option.disabled && option.type !== "separator";
+    const selected = flatOptions.findIndex((option) => canStart(option) && option.value === currentValue);
+    setSearchValue("");
+    setFocusedIndex(selected >= 0 ? selected : flatOptions.findIndex(canStart));
+    setIsOpen(true);
+  };
+
+  // 一覧は開いた次の描画で現れるので、上の scrollIntoView は、開いた時点の項目には届かない。現れたときに、
+  // いまの項目が見えるところまで一覧だけを送る（ページは動かさない。面の位置がまだ決まっていないため）
+  const listRef = useCallback((list: HTMLUListElement | null) => {
+    const item = list?.querySelector("[data-current]");
+    if (!list || !item) return;
+    const below = item.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+    if (below > 0) list.scrollTop += below;
+  }, []);
+
   const handleToggle = () => {
-    if (!disabled) {
-      setIsOpen(!isOpen);
-      if (!isOpen) {
-        setSearchValue("");
-        setFocusedIndex(-1);
-      }
-    }
+    if (disabled) return;
+    if (isOpen) setIsOpen(false);
+    else openList();
   };
 
   const handleSelect = (option: SelectOption) => {
@@ -186,7 +202,7 @@ export function useSelect({
         // 検索欄の空白は文字。候補を選ぶのは Enter だけにする（「New York」のように打てなくなる）
         if (e.key === " " && e.target === searchInputRef.current) break;
         if (!isOpen) {
-          setIsOpen(true);
+          openList();
         } else if (focusedIndex >= 0 && filteredOptions[focusedIndex]) {
           handleSelect(filteredOptions[focusedIndex]);
         }
@@ -222,7 +238,7 @@ export function useSelect({
 
       case "ArrowDown":
         e.preventDefault();
-        setIsOpen(true);
+        openList();
         break;
     }
   };
@@ -242,6 +258,7 @@ export function useSelect({
     triggerRef,
     searchInputRef,
     listItemsRef,
+    listRef,
     currentValue,
     flatOptions,
     filteredOptions,
