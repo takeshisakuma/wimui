@@ -27,6 +27,7 @@
  *                          a. `outline: none` / `0` で消し、影や背景を代わりにしている
  *                          b. フォーカス色の影（`--wim-shadow-focus` 系 / `--wim-color-focus-outline`）
  *                             があり、outline の宣言が無い（本体で outline を消している部品）
+ *                          c. mixin のあとで `outline: none` / `0` を書き、打ち消している（T469）
  *                        **実際に見えるかは `measure:focus-forced-colors` で測る**（親が切り取る・
  *                        別の規則が勝つ、はここからは分からない）。
  *
@@ -100,7 +101,14 @@ export function scan(files, { honourExcuses = true } = {}) {
       // この行を読み始めた時点のブロックが開いているなら、その宣言を集める
       const top = stack[stack.length - 1];
       const decl = line.match(/^\s*([\w-]+)\s*:\s*(.*?);?\s*$/);
-      if (top && decl && !line.includes('{')) top.decls.push({ prop: decl[1], value: decl[2], line: i });
+      if (top && decl && !line.includes('{')) {
+        top.decls.push({ prop: decl[1], value: decl[2], line: i });
+        // mixin のあとで outline を消すと、透明の outline は打ち消される（T469・ChatUI）
+        if (top.forcedColorsOutline && /^outline(-style)?$/.test(decl[1]) && /^(none|0)\b/.test(decl[2].trim())) {
+          top.forcedColorsOutline = false;
+          top.cancelled = i;
+        }
+      }
       if (top && FORCED_COLORS_MIXIN.test(line)) top.forcedColorsOutline = true;
       for (const c of line) {
         if (c === '{') {
@@ -125,7 +133,8 @@ export function scan(files, { honourExcuses = true } = {}) {
             const kept = outlines.some((d) => d !== removed);
             const others = b.decls.filter((d) => ALT_INDICATOR.test(d.prop) && d.prop !== 'outline' && !/^none\b/.test(d.value.trim()));
             const focusShadow = b.decls.find((d) => d.prop === 'box-shadow' && FOCUS_SHADOW.test(d.value));
-            if (!kept) {
+            if (b.cancelled !== undefined) push('focus-forced-colors', 'mixin のあとで outline を消していて、打ち消している（強制カラーで消える）', b.cancelled);
+            else if (!kept) {
               // 代わりの表示が無い「消すだけ」は focus-hidden の持ち分（マウス用の定番もそちらで判定する）
               if (removed && isFocus && others.length > 0) push('focus-forced-colors', 'outline を消して影や背景だけで示している（強制カラーで消える）', removed.line);
               else if (!removed && focusShadow) push('focus-forced-colors', 'フォーカス色の影だけで、outline が無い（強制カラーで消える）', focusShadow.line);

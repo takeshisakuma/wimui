@@ -274,7 +274,6 @@
     &:focus-visible {
       @include focus.forced-colors-outline;
 
-      outline: none;
       box-shadow: var(--wim-shadow-focus-ring);
     }
   }

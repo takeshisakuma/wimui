@@ -181,7 +181,7 @@ export const BackdropVariants: Story = {
             background: "var(--wim-color-glass-bg)",
           }}
         >
-          <div style={{ padding: "20px", color: "var(--wim-color-text-on-primary)" }}>
+          <div style={{ padding: "20px", color: "var(--wim-color-text-primary)" }}>
             <h4>{t("story.loading_overlay_light_backdrop")}</h4>
           </div>
           <LoadingOverlay
@@ -199,7 +199,7 @@ export const BackdropVariants: Story = {
             background: "var(--wim-color-glass-bg)",
           }}
         >
-          <div style={{ padding: "20px", color: "var(--wim-color-text-on-primary)" }}>
+          <div style={{ padding: "20px", color: "var(--wim-color-text-primary)" }}>
             <h4>{t("story.loading_overlay_dark_backdrop")}</h4>
           </div>
           <LoadingOverlay
