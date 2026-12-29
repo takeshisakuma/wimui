@@ -1,5 +1,13 @@
 # wimui
 
+## 0.94.8
+
+### Patch Changes
+
+- e3c4a02: `ChatUI` のツール呼び出しの開閉ボタンで、Windows のハイコントラストなどの強制カラーのとき、キーボードのフォーカスが見えなかったのを直した。
+- 0c06119: `diff` 10 で `CodeDiffViewer` / `JsonDiffViewer` が動くことを確かめ、peer の範囲を `>=9.0.0` から `^9.0.0 || ^10.0.0` にしました。まだ出ていない major は、確かめるまで受け付けません。
+- 3fb6f56: 同梱の `llms.txt` / `llms-full.txt` に、ほかのライブラリで使われている呼び名を 5 部品（`InputMask`・`PasswordInput`・`Spinner`・`Stepper`・`Marquee`）と、採らない演出 2 つに足した。
+
 ## 0.94.7
 
 ### Patch Changes
