@@ -153,6 +153,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
       triggerRef,
       searchInputRef,
       listItemsRef,
+      listRef,
       currentValue,
       filteredOptions,
       selectedOption,
@@ -436,6 +437,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
               </div>
             )}
             <ul
+              ref={listRef}
               id={listId}
               className={classNames(localStyles.list, stylesProp?.list)}
               data-part="list"
