@@ -21,7 +21,7 @@
     "persistent": "永続的",
     "persistent_manual": "永続的(手動閉)",
     "placement": "配置",
-    "popconfirm_usage": "削除等の「元に戻せない操作」の直前確認。",
+    "popconfirm_usage": "影響が 1 件で済む操作（項目を 1 つ消すなど）の直前の確認。",
     "result_usage": "完了、失敗、404等の結果を強調表示。",
     "snackbar_usage": "アクション成功等の短い通知。",
     "temp_auto": "一時的(自動閉)",

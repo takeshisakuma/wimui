@@ -21,7 +21,7 @@
     "persistent": "Persistente",
     "persistent_manual": "Persistente (Fechamento manual)",
     "placement": "Posicionamento",
-    "popconfirm_usage": "Confirmação final antes de operações irreversíveis, como exclusão.",
+    "popconfirm_usage": "Confirmar uma ação que afeta um único item, como excluir um registro, logo antes de executá-la.",
     "result_usage": "Destacando resultados como conclusão, falha ou 404.",
     "snackbar_usage": "Notificações curtas, como sucesso da ação.",
     "temp_auto": "Temporário (Fechamento automático)",
