@@ -53,6 +53,9 @@ const CASES = [
   { name: ':focus-within の影の輪だけ', css: '.proveTemp:focus-within {\n  box-shadow: var(--wim-shadow-focus-ring);\n}', expect: 'focus-forced-colors' },
   { name: 'フォーカスのブロックの入れ子に影の輪', css: '.proveTemp:focus-visible {\n  box-shadow: none;\n  & > .label {\n    box-shadow: var(--wim-shadow-focus);\n  }\n}', expect: 'focus-forced-colors' },
   { name: ':focus-within に primary の影の輪', css: '.proveTemp:focus-within {\n  box-shadow: inset 0 0 0 1px var(--wim-color-primary);\n}', expect: 'focus-forced-colors' },
+  { name: 'mixin のあとで outline を消す（T469）', css: '.proveTemp:focus-visible {\n  @include focus.forced-colors-outline;\n  outline: none;\n  box-shadow: var(--wim-shadow-focus-ring);\n}', expect: 'focus-forced-colors' },
+  { name: ':focus-within で、mixin のあとに outline を消す', css: '.proveTemp:focus-within {\n  @include focus.forced-colors-outline;\n  outline: 0;\n  box-shadow: var(--wim-shadow-focus-ring);\n}', expect: 'focus-forced-colors' },
+  { name: '[鳴らない] outline を消してから mixin（mixin が勝つ）', css: '.proveTemp:focus-visible {\n  outline: none;\n  @include focus.forced-colors-outline;\n  box-shadow: var(--wim-shadow-focus-ring);\n}', expect: null },
   { name: '[鳴らない] 入れ子の影の輪＋ mixin', css: '.proveTemp:focus-visible {\n  box-shadow: none;\n  & > .label {\n    @include focus.forced-colors-outline;\n    box-shadow: var(--wim-shadow-focus);\n  }\n}', expect: null },
   { name: '[鳴らない] 影の輪＋透明の outline（mixin）', css: '.proveTemp:focus-visible {\n  @include focus.forced-colors-outline;\n  box-shadow: var(--wim-shadow-focus);\n}', expect: null },
   { name: '[鳴らない] 内側の影の輪＋ mixin（$inset）', css: '.proveTemp:focus-visible {\n  @include focus.forced-colors-outline($inset: true);\n  box-shadow: inset 0 0 0 2px var(--wim-color-focus-outline);\n}', expect: null },
@@ -123,6 +126,15 @@ for (const file of KNOWN_FORCED_COLORS) {
   const res = run(['--probe', tmp]);
   fs.rmSync(tmp);
   check(`--probe     直す前の実物が鳴る: bb91106416:${path.basename(file)}`, res.code === 1 && res.out.includes('[focus-forced-colors]'), res.out);
+}
+
+// --probe: mixin を打ち消していた実物（main の 6b220b1e4e。T469）が鳴る
+{
+  const tmp = path.join(os.tmpdir(), 'prove-focus-6b220b1e4e-chat-ui.module.scss');
+  fs.writeFileSync(tmp, execFileSync('git', ['show', '6b220b1e4e:src/components/ai/ChatUI/chat-ui.module.scss']));
+  const res = run(['--probe', tmp]);
+  fs.rmSync(tmp);
+  check('--probe     直す前の実物が鳴る: 6b220b1e4e:chat-ui.module.scss', res.code === 1 && res.out.includes('打ち消している'), res.out);
 }
 
 if (failed > 0) {
