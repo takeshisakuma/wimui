@@ -75,7 +75,7 @@ export type TreeSelectProps = {
    * - exclusive: parent and children are mutually exclusive (selecting a parent deselects children and vice versa)
    */
   checkStrategy?: "cascade" | "exclusive";
-  /** Unique ID for the component */
+  /** ID of the trigger, the element that takes focus */
   id?: string;
   /**
    * If true, merge root props onto the child element.
@@ -126,7 +126,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(({
   const id = customId || `wim-tree-select-${generatedId}`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const triggerId = `${id}-trigger`;
+  const triggerId = customId || `${id}-trigger`;
   const dropdownId = `${id}-dropdown`;
 
   const [isOpen, setIsOpen] = useState(false);

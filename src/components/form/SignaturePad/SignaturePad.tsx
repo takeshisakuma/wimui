@@ -37,6 +37,8 @@ export type SignaturePadProps = {
   layout?: "vertical" | "horizontal";
   /** Aria label for the canvas */
   canvasAriaLabel?: string;
+  /** ID of the element that wraps the canvas and the clear button */
+  id?: string;
   /** Accessible name for the canvas when no visible `label` is provided. Takes precedence over `canvasAriaLabel`. */
   "aria-label"?: string;
   /** ID of the element that labels the canvas when no visible `label` is provided. */
@@ -61,6 +63,7 @@ export const SignaturePad = ({
   required,
   layout = "vertical",
   canvasAriaLabel,
+  id: customId,
   // 標準の属性でも名前を付けられる（T341）。以前は受ける口が無く、渡しても黙って捨てられていた。
   "aria-label": ariaLabelAttr,
   "aria-labelledby": ariaLabelledBy,
@@ -219,6 +222,7 @@ export const SignaturePad = ({
       className={className}
     >
       <div
+        id={customId}
         className={classNames("wim-signature-pad", 
           styles.root,
           disabled && styles.disabled,

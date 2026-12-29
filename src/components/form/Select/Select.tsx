@@ -57,7 +57,7 @@ export interface SelectProps extends Omit<React.ComponentPropsWithoutRef<"div">,
   allowClear?: boolean;
   /** Whether to take full width of parent */
   fullWidth?: boolean;
-  /** Unique ID for the component */
+  /** ID of the trigger, the element that takes focus */
   id?: string;
   /** Semantic intent of the field (e.g. error state) */
   intent?: FieldIntent;
@@ -135,7 +135,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
     const labelId = label ? `${id}-label` : undefined;
     const errorId = error ? `${id}-error` : undefined;
     const listId = `${id}-list`;
-    const triggerId = `${id}-trigger`;
+    const triggerId = customId || `${id}-trigger`;
 
     const currentIntent = error ? "danger" : intent;
 

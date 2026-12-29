@@ -56,6 +56,8 @@ export type TransferProps = {
   layout?: "vertical" | "horizontal";
   /** Labels for internationalization */
   labels?: TransferLabels;
+  /** ID of the group of the two lists */
+  id?: string;
   /** Accessible name for the group of the two lists when no visible `label` is provided. */
   "aria-label"?: string;
   /** ID of the element that labels the group of the two lists when no visible `label` is provided. */
@@ -269,6 +271,7 @@ export const Transfer = ({
   required,
   layout = "vertical",
   labels = {},
+  id: customId,
   // 見えるラベルを置かないときに、まとまり（`role="group"`）へ名前と説明を付ける口（T329）。
   // 以前は受ける口が無く、渡しても黙って捨てられていた。
   "aria-label": ariaLabel,
@@ -451,6 +454,7 @@ export const Transfer = ({
             styles.root,
             disabled && styles.disabled,
           )}
+          id={customId}
           style={style}
           role="group"
           aria-labelledby={label ? labelId : ariaLabelledBy}
