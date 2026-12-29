@@ -5,6 +5,7 @@ import { formNs } from "@/i18n/generated/form";
 import styles from "./color-picker.module.scss";
 
 import { Input, InputProps } from "../../form/Input/Input";
+import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { FieldIntent, FieldVariant } from "../../../types/tokens";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useFormReset } from "../../_internal/HiddenFormValue";
@@ -92,6 +93,10 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
       defaultValue={defaultValue}
       onChange={handleChange}
       {...props}
+      // HTML の readonly は type="color" に効かないので、選ぶ面を開くところで止める（Enter / Space も click になる）
+      onClick={composeEventHandlers(props.onClick, (event) => {
+        if (props.readOnly) event.preventDefault();
+      })}
     />
   );
 
@@ -109,7 +114,7 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
   // 非制御・制御・react-hook-form の register のどれでも同じに届く
   const choose = (color: string) => {
     const element = inputRef.current;
-    if (!element) return;
+    if (!element || props.readOnly) return;
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(element, color);
     element.dispatchEvent(new Event("input", { bubbles: true }));
   };
@@ -128,6 +133,7 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(({
       <div
         role="radiogroup"
         aria-label={swatchesLabel ?? t("color_picker.swatches")}
+        aria-readonly={props.readOnly || undefined}
         className={styles.swatches}
       >
         {items.map((item, index) => {

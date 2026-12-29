@@ -78,6 +78,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
       fullWidth = false,
       className,
       disabled,
+      readOnly,
       value,
       defaultValue,
       onChange,
@@ -127,6 +128,8 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 
     const actualPlaceholder = placeholder ?? labels?.placeholder;
     const isDisabled = disabled;
+    // 打てない欄なので `<input readonly>` はいつも付いている。ここは「値を変えられない」のほう
+    const isLocked = disabled || readOnly;
     const currentIntent = error ? "danger" : intent;
 
     // Close calendar when clicking outside
@@ -176,7 +179,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 
     const handleClear = (e?: React.MouseEvent) => {
       e?.stopPropagation();
-      if (!isDisabled) {
+      if (!isLocked) {
         if (!isControlled) {
           setInternalValue(null);
         }
@@ -185,13 +188,13 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     };
 
     const handleInputClick = () => {
-      if (!isDisabled) {
+      if (!isLocked) {
         setIsOpen(!isOpen);
       }
     };
 
     const handleInputKeyDown = (e: React.KeyboardEvent) => {
-      if (isDisabled) return;
+      if (isLocked) return;
 
       if (e.key === "Escape") {
         // 開いていたときは止める。止めないと、暦の層が外れたあとの document で、外側の Dialog が同じ
@@ -232,7 +235,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 
     // 下に余地が無ければ上へ開き、画面の端からはみ出す分は内側へ寄せる（T342）。面は引き金の隣に
     // 描いたままで、向きと横のずれだけを受け取る。
-    const { setReference: setFloatingReference, setFloating, setAnchor, floatingProps } = useInlineFloating({ open: isOpen && !disabled, watchMove: observeMove });
+    const { setReference: setFloatingReference, setFloating, setAnchor, floatingProps } = useInlineFloating({ open: isOpen && !isLocked, watchMove: observeMove });
     const setAnchorRef = useMergedRef(portalRef, setAnchor);
     const setRootRef = useMergedRef(containerRef, ref, setFloatingReference);
 
@@ -260,7 +263,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
             width={width}
             fullWidth={fullWidth}
             disabled={isDisabled}
-            allowClear={clearable}
+            allowClear={clearable && !readOnly}
             hasValue={!!currentValue}
             onClear={handleClear}
             rightIcons={[
@@ -287,8 +290,9 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
               placeholder={actualPlaceholder}
               disabled={isDisabled}
               aria-haspopup="dialog"
-              aria-expanded={isOpen}
-              aria-controls={isOpen ? dropdownId : undefined}
+              aria-expanded={isOpen && !isLocked}
+              aria-readonly={readOnly || undefined}
+              aria-controls={isOpen && !isLocked ? dropdownId : undefined}
               aria-invalid={currentIntent === "danger"}
               aria-labelledby={labelId}
               aria-required={required}
@@ -300,7 +304,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
           </InputBase>
           {/* 暦は body へ出す（T432）。外側の overflow の箱（スクロールする Dialog の本文など）で切れないように。
               フォーカスは FocusTrap で暦の中に閉じ込めるので、DOM の位置が変わっても Tab の順は壊れない */}
-          <InlinePortal open={isOpen && !disabled} transition="fade" anchorRef={setAnchorRef}>
+          <InlinePortal open={isOpen && !isLocked} transition="fade" anchorRef={setAnchorRef}>
           <div
             id={dropdownId}
             className={styles.dropdown}
