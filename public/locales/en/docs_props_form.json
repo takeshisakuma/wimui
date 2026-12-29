@@ -189,6 +189,7 @@
     "dateRangePicker_prop_aria-label": "Accessible name for the group of the two date fields when no visible `label` is provided.",
     "dateRangePicker_prop_aria-labelledby": "ID of the element that labels the group of the two date fields when no visible `label` is provided.",
     "dateRangePicker_prop_className": "Additional class names",
+    "dateRangePicker_prop_disabled": "Whether both date fields are disabled. To disable only one, use `startProps` or `endProps`.",
     "dateRangePicker_prop_endProps": "Props passed to the end-date DatePicker",
     "dateRangePicker_prop_error": "Error message",
     "dateRangePicker_prop_label": "Field label",
@@ -789,6 +790,10 @@
     "rating_prop_name": "Name submitted with a native form. The rating is sent as a hidden input; a form reset restores defaultValue when uncontrolled.",
     "segmentedControl_prop_name": "Name submitted with a native form. The selected value is sent as a hidden input. The component is controlled, so a form reset leaves the value to you.",
     "tagInput_prop_name": "Name submitted with a native form. Each tag is sent as its own hidden input (read them with FormData.getAll); a form reset restores defaultValue when uncontrolled.",
-    "otpInput_prop_name": "Name submitted with a native form. The whole code is sent as one hidden input; a form reset clears the boxes when uncontrolled."
+    "otpInput_prop_name": "Name submitted with a native form. The whole code is sent as one hidden input; a form reset clears the boxes when uncontrolled.",
+    "errorSummary_prop_errors": "Problems to list, in the order the fields appear on the page. Nothing is rendered while it is empty.",
+    "errorSummary_prop_attempt": "How many times the form has been submitted. Each time it increases while there are errors, keyboard focus moves to the summary. Increase it in the same update that sets `errors`. With `0` or no value, focus never moves.",
+    "errorSummary_prop_title": "Title of the summary. Defaults to a built-in text in the current language.",
+    "errorSummary_prop_titleTag": "HTML tag used for the title. Pass a heading only when the summary should appear in the heading outline of the page."
   }
 }

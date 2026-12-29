@@ -115,6 +115,7 @@ export type ComponentsKey =
   | "doc.confirm_desc"
   | "doc.countdown_desc"
   | "doc.dashboard_desc"
+  | "doc.errorSummary_desc"
   | "doc.field_character_count_desc"
   | "doc.field_template_desc"
   | "doc.gallery_desc"

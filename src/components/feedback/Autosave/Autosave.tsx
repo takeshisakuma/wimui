@@ -16,6 +16,14 @@ export type AutosaveProps = React.ComponentPropsWithoutRef<"div"> & {
   errorMessage?: string;
 };
 
+// `styles[status]` と書くと、CSS に無いクラスでも黙って落ちる（失敗が赤くならなかった・T470）。
+// 1 つずつ書けば、`check:class-references` が見つける。
+const STATUS_CLASS: Record<Exclude<AutosaveStatus, "idle">, string> = {
+  saving: styles.saving,
+  saved: styles.saved,
+  error: styles.error,
+};
+
 /**
  * Indicator that shows the autosave status.
  */
@@ -49,7 +57,7 @@ export const Autosave = React.forwardRef<HTMLDivElement, AutosaveProps>(
         role="status"
         aria-live="polite"
         aria-label={t("autosave.aria_label")}
-        className={classNames("wim-autosave", styles.root, styles[status], className)}
+        className={classNames("wim-autosave", styles.root, STATUS_CLASS[status], className)}
         {...props}
       >
         <span className={styles.icon} aria-hidden="true">

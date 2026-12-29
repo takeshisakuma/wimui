@@ -155,7 +155,8 @@
     "proximity_principle": "Proximity Principle",
     "proximity_principle_desc": "Place `FieldError` immediately near the input item where the error occurred.",
     "visual_grouping": "Visual Grouping",
-    "visual_grouping_desc": "Use `Fieldset` for semantic groups like address or profile information."
+    "visual_grouping_desc": "Use `Fieldset` for semantic groups like address or profile information.",
+    "error_summary_desc": "Lists every problem at the top of the form after a failed submit, with links to the fields."
   },
   "formui": {
     "abandon_form": "Frustration builds up if they don't know what to fix, causing form abandonment.",

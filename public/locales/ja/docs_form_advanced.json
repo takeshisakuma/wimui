@@ -359,6 +359,25 @@
     "richtexteditor_markdown_title": "Markdown",
     "richtexteditor_markdown_desc": "format=\"markdown\" にすると、value・defaultValue・onChange が HTML ではなく Markdown になります。出力に出るのはツールバーで作れるものだけです。Markdown には下線の記法が無いので、Markdown の形式のエディタには下線がありません。下線のボタンは出さず、下線の付いた入力（<u>・貼り付けた下線）は本文だけが残ります。",
     "richtexteditor_markdown_input": "Markdown の入力も HTML と同じスキーマと URL の規則を通ります。危険なリンク・画像の URL と、スキーマが許さない生の HTML は取り除かれます。ツールバーで作れない構造（コード・表・引用・h4 以下の見出し・タスクリスト）は、本文を普通の段落として残します。++文字++ は下線として読まないので、C++ のような文字列は書いたとおりに残ります。",
-    "richtexteditor_markdown_fixed": "format はエディタを作るときに読みます。後から変えても中身は変換されません。形式を切り替えるときは、新しいエディタをマウントしてください（key を変えるなど）。"
+    "richtexteditor_markdown_fixed": "format はエディタを作るときに読みます。後から変えても中身は変換されません。形式を切り替えるときは、新しいエディタをマウントしてください（key を変えるなど）。",
+    "errorsummary_design_intent": "長いフォームの送信が失敗すると、直す欄が画面の外にあることが多く、最初の欄へ飛ばすだけでは、あといくつ残っているか分からない。直すところを 1 か所に全部並べ、直し方を書き、押せばその欄へ移れるようにする。",
+    "errorsummary_choice_matrix_desc": "伝える文が、どこの話なのかで選ぶ。",
+    "errorsummary_choice_self_when": "送信に失敗し、直す欄が 1 つ以上ある。欄の下のエラーも、そのまま残す。",
+    "errorsummary_choice_fielderror_when": "まだ入力の途中で、1 つの欄が正しくない。各部品の error が、欄の下に出す。",
+    "errorsummary_choice_alert_when": "欄の話ではない問題。通信に失敗した、ログインの期限が切れた、など。",
+    "errorsummary_a11y_1": "送信に失敗すると、一覧へフォーカスが移り、スクリーンリーダーが見出しを読む。`alert` のロールは付けない。欄ごとのエラーがすでに持っていて、同じ文を二重に告げるため。",
+    "errorsummary_a11y_2": "項目を押すと、スクロールだけでなくフォーカスも移る。`id` が RadioGroup や DateRangePicker のようなまとまりに付いているときは、中のエラーの欄、無ければ最初の欄へ移る。",
+    "errorsummary_a11y_3": "フォーカスが移るのは送信したときだけ。入力中にエラーが出たり消えたりしても、奪わない。",
+    "errorsummary_scenario_1": "連絡先・商品の選択・取引条件を 1 画面で聞く卸売りの申し込み。12 欄のうち 3 つに問題があり、2 つは画面の外にある。",
+    "errorsummary_scenario_2": "保存したあとで、サーバーが値を受け付けなかった設定画面。返事が届いたときに、その文を `errors` に入れて `attempt` を増やす。",
+    "errorsummary_best_practice_1": "欄の下のエラーと同じ文にし、直し方を書く。「日付が不正です」ではなく「お届け日を選んでください」。",
+    "errorsummary_best_practice_2": "欄が並ぶ順に出す。エラーが 1 つだけでも出す。",
+    "errorsummary_best_practice_3": "フォームの先頭に置く。ブラウザーが先に送信を止めないように、フォームには noValidate を付ける。",
+    "errorsummary_best_practice_4": "送信に失敗したら、ページのタイトルの先頭に「エラー:」を付ける。部品はページのタイトルに触らないので、アプリの側で行う。",
+    "errorsummary_submitted_title": "送信したあと",
+    "errorsummary_submitted_desc": "一覧がフォーカスを受け取り、どこへ移ったかを枠で示す。",
+    "errorsummary_rhf_title": "react-hook-form と使う",
+    "errorsummary_rhf_desc": "shouldFocusError を切る。切らないと、最初の欄へ移る機能とぶつかる。",
+    "errorsummary_keyboard_desc": "送信に失敗すると、一覧にフォーカスがある。Tab で最初の項目へ進み、Enter でその欄へ移る。次の Tab は、そこから続く。"
   }
 }

@@ -130,6 +130,7 @@
   "label_ai_prompt": "AIプロンプト",
   "label_ai_response_feedback": "AIResponseFeedback",
   "label_ai_smart_search": "AIスマート検索",
+  "label_error_summary": "エラーの一覧",
   "label_alert": "アラート",
   "label_alignment": "配置確認",
   "label_app_shell": "AppShell",

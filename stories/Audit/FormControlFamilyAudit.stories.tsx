@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../i18nConstants";
 import {
+  ErrorSummary,
   Input,
   Select,
   Combobox,
@@ -70,8 +71,19 @@ export const Overview: StoryObj = {
 
         {/* Validation State Consistency */}
         <ComparisonGrid title={t("audit:form_validation_consistency")}>
+          <ComponentGroup label={t("audit:label_error_summary")} maxWidth="var(--wim-width-md)" align="stretch">
+            <ErrorSummary
+              errors={[
+                { targetId: "audit-error-email", message: t("audit:error_email_invalid") },
+                { targetId: "audit-error-age", message: t("audit:error_age_range") },
+                { targetId: "audit-error-tags", message: t("audit:error_tag_required") },
+                { targetId: "audit-error-gender", message: t("audit:error_gender_required") },
+              ]}
+            />
+          </ComponentGroup>
           <ComponentGroup label={`${t("audit:label_input")} (${t("audit:label_intent_error")})`} maxWidth="var(--wim-width-md)" align="stretch">
             <Input 
+              id="audit-error-email"
               label={t("audit:label_email_address")} 
               defaultValue="invalid-email"
               intent="danger"
@@ -81,6 +93,7 @@ export const Overview: StoryObj = {
           </ComponentGroup>
           <ComponentGroup label={`${t("audit:label_number_input")} (${t("audit:label_intent_error")})`} maxWidth="var(--wim-width-md)" align="stretch">
             <NumberInput 
+              id="audit-error-age"
               label={t("audit:label_age")} 
               defaultValue={150}
               error={t("audit:error_age_range")}
@@ -89,6 +102,7 @@ export const Overview: StoryObj = {
           </ComponentGroup>
           <ComponentGroup label={`${t("audit:label_multi_select_selection")} (${t("audit:label_intent_error")})`} maxWidth="var(--wim-width-md)" align="stretch">
             <MultiSelect 
+              id="audit-error-tags"
               label={t("audit:label_tags")} 
               options={[{ label: "React", value: "r" }]}
               defaultValue={[]}
@@ -98,6 +112,7 @@ export const Overview: StoryObj = {
           </ComponentGroup>
           <ComponentGroup label={`${t("audit:label_radio_group")} (${t("audit:label_intent_error")})`} maxWidth="var(--wim-width-md)" align="stretch">
             <RadioGroup 
+              id="audit-error-gender"
               label={t("audit:label_gender")} 
               options={[{ label: "Male", value: "m" }, { label: "Female", value: "f" }]}
               error={t("audit:error_gender_required")}

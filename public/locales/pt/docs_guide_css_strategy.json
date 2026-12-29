@@ -44,7 +44,7 @@
     "public_css_title": "Entradas CSS públicas",
     "public_css_desc": "Caminhos publicados no pacote. Alterá-los quebra os consumidores.",
     "public_css_styles": "`wimui/styles.css` (obrigatório) — `:root` `--wim-*` (dark + density de `_ui-patterns.scss`) mais CSS de componentes. Sem reset.",
-    "public_css_reset": "`wimui/reset.css` (opcional) — reset/base opinativo; omita se conflitar com a app.",
+    "public_css_reset": "`wimui/reset.css` (opcional) — reset/base para a página toda. Os componentes não precisam dele. Carregue outro reset com `layer(reset)`.",
     "public_css_attrs": "Atributos do documento (nomes estáveis): `data-theme` e `data-density` em `<html>` por padrão. Ver Token → Theme / Density."
   }
 }

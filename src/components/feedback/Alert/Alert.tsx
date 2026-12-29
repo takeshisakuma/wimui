@@ -5,7 +5,8 @@ import { FeedbackCloseButton } from "../../_internal/FeedbackCloseButton";
 import { FeedbackIntent } from "../../../types/tokens";
 import styles from "./alert.module.scss";
 
-type AlertProps = React.ComponentPropsWithoutRef<"div"> & {
+// HTML の `title`（文字列）を外さないと、`title` の型が「文字列かつ ReactNode」になり、要素を渡せない
+type AlertProps = Omit<React.ComponentPropsWithoutRef<"div">, "title"> & {
   /**
    * Title of the alert
    */

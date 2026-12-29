@@ -3760,6 +3760,10 @@
       "required": false,
       "type": "string"
     },
+    "DateRangePicker.disabled": {
+      "required": false,
+      "type": "boolean"
+    },
     "DateRangePicker.endProps": {
       "required": false,
       "type": "React.ComponentProps<typeof DatePicker>"
@@ -4221,6 +4225,41 @@
     "ErrorBoundary.onReset": {
       "required": false,
       "type": "() => void"
+    },
+    "ErrorSummary.attempt": {
+      "required": false,
+      "type": "number"
+    },
+    "ErrorSummary.errors": {
+      "required": true,
+      "type": "ErrorSummaryItem[]",
+      "shape": {
+        "message": {
+          "required": true,
+          "type": "string"
+        },
+        "targetId": {
+          "required": true,
+          "type": "string"
+        }
+      }
+    },
+    "ErrorSummary.title": {
+      "required": false,
+      "type": "React.ReactNode"
+    },
+    "ErrorSummary.titleTag": {
+      "required": false,
+      "values": [
+        "div",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p"
+      ]
     },
     "FAQSection.accordionProps": {
       "required": false,
