@@ -153,11 +153,6 @@
   .item {
     border-radius: var(--wim-radius-sm);
 
-    .content[data-keyboard-nav="true"] &.active {
-      z-index: 1;
-      box-shadow: var(--wim-shadow-focus);
-    }
-  
     .shortcut {
       display: flex;
       gap: var(--wim-spacing-sm);
