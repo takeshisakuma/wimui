@@ -166,6 +166,8 @@
 >
 > **2026-12-30 の見直し 2（`Select` を開いた時点で、いまの項目を決める）**: 2 つの上限を直した。フォーム画面が 25,222 B（上限 25.2 → 25.3 kB）、`wimui/data-display` 全部が 100,945 B（100.9 → 101 kB）。
 
+> **2026-12-30 の見直し 3（`Spinner` と `LoadingOverlay` の `delay`）**: `wimui/data-display` 全部が 101,034 B になり、上限を 101 → 101.1 kB。`Spinner` を中で使う部品があるため。前の残りが 55 B しか無かった。
+
 ### 開発サーバーの起動高速化
 Vite の設定（`vite.config.ts`, `.storybook/main.ts`）で以下の最適化を行っています。
 
