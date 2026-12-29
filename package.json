@@ -509,6 +509,8 @@
     "check:peer-floors": "node scripts/check-peer-floors.js",
     "prove:peer-floors": "node scripts/prove-peer-floors.mjs",
     "check:class-references": "node scripts/check-class-references.js",
+    "check:unused-classes": "node scripts/check-unused-classes.js",
+    "prove:unused-classes": "node scripts/prove-unused-classes.mjs",
     "check:skills": "node scripts/check-skills.mjs",
     "prove:skills-spec": "node scripts/prove-skills-spec.mjs"
   },
