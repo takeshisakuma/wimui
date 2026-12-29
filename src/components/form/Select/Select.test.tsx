@@ -99,8 +99,7 @@ describe("Select", () => {
       expect(screen.queryByRole("listbox")).not.toBeNull();
     });
     
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Goes to Apple
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Goes to Banana
+    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // 開いた時点で Apple にいる → Banana
     fireEvent.keyDown(trigger, { key: "Enter" });
     
     await waitFor(() => expect(onChange).toHaveBeenCalledWith("2"));
@@ -199,8 +198,7 @@ describe("Select", () => {
     fireEvent.keyDown(trigger, { key: "ArrowDown" }); // open
     await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeNull());
 
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // → Apple (index 0)
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // → Banana (index 1)
+    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Apple (index 0) → Banana (index 1)
     fireEvent.keyDown(trigger, { key: "ArrowUp" });   // → Apple (index 0)
     fireEvent.keyDown(trigger, { key: "Enter" });
 
@@ -215,8 +213,7 @@ describe("Select", () => {
     fireEvent.keyDown(trigger, { key: "Enter" }); // open
     await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeNull());
 
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Apple
-    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Banana
+    fireEvent.keyDown(trigger, { key: "ArrowDown" }); // Apple → Banana
     fireEvent.keyDown(trigger, { key: "Home" });       // back to Apple
     fireEvent.keyDown(trigger, { key: "Enter" });
 
@@ -393,5 +390,65 @@ describe("Select", () => {
     render(<Select options={options} searchable searchPlaceholder="Search..." />);
     fireEvent.keyDown(screen.getByRole("combobox"), { key: " " });
     await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeNull());
+  });
+
+  // T473
+  describe("開いた直後の、いまの項目", () => {
+    const list = [
+      { value: "none", label: "None", disabled: true },
+      { value: "a", label: "Alpha" },
+      { value: "b", label: "Beta" },
+      { value: "off", label: "Off", disabled: true },
+    ];
+    const current = (trigger: HTMLElement) =>
+      document.getElementById(trigger.getAttribute("aria-activedescendant") ?? "")?.textContent;
+
+    it.each([
+      ["クリック", (el: HTMLElement) => fireEvent.click(el)],
+      ["Enter", (el: HTMLElement) => fireEvent.keyDown(el, { key: "Enter" })],
+      ["空白", (el: HTMLElement) => fireEvent.keyDown(el, { key: " " })],
+      ["ArrowDown", (el: HTMLElement) => fireEvent.keyDown(el, { key: "ArrowDown" })],
+    ])("%s で開くと、最初の選べる項目になる。続けて Enter で選べる", async (_name, open) => {
+      const onChange = vi.fn();
+      render(<Select options={list} onChange={onChange} />);
+      const trigger = screen.getByRole("combobox");
+      open(trigger);
+      await waitFor(() => expect(current(trigger)).toBe("Alpha"));
+      fireEvent.keyDown(trigger, { key: "Enter" });
+      expect(onChange).toHaveBeenCalledWith("a");
+    });
+
+    it("選択済みがあれば、その項目から始まる", async () => {
+      render(<Select options={list} defaultValue="b" />);
+      const trigger = screen.getByRole("combobox");
+      fireEvent.keyDown(trigger, { key: "Enter" });
+      await waitFor(() => expect(current(trigger)).toBe("Beta"));
+    });
+
+    it("選択済みの項目が無効なら、最初の選べる項目になる", async () => {
+      render(<Select options={list} defaultValue="off" />);
+      const trigger = screen.getByRole("combobox");
+      fireEvent.click(trigger);
+      await waitFor(() => expect(current(trigger)).toBe("Alpha"));
+    });
+
+    it("グループ分けでも、選択済みの項目から始まる", async () => {
+      const groups = [
+        { label: "G1", options: [{ value: "x", label: "X" }] },
+        { label: "G2", options: [{ value: "y", label: "Y" }] },
+      ];
+      render(<Select options={groups} grouped defaultValue="y" />);
+      const trigger = screen.getByRole("combobox");
+      fireEvent.click(trigger);
+      await waitFor(() => expect(current(trigger)).toBe("Y"));
+    });
+
+    it("選べる項目が無ければ、どの項目にもならない", async () => {
+      render(<Select options={[{ value: "z", label: "Z", disabled: true }]} />);
+      const trigger = screen.getByRole("combobox");
+      fireEvent.click(trigger);
+      await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeNull());
+      expect(trigger).not.toHaveAttribute("aria-activedescendant");
+    });
   });
 });
