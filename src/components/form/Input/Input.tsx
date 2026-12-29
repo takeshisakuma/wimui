@@ -247,7 +247,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           rightIcons={rightIcons}
           suffix={suffix}
           suffixId={suffixId}
-          allowClear={allowClear}
+          // 読み取り専用の欄に消すボタンを出すと、押して値を消せてしまう
+          allowClear={allowClear && !props.readOnly}
           hasValue={isControlled ? !!value : filled}
           onClear={handleClear}
           styles={stylesProp}
