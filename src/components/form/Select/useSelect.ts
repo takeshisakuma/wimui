@@ -183,6 +183,8 @@ export function useSelect({
     switch (e.key) {
       case "Enter":
       case " ":
+        // 検索欄の空白は文字。候補を選ぶのは Enter だけにする（「New York」のように打てなくなる）
+        if (e.key === " " && e.target === searchInputRef.current) break;
         if (!isOpen) {
           setIsOpen(true);
         } else if (focusedIndex >= 0 && filteredOptions[focusedIndex]) {
