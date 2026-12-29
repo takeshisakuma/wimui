@@ -17,6 +17,10 @@
  * それらの file も `@layer component` のブロック自体は持っているので、この検査は通る。
  * 見ているのは「層が 1 つも無い file」だけ。
  *
+ * **もう 1 つ、`reset.css` の材料を `@use` していないかも見る（T471）。** 4 file が
+ * `@use "../../../base" as *` と書いていて、`body` や見出しに当たる規則が、部品の CSS に
+ * 丸ごと入って `styles.css` で配られていた。できあがった CSS の側は build-style-entries が見る。
+ *
  * 使い方: node scripts/check-scss-layer.js
  */
 import fs from "node:fs";
@@ -63,4 +67,17 @@ if (missing.length) {
   process.exit(1);
 }
 
-console.log(`✓ module.scss ${files.length} file すべてが @layer component を持つ。`);
+const GLOBALS = ["base", "reset", "utilities", "lang"].map((n) => path.join(ROOT, "src", n));
+const leaks = files.flatMap((f) =>
+  [...fs.readFileSync(f, "utf8").matchAll(/^\s*@(?:use|forward|import)\s+["']([^"']+)["']/gm)]
+    .filter((m) => GLOBALS.includes(path.resolve(path.dirname(f), m[1].replace(/\.scss$/, "")).replace(/([\\/])_([^\\/]+)$/, "$1$2")))
+    .map((m) => `${path.relative(ROOT, f)}  @use "${m[1]}"`),
+);
+if (leaks.length) {
+  console.error("✗ `reset.css` の材料を読み込んでいる module.scss:");
+  for (const l of leaks) console.error(`  - ${l}`);
+  console.error("  ページ全体に当たる規則が styles.css に入る（T471）。@use を外す。");
+  process.exit(1);
+}
+
+console.log(`✓ module.scss ${files.length} file すべてが @layer component を持ち、reset.css の材料を読み込んでいない。`);

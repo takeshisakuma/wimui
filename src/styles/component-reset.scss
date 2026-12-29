@@ -1,0 +1,13 @@
+// WIM の部品の中だけに効く初期化。styles.css に入る（T471）。
+// これが無いと、`reset.css` を読まない画面で、部品の 4 割以上で寸法が変わる。
+// `reset` 層ではなく `base` 層に置く ── 利用者がほかの reset を `layer(reset)` に
+// 入れて読んだとき、部品の中ではこちらを勝たせるため。
+@use "element-rules" as el;
+
+$all: '[class*="wim-"], [class*="wim-"] *';
+$own: '[class*="wim-"], [class*="wim-"] [class]';
+
+@layer base {
+  @include el.reset($all, $own);
+  @include el.base($all, $own);
+}

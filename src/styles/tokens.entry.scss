@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────
 // Token layer — compiled into `wimui/styles.css`（必須 CSS の先頭に前置）
-// `:root{--wim-*}` デザイントークン（ライト + ダーク）のみを出力する。
-// リセット/base 要素スタイルは含まない（それらは reset.css / reset.entry.scss）。
+// `:root{--wim-*}` デザイントークン（ライト + ダーク）と、部品の中だけの初期化を出力する。
+// ページ全体のリセットは含まない（それは reset.css / reset.entry.scss）。部品の中だけの
+// 初期化（component-reset）は含む。
 // 出力元:
 //   - semantic-colors … generated css-vars(×4) + theme-transition / --on/--off
 //   - spacings         … font-size:100% + css-vars(dedup)
@@ -10,9 +11,13 @@
 //   - ui-patterns      … レイアウト/サイズ系トークン (--wim-height-* 等)
 //   - component-colors … 非公開コンポーネント色 (--wim-comp-*)
 // ─────────────────────────────────────────────────────────────────────────
+// 層の順番は、最初に出た宣言で決まる。必須で先に読む styles.css の先頭に置かないと、
+// あとから読む reset.css の reset / base 層が component 層より強くなる（T471）。
+@use "../layers";
 @use "../tokens/semantic-colors";
 @use "../tokens/spacings";
 @use "../tokens/effects";
 @use "../tokens/typography";
 @use "ui-patterns";
 @use "component-colors";
+@use "component-reset";

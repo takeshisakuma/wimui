@@ -1,90 +1,11 @@
+// 部品の中にも要る規則は `styles/_element-rules.scss`。ここはページだけのもの。
+@use "./styles/element-rules" as el;
+
 @layer reset {
-  /* アニメーション・モーション軽減: 前庭障害など動きに敏感なユーザー向け (WCAG 2.3.3) */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
-  }
-
-  /* Box Sizing Reset: デフォルトをborder-boxにする */
-
-  /* paddingやborderがwidth/heightに含まれるようになり、レイアウト計算がしやすくなる */
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  /* リセット対象の要素を最小限に抑える */
-
-  /* margin, paddingをリセットし、ブラウザ間のデフォルト値の差異を吸収 */
-
-  /* 特に問題を起こしやすい要素に絞って調整 */
-  body,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  figure,
-  blockquote,
-  dl,
-  dd {
+  body {
     padding: 0;
     margin: 0;
   }
 
-  /* ボタンのスタイルリセット */
-  button {
-    /* ポインタを表示 */
-    padding: 0;
-
-    /* デフォルトの枠線を削除 */
-    cursor: pointer;
-    background-color: transparent;
-
-    /* デフォルトの背景色を削除 */
-    border: none;
-
-    /* デフォルトのpaddingを削除 */
-  }
-
-  /* リストのスタイルをリセット */
-
-  /* リストのデフォルトのマーカーやパディングを削除 */
-  ol,
-  ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
-  /* リンクのテキスト装飾をリセット */
-  a {
-    /* 下線を削除 */
-    color: inherit;
-    text-decoration: none;
-
-    /* 親要素の文字色を継承 */
-  }
-
-  /* テーブルのセルの間隔をリセット */
-  table {
-    border-spacing: 0;
-    border-collapse: collapse;
-  }
-
-  /* 引用ブロックのスタイル */
-
-  /* blockquoteは適切なmarginを持つよう調整 */
-  blockquote {
-    margin: 0;
-  }
+  @include el.reset;
 }

@@ -74,7 +74,14 @@ export const App = () => <Button>Save</Button>;
 ```
 
 - `styles.css` is required (bundles the design tokens and component CSS).
-- `reset.css` is optional. It contains opinionated global styles that reset `button` / `a` / `ul` / `table`, so you can omit it if it conflicts with your app's existing styles.
+- `reset.css` is optional. It resets elements such as `button` / `a` / `ul` / `table` for the whole page. The components do not need it: `styles.css` already resets the elements inside them.
+- Without `reset.css`, set the page's own font and colors in your app, for example `body { color: var(--wim-color-text-primary); background: var(--wim-color-surface-app); }`. Components inherit the font from there.
+- To use another reset, load it into the `reset` layer. Styles outside a layer always win over the components.
+
+```css
+@layer reset, base, component, utilities;
+@import "modern-normalize/modern-normalize.css" layer(reset);
+```
 
 No `i18next` initialization is required. To manage theme, density, and locale together, `WimProvider` is recommended (see below).
 

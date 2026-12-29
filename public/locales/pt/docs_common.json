@@ -38,7 +38,7 @@
     "css_desc": "Importe o CSS uma vez no entry da app. `styles.css` (tokens + componentes) é obrigatório; reset é opcional.",
     "css_optional": "Opcional",
     "css_required": "Obrigatório",
-    "css_reset_role": "Reset / base opinativo — omita se conflitar com o CSS da app",
+    "css_reset_role": "Reset / estilos base para a página toda. Os componentes não precisam dele",
     "css_styles_role": "Design tokens (`:root` `--wim-*`, incluindo dark e density) mais estilos de todos os componentes",
     "css_title": "Folhas de estilo (contrato obrigatório)",
     "css_tokens_role": "Design tokens (`:root` `--wim-*`, incluindo dark e density) — agora incluídos em `styles.css`",
