@@ -13,6 +13,12 @@ vi.mock("react-i18next", async () => ({
 }));
 
 describe("Tag", () => {
+  // T474: 型も通ること（以前は文字列しか渡せなかった）
+  it("accepts an element as content", () => {
+    render(<Tag content={<strong>Beta</strong>} />);
+    expect(screen.getByText("Beta").tagName).toBe("STRONG");
+  });
+
   it("renders children", () => {
     render(<Tag>New</Tag>);
     expect(screen.getByText("New")).toBeInTheDocument();

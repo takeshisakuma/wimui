@@ -43,6 +43,12 @@ describe("BentoGrid", () => {
 });
 
 describe("BentoGridItem", () => {
+  // T474: 型も通ること（以前は文字列しか渡せなかった）
+  it("accepts an element as title", () => {
+    render(<BentoGridItem title={<em>Roast</em>} />);
+    expect(screen.getByText("Roast").tagName).toBe("EM");
+  });
+
   it("renders title, description, and header", () => {
     render(
       <BentoGridItem

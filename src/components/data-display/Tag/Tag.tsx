@@ -8,7 +8,8 @@ import { ComponentSizeBasic, IndicatorIntent, IndicatorVariant } from "../../../
 import styles from "./tag.module.scss";
 import { CloseIcon } from "@/icon";
 
-export type TagProps = React.ComponentPropsWithoutRef<"span"> & {
+// HTML の `content`（文字列）を外さないと、「文字列かつ ReactNode」になり、要素を渡せない（T474）
+export type TagProps = Omit<React.ComponentPropsWithoutRef<"span">, "content"> & {
   /**
    * If true, the tag will be rendered as its child, merging its props onto that child.
    * Cannot be combined with `onDelete` — the delete control is a second element, and

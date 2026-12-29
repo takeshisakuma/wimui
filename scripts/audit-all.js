@@ -530,6 +530,13 @@ const checks = [
   },
   {
     category: "lib",
+    // props の表には ReactNode と出るのに、HTML の属性（title / content）の型と交わって文字列しか
+    // 渡せない prop が 6 部品に在った。部品の側では型検査が通るので、使う人だけが当たる（T474）。
+    name: "ReactNode props really accept elements",
+    command: "node scripts/check-react-node-props.mjs",
+  },
+  {
+    category: "lib",
     // レイヤーの外の宣言はレイヤーの中のどんな詳細度にも勝つ。1 file 外にあるだけで
     // 他の部品から上書きできなくなる（T240 が実際にそれで出た）。2026-08-30 に
     // 212/212 へ揃えたので、この検査はその状態を保つためだけにある（T243）。

@@ -3,6 +3,12 @@ import { describe, it, expect, vi } from "vitest";
 import { Chip } from "./Chip";
 
 describe("Chip", () => {
+  // T474: 型も通ること（以前は文字列しか渡せなかった）
+  it("accepts an element as content", () => {
+    render(<Chip content={<strong>Beta</strong>} />);
+    expect(screen.getByText("Beta").tagName).toBe("STRONG");
+  });
+
   it("renders children", () => {
     render(<Chip>Test Chip</Chip>);
     expect(screen.getByText("Test Chip")).toBeInTheDocument();

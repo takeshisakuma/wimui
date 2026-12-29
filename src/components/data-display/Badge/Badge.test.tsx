@@ -14,6 +14,12 @@ vi.mock("react-i18next", async () => ({
 }));
 
 describe("Badge", () => {
+  // T474: 型も通ること（以前は文字列しか渡せなかった）
+  it("accepts an element as content", () => {
+    render(<Badge content={<strong>Beta</strong>} />);
+    expect(screen.getByText("Beta").tagName).toBe("STRONG");
+  });
+
   it("renders children", () => {
     render(<Badge>Active</Badge>);
     expect(screen.getByText("Active")).toBeInTheDocument();

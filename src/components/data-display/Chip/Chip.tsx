@@ -9,7 +9,8 @@ import { ComponentSizeBasic, IndicatorIntent, IndicatorVariant } from "../../../
 import styles from "./chip.module.scss";
 import { CloseIcon } from "@/icon";
 
-export type ChipProps = React.HTMLAttributes<HTMLElement> & {
+// HTML の `content`（文字列）を外さないと、「文字列かつ ReactNode」になり、要素を渡せない（T474）
+export type ChipProps = Omit<React.HTMLAttributes<HTMLElement>, "content"> & {
   /**
    * If true, the chip will be rendered as its child, merging its props onto that child.
    * Cannot be combined with `onDelete` (T99).

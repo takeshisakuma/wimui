@@ -5,7 +5,8 @@ import { IndicatorBase } from "../../_internal/IndicatorBase";
 import { ComponentSizeBasic, IndicatorIntent, IndicatorVariant } from "../../../types/tokens";
 import styles from "./badge.module.scss";
 
-export type BadgeProps = React.ComponentPropsWithoutRef<"span"> & {
+// HTML の `content`（文字列）を外さないと、「文字列かつ ReactNode」になり、要素を渡せない（T474）
+export type BadgeProps = Omit<React.ComponentPropsWithoutRef<"span">, "content"> & {
   /**
    * If true, the badge will be rendered as its child, merging its props onto that child.
    */
