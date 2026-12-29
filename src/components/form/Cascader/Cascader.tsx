@@ -57,7 +57,7 @@ export type CascaderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange
   disabled?: boolean;
   /** Initially selected value path (uncontrolled) */
   defaultValue?: string[];
-  /** Unique ID for the component */
+  /** ID of the trigger, the element that takes focus */
   id?: string;
   /** Expand trigger mode */
   expandTrigger?: "click" | "hover";
@@ -108,7 +108,7 @@ export const Cascader = ({
   const errorId = error ? `${id}-error` : undefined;
   // 名前の参照。部品のラベルがあればそれ、無ければ利用者が渡した参照（T328 と同じ決め方）。
   const nameRef = labelId ?? ariaLabelledBy;
-  const triggerId = `${id}-trigger`;
+  const triggerId = customId || `${id}-trigger`;
   const popupId = `${id}-popup`;
 
   const [isOpen, setIsOpen] = useState(false);

@@ -3765,6 +3765,10 @@
       "required": false,
       "type": "string"
     },
+    "DateRangePicker.id": {
+      "required": false,
+      "type": "string"
+    },
     "DateRangePicker.label": {
       "required": false,
       "type": "string"
@@ -4110,6 +4114,10 @@
       "required": false,
       "type": "React.ComponentProps<typeof Icon>[\"name\"]"
     },
+    "Dropzone.id": {
+      "required": false,
+      "type": "string"
+    },
     "Dropzone.label": {
       "required": false,
       "type": "React.ReactNode"
@@ -4379,6 +4387,10 @@
         "left",
         "right"
       ]
+    },
+    "FileUpload.id": {
+      "required": false,
+      "type": "string"
     },
     "FileUpload.label": {
       "required": false,
@@ -9909,6 +9921,10 @@
       "required": false,
       "type": "number"
     },
+    "SignaturePad.id": {
+      "required": false,
+      "type": "string"
+    },
     "SignaturePad.label": {
       "required": false,
       "type": "React.ReactNode"
@@ -12333,6 +12349,10 @@
       "type": "boolean"
     },
     "Transfer.error": {
+      "required": false,
+      "type": "string"
+    },
+    "Transfer.id": {
       "required": false,
       "type": "string"
     },

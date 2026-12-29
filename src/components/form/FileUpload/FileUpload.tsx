@@ -48,6 +48,8 @@ type FileUploadProps = {
   required?: boolean;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
+  /** ID of the choose-file button, the element that takes focus */
+  id?: string;
   /** Accessible name for the choose-file button when no visible `label` is provided. */
   "aria-label"?: string;
   /** ID of the element that labels the choose-file button when no visible `label` is provided. */
@@ -75,6 +77,7 @@ export const FileUpload = ({
   error,
   required,
   layout = "vertical",
+  id: customId,
   // 見えるラベルを置かないときに、操作要素へ名前と説明を付ける口（T340）。以前は受ける口が無く、
   // 渡しても黙って捨てられていた。
   "aria-label": ariaLabel,
@@ -98,7 +101,7 @@ export const FileUpload = ({
   // ラベルや aria-label で名前を付けるときも、ボタンに見えている文字（「ファイルを選択」）を名前の後ろに残す。
   // それだけを名前にすると、見えている文字で音声操作できない（WCAG 2.5.3 / axe: label-content-name-mismatch）。
   // aria-label の文字は、見えない要素に置いて参照する。
-  const buttonId = `${id}-button`;
+  const buttonId = customId || `${id}-button`;
   const nameId = `${id}-name`;
   const nameSource = labelId ?? ariaLabelledBy ?? (ariaLabel ? nameId : undefined);
   const labelledBy = nameSource ? `${nameSource} ${buttonId}` : undefined;

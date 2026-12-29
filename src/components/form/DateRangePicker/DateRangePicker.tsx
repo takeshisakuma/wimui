@@ -22,6 +22,8 @@ type DateRangePickerProps = {
   required?: boolean;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
+  /** ID of the group of the two date fields. To give an ID to one field, use `startProps` or `endProps`. */
+  id?: string;
   /** Accessible name for the group of the two date fields when no visible `label` is provided. */
   "aria-label"?: string;
   /** ID of the element that labels the group of the two date fields when no visible `label` is provided. */
@@ -41,6 +43,7 @@ export const DateRangePicker = ({
   error,
   required,
   layout = "vertical",
+  id: customId,
   // 見えるラベルを置かないときに、まとまり（`role="group"`）へ名前と説明を付ける口（T329）。
   // 以前は受ける口が無く、渡しても黙って捨てられていた。
   "aria-label": ariaLabel,
@@ -81,6 +84,7 @@ export const DateRangePicker = ({
       className={classNames("wim-date-range-picker", styles.container, className)}
     >
       <div
+        id={customId}
         className={styles.root}
         role="group"
         aria-labelledby={labelId ?? ariaLabelledBy}
