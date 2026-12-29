@@ -1,5 +1,12 @@
 # wimui
 
+## 0.94.9
+
+### Patch Changes
+
+- f2d987f: 日本語などの変換中に押した Enter と Escape を、部品の操作として扱わないようにした。変換を確定する Enter で、`ChatInput`・`PromptInput`・`SmartSearchInput` が送信し、`TagInput` がタグを作り、`InlineEdit`・`JsonViewer`・`NodeGraph` が編集を確定し、`Combobox`・`Mentions`・検索できる `Select`・`CommandPalette` が候補を選び、`Pagination` がページを移っていた。変換を取り消す Escape では、入力欄を囲む `Dialog` などの面と、`TreeSelect` のパネルが閉じていた。
+- c25a7f4: 検索できる `Select` の検索欄で、空白を打てなかったのを直した。空白キーが、いまの候補を選ぶ操作として扱われていた。検索欄では Enter で選ぶ。検索欄の外（引き金）の空白は、これまでどおり一覧を開く。
+
 ## 0.94.8
 
 ### Patch Changes
