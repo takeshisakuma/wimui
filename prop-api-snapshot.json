@@ -6852,6 +6852,10 @@
       "required": false,
       "type": "React.ReactNode"
     },
+    "LoadingOverlay.delay": {
+      "required": false,
+      "type": "number"
+    },
     "LoadingOverlay.fixed": {
       "required": false,
       "type": "boolean"
@@ -10498,6 +10502,10 @@
     "Spinner.color": {
       "required": false,
       "type": "\"currentColor\" | WimColor"
+    },
+    "Spinner.delay": {
+      "required": false,
+      "type": "number"
     },
     "Spinner.label": {
       "required": false,

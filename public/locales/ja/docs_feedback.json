@@ -393,6 +393,8 @@
     "spinner_colors": "カラー",
     "spinner_colors_desc": "システムの各状態（成功、警告、エラーなど）に合わせたカラーを使用できます。",
     "spinner_desc": "バックグラウンドで処理が進行中であることを示す回転アニメーション",
+    "spinner_delay": "少し待ってから出す",
+    "spinner_delay_desc": "すぐ終わることが多い読み込みでは、スピナーが出てすぐ消え、ちらついて見えます。`delay` を渡すと、その時間より早く終わった読み込みでは何も出ません。`LoadingOverlay` にも同じ prop があります。",
     "spinner_design_intent": "Spinner は、システムがビジーであることを知らせるための軽量で控えめな方法を提供します。そのコンパクトなフォームファクタは、周囲のレイアウトを乱すことなく他の UI 要素内に埋め込むのに理想的です。",
     "spinner_features_1": "滑らかなSVGアニメーション",
     "spinner_features_2": "複数のサイズ（sm, md, lg, xl）",

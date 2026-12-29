@@ -82,6 +82,8 @@
     "snackbar_undo": "DESFAZER",
     "snackbar_undo_clicked": "Desfazer clicado!",
     "snackbar_update_available": "Nova atualização disponível.",
+    "spinner_delay_long": "Carregamento lento (2 s)",
+    "spinner_delay_short": "Carregamento rápido (0,1 s)",
     "spinner_label_loading": "Carregando...",
     "spinner_load_report": "Carregar o relatório",
     "spinner_loading_bottom": "Carregando abaixo...",

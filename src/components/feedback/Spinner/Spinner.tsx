@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { WimColor, ComponentSizeExtended } from "../../../types/tokens";
 import { getColorValue } from "../../../utilities/style-utils";
 import { AnnouncedByParent, useAnnounce } from "../../_internal/useAnnounce";
+import { useDelayedShow } from "../../_internal/useDelayedShow";
 import styles from "./spinner.module.scss";
 
 // 現れてから告げるまでの待ち。領域が文と一緒に差し込まれると読まれない（T353）ので、
@@ -29,6 +30,13 @@ type SpinnerProps = React.ComponentPropsWithoutRef<"div"> & {
    * @default "right"
    */
   labelPosition?: "right" | "bottom";
+  /**
+   * How long to wait, in milliseconds, before the spinner appears. If it is removed sooner, nothing
+   * is shown, so a quick load does not flash. Until then it renders nothing and takes no space.
+   * 300 is a good starting point.
+   * @default 0
+   */
+  delay?: number;
 };
 
 /**
@@ -39,6 +47,7 @@ export const Spinner = ({
   color = "primary",
   label,
   labelPosition = "right",
+  delay = 0,
   className,
   style,
   ...props
@@ -50,12 +59,15 @@ export const Spinner = ({
   // 自分の領域を空で置き、少し待ってから文を入れる。ほかの部品と違い、現れたこと自体が告げる
   // 出来事なので、最初の描画でも告げる。中身ごと告げる親（InfiniteScroll）の中では黙る
   const announcedByParent = useContext(AnnouncedByParent);
-  const selfAnnounce = Boolean(label) && !announcedByParent;
+  const shown = useDelayedShow(true, delay);
+  const selfAnnounce = shown && Boolean(label) && !announcedByParent;
   const { announce, clear, region } = useAnnounce();
   useEffect(() => {
     if (selfAnnounce && label) announce(label, { delay: ANNOUNCE_DELAY_MS });
     else clear();
   }, [selfAnnounce, label, announce, clear]);
+
+  if (!shown) return null;
 
   return (
     <div

@@ -393,6 +393,8 @@
     "spinner_colors": "Colors",
     "spinner_colors_desc": "You can use colors that match each state of the system (success, warning, error, etc.).",
     "spinner_desc": "A rotating icon indicating background activity or data fetching",
+    "spinner_delay": "Waiting before it appears",
+    "spinner_delay_desc": "When a load often ends almost at once, a spinner that appears and disappears looks like a flicker. With `delay`, nothing is shown if the load ends within that time. `LoadingOverlay` takes the same prop.",
     "spinner_design_intent": "Spinner provides a lightweight, non-intrusive way to signal that the system is busy. Its compact form factor makes it ideal for embedding within other UI elements without disrupting the surrounding layout.",
     "spinner_features_1": "Smooth SVG animation",
     "spinner_features_2": "Multiple sizes (sm, md, lg, xl)",

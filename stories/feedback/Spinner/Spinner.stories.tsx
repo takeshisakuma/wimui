@@ -78,6 +78,29 @@ export const WithLabel: Story = {
   },
 };
 
+/** `delay` より早く終わる読み込みでは、何も出ない（T476）。 */
+export const Delay: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    const [loading, setLoading] = React.useState(false);
+    const load = (ms: number) => {
+      if (loading) return;
+      setLoading(true);
+      setTimeout(() => setLoading(false), ms);
+    };
+    return (
+      <Stack gap="md" align="start">
+        <Stack direction="row" gap="sm">
+          <Button variant="outline" onClick={() => load(100)}>{t("story.spinner_delay_short")}</Button>
+          <Button variant="outline" onClick={() => load(2000)}>{t("story.spinner_delay_long")}</Button>
+        </Stack>
+        {loading && <Spinner {...args} label={t("story.spinner_label_loading")} />}
+      </Stack>
+    );
+  },
+  args: { delay: 300 },
+};
+
 // T353: 読み上げの聞き取り用。操作のあとに、告げる文が要素ごと差し込まれる形を開く
 // （ナレーターでは読まれない見込みの形。`MAINTENANCE.md` 7-4 の 2026-10-31 の行）。docs ページには載せない。
 export const AppearsAfterAction: Story = {
