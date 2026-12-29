@@ -37,6 +37,7 @@ export type FormKey =
   | "fileupload.button"
   | "fileupload.no_file"
   | "fileupload.selected"
+  | "form.error_summary_title"
   | "form.optional"
   | "form.required"
   | "image_cropper.apply"
@@ -121,7 +122,8 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "form": {
         "optional": "Optional",
-        "required": "Required"
+        "required": "Required",
+        "error_summary_title": "There is a problem with the form"
       },
       "phone": {
         "select_country": "Select country",
@@ -249,7 +251,8 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "form": {
         "optional": "任意",
-        "required": "必須"
+        "required": "必須",
+        "error_summary_title": "入力内容に問題があります"
       },
       "image_cropper": {
         "apply": "クロップを適用",
@@ -364,7 +367,8 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "form": {
         "optional": "Opcional",
-        "required": "Obrigatório"
+        "required": "Obrigatório",
+        "error_summary_title": "Há um problema no formulário"
       },
       "image_cropper": {
         "apply": "Aplicar recorte",

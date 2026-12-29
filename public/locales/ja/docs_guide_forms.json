@@ -155,7 +155,8 @@
     "proximity_principle": "近接性の原則",
     "proximity_principle_desc": "`FieldError` は、エラーが発生している入力項目のすぐ近くに配置する。",
     "visual_grouping": "視覚的グループ化",
-    "visual_grouping_desc": "住所情報やプロフィール情報など、意味的なまとまりには `Fieldset` を使用する。"
+    "visual_grouping_desc": "住所情報やプロフィール情報など、意味的なまとまりには `Fieldset` を使用する。",
+    "error_summary_desc": "送信に失敗したとき、直すところを全部フォームの先頭に並べ、各欄へのリンクにする。"
   },
   "formui": {
     "abandon_form": "修正箇所が分からないとフラストレーションが溜まり、フォーム放棄の原因となります。",

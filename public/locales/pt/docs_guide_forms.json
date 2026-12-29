@@ -155,7 +155,8 @@
     "proximity_principle": "Princípio da Proximidade",
     "proximity_principle_desc": "Coloque o `FieldError` imediatamente próximo ao item de entrada onde o erro ocorreu.",
     "visual_grouping": "Agrupamento Visual",
-    "visual_grouping_desc": "Use `Fieldset` para grupos semânticos como endereço ou informações de perfil."
+    "visual_grouping_desc": "Use `Fieldset` para grupos semânticos como endereço ou informações de perfil.",
+    "error_summary_desc": "Lista todos os problemas no topo do formulário após um envio com erro, com links para os campos."
   },
   "formui": {
     "abandon_form": "A frustração aumenta se eles não souberem o que consertar, causando abandono do formulário.",

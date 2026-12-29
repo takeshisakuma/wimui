@@ -4,7 +4,7 @@
 
 ## What this is
 
-**wimui** v0.94.11 — a React 19 component library: 235 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
+**wimui** v0.94.11 — a React 19 component library: 236 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
 
 ## Install & required setup
 
@@ -1263,6 +1263,12 @@ them. Leave it undefined to let the area track its own selection.
     - `aria-label: string` — Accessible name for the drop area when no visible `label` is provided.
     - `aria-labelledby: string` — ID of the element that labels the drop area when no visible `label` is provided.
     - `aria-describedby: string` — ID of the element that describes the drop area. Announced together with the error message.
+- **ErrorSummary** — Lists everything to fix at the top of a form after a failed submit. Pressing an item moves to that field. (aka Validation Summary, Form Error Summary, Error List)
+    - `errors: ErrorSummaryItem[]` (required) — Problems to list, in the order the fields appear on the page. Nothing is rendered while it is empty.
+    - `attempt: number` = 0 — How many times the form has been submitted. Each time it increases while there are errors, keyboard focus moves to the summary. Increase it in the same update that sets `errors`. With `0` or no value, focus never moves.
+    - `title: React.ReactNode` — Title of the summary. Defaults to a built-in text in the current language.
+    - `titleTag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div" | "p"` — HTML tag used for the title. Pass a heading only when the summary should appear in the heading outline of the page.
+@default "div"
 - **FieldError** — Validation messages (aka Inline Error, Error Message)
     - `content: string` (required) — Error message text
     - `className: string` — Additional class names

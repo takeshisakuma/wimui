@@ -790,6 +790,10 @@
     "rating_prop_name": "Nome enviado com um formulário nativo. A avaliação é enviada em um input oculto; um reset do formulário restaura defaultValue quando não controlado.",
     "segmentedControl_prop_name": "Nome enviado com um formulário nativo. O valor selecionado é enviado em um input oculto. O componente é controlado, então o valor após um reset do formulário fica a seu cargo.",
     "tagInput_prop_name": "Nome enviado com um formulário nativo. Cada tag é enviada em seu próprio input oculto (leia com FormData.getAll); um reset do formulário restaura defaultValue quando não controlado.",
-    "otpInput_prop_name": "Nome enviado com um formulário nativo. O código inteiro é enviado em um único input oculto; um reset do formulário limpa as caixas quando não controlado."
+    "otpInput_prop_name": "Nome enviado com um formulário nativo. O código inteiro é enviado em um único input oculto; um reset do formulário limpa as caixas quando não controlado.",
+    "errorSummary_prop_errors": "Problemas a listar, na ordem em que os campos aparecem na página. Nada é exibido enquanto estiver vazio.",
+    "errorSummary_prop_attempt": "Quantas vezes o formulário foi enviado. Sempre que aumenta enquanto há erros, o foco do teclado vai para o resumo. Aumente na mesma atualização que define `errors`. Com `0` ou sem valor, o foco não se move.",
+    "errorSummary_prop_title": "Título do resumo. Por padrão, um texto embutido no idioma atual.",
+    "errorSummary_prop_titleTag": "Tag HTML usada no título. Passe um título (`h2` etc.) somente quando o resumo deve aparecer na estrutura de títulos da página."
   }
 }
