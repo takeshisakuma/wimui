@@ -131,6 +131,7 @@
     "label_ai_prompt": "AI Prompt",
     "label_ai_response_feedback": "AIResponseFeedback",
     "label_ai_smart_search": "AI Smart Search",
+    "label_error_summary": "Error summary",
     "label_alert": "Alert",
     "label_alignment": "Alignment Check",
     "label_app_shell": "AppShell",
@@ -1567,7 +1568,8 @@
       "aiLabel_desc": "Marks a value or a block as produced by AI. Pressing the mark opens an explanation of what the AI did.",
       "pageHeader_desc": "Head of a page: breadcrumb, title (always h1), status, description, actions and tabs in a fixed order and spacing.",
       "persona_desc": "Shows a person as one unit: avatar, name and up to two lines of description, with text sizes matched to the avatar. The name is read once.",
-      "skipLink_desc": "A link at the very top of the page that jumps past the header and navigation to the main content. It stays hidden until it receives keyboard focus. AppShell renders one by default."
+      "skipLink_desc": "A link at the very top of the page that jumps past the header and navigation to the main content. It stays hidden until it receives keyboard focus. AppShell renders one by default.",
+      "errorSummary_desc": "Lists everything to fix at the top of a form after a failed submit. Pressing an item moves to that field."
     },
     "cat": {
       "ai": "AI"
@@ -5660,7 +5662,26 @@
       "richtexteditor_markdown_title": "Markdown",
       "richtexteditor_markdown_desc": "With format=\"markdown\", value, defaultValue and onChange use Markdown instead of HTML. The output contains only what the toolbar can make. Markdown has no syntax for underline, so a Markdown editor has no underline: the underline button is hidden, and underlined input (<u>, pasted underline) keeps only its text.",
       "richtexteditor_markdown_input": "Markdown input goes through the same schema and URL rules as HTML: unsafe link and image URLs and raw HTML the schema does not allow are dropped. Structures the toolbar cannot make (code, tables, quotes, headings below h3, task lists) keep their text as plain paragraphs. ++text++ is not read as underline, so text such as C++ stays as typed.",
-      "richtexteditor_markdown_fixed": "format is read when the editor is created. Changing it later does not convert the content; to switch formats, mount a new editor (for example by changing its key)."
+      "richtexteditor_markdown_fixed": "format is read when the editor is created. Changing it later does not convert the content; to switch formats, mount a new editor (for example by changing its key).",
+      "errorsummary_design_intent": "When a long form fails, the fields to fix may be off screen, and moving to the first one hides how many are left. The summary shows all of them in one place, says how to fix each, and takes the person there.",
+      "errorsummary_choice_matrix_desc": "Choose by how far the message is from the field it is about.",
+      "errorsummary_choice_self_when": "A submit failed and one or more fields need fixing. Keep the error under each field as well.",
+      "errorsummary_choice_fielderror_when": "One field is wrong while the person is still filling in the form. The error prop of each field shows it.",
+      "errorsummary_choice_alert_when": "The problem is not about a field: the connection failed, or the session has expired.",
+      "errorsummary_a11y_1": "When a submit fails, keyboard focus moves to the summary, so a screen reader reads its title. It has no `alert` role: each field error already has one, and the same text would be announced twice.",
+      "errorsummary_a11y_2": "Pressing an item moves focus, not only the scroll position. When the `id` is on a group such as RadioGroup or DateRangePicker, focus goes to the invalid control inside it, or to the first one.",
+      "errorsummary_a11y_3": "Focus moves only on submit. Errors that appear or disappear while typing never take it away.",
+      "errorsummary_scenario_1": "A wholesale application with contact details, product choices and terms. Three of the twelve fields are wrong, and two are off screen.",
+      "errorsummary_scenario_2": "A settings page where the server rejects a value after saving. Put its message in `errors` and increase `attempt` when the response arrives.",
+      "errorsummary_best_practice_1": "Use the same text as the error under the field, and write how to fix it: “Choose a delivery date”, not “Invalid date”.",
+      "errorsummary_best_practice_2": "List the errors in the order of the fields, and show the summary even when there is only one.",
+      "errorsummary_best_practice_3": "Place it at the top of the form, and add noValidate to the form so the browser does not stop the submit first.",
+      "errorsummary_best_practice_4": "Start the page title with “Error:” after a failed submit. The component does not touch the page title, so the app does this.",
+      "errorsummary_submitted_title": "After submitting",
+      "errorsummary_submitted_desc": "The summary takes focus, and an outline shows where focus went.",
+      "errorsummary_rhf_title": "With react-hook-form",
+      "errorsummary_rhf_desc": "Turn off shouldFocusError. Otherwise the library moves focus to the first field, and the two compete.",
+      "errorsummary_keyboard_desc": "After a failed submit, focus is on the summary. Tab goes to the first item, Enter moves to its field, and the next Tab continues from there."
     }
   },
   "docs_form_basic": {
@@ -7334,7 +7355,8 @@
       "proximity_principle": "Proximity Principle",
       "proximity_principle_desc": "Place `FieldError` immediately near the input item where the error occurred.",
       "visual_grouping": "Visual Grouping",
-      "visual_grouping_desc": "Use `Fieldset` for semantic groups like address or profile information."
+      "visual_grouping_desc": "Use `Fieldset` for semantic groups like address or profile information.",
+      "error_summary_desc": "Lists every problem at the top of the form after a failed submit, with links to the fields."
     },
     "formui": {
       "abandon_form": "Frustration builds up if they don't know what to fix, causing form abandonment.",
@@ -12297,7 +12319,29 @@
       "colorpicker_swatch_amber": "Amber",
       "colorpicker_swatch_red": "Red",
       "colorpicker_swatch_violet": "Violet",
-      "colorpicker_swatch_gray": "Gray"
+      "colorpicker_swatch_gray": "Gray",
+      "errorsummary_form_title": "Wholesale application",
+      "errorsummary_shop": "Shop name",
+      "errorsummary_shop_value": "Mimosa Coffee",
+      "errorsummary_shop_error": "Enter the shop name",
+      "errorsummary_mail": "Email",
+      "errorsummary_mail_error": "Enter an email address like name@example.com",
+      "errorsummary_bean": "Beans",
+      "errorsummary_bean_placeholder": "Ethiopia Yirgacheffe",
+      "errorsummary_bean_guatemala": "Guatemala Antigua",
+      "errorsummary_bean_brazil": "Brazil Cerrado",
+      "errorsummary_bean_error": "Choose the beans",
+      "errorsummary_grind": "Grind",
+      "errorsummary_grind_whole": "Whole beans",
+      "errorsummary_grind_paper": "Paper filter",
+      "errorsummary_grind_espresso": "Espresso",
+      "errorsummary_grind_error": "Choose a grind",
+      "errorsummary_date": "Delivery date",
+      "errorsummary_date_error": "Choose a delivery date",
+      "errorsummary_terms": "I agree to the trading terms",
+      "errorsummary_terms_error": "Agree to the trading terms to continue",
+      "errorsummary_submit": "Apply",
+      "errorsummary_done": "The application has no problems"
     }
   },
   "docs_stories_layout": {
@@ -14370,7 +14414,8 @@
     },
     "form": {
       "optional": "Optional",
-      "required": "Required"
+      "required": "Required",
+      "error_summary_title": "There is a problem with the form"
     },
     "phone": {
       "number": "Phone number",
@@ -16045,7 +16090,11 @@
       "rating_prop_name": "Name submitted with a native form. The rating is sent as a hidden input; a form reset restores defaultValue when uncontrolled.",
       "segmentedControl_prop_name": "Name submitted with a native form. The selected value is sent as a hidden input. The component is controlled, so a form reset leaves the value to you.",
       "tagInput_prop_name": "Name submitted with a native form. Each tag is sent as its own hidden input (read them with FormData.getAll); a form reset restores defaultValue when uncontrolled.",
-      "otpInput_prop_name": "Name submitted with a native form. The whole code is sent as one hidden input; a form reset clears the boxes when uncontrolled."
+      "otpInput_prop_name": "Name submitted with a native form. The whole code is sent as one hidden input; a form reset clears the boxes when uncontrolled.",
+      "errorSummary_prop_errors": "Problems to list, in the order the fields appear on the page. Nothing is rendered while it is empty.",
+      "errorSummary_prop_attempt": "How many times the form has been submitted. Each time it increases while there are errors, keyboard focus moves to the summary. Increase it in the same update that sets `errors`. With `0` or no value, focus never moves.",
+      "errorSummary_prop_title": "Title of the summary. Defaults to a built-in text in the current language.",
+      "errorSummary_prop_titleTag": "HTML tag used for the title. Pass a heading only when the summary should appear in the heading outline of the page."
     }
   },
   "docs_props_internal": {

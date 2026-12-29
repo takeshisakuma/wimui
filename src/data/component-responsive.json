@@ -100,6 +100,7 @@
   "Dropzone": [],
   "EmptyState": [],
   "ErrorBoundary": [],
+  "ErrorSummary": [],
   "FAQSection": [
     "container"
   ],

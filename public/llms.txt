@@ -4,7 +4,7 @@
 
 ## What this is
 
-**wimui** v0.94.9 — a React 19 component library: 235 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
+**wimui** v0.94.9 — a React 19 component library: 236 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
 
 ## Install & required setup
 
@@ -251,6 +251,7 @@ export function BillingOverview() {
 - **DateRangePicker** — Date range selection (aka Date Range Input)
   - ⚠️ Not the same as elsewhere: In Blueprint, a "DateRangePicker" is the calendar panel for choosing a range — that is `RangeCalendar` here. WIM's `DateRangePicker` is a pair of date fields, which Blueprint calls DateRangeInput.
 - **Dropzone** — Drag & drop files
+- **ErrorSummary** — Lists everything to fix at the top of a form after a failed submit. Pressing an item moves to that field. (aka Validation Summary, Form Error Summary, Error List)
 - **FieldError** — Validation messages (aka Inline Error, Error Message)
 - **Fieldset** — Form grouping (aka Form Group)
 - **FieldTemplate** — Standardizes label placement, required markings, and error message display for all form-related components. (aka Field, Form Control)

@@ -822,6 +822,17 @@
         ]
       },
       {
+        "name": "ErrorSummary",
+        "descKey": "doc.errorSummary_desc",
+        "pc": true,
+        "mobile": true,
+        "aliases": [
+          "Validation Summary",
+          "Form Error Summary",
+          "Error List"
+        ]
+      },
+      {
         "name": "Fieldset",
         "descKey": "doc.fieldset_desc",
         "pc": true,
