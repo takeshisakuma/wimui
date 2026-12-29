@@ -12,6 +12,7 @@
     "accordion_best_practice_1": "Forneça rótulos claros para acionadores (títulos) que facilitem a adivinhação do conteúdo interno.",
     "accordion_best_practice_2": "Evite ocultar notificações críticas ou ações obrigatórias que os usuários não devam perder dentro de um acordeão.",
     "accordion_choice_accordion_when": "Quando você deseja organizar vários tópicos relacionados verticalmente, como FAQs ou configurações detalhadas, e permitir que os usuários escolham apenas o que precisam ler.",
+    "accordion_choice_disclosure_when_label": "Um único bloco expansível",
     "accordion_choice_disclosure_when": "Em casos muito simples, como 'Mostrar Detalhes', onde você apenas deseja abrir e fechar um único fragmento de informação.",
     "accordion_choice_matrix_desc": "Escolha com base na prioridade da informação e na tolerância de ocupação de espaço na página.",
     "accordion_choice_tabs_when": "Quando cada tópico é muito importante e os tipos de informação estão claramente separados, e você deseja alternar ou compará-los rapidamente.",

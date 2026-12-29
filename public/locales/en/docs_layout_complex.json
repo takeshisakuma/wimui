@@ -12,6 +12,7 @@
     "accordion_best_practice_1": "Provide clear labels for triggers (headings) that make it easy to guess the content inside.",
     "accordion_best_practice_2": "Avoid hiding critical notifications or mandatory actions that users must not miss inside an accordion.",
     "accordion_choice_accordion_when": "When you want to arrange multiple related topics vertically, such as FAQs or detailed settings, and allow users to choose only what they need to read.",
+    "accordion_choice_disclosure_when_label": "A single disclosure",
     "accordion_choice_disclosure_when": "In very simple cases like 'Show Details' where you just want to open and close a single fragment of information.",
     "accordion_choice_matrix_desc": "Choose based on the priority of information and the space occupancy tolerance on the page.",
     "accordion_choice_tabs_when": "When each topic is very important and the types of information are clearly separated, and you want to switch or compare them quickly.",

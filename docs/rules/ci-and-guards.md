@@ -89,7 +89,7 @@ function collect(
 
 **docgen はキャッシュを持つ。** JSDoc を直しても `src/data/.docgen-cache.json` を消さないと再生成されず、「`all from cache`」と出て**古い値のまま通る**。消してから `generateDocgenData()` を回し、`generate-llms.js` も回し直す。
 
-**`✗ Hardcoded text detected` の 49 件は既存**（main でも同数）。`check-mdx-hardcoded.js` 単体は exit 0 で、`audit:docs` を落としているのは別の監査なので、**`✗` の行数ではなく `failed.` の行で原因を特定する**こと。
+**`✗ Hardcoded text detected` は、1 件でも出たら落ちる**（T477。それまでは 36 ファイルまで残っていてよく、別の用事でそのページを直した人だけが止められていた）。`audit:docs` が落ちたときは、`failed.` の行でどの監査かを特定すること。
 
 ## CI スキップ指示は「言及しただけ」でも発火する（2026-08-18・#446 で実測）
 

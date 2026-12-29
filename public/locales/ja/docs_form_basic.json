@@ -268,6 +268,7 @@
     "passwordinput_scenario_account": "アカウント設定でのパスワードの設定または変更。",
     "passwordinput_scenario_login": "サインイン画面での資格情報の入力。",
     "passwordinput_title": "パスワード入力",
+    "passwordstrength_interactive_example_desc": "パスワードの入力欄とつなぎ、打つたびに強さの表示が変わります。",
     "passwordstrength_interactive_example": "インタラクティブな例",
     "radioGroup_desc": "状態共有ラジオボタン",
     "radio_a11y_group": "role=\"radiogroup\" で囲み、関連する選択肢であることを支援技術に伝えます。",
