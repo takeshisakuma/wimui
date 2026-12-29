@@ -29,7 +29,7 @@ const options = [
   { label: "Beta", value: "b" },
 ];
 
-type FieldProps = { id?: string; label?: string; error?: string; "aria-describedby"?: string };
+type FieldProps = { id?: string; label?: string; error?: string; required?: boolean; "aria-describedby"?: string };
 type Case = { target: "control" | "group"; el: (p: FieldProps) => React.ReactElement };
 
 const control = (el: Case["el"]): Case => ({ target: "control", el });
@@ -120,6 +120,59 @@ describe("a field with both a description and an error announces both", () => {
     // 両方が、同じ要素に付いている
     expect(descriptions).toContainEqual(expect.stringMatching(/Use 8 or more characters.*Too short/));
     if (!NO_INVALID.includes(name)) expect(container.querySelector('[aria-invalid="true"]')).not.toBeNull();
+  });
+});
+
+/** `required` を受けないもの */
+const NO_REQUIRED = ["InlineEdit"];
+/** `aria-required` を持てる役割。`input` は、役割の無い種類（color・date・time など）を除く */
+const HOLDS_REQUIRED = [
+  "textarea",
+  'input:not([role]):is(:not([type]), [type="text"], [type="email"], [type="password"], [type="search"], [type="tel"], [type="url"], [type="number"])',
+  ...["combobox", "listbox", "radiogroup", "searchbox", "spinbutton", "textbox", "tree"].map((role) => `[role="${role}"]`),
+].join(",");
+
+/** 必須だと読み上げに伝える要素。属性（素の `required` を含む）か、説明の文のどちらか */
+const requiredNodes = (container: HTMLElement) => {
+  const byAttribute = [...container.querySelectorAll(':is([aria-required="true"], :required)')].filter((node) => node.matches(HOLDS_REQUIRED));
+  const byDescription = [...container.querySelectorAll("[aria-describedby]")].filter((node) =>
+    node.getAttribute("aria-describedby")!.split(/\s+/).some((id) => container.querySelector(`[id="${id}"]`)?.textContent === "Required"),
+  );
+  return [...byAttribute, ...byDescription];
+};
+
+// 2026-12-29 に、画面には「必須」の印が出るのに、欄には何も伝わっていない部品が 13 あると分かった。
+// 印は aria-hidden なので、欄の側で伝えないと、読み上げの利用者には届かない。
+describe("a required field says so to assistive technology", () => {
+  const cases: [string, Case["el"]][] = [
+    ...Object.entries(CASES).filter(([name]) => !NO_REQUIRED.includes(name)).map(([name, { el }]): [string, Case["el"]] => [name, el]),
+    ["ToggleGroup (multiple)", (p) => <Form.ToggleGroup selectionMode="multiple" options={options} {...p} />],
+    ...["date", "datetime-local", "month", "time", "week", "color"].map((type): [string, Case["el"]] => [
+      `Input (${type})`,
+      (p) => <Form.Input type={type} {...p} />,
+    ]),
+  ];
+
+  it.each(cases)("%s", (_name, el) => {
+    const { container, rerender } = render(el({ label: "Billing", required: true, error: "Too short" }));
+    expect(requiredNodes(container)).not.toHaveLength(0);
+    // 持てない役割に付けた属性は、読み上げに渡らない
+    for (const node of container.querySelectorAll('[aria-required="true"]')) expect(node.matches(HOLDS_REQUIRED)).toBe(true);
+
+    rerender(el({ label: "Billing" }));
+    expect(requiredNodes(container)).toHaveLength(0);
+  });
+
+  it("DateRangePicker marks both dates, and keeps a requirement set on one of them", () => {
+    const { getAllByRole, rerender } = render(<Form.DateRangePicker label="Stay" required />);
+    for (const date of getAllByRole("combobox")) expect(date).toBeRequired();
+    rerender(<Form.DateRangePicker label="Stay" startProps={{ required: true }} />);
+    expect(getAllByRole("combobox").map((date) => date.getAttribute("aria-required"))).toEqual(["true", null]);
+  });
+
+  it("RangeSlider marks both thumbs", () => {
+    const { container } = render(<Form.RangeSlider label="Price" required />);
+    expect(requiredNodes(container)).toHaveLength(2);
   });
 });
 

@@ -12,6 +12,7 @@ import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import { FieldIntent, FieldVariant, FieldWidth } from "../../../types/tokens";
 import { joinIds } from "../../_internal/joinIds";
 import styles from "./input.module.scss";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 export interface InputProps extends Omit<React.ComponentPropsWithoutRef<"input">, "prefix"> {
   /** Semantic intent of the field (e.g. error state) */
@@ -76,6 +77,9 @@ export interface InputProps extends Omit<React.ComponentPropsWithoutRef<"input">
   /** Whether to render as a child element. */
   asChild?: boolean;
 }
+
+// 対応する役割が無く、`aria-required` を付けてもブラウザが読み上げに渡さない種類（Chromium で実測）
+const TYPES_WITHOUT_REQUIRED = ["color", "date", "datetime-local", "month", "time", "week"];
 
 /**
  * Basic component for accepting user input.
@@ -211,7 +215,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const suffixId = hasSuffix ? `${id}-suffix` : undefined;
     // 単位が見えているのに読み上げられないと、ラベルに「（kg）」と書き足す
     // 回避に戻ってしまう。エラーと併記できるよう連結する。
-    const describedBy = joinIds(props["aria-describedby"], errorId, suffixId);
+    const hintsRequired = TYPES_WITHOUT_REQUIRED.includes(type ?? "");
+    const [requiredId, requiredHint] = useRequiredHint(required && hintsRequired, id);
+    const describedBy = joinIds(props["aria-describedby"], errorId, suffixId, requiredId);
     const labelId = label ? `${id}-label` : undefined;
     const wrappingLabelId = useWrappingLabel(props["aria-labelledby"], label || props["aria-label"]);
 
@@ -228,7 +234,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         errorId={errorId}
         className={className}
       >
-
+        {requiredHint}
         <InputBase
           intent={currentIntent}
           variant={variant}
@@ -262,7 +268,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             onChange={handleInputChange}
             type={inputType}
             aria-invalid={currentIntent === "danger"}
-            aria-required={required}
+            aria-required={hintsRequired ? undefined : required}
             {...props}
             aria-describedby={describedBy}
             aria-labelledby={wrappingLabelId ?? labelId}

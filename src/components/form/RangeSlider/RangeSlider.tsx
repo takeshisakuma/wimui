@@ -8,6 +8,7 @@ import { largeStepOf, useSliderCommon } from "../../../utilities/slider-utils";
 import { FieldTemplate } from "../FieldTemplate";
 import styles from "./range-slider.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 type RangeSliderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> & {
   /** Current value [min, max] (controlled) */
@@ -84,7 +85,8 @@ export const RangeSlider = ({
   const id = customId || generatedId;
   const labelId = `wim-range-slider-label-${id}`;
   const errorId = `wim-range-slider-error-${id}`;
-  const describedBy = [ariaDescribedBy, error ? errorId : undefined].filter(Boolean).join(" ") || undefined;
+  const [requiredId, requiredHint] = useRequiredHint(required, id);
+  const describedBy = [ariaDescribedBy, error ? errorId : undefined, requiredId].filter(Boolean).join(" ") || undefined;
 
   // 2 つのつまみに、区別できる名前を付ける（T329 の実装で測った）。以前は、`label` があると両方に
   // 同じ `aria-labelledby` が付き、「開始」「終了」を区別する `aria-label` より優先されて、どちらも
@@ -301,6 +303,7 @@ export const RangeSlider = ({
       errorId={errorId}
       className={className}
     >
+      {requiredHint}
       <Component
         id={customId}
         role="presentation"

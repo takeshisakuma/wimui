@@ -8,6 +8,7 @@ import { Button } from "../../form/Button/Button";
 import { FieldTemplate } from "../FieldTemplate";
 import { joinIds } from "../../_internal/joinIds";
 import styles from "./signature-pad.module.scss";
+import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 export type SignaturePadProps = {
   /** Width of the canvas */
@@ -83,6 +84,7 @@ export const SignaturePad = ({
   const id = `wim-signature-pad-${generatedId}`;
   const labelId = label ? `${id}-label` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const [requiredId, requiredHint] = useRequiredHint(required, id);
 
   // Resolve CSS variables if needed
   const getResolvedColor = useCallback((color: string): string => {
@@ -225,6 +227,7 @@ export const SignaturePad = ({
       errorId={errorId}
       className={className}
     >
+      {requiredHint}
       <div
         id={customId}
         className={classNames("wim-signature-pad", 
@@ -256,7 +259,7 @@ export const SignaturePad = ({
             onTouchEnd={stopDrawing}
             // 見えるラベルがあるときは、それが名前（T328 と同じ決め方）。無いときは、標準の属性 → canvasAriaLabel → 内蔵の名前。
             aria-labelledby={label ? labelId : ariaLabelledBy}
-            aria-describedby={joinIds(ariaDescribedBy, errorId)}
+            aria-describedby={joinIds(ariaDescribedBy, errorId, requiredId)}
             role="img"
             aria-label={label || ariaLabelledBy ? undefined : (ariaLabelAttr ?? resolvedCanvasAriaLabel)}
           />
