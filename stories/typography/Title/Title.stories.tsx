@@ -141,6 +141,22 @@ export const HighlightTitle: Story = {
   },
 };
 
+/** 折り返す見出し。行の長さがそろい、日本語は文節で区切れる（T476）。 */
+export const Wrapping: Story = {
+  render: (args) => {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <div style={{ maxWidth: "20rem" }}>
+        <Title {...args}>{t("story.heading_wrapping")}</Title>
+      </div>
+    );
+  },
+  args: {
+    tag: "h2",
+    size: "lg",
+  },
+};
+
 // T467: ここで描く値は、どのストーリーにも写っていなかった（変えても VRT と a11y の CI が赤を出さない）。
 // docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
 export const AlignRight: Story = {
