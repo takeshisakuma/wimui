@@ -3361,7 +3361,7 @@
       "css_desc": "Import CSS once at the app entry. `styles.css` (tokens + components) is required; reset is optional.",
       "css_tokens_role": "Design tokens (`:root` `--wim-*`, including dark + density maps) — now shipped inside `styles.css`",
       "css_styles_role": "Design tokens (`:root` `--wim-*`, including dark + density) plus all component styles",
-      "css_reset_role": "Opinionated reset / base element styles — omit if it fights your app CSS",
+      "css_reset_role": "Reset / base element styles for the whole page. Components do not need it",
       "css_required": "Required",
       "css_optional": "Optional",
       "css_umd_note": "UMD builds (`wimui.umd.js` + `wimui.umd.css`) bundle styles (tokens + components) and reset in one file.",
@@ -6982,7 +6982,7 @@
       "public_css_title": "Public CSS entries",
       "public_css_desc": "Published package paths. Changing these breaks consumers.",
       "public_css_styles": "`wimui/styles.css` (required) — `:root` `--wim-*` (dark + density from `_ui-patterns.scss`) plus component CSS. Does not include reset.",
-      "public_css_reset": "`wimui/reset.css` (optional) — opinionated reset/base; omit if it conflicts with the host app.",
+      "public_css_reset": "`wimui/reset.css` (optional) — reset/base for the whole page. Components do not need it. Load another reset with `layer(reset)`.",
       "public_css_attrs": "Document attributes (stable names): `data-theme` and `data-density` on `<html>` by default. See Token → Theme and Token → Density."
     }
   },

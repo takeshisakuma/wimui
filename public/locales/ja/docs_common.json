@@ -38,7 +38,7 @@
     "css_desc": "アプリのエントリで CSS を一度だけ読み込みます。必須は `styles.css`（トークン + コンポーネント）、reset は任意です。",
     "css_optional": "任意",
     "css_required": "必須",
-    "css_reset_role": "意見の強いリセット / base 要素スタイル — アプリ CSS と衝突するなら省略可",
+    "css_reset_role": "ページ全体のリセット / base 要素スタイル。部品には要らない",
     "css_styles_role": "デザイントークン（`:root` の `--wim-*`。ダーク・密度含む）と全コンポーネントのスタイル",
     "css_title": "スタイルシート（必須契約）",
     "css_tokens_role": "デザイントークン（`:root` の `--wim-*`。ダーク・密度マップ含む）— 現在は `styles.css` に同梱",

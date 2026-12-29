@@ -276,7 +276,7 @@
     "css_desc": "Import CSS once at the app entry. `styles.css` (tokens + components) is required; reset is optional.",
     "css_tokens_role": "Design tokens (`:root` `--wim-*`, including dark + density maps) — now shipped inside `styles.css`",
     "css_styles_role": "Design tokens (`:root` `--wim-*`, including dark + density) plus all component styles",
-    "css_reset_role": "Opinionated reset / base element styles — omit if it fights your app CSS",
+    "css_reset_role": "Reset / base element styles for the whole page. Components do not need it",
     "css_required": "Required",
     "css_optional": "Optional",
     "css_umd_note": "UMD builds (`wimui.umd.js` + `wimui.umd.css`) bundle styles (tokens + components) and reset in one file.",

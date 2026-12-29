@@ -2,15 +2,17 @@
 // base.scss は要素の base スタイルのみを担当し、値は var(--wim-*) 経由で参照する
 // （Sass レベルのトークン名前空間は未使用のため @use しない）。
 // この分離により reset.css へトークンが二重出力されるのを防ぐ。
+// 部品の中にも要る規則は `styles/_element-rules.scss`。ここはページだけのもの。
 // ※ font-mixins は CSS を持たない mixin だけの partial なので、@use しても
 //   reset.css には include した箇所の出力しか増えない。
 
+@use "./styles/element-rules" as el;
 @use "./styles/font-mixins" as font;
 
 @layer base {
   /* Base Styles: 要素へのグローバルなスタイル定義 */
 
-  /* HTML要素の基本皁E��スタイル調整 */
+  /* HTML要素の基本的なスタイル調整 */
   html {
     text-size-adjust: 100%;
     line-height: 1.15;
@@ -18,13 +20,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* bodyの基本皁E��スタイル */
+  /* bodyの基本的なスタイル */
   body {
     min-height: 100vh;
 
-    /* 常時スクロールバ�E刁E�E領域を確保することでガタチE��めE��イアウトシフト防止 */
+    /* 常時スクロールバー分の領域を確保することでガタツキやレイアウトシフト防止 */
 
-    /* モバイル環墁E��は不要な余白になるため、PCサイズ以上で適用 */
+    /* モバイル環境では不要な余白になるため、PCサイズ以上で適用 */
     scrollbar-gutter: auto;
 
     @media (width >=769px) {
@@ -38,134 +40,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* 画像とメディア要素の応答性 */
-  img,
-  picture,
-  video,
-  canvas,
-  svg {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-
-
-  /* フォーム要素のフォント継承とインタラクションの最適匁E */
-  input,
-  button,
-  textarea,
-  select {
-    font: inherit;
-    line-height: inherit;
-
-    /* iOSで、�EタンをダブルタチE�Eすると意図せず画面が拡大されてしまぁE�Eを防ぁE */
-    touch-action: manipulation;
-  }
-
-  /* textareaのサイズ変更を垂直方向�Eみに制陁E */
-  textarea {
-    resize: vertical;
-  }
-
-  /* 素の <code> / <kbd> / <samp> / <pre>（T67）。
-   *
-   * UA スタイルシートは `font-family: monospace` を当て、**それが「汎用等幅」
-   * キーワードであるためブラウザは本文とは別の既定サイズを使う**。実測（reset.css
-   * だけを読み込んだページ）: 本文 16px に対し素の `<code>` は **monospace / 13px**
-   * ＝ 81%。表のセルでも `<pre>` の中でも同じだった。
-   *
-   * `.wim-docs-container code` には T48（#190）でトークンが入ったが、**それは
-   * その入れ物の中だけ**で、素の要素は今も UA のまま。実測（コンポーネント docs 1 枚）:
-   * `<code>` 53 個のうち **39 個が汎用等幅**で、残る 14 個だけがトークン ── 同じページに
-   * 2 つの書体が並んでいた。`reset.css` を入れた利用者のマークアップでも同じ。
-   *
-   * `font-size: 1em` は装飾ではなく上記の縮みを打ち消すためのもの（normalize.css が
-   * 同じ理由で置いているのと同じ）。`@layer base` なので `component` 層を持つ
-   * コンポーネント側の指定は一切邪魔しない（レイヤー順は reset, base, component,
-   * utilities）。塗りや余白は当てない ── ここは書体の契約だけを揃える。 */
-  code,
-  kbd,
-  samp,
-  pre {
-    @include font.mono-family;
-
-    font-size: 1em;
-  }
-
-  /* 素の見出し（T208）。
-   *
-   * `lang.scss` が `body` に `--wim-line-height-normal`（1.4 / ja は 1.6）を配り、
-   * `line-height` は単位なし＝比率なので子孫が自分の font-size に掛ける。素の `h1` は
-   * UA 既定が 2em＝32px なので **行送りが 45px（ja 51px）** になり、字の見た目の高さ
-   * 約 22px の 2 倍以上まで開く（実測: `Foundation/Voice & Tone` の h1・幅 760px で 2 行）。
-   *
-   * `Title` は段ごとの比率（大きい段ほど小さい）を持つが、ここは段ごとにしない ── 要素名で
-   * 当たる規則は実際の font-size を知らない（`Dialog` の題は `<h2>` でも 18px 前後）。
-   * `snug`（1.33 / ja 1.5）は `Title` の小さい段（xs 1.35 / sm 1.29、和文 1.50 / 1.42）と
-   * ほぼ同じなので、全段これで揃える（docs/design/typography.md の T208）。
-   *
-   * `@layer base` に置くのは、`component` 層のクラスが自前で `line-height` を宣言して
-   * いればそちらを勝たせるため。宣言が無いクラス（実測で `Dialog` / `Drawer` /
-   * `BottomSheet` / `Lightbox` / `Tour` / `Dashboard`）は継承しているだけなので、
-   * 要素側のこの宣言が効く ── 継承はその要素に宣言が無いときだけ働く。
-   *
-   * ja を `lang.scss` 側に置かないのは、**あのファイルがレイヤー外だから**。
-   * レイヤー外の宣言は全レイヤーより強いので、`body[lang] h1:lang(ja)` に行間を足すと
-   * `@layer component` の `Title` まで上書きしてしまう。 */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    line-height: var(--wim-line-height-snug);
-  }
-
-  /* `:lang(ja)` は一番近い `lang` を見る（T348）。`[lang="ja"] h1` だと、ja のページの中の
-   * `lang="en"` の区画の見出しにも和文の値が当たる。 */
-  h1:lang(ja),
-  h2:lang(ja),
-  h3:lang(ja),
-  h4:lang(ja),
-  h5:lang(ja),
-  h6:lang(ja) {
-    line-height: var(--wim-line-height-snug-jp);
-  }
-
-  /* RubyチE��スト（ルビ）�E表示を老E�E */
-  rt {
-    font-feature-settings: "palt";
-  }
-
-  /* ポップオーバ�EめE��ーダル冁E��の意図しなぁE��クロール連動を防止 */
-  dialog,
-  [popover] {
-    overscroll-behavior-block: contain;
-  }
-
-  /* フォーカス時�Eアウトライン表示 (アクセシビリチE��向丁E */
-
-  /* T270: 既定のフォーカス表示は outline（実線）。以前は box-shadow の輪（白 2px ＋ primary 50%）で、
-     ① light では白い面に白の内輪が溶けて外側が 2.39:1 しかなく、② Windows のハイコントラスト
-     （forced-colors）では box-shadow が消されて何も出ず、③ 部品が自分の box-shadow を持つと
-     レイヤーで負けて消えていた（ThemeToggle の選択中の項目）。outline はこの 3 つとも起きない。
-     色は --wim-color-focus-outline（light: primary / dark: text-accent。どちらも面に対して 4.6:1 以上）。 */
-  :focus-visible {
-    outline: var(--wim-focus-outline-width) solid var(--wim-color-focus-outline);
-    outline-offset: var(--wim-focus-outline-offset);
-  }
-
-  /* ユーザー設定によるアニメーションの抑制 */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
-  }
+  @include el.base;
 
   /* --- グローバルなスクロールバーのスタイル設定 --- */
 
@@ -187,15 +62,9 @@
       background: oklch(from var(--wim-color-scrollbar-thumb) calc(l * 0.9) c h);
     }
   }
-
-  /* Firefox */
-  * {
-    scrollbar-color: var(--wim-color-scrollbar-thumb) var(--wim-color-scrollbar-track);
-    scrollbar-width: thin;
-  }
 }
 
-/* ドキュメント用コンチE��の共通スタイル (StorybookのチE��ォルトスタイルを上書きするためレイヤー外で定義) */
+/* ドキュメント用コンテナの共通スタイル (Storybookのデフォルトスタイルを上書きするためレイヤー外で定義) */
 .wim-docs-container {
   padding: 24px;
   color: var(--wim-color-text-primary);

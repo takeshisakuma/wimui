@@ -75,8 +75,17 @@ export const App = () => <Button>保存</Button>;
 ```
 
 - `styles.css` は必須です（デザイントークンとコンポーネント CSS を同梱）。
-- `reset.css` は任意です。`button` / `a` / `ul` / `table` などをリセットする意見の強い
-  グローバルスタイルを含むため、アプリ側の既存スタイルと衝突する場合は省略できます。
+- `reset.css` は任意です。`button` / `a` / `ul` / `table` などを、ページ全体でリセットします。
+  部品には要りません。部品の中の要素は、`styles.css` が整えます。
+- `reset.css` を読まないときは、ページ自身の書体と色をアプリで決めてください（例:
+  `body { color: var(--wim-color-text-primary); background: var(--wim-color-surface-app); }`）。
+  部品の書体は、そこから引き継がれます。
+- ほかの reset を使うときは、`reset` 層に入れて読みます。層の外の CSS は、部品の見た目に必ず勝つためです。
+
+```css
+@layer reset, base, component, utilities;
+@import "modern-normalize/modern-normalize.css" layer(reset);
+```
 
 i18next の初期化は不要です。テーマ・密度・ロケールをまとめて扱うなら `WimProvider` を推奨します（後述）。
 

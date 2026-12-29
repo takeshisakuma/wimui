@@ -9,7 +9,7 @@
  *
  * 直し方は 2 層に分かれ、**どちらの層で解くかは要素で決まる**:
  *
- *   ① 素の `<h1>`〜`<h6>` は `@layer base`（`src/base.scss`）の規則が面倒を見る。
+ *   ① 素の `<h1>`〜`<h6>` は `@layer base`（`src/styles/_element-rules.scss`）の規則が面倒を見る。
  *      → クラス側は **何も宣言しないのが正しい**。継承はその要素に宣言が無いときだけ
  *        働くので、base の宣言がそのまま効く。
  *      → ただし **クラスが自前で `line-height` を宣言すると base は届かない**
@@ -23,7 +23,7 @@
  *      `line-height` を宣言している（base を上書きして間延びを温存する）
  *   B. `role="heading"` の非見出し要素のクラスが、見出し用の `line-height` を持たない
  *      （base が届かないので本文比率のまま残る）
- *   C. `src/base.scss` から素の見出しの規則そのものが消えている（①の土台が抜ける）
+ *   C. `src/styles/_element-rules.scss` から素の見出しの規則そのものが消えている（①の土台が抜ける）
  *
  * 見出し用トークンは欧文 `snug` / 和文 `snug-jp` が既定、`tight` 系は大きい表示用。
  * `Title` 自身は 2026-10-30 から段ごとの比率（`title.module.scss` の `$line-heights`）を
@@ -48,7 +48,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const COMPONENTS = path.join(root, "src", "components");
-const BASE_SCSS = path.join(root, "src", "base.scss");
+const BASE_SCSS = path.join(root, "src", "styles", "_element-rules.scss");
 
 /** 見出し役として許す `line-height` の値。`Title` の語彙と揃える。 */
 const HEADING_TOKENS = new Set([
@@ -150,16 +150,16 @@ function main() {
   // --- C: base 層の土台が残っているか ------------------------------------
   const baseSrc = fs.existsSync(BASE_SCSS) ? fs.readFileSync(BASE_SCSS, "utf8") : "";
   const hasBareRule =
-    /h1,\s*\n?\s*h2,\s*\n?\s*h3,\s*\n?\s*h4,\s*\n?\s*h5,\s*\n?\s*h6\s*\{[^}]*line-height:\s*var\(--wim-line-height-(snug|tight)\)/m.test(
+    /h1,\s*\n?\s*h2,\s*\n?\s*h3,\s*\n?\s*h4,\s*\n?\s*h5,\s*\n?\s*h6"\)\}\s*\{[^}]*line-height:\s*var\(--wim-line-height-(snug|tight)\)/m.test(
       baseSrc,
     );
   const hasJaRule =
-    /h6:lang\(ja\)\s*\{[^}]*line-height:\s*var\(--wim-line-height-(snug|tight)-jp\)/m.test(
+    /h6:lang\(ja\)"\)\}\s*\{[^}]*line-height:\s*var\(--wim-line-height-(snug|tight)-jp\)/m.test(
       baseSrc,
     );
   if (!hasBareRule) {
     violations.push({
-      rel: "src/base.scss",
+      rel: "src/styles/_element-rules.scss",
       line: 0,
       why: "素の `h1`〜`h6` の行間規則が無い（宣言の無い見出しクラスが全部本文比率に戻る）",
       text: "@layer base の h1〜h6 { line-height: var(--wim-line-height-snug) } が見つからない",
@@ -167,7 +167,7 @@ function main() {
   }
   if (!hasJaRule) {
     violations.push({
-      rel: "src/base.scss",
+      rel: "src/styles/_element-rules.scss",
       line: 0,
       why: "素の見出しの和文用の行間規則が無い（ja だけ本文比率 1.6 のまま残る）",
       text: 'h1:lang(ja)〜h6:lang(ja) { line-height: var(--wim-line-height-snug-jp) } が見つからない',
