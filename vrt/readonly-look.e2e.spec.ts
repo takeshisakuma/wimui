@@ -18,14 +18,10 @@ const frameStyle = async (page: Page, story: string, args = "") => {
 for (const [name, story] of [
   ["Input", "components-basic-inputs-input--read-only"],
   ["Textarea", "components-basic-inputs-textarea--read-only"],
+  ["DatePicker", "components-pickers-sliders-datepicker--read-only"],
 ]) {
   test(`${name}: a read-only field has a dashed frame, and a solid one when it can be edited`, async ({ page }) => {
     expect(await frameStyle(page, story)).toBe("dashed");
     expect(await frameStyle(page, story, "&args=readOnly:!false")).toBe("solid");
   });
 }
-
-test("DatePicker: the frame is dashed only when the date cannot be changed", async ({ page }) => {
-  expect(await frameStyle(page, "components-pickers-sliders-datepicker--default")).toBe("solid");
-  expect(await frameStyle(page, "components-pickers-sliders-datepicker--default", "&args=readOnly:!true")).toBe("dashed");
-});
