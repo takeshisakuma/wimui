@@ -159,6 +159,7 @@ export type ComponentsKey =
   | "doc.querybuilder_choice_self_when"
   | "doc.querybuilder_content_guideline_1"
   | "doc.querybuilder_content_guideline_2"
+  | "doc.querybuilder_date_value_note"
   | "doc.querybuilder_design_intent"
   | "doc.querybuilder_i18n_desc"
   | "doc.querybuilder_keyboard_desc"

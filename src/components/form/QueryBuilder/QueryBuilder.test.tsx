@@ -410,6 +410,33 @@ describe("QueryBuilder", () => {
 
   // ─── Field type: boolean ──────────────────────────────────────────────────────
 
+  // --- 日付の値（T480）。タイムゾーンで日がずれないよう、日付だけの文字列で出し入れする ---
+
+  const dateRule = (value: QueryRule["value"]) =>
+    makeGroup({ rules: [{ id: "r1", field: "birthday", operator: "=", value }] });
+  const dateInput = () => document.querySelector<HTMLInputElement>(".wim-date-picker input")!;
+
+  it("gives a picked date as YYYY-MM-DD", async () => {
+    const onChange = vi.fn();
+    await renderQB({ query: dateRule("2026-12-30"), onChange });
+    await act(async () => { fireEvent.click(dateInput()); });
+    const day = [...document.querySelectorAll<HTMLElement>('[data-part="day"]')].find((el) => el.textContent === "5")!;
+    await act(async () => { fireEvent.click(day); });
+    expect(onChange.mock.calls[0][0].rules[0].value).toBe("2026-12-05");
+  });
+
+  it.each([
+    ["a date", "2026-12-30", "2026-12-30"],
+    ["the ISO string of earlier versions", new Date(2026, 11, 30).toISOString(), "2026-12-30"],
+    ["a timestamp", new Date(2026, 11, 30).getTime(), "2026-12-30"],
+    ["an empty string", "", ""],
+    ["null", null, ""],
+    ["text that is not a date", "Alice", ""],
+  ])("shows %s", async (_, value, shown) => {
+    await renderQB({ query: dateRule(value) });
+    expect(dateInput().value).toBe(shown);
+  });
+
   it("renders true/false select for boolean field", async () => {
     const rule = { id: "r1", field: "isActive", operator: "=", value: false } as const;
     await renderQB({ query: makeGroup({ rules: [rule] }) });
