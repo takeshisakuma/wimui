@@ -537,6 +537,27 @@ const TreeView = ({
     ],
   );
 
+  // 絞り込み・折りたたみ・差し替えで、いまの項目が無くなることがある。覚えたままだと、木の入れ物も
+  // Tab で止まらないので、木に入れなくなる。無い間は入れ物で受けて、先頭の項目へ渡す（値は消さない ──
+  // あとから読み込んだ項目や、開き直した枝で、元の項目に戻れるように）
+  const [itemGone, setItemGone] = useState(false);
+  useEffect(() => {
+    const root = containerRef.current;
+    if (nodes || !root) return;
+    const check = () =>
+      setItemGone(
+        !Array.from(root.querySelectorAll('[role="treeitem"]')).some(
+          (el) => el.getAttribute("data-value") === focusedValue,
+        ),
+      );
+    check();
+    // 折りたたみの中身は、動きが終わってから項目の側だけで消える（木は描き直されない）
+    const observer = new MutationObserver(check);
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [nodes, focusedValue]);
+  const focusedItem = (nodes ? flatNodes.some((node) => node.value === focusedValue) : !itemGone) ? focusedValue : null;
+
   const renderFlatNode = useCallback(
     (node: FlatNode, index: number) => {
       const isSelected = selectedValues.includes(node.value);
@@ -679,24 +700,21 @@ const TreeView = ({
         aria-label={ariaLabelledBy ? undefined : (ariaLabelAttr ?? labels.treeAriaLabel)}
         aria-labelledby={ariaLabelledBy ?? (!ariaLabelAttr && !labels.treeAriaLabel ? labelId : undefined)}
         style={{ width, maxWidth: "100%" }}
-        tabIndex={focusedValue ? -1 : 0}
+        tabIndex={focusedItem ? -1 : 0}
         onFocus={(e) => {
           if (e.target === containerRef.current) {
             if (nodes) {
               // 入れ物にフォーカスが来たら、フォーカスのある項目（無ければ先頭）へ渡す。値が変わらない
               // ときは上の effect が走らないので、ここで直接移す。
-              if (focusedValue) {
-                focusItem(focusedValue);
+              if (focusedItem) {
+                focusItem(focusedItem);
               } else if (flatNodes.length > 0) {
                 setFocusedValue(flatNodes[0].value);
                 focusItem(flatNodes[0].value);
               }
             } else {
-              if (focusedValue) {
-                const focusedItem = containerRef.current?.querySelector(
-                  `[role="treeitem"][data-value="${focusedValue}"]`,
-                ) as HTMLElement;
-                focusedItem?.focus();
+              if (focusedItem) {
+                focusItem(focusedItem);
               } else {
                 const firstItem = containerRef.current?.querySelector(
                   '[role="treeitem"]',
