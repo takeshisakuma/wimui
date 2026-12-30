@@ -67,6 +67,12 @@ export function useVideoPlayer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1.0);
   const [activeFit, setActiveFit] = useState<FitOption>(fit);
+  // メニューで選んだ値は残し、prop が変わったときだけ、その値に合わせる
+  const [prevFit, setPrevFit] = useState(fit);
+  if (fit !== prevFit) {
+    setPrevFit(fit);
+    setActiveFit(fit);
+  }
   const [currentPlayIndex, setCurrentPlayIndex] = useState(0);
   const [currentQualityIndex, setCurrentQualityIndex] = useState(0);
   const [activeMenu, setActiveMenu] = useState<ActiveMenu>(null);

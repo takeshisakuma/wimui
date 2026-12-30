@@ -394,17 +394,30 @@ export const RichTextEditor = ({
     const upload = onImageUploadRef.current;
     if (!upload) return;
     setUploadError(undefined);
+    // 落とした位置は、文書が変わるたびに合わせ直す。上げているあいだに文字を打たれても、ずれない
+    let at = pos;
+    const follow = ({ transaction }: { transaction: { mapping: { map(pos: number): number } } }) => {
+      if (at !== undefined) at = transaction.mapping.map(at);
+    };
+    ed.on("transaction", follow);
     for (const file of files) {
       try {
         const src = await upload(file);
         if (!isSafeImageUrl(src)) throw new Error("URL not allowed");
         if (ed.isDestroyed) return;
-        const chain = ed.chain().focus();
-        (pos === undefined ? chain : chain.setTextSelection(pos)).setImage({ src, alt: "" }).run();
+        const from = at;
+        ed.chain().focus().insertContentAt(from ?? ed.state.selection, { type: "image", attrs: { src, alt: "" } }).run();
+        if (from === undefined) continue;
+        // 次の画像は、いま入れた画像の直後へ。同じ位置に入れ続けると、順番が逆になる。段落の中なら
+        // 段落が割れ、端なら段落の外に入るので、画像は from とその前後のどこかにある
+        const { doc } = ed.state;
+        const inserted = [from, from + 1, from - 1].find((p) => p >= 0 && p < doc.content.size && doc.nodeAt(p)?.attrs.src === src);
+        if (inserted !== undefined) at = inserted + 1;
       } catch {
         setUploadError(imageUploadFailedRef.current);
       }
     }
+    ed.off("transaction", follow);
   }, []);
 
   const imageFilesOf = (list: FileList | null | undefined) =>

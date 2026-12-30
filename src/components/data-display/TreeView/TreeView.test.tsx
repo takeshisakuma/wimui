@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { TreeView, TreeViewItem, type TreeViewNode } from "./TreeView";
@@ -753,5 +754,27 @@ describe("TreeView", () => {
       fireEvent.keyDown(screen.getByRole("treeitem"), { key });
       expect(onSelectedChange).toHaveBeenCalledWith(["a"]);
     });
+  });
+
+  // 通知を state の更新関数の中で呼ぶと、StrictMode で 2 回届く
+  it.each(["select", "check"])("reports each %s once in StrictMode", (kind) => {
+    const onChange = vi.fn();
+    render(
+      <StrictMode>
+        <TreeView
+          aria-label="Files"
+          {...(kind === "select"
+            ? { multiSelect: true, onSelectedChange: onChange }
+            : { checkable: true, onCheckedChange: onChange })}
+          nodes={[
+            { value: "a", label: "A" },
+            { value: "b", label: "B" },
+          ]}
+        />
+      </StrictMode>,
+    );
+    const targets = kind === "select" ? [screen.getByText("A"), screen.getByText("B")] : screen.getAllByRole("checkbox");
+    targets.forEach((target) => fireEvent.click(target));
+    expect(onChange.mock.calls).toEqual([[["a"]], [["a", "b"]]]);
   });
 });

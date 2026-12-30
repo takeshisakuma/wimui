@@ -310,6 +310,38 @@ describe("RichTextEditor", () => {
       expect(event.defaultPrevented).toBe(true);
     });
 
+    const image = (name: string) => `<img src="https://cdn.example/${name}.png">`;
+    const all = image("a") + image("b") + image("c");
+    it.each([
+      ["the start of a paragraph", 6, `<p>Hi one</p>${all}<p>two</p>`],
+      ["the middle of a paragraph", 2, `<p>Hi o</p>${all}<p>ne</p><p>two</p>`],
+      ["the end of a paragraph", 4, `<p>Hi one</p>${all}<p>two</p>`],
+      ["the end of the document", 9, `<p>Hi one</p><p>two</p>${all}`],
+    ])("inserts images dropped at %s in order, even if the text changes meanwhile", async (_where, pos, expected) => {
+      const uploads: (() => void)[] = [];
+      const onImageUpload = vi.fn(
+        (file: File) => new Promise<string>((resolve) => uploads.push(() => resolve(`https://cdn.example/${file.name}`))),
+      );
+      render(<RichTextEditor defaultValue="<p>one</p><p>two</p>" onImageUpload={onImageUpload} />);
+      const element = (await findEditor()) as HTMLElement & { editor: TiptapEditor };
+      const { editor } = element;
+      // jsdom は座標を持たないので、落ちた位置を決めて返す
+      vi.spyOn(editor.view, "posAtCoords").mockReturnValue({ pos, inside: 0 });
+      const files = ["a.png", "b.png", "c.png"].map((name) => new File(["x"], name, { type: "image/png" }));
+      const event = new Event("drop", { bubbles: true, cancelable: true });
+      Object.defineProperty(event, "dataTransfer", { value: { files, getData: () => "", types: ["Files"] } });
+      element.dispatchEvent(event);
+      act(() => {
+        editor.commands.insertContentAt(1, "Hi ");
+      });
+      for (let i = 0; i < files.length; i++) {
+        await waitFor(() => expect(uploads).toHaveLength(i + 1));
+        await act(async () => uploads[i]());
+      }
+      await waitFor(() => expect(element.querySelectorAll("img")).toHaveLength(3));
+      expect(editor.getHTML().replace(/ alt=""/g, "")).toBe(expected);
+    });
+
     it("leaves pasted files alone without onImageUpload", async () => {
       render(<RichTextEditor />);
       const editor = await findEditor();

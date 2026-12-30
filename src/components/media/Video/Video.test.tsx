@@ -225,4 +225,12 @@ describe("Video", () => {
     rerender(<Video src="a.mp4" />);
     expect(screen.getByTestId("video-root")).toHaveStyle({ width: "100%" });
   });
+
+  it("follows a fit that changes after mount", () => {
+    const { container, rerender } = render(<Video src="a.mp4" fit="cover" />);
+    const video = () => container.querySelector<HTMLElement>('[style*="object-fit"]')?.style.objectFit;
+    expect(video()).toBe("cover");
+    rerender(<Video src="a.mp4" fit="contain" />);
+    expect(video()).toBe("contain");
+  });
 });

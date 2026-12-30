@@ -153,6 +153,12 @@ export const Pagination = ({
   } = labels;
 
   const [internalPageSize, setInternalPageSize] = useState(pageSize);
+  // 一覧で選んだ件数は残し、prop が変わったときだけ、その値に合わせる
+  const [prevPageSize, setPrevPageSize] = useState(pageSize);
+  if (pageSize !== prevPageSize) {
+    setPrevPageSize(pageSize);
+    setInternalPageSize(pageSize);
+  }
   const [jumpValue, setJumpValue] = useState("");
 
   const currentPageSize = internalPageSize;

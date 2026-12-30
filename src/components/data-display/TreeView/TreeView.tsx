@@ -340,73 +340,62 @@ const TreeView = ({
     );
   }, []);
 
+  // 利用者への通知は、state の更新関数の中では呼ばない。StrictMode が更新関数を 2 回呼ぶので、
+  // 通知も 2 回届く
   const select = useCallback(
     (value: string) => {
-      if (multiSelect) {
-        setSelectedValues((prev) => {
-          const newSelected = prev.includes(value)
-            ? prev.filter((v) => v !== value)
-            : [...prev, value];
-          onSelectedChange?.(newSelected);
-          return newSelected;
-        });
-      } else {
-        const newSelected = [value];
-        setSelectedValues(newSelected);
-        onSelectedChange?.(newSelected);
-      }
+      const newSelected = !multiSelect
+        ? [value]
+        : selectedValues.includes(value)
+          ? selectedValues.filter((v) => v !== value)
+          : [...selectedValues, value];
+      setSelectedValues(newSelected);
+      onSelectedChange?.(newSelected);
     },
-    [multiSelect, onSelectedChange],
+    [multiSelect, selectedValues, onSelectedChange],
   );
 
   const toggleCheck = useCallback(
     (value: string) => {
-      setCheckedValues((prev) => {
-        let newChecked: string[];
+      const prev = checkedValues;
+      let newChecked: string[];
+      // 利用者に渡す値。cascade のときだけ、中間の状態を除いた実際のチェックになる
+      let reported: string[] | undefined;
 
-        if (!nodes) {
-          newChecked = prev.includes(value)
-            ? prev.filter((v) => v !== value)
-            : [...prev, value];
-          onCheckedChange?.(newChecked);
-          return newChecked;
-        }
+      if (!nodes) {
+        newChecked = prev.includes(value)
+          ? prev.filter((v) => v !== value)
+          : [...prev, value];
+      } else if (checkStrategy === "cascade") {
+        const { indeterminateValues: currentIndet } = computeCascadeState(
+          nodes,
+          new Set(prev),
+        );
+        const isEffectivelyChecked =
+          prev.includes(value) && !currentIndet.includes(value);
+        const descendants = getAllDescendantValues(nodes, value) ?? [];
+        const related = [value, ...descendants];
 
-        if (checkStrategy === "cascade") {
-          const { indeterminateValues: currentIndet } = computeCascadeState(
-            nodes,
-            new Set(prev),
-          );
-          const isEffectivelyChecked =
-            prev.includes(value) && !currentIndet.includes(value);
-          const descendants = getAllDescendantValues(nodes, value) ?? [];
-          const related = [value, ...descendants];
+        newChecked = isEffectivelyChecked
+          ? prev.filter((v) => !related.includes(v))
+          : [...prev, ...related.filter((v) => !prev.includes(v))];
 
-          newChecked = isEffectivelyChecked
-            ? prev.filter((v) => !related.includes(v))
-            : [...prev, ...related.filter((v) => !prev.includes(v))];
+        const { indeterminateValues: newIndet, effectiveCheckedSet: newEff } =
+          computeCascadeState(nodes, new Set(newChecked));
+        reported = [...newEff].filter((v) => !newIndet.includes(v));
+      } else if (prev.includes(value)) {
+        newChecked = prev.filter((v) => v !== value);
+      } else {
+        const ancestors = getAllAncestorValues(nodes, value) ?? [];
+        const descendants = getAllDescendantValues(nodes, value) ?? [];
+        const toRemove = new Set([...ancestors, ...descendants]);
+        newChecked = [...prev.filter((v) => !toRemove.has(v)), value];
+      }
 
-          const { indeterminateValues: newIndet, effectiveCheckedSet: newEff } =
-            computeCascadeState(nodes, new Set(newChecked));
-          onCheckedChange?.(
-            [...newEff].filter((v) => !newIndet.includes(v)),
-          );
-        } else {
-          if (prev.includes(value)) {
-            newChecked = prev.filter((v) => v !== value);
-          } else {
-            const ancestors = getAllAncestorValues(nodes, value) ?? [];
-            const descendants = getAllDescendantValues(nodes, value) ?? [];
-            const toRemove = new Set([...ancestors, ...descendants]);
-            newChecked = [...prev.filter((v) => !toRemove.has(v)), value];
-          }
-          onCheckedChange?.(newChecked);
-        }
-
-        return newChecked;
-      });
+      setCheckedValues(newChecked);
+      onCheckedChange?.(reported ?? newChecked);
     },
-    [checkStrategy, nodes, onCheckedChange],
+    [checkStrategy, checkedValues, nodes, onCheckedChange],
   );
 
   // ─── Context ───────────────────────────────────────────────────────────────

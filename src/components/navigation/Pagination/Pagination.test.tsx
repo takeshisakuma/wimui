@@ -210,4 +210,11 @@ describe("Pagination", () => {
     expect(link.tagName).toBe("A");
     expect(link).toHaveAttribute("aria-current", "page");
   });
+
+  it("follows a pageSize that changes after mount", () => {
+    const { rerender } = render(<Pagination total={100} pageSize={50} current={1} />);
+    expect(screen.queryByText("10")).not.toBeInTheDocument();
+    rerender(<Pagination total={100} pageSize={10} current={1} />);
+    expect(screen.getByText("10")).toBeInTheDocument();
+  });
 });

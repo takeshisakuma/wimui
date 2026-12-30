@@ -382,29 +382,23 @@ export const JsonViewer = React.forwardRef<HTMLDivElement, JsonViewerProps>(
       setPrevInitialData(initialData);
     }
 
-    const handleUpdate = useCallback((path: (string | number)[], value: unknown) => {
-      setData((current: unknown) => {
-        const newData = updateAtPath(current, path, value);
-        onChange?.(newData);
-        return newData;
-      });
+    // onChange は、state の更新関数の中では呼ばない。StrictMode が更新関数を 2 回呼ぶので、通知も 2 回届く
+    const commit = useCallback((newData: unknown) => {
+      setData(newData);
+      onChange?.(newData);
     }, [onChange]);
+
+    const handleUpdate = useCallback((path: (string | number)[], value: unknown) => {
+      commit(updateAtPath(data, path, value));
+    }, [data, commit]);
 
     const handleDelete = useCallback((path: (string | number)[]) => {
-      setData((current: unknown) => {
-        const newData = deleteAtPath(current, path);
-        onChange?.(newData);
-        return newData;
-      });
-    }, [onChange]);
+      commit(deleteAtPath(data, path));
+    }, [data, commit]);
 
     const handleAdd = useCallback((path: (string | number)[]) => {
-      setData((current: unknown) => {
-        const newData = addAtPath(current, path);
-        onChange?.(newData);
-        return newData;
-      });
-    }, [onChange]);
+      commit(addAtPath(data, path));
+    }, [data, commit]);
 
     const copyToClipboard = () => {
       navigator.clipboard.writeText(JSON.stringify(data, null, 2));
