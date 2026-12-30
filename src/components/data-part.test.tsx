@@ -6,6 +6,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react";
 import { AILabel } from "./ai/AILabel/AILabel";
 import { Calendar } from "./data-display/Calendar/Calendar";
+import { CalendarHeatmap } from "./data-display/CalendarHeatmap/CalendarHeatmap";
 import { PageHeader } from "./layout/PageHeader/PageHeader";
 import { Persona } from "./data-display/Persona/Persona";
 import { KanbanBoard } from "./data-display/Kanban/Kanban";
@@ -46,6 +47,12 @@ const RECIPES: Record<string, () => Promise<Set<string>>> = {
     fireEvent.click(document.querySelector('[data-part="title-button"]')!);
     seenParts(document, seen);
     fireEvent.click(document.querySelector('[data-part="title-button"]')!);
+    seenParts(document, seen);
+    return seen;
+  },
+  CalendarHeatmap: async () => {
+    const seen = new Set<string>();
+    render(<CalendarHeatmap data={[]} year={2026} />);
     seenParts(document, seen);
     return seen;
   },
