@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { Button } from "../../form/Button/Button";
 import { Tooltip, TooltipTrigger, TooltipContent } from "../../overlay/Tooltip/Tooltip";
-import { isDev } from "@/utilities/dev-utils";
+import { useCopyFeedback } from "../../_internal/useCopyFeedback";
 import { ComponentSizeBasic } from "../../../types/tokens";
 
 type CopyButtonProps = {
@@ -44,30 +44,14 @@ export const CopyButton = ({
   children,
 }: CopyButtonProps) => {
   const { t } = useWimTranslation(commonNs);
-  const [copied, setCopied] = useState(false);
+  const copiedText = copiedLabel ?? t("copied");
+  const { copied, copy, region } = useCopyFeedback(copiedText);
 
-  useEffect(() => {
-    if (copied) {
-      const timeout = setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-      return () => clearTimeout(timeout);
-    }
-  }, [copied]);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-    } catch (err) {
-      if (isDev) console.error("Failed to copy: ", err);
-    }
-  };
-
-  const labelText = copied ? (copiedLabel ?? t("copied")) : (copyLabel ?? t("copy.to_clipboard"));
+  const labelText = copied ? copiedText : (copyLabel ?? t("copy.to_clipboard"));
 
   return (
     <Tooltip>
+      {region}
       <TooltipTrigger asChild>
         <Button
           asChild={asChild}
@@ -75,7 +59,7 @@ export const CopyButton = ({
           size={size}
           icon={asChild ? undefined : copied ? "CheckIcon" : "CopyIcon"}
           intent={copied ? "success" : "default"}
-          onClick={handleCopy}
+          onClick={() => void copy(value)}
           className={classNames("wim-copy-button", className)}
           // aria-labelledby を渡したときも、aria-label は残す（参照が勝つので、名前は変わらない）。外すと、
           // Button が、名前の無いアイコンだけのボタンにアイコン名（"CopyIcon"）を名前として付ける。

@@ -4,6 +4,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { CopyIcon, CheckIcon, ChevronDownIcon } from "@/icon";
+import { useCopyFeedback } from "../../_internal/useCopyFeedback";
 import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./code-block.module.scss";
 
@@ -51,7 +52,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     ref
   ) => {
     const { t } = useWimTranslation(formNs);
-    const [copied, setCopied] = React.useState(false);
+    const { copied, copy, region } = useCopyFeedback(t("code_block.copied_label"));
     const [expanded, setExpanded] = React.useState(false);
     const bodyId = useId();
     const bodyRef = React.useRef<HTMLDivElement>(null);
@@ -60,15 +61,9 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     const lineCount = code.split("\n").length;
     const isCollapsible = maxLines != null && lineCount > maxLines;
 
-    const handleCopy = useCallback(async () => {
-      try {
-        await navigator.clipboard.writeText(code);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch {
-        // clipboard not available
-      }
-    }, [code]);
+    const handleCopy = useCallback(() => {
+      void copy(code);
+    }, [code, copy]);
 
     const headerLabel = filename ?? language;
 
@@ -84,6 +79,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
               <span className={styles.lang}>{headerLabel}</span>
             )}
             <div className={styles.headerActions}>
+              {showCopy && region}
               {isCollapsible && (
                 <button
                   type="button"
