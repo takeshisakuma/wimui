@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { JsonViewer } from "./JsonViewer";
@@ -265,5 +266,19 @@ describe("JsonViewer", () => {
     expect(screen.getByRole("button", { name: "items: [ 2 items" })).toHaveAttribute("aria-expanded", "true");
     // 空の入れ物は開閉できないので、状態も付けない
     expect(screen.getByRole("button", { name: /^none: / })).not.toHaveAttribute("aria-expanded");
+  });
+
+  // 通知を state の更新関数の中で呼ぶと、StrictMode で 2 回届く
+  it("calls onChange once per edit in StrictMode, with the edits kept", () => {
+    const onChange = vi.fn();
+    render(
+      <StrictMode>
+        <JsonViewer editable data={{ a: 1, b: 2, c: 3 }} onChange={onChange} />
+      </StrictMode>,
+    );
+    const remove = () => screen.getAllByRole("button", { name: /delete/i })[0];
+    fireEvent.click(remove());
+    fireEvent.click(remove());
+    expect(onChange.mock.calls).toEqual([[{ b: 2, c: 3 }], [{ c: 3 }]]);
   });
 });
