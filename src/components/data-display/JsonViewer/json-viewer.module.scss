@@ -147,10 +147,6 @@
     background: var(--wim-color-surface);
     border: var(--wim-border-width-thin) solid var(--wim-color-primary);
     border-radius: var(--wim-radius-sm);
-
-    &.keyInput {
-      color: var(--wim-color-text-info);
-    }
   }
 
   .toggle {

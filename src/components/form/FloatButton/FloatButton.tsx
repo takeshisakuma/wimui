@@ -185,7 +185,6 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
           positionClass,
           !!label && styles.extended,
           !!shrink && styles.shrink,
-          // back-to-top の見た目は `.iconBacktop`（アイコンを 180° 回す）が持つ（T58）。
           className,
         )}
         style={style}
@@ -203,7 +202,6 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
                 : iconName) as React.ComponentProps<typeof Icon>["name"]
             }
             size={size}
-            className={classNames(backTop && styles.iconBacktop)}
           />
           {label && (
             <span className={styles.labelWrapper}>

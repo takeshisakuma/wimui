@@ -20,12 +20,6 @@
       width var(--wim-transition-base),
       padding var(--wim-transition-base);
 
-    &.iconBacktop {
-      .icon {
-        transform: rotate(180deg);
-      }
-    }
-
     .inner {
       display: flex;
       gap: var(--wim-spacing-xs);

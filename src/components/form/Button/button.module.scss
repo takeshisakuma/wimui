@@ -48,10 +48,6 @@
     }
   }
 
-  .inner {
-    display: contents;
-  }
-
   .loader {
     display: inline-flex;
     flex-shrink: 0;
@@ -64,16 +60,6 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-  }
-
-  .label {
-    display: block;
-    min-width: 0;
-    padding: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: var(--wim-line-height-tight, 1.2);
-    white-space: inherit;
   }
 
 

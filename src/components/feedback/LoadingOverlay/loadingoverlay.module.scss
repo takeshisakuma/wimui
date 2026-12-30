@@ -11,21 +11,6 @@
     &.fixed {
       position: fixed;
     }
-
-    &.hidden {
-      display: none;
-    }
-
-    // Fade in/out animation
-    &.entering,
-    &.entered {
-      opacity: 1;
-    }
-
-    &.exiting,
-    &.exited {
-      opacity: 0;
-    }
   }
 
   .backdrop {
