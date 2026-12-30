@@ -1,4 +1,4 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
+import React, { useState, useRef, useLayoutEffect, useMemo } from "react";
 import type { DataGridColumn } from "./DataGrid";
 
 /** 1 回の PageUp / PageDown で動く行数。見えている行から、見出しに隠れる 1 行を引く */
@@ -21,8 +21,16 @@ export function useDataGridKeyboard<T>(
   rows: T[],
   selection: boolean,
 ) {
-  const [focusedCell, setFocusedCell] = useState<{ row: number; col: number }>(
+  const [cell, setFocusedCell] = useState<{ row: number; col: number }>(
     { row: -1, col: selection ? -1 : 0 },
+  );
+  // 絞り込みなどで行や列が減ると、覚えているセルが無くなる。そのままだと Tab で止まるセルが 1 つも残らない
+  const lastRow = rows.length - 1;
+  const firstCol = selection ? -1 : 0;
+  const lastCol = columns.length - 1;
+  const focusedCell = useMemo(
+    () => ({ row: Math.min(cell.row, lastRow), col: Math.max(firstCol, Math.min(cell.col, lastCol)) }),
+    [cell, lastRow, firstCol, lastCol],
   );
   const containerRef = useRef<HTMLTableElement>(null);
   // 矢印で移ったあと、フォーカスを移す先。状態が描画に反映された直後に移す（T420）。

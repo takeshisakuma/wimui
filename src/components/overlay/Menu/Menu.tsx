@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useLayoutEffect, useState } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { BaseListItem } from "../../_internal/BaseListItem";
@@ -74,11 +74,8 @@ const MenuInner = ({
   const [focusedIndex, setFocusedIndex] = useState(0);
   const itemCountRef = React.useRef(0);
 
-  // Reset count on each render to handle dynamic items
-  React.useEffect(() => {
-    itemCountRef.current = 0;
-  });
-
+  // 番号は使い回さない。描画のたびに 0 へ戻していたときは、あとから増えた項目（開いたサブメニューの中など）が
+  // 先頭と同じ番号になり、Tab で止まる項目が 2 つになった
   const registerItem = () => {
     const index = itemCountRef.current;
     itemCountRef.current += 1;
@@ -100,6 +97,16 @@ const MenuInner = ({
   const containerRef = React.useRef<HTMLUListElement>(null);
   const typeahead = useTypeahead();
 
+  // いまの項目が減ったり無効になったりすると、Tab で止まる項目が無くなる。先頭の有効な項目へ戻す
+  useLayoutEffect(() => {
+    const items = Array.from(
+      containerRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [],
+    );
+    if (items.length === 0 || items.some((item) => item.tabIndex === 0)) return;
+    const first = items[0].dataset.menuIndex;
+    if (first !== undefined) setFocusedIndex(Number(first));
+  }, [children, expandedItems, focusedIndex]);
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     // 無効の項目は、並びから最初に外す（矢印キーでも先頭一致でも止まらない）
     const items = Array.from(
@@ -119,7 +126,6 @@ const MenuInner = ({
       });
       if (next >= 0) {
         e.preventDefault();
-        setFocusedIndex(next);
         items[next].focus();
       }
       return;
@@ -175,11 +181,9 @@ const MenuInner = ({
 
     if (e.key === "Home") {
       e.preventDefault();
-      setFocusedIndex(0);
       items[0]?.focus();
     } else if (e.key === "End") {
       e.preventDefault();
-      setFocusedIndex(items.length - 1);
       items[items.length - 1]?.focus();
     }
   };
@@ -256,6 +260,7 @@ export const MenuItem = ({
     danger,
     icon,
     role: "menuitem" as const,
+    "data-menu-index": index,
     tabIndex: isFocused ? 0 : -1,
     onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
       if (!disabled && (e.key === "Enter" || e.key === " ")) {
@@ -369,6 +374,7 @@ export const SubMenu = ({
         role="menuitem"
         aria-haspopup="true"
         aria-expanded={isOpen}
+        data-menu-index={index}
         tabIndex={isFocused ? 0 : -1}
         onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
           if (e.key === "Enter" || e.key === " ") {
