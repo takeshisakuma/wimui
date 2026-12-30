@@ -201,6 +201,7 @@
     "querybuilder_operators_type": "Tipo do campo",
     "querybuilder_operators_values": "Valores aceitos",
     "querybuilder_operators_note": "Qualquer outro valor deixa o controle de operador vazio. O tipo recusa, e um aviso em desenvolvimento lista os valores aceitos para aquele tipo.",
+    "querybuilder_date_value_note": "Em um campo `date`, `QueryRule.value` é uma data no formato `YYYY-MM-DD`, sem hora nem fuso horário. Para comparar com data e hora, converta para um intervalo no fuso horário necessário. Textos ISO salvos por versões anteriores continuam sendo lidos e passam a `YYYY-MM-DD` quando a data é escolhida de novo.",
     "selection_guide_link": "Foundation › Componentes de seleção — tabela comparativa, momento da aplicação e a linha entre SegmentedControl e ToggleGroup",
     "togglegroup_choice_self_when": "Quando os botões carregam um valor: formatação, uma configuração, um filtro que entra na consulta. A escolha faz parte do resultado, não troca o que você está vendo.",
     "togglegroup_choice_alt_when": "Quando escolher um troca o que aparece abaixo — isso é SegmentedControl.",

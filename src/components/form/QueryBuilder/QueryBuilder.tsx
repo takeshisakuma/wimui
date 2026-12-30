@@ -26,6 +26,7 @@ export interface QueryRule {
   id: string;
   field: string;
   operator: QueryOperator;
+  /** For a `date` field, a calendar date as `YYYY-MM-DD`, with no time or time zone. */
   value: string | number | boolean | null;
 }
 
@@ -35,6 +36,20 @@ export interface QueryGroup {
   not: boolean;
   rules: (QueryRule | QueryGroup)[];
 }
+
+// 日付の値は、時刻もタイムゾーンも持たない `YYYY-MM-DD`（T480）。以前は `toISOString()` で、日本で
+// 12 月 30 日を選ぶと `2026-12-29T15:00:00.000Z` になっていた
+const toDateValue = (date: Date): string =>
+  [String(date.getFullYear()).padStart(4, "0"), date.getMonth() + 1, date.getDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join("-");
+
+/** 日付だけの文字列は、時刻を足して現地の日付として読む（足さないと UTC の 0 時になる）。以前の ISO の値も読む */
+const toDate = (value: QueryRule["value"]): Date | null => {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? `${value}T00:00` : value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
 
 export interface QueryBuilderLabels {
   ruleAdded?: string;
@@ -490,10 +505,8 @@ export const QueryBuilder = ({
                 />
               ) : type === "date" ? (
                 <DatePicker
-                  value={typeof rule.value === "string" || typeof rule.value === "number" ? new Date(rule.value) : undefined}
-                  onChange={(date) =>
-                    handleUpdate(rule.id, { value: date ? date.toISOString() : "" })
-                  }
+                  value={toDate(rule.value)}
+                  onChange={(date) => handleUpdate(rule.id, { value: date ? toDateValue(date) : "" })}
                   aria-label={valueAriaLabel}
                 />
               ) : type === "boolean" ? (

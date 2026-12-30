@@ -201,6 +201,7 @@
     "querybuilder_operators_type": "フィールドの型",
     "querybuilder_operators_values": "渡せる値",
     "querybuilder_operators_note": "これ以外を渡すと演算子の欄が空で描画されます。型では弾かれ、開発時にはその型で使える値を並べた警告が出ます。",
+    "querybuilder_date_value_note": "`date` の欄では、`QueryRule.value` は `YYYY-MM-DD` の日付です。時刻もタイムゾーンも持ちません。日時の列と比べるときは、必要なタイムゾーンの範囲に直してください。以前の版で保存した ISO の文字列もそのまま読め、日付を選び直したときに `YYYY-MM-DD` になります。",
     "selection_guide_link": "Foundation › 選択系コンポーネントの使い分け ── 比較表・反映のタイミング・SegmentedControl と ToggleGroup の線引き",
     "togglegroup_choice_self_when": "ボタンが値を持つとき。書式・設定・条件に混ざる絞り込みなど、選んだものが結果の一部になる場合。見ている対象は変わらない。",
     "togglegroup_choice_alt_when": "選ぶと下の内容が入れ替わるなら SegmentedControl。",
