@@ -17,10 +17,10 @@ import { waitForStoryReady } from "./story-ready";
  */
 const here = path.dirname(fileURLToPath(import.meta.url));
 const index = JSON.parse(fs.readFileSync(path.resolve(here, "../storybook-static/index.json"), "utf-8"));
-type Entry = { id: string; title: string; type: string };
-const firstOf = new Map<string, string>();
+type Entry = { id: string; title: string; type: string; tags?: string[] };
+const firstOf = new Map<string, Entry>();
 for (const e of Object.values(index.entries) as Entry[]) {
-  if (e.type === "story" && e.id.startsWith("components-") && !firstOf.has(e.title)) firstOf.set(e.title, e.id);
+  if (e.type === "story" && e.id.startsWith("components-") && !firstOf.has(e.title)) firstOf.set(e.title, e);
 }
 
 const PROPS = [
@@ -48,6 +48,17 @@ const snapshot = (page: Page) =>
       return { name: `${name} <${e.tagName.toLowerCase()}>`, values: props.map((p) => s.getPropertyValue(p)) };
     });
   }, PROPS);
+
+/**
+ * `play` を持つストーリーは、描いたあとも要素が増える。途中で数えると、前後の数が合わない
+ * （QueryBuilder は 23 → 51 → 75 と増え、遅い CI で落ちた）。`play` が終わるまで待つ。
+ */
+const waitForPlay = (page: Page) =>
+  page.waitForFunction(() => {
+    const preview = (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } } })
+      .__STORYBOOK_PREVIEW__;
+    return ["played", "completing", "completed", "afterEach", "finished"].includes(preview?.currentRender?.phase ?? "");
+  });
 
 /** ページ全体に当たる規則を外し、外した数を返す。 */
 const dropPageRules = (page: Page) =>
@@ -86,11 +97,12 @@ const dropPageRules = (page: Page) =>
 test.describe("reset.css を読まない画面", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  for (const [title, id] of firstOf) {
+  for (const [title, { id, tags }] of firstOf) {
     test(title, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`/iframe.html?id=${id}&viewMode=story`);
       await waitForStoryReady(page);
+      if (tags?.includes("play-fn")) await waitForPlay(page);
       const before = await snapshot(page);
       expect(await dropPageRules(page), "ページ全体の規則を 1 つも外せていない（測れていない）").toBeGreaterThan(20);
       const after = await snapshot(page);
