@@ -79,7 +79,6 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
   ) => {
     const isControlled = value !== undefined;
     const [internalValue, setInternalValue] = useState(defaultValue);
-    const currentValue = isControlled ? value! : internalValue;
     const trackContainerRef = useRef<HTMLDivElement>(null);
     const thumbRef = useRef<HTMLDivElement>(null);
     const trackFillRef = useRef<HTMLDivElement>(null);
@@ -89,7 +88,6 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
       if (!isControlled) setInternalValue(defaultValue);
     });
     const isDragging = useRef(false);
-    const dragValueRef = useRef(currentValue);
     const generatedId = useId();
     const ariaLabelledBy = useWrappingLabel(givenLabelledBy, label || ariaLabel);
     const id = customId || generatedId;
@@ -97,11 +95,15 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const errorId = `wim-slider-error-${id}`;
     const [requiredId, requiredHint] = useRequiredHint(required, id);
 
-    const { calculateValue } = useSliderCommon(min, max, step);
+    const { clamp, calculateValue } = useSliderCommon(min, max, step);
+    // 範囲の外の既定値や、あとから狭まった範囲でも、値はその中に収める（標準の `<input type="range">` と同じ）
+    const currentValue = isControlled ? value! : clamp(internalValue, min, max);
+    const dragValueRef = useRef(currentValue);
 
     const toPct = useCallback(
-      (val: number) => ((val - min) / (max - min)) * 100,
-      [min, max],
+      // 渡された値が範囲の外でも、つまみは線の上に置く
+      (val: number) => ((clamp(val, min, max) - min) / (max - min)) * 100,
+      [clamp, min, max],
     );
 
     const applyDomPosition = useCallback(

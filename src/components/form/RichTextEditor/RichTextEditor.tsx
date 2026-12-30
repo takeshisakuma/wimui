@@ -193,7 +193,7 @@ const SafeImage = Image.extend({
  * （wimui の Markdown を含む）でタグが文字のまま出るため（実測）。スキーマに無ければ、貼り付けた `<u>`・Mod-U・入力の
  * `<u>` / `++`（Tiptap の下線の記法。`C++ and C++` が壊れる）もすべて本文だけになる。
  */
-const createExtensions = (placeholder: string, format: RichTextEditorFormat, initialMarkdown: string | undefined) => [
+const createExtensions = (format: RichTextEditorFormat, initialMarkdown: string | undefined) => [
   StarterKit.configure({
     heading: { levels: [1, 2, 3] },
     // ツールバーに無い構造は持たない（出力に出せるものを、利用者がツールバーで作れるものに揃える）
@@ -216,7 +216,11 @@ const createExtensions = (placeholder: string, format: RichTextEditorFormat, ini
   // 画像は src が許可リストに合うものだけスキーマに入れる（合わない img は読み込み時に落ちる）。
   // ブロックとして置く（段落の中に埋めない）── 文の途中の画像は、読み上げでも折り返しでも扱いにくい。
   SafeImage.configure({ inline: false, allowBase64: false }),
-  Placeholder.configure({ placeholder }),
+  // 拡張の options は読むたびに作られる写しなので、作成後に書き換えても効かない。描くときに編集領域の属性から読む
+  Placeholder.configure({
+    placeholder: ({ editor }) =>
+      (editor.options.editorProps.attributes as Record<string, string> | undefined)?.["aria-placeholder"] ?? "",
+  }),
   // Markdown の拡張は format="markdown" のときだけ載せる。@tiptap/markdown は記法（下線の `++` など）を marked の
   // モジュール共有のインスタンスに足すため、HTML の形式のエディタが載せると同じページの Markdown の形式のエディタで
   // `C++ and C++` が下線として読まれる（単体テストで再現）。
@@ -459,7 +463,7 @@ export const RichTextEditor = ({
   const initialContent = value ?? defaultValue;
 
   const editor = useEditor({
-    extensions: createExtensions(placeholder ?? "", initialFormat, initialFormat === "markdown" ? initialContent : undefined),
+    extensions: createExtensions(initialFormat, initialFormat === "markdown" ? initialContent : undefined),
     // Markdown の初期値は拡張が作成時に読む（markdown.ts の InitialMarkdown）
     content: initialFormat === "markdown" ? "" : initialContent,
     editable: !isDisabled,
@@ -489,13 +493,13 @@ export const RichTextEditor = ({
     editor.setEditable(!isDisabled, false);
   }, [editor, isDisabled]);
 
-  // placeholder の変更は拡張の設定を書き換え、空の遷移を流して装飾を描き直す（エディタは作り直さない）
+  // placeholder が変わったら、選択を置き直す遷移を流して装飾を描き直す（エディタは作り直さない）。
+  // 空の遷移では、装飾は描き直されない（tiptap 3.35）。開いただけのときは流さない（ツールバーが先頭の書式を選択中と示す）
+  const shownPlaceholderRef = React.useRef(placeholder);
   React.useEffect(() => {
-    if (!editor || editor.isDestroyed) return;
-    const extension = editor.extensionManager.extensions.find((ext) => ext.name === "placeholder");
-    if (!extension || extension.options.placeholder === (placeholder ?? "")) return;
-    extension.options.placeholder = placeholder ?? "";
-    editor.view.dispatch(editor.state.tr);
+    if (!editor || editor.isDestroyed || shownPlaceholderRef.current === placeholder) return;
+    shownPlaceholderRef.current = placeholder;
+    editor.view.dispatch(editor.state.tr.setSelection(editor.state.selection));
   }, [editor, placeholder]);
 
   // Sync controlled value → document (skip if same to preserve the caret)

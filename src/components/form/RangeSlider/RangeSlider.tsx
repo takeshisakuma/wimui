@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, useId } from "react";
+import React, { useState, useRef, useEffect, useCallback, useId, useMemo } from "react";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
@@ -111,7 +111,12 @@ export const RangeSlider = ({
 
   const [internalValue, setInternalValue] =
     useState<[number, number]>(safeDefaultValue);
-  const currentValue = isControlled ? value! : internalValue;
+  // 範囲があとから狭まっても、値はその中に収める（標準の `<input type="range">` と同じ）
+  const rangedValue = useMemo<[number, number]>(
+    () => [clamp(internalValue[0], min, max), clamp(internalValue[1], min, max)],
+    [clamp, internalValue, min, max],
+  );
+  const currentValue = isControlled ? value! : rangedValue;
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbMinRef = useRef<HTMLDivElement>(null);
   const thumbMaxRef = useRef<HTMLDivElement>(null);
@@ -127,8 +132,9 @@ export const RangeSlider = ({
   const dragValueRef = useRef<[number, number]>([...currentValue]);
 
   const getPercentage = useCallback(
-    (val: number) => ((val - min) / (max - min)) * 100,
-    [min, max],
+    // 渡された値が範囲の外でも、つまみは線の上に置く
+    (val: number) => ((clamp(val, min, max) - min) / (max - min)) * 100,
+    [clamp, min, max],
   );
 
   const applyDomPosition = useCallback(
