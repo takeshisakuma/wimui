@@ -78,6 +78,19 @@
     &:focus-within .deleteButton {
       opacity: 1;
     }
+
+    /* タッチ端末にはホバーが無いので、削除ボタンを常に見せる。JsonViewer の行の操作と同じ（T434）。
+       重なる時刻や本文が隠れないよう、ボタンのぶんを行の右に空ける（下の文字を隠す地も要らなくなる） */
+    @media (hover: none) and (pointer: coarse) {
+      .deleteButton {
+        background: transparent;
+        opacity: 1;
+      }
+
+      &:has(.deleteButton) .thread {
+        padding-right: calc(var(--wim-spacing-sm) + var(--wim-tap-target-min) + var(--wim-spacing-xs));
+      }
+    }
   }
 
   .thread {
