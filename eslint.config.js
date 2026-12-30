@@ -182,4 +182,17 @@ export default [
       "jsx-a11y/no-autofocus": "off",
     },
   },
+
+  // Playwright のテスト。型は本体と別の tsconfig で見る
+  {
+    files: ["vrt/**/*.{ts,js}", "playwright.config.ts"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+      parserOptions: {
+        project: "./tsconfig.vrt.json",
+      },
+    },
+  },
 ];
