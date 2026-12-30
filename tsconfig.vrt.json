@@ -1,0 +1,8 @@
+{
+  // vrt/（Playwright のテスト）用。本体の tsconfig は vitest の型を持つので、混ぜずに分ける
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["vrt/**/*.ts", "vrt/**/*.js", "playwright.config.ts"]
+}

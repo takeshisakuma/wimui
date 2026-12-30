@@ -28,7 +28,7 @@ interface StoryEntry {
   type: "story" | "docs";
 }
 
-const index = JSON.parse(fs.readFileSync(indexPath, "utf-8"));
+const index: { entries: Record<string, StoryEntry> } = JSON.parse(fs.readFileSync(indexPath, "utf-8"));
 
 // 除外リストは vrt/nondeterministic-stories.js に置く（SSOT）。
 // check:vrt-orphans が同じ物を読んで「除外されたストーリーのベースライン」を見張る（T204）。
@@ -60,7 +60,7 @@ const isSkipped = (entry: StoryEntry) =>
   entry.id.startsWith("probes-");
 
 const stories = Object.values(index.entries).filter(
-  (entry: any): entry is StoryEntry => entry.type === "story" && !isSkipped(entry),
+  (entry) => entry.type === "story" && !isSkipped(entry),
 );
 
 const themes = process.env.THEME ? [process.env.THEME] : ["light", "dark"];
@@ -102,7 +102,7 @@ test.describe("Visual Regression Testing", () => {
 
           // Set a global flag so components can detect VRT environment
           await page.addInitScript(() => {
-            (window as any).__VRT__ = true;
+            (window as unknown as { __VRT__: boolean }).__VRT__ = true;
           });
 
           // Navigate to the clean iframe view
@@ -226,6 +226,7 @@ test.describe("Visual Regression Testing", () => {
              * 上げるときに消える可能性があるので、**Playwright の major 更新では
              * ①の対照をもう一度回すこと**。
              */
+            // @ts-expect-error 非公開のオプションなので型に無い
             _comparator: "ssim-cie94",
           });
         });

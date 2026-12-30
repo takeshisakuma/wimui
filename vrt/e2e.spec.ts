@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 const iframe = (id: string) =>
   `/iframe.html?id=${id}&viewMode=story&globals=theme:light;locale:en`;
@@ -117,7 +117,7 @@ test.describe("CommandPalette", () => {
 // ─────────────────────────────────────────────
 
 // Scope DataGrid selectors to .wim-table to avoid matching Storybook's sb-argstableBlock
-const dgRow = (page: { locator: (s: string) => ReturnType<typeof page.locator> }, nth = 0) =>
+const dgRow = (page: Page, nth = 0) =>
   page.locator(".wim-table tbody tr").nth(nth);
 
 test.describe("DataGrid — Sorting", () => {
