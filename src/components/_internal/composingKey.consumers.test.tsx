@@ -201,7 +201,6 @@ describe("coverage", () => {
     Cascader: "InputBase は枠だけ。キーを受けるのは文字を打てない引き金",
     MultiSelect: "InputBase は枠だけ。キーを受けるのは文字を打てない引き金",
     DatePicker: "入力欄は readOnly で、変換が始まらない",
-    Dropzone: "input は隠した type=file だけ",
     PhoneInput: "キーを処理するのは国の引き金のボタンで、番号の欄には処理が無い",
     Video: "input は type=range だけ",
   };

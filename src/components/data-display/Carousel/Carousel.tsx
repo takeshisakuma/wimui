@@ -12,6 +12,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import classNames from "classnames";
 import { Icon } from "../../media/Icon/Icon";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { ownsArrowKeys } from "../../_internal/ownsArrowKeys";
 import { useAnnounce } from "../../_internal/useAnnounce";
 import styles from "./carousel.module.scss";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
@@ -259,6 +260,8 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    // スライドの中の入力欄や、矢印を自分で使った部品（Tabs など）から来たキーでは送らない
+    if (e.defaultPrevented || ownsArrowKeys(e.target as HTMLElement)) return;
     if (e.key === "ArrowLeft") {
       userPrev();
     } else if (e.key === "ArrowRight") {

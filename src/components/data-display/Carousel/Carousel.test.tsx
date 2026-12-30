@@ -434,4 +434,26 @@ describe("Carousel", () => {
       expect(screen.getByRole("region")).toHaveFocus();
     });
   });
+
+  it("does not move when an arrow key belongs to a control inside a slide", () => {
+    render(
+      <Carousel loop={false}>
+        <div>
+          <input aria-label="Name" />
+          <div role="toolbar" aria-label="Tools" tabIndex={0} data-testid="tabs" onKeyDown={(e) => e.preventDefault()} />
+          <button type="button">Buy</button>
+        </div>
+        <p>Second</p>
+      </Carousel>,
+    );
+    const track = () => document.querySelector<HTMLElement>('[style*="translateX"]')?.style.transform;
+    const before = track();
+    expect(before).toBeTruthy();
+    fireEvent.keyDown(screen.getByLabelText("Name"), { key: "ArrowRight" });
+    fireEvent.keyDown(screen.getByTestId("tabs"), { key: "ArrowRight" });
+    expect(track()).toBe(before);
+    // 矢印を使わないボタンの上では、これまでどおり送る
+    fireEvent.keyDown(screen.getByText("Buy"), { key: "ArrowRight" });
+    expect(track()).not.toBe(before);
+  });
 });

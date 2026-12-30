@@ -11,6 +11,7 @@ import { InlineDisclosure } from "../../_internal/InlineDisclosure";
 import { OverflowList } from "../OverflowList/OverflowList";
 import { Icon } from "../../media/Icon/Icon";
 import localStyles from "./toolbar.module.scss";
+import { ownsArrowKeys } from "../../_internal/ownsArrowKeys";
 
 export type ToolbarProps = React.ComponentPropsWithoutRef<"div"> & {
   /**
@@ -56,18 +57,6 @@ const isSeparator = (child: React.ReactNode) =>
 
 // Toolbar が tabindex="-1" を書いた要素の印。利用者（や中の部品）が自分で -1 にした要素と見分ける。
 const ROVING_ATTR = "data-wim-toolbar-roving";
-
-const BUTTON_LIKE_INPUT = /^(button|checkbox|radio|submit|reset|image|file|color)$/;
-
-/**
- * 矢印キーを自分で使う要素（文字の入力欄・select・スライダー）。矢印を取り上げるとキャレットが
- * 動かせなくなるので、Toolbar の移動には入れない。Tab の停止点も、その要素のものをそのまま残す。
- */
-const ownsArrowKeys = (el: HTMLElement) =>
-  el.tagName === "TEXTAREA" ||
-  el.tagName === "SELECT" ||
-  el.isContentEditable ||
-  (el.tagName === "INPUT" && !BUTTON_LIKE_INPUT.test((el as HTMLInputElement).type));
 
 /** 矢印で動ける要素。利用者が tabindex="-1" にしたものは除く（Toolbar が -1 にしたものは含める）。 */
 const getItems = (root: HTMLElement) =>
