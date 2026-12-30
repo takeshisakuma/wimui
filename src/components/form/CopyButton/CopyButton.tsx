@@ -47,7 +47,7 @@ export const CopyButton = ({
   const copiedText = copiedLabel ?? t("copied");
   const { copied, copy, region } = useCopyFeedback(copiedText);
 
-  const labelText = copied ? copiedText : (copyLabel ?? t("copy.to_clipboard"));
+  const copyText = copyLabel ?? t("copy.to_clipboard");
 
   return (
     <Tooltip>
@@ -63,16 +63,18 @@ export const CopyButton = ({
           className={classNames("wim-copy-button", className)}
           // aria-labelledby を渡したときも、aria-label は残す（参照が勝つので、名前は変わらない）。外すと、
           // Button が、名前の無いアイコンだけのボタンにアイコン名（"CopyIcon"）を名前として付ける。
-          aria-label={ariaLabel || labelText}
+          // 名前は、コピーできたあとも替えない（useCopyFeedback）
+          aria-label={ariaLabel || copyText}
           aria-labelledby={ariaLabelledBy}
           // 未指定の `undefined` を渡すと、ツールチップが付ける `aria-describedby` を上書きして消す。
-          // 名前とツールチップの文が同じときは Tooltip 側で外す（T398）。
-          {...(ariaDescribedBy ? { "aria-describedby": ariaDescribedBy } : {})}
+          // 名前とツールチップの文が同じときは Tooltip 側で外す（T398）。コピーできたあいだは、ツールチップの文が
+          // 名前と変わるので、ここで外す（説明が付いたり消えたりすると、結果が二重に読まれうる）。
+          {...(ariaDescribedBy || copied ? { "aria-describedby": ariaDescribedBy } : {})}
         >
           {asChild ? children : undefined}
         </Button>
       </TooltipTrigger>
-      <TooltipContent>{labelText}</TooltipContent>
+      <TooltipContent>{copied ? copiedText : copyText}</TooltipContent>
     </Tooltip>
   );
 };

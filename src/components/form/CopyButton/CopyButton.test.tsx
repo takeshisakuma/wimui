@@ -53,8 +53,11 @@ describe("CopyButton", () => {
       fireEvent.click(button);
     });
 
-    // Check for copied state
-    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    // 結果は領域で伝え、名前と説明は替えない
+    fireEvent.focus(button);
+    expect(screen.getByRole("status")).toHaveTextContent("Copied");
+    expect(button).toHaveAccessibleName("Copy to clipboard");
+    expect(button).not.toHaveAttribute("aria-describedby");
 
     // Advance timers to revert state
     act(() => {
@@ -62,9 +65,8 @@ describe("CopyButton", () => {
     });
 
     // Check for reverted state
-    expect(
-      screen.getByRole("button", { name: "Copy to clipboard" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    expect(button).toHaveAccessibleName("Copy to clipboard");
   });
 
   it("does not describe the button when the tooltip repeats its name", () => {

@@ -175,7 +175,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
                 type="button"
                 className={classNames(styles.titleBtn, copied && styles.copied)}
                 onClick={handleCopy}
-                aria-label={copied ? t("terminal.copied_label") : t("terminal.copy_label")}
+                aria-label={t("terminal.copy_label")}
               >
                 <Icon component={copied ? CheckIcon : CopyIcon} size="sm" />
               </button>

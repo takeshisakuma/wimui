@@ -427,7 +427,7 @@ export const JsonViewer = React.forwardRef<HTMLDivElement, JsonViewerProps>(
                 intent={copied ? "success" : "default"}
                 size="sm"
                 onClick={copyToClipboard}
-                aria-label={copied ? t("copied") : t("jsonViewer.copy")}
+                aria-label={t("jsonViewer.copy")}
               />
             )}
           </div>

@@ -160,7 +160,7 @@
     "buttongroup_ux_note_desc": "As a UI design principle, it is recommended to have only one primary button per screen (or context).\nIf you use priority=\"primary\" for multiple buttons, it increases cognitive load.\n\nWhen unifying a group, choose secondary or tertiary. primary is possible but should be done with care.",
     "buttongroup_ux_note_title": "UX Note",
     "copyButton_desc": "Copy to clipboard",
-    "copybutton_a11y_desc": "The accessible name changes with state: it reads \"copy to clipboard\" before the click and \"copied\" after it, and the same text is what the tooltip shows, so the sighted and the announced label never diverge. The result is also written to a visually hidden status region, so a screen reader hears \"copied\" even when you override aria-label with one fixed string. The icon swapping to a check mark and the intent turning green are purely visual.",
+    "copybutton_a11y_desc": "The accessible name does not change after copying. Focus stays on the button, so switching the name to \"copied\" and back would make a screen reader announce the button again with nothing pressed. The result is written to a visually hidden status region instead, so a screen reader hears \"copied\" once, also when you set your own aria-label. The tooltip text, the icon swapping to a check mark and the intent turning green are purely visual.",
     "copybutton_anatomy_content": "The central icon or label that changes state when the content is successfully copied.",
     "copybutton_anatomy_content_label": "Content",
     "copybutton_anatomy_root": "The interactive trigger that manages the copy to clipboard logic and the temporary success state.",
