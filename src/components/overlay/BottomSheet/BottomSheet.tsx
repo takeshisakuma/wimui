@@ -131,6 +131,7 @@ export const BottomSheetTrigger = ({
 
   return (
     <button
+      type="button"
       // トリガーは意図的に無スタイル（T58）。
       className={className}
       onClick={handleClick}

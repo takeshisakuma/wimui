@@ -435,6 +435,7 @@
     "check:intents": "node scripts/generate-intents.js --check",
     "check:responsive": "node scripts/generate-responsive.js --check",
     "check:announce": "node scripts/check-announce-regions.js",
+    "check:button-type": "node scripts/check-button-type.js",
     "check:intents:scss": "node scripts/check-intents-scss.js",
     "check:breakpoints": "node scripts/check-breakpoints.js",
     "check:mono": "node scripts/check-mono-family.js",

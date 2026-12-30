@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "./HoverCard";
@@ -270,6 +271,25 @@ describe("HoverCard", () => {
 
     fireEvent.keyDown(document.body, { key: "Escape" });
     expect(onDialogChange).toHaveBeenCalledWith(false);
+  });
+
+  // 子の ref で引き金の ref が上書きされ、面が開かなかった（Popover の T416 と同じ形）
+  it("opens from an asChild trigger that has its own ref", () => {
+    const own = createRef<HTMLButtonElement>();
+    render(
+      <HoverCard openDelay={100}>
+        <HoverCardTrigger asChild>
+          <button ref={own}>Trigger</button>
+        </HoverCardTrigger>
+        <HoverCardContent>Content</HoverCardContent>
+      </HoverCard>,
+    );
+    fireEvent.mouseEnter(screen.getByText("Trigger"));
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(own.current).toBe(screen.getByText("Trigger"));
   });
 
   it("applies custom className to HoverCard", () => {

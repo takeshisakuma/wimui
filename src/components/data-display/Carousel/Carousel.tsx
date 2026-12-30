@@ -346,6 +346,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
           {/* 前へ・次へも Tab で届く（2026-10-12・ユーザー判断。それまでは tabIndex=-1 で、スライドの
               領域で ← → を押す形だけだった。スクリーンリーダーで使うと、ボタンに届かないのが分かりにくい）。 */}
           <button
+            type="button"
             ref={prevButtonRef}
             className={classNames(styles.control, styles.prev)}
             onClick={userPrev}
@@ -355,6 +356,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
             <Icon component={ChevronLeftIcon} size="md" />
           </button>
           <button
+            type="button"
             ref={nextButtonRef}
             className={classNames(styles.control, styles.next)}
             onClick={userNext}
@@ -377,6 +379,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
 
             return (
               <button
+                type="button"
                 key={index}
                 className={classNames(
                   styles.indicator,

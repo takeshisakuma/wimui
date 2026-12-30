@@ -329,11 +329,11 @@ export const LightboxContent = ({
             </div>
           )}
           <div className={styles.controls}>
-            <button className={styles.iconButton} onClick={toggleZoom} aria-label={zoom > 1 ? t("lightbox.zoom_out") : t("lightbox.zoom_in")}>
+            <button type="button" className={styles.iconButton} onClick={toggleZoom} aria-label={zoom > 1 ? t("lightbox.zoom_out") : t("lightbox.zoom_in")}>
               {zoom > 1 ? <Icon component={MinusIcon} /> : <Icon component={PlusIcon} />}
             </button>
             {showCloseButton && (
-              <button className={styles.iconButton} onClick={() => setOpen(false)} aria-label={t("lightbox.close")}>
+              <button type="button" className={styles.iconButton} onClick={() => setOpen(false)} aria-label={t("lightbox.close")}>
                 <Icon component={CloseIcon} />
               </button>
             )}
@@ -344,6 +344,7 @@ export const LightboxContent = ({
         <div className={styles.viewport}>
           {showNavigation && items.length > 1 && (
             <button
+              type="button"
               className={classNames(styles.navButton, styles.prev)}
               onClick={handlePrev}
               aria-label={t("lightbox.previous")}
@@ -362,6 +363,7 @@ export const LightboxContent = ({
 
           {showNavigation && items.length > 1 && (
             <button
+              type="button"
               className={classNames(styles.navButton, styles.next)}
               onClick={handleNext}
               aria-label={t("lightbox.next")}

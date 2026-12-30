@@ -190,6 +190,7 @@ export const CommandPaletteTrigger = ({
 
   return (
     <button
+      type="button"
       className={classNames(styles.trigger, className)}
       onClick={handleClick}
       onKeyDown={(e) => {

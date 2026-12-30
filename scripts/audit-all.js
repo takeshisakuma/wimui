@@ -311,6 +311,13 @@ const checks = [
   },
   {
     category: "lib",
+    // `type` の無い <button> は submit になり、フォームの中で押すとフォームが送信される。
+    // Pagination の「次へ」と Carousel のボタンで起きていた（2026-12-30）。
+    name: "Buttons declare their type (no implicit submit)",
+    command: "node scripts/check-button-type.js",
+  },
+  {
+    category: "lib",
     // 単体では正しいトークンが、組み合わせたときだけ不可視になる事故を防ぐ。
     // axe も VRT も捕まえられない種類（T34）。
     name: "Contrast / fill visibility (intent × variant × surface)",

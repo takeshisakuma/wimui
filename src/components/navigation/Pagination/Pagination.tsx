@@ -293,6 +293,7 @@ export const Pagination = ({
             )}
           >
             <button
+              type="button"
               className={styles.button}
               onClick={() => handlePageChange(current - 1)}
               aria-disabled={current === 1 || undefined}
@@ -313,6 +314,7 @@ export const Pagination = ({
             )}
           >
             <button
+              type="button"
               className={styles.button}
               onClick={() => handlePageChange(current + 1)}
               aria-disabled={current === totalPages || undefined}
@@ -346,6 +348,7 @@ export const Pagination = ({
               )}
             >
               <button
+                type="button"
                 className={styles.button}
                 onClick={() => handlePageChange(current - 1)}
                 aria-disabled={current === 1 || undefined}
@@ -399,6 +402,7 @@ export const Pagination = ({
               )}
             >
               <button
+                type="button"
                 className={styles.button}
                 onClick={() => handlePageChange(current + 1)}
                 aria-disabled={current === totalPages || undefined}

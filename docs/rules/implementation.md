@@ -114,6 +114,10 @@ return <div>{region}{/* 中身 */}</div>; // 領域は部品の中に、いつ�
 
 逆に、フォーカスを動かして知らせる形もある。`Tour` は、ステップごとにダイアログを作り直して、フォーカスを新しいダイアログへ入れ直す（面そのものが入れ替わるときは、こちらが合う）。
 
+## ボタンの `type` を省かない
+
+部品の中の `<button>` には、`type="button"` を必ず書く（`asChild` を持つなら `type={asChild ? undefined : "button"}`）。省くと HTML の既定で `submit` になり、フォームの中に置いた部品のボタンを押しただけで、フォームが送信される。画面にエラーは出ない。2026-12-30 に、`Pagination` の「次へ」と `Carousel` のボタンで見つかった。`npm run check:button-type`（`audit:lib`）が、書いていないものを落とす。
+
 ## 部位名（data-part）
 
 部品の中で描く要素のうち、利用者が見た目を変えたくなるものには `data-part="…"` を付けます（T384・2026-11-15 のユーザー判断で案 (b)）。WIM の部品の CSS は `@layer component` の中なので、利用者が層の外に書いた `.my-calendar [data-part="day"] { … }` は、詳細度に関係なく勝ちます。props は増やしません（`classNames={{ day }}` のような口は足さない）。
