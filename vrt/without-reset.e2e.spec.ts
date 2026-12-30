@@ -28,26 +28,29 @@ const PROPS = [
   "font-family", "font-size", "line-height", "list-style-type", "text-decoration-line", "display", "max-width",
 ];
 
+/** 部品の根。`src/styles/component-reset.scss` と同じく、クラス名の先頭が `wim-` のもの */
+const ROOT = ':is([class^="wim-"], [class*=" wim-"])';
+
 const snapshot = (page: Page) =>
-  page.evaluate((props) => {
+  page.evaluate(({ props, root: ROOT }) => {
     // 部品が描いた要素だけを見る（`wim-*` の根か、CSS Modules のクラスが付いたもの）。
     // 中に利用者が書いた素の要素は、アプリの見た目のままでよい。
-    const els = [...document.querySelectorAll<HTMLElement>('[class*="wim-"], [class*="wim-"] [class]')].filter(
+    const els = [...document.querySelectorAll<HTMLElement>(`${ROOT}, ${ROOT} [class]`)].filter(
       (e) => (!e.closest("svg") || e.tagName === "svg") && /(^|\s)(wim-|_[\w-]+_[a-z0-9]+_\d+)/.test(e.getAttribute("class") ?? ""),
     );
     // 利用者が書いた素のボタンの中に置いた部品（見本の引き金のアイコンなど）は、書体をそのボタンから
     // 引き継ぐ。ボタンはアプリのものなので、比べない
     const inAppButton = (e: Element) => {
       const button = e.closest("button");
-      return !!button && !button.closest('[class*="wim-"]');
+      return !!button && !button.closest(ROOT);
     };
     return els.filter((e) => !inAppButton(e)).map((e) => {
       const s = getComputedStyle(e);
-      const root = e.closest('[class*="wim-"]');
+      const root = e.closest(ROOT);
       const name = [...(root?.classList ?? [])].find((c) => c.startsWith("wim-"));
       return { name: `${name} <${e.tagName.toLowerCase()}>`, values: props.map((p) => s.getPropertyValue(p)) };
     });
-  }, PROPS);
+  }, { props: PROPS, root: ROOT });
 
 /**
  * `play` を持つストーリーは、描いたあとも要素が増える。途中で数えると、前後の数が合わない
@@ -79,7 +82,7 @@ const dropPageRules = (page: Page) =>
         if (r instanceof CSSLayerBlockRule) walk(r, ["reset", "base", "utilities"].includes(r.name));
         else if (r instanceof CSSMediaRule) walk(r, inPageLayer);
         else if (r instanceof CSSStyleRule) {
-          const scoped = r.selectorText.includes('[class*="wim-"]');
+          const scoped = r.selectorText.includes('[class^="wim-"]');
           if ((inPageLayer && !scoped) || /^(html|body)\b/.test(r.selectorText)) {
             list.deleteRule(i);
             dropped++;
@@ -96,6 +99,27 @@ const dropPageRules = (page: Page) =>
 
 test.describe("reset.css を読まない画面", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
+
+  test("名前の途中に wim- を含むだけの、アプリの要素は初期化しない", async ({ page }) => {
+    await page.goto(`/iframe.html?id=${[...firstOf.values()][0].id}&viewMode=story`);
+    await waitForStoryReady(page);
+    expect(await dropPageRules(page)).toBeGreaterThan(20);
+    const styles = await page.evaluate(() =>
+      ["lane", "swim-lane", "wim-lane"].map((name) => {
+        const box = document.createElement("div");
+        box.className = `app ${name}`;
+        box.innerHTML = '<ul class="a"><li>x</li></ul><a class="b" href="#x">x</a><h2 class="c">x</h2>';
+        document.body.append(box);
+        const css = (selector: string) => getComputedStyle(box.querySelector(selector)!);
+        return [css("ul").listStyleType, css("a").textDecorationLine, css("h2").marginTop];
+      }),
+    );
+    const [app, similar, component] = styles;
+    expect(app.slice(0, 2)).toEqual(["disc", "underline"]);
+    expect(similar).toEqual(app);
+    // 対照: 部品の中では初期化が効いている
+    expect(component).toEqual(["none", "none", "0px"]);
+  });
 
   for (const [title, { id, tags }] of firstOf) {
     test(title, async ({ page }) => {

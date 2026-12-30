@@ -4,8 +4,11 @@
 // 入れて読んだとき、部品の中ではこちらを勝たせるため。
 @use "element-rules" as el;
 
-$all: '[class*="wim-"], [class*="wim-"] *';
-$own: '[class*="wim-"], [class*="wim-"] [class]';
+// 部品の根。クラス名の**先頭**が `wim-` のものだけ。`[class*="wim-"]` と書くと、名前の途中に含むだけの
+// 利用者のクラス（`swim-lane` など）まで部品とみなし、その中の箇条書きの印や下線を消す
+$root: ':where([class^="wim-"], [class*=" wim-"])';
+$all: '#{$root}, #{$root} *';
+$own: '#{$root}, #{$root} [class]';
 
 @layer base {
   @include el.reset($all, $own);
