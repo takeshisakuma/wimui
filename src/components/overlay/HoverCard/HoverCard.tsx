@@ -129,8 +129,11 @@ export const HoverCardTrigger = ({
   asChild,
 }: HoverCardTriggerProps) => {
   const { refs, getReferenceProps } = React.useContext(HoverCardContext);
-  const childrenRef = (children as React.ReactElement & { ref?: React.Ref<unknown> })
-    ?.ref;
+  // React 19 では ref は子の props に入る（`element.ref` は非推奨で、読むと警告が出る）。
+  const childrenRef = React.isValidElement(children)
+    ? ((children.props as { ref?: React.Ref<unknown> }).ref ??
+      (children as React.ReactElement & { ref?: React.Ref<unknown> }).ref)
+    : undefined;
   // `asChild` の子に ref を渡しつつ、子が元から持っている ref も壊さない
   // （`Popover.Trigger` と同じ組み方）。
   const ref = useMergeRefs([refs?.setReference ?? null, childrenRef ?? null]);
@@ -139,8 +142,10 @@ export const HoverCardTrigger = ({
     const childProps = children.props as Record<string, unknown>;
     // eslint-disable-next-line react-hooks/refs
     const referenceProps = getReferenceProps({
-      ref,
       ...(childProps as React.HTMLProps<Element>),
+      // 子の props のあとに置く。先に置くと、引き金の ref が子の ref で上書きされ、面が開かない
+      // （Popover の T416・Tooltip と同じ形）。子の ref は上の useMergeRefs で束ねてある。
+      ref,
       className: classNames(className, childProps.className as string | undefined),
     }) as React.HTMLAttributes<Element>;
     return React.cloneElement(children, referenceProps);
