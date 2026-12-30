@@ -34,12 +34,5 @@
       gap: var(--wim-spacing-xs);
       align-items: center;
     }
-
-    .text {
-      font-size: var(--wim-font-size-sm);
-      font-weight: var(--wim-font-weight-bold);
-      color: var(--wim-color-text-primary);
-      overflow-wrap: break-word;
-    }
   }
 }

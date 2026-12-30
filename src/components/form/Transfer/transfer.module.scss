@@ -156,12 +156,6 @@
       }
     }
 
-    .itemList {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
     .item {
       & > span { // Targets the icon/checkbox wrapper in BaseListItem
         pointer-events: none;

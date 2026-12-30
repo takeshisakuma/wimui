@@ -23,30 +23,6 @@
       font-size: var(--wim-font-size-xs);
     }
 
-    &.loose-jpan {
-      line-height: var(--wim-line-height-loose-jp);
-    }
-
-    &.normal-jpan {
-      line-height: var(--wim-line-height-normal-jp);
-    }
-
-    &.tight-jpan {
-      line-height: var(--wim-line-height-tight-jp);
-    }
-
-    &.loose-latn {
-      line-height: var(--wim-line-height-loose);
-    }
-
-    &.normal-latn {
-      line-height: var(--wim-line-height-normal);
-    }
-
-    &.tight-latn {
-      line-height: var(--wim-line-height-tight);
-    }
-
     &.bold {
       font-weight: var(--wim-font-weight-bold);
     }

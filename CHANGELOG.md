@@ -1,5 +1,46 @@
 # wimui
 
+## 0.95.0
+
+### Minor Changes
+
+- 50791d7: `DateRangePicker` に `disabled` を足した。2 つの日付の欄が、どちらも無効になる。片方だけ無効にするときは、これまでどおり `startProps` / `endProps` に渡す。
+- 923713e: `ErrorSummary` を足した。送信に失敗したとき、直すところをフォームの先頭に一覧で出す。項目を押すと、その欄へフォーカスが移る。
+
+  `errors`（欄の `id` と文の配列）と `attempt`（送信した回数）を渡す。回数が増えるたびに一覧へフォーカスが移るので、同じ件数のまま送り直しても気づける。入力中にフォーカスを奪うことはない。`react-hook-form` では、`shouldFocusError: false` にして `formState.submitCount` を渡す。
+
+  `Alert` の `title` は、型が文字列しか受けていなかったので、説明どおり要素も渡せるようにした。
+
+- 022a666: `CalendarHeatmap` に月の見出しを出すようにした。各月の 1 日が入る週の上に、表示中の言語で月の名前が出る。見出し 1 行分だけ背が高くなる。
+- 56e8464: `Spinner` と `LoadingOverlay` に `delay`（ミリ秒）を足した。その時間より早く終わった読み込みでは何も出ないので、一瞬だけ出て消えるちらつきが起きない。既定は 0 で、これまでどおりすぐ出る。
+- 8359cc0: 読み取り専用（`readOnly`）の欄の枠を点線にした。これまでは普通の欄とまったく同じ見た目で、打っても反応しない欄に見えていた。`Input` と同じ枠を使う部品（`NumberInput`・`PasswordInput`・`SearchInput`・`InputMask`・`TimePicker`・`DatePicker`・`ColorPicker`・`ColorInput`・`SmartSearchInput` など）と、`Textarea`（`CounterTextarea`・`Mentions`）が対象。
+
+  `readOnly` の `Input` を、押すと一覧やダイアログを開く欄として使っている場合は、`aria-haspopup`（`"dialog"` など）を付けると、これまでどおり実線になる。
+
+- b80fab6: `reset.css` を読まなくても、部品が正しく表示されるようにした。
+
+  - `styles.css` に、部品の中だけに効く初期化を入れた。これまでは `reset.css` を読まないと、部品の 4 割以上で寸法が変わっていた。
+  - `styles.css` に、ページ全体へ効く規則（`body`・見出し・スクロールバーなど）が混じっていたのを外した。**`reset.css` を読んでいないアプリでは、部品の外の見た目が変わる。** `body` の文字色と背景色は、アプリで決める（例: `body { color: var(--wim-color-text-primary); background: var(--wim-color-surface-app); }`）か、`reset.css` を読む。
+  - `styles.css` のあとに `reset.css` を読むと、`reset.css` の規則が部品の見た目に勝っていたのを直した。
+  - ほかの reset を使うときは、`@import "..." layer(reset);` のように `reset` 層に入れて読む。
+
+- f8c0f16: `Title` の見出しが折り返すとき、行の長さをそろえるようにした。最後の行に 1〜2 文字だけが残らない。日本語の見出しは、対応しているブラウザーでは、言葉の途中ではなく文節で区切れる。1 行に収まる見出しの見た目は変わらない。自分で決めたいときは、`style` で `text-wrap` と `word-break` を上書きする。
+
+### Patch Changes
+
+- 3bd714b: `Autosave` で保存に失敗したとき（`status="error"`）、文字とアイコンが赤くなるようにした。これまでは、保存中と同じ灰色のままだった。
+- a294e0b: `EmptyState` と `BentoGrid.Item` の `title`、`Badge`・`Chip`・`Tag` の `content` に、要素を渡せるようにした。説明では要素も渡せることになっているのに、文字列以外を渡すと型エラーになっていた。変わるのは型だけで、動きは変わらない。
+- 5420129: `readOnly` を付けた欄で、値を変えられてしまう不具合を直した。
+
+  - `SearchInput`・`TimePicker`・`SmartSearchInput`・`DatePicker`、`allowClear` を付けた `Input`: 消すボタンを出さない
+  - `DatePicker`: カレンダーを開かない。支援技術にも読み取り専用と伝える
+  - `ColorPicker`・`ColorInput`: 色を選ぶ画面を開かず、見本を押しても変わらない
+  - `TimePicker`: 時計を押しても例外が出ない
+
+- 1ac6bd9: `Select` を開いた時点で、いまの項目が決まるようにした。選択済みがあればその項目、無ければ最初の選べる項目から始まる。
+
+  これまではどの項目も選ばれておらず、開いた直後に Enter を押しても何も起きなかった。`MultiSelect`・`Combobox`・`Cascader` と同じ動きになる。最初の項目へ移るために矢印キーを 1 回押していた操作は、1 回少なくなる。
+
 ## 0.94.11
 
 ### Patch Changes

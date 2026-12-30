@@ -30,14 +30,6 @@
     }
   }
 
-  .label {
-    display: block;
-    margin-bottom: var(--wim-spacing-md);
-    font-size: var(--wim-font-size-sm);
-    font-weight: var(--wim-font-weight-medium);
-    color: var(--wim-color-text-primary);
-  }
-
   .trigger {
     display: flex;
     align-items: center;
@@ -86,10 +78,6 @@
       .value.placeholder {
         color: inherit;
       }
-
-      .icon {
-        color: inherit;
-      }
     }
   }
 
@@ -105,31 +93,6 @@
     &.placeholder {
       color: var(--wim-color-text-placeholder);
     }
-  }
-
-  .icon {
-    display: flex;
-    align-items: center;
-    color: var(--wim-color-text-secondary);
-  }
-
-  .clear {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--wim-spacing-2xs) 0;
-    color: var(--wim-color-text-secondary);
-    cursor: pointer;
-    background: none;
-    border: none;
-    border-radius: var(--wim-radius-component);
-    transition:
-      color var(--wim-transition-fast),
-      background-color var(--wim-transition-fast),
-      border-color var(--wim-transition-fast),
-      box-shadow var(--wim-transition-fast),
-      outline-color var(--wim-transition-fast),
-      opacity var(--wim-transition-fast);
   }
 
   .dropdown {
