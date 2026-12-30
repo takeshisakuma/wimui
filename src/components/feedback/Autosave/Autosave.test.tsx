@@ -1,6 +1,10 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import { Autosave } from "./Autosave";
+import { getWimFormatLocale, setWimLocale } from "@/i18n/instance";
+
+const initialLocale = getWimFormatLocale();
+afterEach(() => act(() => setWimLocale(initialLocale)));
 
 vi.mock("react-i18next", async () => ({
   // useWimTranslation（内蔵 i18next フォールバック）が参照する API
@@ -32,6 +36,16 @@ describe("Autosave", () => {
     const date = new Date("2024-01-01T12:30:00");
     render(<Autosave status="saved" savedAt={date} />);
     expect(screen.getByText(/Saved at/)).toBeInTheDocument();
+  });
+
+  // T481: ブラウザの言語ではなく、WIM の表示言語で書く
+  it("writes the time in the display language, and follows it when it changes", () => {
+    render(<Autosave status="saved" savedAt={new Date(2024, 0, 1, 18, 5)} />);
+    expect(screen.getByRole("status")).toHaveTextContent(/06:05\sPM/);
+    act(() => setWimLocale("ja"));
+    expect(screen.getByRole("status")).toHaveTextContent("18:05");
+    act(() => setWimLocale("en-GB"));
+    expect(screen.getByRole("status")).toHaveTextContent("18:05");
   });
 
   it("renders error state with default message", () => {

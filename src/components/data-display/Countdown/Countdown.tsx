@@ -61,7 +61,7 @@ export type CountdownProps = Omit<
    */
   completedContent?: React.ReactNode;
   /**
-   * Content shown when the target cannot be parsed.
+   * Content shown when the target or baseDate cannot be parsed.
    */
   fallback?: React.ReactNode;
   /**
@@ -132,8 +132,8 @@ export const Countdown = React.forwardRef<HTMLTimeElement, CountdownProps>(
     const Root = asChild ? Slot : "time";
 
     const targetTime = toTime(target);
-    const isValid = !Number.isNaN(targetTime);
     const isStatic = baseDate !== undefined;
+    const isValid = !Number.isNaN(targetTime) && !(isStatic && Number.isNaN(toTime(baseDate)));
 
     const [now, setNow] = React.useState(() => Date.now());
     const referenceTime = isStatic ? toTime(baseDate) : now;

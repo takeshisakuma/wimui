@@ -1,6 +1,7 @@
 import React from "react";
 import classNames from "classnames";
 import { ComponentSizeBasic } from "../../../types/tokens";
+import { useFormatLocale } from "../../_internal/useFormatLocale";
 import styles from "./usage-meter.module.scss";
 
 /** Labels for internationalization. */
@@ -34,9 +35,6 @@ export interface UsageMeterProps extends React.ComponentPropsWithoutRef<"div"> {
   className?: string;
 }
 
-/** Format a number with thousands separators, locale-independent. */
-const formatNumber = (n: number): string => n.toLocaleString("en-US");
-
 /**
  * UsageMeter (also exported as TokenCounter) visualizes token consumption
  * against a budget such as a model's context window — a labeled bar plus a
@@ -63,6 +61,9 @@ export const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
     ref,
   ) => {
     const { label = "Tokens", unit = "tokens", ariaLabel } = labels ?? {};
+
+    const locale = useFormatLocale();
+    const formatNumber = (n: number): string => n.toLocaleString(locale);
 
     const hasMax = typeof max === "number" && max > 0;
     const ratio = hasMax ? Math.min(used / max, 1) : 0;

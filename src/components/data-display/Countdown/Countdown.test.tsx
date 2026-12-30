@@ -160,6 +160,11 @@ describe("Countdown", () => {
     expect(screen.getByText("—")).toBeInTheDocument();
   });
 
+  it.each(["digital", "units"] as const)("renders the fallback for an unparsable baseDate (%s)", (variant) => {
+    const { container } = render(<Countdown variant={variant} target={later(60)} baseDate="not-a-date" fallback="—" />);
+    expect(container).toHaveTextContent(/^—$/);
+  });
+
   it("supports asChild", () => {
     render(
       <Countdown asChild target={later(90)} baseDate={BASE}>
