@@ -72,7 +72,7 @@ export async function evaluateAcrossNavigation<T, A>(
 ): Promise<T> {
   for (let i = 0; ; i += 1) {
     try {
-      return await page.evaluate(fn, arg);
+      return await page.evaluate(fn as (arg: unknown) => Promise<T> | T, arg);
     } catch (err) {
       const message = (err as Error).message ?? "";
       if (i >= retries || !message.includes(CONTEXT_DESTROYED)) throw err;
