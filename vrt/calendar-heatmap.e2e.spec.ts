@@ -45,3 +45,36 @@ for (const timezoneId of ["Asia/Tokyo", "America/Sao_Paulo"]) {
     });
   });
 }
+
+for (const locale of ["en", "ja", "pt"]) {
+  for (const width of [1280, 390]) {
+    test(`CalendarHeatmap: the 12 month labels sit over their own week (${locale}, ${width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 720 });
+      await page.goto(url.replace("locale:en", `locale:${locale}`), { waitUntil: "domcontentloaded" });
+      await waitForStoryReady(page);
+
+      const labels = await page.locator('#storybook-root [data-part="month-label"]').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const row = node.closest('[role="row"]')!;
+          const cell = row.querySelector("[data-date]")!.getBoundingClientRect();
+          const box = node.getBoundingClientRect();
+          const scroller = node.closest('[role="grid"]')!.parentElement!.getBoundingClientRect();
+          return {
+            left: box.left,
+            right: box.right,
+            offset: Math.abs(box.left - cell.left),
+            aboveCells: box.bottom <= cell.top,
+            insideTop: box.top >= scroller.top,
+          };
+        }),
+      );
+      expect(labels).toHaveLength(12);
+      labels.forEach((label, i) => {
+        expect(label.offset).toBeLessThan(1);
+        expect(label.aboveCells).toBe(true);
+        expect(label.insideTop).toBe(true);
+        if (i > 0) expect(label.left).toBeGreaterThan(labels[i - 1].right);
+      });
+    });
+  }
+}
