@@ -1,9 +1,11 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
+import { getWimFormatLocale, getWimLocale, subscribeWimLocale } from "@/i18n/instance";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { dataDisplayNs } from "@/i18n/generated/data-display";
+import { toIntlLocale } from "../../_internal/weekStart";
 import { Tooltip, TooltipTrigger, TooltipContent } from "../../overlay/Tooltip/Tooltip";
 import styles from "./calendar-heatmap.module.scss";
 
@@ -135,6 +137,13 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
       return result;
     }, [year, dataMap, getColorLevel]);
 
+    // 月の名前は、暦を持つほかの部品（Calendar など）と同じく、表示中の言語と地域に合わせる
+    const requestedLocale = useSyncExternalStore(subscribeWimLocale, getWimFormatLocale, getWimFormatLocale);
+    const monthFormat = useMemo(
+      () => new Intl.DateTimeFormat(toIntlLocale(requestedLocale, getWimLocale()), { month: "short", timeZone: "UTC" }),
+      [requestedLocale],
+    );
+
     // Tab で止まるのは 1 つのマスだけ（roving tabindex）。年が変わって消えたら、1 月 1 日に戻す
     const gridRef = useRef<HTMLDivElement>(null);
     const [focusedDate, setFocusedDate] = useState("");
@@ -183,19 +192,29 @@ export const CalendarHeatmap = React.forwardRef<HTMLDivElement, CalendarHeatmapP
                 </span>
               ))}
             </div>
-            {weeks.map((week, i) => (
-              <div key={i} className={styles.week} role="row">
-                {week.map((day) => (
-                  <HeatmapCell
-                    key={day.date}
-                    {...day}
-                    label={t("calendar_heatmap.cell", { date: day.date, count: day.count })}
-                    tooltipFormatter={tooltipFormatter}
-                    isTabStop={day.date === tabStop}
-                  />
-                ))}
-              </div>
-            ))}
+            {weeks.map((week, i) => {
+              // 最後の週には翌年の 1 月 1 日が入ることがあるので、年も見る
+              const monthStart = week.find(({ date }) => date.startsWith(`${year}`) && date.endsWith("-01"));
+              return (
+                <div key={i} className={styles.week} role="row">
+                  {/* マスの名前に日付が入っているので、読み上げには出さない */}
+                  {monthStart && (
+                    <span className={styles.monthLabel} aria-hidden="true" data-part="month-label">
+                      {monthFormat.format(new Date(monthStart.date))}
+                    </span>
+                  )}
+                  {week.map((day) => (
+                    <HeatmapCell
+                      key={day.date}
+                      {...day}
+                      label={t("calendar_heatmap.cell", { date: day.date, count: day.count })}
+                      tooltipFormatter={tooltipFormatter}
+                      isTabStop={day.date === tabStop}
+                    />
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </div>
         <div className={styles.footer}>

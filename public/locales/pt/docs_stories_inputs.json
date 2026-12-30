@@ -235,6 +235,7 @@
     "textarea_label_message": "Mensagem",
     "textarea_label_motivation": "Motivo da candidatura",
     "textarea_label_remarks": "Observações",
+    "textarea_readonly_value": "Entregar pela manhã em dias úteis",
     "textarea_placeholder_asap": "Por favor, responda o mais rápido possível.",
     "textarea_placeholder_engineer": "Tenho 3 anos de experiência como engenheiro frontend, utilizando principalmente React e TypeScript.",
     "textarea_placeholder_error": "Diz que o processo foi interrompido devido a um erro desconhecido e não consigo usá-lo.",

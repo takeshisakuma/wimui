@@ -102,6 +102,8 @@ export const SelectLike: Story = {
             handleClick();
           }}
           readOnly={true}
+          // 打てないだけで、押すと選べる欄。印が無いと、読み取り専用の点線の枠になる
+          aria-haspopup="dialog"
           style={{ cursor: "pointer" }}
         />
       </Label>
@@ -189,6 +191,20 @@ export const Disabled: Story = {
   },
   args: {
     disabled: true,
+  },
+};
+
+export const ReadOnly: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Label label={t("story.input_label_userid")}>
+        <Input {...args} defaultValue={"wim-2048"} />
+      </Label>
+    );
+  },
+  args: {
+    readOnly: true,
   },
 };
 

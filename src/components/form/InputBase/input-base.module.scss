@@ -61,6 +61,13 @@
       box-shadow var(--wim-transition-base),
       background-color var(--wim-transition-base);
 
+    /* 読み取り専用の欄は、枠を点線にする（T476）。地の色は、カードの上だと普通の欄と同じになるので使わない。
+       `DatePicker` の欄は、打てないだけで選べるので、ふだんから `readonly` 属性が付いている。面を開く欄
+       （`aria-haspopup`）は外し、値を変えられないときだけ付く `aria-readonly` で見分ける。 */
+    &:has(> .inner:where([readonly]:not([aria-haspopup]), [aria-readonly="true"])) {
+      border: var(--wim-input-base-border, var(--wim-border-width-thin) dashed var(--wim-color-line));
+    }
+
     &.ghost {
       background-color: transparent;
       border-color: transparent;

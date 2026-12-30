@@ -1,9 +1,40 @@
 import { act, render, screen } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { Spinner } from "./Spinner";
 import { AnnouncedByParent } from "../../_internal/useAnnounce";
 
 describe("Spinner", () => {
+  // T476: すぐ終わる読み込みで、一瞬だけ出て消えないように
+  describe("delay", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("shows nothing until the delay has passed", () => {
+      const { container } = render(<Spinner delay={300} label="Loading" />);
+      act(() => vi.advanceTimersByTime(299));
+      expect(container).toBeEmptyDOMElement();
+      act(() => vi.advanceTimersByTime(1));
+      expect(container.querySelector("svg")).toBeInTheDocument();
+    });
+
+    it("announces the label only after it has appeared", () => {
+      render(<Spinner delay={300} label="Loading" />);
+      act(() => vi.advanceTimersByTime(300));
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+      act(() => vi.advanceTimersByTime(500));
+      expect(screen.getByRole("status")).toHaveTextContent("Loading");
+    });
+
+    it("shows at once without a delay", () => {
+      const { container } = render(<Spinner />);
+      expect(container.querySelector("svg")).toBeInTheDocument();
+    });
+  });
+
   it("renders svg indicator", () => {
     const { container } = render(<Spinner />);
     expect(container.querySelector("svg")).toBeInTheDocument();

@@ -2075,6 +2075,10 @@ When a function is passed, it is called as (error, errorInfo, reset) => ReactNod
 - **LoadingOverlay** — Overlay with loading indicator (aka Block UI)
     - `visible: boolean` = false — Whether the overlay is shown.
 @default false
+    - `delay: number` = 0 — How long `visible` must stay true, in milliseconds, before the overlay appears. If loading ends
+sooner, nothing is shown, so a quick load does not flash. The content underneath stays usable
+while waiting. 300 is a good starting point.
+@default 0
     - `loaderType: "spinner" | "bars" | "dots" | "pulse"` = "spinner" — Type of the loading indicator.
 @default "spinner"
     - `loaderSize: "sm" | "md" | "lg" | "xl"` = "lg" — Size of the loading indicator.
@@ -2215,6 +2219,10 @@ follows the theme and never needs a hand-mixed colour.
     - `label: string` — Text label displayed next to the spinner.
     - `labelPosition: "right" | "bottom"` = "right" — Position of the label relative to the spinner.
 @default "right"
+    - `delay: number` = 0 — How long to wait, in milliseconds, before the spinner appears. If it is removed sooner, nothing
+is shown, so a quick load does not flash. Until then it renders nothing and takes no space.
+300 is a good starting point.
+@default 0
 - **Toast** — Non-intrusive floating messages that provide feedback on system operations (aka Message, Sonner, Toaster, Flag)
     - `id: string` — Identifier of the toast, passed to onClose. Used by ToastProvider to manage a stack.
     - `title: string` — Title of the toast.
