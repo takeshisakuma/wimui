@@ -107,7 +107,8 @@ writeCss("reset.css", resetCss);
 // T471: styles.css の約束を、できあがった実物で確かめる。
 //   ① 層の順番の宣言が、ほかのどの @layer よりも先に在る（無いと、あとから読む reset.css が部品に勝つ）
 //   ② reset / base / utilities の層に、部品の外まで当たる規則が無い（部品の SCSS が base.scss などを
-//      @use すると入る。部品の中だけの初期化は、必ず `[class*="wim-"]` で範囲を絞っている）
+//      @use すると入る。部品の中だけの初期化は、必ず `[class^="wim-"]` で範囲を絞っている。
+//      `[class*="wim-"]` は、`swim-lane` のようなアプリのクラスにも当たるので認めない）
 {
   const css = fs.readFileSync(stylesPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const first = /@layer\s+([^{;]+)([{;])/.exec(css);
@@ -119,7 +120,7 @@ writeCss("reset.css", resetCss);
     for (let i = start; depth > 0 && i < css.length; i++) {
       if (css[i] === "{") {
         const head = css.slice(start, i).trim();
-        if (!head.startsWith("@") && !/\[class\*=["']?wim-/.test(head)) leaked.add(head.slice(0, 60));
+        if (!head.startsWith("@") && !/\[class\^=["']?wim-/.test(head)) leaked.add(head.slice(0, 60));
         depth++;
       } else if (css[i] === "}") depth--;
       if ("{};".includes(css[i])) start = i + 1;
