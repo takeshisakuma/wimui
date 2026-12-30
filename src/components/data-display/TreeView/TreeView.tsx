@@ -12,6 +12,7 @@ import classNames from "classnames";
 import localStyles from "./tree-view.module.scss";
 import { Icon } from "../../media/Icon/Icon";
 import { BaseListItem } from "../../_internal/BaseListItem";
+import { ownsArrowKeys } from "../../_internal/ownsArrowKeys";
 import { useTreeViewItemExpansion } from "./useTreeViewItemExpansion";
 import { VirtualList } from "../../data-display/VirtualList/VirtualList";
 import { ChevronRightIcon } from "@/icon";
@@ -473,6 +474,8 @@ const TreeView = ({
 
   const handleNodeKeyDown = useCallback(
     (e: React.KeyboardEvent, node: FlatNode, flatIndex: number) => {
+      // label に置いた入力欄（名前の変更など）や、矢印を自分で使った部品から来たキーでは動かさない
+      if (e.defaultPrevented || ownsArrowKeys(e.target as HTMLElement)) return;
       switch (e.key) {
         case "Enter":
         case " ":
@@ -857,6 +860,8 @@ export const TreeViewItem = ({
     if (disabled) return;
     // Tab は止めない（上の data 駆動の項目と同じ理由。外側の FocusTrap に届かなくなる）。
     if (e.key !== "Tab" && e.key !== "Escape") e.stopPropagation();
+    // label に置いた入力欄（名前の変更など）や、矢印を自分で使った部品から来たキーでは動かさない
+    if (e.defaultPrevented || ownsArrowKeys(e.target as HTMLElement)) return;
 
     const items = Array.from(
       containerRef.current?.querySelectorAll(

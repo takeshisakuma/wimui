@@ -160,7 +160,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(({
                   : isClickable ? 0 : -1
               }
               onKeyDown={(e) => {
-                if (isClickable && (e.key === "Enter" || e.key === " ")) {
+                // title や description に置いたリンクやボタンのキーは、その要素に任せる
+                if (e.target === e.currentTarget && isClickable && (e.key === "Enter" || e.key === " ")) {
                   e.preventDefault();
                   onChange(index);
                 }
