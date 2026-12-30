@@ -2,6 +2,7 @@ import React, {
   useState,
   useEffect,
   useCallback,
+  useRef,
   createContext,
   useContext,
 } from "react";
@@ -77,11 +78,14 @@ export const Snackbar = ({
   const [isVisible, setIsVisible] = useState(false);
   const [isRendered, setIsRendered] = useState(false);
   const [prevOpen, setPrevOpen] = useState(open);
+  const [paused, setPaused] = useState(false);
 
   if (open !== prevOpen) {
     setPrevOpen(open);
     if (open) {
       setIsRendered(true);
+      // 閉じるボタンで消えると mouseleave も blur も来ず、止めた状態が次のメッセージまで残る
+      setPaused(false);
     } else {
       setIsVisible(false);
     }
@@ -97,42 +101,47 @@ export const Snackbar = ({
     }
   }, [open]);
 
+  // 残り時間・一時停止の理由・閉じ始めたか。`SnackbarProvider` は 1 つの Snackbar を使い回すので、
+  // 開き直すたびに最初へ戻す。戻さないと、前のメッセージの残り時間が次へ引き継がれる
+  const remaining = useRef(autoHideDuration);
+  const hovered = useRef(false);
+  const focusWithin = useRef(false);
+  const closing = useRef(false);
+  useEffect(() => {
+    if (!open) return;
+    hovered.current = false;
+    focusWithin.current = false;
+    closing.current = false;
+  }, [open]);
+  useEffect(() => {
+    if (open) remaining.current = autoHideDuration;
+  }, [open, autoHideDuration]);
+
   const handleClose = useCallback(() => {
+    // 閉じる動きのあいだに親が描き直しても、`onClose` は 1 回だけ呼ぶ
+    if (closing.current) return;
+    closing.current = true;
     setIsVisible(false);
     setTimeout(() => {
       if (onClose) onClose();
     }, 300);
   }, [onClose]);
 
-    const [remainingTime, setRemainingTime] = useState(autoHideDuration);
-    const [lastStartTime, setLastStartTime] = useState(() => Date.now());
-    const [isPaused, setIsPaused] = useState(false);
+  useEffect(() => {
+    if (open && autoHideDuration > 0 && !paused) {
+      const startedAt = Date.now();
+      const timer = setTimeout(handleClose, remaining.current);
+      return () => {
+        clearTimeout(timer);
+        // 一時停止でも、`onClose` の作り直しでも、経った分だけを引く（`Toast` と同じ）。最初から
+        // 数え直すと、親が描き直すたびに寿命が延びて消えない
+        remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt));
+      };
+    }
+  }, [open, autoHideDuration, handleClose, paused]);
 
-    useEffect(() => {
-      if (open && autoHideDuration > 0 && !isPaused) {
-        const timer = setTimeout(() => {
-          handleClose();
-        }, remainingTime);
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setLastStartTime(Date.now());
-        return () => clearTimeout(timer);
-      }
-    }, [open, autoHideDuration, handleClose, isPaused, remainingTime]);
-
-    const handleMouseEnter = () => {
-      if (autoHideDuration > 0) {
-        setIsPaused(true);
-        const elapsed = Date.now() - lastStartTime;
-        setRemainingTime((prev) => Math.max(0, prev - elapsed));
-      }
-    };
-
-    const handleMouseLeave = () => {
-      if (autoHideDuration > 0) {
-        setLastStartTime(Date.now());
-        setIsPaused(false);
-      }
-    };
+  // ポインターが載っている間と、フォーカスが中にある間は消さない。片方が外れても、もう片方が残れば止めておく
+  const syncPaused = () => setPaused(hovered.current || focusWithin.current);
 
     const handleAction = () => {
       if (onAction) onAction();
@@ -163,10 +172,24 @@ export const Snackbar = ({
             showCloseButton && styles.hasCloseButton,
             className,
           )}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          onFocus={handleMouseEnter}
-          onBlur={handleMouseLeave}
+          onMouseEnter={() => {
+            hovered.current = true;
+            syncPaused();
+          }}
+          onMouseLeave={() => {
+            hovered.current = false;
+            syncPaused();
+          }}
+          onFocus={() => {
+            focusWithin.current = true;
+            syncPaused();
+          }}
+          onBlur={(e) => {
+            // 中の要素どうしで移っただけなら、まだ中にある
+            if (e.currentTarget.contains(e.relatedTarget)) return;
+            focusWithin.current = false;
+            syncPaused();
+          }}
         >
           <div className={styles.content}>
             {(intent === "success" ||
