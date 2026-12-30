@@ -142,6 +142,17 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
     () => getSlidesToShow(slidesToShow, 0),
   );
 
+  // 枚数・`loop`・一度に見せる枚数が変わったら、位置を数え直す（同じ番号のスライドのまま。無ければ最後）。
+  // `loop` では真ん中の複製から数えるので、そのままだと別のスライドや、何も無い所が出る
+  const [shape, setShape] = useState({ loop, count: originalItemCount, displaySlides });
+  if (shape.loop !== loop || shape.count !== originalItemCount || shape.displaySlides !== displaySlides) {
+    setShape({ loop, count: originalItemCount, displaySlides });
+    const index = shape.loop && shape.count > 0 ? currentIndex % shape.count : currentIndex;
+    const last = Math.max(originalItemCount - (loop ? 1 : displaySlides), 0);
+    setCurrentIndex(Math.min(index, last) + (loop ? originalItemCount : 0));
+    setIsTransitioning(false);
+  }
+
   const timerRef = useRef<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);

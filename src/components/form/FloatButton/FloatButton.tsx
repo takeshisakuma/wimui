@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import styles from "./float-button.module.scss";
@@ -69,6 +69,11 @@ export interface FloatButtonProps extends React.ButtonHTMLAttributes<HTMLButtonE
   "aria-label"?: string;
 }
 
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener("scroll", onChange);
+  return () => window.removeEventListener("scroll", onChange);
+};
+
 export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>(
   (
     {
@@ -94,28 +99,12 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
     },
     ref,
   ) => {
-    const [visible, setVisible] = useState(() => {
-      if (!backTop) return true;
-      if (typeof window !== "undefined") {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        return scrollTop > visibilityHeight;
-      }
-      return false;
-    });
-
-    const handleScroll = useCallback(() => {
-      if (backTop) {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        setVisible(scrollTop > visibilityHeight);
-      }
-    }, [backTop, visibilityHeight]);
-
-    useEffect(() => {
-      if (backTop) {
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-      }
-    }, [backTop, handleScroll]);
+    // 描くたびに読むので、`backTop` や `visibilityHeight` をあとから変えても、次のスクロールを待たずに効く
+    const visible = useSyncExternalStore(
+      subscribeScroll,
+      () => !backTop || (window.pageYOffset || document.documentElement.scrollTop) > visibilityHeight,
+      () => !backTop,
+    );
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       const ariaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
@@ -152,7 +141,7 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
       }
     }, [hasName]);
 
-    if (!visible && backTop) return null;
+    if (!visible) return null;
 
     const Component = asChild ? Slot : "button";
 

@@ -122,6 +122,12 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(
     if (value !== prevValue) {
       setPrevValue(value);
       setInternalValues(toDigits(value, length));
+    } else if (internalValues.length !== length) {
+      // 欄の数だけが変わった。渡されている値から割り付け直す。値を渡されていなければ、残る欄の文字だけを残す
+      // （そのままだと、消えた欄の文字までフォームへ送られる）
+      setInternalValues(
+        value === undefined ? Array.from({ length }, (_, i) => internalValues[i] ?? "") : toDigits(value, length),
+      );
     }
 
     const triggerChange = (newValues: string[]) => {
