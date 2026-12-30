@@ -6,6 +6,7 @@ import { MinusIcon } from "@/icon";
 import { Icon } from "../../media/Icon/Icon";
 import { layoutTree, type TreeLayoutNode } from "./layoutTree";
 import localStyles from "./tree-diagram.module.scss";
+import { ownsArrowKeys } from "../../_internal/ownsArrowKeys";
 
 export type TreeDiagramNode = {
   /** Unique across the whole diagram (used for expansion, selection and focus). */
@@ -205,6 +206,8 @@ export const TreeDiagram = React.forwardRef<HTMLDivElement, TreeDiagramProps>(
     };
 
     const onKeyDown = (e: React.KeyboardEvent, n: TreeLayoutNode, index: number) => {
+      // renderNode に置いた入力欄や、矢印を自分で使った部品から来たキーでは動かさない
+      if (e.defaultPrevented || ownsArrowKeys(e.target as HTMLElement)) return;
       const list = layout.nodes;
       const isOpen = expandedSet.has(n.value);
       switch (e.key) {
@@ -230,7 +233,8 @@ export const TreeDiagram = React.forwardRef<HTMLDivElement, TreeDiagramProps>(
           break;
         case "Enter":
         case " ":
-          if (!onSelect) return;
+          // 中のボタンやリンクの Enter / 空白は、その要素に任せる
+          if (!onSelect || e.target !== e.currentTarget) return;
           onSelect(n.value);
           break;
         default:
