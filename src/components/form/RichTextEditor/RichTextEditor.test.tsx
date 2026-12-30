@@ -89,6 +89,14 @@ describe("RichTextEditor", () => {
       });
     });
 
+    // 開いただけで遷移を流すと、触る前からツールバーが先頭の書式を選択中と示す（VRT で見つかった）
+    it("does not mark a toolbar button as active before the user touches the editor", async () => {
+      const { container } = render(<RichTextEditor defaultValue="<h2>Title</h2><p>Body</p>" placeholder="Write something..." />);
+      await findEditor();
+      await act(async () => {});
+      expect(container.querySelectorAll('button[aria-pressed="true"]')).toHaveLength(0);
+    });
+
     it("renders defaultValue", async () => {
       render(<RichTextEditor defaultValue="<p>Initial</p>" />);
       expect((await findEditor()).innerHTML).toBe("<p>Initial</p>");

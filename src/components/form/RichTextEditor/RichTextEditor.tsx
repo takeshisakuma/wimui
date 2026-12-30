@@ -494,9 +494,11 @@ export const RichTextEditor = ({
   }, [editor, isDisabled]);
 
   // placeholder が変わったら、選択を置き直す遷移を流して装飾を描き直す（エディタは作り直さない）。
-  // 空の遷移では、装飾は描き直されない（tiptap 3.35）
+  // 空の遷移では、装飾は描き直されない（tiptap 3.35）。開いただけのときは流さない（ツールバーが先頭の書式を選択中と示す）
+  const shownPlaceholderRef = React.useRef(placeholder);
   React.useEffect(() => {
-    if (!editor || editor.isDestroyed) return;
+    if (!editor || editor.isDestroyed || shownPlaceholderRef.current === placeholder) return;
+    shownPlaceholderRef.current = placeholder;
     editor.view.dispatch(editor.state.tr.setSelection(editor.state.selection));
   }, [editor, placeholder]);
 
