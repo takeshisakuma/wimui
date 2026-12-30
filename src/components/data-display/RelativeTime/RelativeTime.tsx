@@ -40,7 +40,7 @@ export type RelativeTimeProps = Omit<
    */
   live?: boolean;
   /**
-   * Content shown when the date cannot be parsed.
+   * Content shown when the date or baseDate cannot be parsed.
    */
   fallback?: React.ReactNode;
   /**
@@ -62,6 +62,8 @@ const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
 
 const toTime = (value: RelativeTimeInput): number =>
   value instanceof Date ? value.getTime() : new Date(value).getTime();
+
+const subscribeNever = () => () => {};
 
 // 表示中の粒度に応じた再描画間隔（ms）。秒表示は毎秒、分表示は15秒ごと、
 // 時間表示は毎分、それ以上は1時間ごとに更新する。
@@ -122,8 +124,12 @@ export const RelativeTime = React.forwardRef<HTMLTimeElement, RelativeTimeProps>
     const Root = asChild ? Slot : "time";
 
     const targetTime = toTime(date);
-    const isValid = !Number.isNaN(targetTime);
+    const isValid = !Number.isNaN(targetTime) && (baseDate === undefined || !Number.isNaN(toTime(baseDate)));
     const isLive = live && baseDate === undefined && isValid;
+
+    // T479: サーバーは利用者のタイムゾーンを知らないので、絶対時刻のツールチップはブラウザでだけ付ける。
+    // サーバーの HTML に書くと、React は属性の違いを直さず、サーバーの時刻が残る
+    const inBrowser = React.useSyncExternalStore(subscribeNever, () => true, () => false);
 
     const [now, setNow] = React.useState(() => Date.now());
     const referenceTime =
@@ -183,7 +189,7 @@ export const RelativeTime = React.forwardRef<HTMLTimeElement, RelativeTimeProps>
         ref={ref}
         className={classNames("wim-relative-time", localStyles.root, className)}
         dateTime={targetDate.toISOString()}
-        title={title ?? absoluteFormatter.format(targetDate)}
+        title={title ?? (inBrowser ? absoluteFormatter.format(targetDate) : undefined)}
         {...props}
       >
         <Slottable>{children}</Slottable>
