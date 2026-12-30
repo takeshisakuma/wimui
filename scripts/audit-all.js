@@ -354,6 +354,13 @@ const checks = [
   },
   {
     category: "lib",
+    // 上の逆向き。CSS に在るのに、どの部品も付けていないクラスを落とす（T472）。
+    // 消し残りだけでなく、付け忘れ（見た目が一度も出ていない）もこの形で残る。
+    name: "Every CSS Modules class is used by a component",
+    command: "node scripts/check-unused-classes.js",
+  },
+  {
+    category: "lib",
     // 上の check-contrast.js が見るのは intents SSOT の 4 ロールだけで、
     // **`semantic.json` の `*-subtle` 群は誰も測っていなかった**（T102）。
     // しかも下限だけでは足りない: 一律アルファは hue ごとに効きが違うため、

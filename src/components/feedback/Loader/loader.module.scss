@@ -29,10 +29,6 @@
       color: var(--wim-color-text-secondary);
     }
 
-    &.currentColor {
-      color: currentcolor;
-    }
-
     // Bars variant
     &.bars {
       gap: var(--wim-spacing-xs);

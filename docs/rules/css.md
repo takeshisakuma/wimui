@@ -291,3 +291,10 @@ Windows のコントラスト テーマなどの強制カラー（forced-colors�
 理由は 2 つあります。VRT は撮影時にアニメーションを止めるので、NG の書き方だと開いた姿が透明のままベースラインになり、見た目を変えても何も赤くなりません（Tooltip と HoverCard で実際に起きました）。利用者がアニメーションを切っている環境でも、同じ理由で表示されません。
 
 `npm run check:opacity-forwards` が、同じ要素に透明の既定と、終わりの値を留めるアニメーション（forwards / both）を持つ規則を落とします（`audit:lib` / lint-staged。実証は `npm run prove:opacity-forwards`）。別々の規則に分けて書いた組・mixin の先・インラインスタイルは見ていないので、開いた姿のストーリーを VRT に載せて確かめてください。意図した形なら、アニメーションの行か直上のコメントに注記（`opacity-forwards-ok:` と理由）を書きます。
+
+## クラスを足す・消すときは、部品と CSS の両側を一緒に直す
+
+`npm run check:class-references` は「部品が付けるクラスが CSS に在るか」を、`npm run check:unused-classes` は逆に「CSS に在るクラスを部品が付けるか」を見ます（どちらも `audit:lib` の中。実証は `npm run prove:unused-classes`）。
+
+- **`check:unused-classes` が落ちたら、消す前に付け忘れを疑います。** 2026-12-30 に全部品を測ったとき、`CalendarHeatmap` の月の見出しは CSS だけがあって一度も描かれておらず、`Label` は使われない規則だけが太字で、設計の文書まで「太字」と書いていました。
+- `styles[size]` は `size` の型の値で、`一覧.includes(color) && styles[color]` は一覧の値で判断します。型が `string` に広がっていると「値を決められない」と落ちるので、まず型を絞ります。絞れないときだけ、検査の `DYNAMIC` に値を書きます。

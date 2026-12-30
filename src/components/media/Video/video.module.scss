@@ -399,7 +399,6 @@
         background: var(--wim-comp-overlay-item-hover);
       }
 
-      &.active,
       &[data-active="true"] {
         font-weight: var(--wim-font-weight-medium);
         background: var(--wim-comp-overlay-control-active);
