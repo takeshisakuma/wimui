@@ -1,5 +1,7 @@
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { Carousel } from "./Carousel";
 import styles from "./carousel.module.scss";
 
@@ -300,6 +302,33 @@ describe("Carousel", () => {
     window.innerWidth = 1200; // lg
     fireEvent(window, new Event("resize"));
     expect(items[0]).toHaveStyle({ width: "33.333333333333336%" });
+  });
+
+  // T478: サーバーは画面幅を知らないので `base` で描く。ブラウザで実際の枚数に直ること
+  it("moves from the server's slide count to the real one after hydration", async () => {
+    const view = (
+      <Carousel loop={false} slidesToShow={{ base: 1, lg: 4 }}>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+      </Carousel>
+    );
+    const width = window.innerWidth;
+    const host = document.createElement("div");
+    window.innerWidth = 0;
+    host.innerHTML = renderToString(view);
+    window.innerWidth = 1200;
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(host, view));
+    const slides = [...host.querySelectorAll<HTMLElement>('[role="group"]')];
+    expect(slides).toHaveLength(5);
+    expect(slides.map((slide) => slide.style.width)).toEqual(Array(5).fill("25%"));
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    act(() => root.unmount());
+    window.innerWidth = width;
   });
 
   it("applies aspectRatio and objectFit", () => {

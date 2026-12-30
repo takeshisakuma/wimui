@@ -1,5 +1,8 @@
 import { renderHook, act } from "@testing-library/react";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { createElement } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { useMediaQuery } from "./useMediaQuery";
 
 type Listener = () => void;
@@ -81,5 +84,41 @@ describe("useMediaQuery", () => {
     window.matchMedia = undefined;
     const { result } = renderHook(() => useMediaQuery("(min-width: 768px)", true));
     expect(result.current).toBe(true);
+  });
+
+  // T478: サーバーと違う値で描き始めると、React は属性の違いを直さず、サーバーの className が残る
+  it("replaces the server's attributes with the real value after hydration", async () => {
+    const query = "(min-width: 768px)";
+    const View = () => createElement("div", { className: useMediaQuery(query) ? "wide" : "narrow" });
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(createElement(View));
+    expect(host.firstElementChild).toHaveClass("narrow");
+
+    mock.set(query, true);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(host, createElement(View)));
+    expect(host.firstElementChild).toHaveClass("wide");
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    act(() => root.unmount());
+  });
+
+  it("starts from the real value when there is no server HTML, with no extra first frame", () => {
+    mock.set("(min-width: 768px)", true);
+    const seen: boolean[] = [];
+    renderHook(() => seen.push(useMediaQuery("(min-width: 768px)")));
+    expect(new Set(seen)).toEqual(new Set([true]));
+  });
+
+  it("follows the query when it changes", () => {
+    mock.set("(min-width: 992px)", true);
+    const { result, rerender } = renderHook(({ query }) => useMediaQuery(query), {
+      initialProps: { query: "(min-width: 768px)" },
+    });
+    expect(result.current).toBe(false);
+    rerender({ query: "(min-width: 992px)" });
+    expect(result.current).toBe(true);
+    act(() => mock.set("(min-width: 992px)", false));
+    expect(result.current).toBe(false);
   });
 });
