@@ -20,6 +20,9 @@
       "year",
       "year-grid"
     ],
+    "CalendarHeatmap": [
+      "month-label"
+    ],
     "Kanban": [
       "card",
       "card-content",

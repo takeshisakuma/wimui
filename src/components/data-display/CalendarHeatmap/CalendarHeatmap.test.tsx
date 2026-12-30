@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { setWimLocale } from "@/i18n/instance";
 import { CalendarHeatmap } from "./CalendarHeatmap";
 
 vi.mock("react-i18next", async () => ({
@@ -28,6 +29,31 @@ describe("CalendarHeatmap", () => {
     expect(new Set(dates).size).toBe(dates.length);
     expect(dates).toContain(`${year}-01-01`);
     expect(dates).toContain(`${year}-12-31`);
+  });
+
+  // 見出しの CSS だけがあって、部品は一度も描いていなかった（T472）。説明ページは「曜日や月のラベル」と書いていた
+  it.each([2024, 2026, 2028])("labels each month of %i over the week of its first day", (year) => {
+    render(<CalendarHeatmap data={[]} year={year} />);
+    const labelled = screen
+      .getAllByRole("row")
+      .filter((row) => row.querySelector('[data-part="month-label"]'))
+      .map((row) => [
+        row.querySelector('[data-part="month-label"]')!.textContent,
+        [...row.querySelectorAll<HTMLElement>("[data-date]")].find((cell) => cell.dataset.date!.endsWith("-01"))!.dataset.date,
+      ]);
+    expect(labelled).toHaveLength(12);
+    expect(labelled[0]).toEqual(["Jan", `${year}-01-01`]);
+    expect(labelled[11]).toEqual(["Dec", `${year}-12-01`]);
+  });
+
+  it("writes the months in the language of the page, and keeps them out of the accessible tree", () => {
+    const { container } = render(<CalendarHeatmap data={[]} year={2026} />);
+    const first = () => container.querySelector('[data-part="month-label"]')!;
+    act(() => setWimLocale("ja"));
+    expect(first()).toHaveTextContent("1月");
+    act(() => setWimLocale("en"));
+    expect(first()).toHaveTextContent("Jan");
+    expect(first()).toHaveAttribute("aria-hidden", "true");
   });
 
   it("names each cell by its date and count", () => {

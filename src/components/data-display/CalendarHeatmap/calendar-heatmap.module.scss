@@ -47,9 +47,13 @@
     display: flex;
     gap: var(--wim-spacing-2xs);
     min-width: 0;
+
+    /* 月の見出し 1 行分 */
+    padding-top: calc(var(--wim-font-size-3xs) + var(--wim-spacing-2xs));
   }
 
   .week {
+    position: relative;
     display: grid;
     grid-template-rows: repeat(7, 1fr);
     gap: var(--wim-spacing-2xs);
@@ -140,19 +144,16 @@
     }
   }
 
-  .months {
-    display: flex;
-    gap: var(--wim-spacing-2xs);
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- ラベル幅 (min-width: 24px) との位置合わせ。該当する spacing トークンなし
-    margin-left: 24px; /* Exception: Structural Logic — 曜日ラベル列幅との位置合わせ */
-    font-size: var(--wim-font-size-3xs);
-    color: var(--wim-color-text-secondary);
-    user-select: none;
-  }
-
+  /* その月の 1 日が入る週の真上に出す。週の中に置くので、曜日の列の幅や横スクロールに関係なく揃う */
   .monthLabel {
-    flex: 1;
-    text-align: left;
+    position: absolute;
+    bottom: calc(100% + var(--wim-spacing-2xs));
+    left: 0;
+    font-size: var(--wim-font-size-3xs);
+    line-height: 1;
+    color: var(--wim-color-text-secondary);
+    white-space: nowrap;
+    user-select: none;
   }
 
   .footer {
