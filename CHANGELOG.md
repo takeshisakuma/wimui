@@ -1,5 +1,12 @@
 # wimui
 
+## 0.95.1
+
+### Patch Changes
+
+- 4166443: どの部品も使っていない CSS の規則を 3 つ消した（`Loader`・`Spinner`・`Video`）。見た目は変わらない。
+- b162d63: どの部品も使っていない CSS の規則を 52 個消した（`Select`・`MultiSelect`・`Cascader`・`TreeSelect`・`LoadingOverlay`・`Text` など 16 部品）。部品が付けていないクラスの規則だけなので、見た目は変わらない。
+
 ## 0.95.0
 
 ### Minor Changes
