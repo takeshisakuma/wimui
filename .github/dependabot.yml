@@ -68,6 +68,15 @@ updates:
       # `lighten()` などの色関数の削除・続けて書いた結合子がエラーになる）を、ビルドと VRT で確かめること。
       - dependency-name: "sass"
         update-types: ["version-update:semver-major"]
+      # @fontsource 6 は、**日本語の `japanese` のファイルから英数字と記号が抜けた**（2026-12-30・#1492）。
+      # 5.3.2 の 6,886 字が 6,670 字になり、減った 216 字に U+0021〜の英数字と記号が入る。`.storybook/preview.ts` は
+      # この 1 面だけを読むので、上げると ja の画面の英数字が、游ゴシックなど端末の書体に変わる。
+      # **VRT は en だけを撮るので、CI は緑のまま**（#1492 で確認）。英字（#1490）は字の位置と textarea の幅が
+      # 1px ほど動くだけ、等幅（#1491）は差が無いが、版をそろえるため 3 つとも止める（ユーザーの判断）。
+      # 上げるときは、ja で英数字を補う面（latin）を足し、`scripts/ci-install-fonts.mjs` が入れる書体も見直して、
+      # ja の画面を目で確かめること。
+      - dependency-name: "@fontsource/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
