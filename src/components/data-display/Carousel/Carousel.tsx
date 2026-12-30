@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useRef,
   useMemo,
+  useSyncExternalStore,
   forwardRef,
 } from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
@@ -83,6 +84,11 @@ const getSlidesToShow = (
   return setting.base || 1;
 };
 
+const subscribeResize = (onChange: () => void) => {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+};
+
 /**
  * `Carousel` は複数のコンテンツをスライドさせて表示するコンポーネントです。
  */
@@ -123,15 +129,17 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
   const items = useMemo(() => React.Children.toArray(slideSource), [slideSource]);
   const originalItemCount = items.length;
 
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0,
-  );
   const [currentIndex, setCurrentIndex] = useState(
     loop ? originalItemCount : 0,
   );
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const displaySlides = getSlidesToShow(slidesToShow, windowWidth);
+  // T478: サーバーは画面幅を知らないので `base` の枚数で描き、ハイドレーションの直後に実際の枚数へ直す
+  const displaySlides = useSyncExternalStore(
+    subscribeResize,
+    () => getSlidesToShow(slidesToShow, window.innerWidth),
+    () => getSlidesToShow(slidesToShow, 0),
+  );
 
   const timerRef = useRef<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -141,13 +149,6 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const mergedRootRef = useMergedRef(ref, rootRef);
-
-  // レスポンシブ対応
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // 無限ループ用のデータ作成
   const extendedItems = useMemo(() => {
