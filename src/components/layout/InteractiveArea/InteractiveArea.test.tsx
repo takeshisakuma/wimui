@@ -126,4 +126,27 @@ describe("InteractiveArea", () => {
     expect(area).not.toHaveClass("clickable");
     expect(area).toHaveAttribute("tabindex", "0");
   });
+
+  it("leaves keys pressed on its inner controls alone", () => {
+    const onClick = vi.fn();
+    render(
+      <InteractiveArea
+        title="Area"
+        isClickable
+        onClick={onClick}
+        actions={
+          <>
+            <button type="button">Inner</button>
+            <input aria-label="Name" />
+          </>
+        }
+      />,
+    );
+    // false は、既定の動作（ボタンの押下・空白の入力）を止めたという意味
+    expect(fireEvent.keyDown(screen.getByText("Inner"), { key: "Enter" })).toBe(true);
+    expect(fireEvent.keyDown(screen.getByLabelText("Name"), { key: " " })).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByText("Inner").closest(".wim-interactive-area")!, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });

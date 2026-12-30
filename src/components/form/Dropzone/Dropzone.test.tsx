@@ -82,4 +82,11 @@ describe("Dropzone", () => {
 
     expect(handleChange).not.toHaveBeenCalled();
   });
+
+  it("opens the file picker once per key press", () => {
+    const { container } = render(<Dropzone aria-label="Files" />);
+    const click = vi.spyOn(container.querySelector<HTMLInputElement>('input[type="file"]')!, "click");
+    fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" });
+    expect(click).toHaveBeenCalledTimes(1);
+  });
 });

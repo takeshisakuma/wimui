@@ -266,7 +266,8 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
           sortable ? (sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none") : undefined
         }
         onKeyDown={(e: React.KeyboardEvent<HTMLTableCellElement>) => {
-          if (sortable && onSort && (e.key === "Enter" || e.key === " ")) {
+          // 中のボタンや入力欄で押したキーは、その要素のもの。見出しにフォーカスがあるときだけ並べ替える
+          if (sortable && onSort && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             onSort(e);
           }

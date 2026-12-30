@@ -174,11 +174,6 @@ export const Dropzone = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            handleClick();
-          }
-        }}
         aria-labelledby={
           nameSource
             ? [nameSource, descriptionId, displayNames.length > 0 && fileListId].filter(Boolean).join(" ")

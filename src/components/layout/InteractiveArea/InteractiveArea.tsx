@@ -134,7 +134,8 @@ export const InteractiveArea = React.forwardRef<HTMLDivElement, InteractiveAreaP
         {...props}
         // スプレッドのあとに置く。この処理は、中で props.onKeyDown を呼ぶ（T347）。
         onKeyDown={(e) => {
-          if (isClickable && !disabled && (e.key === "Enter" || e.key === " ")) {
+          // 中のボタンや入力欄で押したキーは、その要素のもの。面にフォーカスがあるときだけ押す
+          if (isClickable && !disabled && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             e.currentTarget.click();
           }

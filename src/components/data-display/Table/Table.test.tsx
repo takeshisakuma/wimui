@@ -334,4 +334,21 @@ describe("Table", () => {
     expect(cellElement.tagName).toBe("DIV");
     expect(cellElement).toHaveClass(styles.cell);
   });
+
+  it("does not sort when a key is pressed in a control inside the sortable head", () => {
+    const onSort = vi.fn();
+    render(
+      <table>
+        <thead>
+          <tr>
+            <Table.Head sortable onSort={onSort}>
+              Name <input aria-label="Filter" />
+            </Table.Head>
+          </tr>
+        </thead>
+      </table>,
+    );
+    expect(fireEvent.keyDown(screen.getByLabelText("Filter"), { key: " " })).toBe(true);
+    expect(onSort).not.toHaveBeenCalled();
+  });
 });
