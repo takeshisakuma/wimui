@@ -1,4 +1,6 @@
 import React, { useState, useRef, useLayoutEffect, useMemo } from "react";
+import { isComposingKey } from "../../_internal/composingKey";
+import { ownsArrowKeys } from "../../_internal/ownsArrowKeys";
 import type { DataGridColumn } from "./DataGrid";
 
 /** 1 回の PageUp / PageDown で動く行数。見えている行から、見出しに隠れる 1 行を引く */
@@ -49,7 +51,19 @@ export function useDataGridKeyboard<T>(
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     // いまのセルは、キーを受けた要素の祖先のセルから読む。状態は描画が追いつく前だと 1 つ前のまま
-    const cell = (e.target as HTMLElement).closest<HTMLElement>("[data-row]");
+    const target = e.target as HTMLElement;
+    const cell = target.closest<HTMLElement>("[data-row]");
+    // セルの中の部品が使ったキーと、body に描いた面（セルから開いた Popover など）から来たキーでは動かない
+    if (e.defaultPrevented || !containerRef.current?.contains(target)) return;
+    // 文字の入力欄では、矢印も含めて、キーはその欄のもの。Escape でセルへ戻ると、また矢印でセルを移れる。
+    // 候補の一覧を開いているときの Escape は、先に一覧を閉じるのに使う
+    if (ownsArrowKeys(target)) {
+      if (e.key === "Escape" && !isComposingKey(e) && target.getAttribute("aria-expanded") !== "true") {
+        e.preventDefault();
+        cell?.focus();
+      }
+      return;
+    }
     const row = cell ? Number(cell.dataset.row) : focusedCell.row;
     const col = cell ? Number(cell.dataset.col) : focusedCell.col;
     let nextRow = row;
@@ -59,15 +73,11 @@ export function useDataGridKeyboard<T>(
     const maxCol = columns.length - 1;
     const minRow = -1;
     const maxRow = rows.length - 1;
-    // セルの中の入力欄では、全選択・空白・ページ送りはその欄のもの
-    const editing = (e.target as HTMLElement).matches(
-      'input:not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"]',
-    );
 
     // 同じ name のラジオは、矢印で選択そのものが動く。表の中の矢印はセルの移動だけにする（端でも）
-    if (e.key.startsWith("Arrow") && (e.target as HTMLInputElement).type === "radio") e.preventDefault();
+    if (e.key.startsWith("Arrow") && (target as HTMLInputElement).type === "radio") e.preventDefault();
 
-    if (selection && !editing) {
+    if (selection) {
       const all = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "a";
       if (all || (e.key === " " && e.shiftKey && row >= 0)) {
         const box = containerRef.current?.querySelector<HTMLInputElement>(
@@ -111,12 +121,10 @@ export function useDataGridKeyboard<T>(
         }
         break;
       case "PageDown":
-        if (editing) return;
         e.preventDefault();
         nextRow = Math.min(row + rowsPerPage(cell), maxRow);
         break;
       case "PageUp":
-        if (editing) return;
         e.preventDefault();
         if (row > 0) nextRow = Math.max(row - rowsPerPage(cell), 0);
         break;

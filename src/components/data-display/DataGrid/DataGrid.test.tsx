@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -818,6 +819,58 @@ describe("DataGrid", () => {
       expect(fireEvent.keyDown(input, { key: "PageDown" })).toBe(true);
       expect(onChange).not.toHaveBeenCalled();
       expect(input).toHaveFocus();
+    });
+
+    it("leaves the arrow keys, Home and End to a text field, and Escape goes back to the cell", () => {
+      render(<DataGrid columns={keyColumns} data={keyRows} rowKey="id" />);
+      const input = screen.getAllByLabelText("note")[1];
+      input.focus();
+      for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]) {
+        expect(fireEvent.keyDown(input, { key })).toBe(true);
+        expect(input).toHaveFocus();
+      }
+      // 変換を取り消す Escape は IME のもの
+      expect(fireEvent.keyDown(input, { key: "Escape", keyCode: 229 })).toBe(true);
+      expect(input).toHaveFocus();
+      expect(fireEvent.keyDown(input, { key: "Escape" })).toBe(false);
+      expect(cell(1, 1)).toHaveFocus();
+      fireEvent.keyDown(cell(1, 1), { key: "ArrowDown" });
+      expect(cell(2, 1)).toHaveFocus();
+    });
+
+    it("lets Escape close an open list first", () => {
+      const columns = [{ key: "pick", title: "Pick", render: () => <input role="combobox" aria-label="pick" aria-expanded="true" aria-controls="x" /> }];
+      render(<DataGrid columns={columns} data={keyRows.slice(0, 1)} rowKey="id" />);
+      const input = screen.getByLabelText("pick");
+      input.focus();
+      expect(fireEvent.keyDown(input, { key: "Escape" })).toBe(true);
+      expect(input).toHaveFocus();
+    });
+
+    it("does not move when a control in the cell, or a surface drawn in body, used the key", () => {
+      const columns = [
+        { key: "name", title: "Name" },
+        {
+          key: "menu",
+          title: "Menu",
+          render: () => (
+            <>
+              <button type="button" onKeyDown={(e) => e.preventDefault()}>
+                menu
+              </button>
+              {createPortal(<button type="button">in body</button>, document.body)}
+            </>
+          ),
+        },
+      ];
+      render(<DataGrid columns={columns} data={keyRows.slice(0, 1)} rowKey="id" />);
+      for (const name of ["menu", "in body"]) {
+        const button = screen.getByRole("button", { name });
+        button.focus();
+        fireEvent.keyDown(button, { key: "ArrowLeft" });
+        fireEvent.keyDown(button, { key: "ArrowUp" });
+        expect(button).toHaveFocus();
+      }
     });
 
     it("does not take Ctrl+A without selection", () => {

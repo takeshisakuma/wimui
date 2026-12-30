@@ -37,6 +37,27 @@ test.describe("DataGrid: page and selection keys", () => {
     expect(await page.evaluate(() => getSelection()?.toString() ?? "")).toBe("");
   });
 
+  test("arrow keys move the caret inside a text field in a cell, and Escape returns to the cell", async ({ page }) => {
+    await page.goto(story("components-data-structures-datagrid--default"));
+    await page.waitForLoadState("networkidle");
+    const cell = page.locator('[data-row="1"][data-col="1"]');
+    await cell.evaluate((el) => {
+      el.replaceChildren(Object.assign(document.createElement("input"), { value: "abc" }));
+    });
+    const input = cell.locator("input");
+    await input.click();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.type("x");
+    await expect(input).toHaveValue("abxc");
+    await expect(input).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(cell).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator('[data-row="2"][data-col="1"]')).toBeFocused();
+  });
+
   test("a rowHeader column exposes each row's name as a rowheader (T422)", async ({ page }) => {
     await page.goto(story("components-data-structures-datagrid--with-selection"));
     await page.waitForLoadState("networkidle");
