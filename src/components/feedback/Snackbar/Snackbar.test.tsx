@@ -1,6 +1,6 @@
 import { render, screen, act, fireEvent } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { Snackbar, SnackbarProvider, useSnackbar } from "./Snackbar";
 import styles from "./snackbar.module.scss";
 
@@ -232,4 +232,93 @@ describe("SnackbarProvider and useSnackbar", () => {
     );
     expect(icon?.[1]).toMatch(/align-self:\s*flex-start/);
   });
+});
+
+// 自動で消えるまでの時間。100ms ずつ進めて、画面から消えるまでを数える
+const lifetime = (max = 20000) => {
+  for (let elapsed = 100; elapsed <= max; elapsed += 100) {
+    act(() => { vi.advanceTimersByTime(100); });
+    if (!visibleSnackbar()) return elapsed;
+  }
+  return Infinity;
+};
+
+describe("auto-hide timer", () => {
+  let api: ReturnType<typeof useSnackbar>;
+  const Grab = () => {
+    api = useSnackbar();
+    return null;
+  };
+  const show = (props: Parameters<typeof api.showMessage>[0]) => {
+    act(() => { api.showMessage(props); });
+    act(() => { vi.advanceTimersByTime(300); });
+    expect(visibleSnackbar()).not.toBeNull();
+  };
+  // 閉じる動き（300ms）と、消えるまでの後始末（300ms）と、刻みのぶんの幅を見る
+  const expectLifetime = (duration: number) => {
+    const actual = lifetime();
+    expect(actual).toBeGreaterThanOrEqual(duration - 300);
+    expect(actual).toBeLessThanOrEqual(duration + 800);
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    render(<SnackbarProvider><Grab /></SnackbarProvider>);
+  });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("uses the autoHideDuration of each message", () => {
+    show({ message: "long", autoHideDuration: 10000 });
+    expectLifetime(10000);
+    show({ message: "short", autoHideDuration: 2000 });
+    expectLifetime(2000);
+  });
+
+  it("gives the next message its full time after the previous one was hovered", () => {
+    show("first");
+    act(() => { vi.advanceTimersByTime(4000); });
+    fireEvent.mouseEnter(visibleSnackbar()!);
+    fireEvent.mouseLeave(visibleSnackbar()!);
+    lifetime();
+    show("second");
+    expectLifetime(5000);
+  });
+
+  it("hides the next message even when the previous one was closed under the pointer", () => {
+    show({ message: "first", showCloseButton: true });
+    // 押した要素ごと消えるので、mouseleave も blur も来ない
+    fireEvent.mouseEnter(visibleSnackbar()!);
+    fireEvent.click(visibleSnackbar()!.querySelector("button")!);
+    lifetime();
+    show("second");
+    expectLifetime(5000);
+  });
+
+  it("stays while focus is inside, even after the pointer leaves", () => {
+    show({ message: "undo?", actionLabel: "Undo" });
+    fireEvent.mouseEnter(visibleSnackbar()!);
+    fireEvent.focus(visibleSnackbar()!.querySelector("button")!);
+    fireEvent.mouseLeave(visibleSnackbar()!);
+    expect(lifetime()).toBe(Infinity);
+    fireEvent.blur(visibleSnackbar()!.querySelector("button")!);
+    expectLifetime(5000);
+  });
+});
+
+it("closes on time, and only once, while the parent keeps re-rendering with a new onClose", () => {
+  vi.useFakeTimers();
+  const onClose = vi.fn();
+  const ui = () => <Snackbar message="Test" open autoHideDuration={3000} onClose={() => onClose()} />;
+  const { rerender } = render(ui());
+  for (let elapsed = 0; elapsed < 3000; elapsed += 100) {
+    expect(onClose).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(100); });
+    rerender(ui());
+  }
+  for (let i = 0; i < 20; i++) {
+    act(() => { vi.advanceTimersByTime(100); });
+    rerender(ui());
+  }
+  expect(onClose).toHaveBeenCalledTimes(1);
+  vi.useRealTimers();
 });
