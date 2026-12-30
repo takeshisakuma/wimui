@@ -77,6 +77,63 @@ const ToastConsumer = () => {
   );
 };
 
+// T477: 一度閉じると、`open` をもう一度 true にしても出てこなかった
+describe("Toast: opening again after it closed", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  const tick = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+  const setup = () => {
+    const onClose = vi.fn();
+    const Host = ({ open }: { open: boolean }) => (
+      <Toast title="Message" duration={1000} open={open} onClose={onClose} />
+    );
+    const { rerender } = render(<Host open />);
+    return { onClose, setOpen: (open: boolean) => rerender(<Host open={open} />) };
+  };
+  const close = () => screen.queryByRole("button");
+
+  it("shows again after closing on time, and closes on time again", () => {
+    const { onClose, setOpen } = setup();
+    tick(1310);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    setOpen(false);
+    tick(1000);
+    expect(close()).not.toBeInTheDocument();
+
+    setOpen(true);
+    tick(100);
+    expect(close()).toBeInTheDocument();
+    tick(1000);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    tick(300);
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not stay paused when it was closed by its button, under the pointer and with focus", () => {
+    const { onClose, setOpen } = setup();
+    fireEvent.mouseEnter(close()!.closest(".wim-toast")!);
+    act(() => close()!.focus());
+    fireEvent.click(close()!);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    setOpen(false);
+    tick(1000);
+
+    setOpen(true);
+    tick(1310);
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it("stays closed while open is left true", () => {
+    const { setOpen } = setup();
+    tick(1310);
+    setOpen(true);
+    tick(1000);
+    expect(close()).not.toBeInTheDocument();
+  });
+});
+
 describe("ToastProvider", () => {
   beforeEach(() => {
     vi.useFakeTimers();

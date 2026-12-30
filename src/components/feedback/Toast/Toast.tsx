@@ -97,6 +97,22 @@ export const Toast = ({
   const [paused, setPaused] = useState(false);
   const syncPaused = () => setPaused(hovered.current || focusWithin.current);
 
+  // 開き直したら、もう一度出す（T477）。閉じるボタンで閉じると、離れた知らせ（mouseleave / blur）が
+  // 来ないまま要素が消えるので、一時停止もここで解く
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setInternalVisible(true);
+      setPaused(false);
+    }
+  }
+  useEffect(() => {
+    if (!open) return;
+    hovered.current = false;
+    focusWithin.current = false;
+  }, [open]);
+
   // 残り時間。止めたところから再開する（離れるたびに最初から数え直すと、いつまでも消えない）。
   // 開き直したときと、duration が変わったときに、最初へ戻す
   const remaining = useRef(duration + 300); // Add extra buffer for animation
