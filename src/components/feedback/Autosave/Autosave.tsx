@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { CheckCircleIcon, AlertCircleIcon, SpinnerIcon } from "../../../icon";
+import { useFormatLocale } from "../../_internal/useFormatLocale";
 import styles from "./autosave.module.scss";
 
 export type AutosaveStatus = "idle" | "saving" | "saved" | "error";
@@ -30,6 +31,7 @@ const STATUS_CLASS: Record<Exclude<AutosaveStatus, "idle">, string> = {
 export const Autosave = React.forwardRef<HTMLDivElement, AutosaveProps>(
   ({ status, savedAt, errorMessage, className, ...props }, ref) => {
     const { t } = useWimTranslation(commonNs);
+    const locale = useFormatLocale();
 
     if (status === "idle") return null;
 
@@ -40,7 +42,7 @@ export const Autosave = React.forwardRef<HTMLDivElement, AutosaveProps>(
         case "saved":
           return savedAt
             ? t("autosave.saved_at", {
-                time: savedAt.toLocaleTimeString(undefined, {
+                time: savedAt.toLocaleTimeString(locale, {
                   hour: "2-digit",
                   minute: "2-digit",
                 }),
