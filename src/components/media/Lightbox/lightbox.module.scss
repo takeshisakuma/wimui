@@ -1,10 +1,6 @@
 @use "../../../tokens/breakpoints" as *;
 
 @layer component {
-  .root {
-    display: contents;
-  }
-
   .trigger {
     position: relative;
     padding: 0;
