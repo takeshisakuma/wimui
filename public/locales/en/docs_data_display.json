@@ -148,7 +148,7 @@
     "countdown_prop_asChild": "If true, the component will be rendered as its child, merging its props onto that child.",
     "countdown_prop_baseDate": "Reference point used as \"now\". When set, the countdown is frozen at that instant (useful for snapshots and tests).",
     "countdown_prop_completedContent": "Content shown instead of the zeroed digits once the countdown ends.",
-    "countdown_prop_fallback": "Content shown when the target cannot be parsed.",
+    "countdown_prop_fallback": "Content shown when the target or baseDate cannot be parsed.",
     "countdown_prop_locale": "BCP 47 locale override for unit labels (e.g. \"en\", \"ja\", \"pt-BR\"). Defaults to the current i18next language.",
     "countdown_prop_onComplete": "Called once when the remaining time reaches zero (also on mount if the target is already in the past). Not called when baseDate is set.",
     "countdown_prop_paused": "Pauses the countdown while true. It resumes from the real remaining time (the target moment does not shift).",

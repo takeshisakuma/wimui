@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, act } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { RelativeTime } from "./RelativeTime";
 
 vi.mock("react-i18next", async () => ({
@@ -98,6 +100,35 @@ describe("RelativeTime", () => {
   it("renders the fallback for unparsable dates", () => {
     render(<RelativeTime date="not-a-date" fallback="—" />);
     expect(screen.getByText("—")).toBeInTheDocument();
+  });
+
+  it("renders the fallback for an unparsable baseDate", () => {
+    render(<RelativeTime date={BASE} baseDate="not-a-date" fallback="—" />);
+    expect(screen.getByText("—")).toBeInTheDocument();
+  });
+
+  // T479: サーバーは利用者のタイムゾーンを知らない。サーバーの時刻を title に書くと、
+  // React は属性の違いを直さないので、そのまま残る
+  it("leaves the tooltip out of the server HTML and adds it in the browser", async () => {
+    const view = <RelativeTime date={minutesAgo(3)} baseDate={BASE} />;
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(view);
+    expect(host.querySelector("time")).not.toHaveAttribute("title");
+    expect(host).toHaveTextContent("3 minutes ago");
+
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(host, view));
+    expect(host.querySelector("time")).toHaveAttribute(
+      "title",
+      new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(minutesAgo(3)),
+    );
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    act(() => root.unmount());
+  });
+
+  it("keeps a given title in the server HTML", () => {
+    expect(renderToString(<RelativeTime date={minutesAgo(3)} baseDate={BASE} title="Posted" />)).toContain('title="Posted"');
   });
 
   it("updates automatically while live", () => {

@@ -148,7 +148,7 @@
     "countdown_prop_asChild": "Se true, o componente é renderizado como seu filho, mesclando suas props nesse filho.",
     "countdown_prop_baseDate": "Ponto de referência usado como \"agora\". Quando definido, a contagem fica congelada nesse instante (útil para snapshots e testes).",
     "countdown_prop_completedContent": "Conteúdo mostrado no lugar dos dígitos zerados quando a contagem termina.",
-    "countdown_prop_fallback": "Conteúdo mostrado quando o target não pode ser interpretado.",
+    "countdown_prop_fallback": "Conteúdo mostrado quando o target ou o baseDate não pode ser interpretado.",
     "countdown_prop_locale": "Substituição de locale BCP 47 para os rótulos das unidades (ex.: \"en\", \"ja\", \"pt-BR\"). O padrão é o idioma atual do i18next.",
     "countdown_prop_onComplete": "Chamado uma única vez quando o tempo restante chega a zero (também na montagem, se o alvo já estiver no passado). Não é chamado quando baseDate está definido.",
     "countdown_prop_paused": "Pausa a contagem enquanto true. Ela retoma do tempo restante real (o momento alvo não se desloca).",

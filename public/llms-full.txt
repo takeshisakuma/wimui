@@ -2595,7 +2595,7 @@ time (the target moment does not shift).
     - `onComplete: () => void` — Called once when the remaining time reaches zero (also on mount if the
 target is already in the past). Not called when baseDate is set.
     - `completedContent: React.ReactNode` — Content shown instead of the zeroed digits once the countdown ends.
-    - `fallback: React.ReactNode` — Content shown when the target cannot be parsed.
+    - `fallback: React.ReactNode` — Content shown when the target or baseDate cannot be parsed.
     - `asChild: boolean` = false — If true, the component will be rendered as its child, merging its props onto that child.
 - **DataGrid** — Advanced data table and manipulation (aka Data Table, Index Table, Table View, Dynamic Table)
     - `columns: DataGridColumn<T>[]` (required) — Column definitions
@@ -2832,7 +2832,7 @@ first day, as in `Calendar`.
 @default "long"
     - `live: boolean` = true — Automatically re-render as time passes. Ignored when baseDate is set.
 @default true
-    - `fallback: React.ReactNode` — Content shown when the date cannot be parsed.
+    - `fallback: React.ReactNode` — Content shown when the date or baseDate cannot be parsed.
     - `asChild: boolean` = false — If true, the component will be rendered as its child, merging its props onto that child.
 - **ScheduleView** — Displays tasks or events on a chronological timeline or calendar view.
     - `events: ScheduleViewEvent[]` = [] — List of calendar events

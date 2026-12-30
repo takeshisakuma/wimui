@@ -148,7 +148,7 @@
     "countdown_prop_asChild": "true の場合、コンポーネントは子要素として描画され、props は子要素にマージされます。",
     "countdown_prop_baseDate": "「現在」として使う基準時刻。指定するとその瞬間で固定表示になります（スナップショットやテストに便利）。",
     "countdown_prop_completedContent": "カウントダウン終了後に、ゼロ表示の代わりに表示するコンテンツ。",
-    "countdown_prop_fallback": "target を解析できない場合に表示するコンテンツ。",
+    "countdown_prop_fallback": "target か baseDate を解析できない場合に表示するコンテンツ。",
     "countdown_prop_locale": "単位ラベルの BCP 47 ロケール上書き（例: \"en\", \"ja\", \"pt-BR\"）。デフォルトは現在の i18next 言語です。",
     "countdown_prop_onComplete": "残り時間がゼロに達したときに一度だけ呼ばれます（マウント時点で既に過ぎている場合も呼ばれます）。baseDate 指定時は呼ばれません。",
     "countdown_prop_paused": "true の間カウントダウンを一時停止します。再開時は実際の残り時間に即座に追い付きます（目標時刻はずれません）。",
