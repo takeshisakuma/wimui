@@ -1,6 +1,10 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import { UsageMeter, TokenCounter } from "./UsageMeter";
+import { getWimFormatLocale, setWimLocale } from "@/i18n/instance";
+
+const initialLocale = getWimFormatLocale();
+afterEach(() => act(() => setWimLocale(initialLocale)));
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -10,6 +14,16 @@ describe("UsageMeter", () => {
   it("renders the raw count against the max", () => {
     render(<UsageMeter used={1234} max={8000} labels={{ label: "Tokens" }} />);
     expect(screen.getByText("1,234 / 8,000")).toBeInTheDocument();
+  });
+
+  // T481: ポルトガル語で `12,500` は 12.5 と読まれる
+  it("writes the numbers in the display language, and follows it when it changes", () => {
+    render(<UsageMeter used={12500} max={200000} />);
+    expect(screen.getByText("12,500 / 200,000")).toBeInTheDocument();
+    act(() => setWimLocale("pt"));
+    expect(screen.getByText("12.500 / 200.000")).toBeInTheDocument();
+    act(() => setWimLocale("ja"));
+    expect(screen.getByText("12,500 / 200,000")).toBeInTheDocument();
   });
 
   it("renders a counter-only display without max", () => {
