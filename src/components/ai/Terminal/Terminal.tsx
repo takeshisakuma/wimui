@@ -4,6 +4,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { CheckIcon, CopyIcon, CloseIcon } from "@/icon";
+import { useCopyFeedback } from "../../_internal/useCopyFeedback";
 import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./terminal.module.scss";
 
@@ -132,7 +133,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
     ref
   ) => {
     const { t } = useWimTranslation(formNs);
-    const [copied, setCopied] = React.useState(false);
+    const { copied, copy, region } = useCopyFeedback(t("terminal.copied_label"));
     const bodyRef = useRef<HTMLDivElement>(null);
     const bodyTabStop = useScrollTabStop(bodyRef);
 
@@ -142,18 +143,12 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
       }
     }, [lines, autoScroll]);
 
-    const handleCopy = useCallback(async () => {
+    const handleCopy = useCallback(() => {
       const text = lines
         .map((l) => (l.type === "input" ? `${prompt} ${l.content}` : l.content))
         .join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch {
-        // clipboard not available
-      }
-    }, [lines, prompt]);
+      void copy(text);
+    }, [lines, prompt, copy]);
 
     return (
       <div
@@ -174,6 +169,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
           )}
           {title && <span className={styles.titleText}>{title}</span>}
           <div className={styles.titleActions}>
+            {showCopy && region}
             {showCopy && (
               <button
                 type="button"

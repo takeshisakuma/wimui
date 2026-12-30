@@ -6,6 +6,7 @@ import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
 import { BREAKPOINTS } from "@/hooks/useBreakpoint";
 import { AlignJustifyIcon, CheckIcon, CloseIcon, ColumnsIcon, CopyIcon, SpinnerIcon } from "@/icon";
+import { useCopyFeedback } from "../../_internal/useCopyFeedback";
 import { useScrollTabStop } from "../../_internal/useScrollTabStop";
 import styles from "./code-diff-viewer.module.scss";
 
@@ -179,7 +180,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
     ref
   ) => {
     const { t } = useWimTranslation(formNs);
-    const [copied, setCopied] = React.useState(false);
+    const { copied, copy, region } = useCopyFeedback(t("code_diff_viewer.copied_label"));
 
     // 器が狭い間は unified、広ければ `view` の値。manualView は利用者がボタンで選んだ値で、境目をまたいだら捨てる。
     const [isNarrow, setIsNarrow] = React.useState(false);
@@ -209,15 +210,9 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
 
     const headerLabel = filename ?? language;
 
-    const handleCopy = useCallback(async () => {
-      try {
-        await navigator.clipboard.writeText(after);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch {
-        // clipboard not available
-      }
-    }, [after]);
+    const handleCopy = useCallback(() => {
+      void copy(after);
+    }, [after, copy]);
 
     return (
       <div
@@ -254,6 +249,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
             </div>
           </div>
           <div className={styles.headerActions}>
+            {region}
             <button
               type="button"
               className={classNames(styles.iconButton, copied && styles.copied)}

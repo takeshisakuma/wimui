@@ -10,6 +10,7 @@ import { dataDisplayNs } from "@/i18n/generated/data-display";
 import { PlusIcon, TrashIcon, ChevronDownIcon, ChevronRightIcon } from "@/icon";
 import { VisualUppercase } from "../../_internal/VisualUppercase";
 import { isComposingKey } from "../../_internal/composingKey";
+import { useCopyFeedback } from "../../_internal/useCopyFeedback";
 
 export interface JsonViewerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The JSON data to display */
@@ -375,6 +376,7 @@ export const JsonViewer = React.forwardRef<HTMLDivElement, JsonViewerProps>(
     const [data, setData] = useState(initialData);
     const [prevInitialData, setPrevInitialData] = useState(initialData);
     const titleId = useId();
+    const { copied, copy, region } = useCopyFeedback(t("copied"));
 
     // Sync state with props using the "Derived State" pattern
     if (initialData !== prevInitialData) {
@@ -407,7 +409,7 @@ export const JsonViewer = React.forwardRef<HTMLDivElement, JsonViewerProps>(
     }, [onChange]);
 
     const copyToClipboard = () => {
-      navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+      void copy(JSON.stringify(data, null, 2));
     };
 
     return (
@@ -423,13 +425,15 @@ export const JsonViewer = React.forwardRef<HTMLDivElement, JsonViewerProps>(
         {showToolbar && (
           <div className={localStyles.toolbar}>
             <span id={titleId} className={localStyles.title}><VisualUppercase>{editable ? t("jsonViewer.edit") : t("jsonViewer.title")}</VisualUppercase></span>
+            {showCopy && region}
             {showCopy && (
               <IconButton
-                iconName="CopyIcon"
+                iconName={copied ? "CheckIcon" : "CopyIcon"}
                 variant="ghost"
+                intent={copied ? "success" : "default"}
                 size="sm"
                 onClick={copyToClipboard}
-                aria-label={t("jsonViewer.copy")}
+                aria-label={copied ? t("copied") : t("jsonViewer.copy")}
               />
             )}
           </div>
