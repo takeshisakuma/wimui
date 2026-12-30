@@ -45,41 +45,49 @@ describe("コピーの結果を伝える（T483）", () => {
   });
 
   describe.each(cases)("%s", (_name, element, idle, done) => {
-    it("名前を替え、先に在る領域で告げ、2 秒で戻す", async () => {
+    it("アイコンを替え、先に在る領域で告げ、2 秒で戻す。名前は替えない", async () => {
       render(element);
       const region = status();
       expect(region).toBeEmptyDOMElement();
+      const button = screen.getByRole("button", { name: idle });
+      const icon = button.innerHTML;
 
-      await press(screen.getByRole("button", { name: idle }));
-      expect(screen.getByRole("button", { name: done })).toBeInTheDocument();
+      await press(button);
+      expect(button).toHaveAccessibleName(idle);
+      expect(button.innerHTML).not.toBe(icon);
       expect(status()).toBe(region);
       expect(region).toHaveTextContent(done);
 
       wait(2000);
-      expect(screen.getByRole("button", { name: idle })).toBeInTheDocument();
+      expect(button).toHaveAccessibleName(idle);
+      expect(button.innerHTML).toBe(icon);
       expect(region).toBeEmptyDOMElement();
     });
 
     it("続けて押したら、最後に押したところから 2 秒数える", async () => {
       render(element);
-      await press(screen.getByRole("button", { name: idle }));
+      const button = screen.getByRole("button", { name: idle });
+      const icon = button.innerHTML;
+      await press(button);
       wait(1500);
-      await press(screen.getByRole("button", { name: done }));
+      await press(button);
       // 同じ文は、いったん空にしてから入れ直す（そのままだと読まれない）
       expect(status()).toBeEmptyDOMElement();
       wait(1000);
-      expect(screen.getByRole("button", { name: done })).toBeInTheDocument();
+      expect(button.innerHTML).not.toBe(icon);
       expect(status()).toHaveTextContent(done);
       wait(1000);
-      expect(screen.getByRole("button", { name: idle })).toBeInTheDocument();
+      expect(button.innerHTML).toBe(icon);
     });
 
     it("書き込めなかったら、コピーしたとは言わない", async () => {
       vi.spyOn(console, "error").mockImplementation(() => {});
       writeText.mockRejectedValue(new Error("denied"));
       render(element);
-      await press(screen.getByRole("button", { name: idle }));
-      expect(screen.getByRole("button", { name: idle })).toBeInTheDocument();
+      const button = screen.getByRole("button", { name: idle });
+      const icon = button.innerHTML;
+      await press(button);
+      expect(button.innerHTML).toBe(icon);
       expect(status()).toBeEmptyDOMElement();
     });
   });

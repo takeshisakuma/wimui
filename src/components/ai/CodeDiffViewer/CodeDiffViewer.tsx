@@ -254,7 +254,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
               type="button"
               className={classNames(styles.iconButton, copied && styles.copied)}
               onClick={handleCopy}
-              aria-label={copied ? t("code_diff_viewer.copied_label") : t("code_diff_viewer.copy_label")}
+              aria-label={t("code_diff_viewer.copy_label")}
             >
               <Icon component={copied ? CheckIcon : CopyIcon} size="sm" />
             </button>

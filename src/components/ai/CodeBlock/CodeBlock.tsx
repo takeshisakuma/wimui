@@ -101,7 +101,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                   type="button"
                   className={classNames(styles.iconButton, copied && styles.copied)}
                   onClick={handleCopy}
-                  aria-label={copied ? t("code_block.copied_label") : t("code_block.copy_label")}
+                  aria-label={t("code_block.copy_label")}
                 >
                   <Icon component={copied ? CheckIcon : CopyIcon} size="sm" />
                 </button>
