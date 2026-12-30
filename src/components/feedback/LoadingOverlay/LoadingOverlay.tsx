@@ -4,6 +4,7 @@ import classNames from "classnames";
 import { Spinner } from "../../feedback/Spinner/Spinner";
 import { Loader } from "../../feedback/Loader/Loader";
 import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
+import { useDelayedShow } from "../../_internal/useDelayedShow";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import styles from "./loadingoverlay.module.scss";
@@ -14,6 +15,13 @@ export type LoadingOverlayProps = React.ComponentPropsWithoutRef<"div"> & {
    * @default false
    */
   visible?: boolean;
+  /**
+   * How long `visible` must stay true, in milliseconds, before the overlay appears. If loading ends
+   * sooner, nothing is shown, so a quick load does not flash. The content underneath stays usable
+   * while waiting. 300 is a good starting point.
+   * @default 0
+   */
+  delay?: number;
   /**
    * Type of the loading indicator.
    * @default "spinner"
@@ -82,6 +90,7 @@ export type LoadingOverlayProps = React.ComponentPropsWithoutRef<"div"> & {
  */
 export const LoadingOverlay = ({
   visible = false,
+  delay = 0,
   loaderType = "spinner",
   loaderSize = "lg",
   loaderColor = "primary",
@@ -96,7 +105,8 @@ export const LoadingOverlay = ({
   ...props
 }: LoadingOverlayProps) => {
   const { t } = useWimTranslation(commonNs);
-  if (!visible) {
+  const shown = useDelayedShow(visible, delay);
+  if (!shown) {
     return null;
   }
 

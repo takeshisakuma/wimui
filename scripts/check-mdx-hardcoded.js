@@ -169,64 +169,20 @@ mdxFiles.forEach(file => {
   if (checkFile(file)) failures.push(file);
 });
 
-/**
- * ラチェット。走査範囲を広げた時点で残っていた既存の生英語の数。
- * **減らしたらこの値を下げてコミットする。増やすことは許さない。**
- * 全量モードでのみ意味を持つ（部分集合では総数を判定できないため、
- * 引数付きの実行は従来どおり「1 件でも出たら落ちる」）。
- */
-// 2026-08-04: 53 → 52。T65 で `Icon.mdx` を触ったら引数モードが `<td>small /
-// medium / large</td>` を落とした。生英語であると同時に**内容も誤り**で、`Icon` の
-// size は `ComponentSize`（xs〜5xl）。実値を `<code>` にして両方直した。
-// 2026-08-05: 52 → 51。`Card.mdx` を触ったら引数モードが `<td><b>Tile</b></td>` を
-// 落とした。生英語であると同時に**存在しないコンポーネントを勧めていた**
-// （`Tile` は `components.json` に無い＝だから除外語に入らず鳴った）。
-// 説明文に合う実在のもの＝`BentoGrid` に直した。
-// 2026-08-28: 50 → 43。T223 で導入文を消すために 73 ファイルを触ったところ、
-// 引数モードが 6 ファイルの既存の生英語を落とした。部品名は <code> に、サイズ
-// 見出しは既存キーに、cascade は prop の値なので <code> に直し、Table の散文は
-// doc.table_aschild_desc にした。**Span / Heading / Blockquote の「代替は
-// Paragraph」は実在しない部品を勧めていた**（Card.mdx の Tile と同じ形）ので、
-// 3 言語とも Text に直した。
-// 2026-09-23: 43 → 42。外れたのは `stories/data-display/Carousel/Carousel.mdx` の
-// 1 件だけで、増えたものは無い（#657 で操作の置き場を prop 化したときに生英語が
-// 消えた）。**母数は 294 ファイル全量**で、8/28 の 287 から増えている ── 母数が
-// 縮んで件数が減ったのではないことを、8/28 の MDX を取り出して同じ検査に通し、
-// 失敗ファイルの一覧どうしを突き合わせて確かめた。
-// 2026-09-29: 42 → 38。T280 でストーリーを足した MDX を lint-staged が 1 件ずつ見て、
-// 既存の生英語（ButtonGroup の「Single Button」・SearchInput の「Alternative」・
-// TagInput の説明 2 つ）で落ちたので、3 ファイルともキーにした。残り 1 件は
-// `stories/ai/VoiceVisualizer/VoiceVisualizer.mdx`（#734 で消えていた）。増えたものは無い
-// ── 42 にしたコミット（7cd1d2b9）を worktree に出して同じ検査に通し、失敗ファイルの
-// 一覧どうしを突き合わせた。
-// 2026-10-08: 37 → 36。T325 で `ScheduleView.mdx` に 1 項目足したら、引数モードが使い分けの
-// 表の `ScheduleView (timeGridWeek / timeGridDay)` と `ScheduleView (dayGridMonth)` を落とした。
-// `initialView` の値なので、`<code>initialView="..."</code>` の形にした。増えたものは無い
-// （直す前の全量は 37 で baseline どおり、直したあとは 36）。
-const HARDCODED_FILE_BASELINE = 36;
-
-if (filesFromArgs.length > 0) {
-  if (failures.length > 0) {
-    console.error('\nTips: Use the <T k="key" ns="ns" /> component for documentation text.');
-    process.exit(1);
-  }
-} else if (failures.length > HARDCODED_FILE_BASELINE) {
+// 1 件でも残っていたら落とす。引数つき（lint-staged）でも、全量（`audit:docs`）でも同じ基準（T477）。
+// 以前は、全量のときだけ「36 ファイルまでは残っていてよい」としていた。その 36 に入っているページを別の
+// 用事で直すと、引数つきの検査だけが落ち、直した人が足止めされていた。
+if (mdxFiles.length === 0) {
+  console.error('✗ 検査する MDX が 1 つも見つからない（探す場所が変わっていないかを確かめる）。');
+  process.exit(1);
+}
+if (failures.length > 0) {
   console.error(
-    `\n✗ 生英語を含む MDX が ${failures.length} ファイル（baseline: ${HARDCODED_FILE_BASELINE}）。` +
-      '\n  Tips: Use the <T k="key" ns="ns" /> component for documentation text.',
+    `\n✗ 生英語を含む MDX が ${failures.length} ファイル。` +
+      '\n  Tips: Use the <T k="key" ns="ns" /> component for documentation text.' +
+      '\n  キーの名前・prop・値は <code> で囲むと対象から外れる。',
   );
   process.exit(1);
-} else if (failures.length < HARDCODED_FILE_BASELINE) {
-  console.log(
-    `✓ ${failures.length} ファイル（baseline: ${HARDCODED_FILE_BASELINE}）。` +
-      '\n  減ったので scripts/check-mdx-hardcoded.js の HARDCODED_FILE_BASELINE を下げてコミットしてください。',
-  );
-  process.exit(0);
 }
 
-console.log(
-  failures.length > 0
-    ? `✓ 生英語を含む MDX は ${failures.length} ファイル（baseline どおり）。`
-    : '✓ No hardcoded text found in MDX files.',
-);
-process.exit(0);
+console.log('✓ No hardcoded text found in MDX files.');

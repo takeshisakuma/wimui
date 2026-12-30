@@ -87,6 +87,20 @@ export const Disabled: Story = {
   args: {},
 };
 
+export const ReadOnly: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Label label={t("story.datepicker_select")}>
+        <DatePicker {...args} defaultValue={new Date(2026, 6, 4)} />
+      </Label>
+    );
+  },
+  args: {
+    readOnly: true,
+  },
+};
+
 export const FullWidth: Story = {
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);

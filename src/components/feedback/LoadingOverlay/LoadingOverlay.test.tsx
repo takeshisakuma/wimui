@@ -1,9 +1,42 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import LoadingOverlay from "./LoadingOverlay";
 import styles from "./loadingoverlay.module.scss";
 
 describe("LoadingOverlay", () => {
+  // T476: すぐ終わる読み込みで、一瞬だけ出て消えないように
+  describe("delay", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+    const overlay = () => screen.queryByTestId("loading-overlay");
+
+    it("never appears when loading ends before the delay", () => {
+      const { rerender } = render(<LoadingOverlay visible delay={300} />);
+      act(() => vi.advanceTimersByTime(299));
+      expect(overlay()).not.toBeInTheDocument();
+      rerender(<LoadingOverlay visible={false} delay={300} />);
+      act(() => vi.advanceTimersByTime(1000));
+      expect(overlay()).not.toBeInTheDocument();
+    });
+
+    it("appears after the delay, goes away at once, and waits again for the next load", () => {
+      const { rerender } = render(<LoadingOverlay visible delay={300} />);
+      act(() => vi.advanceTimersByTime(300));
+      expect(overlay()).toBeInTheDocument();
+      rerender(<LoadingOverlay visible={false} delay={300} />);
+      expect(overlay()).not.toBeInTheDocument();
+      rerender(<LoadingOverlay visible delay={300} />);
+      act(() => vi.advanceTimersByTime(299));
+      expect(overlay()).not.toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(1));
+      expect(overlay()).toBeInTheDocument();
+    });
+  });
+
   it("renders nothing when visible is false", () => {
     const { container } = render(<LoadingOverlay visible={false} />);
     expect(container.firstChild).toBeNull();
