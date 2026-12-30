@@ -1,5 +1,33 @@
 # wimui
 
+## 0.96.1
+
+### Patch Changes
+
+- d59a4a7: コピーのボタンが、結果を伝えるようにした。
+
+  - `JsonViewer`: コピーを押しても、画面に何も出ていなかった。ほかの部品と同じように、2 秒のあいだチェックの印に替わる。
+  - `CopyButton`・`JsonViewer`・`CodeBlock`・`Terminal`・`CodeDiffViewer`: コピーできたことを、スクリーンリーダー向けの領域でも告げる。
+  - 同じ 5 つの部品: 2 秒以内にもう一度押したとき、「コピーしました」の表示が最初の 2 秒で戻っていた。最後に押したところから数え直す。
+
+- 1e98b9b: フォームの中に置いた部品のボタンが、フォームを送信していたのを直した。`HoverCard` が開かない場合があったのも直した。
+
+  - `Pagination`（前へ・次へ）と `Carousel`（前後のボタン・点）: フォームの中で押すと、フォームが送信されていた。`BottomSheetTrigger`・`Lightbox`・`CommandPalette` の、`type` を省いていたボタンも同じように直した。
+  - `HoverCardTrigger`: `asChild` の子が自分の `ref` を持つと、面が開かなかった。
+
+- ef2ebd9: あとから変えた prop が効かない・画像の順番が逆になる・通知が 2 回届く、の 3 つを直した。
+
+  - `Pagination` の `pageSize` と `Video` の `fit`: 最初の値だけを使っていて、あとから変えても表示が変わらなかった。画面で選び直した値は、これまでどおり残る。
+  - `RichTextEditor`: 画像を何枚かまとめてドロップすると、逆の順番で入っていた。アップロード中に文字を打つと、落とした場所からずれるのも直した。
+  - `JsonViewer` の `onChange`、`TreeView` の `onSelectedChange`（複数選択）と `onCheckedChange`: React の StrictMode で、1 回の操作に 2 回呼ばれていた。
+
+- 46ff63e: 部品の中に置いたボタンや入力欄のキーを、外側の部品が奪わないようにした。
+
+  - `InteractiveArea`: 中のボタンで Enter を押すと、ボタンではなく面のほうが押されていた。中の入力欄では、空白が打てなかった。
+  - `Table.Head`（`sortable`）: 中の入力欄で空白や Enter を押すと、並べ替えが動いていた。
+  - `Carousel`: スライドの中の入力欄で ← → を押すと、スライドが送られていた。矢印を自分で使う部品（`Tabs` など）の上でも同じ。
+  - `Dropzone`: Enter を 1 回押すと、ファイルを選ぶ処理が 2 回呼ばれていた（開く画面は 1 つだった）。
+
 ## 0.96.0
 
 ### Minor Changes
