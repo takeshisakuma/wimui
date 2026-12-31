@@ -462,6 +462,7 @@
     "check:preset-accents": "node scripts/check-preset-accents.js",
     "check:opacity-forwards": "node scripts/check-opacity-forwards.js",
     "judge:slop": "node scripts/judge-slop.mjs",
+    "prove:all": "node scripts/prove-all.mjs",
     "prove:slop": "node scripts/prove-slop-guard.mjs",
     "prove:component-slop": "node scripts/prove-component-slop.mjs",
     "prove:focus-indicator": "node scripts/prove-focus-indicator.mjs",

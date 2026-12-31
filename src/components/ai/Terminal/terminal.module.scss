@@ -48,7 +48,7 @@
     height: 12px; /* Exception: Geometric Harmony — terminal traffic-light circle */
     border-radius: 50%;
 
-    /* macOS traffic-light colors (tokens/color/semantic.json の terminal-traffic-*) */
+    /* macOS traffic-light colors (src/styles/_component-colors.scss の --wim-comp-terminal-traffic-*) */
     &[data-color="red"]    { background: var(--wim-comp-terminal-traffic-red); }
     &[data-color="yellow"] { background: var(--wim-comp-terminal-traffic-yellow); }
     &[data-color="green"]  { background: var(--wim-comp-terminal-traffic-green); }

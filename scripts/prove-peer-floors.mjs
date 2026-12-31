@@ -154,11 +154,11 @@ const runCli = (pkgPath) => {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "prove-peer-floors-"));
 try {
-  // #1043（28361aace1）の直前。git show の引数は cmd.exe を通さない（execFileSync で ^ が食われない）。
+  // #1043（c4ac97044b）の直前。git show の引数は cmd.exe を通さない（execFileSync で ^ が食われない）。
   const before = path.join(tmp, "package.json");
   fs.writeFileSync(
     before,
-    execFileSync("git", ["show", "28361aace1^:package.json"], {
+    execFileSync("git", ["show", "c4ac97044b^:package.json"], {
       cwd: ROOT,
       encoding: "utf8",
     }),

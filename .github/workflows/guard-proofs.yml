@@ -1,0 +1,40 @@
+name: Guard Proofs
+
+# 検査が「鳴るべきときに鳴る」ことの実証（scripts/prove-*.mjs）。実証は実ファイルへ違反を差し込むので、
+# 検査だけでなく、差し込む先の部品や文書が変わっても壊れる。だから paths で絞らない。
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    name: Prove (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # 直す前のコミットの実物で鳴らす実証がある
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Prove the guards
+        run: npm run prove:all -- --shard=${{ matrix.shard }}/3

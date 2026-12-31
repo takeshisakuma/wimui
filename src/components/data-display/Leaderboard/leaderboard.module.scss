@@ -1,9 +1,5 @@
 @layer component {
   .root {
-    --lb-rank-1: oklch(78% 0.17 85deg);
-    --lb-rank-2: oklch(68% 0 0deg);
-    --lb-rank-3: oklch(62% 0.11 55deg);
-
     display: flex;
     flex-direction: column;
     gap: var(--wim-spacing-2xs);
@@ -50,7 +46,7 @@
 
     &.rank1 .rank {
       color: var(--wim-color-text-on-warning);
-      background-color: var(--lb-rank-1);
+      background-color: var(--wim-comp-leaderboard-rank-1);
     }
 
     /* T108: 以前は白文字で、実測 銀 2.88 / 銅 3.76 と AA（4.5）を割っていた。
@@ -61,12 +57,12 @@
        白文字のまま通すには銀を L=55% まで落とす必要があり、銀に見えなくなる。 */
     &.rank2 .rank {
       color: var(--wim-color-text-on-warning);
-      background-color: var(--lb-rank-2);
+      background-color: var(--wim-comp-leaderboard-rank-2);
     }
 
     &.rank3 .rank {
       color: var(--wim-color-text-on-warning);
-      background-color: var(--lb-rank-3);
+      background-color: var(--wim-comp-leaderboard-rank-3);
     }
   }
 

@@ -1,7 +1,8 @@
 /**
  * ハードコード値の監査スクリプト（docs/TOKENIZATION_EXCEPTIONS.md の運用ルールを機械化）。
  *
- * 1. カラーコード（#hex / rgb() / rgba()）: 例外なくエラー（§3 禁止事項）。
+ * 1. カラーコード（#hex / rgb() / hsl() / hwb() / lab() / lch() / oklab() / oklch() / color()）:
+ *    例外なくエラー（§3 禁止事項）。`oklch(from var(--wim-…) …)` のようにトークンから作る色は対象外。
  * 2. px 直書き: 同一行に `Exception:` または `TODO: tokenization` コメントがない
  *    ものを「未注記ハードコード」としてカウントし、ベースラインを超えたらエラー
  *    （ラチェット方式 — 増加を防ぎつつ、既存分は段階的に注記・トークン化する）。
@@ -15,6 +16,10 @@ import { globSync } from 'glob';
 const PX_BASELINE = 0;
 
 const files = globSync('src/components/**/*.scss', { posix: true });
+
+// 数値から始まる色の関数だけを直書きとみなす。`oklch(from var(--x) l c h)` と `rgb(var(--x))` は拾わない。
+const RAW_COLOR_FUNCTION =
+  /\b(?:(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*(?:[-+.\d]|none\b)|color\(\s*(?!from\b)[a-z])/i;
 
 const hexViolations = [];
 const pxViolations = [];
@@ -36,7 +41,7 @@ for (const file of files) {
       if (/#[0-9a-fA-F]{3,8}\b/.test(code) && !/url\(/.test(code)) {
         hexViolations.push(`${file}:${i + 1}: ${line.trim()}`);
       }
-      if (/\brgba?\(\s*\d/.test(code)) {
+      if (RAW_COLOR_FUNCTION.test(code)) {
         hexViolations.push(`${file}:${i + 1}: ${line.trim()}`);
       }
     }
@@ -63,7 +68,7 @@ for (const file of files) {
 //
 // 対象は **色そのものである文字列リテラル**に限る。`href="#top"` や `url(#id)`、
 // クラス名に混ざる `#` を拾わないため、値の全体が色であることを要求する。
-const COLOR_LITERAL = String.raw`#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\)`;
+const COLOR_LITERAL = String.raw`#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*(?!from\b|var\()[^)]*\)`;
 const TSX_COLOR_PATTERNS = [
   // JSX 属性: bg="#fff" / color={"rgb(0,0,0)"}
   new RegExp(String.raw`\w+\s*=\s*\{?\s*["'\`](${COLOR_LITERAL})["'\`]`, 'g'),
