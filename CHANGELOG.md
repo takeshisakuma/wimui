@@ -1,5 +1,18 @@
 # wimui
 
+## 0.97.1
+
+### Patch Changes
+
+- 58f4bf4: `AreaChart` / `BarChart` / `LineChart` / `ScatterChart` / `BoxPlot` / `CandlestickChart` / `WaterfallChart`: the vertical axis is measured again when a web font arrives. It used to keep the width measured with the fallback font, so the labels and the plot could be a few pixels off.
+- b9f8c94: `Gallery`: `columns={1}` stays one column at every width. Between 480px and 575px wide it used to switch to two columns.
+- 8596d0e: Leaderboard: moved the gold, silver and bronze rank colors out of the component stylesheet and into the shared component color file. The colors are unchanged.
+- 0c7a93d: `SegmentedControl` / `ToggleGroup` / `TabNavigation`: the items no longer animate every property. Only the text color, background and focus ring animate, so switching the theme or the density no longer makes padding, size and font weight drift into place.
+- 283d212: `llms.txt`, `llms-full.txt` and `dist/llms/<Component>.md`: import paths are now taken from the real public entry points. Components that need an optional peer (`NodeGraph`, `Markdown`, `RichTextEditor`, …) pointed at a subpath that does not export them, `Confirm` and `ChatUI` named exports that do not exist, and ten docs-only names were listed as components. The guide also lists the peers to install, and no longer lists tokens that a stylesheet only mentions in a comment.
+- 283d212: `wimui/locales/*`: added the missing `ai`, `layout`, `navigation` and `password` files. The components use these keys, but only four of the eight namespaces were shipped. The built-in translations were not affected.
+- ec7bd82: `Tour`: when a step's `target` is not on the page, the step now appears in the middle of the screen with its text and buttons. Before, the page was only dimmed and nothing said what had happened.
+- d369cbb: Remove 298 built-in translation strings that no component used (`common`, `components`, `data-display` and `form` namespaces, in all three languages). Components show the same text as before. If your app reads one of these keys from the built-in resources, add the string to your own.
+
 ## 0.97.0
 
 ### Minor Changes
