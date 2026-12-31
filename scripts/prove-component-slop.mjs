@@ -63,6 +63,13 @@ const INSERTS = [
   { name: 'transition: all', css: '.proveTemp { transition: all var(--wim-transition-fast); }', expect: 'transition-all' },
   { name: 'プロパティ名なしの transition（仕様上 all）', css: '.proveTemp { transition: var(--wim-transition-fast); }', expect: 'transition-all' },
   { name: '複数項目の 1 つだけプロパティ名なし', css: '.proveTemp { transition: opacity var(--wim-transition-fast), var(--wim-transition-base); }', expect: 'transition-all' },
+  { name: '複数行の transition に紛れた all', css: '.proveTemp { transition:\n    opacity var(--wim-transition-fast),\n    all var(--wim-transition-base); }', expect: 'transition-all' },
+  { name: 'transition-property: all', css: '.proveTemp { transition-property: all; }', expect: 'transition-all' },
+  { name: 'ホバーで浮かせる（translate プロパティ）', css: '.proveTemp:hover { translate: 0 -2px; }', expect: 'hover-lift' },
+  { name: 'ホバーで拡大する（scale プロパティ）', css: '.proveTemp:hover { scale: 1.05; }', expect: 'hover-lift' },
+  { name: '[鳴らない] 複数行で列挙した transition', css: '.proveTemp { transition:\n    opacity var(--wim-transition-fast),\n    color var(--wim-transition-base); }', expect: null },
+  { name: '[鳴らない] ホバーで縮む・横へ動く', css: '.proveTemp:hover { scale: 0.95; translate: 2px; }', expect: null },
+  { name: '[逃がせる] 複数行の 2 行目に注記', css: '.proveTemp { transition:\n    opacity 1s ease,\n    all 1s ease; /* component-slop-ok: 実証用 */ }', expect: null },
   { name: '[鳴らない] プロパティを列挙した transition', css: '.proveTemp { transition: background-color var(--wim-transition-fast), box-shadow 0.2s ease-in-out; }', expect: null },
   { name: '[鳴らない] transition: none', css: '.proveTemp { transition: none; }', expect: null },
   { name: '[逃がせる] 注記つき', css: '.proveTemp:hover { transform: scale(1.1); /* component-slop-ok: 実証用 */ }', expect: null },
@@ -84,6 +91,21 @@ try {
   }
 } finally {
   fs.writeFileSync(INSERT_FILE, original);
+}
+
+// --- 1b. 共有の mixin（src/styles）も見る。2026-12-31 まで範囲の外だった ---
+{
+  const file = 'src/styles/_indicator-mixins.scss';
+  const before = fs.readFileSync(file, 'utf8');
+  try {
+    fs.writeFileSync(file, `${before}\n@mixin prove-temp {\n  transition: all var(--wim-transition-base);\n}\n`);
+    for (const [entry, args] of [['全量', []], ['lint-staged', [path.resolve(file)]]]) {
+      const res = run(args);
+      check(`${entry.padEnd(11)} src/styles の mixin の transition: all`, res.code === 1 && res.out.includes('[transition-all]'), res.out);
+    }
+  } finally {
+    fs.writeFileSync(file, before);
+  }
 }
 
 // --- 2. --probe: 直す前の実物（過去のコミットから取り出す）が鳴る ---

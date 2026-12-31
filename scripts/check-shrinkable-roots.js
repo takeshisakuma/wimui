@@ -38,6 +38,7 @@
  */
 import fs from 'node:fs';
 import { globSync } from 'glob';
+import { parse } from 'postcss-scss';
 
 /**
  * 実測後のラチェット。減らしたらこの値を下げること。**増やすことは許さない。**
@@ -53,36 +54,40 @@ const EXCUSE = 'shrinkable-ok';
 
 const hits = [];
 
-for (const file of globSync('src/**/*.module.scss', { posix: true })) {
+/**
+ * 規則ごとに、その規則が直に持つ宣言を集める（postcss で読む）。
+ *
+ * 以前は行を前後にたどり、波括弧に当たると止まっていたので、2 つの宣言のあいだに入れ子
+ * （`&:hover { … }`）を挟むと見落としていた（2026-12-31）。入れ子の中の宣言は別の規則として数える。
+ */
+const rules = [];
+for (const file of globSync('src/**/*.scss', { posix: true, ignore: 'src/tokens/**' })) {
   const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const lines = src.split('\n');
+  const collect = (node) => {
+    const decls = (node.nodes ?? []).filter((n) => n.type === 'decl');
+    if (decls.length > 0) rules.push({ file, lines, decls });
+  };
+  const root = parse(src);
+  root.walkRules(collect);
+  root.walkAtRules(collect);
+}
+if (rules.length === 0) {
+  console.log('[FAIL] SCSS の規則を 1 つも読めませんでした。');
+  process.exit(1);
+}
+const isExcused = ({ lines }, decl) => {
+  const i = decl.source.start.line - 1;
+  return lines.slice(Math.max(0, i - 6), i + 1).some((l) => l.includes(EXCUSE));
+};
+const place = ({ file }, decl) => `${file.replace('src/components/', '')}:${decl.source.start.line}`;
+const isZero = (v) => /^0(px)?$/.test(v.trim());
 
-  // **同じ規則の中**だけを見る。`min-width: 0` を見つけたら、`{` / `}` を越えない
-  // 範囲で `width: 100%` を探す。ブロックを入れ子ごと数えると `@layer component { … }`
-  // がファイル全体を 1 ブロックにしてしまい、無関係な 2 宣言を同居と誤判定する
-  // （最初の実装がそれで 38 件の偽陽性を出した）。
-  lines.forEach((raw, i) => {
-    const line = raw.replace(/\/\/.*$/, '');
-    // `!important` を数えないと素通りする。実際 `InputBase` の `.inner` が
-    // `min-width: 0 !important;` で 15 件の外に隠れていた（2026-08-03 に判明）。
-    if (!/(^|\s)min-width:\s*0(px)?\s*(!important\s*)?;/.test(line)) return;
-
-    const sameRule = (from, to, step) => {
-      for (let k = from; k !== to; k += step) {
-        const l = lines[k]?.replace(/\/\/.*$/, '') ?? '';
-        if (/[{}]/.test(l)) return false;
-        if (/(^|\s)width:\s*100%\s*;/.test(l)) return true;
-      }
-      return false;
-    };
-    // 同じ規則の前後どちらにあってもよい
-    if (!sameRule(i - 1, Math.max(-1, i - 30), -1) && !sameRule(i + 1, Math.min(lines.length, i + 30), 1)) return;
-
-    const excused =
-      line.includes(EXCUSE) ||
-      lines.slice(Math.max(0, i - 6), i).some((l) => l.includes(EXCUSE));
-    if (!excused) hits.push(`${file.replace('src/components/', '')}:${i + 1}`);
-  });
+for (const rule of rules) {
+  // `!important` は postcss が値から外すので、付いていても同じに数える（`InputBase` の `.inner`）。
+  const zero = rule.decls.find((d) => d.prop === 'min-width' && isZero(d.value));
+  if (!zero || !rule.decls.some((d) => d.prop === 'width' && d.value.trim() === '100%')) continue;
+  if (!isExcused(rule, zero)) hits.push(place(rule, zero));
 }
 
 /**
@@ -112,43 +117,16 @@ for (const file of globSync('src/**/*.module.scss', { posix: true })) {
 const CONTAINMENT_BASELINE = 0;
 const containmentHits = [];
 
-for (const file of globSync('src/**/*.module.scss', { posix: true })) {
-  const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-  const lines = src.split('\n');
-
-  lines.forEach((raw, i) => {
-    const line = raw.replace(/\/\/.*$/, '');
-    if (!/container-type:\s*inline-size\s*;/.test(line)) return;
-
-    // 同じ規則の中に下限があるか。`min-width: 0` は下限ではないので数えない。
-    //
-    // **値を取り出して判定すること。** 最初は
-    // `/min-width:\s*(?!0(px)?\s*;)/` と否定先読みで書いたが、`\s*` が
-    // バックトラックして**値ではなく空白の位置**で先読みが評価されるため、
-    // `min-width: 0;` が下限として通っていた（実証で判明。既知の 19 件に
-    // `min-width: 0` を足しても鳴らなかった）。**この修正で 20 件目（`TreeView`）が
-    // 現れた** — 壊れた先読みが実在のケースを 1 件覆い隠していた。
-    const isFloor = (l) => {
-      const m = l.match(/(^|\s)min-width:\s*([^;]+);/);
-      if (!m) return false;
-      return !/^0(px)?(\s*!important)?$/.test(m[2].trim());
-    };
-    const scan = (from, to, step) => {
-      for (let k = from; k !== to; k += step) {
-        const l = lines[k]?.replace(/\/\/.*$/, '') ?? '';
-        if (/[{}]/.test(l)) return false;
-        if (isFloor(l)) return true;
-      }
-      return false;
-    };
-    const hasFloor =
-      scan(i - 1, Math.max(-1, i - 40), -1) || scan(i + 1, Math.min(lines.length, i + 40), 1);
-
-    const excused =
-      line.includes(EXCUSE) ||
-      lines.slice(Math.max(0, i - 6), i).some((l) => l.includes(EXCUSE));
-    if (!hasFloor && !excused) containmentHits.push(`${file.replace('src/components/', '')}:${i + 1}`);
-  });
+for (const rule of rules) {
+  // 一括指定の `container: <名前> / inline-size` も同じ
+  const box = rule.decls.find(
+    (d) =>
+      (d.prop === 'container-type' && d.value.trim() === 'inline-size') ||
+      (d.prop === 'container' && /\/\s*inline-size$/.test(d.value.trim())),
+  );
+  // `min-width: 0` は下限ではないので数えない
+  if (!box || rule.decls.some((d) => d.prop === 'min-width' && !isZero(d.value))) continue;
+  if (!isExcused(rule, box)) containmentHits.push(place(rule, box));
 }
 
 console.log('--- check:shrinkable (width:100% と min-width:0 の同居) ---');

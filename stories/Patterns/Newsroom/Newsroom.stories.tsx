@@ -150,7 +150,7 @@ const ArticleCard = ({ article }: { article: Article }) => {
     <Stack gap="2xs">
       <Text size="sm">{article.headline}</Text>
       <Group gap="xs" align="center">
-        <Text size="xs" color={article.reporter ? "secondary" : "tertiary"}>
+        <Text size="xs" color={article.reporter ? "secondary" : "text-tertiary"}>
           {article.reporter ?? t(ns("unassigned"))}
         </Text>
         {article.overdue ? (

@@ -15,6 +15,9 @@
  * ルート全体が 1 パッケージなので、docs だけの PR でも「パッケージが変わった」と数えて
  * 落ちる（実測: `IMPROVEMENTS.md` だけのブランチで exit 1）。だから出荷物のパスで絞る。
  *
+ * `package.json` は、利用者の手元の結果が変わる欄（依存・peer・exports など）が変わったときだけ数える
+ * （2026-12-31）。scripts や devDependencies は出荷物に届かない。
+ *
  * 警告しないもの:
  *   - 出荷物に触れていない PR（docs・ストーリー・スクリプト・CI）
  *   - テストだけの変更（`*.test.*`）
@@ -62,6 +65,17 @@ export function isShipped(file) {
   return /^src\//.test(file) || /^tokens\//.test(file);
 }
 
+/** `package.json` の、利用者の手元の結果が変わる欄。`version` は Version PR が書くので入れない。 */
+const SHIPPED_FIELDS = [
+  "dependencies", "peerDependencies", "peerDependenciesMeta", "optionalDependencies",
+  "exports", "main", "module", "types", "typesVersions", "files", "sideEffects", "engines", "type",
+];
+
+/** 2 つの `package.json` のあいだで変わった、利用者に届く欄。 */
+export function shippedFieldsChanged(before, after) {
+  return SHIPPED_FIELDS.filter((f) => JSON.stringify(before[f]) !== JSON.stringify(after[f]));
+}
+
 /** changeset のファイルか（README や設定は数えない）。 */
 export function isChangeset(file) {
   return /^\.changeset\/[^/]+\.md$/.test(file) && !/\/README\.md$/.test(file);
@@ -104,12 +118,18 @@ function git(args) {
 function main() {
   const base = process.argv[2] || "origin/main";
   const { changed, written } = readNameStatus(git(["diff", "--name-status", `${base}...HEAD`]));
-  const { needed, shipped } = needsChangeset(changed, written);
+  const { shipped } = needsChangeset(changed, written);
+  if (changed.includes("package.json")) {
+    const at = (ref) => JSON.parse(execFileSync("git", ["show", `${ref}:package.json`], { encoding: "utf8" }));
+    const [mergeBase] = git(["merge-base", base, "HEAD"]);
+    for (const f of shippedFieldsChanged(at(mergeBase), at("HEAD"))) shipped.push(`package.json の ${f}`);
+  }
+  const needed = shipped.length > 0 && !written.some(isChangeset);
   if (!needed) {
     console.log(
       shipped.length
         ? `✓ 出荷物を変えていて、changeset もある（${shipped.length} ファイル）。`
-        : "✓ 出荷物（src/ / tokens/）に触れていないので changeset は要らない。",
+        : "✓ 出荷物（src/ / tokens/ / package.json の依存や exports）に触れていないので changeset は要らない。",
     );
     return;
   }

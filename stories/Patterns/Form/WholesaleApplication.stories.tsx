@@ -455,7 +455,7 @@ function WholesaleApplication({
                                 <Icon
                                   name={doc.accepted ? "DocumentIcon" : "AlertCircleIcon"}
                                   size="sm"
-                                  color={doc.accepted ? "tertiary" : "danger"}
+                                  color={doc.accepted ? "text-tertiary" : "danger"}
                                 />
                                 <Text size="sm">{doc.name}</Text>
                                 <Text size="xs" color="text-tertiary">

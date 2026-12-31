@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * prove:scan-guards — 2026-12-31 に見る範囲を広げた 4 本のガードが、鳴るべきときに鳴り、
+ * prove:scan-guards — 2026-12-31 に見る範囲を広げたガードが、鳴るべきときに鳴り、
  * 鳴ってはいけないときに鳴らないことを、故意の違反を差し込んで確かめる。差し込みは必ず元に戻す。
  *
- * 対象: check:ci-paths / check:scss-layer / check:src-hardcoded / check:doc-token-refs。
+ * 対象: check:ci-paths / check:scss-layer / check:src-hardcoded / check:doc-token-refs /
+ * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded。
  * どれも「緑だったのに、見ていない形の違反が出荷されていた」もの。違反は、実際に見落としていた形で作る。
  *
  * Usage: npm run prove:scan-guards
@@ -17,6 +18,8 @@ const run = (script) => {
 };
 
 const QB = "src/components/form/QueryBuilder/QueryBuilder.tsx";
+const SCSS = "src/components/layout/Divider/divider.module.scss";
+const NEWS = "stories/Patterns/Newsroom/Newsroom.stories.tsx";
 const CASES = [
   { guard: "check-ci-paths.js" },
   {
@@ -83,28 +86,81 @@ const CASES = [
     put: "var(--your-token)",
     quiet: true,
   },
+  { guard: "check-shrinkable-roots.js" },
+  {
+    guard: "check-shrinkable-roots.js",
+    name: "2 つの宣言のあいだに入れ子を挟む",
+    file: SCSS,
+    find: "@layer component {",
+    put: "@layer component {\n  .proveTemp {\n    width: 100%;\n\n    &:hover {\n      color: inherit;\n    }\n\n    min-width: 0;\n  }\n",
+    match: /divider\.module\.scss:\d+/,
+  },
+  {
+    guard: "check-shrinkable-roots.js",
+    name: "container の一括指定",
+    file: SCSS,
+    find: "@layer component {",
+    put: "@layer component {\n  .proveTemp {\n    container: prove / inline-size;\n  }\n",
+    match: /下限の無い containment: 1 件/,
+  },
+  {
+    guard: "check-shrinkable-roots.js",
+    name: "入れ子の中だけの min-width: 0 と、下限のある container は鳴らない",
+    file: SCSS,
+    find: "@layer component {",
+    put: "@layer component {\n  .proveTemp {\n    container: prove / inline-size;\n    min-width: 10rem;\n    width: 100%;\n\n    .inner {\n      min-width: 0;\n    }\n  }\n",
+    quiet: true,
+  },
+  { guard: "check-heading-line-height.js" },
+  {
+    guard: "check-heading-line-height.js",
+    name: "属性を改行した <h3>",
+    file: "src/components/layout/Divider/Divider.tsx",
+    find: "export const Divider",
+    put: 'export const ProveTemp = () => (\n  <h3\n    id="x"\n    className={styles.proveTemp}\n  >\n    x\n  </h3>\n);\n\nexport const Divider',
+    also: [SCSS, "@layer component {", "@layer component {\n  .proveTemp {\n    line-height: 1.6;\n  }\n"],
+    match: /divider\.module\.scss:\d+.*\.proveTemp/,
+  },
+  { guard: "check-color-values.js" },
+  { guard: "check-color-values.js", name: "三項で渡した、色にならない値", file: NEWS, find: '"secondary" : "text-tertiary"', put: '"secondary" : "tertiary"', match: /"tertiary" {2}1 件/ },
+  { guard: "check-color-values.js", name: "比較の右辺は色ではないので鳴らない", file: NEWS, find: 'article.reporter ? "secondary"', put: 'String(article.reporter) === "tertiary" ? "secondary"', quiet: true },
+  { guard: "check-mdx-hardcoded.js" },
+  { guard: "check-mdx-hardcoded.js", name: "太字の中の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n**Handwritten sentence**\n\n<h2>", match: /Handwritten sentence/ },
+  { guard: "check-mdx-hardcoded.js", name: "リンクの文字の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n[Handwritten sentence](https://example.com)\n\n<h2>", match: /Handwritten sentence/ },
 ];
+
+/** 目印を差し替えて、元の中身を返す。目印が無ければ null。 */
+const patch = (file, find, put) => {
+  const before = fs.readFileSync(file, "utf8");
+  // Windows の作業ツリーは CRLF のことがある
+  const eol = before.includes("\r\n") ? "\r\n" : "\n";
+  const at = find.replaceAll("\n", eol);
+  if (!before.includes(at)) return null;
+  fs.writeFileSync(file, before.replace(at, () => put.replaceAll("\n", eol)));
+  return before;
+};
 
 let allOk = true;
 for (const c of CASES) {
-  let before = null;
-  if (c.file) {
-    before = fs.readFileSync(c.file, "utf8");
-    // Windows の作業ツリーは CRLF のことがある
-    const eol = before.includes("\r\n") ? "\r\n" : "\n";
-    const find = c.find.replaceAll("\n", eol);
-    if (!before.includes(find)) {
-      console.error(`NG  ${c.guard} / ${c.name}: ${c.file} に目印がありません。移動したら直してください。`);
-      allOk = false;
-      continue;
-    }
-    fs.writeFileSync(c.file, before.replace(find, () => c.put.replaceAll("\n", eol)));
-  }
+  const edits = c.file ? [[c.file, c.find, c.put], ...(c.also ? [c.also] : [])] : [];
+  const restore = [];
   let result;
   try {
-    result = run(c.guard);
+    for (const [file, find, put] of edits) {
+      const before = patch(file, find, put);
+      if (before === null) {
+        console.error(`NG  ${c.guard} / ${c.name}: ${file} に目印がありません。移動したら直してください。`);
+        break;
+      }
+      restore.push([file, before]);
+    }
+    if (restore.length === edits.length) result = run(c.guard);
   } finally {
-    if (before !== null) fs.writeFileSync(c.file, before);
+    for (const [file, before] of restore) fs.writeFileSync(file, before);
+  }
+  if (!result) {
+    allOk = false;
+    continue;
   }
   const expectRing = Boolean(c.file) && !c.quiet;
   const rang = result.code !== 0;

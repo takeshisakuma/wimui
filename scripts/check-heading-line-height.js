@@ -43,6 +43,7 @@
  */
 import fs from "fs";
 import path from "path";
+import ts from "typescript";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -110,36 +111,45 @@ function lineHeightsFor(scssPath, cls) {
 }
 
 /**
- * TSX の中で「素の見出しになる動的タグ」の名前を集める。
+ * TSX の見出し役の開始タグを、構文木から集める。
  *
- * 2026-08-18 の調査で**このガード自身の穴**として出た経路 ── `Dashboard` は
- * `const Heading = \`h${titleLevel}\`` を作って `<Heading className={styles.widgetTitle}>`
- * と書く。DOM に出るのは素の `h2`〜`h6` なので `@layer base` の規則の対象だが、
- * ソース上は `<h2>` という文字列がどこにも無いため、素朴な `<h[1-6]>` 走査では見えない。
- * 実際 `.widgetTitle` に本文用トークンを入れても exit 0 のまま素通りした。
+ * 以前は 1 行ずつ正規表現で読んでいて、属性を改行して書いた `<h3⏎ className=…>` を見ていなかった
+ * （2026-12-31）。素の見出しとして数えるのは次の 3 つ ── どれも DOM に出るのは素の見出しで、
+ * `@layer base` の規則の対象:
+ *
+ *   - `<h1>`〜`<h6>`
+ *   - 動的なタグ（`const Heading = \`h${titleLevel}\`` を `<Heading>` と書く。`Dashboard`）
+ *   - `Title` 系に `tag="hN"` / `as="hN"` を渡す書き方
  */
-function dynamicHeadingTags(src) {
-  const names = new Set();
-  // const Heading = `h${level}` as "h2" | …
-  const re = /const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*`h\$\{/g;
-  let m;
-  while ((m = re.exec(src)) !== null) names.add(m[1]);
-  return names;
-}
-
-/** `className={styles.foo}` / `classNames(styles.foo, …)` から最初の styles.X を取る。 */
-function classFromTag(tagText) {
-  const m = tagText.match(/styles\.([A-Za-z][A-Za-z0-9_]*)/);
-  return m ? m[1] : null;
-}
-
-function scssSiblingFor(tsxPath) {
-  const dir = path.dirname(tsxPath);
-  const candidates = fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".module.scss"))
-    .map((f) => path.join(dir, f));
-  return candidates[0] || null;
+function headingTags(file, src) {
+  const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const dynamic = new Set(
+    [...src.matchAll(/const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*[^;]*?`h\$\{/g)].map((m) => m[1]),
+  );
+  const styles = new Map(); // import した名前 → SCSS のパス
+  const out = [];
+  const visit = (n) => {
+    if (ts.isImportDeclaration(n) && n.importClause?.name && /\.module\.scss$/.test(n.moduleSpecifier.text)) {
+      styles.set(n.importClause.name.text, path.resolve(path.dirname(file), n.moduleSpecifier.text));
+    }
+    if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+      const tag = n.tagName.getText(sf);
+      const attr = (name) =>
+        n.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === name)?.initializer?.getText(sf) ?? "";
+      const isHeading = (v) => /^\{?["']h[1-6]["']\}?$/.test(v);
+      const bare = /^h[1-6]$/.test(tag) || dynamic.has(tag) || isHeading(attr("tag")) || isHeading(attr("as"));
+      const role = /^\{?["']heading["']\}?$/.test(attr("role"));
+      if (bare || role) {
+        const classes = [...attr("className").matchAll(/\b([A-Za-z_$][\w$]*)\.([A-Za-z][\w]*)/g)]
+          .filter((m) => styles.has(m[1]))
+          .map((m) => ({ cls: m[2], scss: styles.get(m[1]) }));
+        out.push({ bare, classes, line: sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 });
+      }
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return out;
 }
 
 function main() {
@@ -182,60 +192,40 @@ function main() {
   for (const tsx of tsxFiles) {
     const src = fs.readFileSync(tsx, "utf8");
     const rel = path.relative(root, tsx).replace(/\\/g, "/");
-    const scss = scssSiblingFor(tsx);
-    const scssRel = scss ? path.relative(root, scss).replace(/\\/g, "/") : "(なし)";
-    const lines = src.split(/\r?\n/);
-    const dynTags = dynamicHeadingTags(src);
-    const dynRe = dynTags.size
-      ? new RegExp(`<(${[...dynTags].join("|")})[\\s>]`)
-      : null;
-
-    lines.forEach((line, idx) => {
-      // A: 素の <h1>〜<h6>。動的タグ（`const H = \`h${n}\``）と
-      //    `Title` 系に `tag="hN"` / `as="hN"` を渡す書き方も同じ扱いにする
-      //    ── どれも DOM に出るのは素の見出しなので base の規則の対象。
-      const headingMatch =
-        line.match(/<h[1-6](\s[^>]*)?>/) ||
-        (dynRe && dynRe.test(line)) ||
-        /\b(tag|as)=["']h[1-6]["']/.test(line);
-      if (headingMatch) {
+    for (const { bare, classes, line } of headingTags(tsx, src)) {
+      if (bare) {
+        // A: 素の見出し
         headingElements++;
-        const cls = classFromTag(line);
-        if (cls && scss) {
-          const decls = lineHeightsFor(scss, cls);
-          for (const d of decls || []) {
-            if (!HEADING_TOKENS.has(d.value)) {
-              violations.push({
-                rel: `${scssRel}:${d.line}`,
-                line: d.line,
-                why: `素の見出しに付く \`.${cls}\` が見出し用でない行間を宣言している（\`@layer base\` の規則が届かなくなる）`,
-                text: `line-height: ${d.value};   ← ${rel}:${idx + 1} の <h*> に付く`,
-              });
-            }
+        for (const { cls, scss } of classes) {
+          for (const d of lineHeightsFor(scss, cls) || []) {
+            if (HEADING_TOKENS.has(d.value)) continue;
+            violations.push({
+              rel: `${path.relative(root, scss).replace(/\\/g, "/")}:${d.line}`,
+              line: d.line,
+              why: `素の見出しに付く \`.${cls}\` が見出し用でない行間を宣言している（\`@layer base\` の規則が届かなくなる）`,
+              text: `line-height: ${d.value};   ← ${rel}:${line} の <h*> に付く`,
+            });
           }
         }
+        continue;
       }
-
       // B: role="heading" の非見出し要素
-      if (line.includes('role="heading"')) {
-        roleHeadings++;
-        // 同じ行か直前の行にタグ名とクラスがある想定で、前後 2 行を見る
-        const ctx = lines.slice(Math.max(0, idx - 2), idx + 3).join("\n");
-        if (/<h[1-6][\s>]/.test(ctx)) return; // 素の見出しなら A で見る
-        const cls = classFromTag(ctx);
-        if (!cls || !scss) return;
-        const decls = lineHeightsFor(scss, cls) || [];
-        const ok = decls.some((d) => HEADING_TOKENS.has(d.value));
-        if (!ok) {
-          violations.push({
-            rel: `${scssRel}`,
-            line: idx + 1,
-            why: `\`role="heading"\` だが要素が見出しではないため \`@layer base\` の規則が届かない。\`.${cls}\` が見出し用の行間を宣言していない`,
-            text: `${rel}:${idx + 1}  role="heading" / .${cls}`,
-          });
-        }
-      }
-    });
+      roleHeadings++;
+      if (classes.length === 0) continue;
+      if (classes.some(({ cls, scss }) => (lineHeightsFor(scss, cls) || []).some((d) => HEADING_TOKENS.has(d.value)))) continue;
+      const names = classes.map(({ cls }) => `.${cls}`).join(" / ");
+      violations.push({
+        rel: path.relative(root, classes[0].scss).replace(/\\/g, "/"),
+        line,
+        why: `\`role="heading"\` だが要素が見出しではないため \`@layer base\` の規則が届かない。\`${names}\` が見出し用の行間を宣言していない`,
+        text: `${rel}:${line}  role="heading" / ${names}`,
+      });
+    }
+  }
+
+  if (headingElements === 0) {
+    console.error("✗ heading-line-height: 見出しを 1 つも読めませんでした。読み方が実態とずれています。");
+    process.exit(1);
   }
 
   if (violations.length) {
