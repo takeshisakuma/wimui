@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, useId, forwardRef } fr
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { largeStepOf, useSliderCommon } from "../../../utilities/slider-utils";
+import { largeStepOf, trimFloat, useSliderCommon } from "../../../utilities/slider-utils";
 import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import styles from "./slider.module.scss";
@@ -126,7 +126,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     }, [currentValue, applyDomPosition]);
 
     const handleMouseDown = (e: React.MouseEvent | React.TouchEvent) => {
-      if (disabled) return;
+      // 主ボタンだけ。右クリックでは動かさない（標準の range と同じ）
+      if (disabled || ("button" in e && e.button !== 0)) return;
       isDragging.current = true;
 
       const clientX = "touches" in e ? e.touches[0].clientX : (e as React.MouseEvent).clientX;
@@ -170,12 +171,15 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
         passive: false,
       });
       document.addEventListener("touchend", handleGlobalMouseUp);
+      // 押したまま割り込まれたとき（着信・システムのジェスチャー）は touchend が来ない
+      document.addEventListener("touchcancel", handleGlobalMouseUp);
 
       return () => {
         document.removeEventListener("mousemove", handleGlobalMouseMove);
         document.removeEventListener("mouseup", handleGlobalMouseUp);
         document.removeEventListener("touchmove", handleGlobalMouseMove);
         document.removeEventListener("touchend", handleGlobalMouseUp);
+        document.removeEventListener("touchcancel", handleGlobalMouseUp);
       };
     }, [handleGlobalMouseMove, handleGlobalMouseUp]);
 
@@ -199,6 +203,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
         return;
       }
 
+      newValue = trimFloat(newValue);
       if (!isControlled) {
         setInternalValue(newValue);
       }
@@ -258,6 +263,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
             type="hidden"
             name={name}
             value={currentValue}
+            disabled={disabled}
           />
           {/* 利用者の要素（asChild の子）を Slottable に入れる。Slot はこれを根にして、上の中身をその中に描く。
               以前は逆（中身を Slottable に入れていた）で、asChild を付けると描画で例外になるか、部品の

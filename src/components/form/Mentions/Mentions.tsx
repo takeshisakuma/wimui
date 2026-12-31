@@ -109,8 +109,8 @@ export const Mentions = forwardRef<HTMLDivElement, MentionsProps>(
         const textAfterTrigger = textBeforeCursor.slice(
           lastTriggerIndex + trigger.length,
         );
-        // スペースが含まれる場合はメンション終了とみなす（一般的な挙動）
-        if (!textAfterTrigger.includes(" ")) {
+        // 空白（改行も）が含まれる場合はメンション終了とみなす（一般的な挙動）
+        if (!/\s/.test(textAfterTrigger)) {
           setMentionStart(lastTriggerIndex);
           setQuery(textAfterTrigger);
           setIsOpen(true);
@@ -203,6 +203,13 @@ export const Mentions = forwardRef<HTMLDivElement, MentionsProps>(
     // （HTML として不正で、`htmlFor` や `aria-labelledby` の参照先がブラウザ任せになる）。
     // Textarea / Input と同じく、外のラベルが `htmlFor` で結べる側に寄せる。
     delete wrapperOnlyProps.id;
+    // イベントは入力欄から包みへ上がってくるので、両方に付けると 2 回呼ばれる。入力欄で部品が使う
+    // onKeyDown / onBlur だけは、包みの側で受ける。tabIndex と name も、付けるのは入力欄だけ
+    for (const key of Object.keys(wrapperOnlyProps)) {
+      if (/^on[A-Z]/.test(key) ? key !== "onKeyDown" && key !== "onBlur" : key === "tabIndex" || key === "name") {
+        delete wrapperOnlyProps[key];
+      }
+    }
 
     // asChild のときも、根（利用者の要素）に広げるのは包み用の props だけ（T337）。以前は、入力欄用の
     // props（`label` / `placeholder` / `rows` など）と `id` まで根に広げていた ── asChild の根が入力欄だった

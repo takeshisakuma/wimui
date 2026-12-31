@@ -200,14 +200,9 @@ export const SignaturePad = ({
     return () => window.removeEventListener("mouseup", handleMouseUp);
   }, []);
 
-  // Guard: only clear when the button itself received pointerdown.
-  // Prevents accidental clears when a drawing gesture ends over the button.
-  const clearIntentRef = useRef(false);
-
   const clear = () => {
-    if (!clearIntentRef.current) return;
-    clearIntentRef.current = false;
-    if (disabled || !canvasRef.current) return;
+    // 描く動きがボタンの上で終わっても click は起きない（押した要素と離した要素が違う）
+    if (disabled || isEmpty || !canvasRef.current) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     if (ctx) {
@@ -257,6 +252,7 @@ export const SignaturePad = ({
             onTouchStart={startDrawing}
             onTouchMove={draw}
             onTouchEnd={stopDrawing}
+            onTouchCancel={stopDrawing}
             // 見えるラベルがあるときは、それが名前（T328 と同じ決め方）。無いときは、標準の属性 → canvasAriaLabel → 内蔵の名前。
             aria-labelledby={label ? labelId : ariaLabelledBy}
             aria-describedby={joinIds(ariaDescribedBy, errorId, requiredId)}
@@ -269,11 +265,10 @@ export const SignaturePad = ({
             variant="outline"
             size="sm"
             data-testid="signature-clear"
-            onMouseDown={() => {
-              clearIntentRef.current = true;
-            }}
             onClick={clear}
-            disabled={disabled || isEmpty}
+            disabled={disabled}
+            // 消すと空になる。disabled にすると、押したボタンからフォーカスが外れる
+            aria-disabled={(!disabled && isEmpty) || undefined}
           >
             {resolvedClearLabel}
           </Button>

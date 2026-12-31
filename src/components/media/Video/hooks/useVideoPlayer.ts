@@ -23,6 +23,15 @@ interface UseVideoPlayerOptions {
   isMounted?: boolean;
 }
 
+/** 保存先を使えない設定（Cookie の拒否・sandbox の iframe）では、localStorage に触れただけで例外になる。続きの位置を覚えないだけで、再生は続ける */
+const resumeStore = <T,>(access: (store: Storage) => T): T | undefined => {
+  try {
+    return access(window.localStorage);
+  } catch {
+    return undefined;
+  }
+};
+
 export function useVideoPlayer({
   src,
   autoPlay,
@@ -108,7 +117,7 @@ export function useVideoPlayer({
   useEffect(() => {
     if (videoId && resumePlayback && videoRef.current) {
       const trackId = hasPlaylist ? `${videoId}-${currentPlayIndex}` : videoId;
-      const savedTime = localStorage.getItem(`wimui-video-resume-${trackId}`);
+      const savedTime = resumeStore((store) => store.getItem(`wimui-video-resume-${trackId}`));
       if (savedTime) {
         videoRef.current.currentTime = parseFloat(savedTime);
         // currentTime state syncs via handleTimeUpdate (timeupdate event fires on seek)
@@ -239,7 +248,7 @@ export function useVideoPlayer({
           playlist && playlist.length > 0
             ? `${videoId}-${currentPlayIndex}`
             : videoId;
-        localStorage.setItem(`wimui-video-resume-${trackId}`, time.toString());
+        resumeStore((store) => store.setItem(`wimui-video-resume-${trackId}`, time.toString()));
       }
     }
   };
@@ -258,7 +267,7 @@ export function useVideoPlayer({
         playlist && playlist.length > 0
           ? `${videoId}-${currentPlayIndex}`
           : videoId;
-      localStorage.removeItem(`wimui-video-resume-${trackId}`);
+      resumeStore((store) => store.removeItem(`wimui-video-resume-${trackId}`));
     }
 
     if (

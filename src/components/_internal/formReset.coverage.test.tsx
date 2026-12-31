@@ -23,6 +23,7 @@ import { PasswordInput } from "../form/PasswordInput/PasswordInput";
 import { SearchInput } from "../form/SearchInput/SearchInput";
 import { Textarea } from "../form/Textarea/Textarea";
 import { CounterTextarea } from "../form/CounterTextarea/CounterTextarea";
+import { CreditCardInput } from "../form/CreditCardInput/CreditCardInput";
 import { InputMask } from "../form/InputMask/InputMask";
 import { SmartSearchInput } from "../form/SmartSearchInput/SmartSearchInput";
 import { ColorInput } from "../form/ColorInput/ColorInput";
@@ -97,6 +98,7 @@ const CASES: Record<string, Case> = {
   Textarea: { el: () => <Textarea name="f" aria-label="field" defaultValue="north" />, change: (f) => typeInto(f, "south") },
   CounterTextarea: { el: () => <CounterTextarea name="f" aria-label="field" defaultValue="north" />, change: (f) => typeInto(f, "south") },
   InputMask: { el: () => <InputMask name="f" aria-label="field" mask="999" defaultValue="123" />, change: (f) => typeInto(f, "456") },
+  CreditCardInput: { el: () => <CreditCardInput name="f" aria-label="field" defaultValue="4111" />, change: (f) => typeInto(f, "5500") },
   SmartSearchInput: { el: () => <SmartSearchInput name="f" aria-label="field" defaultValue="north" />, change: (f) => typeInto(f, "south") },
   ColorInput: { el: () => <ColorInput name="f" aria-label="field" defaultValue="#112233" />, change: (f) => typeInto(f, "#445566") },
   ColorPicker: { el: () => <ColorPicker name="f" aria-label="field" defaultValue="#112233" />, change: (f) => typeInto(f, "#445566") },
@@ -183,7 +185,7 @@ const discover = () => {
     for (const [n, src] of Object.entries(comps)) {
       if (found.has(n)) continue;
       for (const m of found) {
-        if (new RegExp(`import[^;]*\\b${m}\\b[^;]*from "[^"]*/${m}(/${m})?"`).test(src) && new RegExp(`<${m}[\\s>/]`).test(src)) {
+        if (new RegExp(`import[^;]*\\b${m}\\b[^;]*from "[^"]*/${m}(/${m})?"`).test(src) && new RegExp(`<${m}[\\s>/]|\\? Slot : ${m}\\b`).test(src)) {
           found.add(n);
           changed = true;
           break;

@@ -15,8 +15,9 @@ export function getFieldErrorMessage(error: AnyFieldError): string | undefined {
     return error.message;
   }
   // Nested FieldErrors (e.g. object/array fields without a root message)
-  for (const value of Object.values(error)) {
-    if (!value || typeof value !== "object") continue;
+  for (const [key, value] of Object.entries(error)) {
+    // `ref` is the input element. It leads into React internals, which are circular.
+    if (key === "ref" || !value || typeof value !== "object") continue;
     const nested = getFieldErrorMessage(value as AnyFieldError);
     if (nested) return nested;
   }

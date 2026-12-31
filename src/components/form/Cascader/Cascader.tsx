@@ -149,7 +149,7 @@ export const Cascader = ({
       const activeIdx = focusedIndexes[focusedLevel];
       const itemId = `${id}-menu-${focusedLevel}-option-${activeIdx}`;
       // 一覧は body の影の箱にある（T432）。部品の箱の中を探すと見つからず、スクロールしなかった
-      const el = portalRef.current?.querySelector(`#${itemId}`);
+      const el = portalRef.current?.querySelector(`[id="${itemId}"]`);
       if (el) {
         el.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }

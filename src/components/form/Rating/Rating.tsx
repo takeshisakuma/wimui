@@ -200,7 +200,8 @@ export const Rating = ({
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            handleClick(starValue);
+            // 選んである星では何もしない（3.5 の星で Enter を押すと 4 になっていた）
+            if (!isChecked) handleClick(starValue);
           } else {
             handleKeyDown(index, e);
           }

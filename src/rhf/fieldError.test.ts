@@ -25,6 +25,15 @@ describe("getFieldErrorMessage", () => {
   });
 });
 
+describe("getFieldErrorMessage: errors that hold an element", () => {
+  // react-hook-form はエラーに入力欄の要素（ref）を入れる。要素は React の内部を通って循環している
+  it("does not walk into the element", () => {
+    const element: Record<string, unknown> = { tagName: "INPUT" };
+    element.fiber = { stateNode: element, message: "not an error" };
+    expect(getFieldErrorMessage({ type: "required", message: "", ref: element } as never)).toBeUndefined();
+  });
+});
+
 describe("getFieldErrorFlag", () => {
   it("is true when a message exists", () => {
     expect(getFieldErrorFlag({ type: "required", message: "Required" })).toBe(true);

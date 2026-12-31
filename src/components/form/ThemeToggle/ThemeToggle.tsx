@@ -58,6 +58,15 @@ export interface ThemeToggleProps
 
 const DEFAULT_STORAGE_KEY = "wim-theme";
 
+/** 保存先を使えない設定（Cookie の拒否・sandbox の iframe）では、localStorage に触れただけで例外になる */
+const readStored = (key: string) => {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
 const isThemeMode = (v: unknown): v is ThemeMode =>
   v === "light" || v === "dark" || v === "system";
 
@@ -109,7 +118,7 @@ export const ThemeToggle = React.forwardRef<HTMLDivElement, ThemeToggleProps>(
     const isControlled = value !== undefined;
     const [internalMode, setInternalMode] = useState<ThemeMode>(() => {
       if (typeof window !== "undefined" && storageKey) {
-        const stored = window.localStorage.getItem(storageKey);
+        const stored = readStored(storageKey);
         if (isThemeMode(stored) && modes.includes(stored)) return stored;
       }
       return modes.includes(defaultValue) ? defaultValue : modes[0];
@@ -126,7 +135,11 @@ export const ThemeToggle = React.forwardRef<HTMLDivElement, ThemeToggleProps>(
       (mode: ThemeMode) => {
         if (!isControlled) setInternalMode(mode);
         if (typeof window !== "undefined" && storageKey) {
-          window.localStorage.setItem(storageKey, mode);
+          try {
+            window.localStorage.setItem(storageKey, mode);
+          } catch {
+            // 保存できないだけ。切り替えは続ける
+          }
         }
         onChange?.(mode);
       },

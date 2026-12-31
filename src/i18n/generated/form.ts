@@ -174,6 +174,12 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "confirm": "Apply",
         "cancel": "Cancel"
       },
+      "combobox": {
+        "no_results": "No results found"
+      },
+      "otp": {
+        "digit": "Digit {{index}}"
+      },
       "code_diff_viewer": {
         "copy_label": "Copy",
         "copied_label": "Copied!",
@@ -241,6 +247,9 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "split_view": "分割",
         "unified_view": "統合"
       },
+      "combobox": {
+        "no_results": "結果が見つかりません"
+      },
       "dropzone": {
         "description": "ここにファイルをドラッグ＆ドロップ、またはクリックして選択"
       },
@@ -265,6 +274,9 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "position_label": "画像の位置",
         "rotate": "回転",
         "zoom": "ズーム"
+      },
+      "otp": {
+        "digit": "{{index}}番目の桁"
       },
       "phone": {
         "select_country": "国を選択",
@@ -357,6 +369,9 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "split_view": "Dividido",
         "unified_view": "Unificado"
       },
+      "combobox": {
+        "no_results": "Nenhum resultado encontrado"
+      },
       "dropzone": {
         "description": "Arraste e solte os arquivos aqui ou clique para selecionar"
       },
@@ -381,6 +396,9 @@ export const formNs: WimNamespace<"form", FormKey> = {
         "position_label": "Posição da imagem",
         "rotate": "Rodar",
         "zoom": "Zoom"
+      },
+      "otp": {
+        "digit": "Dígito {{index}}"
       },
       "phone": {
         "select_country": "Selecionar país",

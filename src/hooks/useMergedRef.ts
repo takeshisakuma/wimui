@@ -1,4 +1,5 @@
 import React from "react";
+import { assignRef } from "../components/_internal/mergeRefs";
 
 type PossibleRef<T> = React.Ref<T> | undefined;
 
@@ -8,23 +9,14 @@ type PossibleRef<T> = React.Ref<T> | undefined;
  */
 export function useMergedRef<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   const refsRef = React.useRef(refs);
+  const cleanups = React.useRef<ReturnType<typeof assignRef>[]>([]);
   React.useLayoutEffect(() => {
     refsRef.current = refs;
   });
 
   return React.useCallback((node: T | null) => {
-    refsRef.current.forEach((ref) => {
-      if (!ref) return;
-
-      if (typeof ref === "function") {
-        ref(node);
-      } else {
-        try {
-          (ref as React.MutableRefObject<T | null>).current = node;
-        } catch (error) {
-          console.error(`Failed to assign ref: ${error}`);
-        }
-      }
+    refsRef.current.forEach((ref, i) => {
+      cleanups.current[i] = assignRef(ref, node, cleanups.current[i]);
     });
   }, []);
 }

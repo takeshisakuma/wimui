@@ -798,6 +798,8 @@ export const RichTextEditor = ({
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                // Dialog は body に描くが、React のイベントは外側の <form> の onSubmit まで届く
+                e.stopPropagation();
                 handleApplyLink();
               }}
             >
@@ -836,6 +838,7 @@ export const RichTextEditor = ({
               className={styles.imageForm}
               onSubmit={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 handleApplyImage();
               }}
             >

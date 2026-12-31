@@ -228,8 +228,10 @@ const MenubarMenu = React.forwardRef<HTMLDivElement, MenubarMenuProps>(
     // 黙って内部の値で上書きしていた。対応（aria-controls / aria-labelledby）も、同じ値で張る。
     const [triggerIdOverride, setTriggerIdOverride] = useState<string | undefined>(undefined);
     const [contentIdOverride, setContentIdOverride] = useState<string | undefined>(undefined);
-    const triggerId = triggerIdOverride ?? `wim-menubar-trigger-${value}-${reactId}`;
-    const contentId = contentIdOverride ?? `wim-menubar-content-${value}-${reactId}`;
+    // id の参照（aria-controls など）は空白で区切る。値に空白があると参照が切れる
+    const idValue = value.replace(/\s/g, "%20");
+    const triggerId = triggerIdOverride ?? `wim-menubar-trigger-${idValue}-${reactId}`;
+    const contentId = contentIdOverride ?? `wim-menubar-content-${idValue}-${reactId}`;
     const isOpen = openMenuId === value;
     const [menuEl, setMenuEl] = useState<HTMLDivElement | null>(null);
     const setMenuRef = useCallback(

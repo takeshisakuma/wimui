@@ -169,6 +169,8 @@ export const MultiSelect = ({
     if (onChange) {
       onChange(newValues);
     }
+    // 押したチップごと消えるので、引き金へ戻す
+    triggerRef.current?.focus();
   };
 
   const handleClearAll = (e?: React.MouseEvent) => {
@@ -237,6 +239,8 @@ export const MultiSelect = ({
         break;
       case "Enter":
       case " ":
+        // チップの削除ボタンを押した。一覧の操作にしない
+        if (e.target !== e.currentTarget) break;
         e.preventDefault();
         if (!isOpen) {
           setIsOpen(true);

@@ -188,7 +188,8 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(({
     if (newIndex !== null && newIndex !== currentIndex) {
       setFocusedIndex(newIndex);
       buttonRefs.current[newIndex]?.focus();
-      if (selectionMode === "single") {
+      // 移った先がもう選ばれていれば、切り替え（＝解除）しない
+      if (selectionMode === "single" && !isSelected(options[newIndex].value)) {
         handleToggle(options[newIndex].value);
       }
     }

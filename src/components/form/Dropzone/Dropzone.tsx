@@ -107,7 +107,9 @@ export const Dropzone = ({
     setIsDragging(true);
   };
 
-  const handleDragLeave = () => {
+  const handleDragLeave = (e: React.DragEvent) => {
+    // 中の文字やアイコンの上へ移っただけ。外へは出ていない
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
     setIsDragging(false);
   };
 
@@ -116,7 +118,15 @@ export const Dropzone = ({
     setIsDragging(false);
     if (disabled) return;
 
-    const droppedFiles = e.dataTransfer.files;
+    let droppedFiles = e.dataTransfer.files;
+    // 文字やリンクを落とした。選んであるファイルを消さない
+    if (droppedFiles.length === 0) return;
+    if (!multiple && droppedFiles.length > 1) {
+      // 1 つだけ受ける欄では、最初の 1 つにする（標準の file の欄と同じ）
+      const first = new DataTransfer();
+      first.items.add(droppedFiles[0]);
+      droppedFiles = first.files;
+    }
     setFiles(droppedFiles);
     if (onChange) {
       onChange(droppedFiles);

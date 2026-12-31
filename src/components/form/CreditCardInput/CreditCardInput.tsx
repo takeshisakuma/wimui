@@ -2,6 +2,8 @@ import React, { useState, useCallback, useMemo, useEffect, useRef } from "react"
 import classNames from "classnames";
 import { Slot } from "@radix-ui/react-slot";
 import { useAnnounce } from "../../_internal/useAnnounce";
+import { useFormReset } from "../../_internal/HiddenFormValue";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import { Input, InputProps } from "../Input/Input";
 
 export type CreditCardBrand = "visa" | "mastercard" | "amex" | "discover" | "jcb" | "diners" | "generic";
@@ -85,13 +87,16 @@ const getMaxLength = (brand: CreditCardBrand): number => {
 export const CreditCardInput = React.forwardRef<HTMLInputElement, CreditCardInputProps>(
   ({ onChange, onBrandChange, value, defaultValue, asChild = false, className, suffix, children, ...props }, ref) => {
     const Component = asChild ? Slot : Input;
-    const [internalValue, setInternalValue] = useState(() => {
-      const initial = String(defaultValue || "");
-      const b = getCardBrand(initial);
-      return formatCardNumber(initial, b);
-    });
+    const initial = String(defaultValue || "");
+    const formattedDefault = formatCardNumber(initial, getCardBrand(initial));
+    const [internalValue, setInternalValue] = useState(formattedDefault);
     const isControlled = value !== undefined;
     const currentValue = isControlled ? formatCardNumber(String(value), getCardBrand(String(value))) : internalValue;
+
+    // 値を `value` で渡しているので、フォームの reset だけでは入力した値が残る（InputMask と同じ）
+    const fieldRef = useRef<HTMLInputElement>(null);
+    const mergedRef = useMergedRef(fieldRef, ref);
+    useFormReset(fieldRef, () => setInternalValue(formattedDefault));
 
     const brand = useMemo(() => getCardBrand(currentValue), [currentValue]);
 
@@ -137,7 +142,7 @@ export const CreditCardInput = React.forwardRef<HTMLInputElement, CreditCardInpu
         {region}
         <Component
           {...props}
-          ref={ref}
+          ref={mergedRef}
           type="text"
           inputMode="numeric"
           autoComplete="cc-number"
