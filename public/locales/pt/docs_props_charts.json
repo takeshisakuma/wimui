@@ -31,7 +31,7 @@
     "ganttChart_prop_onTaskClick": "Chamado quando uma barra de tarefa é clicada.",
     "ganttChart_prop_rowHeight": "Altura de uma linha de tarefa em pixels.\n@default 40",
     "ganttChart_prop_startDate": "Início do intervalo de datas visível. O padrão é a data de início da tarefa mais cedo.",
-    "ganttChart_prop_tasks": "Tarefas a renderizar como barras no gráfico.",
+    "ganttChart_prop_tasks": "Tarefas a renderizar como barras no gráfico. Cada barra vai de `startDate` até o fim de `endDate` (inclusive).",
     "ganttChart_prop_viewMode": "Granularidade do eixo de tempo.\n@default \"day\"",
     "gaugeChart_prop_animated": "Se true, anima o gráfico ao montar.\n@default false",
     "gaugeChart_prop_color": "Cor do arco do medidor. O padrão é a primeira cor de gráfico.",

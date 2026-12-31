@@ -16,6 +16,9 @@ export const BREAKPOINTS: Record<Breakpoint, number> = {
   xl: 1200,
 };
 
+/** Same gap as `$below-gap` in `src/tokens/_breakpoints.scss`, so "down" never overlaps "up". */
+const BELOW_GAP = 0.02;
+
 const ORDER: Breakpoint[] = ["xs", "sm", "md", "lg", "xl"];
 
 /**
@@ -29,15 +32,17 @@ export const useBreakpointUp = (breakpoint: Breakpoint): boolean =>
   useMediaQuery(`(min-width: ${BREAKPOINTS[breakpoint]}px)`);
 
 /**
- * Track whether the viewport is below a named breakpoint (max-width),
- * mirroring the SCSS `down()` mixin — the JS equivalent of HamburgerMenu's
- * `visibleBelow`. SSR-safe.
+ * Track whether the viewport is below a named breakpoint, mirroring the SCSS
+ * `down()` mixin — the JS equivalent of HamburgerMenu's `visibleBelow`. SSR-safe.
+ *
+ * The breakpoint itself is not included: at exactly 768px, `useBreakpointDown("md")`
+ * is false and `useBreakpointUp("md")` is true. The two are never true together.
  *
  * @example
  * const isMobile = useBreakpointDown("md");
  */
 export const useBreakpointDown = (breakpoint: Breakpoint): boolean =>
-  useMediaQuery(`(max-width: ${BREAKPOINTS[breakpoint]}px)`);
+  useMediaQuery(`(max-width: ${BREAKPOINTS[breakpoint] - BELOW_GAP}px)`);
 
 /**
  * Resolve the current active breakpoint — the largest whose min-width the

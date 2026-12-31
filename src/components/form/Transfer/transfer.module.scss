@@ -24,7 +24,7 @@
       max-width: 100%;
       font-family: var(--wim-font-family-default);
 
-      @container (max-width: 768px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
+      @container (max-width: 767.98px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
         flex-direction: column;
         gap: var(--wim-spacing-2xl);
         align-items: stretch;
@@ -67,7 +67,7 @@
         box-shadow: var(--wim-shadow-md);
       }
 
-      @container (max-width: 768px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
+      @container (max-width: 767.98px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
         width: 100%;
         height: 300px; /* Exception: Structural Logic — 縦積み時のリスト高さ */
         box-shadow: var(--wim-shadow-md);
@@ -105,7 +105,7 @@
         background: var(--wim-color-surface-variant);
       }
 
-      @container (max-width: 768px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
+      @container (max-width: 767.98px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
         padding: var(--wim-spacing-md) var(--wim-spacing-lg);
       }
     }
@@ -236,7 +236,7 @@
       flex-direction: column;
       gap: var(--wim-spacing-xl);
 
-      @container (max-width: 768px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
+      @container (max-width: 767.98px) { /* Exception: Structural Logic — md ブレークポイント相当のコンテナ切替 */
         flex-direction: row;
         gap: var(--wim-spacing-3xl);
         justify-content: center;

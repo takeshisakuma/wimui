@@ -125,5 +125,10 @@
   },
   "color_picker": {
     "swatches": "Color swatches"
+  },
+  "rating": {
+    "single_star": "{{count}} star",
+    "star_count": "{{count}} stars",
+    "readonly": "Rating: {{value}} out of {{max}}"
   }
 }

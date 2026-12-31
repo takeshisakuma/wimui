@@ -3,6 +3,7 @@ import React, { useState, useCallback, useRef } from "react";
 import { Input } from "../../form/Input/Input";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import { mergeRefs } from "../../_internal/mergeRefs";
+import { setFormattedValue } from "../../_internal/setFormattedValue";
 import classNames from "classnames";
 import styles from "./input-mask.module.scss";
 
@@ -94,7 +95,7 @@ export const InputMask = ({
       setInternalValue(maskedValue);
     }
     // イベントを写して作り直すと name / id / preventDefault が落ちる。要素の値を整えて、元のイベントを渡す
-    if (e.target.value !== maskedValue) e.target.value = maskedValue;
+    setFormattedValue(e.target, maskedValue);
     onChange?.(e);
   };
 

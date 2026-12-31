@@ -1232,7 +1232,7 @@
       "bp_cq_why_title": "Why Use Container Queries for UI Components",
       "bp_decision_col": "Decision Criterion",
       "bp_desc": "WIM UI supports responsive design with the following breakpoints as layout switching criteria.",
-      "bp_down_desc": "Used to apply styles only at or below the specified breakpoint (max-width).",
+      "bp_down_desc": "Used to apply styles only below the specified breakpoint. The breakpoint itself is not included, so <code>up</code> and <code>down</code> never apply together.",
       "bp_lg_device": "Laptops, tablets in landscape",
       "bp_list": "Breakpoint List",
       "bp_md_device": "Tablets (e.g. iPad) in portrait",
@@ -2175,6 +2175,8 @@
       "empty": "No data"
     },
     "json_viewer": {
+      "items": "{{count}} items",
+      "keys": "{{count}} keys",
       "add_item_to": "Add item to {{name}}"
     }
   },
@@ -9472,13 +9474,13 @@
       "appshell_feat_zindex": "Z-index Management",
       "appshell_feat_zindex_desc": "Proper layering of layout sections",
       "appshell_keyboard_desc": "This component is a layout shell. Keyboard navigation applies to the interactive elements placed within each slot (header, sidebar, main, footer).",
-      "appshell_mobile_drawer_desc": "At or below the md breakpoint the Sidebar automatically becomes an off-canvas drawer (responsive is enabled by default). Pair it with HamburgerMenu shown only on mobile via visibleBelow. The app manages a single open state, and onOverlayClick closes the drawer when the overlay is tapped.",
+      "appshell_mobile_drawer_desc": "Below the md breakpoint the Sidebar automatically becomes an off-canvas drawer (responsive is enabled by default). Pair it with HamburgerMenu shown only on mobile via visibleBelow. The app manages a single open state, and onOverlayClick closes the drawer when the overlay is tapped.",
       "appshell_mobile_drawer_title": "Mobile Drawer Pattern",
       "appshell_overview": "Overview",
       "appshell_overview_desc": "The AppShell component is designed to be the foundation of your application's layout. It handles the positioning and organization of major UI sections, allowing you to focus on building your application's features.",
       "appshell_resp_behavior": "Responsive Behavior",
       "appshell_resp_desktop_desc": "Full layout with the sidebar visible by default.",
-      "appshell_resp_fallback_note": "Note: by default, a plain sidebar (the sidebar prop or AppShell.Sidebar) simply stacks above the main content at or below the md breakpoint. This is only a safety fallback — the primary content gets pushed down by the full height of the navigation. For production apps, switch the navigation on mobile: use the Sidebar component for an off-canvas drawer (see the Mobile Drawer Pattern above), or move primary navigation to a bottom TabBar via the navbar prop.",
+      "appshell_resp_fallback_note": "Note: by default, a plain sidebar (the sidebar prop or AppShell.Sidebar) simply stacks above the main content below the md breakpoint. This is only a safety fallback — the primary content gets pushed down by the full height of the navigation. For production apps, switch the navigation on mobile: use the Sidebar component for an off-canvas drawer (see the Mobile Drawer Pattern above), or move primary navigation to a bottom TabBar via the navbar prop.",
       "appshell_resp_mobile_desc": "Sidebar is typically hidden, and a bottom navbar is shown for primary navigation.",
       "appshell_resp_padding_desc": "Content padding adjusts automatically to maximize usable space on smaller screens.",
       "appshell_resp_tablet_desc": "Sidebar may collapse into an icon-only view or become a drawer.",
@@ -14532,6 +14534,11 @@
     },
     "color_picker": {
       "swatches": "Color swatches"
+    },
+    "rating": {
+      "single_star": "{{count}} star",
+      "star_count": "{{count}} stars",
+      "readonly": "Rating: {{value}} out of {{max}}"
     }
   },
   "docs_props_ai": {
@@ -14714,7 +14721,7 @@
       "ganttChart_prop_onTaskClick": "Called when a task bar is clicked.",
       "ganttChart_prop_rowHeight": "Height of one task row in pixels.\n@default 40",
       "ganttChart_prop_startDate": "Start of the visible date range. Defaults to the earliest task start date.",
-      "ganttChart_prop_tasks": "Tasks to render as bars in the chart.",
+      "ganttChart_prop_tasks": "Tasks to render as bars in the chart. Each bar runs from `startDate` through the end of `endDate`.",
       "ganttChart_prop_viewMode": "Granularity of the time axis.\n@default \"day\"",
       "gaugeChart_prop_animated": "If true, animates the chart on mount.\n@default false",
       "gaugeChart_prop_color": "Color of the gauge arc. Defaults to the first chart color.",
@@ -15830,7 +15837,7 @@
       "rangeSlider_prop_max": "Maximum value",
       "rangeSlider_prop_min": "Minimum value",
       "rangeSlider_prop_name": "Name attribute",
-      "rangeSlider_prop_onAfterChange": "Callback when dragging ends",
+      "rangeSlider_prop_onAfterChange": "Called once when a change is finished: when dragging ends, or when the arrow key is released",
       "rangeSlider_prop_onChange": "Callback when the value changes",
       "rangeSlider_prop_required": "Whether to show the required indicator",
       "rangeSlider_prop_step": "Step value",
@@ -15843,7 +15850,7 @@
       "rating_prop_disabled": "Whether the rating is disabled",
       "rating_prop_error": "Error message",
       "rating_prop_label": "Accessible label",
-      "rating_prop_labels": "Labels for internationalization",
+      "rating_prop_labels": "Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale.",
       "rating_prop_layout": "Layout direction of label and field",
       "rating_prop_onChange": "Callback when the value changes",
       "rating_prop_readOnly": "Read-only flag (display only; unlike disabled it is not grayed out)",
@@ -15961,7 +15968,7 @@
       "slider_prop_max": "Maximum value",
       "slider_prop_min": "Minimum value",
       "slider_prop_name": "Name attribute",
-      "slider_prop_onAfterChange": "Callback when dragging ends",
+      "slider_prop_onAfterChange": "Called once when a change is finished: when dragging ends, or when the arrow key is released",
       "slider_prop_onChange": "Callback when the value changes",
       "slider_prop_required": "Whether to show the required indicator",
       "slider_prop_step": "Step value",

@@ -30,6 +30,12 @@ export const CHART_TEXT_COLORS = [
   "var(--wim-color-text-primary)",
 ];
 
+/**
+ * 縦軸のある図の左の余白（px）。`<YAxis width="auto">` は、Web フォントに替わる前の文字で幅を測ることがあり、
+ * 実際の文字が 1〜4px はみ出す（11 桁まで実測）。その分を空ける。
+ */
+export const AXIS_MARGIN_LEFT = 5;
+
 export const CHART_THEME = {
   axis: {
     // 軸線と目盛り線は**非テキスト**（WCAG 1.4.11 の 3:1）。

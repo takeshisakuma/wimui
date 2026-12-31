@@ -50,6 +50,8 @@
     "empty": "No data"
   },
   "json_viewer": {
+    "items": "{{count}} items",
+    "keys": "{{count}} keys",
     "add_item_to": "Add item to {{name}}"
   }
 }

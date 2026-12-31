@@ -12,7 +12,7 @@ import {
 import { Title } from "../../typography/Title/Title";
 import {
   CHART_COLORS,
-  CHART_THEME,
+  CHART_THEME, AXIS_MARGIN_LEFT,
   type ChartDataPoint,
   CHART_HIDDEN_A11Y_PROPS,
 } from "../../helpers";
@@ -113,7 +113,7 @@ export const BarChart = ({
             /* 左の余白は `YAxis` が自分の幅で確保する。ここに 20px を足すと
                目盛りのぶんだけ図が右へ寄る（実測: 描画域の左端がカードから
                93px 内側になっていた）。 */
-            margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
+            margin={{ top: 5, right: 30, left: AXIS_MARGIN_LEFT, bottom: 5 }}
           >
             <CartesianGrid {...CHART_THEME.grid} vertical={false} />
             {/* T136: 既定では recharts が重なるラベルを黙って間引く。実測では
@@ -126,10 +126,9 @@ export const BarChart = ({
               tickLine={false}
               axisLine={false}
             />
-            {/* 既定の軸幅 60px は目盛りの文字（実測 27px）に対して広く、描画域が
-                右へ寄る。文字＋余白ぶんに詰める。 */}
+            {/* 幅は目盛りの文字に合わせる。44px の固定だったときは、6 桁から左が切れた（T485）。 */}
             <YAxis
-              width={44}
+              width="auto"
               domain={yDomain}
               {...CHART_THEME.axis}
               tickLine={false}

@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Title } from "../../typography/Title/Title";
-import { CHART_THEME, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
+import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { stepTable } from "../../_internal/chartTableData";
 import { type BarSpan, isFiniteNumber } from "../../_internal/barSpan";
@@ -209,7 +209,7 @@ export const WaterfallChart = ({
             {...CHART_HIDDEN_A11Y_PROPS}
             data={rows}
             // 上は値ラベルのぶんを空ける（棒の上に出るので、詰めると切れる）。
-            margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
+            margin={{ top: 20, right: 30, left: AXIS_MARGIN_LEFT, bottom: 5 }}
           >
             <CartesianGrid {...CHART_THEME.grid} vertical={false} />
             {/* 段の名前は凡例で代替できないので、間引かせず全部出す（T136）。 */}
@@ -221,7 +221,7 @@ export const WaterfallChart = ({
               axisLine={false}
             />
             <YAxis
-              width={44}
+              width="auto"
               {...CHART_THEME.axis}
               tickLine={false}
               axisLine={false}

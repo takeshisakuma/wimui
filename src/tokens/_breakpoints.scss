@@ -15,6 +15,11 @@ $breakpoints: (
   xl: $xl,
 );
 
+/* `down` / `container-down` は「その幅**未満**」（T484）。`up` はちょうどの幅を含むので、`max-width` に同じ値を
+   置くと、ちょうどの幅（md なら縦向きの iPad の 768px）で両方が当たる。0.02px は、拡大率で出る端数の幅の
+   ための引き方で、JS 側の `useBreakpointDown` と同じ値にしてある（`check:breakpoints` が見る）。 */
+$below-gap: 0.02px;
+
 @mixin up($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
     @media (min-width: map.get($breakpoints, $breakpoint)) {
@@ -27,7 +32,7 @@ $breakpoints: (
 
 @mixin down($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
-    @media (max-width: map.get($breakpoints, $breakpoint)) {
+    @media (max-width: #{map.get($breakpoints, $breakpoint) - $below-gap}) {
       @content;
     }
   } @else {
@@ -47,7 +52,7 @@ $breakpoints: (
 
 @mixin container-down($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
-    @container (max-width: #{map.get($breakpoints, $breakpoint)}) {
+    @container (max-width: #{map.get($breakpoints, $breakpoint) - $below-gap}) {
       @content;
     }
   } @else {

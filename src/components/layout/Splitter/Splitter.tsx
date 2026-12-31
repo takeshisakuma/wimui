@@ -199,17 +199,19 @@ const Splitter = ({
     }
     if ((child as React.ReactElement).type === SplitterHandle) {
       const index = handleIdx++;
-      const valueNow = Math.round(
-        panelSizes.slice(0, index + 1).reduce((a, b) => a + b, 0),
-      );
+      // 値は取っ手の位置（左端・上端からの %）。動ける端は、両側の面の minSize / maxSize で決まる
+      const start = panelSizes.slice(0, index).reduce((a, b) => a + b, 0);
+      const movable = panelSizes[index + 1] !== undefined;
+      const position = (size: number) => Math.round(start + size);
+      const valueNow = position(panelSizes[index] ?? 0);
       return React.cloneElement(
         child as React.ReactElement<SplitterHandleProps>,
         {
           index,
           active: resizingIndex === index,
           "aria-valuenow": valueNow,
-          "aria-valuemin": 0,
-          "aria-valuemax": 100,
+          "aria-valuemin": movable ? position(resizePair(panelSizes, index, 0)[index]) : 0,
+          "aria-valuemax": movable ? position(resizePair(panelSizes, index, 100)[index]) : 100,
         },
       );
     }

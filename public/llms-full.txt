@@ -1639,7 +1639,7 @@ of a radio group. Use with `description` when the options need explaining.
     - `allowCross: boolean` = false — Whether both handles may hold the same value (they never cross)
     - `disabled: boolean` = false — Whether the slider is disabled
     - `onChange: (value: [number, number]) => void` — Callback when the value changes
-    - `onAfterChange: (value: [number, number]) => void` — Callback when dragging ends
+    - `onAfterChange: (value: [number, number]) => void` — Called once when a change is finished: when dragging ends, or when the arrow key is released
     - `className: string` — Additional class names
     - `name: string` — Name attribute
     - `label: string` — Accessible label
@@ -1665,7 +1665,7 @@ of a radio group. Use with `description` when the options need explaining.
     - `required: boolean` — Whether to show the required indicator
     - `name: string` — Name submitted with a native `<form>`. The rating is sent as a hidden input, and a form reset restores `defaultValue` when uncontrolled.
     - `layout: "vertical" | "horizontal"` = "vertical" — Layout direction of label and field
-    - `labels: { star?: (count: number) => string; readonly?: (value: number, max: number) => string; }` = {} — Labels for internationalization
+    - `labels: { star?: (count: number) => string; readonly?: (value: number, max: number) => string; }` = {} — Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale.
     - `asChild: boolean` = false — Whether to render as a child element.
 - **RichTextEditor** — WYSIWYG rich text editor (aka Editor)
     - `value: string` — Content (controlled), in the format given by `format`. An empty editor is reported as "".
@@ -1815,7 +1815,7 @@ so the unit does not have to be repeated in the label.
     - `step: number` = 1 — Step value
     - `disabled: boolean` = false — Whether the slider is disabled
     - `onChange: (value: number) => void` — Callback when the value changes
-    - `onAfterChange: (value: number) => void` — Callback when dragging ends
+    - `onAfterChange: (value: number) => void` — Called once when a change is finished: when dragging ends, or when the arrow key is released
     - `name: string` — Name attribute
     - `label: React.ReactNode` — Accessible label
     - `error: string` — Error message
@@ -3411,7 +3411,7 @@ enough on its own.
 when the chart has no visible title, or when the title is not descriptive
 enough on its own.
 - **GanttChart** — Project schedule and timeline visualization
-    - `tasks: GanttTask[]` (required) — Tasks to render as bars in the chart.
+    - `tasks: GanttTask[]` (required) — Tasks to render as bars in the chart. Each bar runs from `startDate` through the end of `endDate`.
     - `startDate: Date` — Start of the visible date range. Defaults to the earliest task start date.
     - `endDate: Date` — End of the visible date range. Defaults to the latest task end date.
     - `viewMode: "day" | "week" | "month"` = "day" — Granularity of the time axis.
@@ -3780,7 +3780,7 @@ Exported hooks. Prefer them over hand-rolled equivalents (`matchMedia` listeners
   const bp = useBreakpoint(); // "xs" | "sm" | "md" | "lg" | "xl"
   ```
 
-- **useBreakpointDown** — `import { useBreakpointDown } from "wimui"` — Track whether the viewport is below a named breakpoint (max-width), mirroring the SCSS `down()` mixin — the JS equivalent of HamburgerMenu's `visibleBelow`. SSR-safe.
+- **useBreakpointDown** — `import { useBreakpointDown } from "wimui"` — Track whether the viewport is below a named breakpoint, mirroring the SCSS `down()` mixin — the JS equivalent of HamburgerMenu's `visibleBelow`. SSR-safe.
   - Signature: `(breakpoint: Breakpoint): boolean`
 
   ```tsx

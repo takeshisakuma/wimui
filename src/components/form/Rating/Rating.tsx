@@ -1,5 +1,7 @@
 import React, { useState, useId, useRef } from "react";
 import classNames from "classnames";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { formNs } from "@/i18n/generated/form";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Icon } from "../../media/Icon/Icon";
 import { FieldTemplate } from "../FieldTemplate";
@@ -47,7 +49,7 @@ type RatingProps = Omit<React.ComponentPropsWithoutRef<"div">, "onChange" | "def
   name?: string;
   /** Layout direction of label and field */
   layout?: "vertical" | "horizontal";
-  /** Labels for internationalization */
+  /** Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale. */
   labels?: RatingLabels;
   /** Whether to render as a child element. */
   asChild?: boolean;
@@ -76,9 +78,10 @@ export const Rating = ({
   children,
   ...props
 }: RatingProps) => {
+  const { t } = useWimTranslation(formNs);
   const {
-    star = (c: number) => `${c} star${c !== 1 ? "s" : ""}`,
-    readonly = (v: number, m: number) => `Rating: ${v} out of ${m}`,
+    star = (c: number) => (c === 1 ? t("rating.single_star", { count: c }) : t("rating.star_count", { count: c })),
+    readonly = (v: number, m: number) => t("rating.readonly", { value: v, max: m }),
   } = labels;
 
   const isControlled = value !== undefined;

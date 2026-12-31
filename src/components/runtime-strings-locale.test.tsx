@@ -12,6 +12,8 @@ import { Popconfirm } from "./overlay/Popconfirm/Popconfirm";
 import { ModelSelector } from "./ai/ModelSelector/ModelSelector";
 import { ThemeToggle } from "./form/ThemeToggle/ThemeToggle";
 import { RangeSlider } from "./form/RangeSlider/RangeSlider";
+import { Rating } from "./form/Rating/Rating";
+import { JsonViewer } from "./data-display/JsonViewer/JsonViewer";
 import { Transfer } from "./form/Transfer/Transfer";
 import { ImageCompare } from "./media/ImageCompare/ImageCompare";
 
@@ -179,5 +181,34 @@ describe("runtime strings follow the active locale", () => {
     render(<Popconfirm title="?"><button>delete</button></Popconfirm>);
     fireEvent.click(screen.getByText("delete"));
     expect(screen.getByText("キャンセル")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["en", ["1 star", "2 stars", "3 stars"], "Rating: 2 out of 3"],
+    ["ja", ["1つ星", "2つ星", "3つ星"], "3つ星中2つ"],
+    ["pt", ["1 estrela", "2 estrelas", "3 estrelas"], "Avaliação: 2 de 3"],
+  ])("Rating: names of the stars and of the read-only rating (%s)", (locale, stars, readonly) => {
+    setWimLocale(locale);
+    render(<Rating count={3} defaultValue={2} />);
+    expect(screen.getAllByRole("radio").map((el) => el.getAttribute("aria-label"))).toEqual(stars);
+    render(<Rating count={3} value={2} readOnly />);
+    expect(screen.getByRole("img", { name: readonly })).toBeInTheDocument();
+  });
+
+  it("Rating: `labels` still win over the translation", () => {
+    setWimLocale("ja");
+    render(<Rating count={1} labels={{ star: (n) => `${n} pt` }} />);
+    expect(screen.getByRole("radio", { name: "1 pt" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["en", "2 items", "3 keys"],
+    ["ja", "2件", "3キー"],
+    ["pt", "2 itens", "3 chaves"],
+  ])("JsonViewer: size of arrays and objects (%s)", (locale, items, keys) => {
+    setWimLocale(locale);
+    render(<JsonViewer data={{ list: [1, 2], a: 1, b: 2 }} expandDepth={2} />);
+    expect(screen.getByText(items)).toBeInTheDocument();
+    expect(screen.getByText(keys)).toBeInTheDocument();
   });
 });

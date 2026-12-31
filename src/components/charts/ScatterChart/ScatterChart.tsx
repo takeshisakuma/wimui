@@ -13,7 +13,7 @@ import {
 import { Title } from "../../typography/Title/Title";
 import {
   CHART_COLORS,
-  CHART_THEME,
+  CHART_THEME, AXIS_MARGIN_LEFT,
   CHART_HIDDEN_A11Y_PROPS,
 } from "../../helpers";
 import { type ChartAxisDomain } from "../../helpers";
@@ -113,7 +113,7 @@ export const ScatterChart = ({
           <RechartsScatterChart
             {...CHART_HIDDEN_A11Y_PROPS}
             /* 左の余白は軸が自分で持つ（AreaChart / BarChart / LineChart と同じ）。 */
-            margin={{ top: 20, right: 20, bottom: 20, left: 0 }}
+            margin={{ top: 20, right: 20, bottom: 20, left: AXIS_MARGIN_LEFT }}
           >
             <CartesianGrid {...CHART_THEME.grid} />
             <XAxis
@@ -124,15 +124,14 @@ export const ScatterChart = ({
               domain={xDomain}
               {...CHART_THEME.axis}
             />
-            {/* 既定の軸幅 60px は目盛りの文字に対して広く、描画域が右へ寄る
-                （AreaChart / BarChart / LineChart と同じ手当て）。 */}
+            {/* 幅は目盛りの文字に合わせる（AreaChart / BarChart / LineChart と同じ）。 */}
             <YAxis
               type="number"
               dataKey="y"
               name={yAxisName}
               unit=""
               domain={yDomain}
-              width={44}
+              width="auto"
               {...CHART_THEME.axis}
             />
             <ZAxis type="number" dataKey="z" range={[60, 400]} />

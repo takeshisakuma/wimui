@@ -168,7 +168,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "19.4 kB"
+      "limit": "19.6 kB"
     },
     {
       "name": "フォーム画面: 入力7種 (gzip)",
@@ -180,7 +180,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "25.3 kB"
+      "limit": "25.4 kB"
     },
     {
       "name": "ルートバレル全部 — 最悪ケース (gzip)",
@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "234.7 kB"
+      "limit": "235.2 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -204,7 +204,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "104.5 kB"
+      "limit": "104.9 kB"
     },
     {
       "name": "wimui/form/rich-text-editor (gzip, Tiptap は peer)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "102.3 kB"
+      "limit": "102.5 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
@@ -279,7 +279,7 @@
       "name": "UMD Bundle (gzip)",
       "path": "dist/wimui.umd.js",
       "gzip": true,
-      "limit": "181.2 kB",
+      "limit": "181.8 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]
@@ -812,7 +812,7 @@
       "node scripts/check-chart-palette.js --update",
       "node scripts/stage-generated.js src/data/chart-palette.json --"
     ],
-    "{tokens/breakpoints.json,src/hooks/useBreakpoint.ts}": [
+    "{tokens/breakpoints.json,src/hooks/useBreakpoint.ts,src/tokens/_breakpoints.scss}": [
       "node scripts/check-breakpoints.js"
     ],
     "tokens/**/*.json": [
