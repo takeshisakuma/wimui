@@ -4,7 +4,7 @@
  * 鳴ってはいけないときに鳴らないことを、故意の違反を差し込んで確かめる。差し込みは必ず元に戻す。
  *
  * 対象: check:ci-paths / check:scss-layer / check:src-hardcoded / check:doc-token-refs /
- * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded。
+ * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded / audit:hardcoded。
  * どれも「緑だったのに、見ていない形の違反が出荷されていた」もの。違反は、実際に見落としていた形で作る。
  *
  * Usage: npm run prove:scan-guards
@@ -124,6 +124,13 @@ const CASES = [
   { guard: "check-color-values.js" },
   { guard: "check-color-values.js", name: "三項で渡した、色にならない値", file: NEWS, find: '"secondary" : "text-tertiary"', put: '"secondary" : "tertiary"', match: /"tertiary" {2}1 件/ },
   { guard: "check-color-values.js", name: "比較の右辺は色ではないので鳴らない", file: NEWS, find: 'article.reporter ? "secondary"', put: 'String(article.reporter) === "tertiary" ? "secondary"', quiet: true },
+  { guard: "check-hardcoded-values.js" },
+  { guard: "check-hardcoded-values.js", name: "SCSS の oklch() の直書き", file: SCSS, find: "@layer component {", put: "@layer component {\n  .probe {\n    color: oklch(78% 0.17 85deg);\n  }\n", match: /divider\.module\.scss:\d+/ },
+  { guard: "check-hardcoded-values.js", name: "SCSS の hsl() の直書き", file: SCSS, find: "@layer component {", put: "@layer component {\n  .probe {\n    color: hsl(210deg 50% 40%);\n  }\n", match: /divider\.module\.scss:\d+/ },
+  { guard: "check-hardcoded-values.js", name: "SCSS の color() の直書き", file: SCSS, find: "@layer component {", put: "@layer component {\n  .probe {\n    color: color(display-p3 1 0 0);\n  }\n", match: /divider\.module\.scss:\d+/ },
+  { guard: "check-hardcoded-values.js", name: "トークンから作る oklch() は鳴らない", file: SCSS, find: "@layer component {", put: "@layer component {\n  .probe {\n    color: oklch(from var(--wim-color-primary) l c h / 0.2);\n  }\n", quiet: true },
+  { guard: "check-hardcoded-values.js", name: "color-mix() は鳴らない", file: SCSS, find: "@layer component {", put: "@layer component {\n  .probe {\n    color: color-mix(in oklch, var(--wim-color-primary) 20%, transparent);\n  }\n", quiet: true },
+  { guard: "check-hardcoded-values.js", name: "TSX の style の oklch()", file: QB, find: '<Switch\n              size="md"', put: '<Switch\n              style={{ color: "oklch(50% 0.1 20)" }}\n              size="md"', match: /QueryBuilder\.tsx:\d+/ },
   { guard: "check-mdx-hardcoded.js" },
   { guard: "check-mdx-hardcoded.js", name: "太字の中の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n**Handwritten sentence**\n\n<h2>", match: /Handwritten sentence/ },
   { guard: "check-mdx-hardcoded.js", name: "リンクの文字の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n[Handwritten sentence](https://example.com)\n\n<h2>", match: /Handwritten sentence/ },

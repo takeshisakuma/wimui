@@ -63,6 +63,11 @@
   --wim-comp-terminal-traffic-yellow: #febc2e;
   --wim-comp-terminal-traffic-green: #28c840;
 
+  /* Leaderboard の 1〜3 位（金・銀・銅）。上に載る数字は text-on-warning（暗い文字）で AA を満たす（T108）。 */
+  --wim-comp-leaderboard-rank-1: oklch(78% 0.17 85deg);
+  --wim-comp-leaderboard-rank-2: oklch(68% 0 0deg);
+  --wim-comp-leaderboard-rank-3: oklch(62% 0.11 55deg);
+
   /* T159: グラフの辺。地に対して 3:1（WCAG 1.4.11 の図形）を満たす最弱の値。
      役割トークンでは表せない ── 全 4 通りの地（surface / surface-app × light / dark）で
      3:1 を満たす既存トークンの最弱が text-tertiary の 6.50〜10.56:1 で、辺としては強すぎる。
