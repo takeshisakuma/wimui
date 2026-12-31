@@ -93,6 +93,22 @@ for (const f of fragments.sort((a, b) => a.story.localeCompare(b.story))) {
   next.stories[f.story] ??= {};
   next.stories[f.story][f.theme] = [...f.rules].sort();
 }
+// 「出たり出なかったり」と人が書いた分（unstable / unstableStories）は、今回出なくても前の許可を引き継ぐ。
+// 落とすと免除の理由ごと消え、次に出た回が「新しい incomplete」として赤になる。
+const known = new Set(stories.map((s) => s.id));
+for (const [id, byTheme] of Object.entries(previous.stories ?? {})) {
+  if (!known.has(id)) continue;
+  for (const [theme, rules] of Object.entries(byTheme)) {
+    const kept = rules.filter((r) => next.unstable[r] || next.unstableStories[id]);
+    if (kept.length === 0) continue;
+    next.stories[id] ??= {};
+    next.stories[id][theme] = [...new Set([...(next.stories[id][theme] ?? []), ...kept])].sort();
+  }
+}
+// ストーリーの並びは、引き継いだ分も含めて id 順にする
+next.stories = Object.fromEntries(
+  Object.entries(next.stories).sort(([a], [b]) => a.localeCompare(b)),
+);
 // テーマの並びを light → dark に揃える（差分を読みやすくするため）
 for (const [id, byTheme] of Object.entries(next.stories)) {
   next.stories[id] = Object.fromEntries(

@@ -7,20 +7,27 @@
  *   - locales/<lang>/docs_*.json, audit.json … ドキュメントページ専用の翻訳
  *   - locales/.sync-snapshot.json … i18n:sync の内部状態
  *
- * コンポーネントが実行時に参照しうるロケール（common / components / form /
- * data-display）のみを残す。`wimui/locales/＊` export の対象もこの4種。
+ * 部品が実行時に使う名前空間だけを残す（`wimui/locales/＊` の対象）。一覧は、内蔵の翻訳
+ * （src/i18n/generated/、`i18n:bundle` の生成物）から引く。ここに書き並べていた間は、
+ * あとから分かれた ai / layout / navigation / password が配布物から落ちていた。
  */
 
 import fs from "fs";
 import path from "path";
 
 const distDir = "./dist";
-const KEEP_NAMESPACES = new Set([
-  "common.json",
-  "components.json",
-  "form.json",
-  "data-display.json",
-]);
+const generatedDir = "./src/i18n/generated";
+const KEEP_NAMESPACES = new Set(
+  fs
+    .readdirSync(generatedDir)
+    .map((f) => f.replace(/\.ts$/, ".json"))
+    // keys.ts / locales.ts は名前空間ではない（public/locales に同名の JSON が無い）
+    .filter((f) => fs.existsSync(path.join("./public/locales/en", f))),
+);
+if (KEEP_NAMESPACES.size === 0) {
+  console.error(`[prune-dist-assets] ${generatedDir} に名前空間がありません。npm run i18n:bundle を実行してください。`);
+  process.exit(1);
+}
 
 let removed = 0;
 

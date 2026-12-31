@@ -4,7 +4,7 @@
 
 ## What this is
 
-**wimui** v0.97.0 — a React 19 component library: 236 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
+**wimui** v0.97.0 — a React 19 component library: 226 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
 
 ## Install & required setup
 
@@ -30,7 +30,7 @@ import { Stack, Grid } from "wimui/layout";
 
 ## Import paths
 
-Every component works from the root barrel `"wimui"`. For smaller bundles, import from its category subpath instead:
+The root barrel `"wimui"` exports every component that needs no optional peer. Each category also has its own subpath:
 
 - `wimui/layout`
 - `wimui/form`
@@ -40,8 +40,21 @@ Every component works from the root barrel `"wimui"`. For smaller bundles, impor
 - `wimui/overlay`
 - `wimui/typography`
 - `wimui/media`
-- `wimui/charts`
+- `wimui/charts` — not on the root barrel; needs `recharts`
 - `wimui/ai`
+
+Components that need an optional peer are **only** on their own subpath — not on the root, not on the category. Install the peers with them:
+
+- `RichTextEditor` — `wimui/form/rich-text-editor` (`@tiptap/react`, `@tiptap/pm`, `@tiptap/core`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/extension-image`, `@tiptap/markdown`, `marked`)
+- `Markdown` — `wimui/data-display/markdown` (`react-markdown`, `remark-gfm`)
+- `QRCode` — `wimui/data-display/qr-code` (`qrcode.react`)
+- `NodeGraph` — `wimui/data-display/node-graph` (`@xyflow/react`)
+- `ScheduleView` — `wimui/data-display/schedule-view` (`@fullcalendar/react`, `temporal-polyfill`)
+- `JsonDiffViewer` — `wimui/data-display/json-diff-viewer` (`diff`)
+- `StreamingText` — `wimui/ai/streaming-text` (`react-markdown`, `remark-gfm`)
+- `CodeDiffViewer` — `wimui/ai/code-diff-viewer` (`diff`)
+- `MarkdownRenderer` — `wimui/ai/markdown-renderer` (`react-markdown`, `remark-gfm`)
+- `InteractiveGraph` — `wimui/ai/interactive-graph` (`@xyflow/react`)
 
 ## Composition rules — build screens that don't look AI-generated
 
@@ -170,7 +183,7 @@ export function BillingOverview() {
       <Grid cols={{ base: 1, sm: 2, lg: 3 }} gap="md">
         <Stats><Stats.Label>MRR</Stats.Label><Stats.Value>$48,210</Stats.Value><Stats.Trend>+6.4%</Stats.Trend></Stats>
         <Stats><Stats.Label>Active workspaces</Stats.Label><Stats.Value>1,204</Stats.Value><Stats.Description>176 idle over 30 days</Stats.Description></Stats>
-        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend>+23 today</Stats.Trend></Stats>
+        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend intent="danger">+23 today</Stats.Trend></Stats>
       </Grid>
 
       {/* Dense data region */}
@@ -278,6 +291,7 @@ export function BillingOverview() {
 - **RangeSlider** — Range selection (aka Range Selector)
 - **Rating** — Star rating (aka Star Rating, Rating Indicator, Rating Display, Rating Group, Rate)
 - **RichTextEditor** — WYSIWYG rich text editor (aka Editor)
+  - Import: `import { RichTextEditor } from "wimui/form/rich-text-editor"`
 - **SearchInput** — Search with clear button (aka Search Field, Search Bar, Search Box)
 - **SegmentedControl** — Button-style controls for switching between a small set of mutually exclusive options (aka Segmented Buttons, Segmented Picker, Content Switcher, Segment Group, Select Button)
 - **Select** — A dropdown menu for selecting one option from a predefined list (aka Pop-Up Button, Select Menu, Picker)
@@ -360,23 +374,28 @@ export function BillingOverview() {
 - **FAQSection** — Frequently Asked Questions section
 - **InfiniteScroll** — Infinite scroll control (aka Data Scroller)
 - **JsonDiffViewer** — Compares two JSON values as a formatted side-by-side or unified diff, built on top of CodeDiffViewer.
+  - Import: `import { JsonDiffViewer } from "wimui/data-display/json-diff-viewer"`
 - **JsonViewer** — Recursive tree viewer and editor for JSON data. (aka JSON Tree View)
 - **Kanban** — Drag-and-drop board for visualizing workflow stages
 - **Leaderboard** — Display a ranked list of entries with scores. Medal colors for the top three are opt-in.
 - **List** — Structurally organized items in bullet points or numbered formats (aka Contained List, Ordered List, Unordered List, Card List, Resource List, List View)
 - **Markdown** — A component for safely rendering text in Markdown format.
+  - Import: `import { Markdown } from "wimui/data-display/markdown"`
 - **Marquee** — Scrolling text animation (aka Ticker, Infinite Moving Cards, Infinite Carousel)
 - **NodeGraph** — Visualizes complex networks and relationships between nodes.
+  - Import: `import { NodeGraph } from "wimui/data-display/node-graph"`
 - **Persona** — Shows a person as one unit: avatar, name and up to two lines of description, with text sizes matched to the avatar. The name is read once.
 - **PivotTable** — Draws aggregated data as a table with multi-level row and column headings, subtotals and grand totals. (aka Pivot, Cross Tab, Crosstab)
 - **Presence** — Shows whether a person is online, away, busy, or offline.
   - ⚠️ Not the same as elsewhere: In Ark UI and Chakra UI, "Presence" is the helper that animates an element in and out as it mounts and unmounts — that is `Transition` here. WIM's `Presence` shows whether a person is online, away, busy or offline.
 - **PullToRefresh** — Pull-to-refresh utility for enhancing mobile user experience.
 - **QRCode** — QR generator
+  - Import: `import { QRCode } from "wimui/data-display/qr-code"`
 - **RangeCalendar** — Range calendar view
 - **Reaction** — Display emoji reaction buttons with toggleable state and counts
 - **RelativeTime** — Display a timestamp as a localized relative phrase ("3 minutes ago", "yesterday") that updates automatically as time passes.
 - **ScheduleView** — Displays tasks or events on a chronological timeline or calendar view.
+  - Import: `import { ScheduleView } from "wimui/data-display/schedule-view"`
 - **SelectionBar** — Bar above a table that shows the number of selected rows, the actions for them and a way to clear the selection. Announces the count to screen readers. (aka Bulk Actions, Batch Actions, Table Selection Toolbar, Select All Actions)
 - **SortableList** — Item rearrangement and reordering (aka Order List)
 - **Stats** — A component to highlight key performance indicators and metrics (aka Statistic, Stat, Big Number, Metric Text)
@@ -393,6 +412,7 @@ export function BillingOverview() {
 
 - **BottomSheet** — Mobile bottom overlay (aka Sheet, Action Sheet)
 - **Confirm** — Opens a confirmation dialog from code with await confirm() and returns true or false. (aka Alert Dialog, Confirmation Dialog, Confirm Dialog)
+  - Import: `import { ConfirmProvider, useConfirm } from "wimui/overlay"`
 - **ContextMenu** — Right-click menus
 - **Dialog** — Focused task windows (aka Modal, Modal Dialog, Composed Modal)
 - **Drawer** — Slide-out detail panels (aka Navigation Drawer, Overlay Drawer, Side Panel, Side Sheet)
@@ -455,14 +475,19 @@ export function BillingOverview() {
 - **AIResponseFeedback** — Thumbs-up/down feedback controls and regenerate button for AI responses. (aka Thumbs Rating)
 - **ArtifactsOverlay** — ArtifactsOverlay is a specialized side-panel for displaying large AI-generated content (Artifacts) without interrupting the main chat context.
 - **ChatUI** — A comprehensive set of components for building chat interfaces with support for messages, avatars, timestamps, and interactive input. (aka Chat, AI Chat Dialogue)
+  - Import: `import { ChatAvatar, ChatContainer, ChatInput, ChatInputArea, ChatMessage, ChatMessageList, ChatSystemMessage, ChatToolCall } from "wimui/ai"`
 - **CodeBlock** — Syntax-highlighted code block with copy button, line numbers, and collapsible overflow. (aka Code Snippet, Code Highlight)
 - **CodeDiffViewer** — Displays code changes as a side-by-side or unified diff, with line-level highlighting and Apply/Reject actions. (aka Code Comparison)
+  - Import: `import { CodeDiffViewer } from "wimui/ai/code-diff-viewer"`
 - **InteractiveGraph** — InteractiveGraph provides a canvas for visualizing node-based data. Ideal for RAG knowledge bases, agent workflows, or state machines.
+  - Import: `import { InteractiveGraph } from "wimui/ai/interactive-graph"`
 - **MarkdownRenderer** — MarkdownRenderer converts a markdown string into WIM UI components. It uses react-markdown under the hood and applies WIM's typography system. (aka Markdown Render)
+  - Import: `import { MarkdownRenderer } from "wimui/ai/markdown-renderer"`
 - **ModelSelector** — ModelSelector is a dropdown for switching between AI models, surfacing the metadata that matters when choosing one — context window size and per-token pricing.
 - **PromptInput** — Interactive input optimized for AI prompt engineering with multi-line support and action triggers. (aka AI Chat Input)
 - **SourceCitation** — Displays cited sources with title, domain, and external link for AI-generated content.
 - **StreamingText** — Renders text with a typewriter-like animation, ideal for AI chat responses.
+  - Import: `import { StreamingText } from "wimui/ai/streaming-text"`
 - **Terminal** — Renders terminal-style output with ANSI color support, prompt prefixes, and copy/clear controls.
 - **ThoughtProcess** — Visualizes AI reasoning steps and execution states in a timeline format.
 - **ThreadList** — ThreadList renders a conversation-history sidebar for AI chat apps — a scrollable list of past threads with an optional new-conversation action and per-thread deletion.

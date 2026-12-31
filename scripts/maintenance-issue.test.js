@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import real from "../MAINTENANCE.md?raw";
-import { buildIssue, cadencesFor, isoWeek, parseSections } from "./maintenance-issue.mjs";
+import { buildIssue, cadencesFor, parseSections } from "./maintenance-issue.mjs";
 
 const d = (s) => new Date(`${s}T00:00:00Z`);
 
@@ -22,10 +22,9 @@ describe("maintenance-issue", () => {
   });
 
   it("週によって出す区分が変わる", () => {
-    // 2026-09-21（月）は ISO 39 週＝奇数 → 毎週だけ
-    expect(isoWeek(d("2026-09-21"))).toBe(39);
+    // 隔週の起点（2026-09-28）の前の週 → 毎週だけ
     expect(cadencesFor(d("2026-09-21"))).toEqual(["毎週"]);
-    // 2026-09-28（月）は 40 週＝偶数 → 隔週も。10/1〜10/4 を含むので四半期も
+    // 2026-09-28（月）は隔週の起点 → 隔週も。10/1〜10/4 を含むので四半期も
     expect(cadencesFor(d("2026-09-28"))).toEqual(["毎週", "隔週", "四半期"]);
     // 週の途中の日付でも、その週の月曜で判定する
     expect(cadencesFor(d("2026-10-02"))).toEqual(cadencesFor(d("2026-09-28")));
@@ -33,6 +32,10 @@ describe("maintenance-issue", () => {
     expect(cadencesFor(d("2026-10-05"))).not.toContain("四半期");
     // 1 日が日曜でも、その日を含む週（月曜始まり）で出る。2028-10-01 は日曜で、週の月曜は 09-25
     expect(cadencesFor(d("2028-09-25"))).toContain("四半期");
+    // 隔週は、年をまたいでも 2 週おき（2026 年は ISO で 53 週あり、週番号の偶奇だと 3 週空いた）
+    for (let t = d("2026-09-28").getTime(), i = 0; i < 120; i++, t += 7 * 86400000) {
+      expect(cadencesFor(new Date(t)).includes("隔週")).toBe(i % 2 === 0);
+    }
     // 1 年で四半期が出る週はちょうど 4 回
     let n = 0;
     for (let t = d("2027-01-04").getTime(); t < d("2028-01-03").getTime(); t += 7 * 86400000) if (cadencesFor(new Date(t)).includes("四半期")) n++;

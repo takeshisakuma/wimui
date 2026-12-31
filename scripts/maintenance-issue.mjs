@@ -10,7 +10,7 @@
  *
  * どの区分をいつ出すか:
  *   - 毎週 … 毎回
- *   - 隔週 … ISO 週番号が偶数の週
+ *   - 隔週 … 2 週に 1 回（固定の月曜から数える。ISO 週番号の偶奇だと、53 週ある年の年末に 3 週空く）
  *   - 四半期 … 1 / 4 / 7 / 10 月の **1 日**を含む週（月曜〜日曜）。「最初の 7 日を含む週」だと
  *     2 週続けて出ることがある（2026-09-28 の週と 10-05 の週）ので、1 日に絞って四半期に 1 回にした
  *   - リリース前 … 出さない（日付ではなくリリースが引き金。`RELEASING.md` の手順で見る）
@@ -63,20 +63,14 @@ export function mondayOf(date) {
   return d;
 }
 
-/** ISO 8601 の週番号。 */
-export function isoWeek(date) {
-  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const day = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
-}
+/** 隔週の起点（この月曜の週に出し、以後 2 週おき）。 */
+const BIWEEKLY_ANCHOR = Date.UTC(2026, 8, 28);
 
 /** その週に出す区分。 */
 export function cadencesFor(date) {
   const monday = mondayOf(date);
   const out = ["毎週"];
-  if (isoWeek(monday) % 2 === 0) out.push("隔週");
+  if (((monday - BIWEEKLY_ANCHOR) / (7 * 86400000)) % 2 === 0) out.push("隔週");
   for (let k = 0; k < 7; k++) {
     const d = new Date(monday);
     d.setUTCDate(monday.getUTCDate() + k);

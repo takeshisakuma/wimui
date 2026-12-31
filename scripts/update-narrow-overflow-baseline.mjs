@@ -12,7 +12,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { spawn } from "child_process";
+import { execFileSync, spawn } from "child_process";
 import { chromium } from "playwright";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,6 +32,11 @@ const ids = Object.values(JSON.parse(fs.readFileSync(indexPath, "utf8")).entries
   .filter((e) => e.type === "story")
   .map((e) => e.id);
 
+// 先に誰かがこのポートで配信していると、別のビルドを測ってしまう
+if (await fetch(`http://localhost:${PORT}/index.json`).then(() => true, () => false)) {
+  console.error(`✗ ポート ${PORT} が使われている。先に止めること。`);
+  process.exit(1);
+}
 const srv = spawn("npx", ["http-server@14", "storybook-static", "-p", String(PORT), "-c-1", "--silent"], { shell: true, stdio: "ignore", cwd: root });
 for (let i = 0; i < 60; i++) {
   try { const r = await fetch(`http://localhost:${PORT}/index.json`); if (r.ok) break; } catch { /* まだ */ }
@@ -50,7 +55,8 @@ await Promise.all(
       const id = queue.shift();
       try {
         await page.goto(`http://localhost:${PORT}/iframe.html?id=${id}&viewMode=story`, { waitUntil: "load", timeout: 20000 });
-        await page.waitForSelector("#storybook-root > *", { timeout: 10000 }).catch(() => {});
+        // 描けなかったら errors に数える（黙って進むと、空の画面を「はみ出し 0」と凍結する）
+        await page.waitForSelector("#storybook-root > *", { state: "attached", timeout: 30000 });
         await page.waitForTimeout(200);
         const r = await page.evaluate(measureNarrowOverflowInPage);
         if (r.declared > 0) known[id] = r.declared;
@@ -63,7 +69,9 @@ await Promise.all(
   }),
 );
 await browser.close();
-srv.kill();
+// Windows では shell だけが止まり、配信が残る
+if (process.platform === "win32") execFileSync("taskkill", ["/pid", String(srv.pid), "/T", "/F"], { stdio: "ignore" });
+else srv.kill();
 
 // **「0 件」はエラー件数とセットで読む**（T213 の教訓）。
 if (errors > 0) {

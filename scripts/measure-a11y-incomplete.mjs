@@ -416,7 +416,11 @@ function report(file) {
 
   console.log(`\n行 ${rows.length} / 測れた ${measured.length} / 測れず ${rows.filter((r) => r.skipped).length} / エラー ${rows.filter((r) => r.error).length}`);
   console.log(`最頻背景（面の大半）で落ちる: ${failed.length}`);
-  console.log(`全候補で通る: ${measured.length - failed.length - undecided.length} / 機械では決まらない: ${undecided.length}`);
+  const passed = measured.filter((r) => modal(r).verdict === "PASS");
+  const partly = passed.filter((r) => r.measures.some((m) => m.verdict !== "PASS"));
+  console.log(
+    `全候補で通る: ${passed.length - partly.length} / 最頻では通るが、最暗か最明で通らない: ${partly.length} / 機械では決まらない: ${undecided.length}`,
+  );
 
   const why = {};
   for (const r of undecided) why[modal(r).why ?? "(不明)"] = (why[modal(r).why ?? "(不明)"] ?? 0) + 1;
