@@ -6,8 +6,12 @@
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "wimui-mcp": "bin/wimui-mcp.mjs"
+  },
   "files": [
     "dist",
+    "bin",
     "NOTICE"
   ],
   "sideEffects": [

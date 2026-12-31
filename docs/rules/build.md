@@ -222,6 +222,7 @@ React 18 / zod 3 は非対応。詳細は README。
 - **deep path は廃止**（`wimui/form/Button` 等は `exports` に無い。フォルダ移動を破壊的変更にしない）
 - `_internal` や hooks 単体も `exports` に無い（非公開）
 - CSS / locales も公開面: `styles.css` / `reset.css` / `locales/*`
+- `bin`（`wimui-mcp`）も公開面: 道具の名前と引数（`bin/docs-server.mjs` の `TOOLS`）は、利用者のエージェントの設定と権限の指定に書かれる。変えたら changeset に書く。公開物での起動は `npm run smoke` が見る
 - **やらないこと**: コンポーネントの deep path（`./form/*` 等）を `exports` に再追加しない
 - `npm run check:api` が `exports` マップ + バレルシンボルを `api-snapshot.json` で検証。変更時は `check:api:update`
 

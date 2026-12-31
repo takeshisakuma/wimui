@@ -24,7 +24,7 @@
     {
       "id": "delete-confirm",
       "prompt": "Build a project row with a delete action. Deleting asks the person to confirm first, explains that it cannot be undone, and lets them back out.",
-      "expect": [["Dialog", "Popconfirm"], ["Button", "IconButton"]]
+      "expect": [["Dialog", "Popconfirm", "useConfirm"], ["Button", "IconButton"]]
     },
     {
       "id": "no-projects",
@@ -49,7 +49,7 @@
     {
       "id": "save-feedback",
       "prompt": "Build a small profile edit form (display name, bio). After saving, let the person know briefly that it worked without blocking the page.",
-      "expect": [["Toast", "Snackbar", "Notification"], ["Input"], ["Textarea", "CounterTextarea"], ["Button"]]
+      "expect": [["Toast", "Snackbar", "Notification", "useToast", "useSnackbar", "useNotification"], ["Input"], ["Textarea", "CounterTextarea"], ["Button"]]
     }
   ]
 }

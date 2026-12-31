@@ -85,6 +85,23 @@ export const App = () => <Button>Save</Button>;
 
 No `i18next` initialization is required. To manage theme, density, and locale together, `WimProvider` is recommended (see below).
 
+## Using with AI agents
+
+The package ships documentation for coding agents: `dist/llms.txt` (setup, composition rules, every component) and one file per component in `dist/llms/`. It also includes an MCP server, `wimui-mcp`, that returns those documents for the installed version. Add it to your agent's MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "wimui": {
+      "command": "node",
+      "args": ["node_modules/wimui/bin/wimui-mcp.mjs"]
+    }
+  }
+}
+```
+
+It runs locally and sends nothing anywhere.
+
 ## Fonts (optional, not bundled)
 
 **The package ships no font binaries** (`files: ["dist"]`), and `styles.css` makes no request to a font host. The typography tokens name a preferred family first and then fall back to system faces:

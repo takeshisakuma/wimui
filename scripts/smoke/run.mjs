@@ -27,6 +27,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkCssOrder } from "./css-order.mjs";
+import { checkMcp } from "./mcp.mjs";
 import { checkTypes } from "./types.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -254,6 +255,9 @@ try {
   // 型は設定ごとに解決のされ方が違う（#1188）。毎回見る
   // any を許さないのは、optional peer まで全部入れた --full の回だけ（入れていない peer の型は any になって当然）
   if (!checkTypes(consumer, repoRoot, { strictAny: profile === "full" })) failed = true;
+
+  // bin の入口と、入れた文書を読めるか（T385）。パッケージマネージャごとに入口の作り方が違うので毎回見る
+  if (!(await checkMcp(consumer))) failed = true;
 
   if (treeshake) {
     const ok = await runTreeshake(consumer);

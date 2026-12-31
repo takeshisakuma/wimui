@@ -1,6 +1,6 @@
 name: Changeset Reminder
 
-# 出荷物（src/ / tokens/）を変えた PR に changeset が無ければ、PR にコメントで知らせ、
+# 出荷物（src/ / tokens/ / bin/）を変えた PR に changeset が無ければ、PR にコメントで知らせ、
 # **ジョブを落とす**（2026-10-03・ユーザー判断。T292）。**main の必須チェックではないので、
 # 赤になってもマージは止まらない。**
 #
@@ -48,7 +48,7 @@ jobs:
             echo "missing=false" >> "$GITHUB_OUTPUT"
           else
             echo "missing=true" >> "$GITHUB_OUTPUT"
-            echo "::warning title=changeset が無い::出荷物（src/ / tokens/）を変えているのに .changeset/*.md がありません。版を上げない変更なら npx changeset --empty"
+            echo "::warning title=changeset が無い::出荷物（src/ / tokens/ / bin/）を変えているのに .changeset/*.md がありません。版を上げない変更なら npx changeset --empty"
             { echo "### changeset が無い"; echo; echo '```'; cat reminder.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -67,7 +67,7 @@ jobs:
               echo "$MARKER"
               echo "**changeset がありません（このチェックは赤になりますが、必須チェックではないのでマージは止めません）**"
               echo
-              echo "この PR は出荷物（\`src/\` / \`tokens/\`）を変えています。"
+              echo "この PR は出荷物（\`src/\` / \`tokens/\` / \`bin/\`）を変えています。"
               echo
               echo '```'
               cat reminder.txt

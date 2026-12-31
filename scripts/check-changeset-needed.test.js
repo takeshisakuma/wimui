@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { needsChangeset, readNameStatus, shippedFieldsChanged, UNSHIPPED_DATA, SHIPPED_DATA } from "./check-changeset-needed.mjs";
+import { isShipped, needsChangeset, readNameStatus, shippedFieldsChanged, UNSHIPPED_DATA, SHIPPED_DATA } from "./check-changeset-needed.mjs";
 
 /**
  * changeset の付け忘れの警告（changeset-reminder）。
@@ -43,6 +43,10 @@ describe("check-changeset-needed", () => {
   it("コメントだけの #641 は鳴るが、空の changeset を足せば通る", () => {
     expect(needsChangeset(PR[641], []).needed).toBe(true);
     expect(needsChangeset([...PR[641], ".changeset/quiet-comments.md"], [".changeset/quiet-comments.md"]).needed).toBe(false);
+  });
+
+  it("bin/ は出荷物（MCP サーバー・T385）", () => {
+    expect(isShipped("bin/docs-server.mjs")).toBe(true);
   });
 
   it("出荷されない src/data だけの #1110 は鳴らない", () => {
