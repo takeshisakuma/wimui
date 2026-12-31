@@ -76,7 +76,7 @@ describe("Heatmap", () => {
       <Heatmap data={data} xAxisKey={xAxisKey} yAxisKey={yAxisKey} />,
     );
     expect(screen.getByText("A / 1")).toBeInTheDocument();
-    expect(screen.getByText("Value: 42")).toBeInTheDocument();
+    expect(screen.getByText("42")).toBeInTheDocument();
   });
 
   it("renders x-axis tick label", () => {

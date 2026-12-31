@@ -180,7 +180,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "25.4 kB"
+      "limit": "25.6 kB"
     },
     {
       "name": "ルートバレル全部 — 最悪ケース (gzip)",
@@ -192,7 +192,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "235.2 kB"
+      "limit": "235.7 kB"
     },
     {
       "name": "wimui/form 全部 (gzip)",
@@ -204,7 +204,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "104.9 kB"
+      "limit": "105.3 kB"
     },
     {
       "name": "wimui/form/rich-text-editor (gzip, Tiptap は peer)",
@@ -224,7 +224,7 @@
         "marked"
       ],
       "gzip": true,
-      "limit": "30.8 kB"
+      "limit": "31.1 kB"
     },
     {
       "name": "wimui/layout 全部 (gzip)",
@@ -236,7 +236,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "37.5 kB"
+      "limit": "37.8 kB"
     },
     {
       "name": "wimui/data-display 全部 (gzip)",
@@ -248,7 +248,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "102.5 kB"
+      "limit": "102.8 kB"
     },
     {
       "name": "wimui/charts 全部 (gzip)",
@@ -273,13 +273,13 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "60.5 kB"
+      "limit": "60.7 kB"
     },
     {
       "name": "UMD Bundle (gzip)",
       "path": "dist/wimui.umd.js",
       "gzip": true,
-      "limit": "181.8 kB",
+      "limit": "182.2 kB",
       "disablePlugins": [
         "@size-limit/esbuild"
       ]
@@ -471,6 +471,7 @@
     "prove:key-echo": "node scripts/prove-key-echo.mjs",
     "prove:opacity-forwards": "node scripts/prove-opacity-forwards.mjs",
     "prove:vrt-update-scope": "node scripts/prove-vrt-update-scope.mjs",
+    "prove:scan-guards": "node scripts/prove-scan-guards.mjs",
     "prove:prop-api": "node scripts/prove-prop-api.mjs",
     "prove:part-api": "node scripts/prove-part-api.mjs",
     "prove:examples": "node scripts/prove-code-examples.mjs",

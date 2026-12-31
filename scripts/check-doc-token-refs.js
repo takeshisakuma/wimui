@@ -110,6 +110,13 @@ for (const file of targets()) {
       if (declared.has(name)) continue;
       bad.push({ name, rel, line: i + 1, text: line.trim().slice(0, 100) });
     }
+    // `--wim-` を付け忘れた名前。`var(--spacing-md)` は上の走査に掛からず、書いたとおりに使うと
+    // 何も当たらない（2026-12-31。Spacing と Effects のページが 3 言語とも勧めていた）
+    for (const m of line.matchAll(/var\(\s*--(?!wim-)([a-zA-Z0-9-]+)/g)) {
+      if (declared.has(`--wim-${m[1]}`)) {
+        bad.push({ name: `--${m[1]}`, rel, line: i + 1, text: line.trim().slice(0, 100) });
+      }
+    }
   });
 }
 

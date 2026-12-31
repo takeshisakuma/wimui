@@ -91,6 +91,7 @@ export type CommonKey =
   | "audio.repeat_off"
   | "audio.repeat_single"
   | "audio.shuffle"
+  | "audio.sleep_timer"
   | "audio.unknown_artist"
   | "audio.unknown_title"
   | "autosave.aria_label"
@@ -652,6 +653,7 @@ export type CommonKey =
   | "video.fit_fill"
   | "video.fit_scale_down"
   | "video.label"
+  | "video.track"
   | "wed"
   | "welcome";
 
@@ -852,7 +854,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "repeat_single": "Repeat One",
         "repeat_all": "Repeat All",
         "shuffle": "Shuffle",
-        "bass_boost": "Bass Boost"
+        "bass_boost": "Bass Boost",
+        "sleep_timer": "Sleep Timer (15m)"
       },
       "imageCompare": {
         "handle": "Drag to compare"
@@ -862,7 +865,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_contain": "Contain",
         "fit_cover": "Cover",
         "fit_fill": "Fill",
-        "fit_scale_down": "Scale Down"
+        "fit_scale_down": "Scale Down",
+        "track": "Track {{number}}"
       }
     },
     "ja": {
@@ -1059,7 +1063,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "repeat_single": "1 曲リピート",
         "repeat_all": "全曲リピート",
         "shuffle": "シャッフル",
-        "bass_boost": "低音ブースト"
+        "bass_boost": "低音ブースト",
+        "sleep_timer": "スリープタイマー（15分）"
       },
       "imageCompare": {
         "handle": "ドラッグして比較"
@@ -1069,7 +1074,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_contain": "全体を表示",
         "fit_cover": "画面を埋める",
         "fit_fill": "引き伸ばす",
-        "fit_scale_down": "縮小のみ"
+        "fit_scale_down": "縮小のみ",
+        "track": "トラック {{number}}"
       }
     },
     "pt": {
@@ -1266,7 +1272,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "repeat_single": "Repetir uma",
         "repeat_all": "Repetir todas",
         "shuffle": "Aleatório",
-        "bass_boost": "Reforço de graves"
+        "bass_boost": "Reforço de graves",
+        "sleep_timer": "Timer de desligamento (15 min)"
       },
       "imageCompare": {
         "handle": "Arraste para comparar"
@@ -1276,7 +1283,8 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_contain": "Conter",
         "fit_cover": "Cobrir",
         "fit_fill": "Preencher",
-        "fit_scale_down": "Reduzir"
+        "fit_scale_down": "Reduzir",
+        "track": "Faixa {{number}}"
       }
     }
   },

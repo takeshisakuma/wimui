@@ -716,7 +716,8 @@
     "repeat_single": "Repetir uma",
     "repeat_all": "Repetir todas",
     "shuffle": "Aleatório",
-    "bass_boost": "Reforço de graves"
+    "bass_boost": "Reforço de graves",
+    "sleep_timer": "Timer de desligamento (15 min)"
   },
   "imageCompare": {
     "handle": "Arraste para comparar"
@@ -726,6 +727,7 @@
     "fit_contain": "Conter",
     "fit_cover": "Cobrir",
     "fit_fill": "Preencher",
-    "fit_scale_down": "Reduzir"
+    "fit_scale_down": "Reduzir",
+    "track": "Faixa {{number}}"
   }
 }

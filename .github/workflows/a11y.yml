@@ -5,6 +5,7 @@ on:
     paths:
       - "src/**"
       - "stories/**"
+      - "sandbox/**"
       - "public/locales/**"
       - "vrt/a11y.spec.ts"
       # ラチェットの本体（許可リスト）とその構造検査。ここが変わったら走らせる。
@@ -34,6 +35,7 @@ on:
     paths:
       - "src/**"
       - "stories/**"
+      - "sandbox/**"
       - "public/locales/**"
       - "vrt/a11y.spec.ts"
       # ラチェットの本体（許可リスト）とその構造検査。ここが変わったら走らせる。
@@ -69,7 +71,8 @@ on:
 
 # 同一ブランチの古いランを自動キャンセル
 concurrency:
-  group: a11y-${{ github.head_ref || github.ref_name }}
+  # 測り直し（update）と PR の比較は別の組にする。同じ組だと、片方がもう片方を途中で取り消す。
+  group: a11y-${{ github.head_ref || github.ref_name }}-${{ github.event.inputs.update_incomplete == 'true' && 'update' || 'compare' }}
   cancel-in-progress: true
 
 jobs:

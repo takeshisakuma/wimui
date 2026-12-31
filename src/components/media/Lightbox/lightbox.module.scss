@@ -224,39 +224,39 @@
       align-items: center;
     }
   }
-}
 
-// Animation Tokens
-.contentEnter {
-  transition: transform 0.6s var(--wim-easing-emphasized-decelerate), opacity 0.4s ease-out !important;
-}
-
-.contentEnterFrom {
-  opacity: 0 !important;
-  transform: scale(0.85) translateY(60px) !important; /* Exception: Interaction Physics — 入場アニメの初期オフセット */
-}
-
-.contentEnterTo {
-  opacity: 1 !important;
-  transform: scale(1) translateY(0) !important;
-}
-
-// Responsive
-@include down(md) {
-  .navButton {
-    width: 44px; /* Exception: Structural Logic — 狭幅時の WCAG タッチターゲット下限付近 */
-    height: 44px; /* Exception: Structural Logic — 狭幅時の WCAG タッチターゲット下限付近 */
-    
-    &.prev {
-      left: var(--wim-spacing-md);
-    }
-    
-    &.next {
-      right: var(--wim-spacing-md);
-    }
+  // Animation Tokens
+  .contentEnter {
+    transition: transform 0.6s var(--wim-easing-emphasized-decelerate), opacity 0.4s ease-out !important;
   }
-  
-  .header {
-    padding: var(--wim-spacing-sm) var(--wim-spacing-md);
+
+  .contentEnterFrom {
+    opacity: 0 !important;
+    transform: scale(0.85) translateY(60px) !important; /* Exception: Interaction Physics — 入場アニメの初期オフセット */
+  }
+
+  .contentEnterTo {
+    opacity: 1 !important;
+    transform: scale(1) translateY(0) !important;
+  }
+
+  // Responsive
+  @include down(md) {
+    .navButton {
+      width: 44px; /* Exception: Structural Logic — 狭幅時の WCAG タッチターゲット下限付近 */
+      height: 44px; /* Exception: Structural Logic — 狭幅時の WCAG タッチターゲット下限付近 */
+
+      &.prev {
+        left: var(--wim-spacing-md);
+      }
+
+      &.next {
+        right: var(--wim-spacing-md);
+      }
+    }
+
+    .header {
+      padding: var(--wim-spacing-sm) var(--wim-spacing-md);
+    }
   }
 }

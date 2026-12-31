@@ -60,6 +60,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { globSync } from 'glob';
+import ts from 'typescript';
 import { enumerableValues, literalTypeAliases } from './lib/prop-types.js';
 
 // 名前だけの型の別名（`FieldIntent` など）を値へ解く表（T378）
@@ -120,27 +121,54 @@ for (const tsx of globSync('src/components/**/*.tsx', { posix: true })) {
  * 由来のものはファイルに現れないので判定しない（それらは元から全部任意）。
  * 判定できなかった数は出力する。
  */
-const optionalityCache = new Map();
-function declaredOptionality(tsx) {
-  if (optionalityCache.has(tsx)) return optionalityCache.get(tsx);
-  const map = new Map();
+/**
+ * **部品の props の型を名指しで読む**（2026-12-31）。以前はファイル全体を行の正規表現で見て「同じ名前なら最初の
+ * 宣言」を採っていたので、別の型の同名の項目を読んだ（`Dashboard` の context の `columns: number` を足したら、
+ * 任意の `columns?` を「任意 → 必須」と報告した）。`<部品名>Props` を先に見て、無ければ、ファイルの中の同名の宣言が
+ * 全部同じ答えのときだけ採る。割れたら判定しない。
+ */
+const declarationCache = new Map();
+function declarationsIn(tsx) {
+  if (declarationCache.has(tsx)) return declarationCache.get(tsx);
+  const byType = new Map();
   if (fs.existsSync(tsx)) {
-    // 改行は正規化する。`.gitattributes` が LF なので CI は LF、Windows の
-    // ワーキングコピーは CRLF になりうる。行の形に依存する判定を、
-    // **プラットフォームで結果が変わる**まま出荷しない。
-    const src = fs.readFileSync(tsx, 'utf8').replace(/\r\n/g, '\n');
-    // **1 行で閉じる宣言だけを見る。** 値側を `[^;]+` にすると改行をまたいで
-    // 次の `;` まで伸び、**関数の引数リストを prop 宣言として拾う**。
-    // 実際 `TreeView.tsx` の `collect(nodes: TreeViewNode[], …)` を
-    // `TreeViewProps.nodes` の宣言と誤読し、任意の prop を必須と報告した（CI で発覚）。
-    // 複数行にわたる宣言は読めないが、読めないものは「判定しない」で通す。
-    for (const m of src.matchAll(/^[ \t]{2,}([A-Za-z_$][\w$]*)(\?)?\s*:\s*[^;\n]+;[ \t]*$/gm)) {
-      // 同名が複数の型ブロックに出る場合は最初を採る
-      if (!map.has(m[1])) map.set(m[1], !m[2]);
-    }
+    const sf = ts.createSourceFile(tsx, fs.readFileSync(tsx, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const collectMembers = (node, map) => {
+      if (ts.isInterfaceDeclaration(node) || ts.isTypeLiteralNode(node)) {
+        for (const m of node.members) {
+          if (!ts.isPropertySignature(m)) continue;
+          const key = ts.isStringLiteral(m.name) ? m.name.text : m.name.getText();
+          const required = !m.questionToken;
+          // union の枝で割れたら「判定しない」（null）
+          map.set(key, map.has(key) && map.get(key) !== required ? null : required);
+        }
+      } else if (ts.isIntersectionTypeNode(node) || ts.isUnionTypeNode(node)) {
+        node.types.forEach((t) => collectMembers(t, map));
+      } else if (ts.isParenthesizedTypeNode(node)) collectMembers(node.type, map);
+    };
+    const visit = (node) => {
+      if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
+        const map = byType.get(node.name.text) ?? new Map();
+        collectMembers(ts.isInterfaceDeclaration(node) ? node : node.type, map);
+        byType.set(node.name.text, map);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
   }
-  optionalityCache.set(tsx, map);
-  return map;
+  declarationCache.set(tsx, byType);
+  return byType;
+}
+function declaredOptionality(tsx, name) {
+  const byType = declarationsIn(tsx);
+  const own = byType.get(`${name.replace('.', '')}Props`) ?? new Map();
+  const out = new Map();
+  for (const map of byType.values()) {
+    for (const [key, required] of map) out.set(key, out.has(key) && out.get(key) !== required ? null : required);
+  }
+  for (const [key, required] of own) out.set(key, required);
+  for (const [key, required] of out) if (required === null) out.delete(key);
+  return out;
 }
 
 /**
@@ -267,7 +295,7 @@ function collect() {
     if (!def?.props) continue;
     // 複合コンポーネント（`Card.Header`）は基底の .tsx を探す
     const tsx = tsxFor.get(name) ?? tsxFor.get(name.split('.')[0]);
-    const optionality = tsx ? declaredOptionality(tsx) : new Map();
+    const optionality = tsx ? declaredOptionality(tsx, name) : new Map();
     for (const [prop, d] of Object.entries(def.props)) {
       const values = tsx ? enumerableValues(d.tsType, tsx, literalAliases) : null;
       const entry = {};

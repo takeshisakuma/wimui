@@ -21,10 +21,10 @@
  * （`c1be9254`）の 353 行目 `{infiniteScroll.hasMore && "Loading more..."}` を
  * 検出できることを確認している（`--probe <file>` で任意のファイルを走査できる）。
  *
- * 検出するもの（`check-stories-hardcoded` と同じ考え方）:
- *   1. テキスト系 prop の生文字列（`aria-label` / `alt` / `placeholder` …）
- *   2. JSX の生テキスト子要素（2 語以上の英文）
- *   3. `&&` や `?:` で出す生の文字列リテラル（`DataGrid` の 11 件がこの形だった）
+ * 検出するもの（構文木で見る。1 語でも、行をまたいでも拾う）:
+ *   1. テキスト系 prop の生文字列（`aria-label` / `alt` / `placeholder` …）と、同名のオブジェクトの項目
+ *   2. JSX の子に置いた文字（素の文字・`&&` / `?:` / `||` の枝・テンプレート文字列）
+ *   3. `…Label` などの分割代入の既定値と、`DEFAULT_LABELS` のような表の値
  *
  * 逃がし: `i18n-ignore`（同一行）/ `i18n-ignore-next-line` /
  * `i18n-ignore-start` 〜 `i18n-ignore-end`。**固有名詞やトークン名にだけ使う。**
@@ -36,6 +36,7 @@
 import fs from "fs";
 import path from "path";
 import { globSync } from "glob";
+import ts from "typescript";
 
 const argv = process.argv.slice(2);
 const probeIdx = argv.indexOf("--probe");
@@ -44,72 +45,88 @@ const probeFiles = probeIdx >= 0 ? argv.slice(probeIdx + 1) : [];
 const files =
   probeFiles.length > 0
     ? probeFiles
-    : globSync("src/components/**/*.tsx", { posix: true }).filter(
-        (f) => !f.endsWith(".test.tsx") && !f.endsWith(".stories.tsx"),
+    : globSync("src/components/**/*.{ts,tsx}", { posix: true }).filter(
+        (f) => !/\.(test|stories|d)\.tsx?$/.test(f),
       );
 
-/** URL / CSS 値 / トークン / 単語 1 つの識別子などは対象外。 */
-const IGNORE_VALUE = /^(https?:|var\(|#|\d|[A-Z_]+$|[a-z-]+$)|@[a-z]+\.|@example|@wim/;
+/** 画面か読み上げに出る属性。オブジェクトの同名の項目（`{ label: "AND" }`）にも使う。 */
+const TEXT_PROPS =
+  /^(aria-label|aria-roledescription|aria-valuetext|aria-description|alt|placeholder|title|label|description|content|caption|message|helperText|emptyText|loadingText|emptyMessage)$/;
+
+/** 分割代入の既定値（`sleepTimer: sleepTimerLabel = "…"`）と `labels` の表（`ariaChart: "…"`）の名前。 */
+const TEXT_NAMES = /(label|text|title|placeholder|message|description|caption|alt)$/i;
+const LABEL_TABLE = /labels$/i;
+
+const hasWord = (s) => /\p{L}{2,}/u.test(s);
+/** 大文字で始まる語か、2 語以上。`"primary"` のような値と区別する（JSX の子には使わない）。 */
+const looksWritten = (s) => /^[\s\p{P}\p{S}\d]*\p{Lu}/u.test(s) || /\p{L}{2,}\s+\p{L}{2,}/u.test(s);
 
 /**
- * CSS の値は「2 語以上の英字」に見えるが UI テキストではない
- * （`transform 0.4s cubic-bezier(...)` / `all var(--wim-duration-base) ...` など）。
- * 関数記法・単位付き数値・CSS 変数のいずれかを含むものは値とみなす。
+ * **行ごとの正規表現をやめて構文木で見る**（2026-12-31）。以前の形は「1 行に収まる・2 語以上・`&&` か `?:` の
+ * 右」しか見ておらず、`Value: {d.value}`・`>NOT</Switch>`・`{ label: "AND" }`・`` `Track ${i}` ``・既定値の
+ * `"Sleep Timer (15m)"` の 6 件が緑のまま出荷されていた。しかも AND / OR / NOT は訳が 3 言語とも用意してあった。
  */
-const LOOKS_LIKE_CSS = /var\(|[a-z-]+\([^)]*\)|\b\d+(\.\d+)?(px|s|ms|deg|%|em|rem|vh|vw)\b/;
-const TEXT_PROPS =
-  "(?:aria-label|alt|placeholder|title|label|description|content|caption|message|helperText|emptyText|loadingText|emptyMessage)";
+function scan(file) {
+  const src = fs.readFileSync(file, "utf8");
+  const lines = src.split("\n");
+  const ignored = new Set();
+  let block = false;
+  lines.forEach((line, i) => {
+    if (line.includes("i18n-ignore-start")) block = true;
+    if (block || line.includes("i18n-ignore")) ignored.add(i);
+    if (line.includes("i18n-ignore-next-line")) ignored.add(i + 1);
+    if (line.includes("i18n-ignore-end")) block = false;
+  });
+  const kind = file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kind);
+
+  const report = (node, how, text) => {
+    // JSX の子は改行から始まるので、文字が始まる行で数える
+    const start = node.getStart() + (ts.isJsxText(node) ? text.length - text.trimStart().length : 0);
+    const line = sf.getLineAndCharacterOfPosition(start).line;
+    if (!ignored.has(line)) results.push({ file, line: line + 1, kind: how, text: text.trim().slice(0, 80) });
+  };
+  const strings = (e, how, strict) => {
+    if (!e) return;
+    const check = (text) => {
+      if (hasWord(text) && (!strict || looksWritten(text))) report(e, how, text);
+    };
+    if (ts.isStringLiteralLike(e)) check(e.text);
+    else if (ts.isTemplateExpression(e)) check([e.head.text, ...e.templateSpans.map((s) => s.literal.text)].join("…"));
+    else if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e)) strings(e.expression, how, strict);
+    else if (ts.isConditionalExpression(e)) {
+      strings(e.whenTrue, how, strict);
+      strings(e.whenFalse, how, strict);
+    } else if (ts.isBinaryExpression(e)) {
+      if (e.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) strings(e.left, how, strict);
+      strings(e.right, how, strict);
+    }
+  };
+  const isLabelTable = (node) =>
+    ts.isObjectLiteralExpression(node.parent) &&
+    ts.isVariableDeclaration(node.parent.parent) &&
+    LABEL_TABLE.test(node.parent.parent.name.getText());
+  const visit = (node) => {
+    if (ts.isJsxText(node)) {
+      if (hasWord(node.text)) report(node, "child", node.text);
+    } else if (ts.isJsxExpression(node) && !ts.isJsxAttribute(node.parent)) {
+      strings(node.expression, "expr", false);
+    } else if (ts.isJsxAttribute(node) && TEXT_PROPS.test(node.name.getText()) && node.initializer) {
+      strings(ts.isJsxExpression(node.initializer) ? node.initializer.expression : node.initializer, "prop", true);
+    } else if (ts.isBindingElement(node) && TEXT_NAMES.test(node.name.getText())) {
+      strings(node.initializer, "default", true);
+    } else if (ts.isPropertyAssignment(node)) {
+      if (TEXT_PROPS.test(node.name.getText().replace(/["']/g, "")) || isLabelTable(node)) {
+        strings(node.initializer, "object", true);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+}
 
 const results = [];
-
-for (const file of files) {
-  if (!fs.existsSync(file)) continue;
-  const lines = fs.readFileSync(file, "utf8").split("\n");
-  let ignoreBlock = false;
-
-  lines.forEach((line, i) => {
-    if (line.includes("i18n-ignore-start")) { ignoreBlock = true; return; }
-    if (line.includes("i18n-ignore-end")) { ignoreBlock = false; return; }
-    if (ignoreBlock) return;
-    if (line.includes("i18n-ignore")) return;
-    if (i > 0 && lines[i - 1].includes("i18n-ignore-next-line")) return;
-    // コメント行と型定義行（`"asc" | "desc"` のようなユニオン）は対象外
-    if (/^\s*(\/\/|\/?\*)/.test(line)) return;
-    if (/^\s*\w+\??:\s*.*\|/.test(line)) return;
-
-    // 1) テキスト系 prop の生文字列
-    const propRe = new RegExp(`\\b${TEXT_PROPS}="([^"]*[A-Za-z]{2,}[^"]*)"`, "g");
-    let pm;
-    while ((pm = propRe.exec(line)) !== null) {
-      if (!IGNORE_VALUE.test(pm[1]) && !LOOKS_LIKE_CSS.test(pm[1])) {
-        results.push({ file, line: i + 1, kind: "prop", text: pm[0].slice(0, 80) });
-      }
-    }
-
-    // 2) JSX の生テキスト子要素（2 語以上）
-    const childRe = />([^<>{}`]*[A-Za-z]{2,}\s+[A-Za-z][^<>{}`]*)</g;
-    let cm;
-    while ((cm = childRe.exec(line)) !== null) {
-      const v = cm[1].trim();
-      if (v && !IGNORE_VALUE.test(v) && !LOOKS_LIKE_CSS.test(v)) {
-        results.push({ file, line: i + 1, kind: "child", text: v.slice(0, 80) });
-      }
-    }
-
-    // 3) `&&` / `?:` の右辺に置かれた文字列リテラル。
-    //    `DataGrid` の `{hasMore && "Loading more..."}` がこの形だった。
-    //    文の途中に見える英語（2 語以上、または 3 文字以上 + 句読点）を拾う。
-    const exprRe = /(?:&&|\?|:)\s*"([^"]*[A-Za-z]{2,}[^"]*)"/g;
-    let em;
-    while ((em = exprRe.exec(line)) !== null) {
-      const v = em[1];
-      const looksLikeSentence = /\s/.test(v.trim()) || /[.!?…]/.test(v);
-      if (looksLikeSentence && !IGNORE_VALUE.test(v) && !LOOKS_LIKE_CSS.test(v)) {
-        results.push({ file, line: i + 1, kind: "expr", text: `"${v}"`.slice(0, 80) });
-      }
-    }
-  });
-}
+for (const file of files) if (fs.existsSync(file)) scan(file);
 
 /**
  * ラチェット。減らしたらこの値を下げてコミットする。**増やすことは許さない。**
@@ -121,8 +138,6 @@ for (const file of files) {
  * PhoneInput の国名 → form:phone.countries.* / Carousel → components:carousel.*）。
  * **残る 1 件は GanttChart の "Gantt Chart" で、意図して残した。** charts は翻訳を 1 つも読んでおらず、読ませると
  * 翻訳の塊が丸ごと入って `wimui/charts` が 12.5 → 21.84 kB になる（docs/rules/build.md の 2026-10-04 の見直し）。
- * **この検査は空白か句読点を含む文字列しか拾わない。** 1 語のラベル（"Equals" / "Japan"）は同じ直書きでも数えて
- * いなかった（26 件のうち演算子は 20 と出ていたが、実際の行は 27）。件数は「直書きの数」ではない。
  */
 const BASELINE = 1;
 

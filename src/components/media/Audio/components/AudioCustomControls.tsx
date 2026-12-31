@@ -98,7 +98,7 @@ export function AudioCustomControls({
     shuffle = t("audio.shuffle"),
     playbackSpeed = t("playback.speed"),
     bassBoost = t("audio.bass_boost"),
-    sleepTimer: sleepTimerLabel = "Sleep Timer (15m)",
+    sleepTimer: sleepTimerLabel = t("audio.sleep_timer"),
   } = labels;
 
   const repeatTitle =

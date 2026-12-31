@@ -716,7 +716,8 @@
     "repeat_single": "1 曲リピート",
     "repeat_all": "全曲リピート",
     "shuffle": "シャッフル",
-    "bass_boost": "低音ブースト"
+    "bass_boost": "低音ブースト",
+    "sleep_timer": "スリープタイマー（15分）"
   },
   "imageCompare": {
     "handle": "ドラッグして比較"
@@ -726,6 +727,7 @@
     "fit_contain": "全体を表示",
     "fit_cover": "画面を埋める",
     "fit_fill": "引き伸ばす",
-    "fit_scale_down": "縮小のみ"
+    "fit_scale_down": "縮小のみ",
+    "track": "トラック {{number}}"
   }
 }

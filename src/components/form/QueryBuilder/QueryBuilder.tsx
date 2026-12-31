@@ -70,6 +70,12 @@ export interface QueryBuilderLabels {
   addGroupLabel?: string;
   regionAriaLabel?: string;
   combinatorAriaLabel?: string;
+  /** Text of the AND option. Also names the group ("AND group"). */
+  andLabel?: string;
+  /** Text of the OR option. Also names the group ("OR group"). */
+  orLabel?: string;
+  /** Text of the NOT switch. */
+  notLabel?: string;
   operators?: Record<string, string>;
 }
 
@@ -212,6 +218,9 @@ export const QueryBuilder = ({
     addGroupLabel = t("query.builder.add_group"),
     regionAriaLabel = t("query.builder.region_label"),
     combinatorAriaLabel = t("query.builder.combinator"),
+    andLabel = t("query.builder.and"),
+    orLabel = t("query.builder.or"),
+    notLabel = t("query.builder.not"),
     operators: operatorOverrides = {},
   } = labels;
 
@@ -347,7 +356,7 @@ export const QueryBuilder = ({
 
   // `number` は上から順の番号（入れ子は「3.1」）。どの行も同じ名前だと、読み上げで区別できない（T460）
   const renderGroup = (group: QueryGroup, depth: number, isExcluded: boolean, number = "") => {
-    const combinator = group.combinator.toUpperCase();
+    const combinator = group.combinator === "or" ? orLabel : andLabel;
     const groupLabel = number
       ? t("query.builder.group_numbered", { number, combinator })
       : t("query.builder.group_root", { combinator });
@@ -367,8 +376,8 @@ export const QueryBuilder = ({
             <SegmentedControl
               size="md"
               options={[
-                { label: "AND", value: "and" },
-                { label: "OR", value: "or" },
+                { label: andLabel, value: "and" },
+                { label: orLabel, value: "or" },
               ]}
               value={group.combinator}
               onChange={(val) => handleUpdate(group.id, { combinator: val as "and" | "or" })}
@@ -383,7 +392,7 @@ export const QueryBuilder = ({
               size="md"
               checked={group.not}
               onChange={(e) => handleUpdate(group.id, { not: e.target.checked })}
-            >NOT</Switch>
+            >{notLabel}</Switch>
           </div>
           {depth > 0 && (
             <IconButton

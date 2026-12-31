@@ -11,7 +11,10 @@ on:
       # 自分と無関係な差分で落ちた。CI-6 で 3 → 6 に揃えたときの取りこぼし。
       - "sandbox/**"
       - "public/locales/**"
+      - "public/demo/**"
+      - "public/images/**"
       - "vrt/vrt.spec.ts"
+      - "vrt/nondeterministic-stories.js"
       - "vrt/story-ready.ts"
       - "playwright.config.ts"
       - "scripts/ci-install-playwright.sh"
@@ -51,7 +54,10 @@ on:
       # 自分と無関係な差分で落ちた。CI-6 で 3 → 6 に揃えたときの取りこぼし。
       - "sandbox/**"
       - "public/locales/**"
+      - "public/demo/**"
+      - "public/images/**"
       - "vrt/vrt.spec.ts"
+      - "vrt/nondeterministic-stories.js"
       - "vrt/story-ready.ts"
       - "playwright.config.ts"
       - "scripts/ci-install-playwright.sh"

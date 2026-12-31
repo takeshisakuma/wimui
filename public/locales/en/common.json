@@ -716,7 +716,8 @@
     "repeat_single": "Repeat One",
     "repeat_all": "Repeat All",
     "shuffle": "Shuffle",
-    "bass_boost": "Bass Boost"
+    "bass_boost": "Bass Boost",
+    "sleep_timer": "Sleep Timer (15m)"
   },
   "imageCompare": {
     "handle": "Drag to compare"
@@ -726,6 +727,7 @@
     "fit_contain": "Contain",
     "fit_cover": "Cover",
     "fit_fill": "Fill",
-    "fit_scale_down": "Scale Down"
+    "fit_scale_down": "Scale Down",
+    "track": "Track {{number}}"
   }
 }

@@ -10,6 +10,8 @@ on:
     paths:
       - "src/**"
       - "stories/**"
+      - "sandbox/**"
+      - "public/locales/**"
       - "vrt/tap-target.spec.ts"
       - "vrt/story-ready.ts"
       - "playwright.config.ts"
@@ -29,6 +31,8 @@ on:
     paths:
       - "src/**"
       - "stories/**"
+      - "sandbox/**"
+      - "public/locales/**"
       - "vrt/tap-target.spec.ts"
       - "vrt/story-ready.ts"
       - "playwright.config.ts"

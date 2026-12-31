@@ -77,6 +77,21 @@ const CASES = [
     expect: true,
     match: /Input\.intent: 受け付けなくなった値 "danger"/,
   },
+  {
+    name: 'P7. 別の型に同名の必須の項目を足しても鳴らない（2026-12-31。Dashboard の context で誤報した）',
+    file: 'src/components/overlay/Dialog/Dialog.tsx',
+    find: 'export interface DialogProps',
+    put: 'interface ProveContext {\n  closeOnOverlayClick: boolean;\n}\nexport interface DialogProps',
+    expect: false,
+  },
+  {
+    name: 'P8. 内部の型に同名の必須の項目があっても、props の側を必須にすると鳴る（以前は見えなかった）',
+    file: 'src/components/overlay/Dialog/Dialog.tsx',
+    find: '  open?: boolean;',
+    put: '  open: boolean;',
+    expect: true,
+    match: /Dialog\.open: 任意 → 必須/,
+  },
 ];
 
 const original = fs.readFileSync(TARGET, 'utf8');

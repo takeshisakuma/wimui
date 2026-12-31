@@ -5,7 +5,7 @@
     "effects_motion": "Motion",
     "effects_motion_base": "Base Easing",
     "effects_motion_desc": "Duration and easing definitions to maintain consistent animation quality.",
-    "effects_motion_guideline": "Defines highly responsive motion. Hover and click interactions are ultra-fast (83ms-167ms), while entrances like dialogs feature natural deceleration (250ms-333ms). Prioritize using var(--transition-base) or specific easing tokens.",
+    "effects_motion_guideline": "Hover and click feedback is fast (83ms–167ms); surfaces that open, such as dialogs, take 250ms–333ms and decelerate. Use var(--wim-transition-base) or the --wim-duration-* and --wim-easing-* tokens instead of raw values.",
     "effects_motion_out_back": "Out Back",
     "effects_motion_out_back_desc": "Overshoots slightly before settling. Kept as a token, but components do not use it: check:component-slop fails on it (T267).",
     "effects_motion_spring": "Spring",
