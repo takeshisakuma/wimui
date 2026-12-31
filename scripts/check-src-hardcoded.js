@@ -14,8 +14,7 @@
  * **2026-08-01 の実測は 27 件**（`QueryBuilder` 20 / `PhoneInput` 4 /
  * `Carousel` 2 / `GanttChart` 1）。起票時の 11 件は `DataGrid` の分で、
  * そこは解消済みだが**別のコンポーネントに同じ形が残っていた**。
- * 起票時の設計どおり**ラチェットで開始**し、減らすたびに基準を下げ、
- * 0 になったらハードゲートにする。
+ * 起票時の設計どおり、残っている場所を一覧に凍結して増加だけを止める。
  *
  * **受け入れ条件は過去のコミットで実証した**: T40 起票時の `DataGrid.tsx`
  * （`c1be9254`）の 353 行目 `{infiniteScroll.hasMore && "Loading more..."}` を
@@ -31,12 +30,14 @@
  *
  * Usage:
  *   node scripts/check-src-hardcoded.js
+ *   node scripts/check-src-hardcoded.js --update   # 一覧（src-hardcoded-baseline.json）を書き直す
  *   node scripts/check-src-hardcoded.js --probe path/to/file.tsx
  */
 import fs from "fs";
 import path from "path";
 import { globSync } from "glob";
 import ts from "typescript";
+import { comparePlaces } from "./lib/place-baseline.js";
 
 const argv = process.argv.slice(2);
 const probeIdx = argv.indexOf("--probe");
@@ -129,7 +130,7 @@ const results = [];
 for (const file of files) if (fs.existsSync(file)) scan(file);
 
 /**
- * ラチェット。減らしたらこの値を下げてコミットする。**増やすことは許さない。**
+ * 残っている場所の一覧。**増やすことは許さない。**
  * 内訳（2026-08-01）: QueryBuilder 20（演算子ラベル）/ PhoneInput 4（国名と
  * "Select country"）/ Carousel 2（DEFAULT_LABELS）/ GanttChart 1。
  * 2026-10-04: PhoneInput の "Select country" を翻訳キー（form:phone.select_country）へ移して 26（T295）。
@@ -139,7 +140,7 @@ for (const file of files) if (fs.existsSync(file)) scan(file);
  * **残る 1 件は GanttChart の "Gantt Chart" で、意図して残した。** charts は翻訳を 1 つも読んでおらず、読ませると
  * 翻訳の塊が丸ごと入って `wimui/charts` が 12.5 → 21.84 kB になる（docs/rules/build.md の 2026-10-04 の見直し）。
  */
-const BASELINE = 1;
+const BASELINE = "scripts/src-hardcoded-baseline.json";
 
 const scope = probeFiles.length > 0 ? `${probeFiles.length} probe file(s)` : `${files.length} files`;
 console.log(`--- src の生 UI 文字列 (${scope}) ---\n`);
@@ -154,20 +155,17 @@ if (probeFiles.length > 0) {
   process.exit(results.length > 0 ? 1 : 0);
 }
 
-console.log(`\nsrc の生 UI 文字列: ${results.length} 件（baseline: ${BASELINE}）`);
+console.log(`\nsrc の生 UI 文字列: ${results.length} 件`);
 
-if (results.length > BASELINE) {
-  console.error(
-    "\n✗ 増えている。`useWimTranslation()` の `t()` と型付きキー（`WimI18nKey`）に通すこと。" +
-      "\n  固有名詞・トークン名など意図的な英語なら `i18n-ignore-next-line` で逃がす（理由をコメントに書く）。",
-  );
-  process.exit(1);
-}
-
-if (results.length < BASELINE) {
-  console.log(
-    `  減ったので scripts/check-src-hardcoded.js の BASELINE を ${results.length} に下げてコミットしてください。`,
-  );
-}
-
-console.log("✓ baseline を超えていません。");
+const ok = comparePlaces({
+  places: results.map((r) => ({
+    key: `${r.file} :: [${r.kind}] ${r.text.replace(/\s+/g, " ")}`,
+    where: `${r.line} 行目`,
+  })),
+  baseline: BASELINE,
+  updateCommand: "npm run audit:src-i18n:update",
+  advice:
+    "  `useWimTranslation()` の `t()` と型付きキー（`WimI18nKey`）に通すこと。" +
+    "\n  固有名詞・トークン名など意図的な英語なら `i18n-ignore-next-line` で逃がす（理由をコメントに書く）。",
+});
+process.exit(ok ? 0 : 1);

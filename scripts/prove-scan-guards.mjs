@@ -5,7 +5,7 @@
  *
  * 対象: check:ci-paths / check:scss-layer / check:src-hardcoded / check:doc-token-refs /
  * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded / audit:hardcoded /
- * check:intent-text / check:choice-matrix / i18n:check:ignore（この 3 つは、件数が同じでも場所が替われば鳴るか）。
+ * check:intent-text / check:choice-matrix / i18n:check:ignore（この 3 つと check:src-hardcoded は、件数が同じでも場所が替われば鳴るか）。
  * どれも「緑だったのに、見ていない形の違反が出荷されていた」もの。違反は、実際に見落としていた形で作る。
  *
  * Usage: npm run prove:scan-guards
@@ -74,6 +74,14 @@ const CASES = [
   { guard: "check-src-hardcoded.js", name: "分割代入の既定値", file: QB, find: 'orLabel = t("query.builder.or")', put: 'orLabel = "OR"', match: /\[default\] {2}OR/ },
   { guard: "check-src-hardcoded.js", name: "テンプレート文字列", file: QB, find: "{notLabel}</Switch>", put: "{`Group ${depth}`}</Switch>", match: /\[expr\] {2}Group/ },
   { guard: "check-src-hardcoded.js", name: "値の文字列は鳴らない", file: QB, find: '<Switch\n              size="md"', put: '<Switch\n              data-kind="Not"\n              size="md"', quiet: true },
+  {
+    guard: "check-src-hardcoded.js",
+    name: "残してある 1 件を、別の直書きに替える（件数は同じ）",
+    file: "src/components/charts/GanttChart/GanttChart.tsx",
+    find: "Gantt Chart",
+    put: "Project Schedule",
+    match: /\+ .*Project Schedule[\s\S]*- .*Gantt Chart/,
+  },
   { guard: "check-doc-token-refs.js" },
   {
     guard: "check-doc-token-refs.js",
