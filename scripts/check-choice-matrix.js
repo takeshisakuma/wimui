@@ -12,25 +12,24 @@
  * **docs がそれに答えられなかった**こと。答えを持つ資料はあったが導線が無く、
  * 節の中身は同語反復だった。
  *
- * このガードは**増やさないこと**だけを保証する（ラチェット）。全部を書き直すのは
+ * このガードは**増やさないこと**だけを保証する（今ある場所を一覧に凍結する）。全部を書き直すのは
  * 別の作業で、迷う組から順に埋める。
  *
  * 判定: 値からコンポーネント名・定型の枠を取り除いて、**残りが決まり文句だけ**なら
  * 同語反復とみなす。名前を変えただけの文もここで捕まる。
  *
- * Usage: node scripts/check-choice-matrix.js [--list]
+ * Usage: node scripts/check-choice-matrix.js [--list | --update]
  */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { resolveLocale } from "./lib/locale-keys.js";
+import { comparePlaces } from "./lib/place-baseline.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LOCALE_DIR = "public/locales/en";
-// 2026-08-11 実測 146（self 73 + alt 73）→ 2026-09-23 実測 141。減らすのは歓迎、増やすのは不可。
-// **母数も一緒に記録する**（141 / 263 件）── 件数だけ凍結すると、選択資料そのものが
-// 減って件数が下がった場合と、同語反復を直して下がった場合を、次に読む人が区別できない。
-const BASELINE = 141;
+// 同語反復のままのキーの一覧。2026-08-11 は 146 件、2026-12-31 は 141 件（母数 266 件）。
+const BASELINE = "scripts/choice-matrix-baseline.json";
 
 /**
  * 軸 4（T223・2026-08-28）: **表の直前に置く導入文が定型文になっていないか。**
@@ -211,7 +210,7 @@ function main() {
 
   console.log("--- check:choice-matrix（選択の指針が同語反復になっていないか） ---\n");
   console.log(
-    `選択の指針: ${entries.length} 件中 **${empty.length} 件が同語反復**（baseline: ${BASELINE}）\n`,
+    `選択の指針: ${entries.length} 件中 **${empty.length} 件が同語反復**\n`,
   );
 
   if (process.argv.includes("--list")) {
@@ -285,24 +284,16 @@ function main() {
     process.exit(1);
   }
 
-  if (empty.length > BASELINE) {
-    console.error(
-      `✗ 同語反復が ${empty.length - BASELINE} 件増えている。\n` +
-        "  「その機能が必要なときに使う」は指針ではない。**選ばない理由**か、\n" +
-        "  **相手と分かれる一点**を書くこと（例: `docs/SelectionSelection.mdx` の\n" +
-        "  「SegmentedControl vs ToggleGroup」＝押したあとに何が起きるか）。",
-    );
-    process.exit(1);
-  }
-
-  if (empty.length < BASELINE) {
-    console.log(
-      `✓ ${BASELINE - empty.length} 件減っている。scripts/check-choice-matrix.js の BASELINE を ${empty.length} に下げること。`,
-    );
-    process.exit(0);
-  }
-
-  console.log("✓ 増えていません。");
+  const ok = comparePlaces({
+    places: empty.map((e) => ({ key: `${e.file} :: ${e.key}` })),
+    baseline: BASELINE,
+    updateCommand: "npm run check:choice-matrix:update",
+    advice:
+      "  「その機能が必要なときに使う」は指針ではない。**選ばない理由**か、\n" +
+      "  **相手と分かれる一点**を書くこと（例: `docs/SelectionSelection.mdx` の\n" +
+      "  「SegmentedControl vs ToggleGroup」＝押したあとに何が起きるか）。",
+  });
+  if (!ok) process.exit(1);
 }
 
 // 直接実行のときだけ走らせる。**import しただけで走ると、この検査を再利用できない**

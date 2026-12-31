@@ -15,8 +15,8 @@
  *                     （ハードゲート、baseline 0）
  *   3. propBacked   — prop があるのに style で書いている（ルール 3 の本体。ハードゲート、baseline 0）
  *   4. styleOverride — インライン style の既定値上書き（padding/margin/borderRadius = 0）と
- *                     px 直書き（gap:"16px" 等）。**ラチェット方式**（現状値を凍結し増加をブロック）。
- *                     既存 `PX_BASELINE`（check-hardcoded-values.js）と同じ運用。
+ *                     px 直書き（gap:"16px" 等）。**今ある場所を一覧に凍結**し、増加をブロックする
+ *                     （scripts/slop-style-baseline.json）。
  *                     MDX の <style> ブロックは CSS 宣言（`padding: 24px;`）として同じ 2 種を見る。
  *   5. intentSurface — インライン style で **intent の面色**を background に敷いている箇所（T52）。
  *                     ハードゲート（baseline 0）＋ `intent-surface-ok` で個別に逃がす。
@@ -34,12 +34,13 @@
  *   node scripts/check-slop.js --probe <file...>  # 指定ファイルだけを intentSurface で見る
  *                                                 （過去のコミットを流し込む受け入れ条件の検証用）
  *
- * ベースラインを下回ったら STYLE_OVERRIDE_BASELINE を実測値まで下げてコミットすること。
+ * 直して減ったら `npm run check:slop:update` で一覧を書き直してコミットすること。
  */
 import fs from 'fs';
 import { globSync } from 'glob';
+import { comparePlaces } from './lib/place-baseline.js';
 
-// --- ラチェット基準（既定値上書き＋px 直書きの合計）。増やさない・減らしたら更新する。 ---
+// --- 既定値上書き＋px 直書きの、残っている場所の一覧。増やさない・減らしたら更新する。 ---
 // 2026-07-26 の実測 52 件で凍結（stories/Patterns 40 / docs 10 / sandbox 2）。
 // docs は T16 で 66 → 10 へ削減。残る 10 件は**トークンが対応しない値**で、
 // 寄せるとかえって嘘になるため意図的に残している:
@@ -48,11 +49,11 @@ import { globSync } from 'glob';
 //   - h2 のブラウザ既定リセット（margin: 0）
 //   - PCCS.mdx の margin-bottom: 60px（最も近い 5xl=35.2px とは 25px 差）
 // stories/Patterns の 40 件・sandbox の 2 件も同様に、対応するトークンが無い
-// 実寸（min(380px,100%) 等）が中心。減らしたらこの値を下げること。
+// 実寸（min(380px,100%) 等）が中心。
 // 2026-08-02: 50 → 48。T52 のガードで見つかったメンテナンス画面の孤島を `Result`
 // （`iconSurface`）へ寄せた結果、80px の直書き 2 件が消えた。
 // 2026-08-08: 48 → 47。ComparisonTable の maxWidth / margin:0 auto を CSS クラスへ寄せた。
-const STYLE_OVERRIDE_BASELINE = 47;
+const STYLE_BASELINE = 'scripts/slop-style-baseline.json';
 
 // --- 辞書は単一ソース（SSOT）から読む。同じ JSON を generate-llms.js も読み、llms.txt に反映する。 ---
 // 辞書を増やすときは scripts/slop-dictionary.json だけを編集し、`npm run llms:build` で llms.txt を再生成する。
@@ -126,8 +127,8 @@ const COPY_SCAN_FILES = [
 const isAuditComparison = (file) => file.startsWith('stories/Audit/');
 
 // 対象は常に全量。lint-staged は staged ファイルだけを渡してくるが、それで絞ると
-// styleHits の合計がベースラインを必ず下回り、ラチェットが素通りしてしまう
-// （合計を凍結する方式なので、部分集合と全体の基準を比べても意味がない）。
+// 渡されなかったファイルの分が「もう当てはまらない場所」と報告されてしまう
+// （全体の一覧と、部分集合を比べても意味がない）。
 // 走査対象は数百ファイル程度なので、毎回全量で数える。引数は互換のため無視する。
 const TSX_GLOBS = ['stories/Patterns/**/*.tsx', 'sandbox/**/*.tsx'];
 const MDX_GLOBS = ['docs/*.mdx'];
@@ -148,7 +149,10 @@ const composedFiles =
 const mdxFiles = MDX_GLOBS.flatMap((g) => globSync(g, { posix: true })).filter((f) => fs.existsSync(f));
 
 const gradientHits = [];
+/** 場所の名前は「ファイル :: 種類 :: その行」。行番号は入れない（lib/place-baseline.js）。 */
 const styleHits = [];
+const addStyleHit = (file, loc, kind, line) =>
+  styleHits.push({ key: `${file} :: [${kind}] ${line.trim()}`, where: `${loc.slice(file.length + 1)} 行目` });
 const propBackedHits = [];
 const intentSurfaceHits = [];
 
@@ -186,7 +190,7 @@ const bgValues = (line) =>
  * 禁止例のインライン style を引用した瞬間、ラチェットが 47 → 48 になって赤くなった
  * ＝**規則を実装の隣に書き残せない**。
  *
- * **重いのは逆向き** ── ラチェットは総数しか見ないので、
+ * **重いのは逆向き** ── 当時は総数しか見なかったので、
  * **コメントに紛れた 1 件を消せば実コードを 1 件増やしても通ってしまう**。
  * 数える対象を実コードだけに揃えないと、ラチェットの数字は信用できない。
  *
@@ -308,9 +312,9 @@ for (const file of composedFiles) {
     const inStyle = styleDepth > 0 || opensHere;
     if (inStyle) {
       if (DEFAULT_OVERRIDE_RE.test(line)) {
-        styleHits.push(`${loc} [default-override] ${line.trim().slice(0, 80)}`);
+        addStyleHit(file, loc, 'default-override', line);
       } else if (PX_LITERAL_RE.test(line) && !/var\(/.test(line)) {
-        styleHits.push(`${loc} [px-literal] ${line.trim().slice(0, 80)}`);
+        addStyleHit(file, loc, 'px-literal', line);
       }
       // 逃がすときは理由を書けるよう、同じ行と**直前の連続したコメント行**を見る。
       // 1 行前だけだと、理由を複数行で書いた瞬間に効かなくなる（実装中に踏んだ）。
@@ -364,9 +368,9 @@ for (const file of mdxFiles) {
         gradientHits.push(`${loc}: ${line.trim().slice(0, 100)}`);
       }
       if (CSS_DEFAULT_OVERRIDE_RE.test(line)) {
-        styleHits.push(`${loc} [default-override] ${line.trim().slice(0, 80)}`);
+        addStyleHit(file, loc, 'default-override', line);
       } else if (CSS_PX_LITERAL_RE.test(line) && !/var\(/.test(line)) {
-        styleHits.push(`${loc} [px-literal] ${line.trim().slice(0, 80)}`);
+        addStyleHit(file, loc, 'px-literal', line);
       }
     });
   }
@@ -720,22 +724,26 @@ if (propBackedHits.length > 0) {
 // 3 領域それぞれの内訳。合計だけだと「どこが増えたか」が分からずラチェットを更新しづらい。
 const area = (h) =>
   h.startsWith('sandbox/') ? 'sandbox' : h.startsWith('docs/') ? 'docs' : 'stories/Patterns';
-const byArea = styleHits.reduce((acc, h) => ((acc[area(h)] = (acc[area(h)] ?? 0) + 1), acc), {});
+const byArea = styleHits.reduce((acc, h) => ((acc[area(h.key)] = (acc[area(h.key)] ?? 0) + 1), acc), {});
 const breakdown = Object.entries(byArea)
   .sort((a, b) => b[1] - a[1])
   .map(([k, v]) => `${k} ${v}`)
   .join(' / ');
 
-console.log(`\nインライン style の既定値上書き＋px 直書き: ${styleHits.length} 件（${breakdown}）（baseline: ${STYLE_OVERRIDE_BASELINE}）`);
-if (styleHits.length > STYLE_OVERRIDE_BASELINE) {
-  console.log(`[FAIL] ベースライン超過。既定値の style 上書き（padding/margin/borderRadius: 0）や`);
-  console.log(`       px 直書き（gap:"16px" 等）を増やさないこと。余白・サイズは --wim-spacing-* トークンを使う。`);
-  const diff = styleHits.length - STYLE_OVERRIDE_BASELINE;
-  console.log(`\n超過候補（全 ${styleHits.length} 件中、直近 ${Math.max(diff, 10)} 件）:`);
-  for (const h of styleHits.slice(-Math.max(diff, 10))) console.log(`  ${h}`);
+console.log(`\nインライン style の既定値上書き＋px 直書き: ${styleHits.length} 件（${breakdown}）`);
+// probe は渡されたファイルしか見ないので、全体の一覧とは比べない
+if (
+  probeFiles.length === 0 &&
+  !comparePlaces({
+    places: styleHits,
+    baseline: STYLE_BASELINE,
+    updateCommand: 'npm run check:slop:update',
+    advice:
+      '  既定値の style 上書き（padding/margin/borderRadius: 0）や px 直書き（gap:"16px" 等）を増やさないこと。\n' +
+      '  余白・サイズは --wim-spacing-* トークンを使う。',
+  })
+) {
   failed = true;
-} else if (styleHits.length < STYLE_OVERRIDE_BASELINE) {
-  console.log(`ベースラインを ${styleHits.length} に更新できます（scripts/check-slop.js の STYLE_OVERRIDE_BASELINE）。`);
 }
 
 if (failed) {

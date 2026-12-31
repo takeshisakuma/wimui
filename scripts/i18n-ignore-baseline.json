@@ -1,0 +1,26 @@
+{
+  "comment": "stories/ で i18n-ignore を付けている場所（scripts/check-i18n-ignore.js）。足すときは、固有名詞・トークン名など意図的な英語かを確かめる。",
+  "known": [
+    "stories/Audit/AIFamilyAudit.stories.tsx :: <SourceCitation title=\"React Documentation\" url=\"https://react.dev/\" index={1} description={t(\"audit:ai_source_react_desc\")} /> （3 行）",
+    "stories/Audit/AIFamilyAudit.stories.tsx :: const sampleModels = [ （5 行）",
+    "stories/Audit/AIFamilyAudit.stories.tsx :: title=\"deployment.log\"",
+    "stories/Audit/AestheticsFamilyAudit.stories.tsx :: <Box p=\"lg\" radius=\"md\" style={{ background: \"var(--wim-color-surface)\", boxShadow: \"var(--wim-shadow-sm)\" }}> （9 行）",
+    "stories/Audit/AestheticsFamilyAudit.stories.tsx :: <Card className=\"glass-sm\" padding=\"md\"> （12 行）",
+    "stories/Audit/AestheticsFamilyAudit.stories.tsx :: <Title tag=\"h4\" size=\"md\">WIM UI</Title>",
+    "stories/Audit/SkeletonFamilyAudit.stories.tsx :: <ComponentGroup label={`${t(\"audit:label_loading_overlay\")} — backdropVariant: dark / light`}>",
+    "stories/Audit/SkeletonFamilyAudit.stories.tsx :: <ComponentGroup label={`${t(\"audit:label_loading_overlay\")} — blur: none / sm / md / lg`}>",
+    "stories/Audit/SkeletonFamilyAudit.stories.tsx :: label={`${t(\"audit:label_skeleton\")} — animation: ${animation}`}",
+    "stories/ai/CodeDiffViewer/CodeDiffViewer.stories.tsx :: before: `import { useState } from \"react\"; （26 行）",
+    "stories/ai/ModelSelector/ModelSelector.stories.tsx :: const MODELS: ModelOption[] = [ （38 行）",
+    "stories/ai/ThoughtProcess/ThoughtProcess.stories.tsx :: <ul> （5 行）",
+    "stories/ai/ThreadList/ThreadList.stories.tsx :: return [ （6 行）",
+    "stories/form/CopyButton/CopyButton.stories.tsx :: value: \"Large CopyButton\",",
+    "stories/form/CopyButton/CopyButton.stories.tsx :: value: \"Small CopyButton\",",
+    "stories/form/TagInput/TagInput.stories.tsx :: <TagInput value={tags} onChange={setTags} placeholder=\"frontend\" />",
+    "stories/layout/Header/Header.stories.tsx :: {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div>",
+    "stories/layout/Header/Header.stories.tsx :: {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div> #2",
+    "stories/layout/Header/Header.stories.tsx :: {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div> #3",
+    "stories/layout/Header/Header.stories.tsx :: {/* i18n-ignore */} <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>WIM UI</div> #4",
+    "stories/typography/Code/Code.stories.tsx :: children: `import React from \"react\"; （12 行）"
+  ]
+}

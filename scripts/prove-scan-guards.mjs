@@ -4,7 +4,8 @@
  * 鳴ってはいけないときに鳴らないことを、故意の違反を差し込んで確かめる。差し込みは必ず元に戻す。
  *
  * 対象: check:ci-paths / check:scss-layer / check:src-hardcoded / check:doc-token-refs /
- * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded / audit:hardcoded。
+ * check:shrinkable / check:heading-lh / check:color-values / check:mdx-hardcoded / audit:hardcoded /
+ * check:intent-text / check:choice-matrix / i18n:check:ignore（この 3 つと check:src-hardcoded は、件数が同じでも場所が替われば鳴るか）。
  * どれも「緑だったのに、見ていない形の違反が出荷されていた」もの。違反は、実際に見落としていた形で作る。
  *
  * Usage: npm run prove:scan-guards
@@ -19,6 +20,10 @@ const run = (script) => {
 
 const QB = "src/components/form/QueryBuilder/QueryBuilder.tsx";
 const SCSS = "src/components/layout/Divider/divider.module.scss";
+const RATING = "src/components/form/Rating/rating.module.scss";
+const ACTIONS = "public/locales/en/docs_actions.json";
+const TAGINPUT = "stories/form/TagInput/TagInput.stories.tsx";
+const CODE = "stories/typography/Code/Code.stories.tsx";
 const NEWS = "stories/Patterns/Newsroom/Newsroom.stories.tsx";
 const CASES = [
   { guard: "check-ci-paths.js" },
@@ -69,6 +74,14 @@ const CASES = [
   { guard: "check-src-hardcoded.js", name: "分割代入の既定値", file: QB, find: 'orLabel = t("query.builder.or")', put: 'orLabel = "OR"', match: /\[default\] {2}OR/ },
   { guard: "check-src-hardcoded.js", name: "テンプレート文字列", file: QB, find: "{notLabel}</Switch>", put: "{`Group ${depth}`}</Switch>", match: /\[expr\] {2}Group/ },
   { guard: "check-src-hardcoded.js", name: "値の文字列は鳴らない", file: QB, find: '<Switch\n              size="md"', put: '<Switch\n              data-kind="Not"\n              size="md"', quiet: true },
+  {
+    guard: "check-src-hardcoded.js",
+    name: "残してある 1 件を、別の直書きに替える（件数は同じ）",
+    file: "src/components/charts/GanttChart/GanttChart.tsx",
+    find: "Gantt Chart",
+    put: "Project Schedule",
+    match: /\+ .*Project Schedule[\s\S]*- .*Gantt Chart/,
+  },
   { guard: "check-doc-token-refs.js" },
   {
     guard: "check-doc-token-refs.js",
@@ -134,6 +147,76 @@ const CASES = [
   { guard: "check-mdx-hardcoded.js" },
   { guard: "check-mdx-hardcoded.js", name: "太字の中の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n**Handwritten sentence**\n\n<h2>", match: /Handwritten sentence/ },
   { guard: "check-mdx-hardcoded.js", name: "リンクの文字の直書き", file: "docs/Density.mdx", find: "\n<h2>", put: "\n[Handwritten sentence](https://example.com)\n\n<h2>", match: /Handwritten sentence/ },
+  { guard: "check-intent-text-color.js" },
+  {
+    guard: "check-intent-text-color.js",
+    name: "1 か所直して、別の 1 か所を足す（件数は同じ）",
+    file: RATING,
+    find: "color: var(--wim-color-warning);",
+    put: "color: var(--wim-color-text-warning);",
+    also: [SCSS, "@layer component {", "@layer component {\n  .proveTemp {\n    color: var(--wim-color-danger);\n  }\n"],
+    match: /\+ .*divider\.module\.scss :: @layer component > \.proveTemp :: danger[\s\S]*- .*rating\.module\.scss/,
+  },
+  {
+    guard: "check-intent-text-color.js",
+    name: "直したのに一覧に残っている",
+    file: RATING,
+    find: "color: var(--wim-color-warning);",
+    put: "color: var(--wim-color-text-warning);",
+    match: /もう当てはまらない場所が 1 件/,
+  },
+  {
+    guard: "check-intent-text-color.js",
+    name: "上に行が増えただけでは鳴らない",
+    file: RATING,
+    find: "@layer component {",
+    put: "// 1\n// 2\n@layer component {",
+    quiet: true,
+  },
+  { guard: "check-choice-matrix.js" },
+  {
+    guard: "check-choice-matrix.js",
+    name: "1 件書き直して、別の 1 件を同語反復にする（件数は同じ）",
+    file: ACTIONS,
+    find: "When CopyButton functionality with standard options is required.",
+    put: "The reader needs the exact text on the clipboard.",
+    also: [ACTIONS, "One action dominates and the rest are variations of it.", "When SplitButton functionality with standard options is required."],
+    match: /\+ .*splitbutton_choice_self_when[\s\S]*- .*copybutton_choice_self_when/,
+  },
+  { guard: "check-i18n-ignore.js" },
+  {
+    guard: "check-i18n-ignore.js",
+    name: "印を別の行へ移す（件数は同じ）",
+    file: TAGINPUT,
+    find: "kept verbatim. i18n-ignore-next-line",
+    put: "kept verbatim.",
+    also: [CODE, "// i18n-ignore-start", "// i18n-ignore-next-line\n    // proveTemp\n    // i18n-ignore-start"],
+    match: /\+ .*Code\.stories\.tsx :: \/\/ proveTemp[\s\S]*- .*TagInput/,
+  },
+  {
+    guard: "check-i18n-ignore.js",
+    name: "印はそのままで、除外の範囲だけ広げる",
+    file: CODE,
+    find: "// i18n-ignore-end",
+    put: "// proveTemp\n    // i18n-ignore-end",
+    match: /\+ .*Code\.stories\.tsx .*（13 行）/,
+  },
+  {
+    guard: "check-i18n-ignore.js",
+    name: "end を消す",
+    file: CODE,
+    find: "// i18n-ignore-end",
+    put: "// proveTemp",
+    match: /ファイルの終わりまで除外されている/,
+  },
+  {
+    guard: "check-i18n-ignore.js",
+    name: "上に行が増えただけでは鳴らない",
+    file: CODE,
+    find: "// i18n-ignore-start",
+    put: "// proveTemp\n    // i18n-ignore-start",
+    quiet: true,
+  },
 ];
 
 /** 目印を差し替えて、元の中身を返す。目印が無ければ null。 */
@@ -163,7 +246,7 @@ for (const c of CASES) {
     }
     if (restore.length === edits.length) result = run(c.guard);
   } finally {
-    for (const [file, before] of restore) fs.writeFileSync(file, before);
+    for (const [file, before] of restore.reverse()) fs.writeFileSync(file, before);
   }
   if (!result) {
     allOk = false;

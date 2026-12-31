@@ -194,7 +194,22 @@ const CASES = [
     find: '          padding: "var(--wim-spacing-2xl)",',
     put: '          padding: "var(--wim-spacing-2xl)",\n          marginTop: "13px",',
     expect: true,
-    match: /baseline 超過|ベースライン超過/,
+    match: /一覧に無い場所が 1 件/,
+  },
+  {
+    name: 'H2. px 直書きの値だけ替えても鳴る（件数は同じ）',
+    file: 'stories/Patterns/Form/Form.stories.tsx',
+    find: 'height: "64px",',
+    put: 'height: "63px",',
+    expect: true,
+    match: /一覧に無い場所が 1 件[\s\S]*もう当てはまらない場所が 1 件/,
+  },
+  {
+    name: 'H3. 上に行が増えただけでは鳴らない',
+    file: 'stories/Patterns/Form/Form.stories.tsx',
+    find: 'import ',
+    put: '// 1\n// 2\nimport ',
+    expect: false,
   },
 ];
 
