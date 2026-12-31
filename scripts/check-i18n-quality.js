@@ -29,9 +29,7 @@ const IDENTICAL_ALLOWLIST = new Set([
   'guide.css_layers_title',
   'guide.external_react_flow',
   'guide.lvb_title',
-  'guide.rvc_title',
   'guide.z_overlay_desc',
-  'nav.steps_type',
   'selection.btn_group_joined_label',
   'selection.seg_vs_btn_group_title',
   'selection.seg_vs_dropdown_title',
@@ -69,13 +67,10 @@ const IDENTICAL_ALLOWLIST = new Set([
   'compare.feat_4',
   'feature_comparison.feat_sso',
   'pricing.ent_feat_2',
-  'picker.call_to_action_annotation',
   'story.appshell_rights',
   'story.footer_rights',
   'story.sourcecitation_mdn_docs_title',
   'story.thoughtprocess_title_complex',
-  // en 側もプレースホルダーのままのキー（翻訳ではなく en の改善が必要）
-  'doc.common_customization_desc_generic',
   // 値がパッケージ名・API 識別子のみで、訳す部分が無いキー
   // （"`wimui`, `wimui/form`, …" / "`react-hook-form` + `zod` 4 (+ resolvers)" /
   //  "`data-density` / `setWimDensity` — comfortable / compact"）
@@ -216,10 +211,8 @@ for (const lang of ['ja', 'pt']) {
 
 // 3b. キーの名前がそのまま入っている値（T458）。形の説明は lib/key-echo.js
 // 正しい訳が、たまたまキーと同じ綴りになるもの。足すときは、訳として読めることを確かめる
-const KEY_ECHO_ALLOWLIST = new Set([
-  'pt:doc.descriptionlist_layout_horizontal', // "Layout horizontal"（ポルトガル語の語順）
-  'pt:doc.descriptionlist_layout_vertical', // "Layout vertical"
-]);
+// （形: 'pt:doc.some_key'）
+const KEY_ECHO_ALLOWLIST = new Set([]);
 
 let keyEchoErrors = 0;
 for (const lang of langs) {

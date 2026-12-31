@@ -59,7 +59,7 @@ const CASES = [
     hits: 122,
   },
   // 鳴ってはいけない形
-  { name: "en と同じ語（Combobox）は鳴らない", apply: () => set("pt", "dropdown_vs_combobox", "Combobox"), hits: 0 },
+  { name: "en と同じ語（Delay）は鳴らない", apply: () => set("pt", "hovercard_feat_delay", "Delay"), hits: 0 },
   { name: "普通の訳の末尾が 1 語だけ同じ（Suporte a Access）は鳴らない", apply: () => set("pt", "dropdown_bp_access", "Suporte a Access"), hits: 0 },
   { name: "キーの語を含む普通の文は鳴らない", apply: () => set("pt", "dropdown_bp_access", "Bp Access melhora a navegação"), hits: 0 },
 ];

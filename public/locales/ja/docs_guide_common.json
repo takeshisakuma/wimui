@@ -23,7 +23,6 @@
     "data_structures": "データ構造",
     "data_structures_desc": "大量のデータを構造化し、一貫した形式で表示・閲覧するためのコンポーネント群です。",
     "docs_only": "ドキュメント補助 (開発者向け)",
-    "feedback": "フィードバック",
     "form_layout": "フォームレイアウト",
     "form_layout_desc": "フォームフィールドの構造化、ラベル配置、グループ化を補助するためのコンポーネント群です。",
     "inputs": "フォーム入力",
@@ -54,22 +53,16 @@
     "visualization_desc": "複雑なデータセットを直感的でインタラクティブなグラフやチャートに変換するためのコンポーネント群です。"
   },
   "doc": {
-    "a11y_title": "アクセシビリティ (Accessibility)",
-    "accessibility_spec_title": "アクセシビリティ仕様",
-    "accessibility_title": "アクセシビリティ",
     "best_practices_title": "ベストプラクティス",
     "choice_alt_desc": "フル機能が不要な場合は、よりシンプルなネイティブ要素や別のコンポーネントを使用してください。",
     "choice_alt_title": "代替手段",
     "choice_self_title": "このコンポーネント",
     "component": "コンポーネント",
-    "design_tokens": "デザイン・トークン",
-    "design_tokens_title": "デザイン・トークン",
     "examples_title": "使用例",
     "global_standards_desc": "WIM UIの基本原則、デザイン哲学、アクセシビリティの基盤仕様については、<a href=\"./?path=/docs/foundation-philosophy--docs\" target=\"_top\">Philosophy</a> を参照してください。",
     "global_standards_title": "共通設計原則",
     "guideline_best_practices": "ベストプラクティス",
     "keyboard_nav_title": "キーボードナビゲーション",
-    "motion_title": "動き (Motion)",
     "scenario_faq_title": "FAQ",
     "scenario_icon_title": "アイコン活用",
     "scenario_nav_title": "ナビゲーション",
@@ -81,19 +74,14 @@
     "std_summary_title": "標準化サマリー",
     "table_header_category": "カテゴリ",
     "table_header_description": "説明",
-    "table_header_detail": "詳細",
-    "table_header_status": "ステータス",
-    "token": "トークン",
     "tokens_title": "デザイン・トークン",
     "usage_context": "利用シーン",
     "usage_guidelines_title": "利用ガイドライン",
-    "usage_scenarios_title": "利用シーン (Usage Scenarios)",
     "variant": "バリエーション (Variant)"
   },
   "guide": {
     "do": "よい例 (Do)",
-    "dont": "悪い例 (Don't)",
-    "refer_to_component_pages": "詳細は各コンポーネントのページを参照してください。"
+    "dont": "悪い例 (Don't)"
   },
   "table": {
     "header_component": "コンポーネント",

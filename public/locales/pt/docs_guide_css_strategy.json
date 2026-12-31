@@ -16,7 +16,6 @@
     "col_layer": "Camada",
     "col_target": "Alvo",
     "col_desc": "Descrição",
-    "layer_component": "componente",
     "target_general": "Componentes gerais",
     "desc_general": "Elementos básicos como Button, Icon, InputBase.",
     "layer_none": "(Sem camada)",

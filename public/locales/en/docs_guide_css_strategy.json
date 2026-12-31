@@ -16,7 +16,6 @@
     "col_layer": "Layer",
     "col_target": "Target",
     "col_desc": "Description",
-    "layer_component": "component",
     "target_general": "General components",
     "desc_general": "Basic elements such as Button, Icon, InputBase.",
     "layer_none": "(Non-layer)",

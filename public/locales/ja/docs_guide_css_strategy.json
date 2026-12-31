@@ -16,7 +16,6 @@
     "col_layer": "レイヤー",
     "col_target": "対象",
     "col_desc": "説明",
-    "layer_component": "component",
     "target_general": "汎用部品",
     "desc_general": "Button, Icon, InputBase などの基本要素。",
     "layer_none": "(非レイヤー)",

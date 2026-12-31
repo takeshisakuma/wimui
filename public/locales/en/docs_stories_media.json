@@ -7,7 +7,6 @@
     "audio_premium_features_caption": "Skeleton will display for 2s before the player becomes active",
     "audio_premium_features_lazy_load": "Lazy Load & Skeleton (2s delay)",
     "audio_premium_features_reload": "Reload Audio",
-    "audio_premium_features_title": "Premium Features",
     "audio_sample_web_api": "Sample Web Audio API",
     "audio_track_2": "Track 2",
     "gallery_alt_city": "City skyline",
@@ -68,7 +67,6 @@
     "image_motion_effects_reload": "Reload Image",
     "image_motion_effects_smooth_zoom": "Smooth Zoom",
     "image_motion_effects_tilt_caption": "Move mouse over me",
-    "image_motion_effects_title": "Motion Effects",
     "image_motion_effects_zoom_caption": "Hover to zoom 1.1x",
     "imagecompare_after": "After",
     "imagecompare_after_alt": "Edited photo",
@@ -95,7 +93,6 @@
     "video_full_caption": "Full featured player: quality, speed, fit, playlist, resume playback",
     "video_premium_features_caption": "Video will start after 2 seconds of skeleton animation",
     "video_premium_features_lazy_load": "Lazy Load & Skeleton (2s delay)",
-    "video_premium_features_reload": "Reload Video",
-    "video_premium_features_title": "Premium Features"
+    "video_premium_features_reload": "Reload Video"
   }
 }

@@ -40,9 +40,6 @@
     "spacings_desc": "レイアウトや形状を一貫させるための余白（Spacing）と角丸（Border Radius）の定義です。",
     "spacings_focus_desc": "アクセシビリティを確保するため（キーボード操作時に現在地を明示するなど）に表示される、フォーカス時のアウトラインの線の太さやオフセット間隔です。",
     "spacings_focus_title": "フォーカス・アウトライン (Focus Outline)",
-    "spacings_guideline_1": "ベースとなる 1rem はブラウザ標準（通常16px）に従います。",
-    "spacings_guideline_2": "余白には var(--wim-spacing-md) などの CSS 変数を使用し、直接数値を指定しないでください。",
-    "spacings_guideline_3": "角丸はコンポーネントのサイズに応じて使い分けます（ボタン：sm/md, カード：lg）。",
     "spacings_header_name": "名前",
     "spacings_header_token": "トークン",
     "spacings_header_value": "値",
@@ -59,8 +56,7 @@
     "spacings_semantic_aliases_desc": "コンポーネントでは値ベースのスケールトークンを直接使用せず、以下の役割ベースのエイリアスを使用してください。",
     "spacings_thick": "太 (Thick)",
     "spacings_thin": "細 (Thin)",
-    "spacings_title": "余白と角丸 (Spacings & Radius)",
-    "tokens_title": "デザイントークン"
+    "spacings_title": "余白と角丸 (Spacings & Radius)"
   },
   "perf": {
     "animation_title": "アニメーションの最適化 (`will-change`)",

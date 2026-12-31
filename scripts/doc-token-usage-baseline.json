@@ -54,7 +54,6 @@
     "docs/rules/tokens.md | --wim-z-drawer | Drawer",
     "docs/rules/tokens.md | --wim-z-overlay-panel | Dialog",
     "docs/rules/tokens.md | --wim-z-overlay-panel | Sidebar",
-    "public/locales/en/docs_ai.json | --wim-duration-fast | Grid",
     "public/locales/en/docs_guide_sizes.json | --wim-height-xs | Rating",
     "public/locales/en/docs_media.json | --wim-color-surface-subtle | Skeleton"
   ]

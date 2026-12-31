@@ -1,14 +1,10 @@
 {
   "philosophy": {
     "title": "フィロソフィー",
-    "a11y": "アクセシビリティ",
     "aria_support": "WAI-ARIAを活用し、スクリーンリーダー等の支援技術のサポートを強化します。",
     "feedback_desc": "ユーザーの操作に対して、期待通りのフィードバックを迅速かつ自然に行い、「手触りのある」心地よい体験を提供します。",
-    "focus_areas": "そのために以下の点に注力して設計・開発を行います。",
-    "interaction": "インタラクション",
     "kb_a11y": "すべてのユーザーが利用できるように、キーボード操作に対応します。",
     "tangible_ui": "手触りのあるUIを追求",
-    "standard_overview_title": "標準化の概要",
     "standard_overview_desc": "設計および実装の標準に関する全体像については、<a href=\"./?path=/docs/standardization-overview--docs\" target=\"_top\">標準化の概要 (Standardization Overview)</a> を参照してください。",
     "choice_matrix_desc": "すべての WIM UI コンポーネントとデザインシステムの基盤。",
     "scenarios_desc": "すべてのアプリケーションに手触りのある UI を提供。",

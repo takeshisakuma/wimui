@@ -2,9 +2,6 @@
   "guide": {
     "colors_border": "ボーダー & 区切り線 (Border & Divider)",
     "colors_border_desc": "要素の境界や区切りを示すために使用します。",
-    "colors_contrast_checker_desc": "背景色と文字色のコントラスト比を確認して、アクセシビリティの基準を満たしているかチェックできます。",
-    "colors_contrast_text_desc": "セマンティック塗り（`text-on-*`）の上の文字・アイコン色。`text-on-disabled` は `--wim-color-disabled` 背景の上だけに使う。",
-    "colors_contrast_text_title": "コントラストテキスト (Contrast Text Colors)",
     "colors_customization_desc": "配色を変更または追加したい場合は、以下のファイルを編集してください：",
     "colors_customization_pccs_desc": "色相とトーンに基づいた具体的なカラーコードの定義（例: $pccs-v1）を行っています。",
     "colors_customization_pccs_title": "PCCSパレット変数の変更:",
@@ -48,16 +45,7 @@
   },
   "tone": {
     "achromatic": "無彩色",
-    "bright": "ブライト",
-    "dark": "ダーク",
-    "dark_grayish": "ダークグレイッシュ",
-    "deep": "ディープ",
-    "dull": "ダル",
     "grayish": "グレイッシュ",
-    "light": "ライト",
-    "light_grayish": "ライトグレイッシュ",
-    "pale": "ペール",
-    "soft": "ソフト",
     "strong": "ストロング",
     "vivid": "ビビッド"
   }
