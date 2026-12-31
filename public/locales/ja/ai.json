@@ -2,5 +2,16 @@
   "ai_label": {
     "text": "AI",
     "name": "AI が作成"
+  },
+  "chat_input": {
+    "placeholder": "メッセージを入力..."
+  },
+  "thought_process": {
+    "title": "思考の過程"
+  },
+  "usage_meter": {
+    "label": "トークン",
+    "unit": "トークン",
+    "used_of_max": "{{label}}: {{max}} 中 {{used}}"
   }
 }

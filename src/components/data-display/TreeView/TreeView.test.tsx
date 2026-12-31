@@ -777,4 +777,50 @@ describe("TreeView", () => {
     targets.forEach((target) => fireEvent.click(target));
     expect(onChange.mock.calls).toEqual([[["a"]], [["a", "b"]]]);
   });
+
+  const branch: TreeViewNode[] = [
+    { value: "p", label: "Parent", children: [{ value: "c", label: "Child" }] },
+    { value: "d", label: "Locked", disabled: true },
+  ];
+
+  it("does not select or check a disabled node with the keyboard", () => {
+    const onSelectedChange = vi.fn();
+    const onCheckedChange = vi.fn();
+    render(<TreeView nodes={branch} checkable onSelectedChange={onSelectedChange} onCheckedChange={onCheckedChange} />);
+    const item = screen.getByText("Locked").closest('[role="treeitem"]')!;
+    fireEvent.keyDown(item, { key: "Enter" });
+    fireEvent.keyDown(item, { key: " " });
+    expect(onSelectedChange).not.toHaveBeenCalled();
+    expect(onCheckedChange).not.toHaveBeenCalled();
+  });
+
+  it("reports a branch opened by the search as expanded", () => {
+    render(<TreeView nodes={branch} searchable />);
+    fireEvent.change(screen.getByTestId("tree-view-search-input"), { target: { value: "child" } });
+    expect(screen.getByText("Parent").closest('[role="treeitem"]')).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("uses the given labels for the expand button in the children API", () => {
+    render(
+      <TreeView labels={{ expandLabel: (l) => `${l} を開く` }}>
+        <TreeViewItem value="p" label="Parent">
+          <TreeViewItem value="c" label="Child" />
+        </TreeViewItem>
+      </TreeView>,
+    );
+    expect(screen.getByLabelText("Parent を開く")).toBeInTheDocument();
+  });
+
+  it("moves focus to a far item in a virtualized tree", () => {
+    const nodes = Array.from({ length: 300 }, (_, i) => ({ value: `n${i}`, label: `Node ${i}` }));
+    render(<TreeView nodes={nodes} virtualThreshold={50} />);
+    const first = screen.getByText("Node 0").closest('[role="treeitem"]') as HTMLElement;
+    act(() => first.focus());
+    fireEvent.keyDown(first, { key: "End" });
+    const list = document.querySelector<HTMLElement>(".wim-virtual-list")!;
+    expect(list.scrollTop).toBeGreaterThan(0);
+    fireEvent.scroll(list); // jsdom は scrollTop の代入で scroll を出さない
+    act(() => vi.advanceTimersByTime(100));
+    expect(screen.getByText("Node 299").closest('[role="treeitem"]')).toHaveFocus();
+  });
 });

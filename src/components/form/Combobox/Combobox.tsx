@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useId, useMemo } from "react";
 import classNames from "classnames";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { formNs } from "@/i18n/generated/form";
 import { BaseListItem } from "../../_internal/BaseListItem";
 import { InputBase } from "../InputBase";
 import { FieldTemplate } from "../FieldTemplate";
@@ -84,7 +86,8 @@ export const Combobox = ({
   labels = {},
   ...props
 }: ComboboxProps) => {
-  const { noResults = "No results found" } = labels;
+  const { t } = useWimTranslation(formNs);
+  const { noResults = t("combobox.no_results") } = labels;
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState(defaultValue);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -150,6 +153,8 @@ export const Combobox = ({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (isComposingKey(e)) return;
     setIsKeyboardNavigating(true);
+    // 上下は一覧の移動に使う。止めないと、入力欄のカーソルも行の頭や末尾へ動く
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") e.preventDefault();
     if (!isOpen && e.key === "ArrowDown") {
       setIsOpen(true);
       return;
@@ -162,12 +167,15 @@ export const Combobox = ({
         );
         break;
       case "ArrowUp":
+        if (!isOpen) break;
         setActiveIndex((prev) =>
           prev <= 0 ? filteredOptions.length - 1 : prev - 1
         );
         break;
       case "Enter":
-        if (activeIndex >= 0 && activeIndex < filteredOptions.length) {
+        if (isOpen && activeIndex >= 0 && activeIndex < filteredOptions.length) {
+          // 候補を選ぶ Enter で、囲んでいるフォームまで送信しない
+          e.preventDefault();
           handleOptionClick(filteredOptions[activeIndex]);
         }
         break;

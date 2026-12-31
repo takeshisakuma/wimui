@@ -456,4 +456,28 @@ describe("Carousel", () => {
     fireEvent.keyDown(screen.getByText("Buy"), { key: "ArrowRight" });
     expect(track()).not.toBe(before);
   });
+
+  const slides = (n: number) => Array.from({ length: n }, (_, i) => <div key={i}>S{i + 1}</div>);
+  const trackOf = () => screen.getByRole("region").querySelector(`.${styles.track}`) as HTMLElement;
+
+  it("keeps working after the current indicator is pressed", () => {
+    render(<Carousel>{slides(3)}</Carousel>);
+    fireEvent.click(screen.getByRole("button", { name: /go to slide 1/i }));
+    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    expect(trackOf().style.transform).toBe("translateX(-400%)");
+  });
+
+  it("ignores transitionend events that bubble up from slide content", () => {
+    render(<Carousel>{slides(3)}</Carousel>);
+    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    fireEvent.transitionEnd(screen.getAllByText("S1")[0]);
+    fireEvent.click(screen.getByRole("button", { name: /next/i }));
+    expect(trackOf().style.transform).toBe("translateX(-400%)");
+  });
+
+  it("does not scroll past the last slide from an indicator", () => {
+    render(<Carousel loop={false} slidesToShow={3}>{slides(5)}</Carousel>);
+    fireEvent.click(screen.getByRole("button", { name: /go to slide 5/i }));
+    expect(parseFloat(trackOf().style.transform.slice("translateX(".length))).toBeCloseTo(-200 / 3);
+  });
 });

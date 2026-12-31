@@ -124,4 +124,31 @@ describe("MarkdownRenderer", () => {
       /\.list\s*\{[^}]*padding-left:\s*var\(--wim-spacing-xl\)/s,
     );
   });
+
+  it("renders a fence without a language as a code block, not inline code", () => {
+    const { container } = render(<MarkdownRenderer content={"```\nplain\n```"} />);
+    expect(container.querySelector(".wim-code-block")).toHaveTextContent("plain");
+    expect(container.querySelector("pre div")).toBeNull();
+  });
+
+  it("keeps the whole language name of a fence", () => {
+    render(<MarkdownRenderer content={"```c++\nint a;\n```"} />);
+    expect(screen.getByText("c++")).toBeInTheDocument();
+  });
+
+  it("does not leak the AST node into the DOM", () => {
+    render(<MarkdownRenderer content="Use `npm install`" />);
+    expect(screen.getByText("npm install")).not.toHaveAttribute("node");
+  });
+
+  it("keeps the start number of an ordered list", () => {
+    render(<MarkdownRenderer content={"3. Three\n4. Four"} />);
+    expect(screen.getByRole("list")).toHaveAttribute("start", "3");
+  });
+
+  it("keeps the column alignment of a table", () => {
+    render(<MarkdownRenderer content={"| A | B |\n|:-:|--:|\n| 1 | 2 |"} />);
+    expect(screen.getByText("A")).toHaveStyle({ textAlign: "center" });
+    expect(screen.getByText("2")).toHaveStyle({ textAlign: "right" });
+  });
 });

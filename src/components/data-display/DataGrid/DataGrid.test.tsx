@@ -995,4 +995,37 @@ describe("DataGrid", () => {
       expect(fireEvent.keyDown(last, { key: "ArrowDown" })).toBe(false);
     });
   });
+
+  it("keeps the selection of other pages when toggling select all", () => {
+    const onChange = vi.fn();
+    const grid = (keys: string[]) => (
+      <DataGrid columns={mockColumns} data={mockRows} selection={{ selectedRowKeys: keys, onChange }} />
+    );
+    const { rerender } = render(grid(["99"]));
+    fireEvent.click(screen.getAllByRole("checkbox")[0]);
+    expect(onChange).toHaveBeenLastCalledWith(["99", "1", "2", "3"], expect.any(Array));
+    rerender(grid(["99", "1", "2", "3"]));
+    fireEvent.click(screen.getAllByRole("checkbox")[0]);
+    expect(onChange).toHaveBeenLastCalledWith(["99"], []);
+  });
+
+  it("does not observe again on re-render until rows are added", () => {
+    const observe = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe = observe;
+        disconnect() {}
+      },
+    );
+    const grid = (rows: typeof mockRows) => (
+      <DataGrid columns={mockColumns} data={rows} infiniteScroll={{ hasMore: true, onLoadMore: () => {} }} />
+    );
+    const { rerender } = render(grid(mockRows));
+    rerender(grid(mockRows));
+    expect(observe).toHaveBeenCalledTimes(1);
+    rerender(grid([...mockRows, { ...mockRows[0], id: "4" }]));
+    expect(observe).toHaveBeenCalledTimes(2);
+    vi.unstubAllGlobals();
+  });
 });

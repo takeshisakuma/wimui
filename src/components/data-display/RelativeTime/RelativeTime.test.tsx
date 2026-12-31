@@ -165,4 +165,14 @@ describe("RelativeTime", () => {
     expect(child).toBeInTheDocument();
     expect(child).toHaveTextContent("3 minutes ago");
   });
+
+  it.each([
+    [59.6, "1 minute ago"],
+    [59.7 * 60, "1 hour ago"],
+    [23.6 * 3600, "yesterday"],
+  ])("moves to the next unit instead of rounding up to its limit (%s s)", (seconds, text) => {
+    const now = Date.UTC(2026, 0, 15);
+    render(<RelativeTime date={now - (seconds as number) * 1000} baseDate={now} locale="en" />);
+    expect(screen.getByText(text as string)).toBeInTheDocument();
+  });
 });

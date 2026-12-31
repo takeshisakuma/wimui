@@ -10,6 +10,8 @@ import {
 } from "../../data-display/Timeline/Timeline";
 import { Icon } from "../../media/Icon/Icon";
 import { CheckIcon, AlertCircleIcon, ChevronRightIcon } from "@/icon";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { aiNs } from "@/i18n/generated/ai";
 import styles from "./thought-process.module.scss";
 
 export interface ThoughtStepProps {
@@ -72,7 +74,7 @@ export type ThoughtProcessTitleLevel = 2 | 3 | 4 | 5 | 6;
 export interface ThoughtProcessProps {
   /** Reasoning steps to display (typically ThoughtStep elements) */
   children: React.ReactNode;
-  /** Header title */
+  /** Header title. Defaults to a translated "Thinking Process" */
   title?: string;
   /**
    * Heading level of the title when `isCollapsible` is false. Match it to the
@@ -101,7 +103,7 @@ export interface ThoughtProcessProps {
  */
 export const ThoughtProcess = ({
   children,
-  title = "Thinking Process",
+  title: titleProp,
   // 段を決め打つと、置いたページの見出しの順と合わないときに段が飛ぶ（T333）。
   titleLevel = 3,
   className,
@@ -109,7 +111,11 @@ export const ThoughtProcess = ({
   defaultExpanded = true,
   isThinking = false,
 }: ThoughtProcessProps) => {
+  const { t } = useWimTranslation(aiNs);
+  const title = titleProp ?? t("thought_process.title");
   const [isExpanded, setIsExpanded] = React.useState(defaultExpanded);
+  // 畳めないときは、常に開いている（defaultExpanded は、畳めるときだけの指定）
+  const isOpen = !isCollapsible || isExpanded;
   const bodyId = useId();
 
   return (
@@ -138,8 +144,9 @@ export const ThoughtProcess = ({
 
       <div
         id={bodyId}
-        className={classNames(styles.bodyWrapper, isExpanded && styles.open)}
-        aria-hidden={!isExpanded}
+        className={classNames(styles.bodyWrapper, isOpen && styles.open)}
+        // 高さを 0 にして隠すだけなので、inert が無いと、閉じた中のリンクへ Tab で入ってしまう
+        inert={!isOpen}
       >
         <div className={styles.body}>
           <Timeline align="left">{children}</Timeline>

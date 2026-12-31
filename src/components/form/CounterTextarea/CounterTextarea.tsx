@@ -1,8 +1,10 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import classNames from "classnames";
 import { Textarea, TextareaProps } from "../Textarea/Textarea";
 import { FieldTemplate } from "../FieldTemplate/FieldTemplate";
 import { FieldCharacterCount } from "../../_internal/FieldCharacterCount/FieldCharacterCount";
+import { useFormReset } from "../../_internal/HiddenFormValue";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./counter-textarea.module.scss";
 
 export type CounterTextareaProps = TextareaProps & {
@@ -53,6 +55,11 @@ export const CounterTextarea = React.forwardRef<HTMLTextAreaElement, CounterText
       [value, onChange],
     );
 
+    // 文字数は state で数えているので、フォームの reset でも数え直す
+    const fieldRef = useRef<HTMLTextAreaElement>(null);
+    const mergedRef = useMergedRef(fieldRef, ref);
+    useFormReset(fieldRef, () => setInternalValue(defaultValue ?? ""));
+
     const generatedId = React.useId();
     const id = props.id || `wim-counter-textarea-${generatedId}`;
     const labelId = props.label ? `${id}-label` : undefined;
@@ -78,7 +85,7 @@ export const CounterTextarea = React.forwardRef<HTMLTextAreaElement, CounterText
         >
           <Textarea
             {...props}
-            ref={ref}
+            ref={mergedRef}
             id={id}
             value={value}
             defaultValue={defaultValue}

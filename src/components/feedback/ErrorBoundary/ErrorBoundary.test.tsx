@@ -67,4 +67,14 @@ describe("ErrorBoundary", () => {
 
     consoleSpy.mockRestore();
   });
+
+  it("renders nothing when fallback is null", () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const Broken = () => {
+      throw new Error("x");
+    };
+    const { container } = render(<ErrorBoundary fallback={null}><Broken /></ErrorBoundary>);
+    expect(container).toBeEmptyDOMElement();
+    consoleSpy.mockRestore();
+  });
 });

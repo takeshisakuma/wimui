@@ -19,7 +19,18 @@ interface UseVideoPlayerOptions {
   advancedControls: boolean;
   poster?: string;
   containerRef?: React.RefObject<HTMLDivElement | null>;
+  /** video の要素が描かれているか。loading="lazy" では、画面に近づくまで要素が無い */
+  isMounted?: boolean;
 }
+
+/** 保存先を使えない設定（Cookie の拒否・sandbox の iframe）では、localStorage に触れただけで例外になる。続きの位置を覚えないだけで、再生は続ける */
+const resumeStore = <T,>(access: (store: Storage) => T): T | undefined => {
+  try {
+    return access(window.localStorage);
+  } catch {
+    return undefined;
+  }
+};
 
 export function useVideoPlayer({
   src,
@@ -36,6 +47,7 @@ export function useVideoPlayer({
   advancedControls,
   poster,
   containerRef: externalContainerRef,
+  isMounted = true,
 }: UseVideoPlayerOptions) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const internalContainerRef = React.useRef<HTMLDivElement>(null);
@@ -50,6 +62,7 @@ export function useVideoPlayer({
       run();
     }, ms);
     timersRef.current.add(id);
+    return id;
   }, []);
   useEffect(() => {
     const timers = timersRef.current;
@@ -58,6 +71,8 @@ export function useVideoPlayer({
       timers.clear();
     };
   }, []);
+
+  const tapTimerRef = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -96,20 +111,19 @@ export function useVideoPlayer({
 
   const showNativeControls = customControls || advancedControls ? false : true;
 
+  const hasPlaylist = !!playlist && playlist.length > 0;
+
   // Load resume time on mount or video change
   useEffect(() => {
     if (videoId && resumePlayback && videoRef.current) {
-      const trackId =
-        playlist && playlist.length > 0
-          ? `${videoId}-${currentPlayIndex}`
-          : videoId;
-      const savedTime = localStorage.getItem(`wimui-video-resume-${trackId}`);
+      const trackId = hasPlaylist ? `${videoId}-${currentPlayIndex}` : videoId;
+      const savedTime = resumeStore((store) => store.getItem(`wimui-video-resume-${trackId}`));
       if (savedTime) {
         videoRef.current.currentTime = parseFloat(savedTime);
         // currentTime state syncs via handleTimeUpdate (timeupdate event fires on seek)
       }
     }
-  }, [videoId, resumePlayback, currentPlayIndex, playlist]);
+  }, [videoId, resumePlayback, currentPlayIndex, hasPlaylist, isMounted]);
 
   useEffect(() => {
     if (autoPlay && videoRef.current) {
@@ -123,10 +137,12 @@ export function useVideoPlayer({
     if (videoRef.current) {
       videoRef.current.volume = volume;
       videoRef.current.muted = isMuted;
+      // 読み込み直すと playbackRate は defaultPlaybackRate に戻るので、両方に入れる
+      videoRef.current.defaultPlaybackRate = playbackRate;
       videoRef.current.playbackRate = playbackRate;
       videoRef.current.loop = loop && (!playlist || playlist.length <= 1);
     }
-  }, [volume, isMuted, playbackRate, loop, playlist]);
+  }, [volume, isMuted, playbackRate, loop, playlist, isMounted]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -156,7 +172,7 @@ export function useVideoPlayer({
       if (isPlaying) {
         videoRef.current.pause();
       } else {
-        videoRef.current.play();
+        videoRef.current.play()?.catch(() => setIsPlaying(false));
       }
       setIsPlaying(!isPlaying);
     }
@@ -232,7 +248,7 @@ export function useVideoPlayer({
           playlist && playlist.length > 0
             ? `${videoId}-${currentPlayIndex}`
             : videoId;
-        localStorage.setItem(`wimui-video-resume-${trackId}`, time.toString());
+        resumeStore((store) => store.setItem(`wimui-video-resume-${trackId}`, time.toString()));
       }
     }
   };
@@ -240,6 +256,8 @@ export function useVideoPlayer({
   const handleLoadedMetadata = () => {
     if (videoRef.current) {
       setDuration(videoRef.current.duration);
+      // src が替わると、pause のイベントを出さずに止まる
+      setIsPlaying(!videoRef.current.paused);
     }
   };
 
@@ -249,7 +267,7 @@ export function useVideoPlayer({
         playlist && playlist.length > 0
           ? `${videoId}-${currentPlayIndex}`
           : videoId;
-      localStorage.removeItem(`wimui-video-resume-${trackId}`);
+      resumeStore((store) => store.removeItem(`wimui-video-resume-${trackId}`));
     }
 
     if (
@@ -294,6 +312,8 @@ export function useVideoPlayer({
     const width = rect.width;
 
     if (lastTapInfo && currentTimeMs - lastTapInfo.time < 300) {
+      // 1 回目のタップで待たせた再生の切り替えを取り消す
+      clearTimeout(tapTimerRef.current);
       if (xPos > width / 2) {
         skip(10);
         setSkipIndicator({ show: true, direction: "forward" });
@@ -305,11 +325,7 @@ export function useVideoPlayer({
       setLastTapInfo(null);
     } else {
       setLastTapInfo({ time: currentTimeMs, x: xPos });
-      later(() => {
-        if (Date.now() - currentTimeMs >= 290) {
-          togglePlay();
-        }
-      }, 300);
+      tapTimerRef.current = later(togglePlay, 300);
     }
   };
 
@@ -393,6 +409,8 @@ export function useVideoPlayer({
   ]);
 
   const formatTime = (time: number) => {
+    // 長さが分からないあいだ（NaN）と、配信（Infinity）
+    if (!Number.isFinite(time)) return "0:00";
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
@@ -402,6 +420,7 @@ export function useVideoPlayer({
     videoRef,
     containerRef,
     isPlaying,
+    setIsPlaying,
     currentTime,
     duration,
     volume,

@@ -1,9 +1,11 @@
-import React, { useState, useId, forwardRef } from "react";
+import React, { useState, useId, useRef, forwardRef } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Radio } from "../../form/Radio/Radio";
 import styles from "./radio-group.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useFormReset } from "../../_internal/HiddenFormValue";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import { ChoiceLabel, choiceLabelClasses } from "../../_internal/ChoiceLabel";
 
 type Option = {
@@ -91,6 +93,13 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
       }
     };
 
+    // reset で戻るのは DOM の checked だけ。持っている値も戻さないと、次の操作で前の選択が復活する
+    const ownRef = useRef<HTMLDivElement>(null);
+    const rootRef = useMergedRef(ownRef, ref);
+    useFormReset(ownRef, () => {
+      if (!isControlled) setInternalValue(defaultValue);
+    });
+
     const Component = asChild ? Slot : "div";
 
     return (
@@ -104,7 +113,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
       >
         <Component
           {...props}
-          ref={ref}
+          ref={rootRef}
           className={classNames("wim-radio-group", 
             styles.root,
             direction === "horizontal" && styles.horizontal,
@@ -118,9 +127,9 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
           aria-required={required}
           aria-invalid={!!error}
         >
-          {options.map((option) => {
-            const descriptionId = option.description ? `${id}-${option.value}-description` : undefined;
-            const labelTextId = option.description ? `${id}-${option.value}-label` : undefined;
+          {options.map((option, index) => {
+            const descriptionId = option.description ? `${id}-${index}-description` : undefined;
+            const labelTextId = option.description ? `${id}-${index}-label` : undefined;
             return (
               <Radio
                 key={option.value}
@@ -128,7 +137,8 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
                 checked={currentValue === option.value}
                 disabled={disabled || option.disabled}
                 error={!!error}
-                name={name}
+                // name が無いと radio どうしがつながらず、矢印キーで移れない（1 つずつ Tab で止まる）
+                name={name ?? id}
                 onChange={() => handleChange(option.value)}
                 aria-describedby={descriptionId}
                 aria-labelledby={labelTextId}

@@ -31,7 +31,8 @@ export function useAudioPlayer({
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(muted);
-  const [repeatMode, setRepeatMode] = useState<0 | 1 | 2>(loop ? 1 : 0);
+  // 複数の曲の loop は、並び全体の繰り返し
+  const [repeatMode, setRepeatMode] = useState<0 | 1 | 2>(loop ? (playlist.length > 1 ? 2 : 1) : 0);
   const [shuffleMode, setShuffleMode] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [currentPlaybackRate, setCurrentPlaybackRate] = useState(1);
@@ -51,6 +52,8 @@ export function useAudioPlayer({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawRequestIdRef = useRef<number | null>(null);
   const isCrossfadingRef = useRef(false);
+  // クロスフェードで先に鳴らした分の続き。曲を切り替えたあとの要素を、ここから始める
+  const resumeAtRef = useRef(0);
 
   const fadeInt = typeof fadeIn === "number" ? fadeIn : fadeIn ? 1000 : 0;
   const fadeOutt = typeof fadeOut === "number" ? fadeOut : fadeOut ? 1000 : 0;
@@ -109,6 +112,8 @@ export function useAudioPlayer({
 
   useEffect(() => {
     if (activeAudioRef.current) {
+      // 曲が替わると playbackRate は defaultPlaybackRate に戻るので、両方に入れる
+      activeAudioRef.current.defaultPlaybackRate = currentPlaybackRate;
       activeAudioRef.current.playbackRate = currentPlaybackRate;
     }
   }, [currentPlaybackRate]);
@@ -135,24 +140,32 @@ export function useAudioPlayer({
   const playActivePlayer = useCallback(() => {
     if (!activeAudioRef.current) return;
     initWebAudio();
+    const nextWasPlaying = resumeAtRef.current > 0;
+    resumeAtRef.current = 0;
     const p = activeAudioRef.current.play();
     if (p !== undefined) {
       p.then(() => {
-        if (audioCtxRef.current && activeGainRef.current && fadeInt > 0) {
-          doGainRamp(activeGainRef.current, 0, volume, fadeInt);
-        } else if (activeGainRef.current) {
-          activeGainRef.current.gain.value = volume;
+        // 音量は要素の volume が持つ。gain にも掛けると二重に小さくなるので、gain はフェードだけに使う
+        if (audioCtxRef.current && activeGainRef.current && fadeInt > 0 && !nextWasPlaying) {
+          doGainRamp(activeGainRef.current, 0, 1, fadeInt);
+        } else if (audioCtxRef.current && activeGainRef.current) {
+          activeGainRef.current.gain.cancelScheduledValues?.(audioCtxRef.current.currentTime);
+          activeGainRef.current.gain.value = 1;
         }
+        // クロスフェードで鳴らしていた側は、ここで止める（止めないと 2 つが重なって鳴り続ける）
+        if (nextWasPlaying) nextAudioRef.current?.pause();
         setIsPlaying(true);
       }).catch((e) => {
         if (isDev) console.warn("Playback prevented", e);
+        if (nextWasPlaying) nextAudioRef.current?.pause();
         setIsPlaying(false);
       });
     }
-  }, [fadeInt, volume, doGainRamp, initWebAudio]);
+  }, [fadeInt, doGainRamp, initWebAudio]);
 
   const pauseActivePlayer = useCallback(() => {
     if (!activeAudioRef.current) return;
+    nextAudioRef.current?.pause();
     if (audioCtxRef.current && activeGainRef.current && fadeOutt > 0) {
       doGainRamp(
         activeGainRef.current,
@@ -250,7 +263,10 @@ export function useAudioPlayer({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        (e.target as HTMLElement).isContentEditable ||
+        // ボタンやリンクの上の空白は、その要素を押す
+        (e.code === "Space" && (e.target as Element).closest?.("button, a, select, summary, [role]"))
       )
         return;
 
@@ -333,6 +349,11 @@ export function useAudioPlayer({
     [currentTrackIndex, playlist.length, repeatMode, shuffleMode],
   );
 
+  const replay = useCallback(() => {
+    if (activeAudioRef.current) activeAudioRef.current.currentTime = 0;
+    playActivePlayer();
+  }, [playActivePlayer]);
+
   const playNext = useCallback(
     (dir: 1 | -1 = 1) => {
       if (activeAudioRef.current && !isCrossfadingRef.current) {
@@ -347,18 +368,16 @@ export function useAudioPlayer({
         return;
       }
 
-      if (repeatMode === 1 && dir === 1 && currentTrackIndex === nextIndex) {
-        if (activeAudioRef.current) {
-          activeAudioRef.current.currentTime = 0;
-          playActivePlayer();
-        }
+      // 行き先が同じ曲（1 曲だけの繰り返し・先頭での「前へ」）は、番号が変わらず何も始まらないので、ここで鳴らす
+      if (currentTrackIndex === nextIndex) {
+        replay();
         return;
       }
 
       setCurrentTrackIndex(nextIndex);
       setIsPlaying(true);
     },
-    [getNextIndexBase, repeatMode, currentTrackIndex, playActivePlayer],
+    [getNextIndexBase, currentTrackIndex, replay],
   );
 
   const startCrossfadeToNext = useCallback(
@@ -378,12 +397,13 @@ export function useAudioPlayer({
           const nGain = nextGainRef.current!;
 
           doGainRamp(aGain, aGain.gain.value, 0, xfadet);
-          doGainRamp(nGain, 0, volume, xfadet);
+          doGainRamp(nGain, 0, 1, xfadet);
 
           setTimeout(() => {
             if (activeAudioRef.current) {
               activeAudioRef.current.pause();
             }
+            resumeAtRef.current = nextAudioRef.current?.paused ? 0 : (nextAudioRef.current?.currentTime ?? 0);
             setCurrentTrackIndex(nextIndex);
             isCrossfadingRef.current = false;
           }, xfadet);
@@ -393,7 +413,7 @@ export function useAudioPlayer({
           isCrossfadingRef.current = false;
         });
     },
-    [playlist, volume, xfadet, doGainRamp],
+    [playlist, xfadet, doGainRamp],
   );
 
   const handleTimeUpdate = useCallback(() => {
@@ -402,18 +422,19 @@ export function useAudioPlayer({
     const dur = activeAudioRef.current.duration || 0;
     setCurrentTime(cur);
 
-    if (xfadet > 0 && dur > 0 && dur - cur <= xfadet / 1000 && isPlaying) {
+    if (xfadet > 0 && repeatMode !== 1 && dur > 0 && dur - cur <= xfadet / 1000 && isPlaying) {
       const nextIdx = getNextIndexBase(1);
       if (nextIdx !== -1 && nextIdx !== currentTrackIndex) {
         startCrossfadeToNext(nextIdx);
       }
     }
-  }, [xfadet, isPlaying, currentTrackIndex, getNextIndexBase, startCrossfadeToNext]);
+  }, [xfadet, repeatMode, isPlaying, currentTrackIndex, getNextIndexBase, startCrossfadeToNext]);
 
   const handleEnded = useCallback(() => {
     if (isCrossfadingRef.current) return;
-    playNext(1);
-  }, [playNext]);
+    if (repeatMode === 1) replay();
+    else playNext(1);
+  }, [playNext, repeatMode, replay]);
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = parseFloat(e.target.value);
@@ -430,6 +451,7 @@ export function useAudioPlayer({
   };
 
   const formatTime = (time: number) => {
+    if (!Number.isFinite(time)) return "0:00";
     const minutes = Math.floor(time / 60) || 0;
     const seconds = Math.floor(time % 60) || 0;
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
@@ -457,6 +479,8 @@ export function useAudioPlayer({
     setDuration,
     activeAudioRef,
     nextAudioRef,
+    resumeAtRef,
+    setIsPlaying,
     canvasRef,
     togglePlay,
     handleSeek,

@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import styles from "./table.module.scss";
 import { Icon } from "../../media/Icon/Icon";
+import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { ChevronDownIcon } from "@/icon";
 
 export { useTableSort, getNextSortDirection } from "./useTableSort";
@@ -260,7 +261,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         ref={ref}
         data-testid="table-head"
         {...(props as React.ThHTMLAttributes<HTMLTableCellElement>)}
-        onClick={sortable ? onSort : props.onClick}
+        onClick={composeEventHandlers(props.onClick, sortable ? onSort : undefined)}
         tabIndex={props.tabIndex !== undefined ? props.tabIndex : sortable ? 0 : undefined}
         aria-sort={
           sortable ? (sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none") : undefined

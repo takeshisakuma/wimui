@@ -6,6 +6,7 @@ import { Transition } from "../../layout/Transition/Transition";
 import { Icon } from "../../media/Icon/Icon";
 import styles from "./menu.module.scss";
 import { ChevronRightIcon } from "@/icon";
+import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 
 // Context to share state between components
@@ -255,20 +256,21 @@ export const MenuItem = ({
   const itemProps = {
     className: classNames(styles.item, className),
     onClick: handleClick,
-    onFocus: () => setFocusedIndex(index),
     disabled,
     danger,
     icon,
     role: "menuitem" as const,
     "data-menu-index": index,
     tabIndex: isFocused ? 0 : -1,
-    onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+    ...props,
+    // スプレッドのあとに置く。前に置くと、利用者が渡した時点で、選ぶ処理と Tab の停止点が消える
+    onFocus: composeEventHandlers(props.onFocus, () => setFocusedIndex(index)),
+    onKeyDown: composeEventHandlers(props.onKeyDown, (e: React.KeyboardEvent<HTMLElement>) => {
       if (!disabled && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         handleClick(e);
       }
-    },
-    ...props,
+    }),
   };
 
   if (asChild) {

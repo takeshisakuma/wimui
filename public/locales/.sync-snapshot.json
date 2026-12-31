@@ -16450,11 +16450,11 @@
       "audio_prop_border": "Whether to show a border",
       "audio_prop_caption": "Caption shown below the player",
       "audio_prop_controls": "Whether to show playback controls",
-      "audio_prop_crossfade": "Whether to crossfade between tracks (or the duration in seconds)",
+      "audio_prop_crossfade": "Whether to crossfade between tracks (or the duration in milliseconds)",
       "audio_prop_customControls": "Whether to use the custom control bar instead of native controls",
       "audio_prop_demoDelay": "Demo only: milliseconds to intentionally delay load completion",
-      "audio_prop_fadeIn": "Whether to fade in when playback starts (or the duration in seconds)",
-      "audio_prop_fadeOut": "Whether to fade out when playback ends (or the duration in seconds)",
+      "audio_prop_fadeIn": "Whether to fade in when playback starts (or the duration in milliseconds)",
+      "audio_prop_fadeOut": "Whether to fade out when playback pauses (or the duration in milliseconds)",
       "audio_prop_hotkeys": "Whether to enable keyboard hotkeys",
       "audio_prop_labels": "Labels for manual translation",
       "audio_prop_loading": "Loading behavior. With \"lazy\", an Intersection Observer is enabled.",
@@ -17227,6 +17227,17 @@
     "ai_label": {
       "text": "AI",
       "name": "AI-generated"
+    },
+    "chat_input": {
+      "placeholder": "Type a message..."
+    },
+    "thought_process": {
+      "title": "Thinking Process"
+    },
+    "usage_meter": {
+      "label": "Tokens",
+      "unit": "tokens",
+      "used_of_max": "{{label}}: {{used}} of {{max}}"
     }
   }
 }

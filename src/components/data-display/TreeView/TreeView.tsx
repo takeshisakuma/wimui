@@ -34,7 +34,7 @@ type TreeViewContextType = {
   checkable?: boolean;
   checkStrategy: "cascade" | "exclusive";
   searchQuery?: string;
-  labels?: TreeViewLabels;
+  expandButtonLabels: Required<Pick<TreeViewLabels, "expandLabel" | "collapseLabel">>;
 };
 
 const TreeViewContext = createContext<TreeViewContextType | null>(null);
@@ -62,6 +62,8 @@ export type TreeViewNode = {
 type FlatNode = TreeViewNode & {
   depth: number;
   hasChildren: boolean;
+  /** 子が見えているか。絞り込みで開いた枝も含む。 */
+  expanded: boolean;
   /** 同じ階層で見えている項目の数と、その中での位置（1 始まり）。`aria-setsize` / `aria-posinset` に使う。 */
   setSize: number;
   posInSet: number;
@@ -95,17 +97,18 @@ function flattenVisible(
   const siblings = searchQuery ? nodes.filter((node) => hasMatchingChild([node], searchQuery)) : nodes;
 
   siblings.forEach((node, index) => {
+    const isExpanded =
+      expandedValues.includes(node.value) ||
+      (!!searchQuery && !!node.children && hasMatchingChild(node.children, searchQuery));
+
     result.push({
       ...node,
       depth,
       hasChildren: !!(node.children && node.children.length > 0),
+      expanded: isExpanded,
       setSize: siblings.length,
       posInSet: index + 1,
     });
-
-    const isExpanded =
-      expandedValues.includes(node.value) ||
-      (!!searchQuery && !!node.children && hasMatchingChild(node.children, searchQuery));
 
     if (node.children && node.children.length > 0 && isExpanded) {
       result.push(
@@ -417,7 +420,7 @@ const TreeView = ({
       checkable,
       checkStrategy,
       searchQuery,
-      labels: {
+      expandButtonLabels: {
         expandLabel,
         collapseLabel,
       },
@@ -447,6 +450,11 @@ const TreeView = ({
     return flattenVisible(nodes, expandedValues, searchQuery);
   }, [nodes, expandedValues, searchQuery]);
 
+  const flatNodesRef = React.useRef(flatNodes);
+  useEffect(() => {
+    flatNodesRef.current = flatNodes;
+  }, [flatNodes]);
+
   const useVirtual = !!nodes && flatNodes.length >= virtualThreshold;
 
   // データ駆動（`nodes`）では、矢印キーは `focusedValue` を動かすだけで、DOM のフォーカスは動かして
@@ -461,6 +469,7 @@ const TreeView = ({
       (el) => el.getAttribute("data-value") === value,
     );
     if (item && item !== document.activeElement) item.focus();
+    return !!item;
   }, []);
 
   useEffect(() => {
@@ -469,7 +478,20 @@ const TreeView = ({
     const active = document.activeElement;
     if (!root || !active || !root.contains(active)) return;
     if (active instanceof HTMLInputElement) return;
-    focusItem(focusedValue);
+    if (focusItem(focusedValue)) return;
+    // 仮想化した木では、離れた項目（Home / End の行き先）はまだ描かれていない。そこまで送ってから移す
+    const scroller = root.querySelector<HTMLElement>(".wim-virtual-list");
+    const index = flatNodesRef.current.findIndex((node) => node.value === focusedValue);
+    if (!scroller || index < 0) return;
+    scroller.scrollTop = index * NODE_ITEM_HEIGHT;
+    let frame = 0;
+    const retry = (left: number) => {
+      frame = requestAnimationFrame(() => {
+        if (!focusItem(focusedValue) && left > 0) retry(left - 1);
+      });
+    };
+    retry(5);
+    return () => cancelAnimationFrame(frame);
   }, [nodes, focusedValue, focusItem]);
 
   const handleNodeKeyDown = useCallback(
@@ -483,6 +505,7 @@ const TreeView = ({
           // preventDefault すると、その要素が押せず、項目のほうが選ばれていた（2026-11-24 の 7-4 で見つけた）
           if (e.target !== e.currentTarget) break;
           e.preventDefault();
+          if (node.disabled) break;
           select(node.value);
           if (checkable) toggleCheck(node.value);
           break;
@@ -509,7 +532,8 @@ const TreeView = ({
           break;
         case "ArrowRight":
           e.preventDefault();
-          if (node.hasChildren && !expandedValues.includes(node.value)) {
+          if (node.hasChildren && !node.expanded) {
+            if (node.disabled) break;
             toggleExpand(node.value);
           } else if (node.hasChildren && flatIndex < flatNodes.length - 1) {
             setFocusedValue(flatNodes[flatIndex + 1].value);
@@ -517,7 +541,7 @@ const TreeView = ({
           break;
         case "ArrowLeft":
           e.preventDefault();
-          if (node.hasChildren && expandedValues.includes(node.value)) {
+          if (node.hasChildren && !node.disabled && expandedValues.includes(node.value)) {
             toggleExpand(node.value);
           } else {
             for (let i = flatIndex - 1; i >= 0; i--) {
@@ -566,7 +590,7 @@ const TreeView = ({
       const isSelected = selectedValues.includes(node.value);
       const isChecked = effectiveCheckedSet.has(node.value);
       const isIndeterminate = indeterminateValues.includes(node.value);
-      const isExpanded = expandedValues.includes(node.value);
+      const isExpanded = node.expanded;
       const isFocused = focusedValue === node.value;
 
       const labelStr = getLabelText(node.label);
@@ -679,7 +703,6 @@ const TreeView = ({
       selectedValues,
       effectiveCheckedSet,
       indeterminateValues,
-      expandedValues,
       focusedValue,
       multiSelect,
       checkable,
@@ -802,6 +825,7 @@ export const TreeViewItem = ({
     multiSelect,
     checkable,
     searchQuery,
+    expandButtonLabels,
   } = useTreeView();
 
   const generatedId = React.useId();
@@ -990,7 +1014,7 @@ export const TreeViewItem = ({
                 )}
                 onClick={handleToggleExpand}
                 disabled={disabled}
-                aria-label={isExpanded ? `Collapse ${typeof label === "string" ? label : ""}` : `Expand ${typeof label === "string" ? label : ""}`}
+                aria-label={(isExpanded ? expandButtonLabels.collapseLabel : expandButtonLabels.expandLabel)(labelText)}
                 tabIndex={-1}
               >
                 <Icon component={ChevronRightIcon} size="sm" />

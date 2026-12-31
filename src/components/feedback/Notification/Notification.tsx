@@ -80,11 +80,12 @@ export const Notification = ({
   };
 
   const showIcon =
-    icon !== undefined ||
-    intent === "success" ||
-    intent === "warning" ||
-    intent === "danger" ||
-    intent === "info";
+    icon !== false &&
+    (icon !== undefined ||
+      intent === "success" ||
+      intent === "warning" ||
+      intent === "danger" ||
+      intent === "info");
 
   return (
     <div

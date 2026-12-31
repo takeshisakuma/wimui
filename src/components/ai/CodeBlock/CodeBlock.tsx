@@ -73,7 +73,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         className={classNames("wim-code-block", styles.root, className)}
         {...props}
       >
-        {(headerLabel || showCopy) && (
+        {(headerLabel || showCopy || isCollapsible) && (
           <div className={styles.header}>
             {headerLabel && (
               <span className={styles.lang}>{headerLabel}</span>

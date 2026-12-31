@@ -8,6 +8,8 @@ import {
 import { Button } from "../../form/Button/Button";
 import { FeedbackIcon } from "../../_internal/FeedbackIcon";
 import type { ButtonIntent } from "../../../types/tokens";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { commonNs } from "@/i18n/generated/common";
 import styles from "./popconfirm.module.scss";
 
 export type PopconfirmProps = {
@@ -58,13 +60,14 @@ export const Popconfirm = ({
   description,
   onConfirm,
   onCancel,
-  okText = "OK",
-  cancelText = "Cancel",
+  okText,
+  cancelText,
   okType = "default",
   children,
   icon,
   disabled = false,
 }: PopconfirmProps) => {
+  const { t } = useWimTranslation(commonNs);
   const titleId = React.useId();
   const descriptionId = React.useId();
 
@@ -109,7 +112,7 @@ export const Popconfirm = ({
                   size="sm"
                   onClick={onCancel}
                   variant="ghost"
-                >{cancelText}</Button>
+                >{cancelText ?? t("action.cancel")}</Button>
               </PopoverClose>
               <PopoverClose asChild>
                 <Button
@@ -117,7 +120,7 @@ export const Popconfirm = ({
                   onClick={onConfirm}
                   variant="solid"
                   intent={okType}
-                >{okText}</Button>
+                >{okText ?? t("action.ok")}</Button>
               </PopoverClose>
             </div>
           </div>

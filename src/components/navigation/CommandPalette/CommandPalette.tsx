@@ -3,7 +3,10 @@ import React, {
   useContext,
   useState,
   useEffect,
+  useId,
+  useLayoutEffect,
   useCallback,
+  useReducer,
   useRef,
   ReactNode,
 } from "react";
@@ -26,10 +29,13 @@ type CommandPaletteContextType = {
   onOpenChange: (open: boolean) => void;
   search: string;
   setSearch: (search: string) => void;
-  activeIndex: number;
-  setActiveIndex: React.Dispatch<React.SetStateAction<number>>;
-  registerItem: () => number;
-  unregisterItem: () => void;
+  /** いま選ばれている項目の id。無ければ null */
+  activeId: string | null;
+  /** 項目を選ぶ。null で「先頭の有効な項目」に戻す */
+  setSelectedId: (id: string | null) => void;
+  /** 項目が増えた・減った・無効が変わったことを伝える（先頭を選び直す） */
+  notifyItems: () => void;
+  contentRef: React.RefObject<HTMLDivElement | null>;
   isKeyboardNavigating: boolean;
   setIsKeyboardNavigating: (is: boolean) => void;
 };
@@ -47,6 +53,9 @@ const useCommandPalette = () => {
   }
   return context;
 };
+
+const getEnabledItems = (content: HTMLElement | null) =>
+  Array.from(content?.querySelectorAll<HTMLElement>(`.${styles.item}:not([aria-disabled="true"])`) ?? []);
 
 // --- CommandPalette Root (Provider) ---
 export interface CommandPaletteProps {
@@ -71,9 +80,13 @@ export const CommandPalette = ({
 }: CommandPaletteProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  // 項目は番号ではなく id で覚える。番号は項目が並んだときに 1 回だけ決まり、絞り込んでも・無効の項目が
+  // あっても数え直されないので、矢印キーや Enter が見る「いま並んでいる中の何番目」と食い違っていた
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [itemsVersion, notifyItems] = useReducer((n: number) => n + 1, 0);
   const [isKeyboardNavigating, setIsKeyboardNavigating] = useState(false);
-  const itemCountRef = useRef(0);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
@@ -86,25 +99,18 @@ export const CommandPalette = ({
       onOpenChange?.(newOpen);
       if (!newOpen) {
         setSearch("");
-        setActiveIndex(0);
+        setSelectedId(null);
       }
     },
     [isControlled, onOpenChange],
   );
 
-  const registerItem = useCallback(() => {
-    const index = itemCountRef.current;
-    itemCountRef.current += 1;
-    return index;
-  }, []);
-
-  const unregisterItem = useCallback(() => {
-    itemCountRef.current -= 1;
-  }, []);
-
-  // Reset item count on each render to handle dynamic lists
-  // eslint-disable-next-line react-hooks/refs
-  itemCountRef.current = 0;
+  // 選んだ項目が無くなった（絞り込みで消えた・無効になった）ら、並んでいる中の先頭へ移す
+  useLayoutEffect(() => {
+    const items = getEnabledItems(contentRef.current);
+    const next = items.find((item) => item.id === selectedId) ?? items[0];
+    setActiveId(next?.id ?? null);
+  }, [selectedId, itemsVersion, children]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -128,14 +134,14 @@ export const CommandPalette = ({
       onOpenChange: handleOpenChange,
       search,
       setSearch,
-      activeIndex,
-      setActiveIndex,
-      registerItem,
-      unregisterItem,
+      activeId,
+      setSelectedId,
+      notifyItems,
+      contentRef,
       isKeyboardNavigating,
       setIsKeyboardNavigating,
     }),
-    [open, handleOpenChange, search, activeIndex, registerItem, unregisterItem, isKeyboardNavigating],
+    [open, handleOpenChange, search, activeId, isKeyboardNavigating],
   );
 
   return (
@@ -229,7 +235,7 @@ export const CommandPaletteContent = ({
   "aria-describedby": ariaDescribedBy,
 }: CommandPaletteContentProps) => {
   const { t } = useWimTranslation(componentsNs);
-  const { open, onOpenChange, activeIndex, setActiveIndex, isKeyboardNavigating, setIsKeyboardNavigating } = useCommandPalette();
+  const { open, onOpenChange, activeId, setSelectedId, contentRef, isKeyboardNavigating, setIsKeyboardNavigating } = useCommandPalette();
     const mousePosRef = useRef<{ x: number; y: number } | null>(null);
 
     const handleMouseMove = (e: React.MouseEvent) => {
@@ -273,6 +279,7 @@ export const CommandPaletteContent = ({
                   and click-stop-propagation; jsx-a11y incorrectly treats dialog as non-interactive. */}
               {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
                 <div
+                  ref={contentRef}
                   role="dialog"
                   aria-modal="true"
                   aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? t("command_palette.label"))}
@@ -286,31 +293,27 @@ export const CommandPaletteContent = ({
                     if (isComposingKey(e)) return;
                     setIsKeyboardNavigating(true);
                     
-                    // Query items in the DOM to get the most accurate count
-                    const items = e.currentTarget.querySelectorAll(`.${styles.item}:not([aria-disabled="true"])`);
-
-                    const itemCount = items.length;
-                    
-                    if (itemCount === 0) return;
+                    const items = getEnabledItems(e.currentTarget);
+                    if (items.length === 0) return;
+                    const current = items.findIndex((item) => item.id === activeId);
+                    const select = (index: number) =>
+                      setSelectedId(items[(index + items.length) % items.length].id);
 
                     if (e.key === "ArrowDown") {
                       e.preventDefault();
-                      setActiveIndex((prev) => (prev + 1) % itemCount);
+                      select(current + 1);
                     } else if (e.key === "ArrowUp") {
                       e.preventDefault();
-                      setActiveIndex(
-                        (prev) => (prev - 1 + itemCount) % itemCount,
-                      );
+                      select(current - 1);
                     } else if (e.key === "Home") {
                       e.preventDefault();
-                      setActiveIndex(0);
+                      select(0);
                     } else if (e.key === "End") {
                       e.preventDefault();
-                      setActiveIndex(itemCount - 1);
+                      select(-1);
                     } else if (e.key === "Enter") {
                       e.preventDefault();
-                      const activeElement = document.getElementById(`wim-command-palette-item-${activeIndex}`) as HTMLElement;
-                      activeElement?.click();
+                      items[current]?.click();
                     }
                   }}
                 >
@@ -338,8 +341,7 @@ export const CommandPaletteInput = ({
   onChange,
   rightSection,
 }: CommandPaletteInputProps) => {
-  const { search, setSearch, setActiveIndex, activeIndex } =
-    useCommandPalette();
+  const { search, setSearch, setSelectedId, activeId } = useCommandPalette();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -349,7 +351,7 @@ export const CommandPaletteInput = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     setSearch(val);
-    setActiveIndex(0); // Reset selection on search
+    setSelectedId(null); // Reset selection on search
     onChange?.(val);
   };
 
@@ -366,7 +368,7 @@ export const CommandPaletteInput = ({
         aria-autocomplete="list"
         aria-expanded={true}
         aria-controls="wim-command-palette-listbox"
-        aria-activedescendant={`wim-command-palette-item-${activeIndex}`}
+        aria-activedescendant={activeId ?? undefined}
       />
       {rightSection && (
         <div className={styles.inputRight}>
@@ -451,24 +453,28 @@ export const CommandPaletteItem = ({
   shortcut,
   disabled,
 }: CommandPaletteItemProps) => {
-  const { activeIndex, setActiveIndex, registerItem, onOpenChange } =
-    useCommandPalette();
-  const [index] = useState(() => registerItem());
+  const { activeId, setSelectedId, notifyItems, onOpenChange } = useCommandPalette();
+  const id = `wim-command-palette-item-${useId()}`;
 
-  const isActive = activeIndex === index;
+  const isActive = activeId === id;
+
+  useLayoutEffect(() => {
+    notifyItems();
+    return notifyItems;
+  }, [notifyItems, disabled]);
 
   useEffect(() => {
     if (isActive && !disabled) {
       // Ensure active item is scrolled into view
-      const element = document.getElementById(`wim-command-palette-item-${index}`);
+      const element = document.getElementById(id);
       element?.scrollIntoView({ block: "nearest" });
     }
-  }, [isActive, disabled, index]);
+  }, [isActive, disabled, id]);
 
   return (
     <BaseListItem
       role="option"
-      id={`wim-command-palette-item-${index}`}
+      id={id}
       aria-selected={isActive}
       className={styles.item}
       active={isActive}
@@ -486,7 +492,7 @@ export const CommandPaletteItem = ({
         )
 
       }
-      onMouseEnter={() => !disabled && setActiveIndex(index)}
+      onMouseEnter={() => !disabled && setSelectedId(id)}
       onClick={() => {
         if (!disabled) {
           onSelect?.();

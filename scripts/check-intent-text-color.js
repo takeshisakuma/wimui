@@ -60,7 +60,7 @@ const FILL_INTENT =
 // と出力していたが、**このガードは husky の hook でしか走っていなかった**ため、
 // その出力を読む機会が CI にも audit にも無かった。緩みはガード本体ではなく
 // 「どこで走らせるか」の問題だったので、audit-all.js への登録と同時に締める。
-const BASELINE = 35;
+const BASELINE = 34;
 
 const hits = [];
 

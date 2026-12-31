@@ -248,6 +248,9 @@ export const SnackbarProvider = ({
 }) => {
   const [snackbar, setSnackbar] = useState<SnackbarState | null>(null);
   const [open, setOpen] = useState(false);
+  // これから出す分の待ち。続けて呼ばれたら最後の 1 件だけを出し、出る前に hideMessage されたら出さない
+  const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(pending.current), []);
 
   const showMessage = useCallback(
     (props: string | Omit<SnackbarProps, "open" | "onClose">) => {
@@ -257,7 +260,8 @@ export const SnackbarProvider = ({
 
       // If one is already open, close it first
       setOpen(false);
-      setTimeout(
+      clearTimeout(pending.current);
+      pending.current = setTimeout(
         () => {
           setSnackbar({ ...snackbarProps, id });
           setOpen(true);
@@ -269,6 +273,7 @@ export const SnackbarProvider = ({
   );
 
   const hideMessage = useCallback(() => {
+    clearTimeout(pending.current);
     setOpen(false);
   }, []);
 

@@ -81,7 +81,8 @@ const formatRelative = (
 ): string => {
   let duration = diffSeconds;
   for (const division of DIVISIONS) {
-    if (Math.abs(duration) < division.amount) {
+    // 丸めたあとの値で見る。59.6 秒を「60 秒」と出さず、次の単位（1 分）へ送る
+    if (Math.abs(Math.round(duration)) < division.amount) {
       return formatter.format(Math.round(duration), division.unit);
     }
     duration /= division.amount;

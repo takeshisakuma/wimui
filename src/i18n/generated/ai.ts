@@ -4,7 +4,12 @@ import type { WimNamespace } from "../instance";
 
 export type AiKey =
   | "ai_label.name"
-  | "ai_label.text";
+  | "ai_label.text"
+  | "chat_input.placeholder"
+  | "thought_process.title"
+  | "usage_meter.label"
+  | "usage_meter.unit"
+  | "usage_meter.used_of_max";
 
 export const aiNs: WimNamespace<"ai", AiKey> = {
   name: "ai",
@@ -13,18 +18,51 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       "ai_label": {
         "text": "AI",
         "name": "AI-generated"
+      },
+      "chat_input": {
+        "placeholder": "Type a message..."
+      },
+      "thought_process": {
+        "title": "Thinking Process"
+      },
+      "usage_meter": {
+        "label": "Tokens",
+        "unit": "tokens",
+        "used_of_max": "{{label}}: {{used}} of {{max}}"
       }
     },
     "ja": {
       "ai_label": {
         "text": "AI",
         "name": "AI が作成"
+      },
+      "chat_input": {
+        "placeholder": "メッセージを入力..."
+      },
+      "thought_process": {
+        "title": "思考の過程"
+      },
+      "usage_meter": {
+        "label": "トークン",
+        "unit": "トークン",
+        "used_of_max": "{{label}}: {{max}} 中 {{used}}"
       }
     },
     "pt": {
       "ai_label": {
         "text": "IA",
         "name": "Gerado por IA"
+      },
+      "chat_input": {
+        "placeholder": "Digite uma mensagem..."
+      },
+      "thought_process": {
+        "title": "Processo de raciocínio"
+      },
+      "usage_meter": {
+        "label": "Tokens",
+        "unit": "tokens",
+        "used_of_max": "{{label}}: {{used}} de {{max}}"
       }
     }
   },

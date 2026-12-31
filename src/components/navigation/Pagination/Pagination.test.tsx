@@ -217,4 +217,22 @@ describe("Pagination", () => {
     rerender(<Pagination total={100} pageSize={10} current={1} />);
     expect(screen.getByText("10")).toBeInTheDocument();
   });
+
+  it.each([
+    [80, 4, 2, "1 2 3 4 5 6 7 8"],
+    [100, 5, 2, "1 3 4 5 6 7 10"],
+    [100, 4, 2, "1 2 3 4 5 6 7 10"],
+    [70, 4, 1, "1 2 3 4 5 6 7"],
+    [200, 19, 3, "1 12 13 14 15 16 17 18 19 20"],
+  ])("lists every page or a real gap (total %i, page %i, siblings %i)", (total, current, siblingCount, expected) => {
+    render(<Pagination total={total} current={current} siblingCount={siblingCount} />);
+    const labels = screen.getAllByRole("listitem").map((li) => li.textContent).filter(Boolean);
+    expect(labels.join(" ")).toContain(expected);
+  });
+
+  it("disables next and shows page 1 of 1 when there are no items", () => {
+    render(<Pagination total={0} simple />);
+    expect(screen.getByText("1 / 1")).toBeInTheDocument();
+    expect(screen.getAllByRole("button").at(-1)).toHaveAttribute("aria-disabled", "true");
+  });
 });

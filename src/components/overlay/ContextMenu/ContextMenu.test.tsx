@@ -698,4 +698,21 @@ describe("asChild inside a table (T96)", () => {
     expect([...tbody.children].map((c) => c.tagName)).toEqual(["DIV", "DIV"]);
     expect((tbody.firstElementChild as HTMLElement).className).toMatch(/container/);
   });
+
+  it("stays open when a disabled item is clicked", async () => {
+    render(
+      <ContextMenu menu={<ContextMenuItem disabled>Locked</ContextMenuItem>}><div>Trigger</div></ContextMenu>,
+    );
+    fireEvent.contextMenu(screen.getByText("Trigger"));
+    fireEvent.click(screen.getByText("Locked"));
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(screen.getByText("Locked")).toBeInTheDocument();
+  });
+
+  it("leaves the browser's own menu alone when disabled", () => {
+    const { rerender } = render(<ContextMenu menu={<span />} disabled><span>Area</span></ContextMenu>);
+    expect(fireEvent.contextMenu(screen.getByText("Area"))).toBe(true);
+    rerender(<ContextMenu menu={<span />}><span>Area</span></ContextMenu>);
+    expect(fireEvent.contextMenu(screen.getByText("Area"))).toBe(false);
+  });
 });

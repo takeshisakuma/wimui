@@ -82,7 +82,11 @@ const addAtPath = (obj: unknown, path: (string | number)[], key?: string): unkno
   if (path.length === 0) {
     if (Array.isArray(obj)) return [...obj, ""];
     if (obj !== null && typeof obj === "object") {
-      return { ...(obj as Record<string, unknown>), [key || "new_key"]: "" };
+      // 既にある名前に足すと、その値を消してしまう
+      const base = key || "new_key";
+      let name = base;
+      for (let n = 2; name in obj; n++) name = `${base}_${n}`;
+      return { ...(obj as Record<string, unknown>), [name]: "" };
     }
     return obj;
   }
@@ -112,33 +116,54 @@ const EditableValue = ({
   const [editing, setEditing] = useState(false);
   const [tempValue, setTempValue] = useState(String(value));
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const valueRef = React.useRef<HTMLSpanElement>(null);
+  // キーで編集を終えたとき、消える入力欄から値へフォーカスを戻す
+  const returnFocus = React.useRef(false);
 
   React.useEffect(() => {
-    if (editing && inputRef.current) {
-      inputRef.current.focus();
+    if (editing) {
+      inputRef.current?.focus();
+    } else if (returnFocus.current) {
+      returnFocus.current = false;
+      valueRef.current?.focus();
     }
   }, [editing]);
 
-  const handleBlur = () => {
+  // 値は外から変わる（項目の削除・data の差し替え）ので、編集を始めるたびに今の値から始める
+  const startEditing = () => {
+    setTempValue(String(value));
+    setEditing(true);
+  };
+
+  const commit = () => {
     setEditing(false);
-    let finalValue: unknown = tempValue;
-    if (typeof value === "number") finalValue = Number(tempValue);
-    if (typeof value === "boolean") finalValue = tempValue === "true";
-    if (tempValue === "null") finalValue = null;
-    onSave(finalValue);
+    if (tempValue === String(value)) return;
+    if (tempValue === "null") return onSave(null);
+    if (typeof value === "number") {
+      const next = Number(tempValue);
+      // 数として読めない入力は捨てる（NaN や 0 で上書きしない）
+      if (tempValue.trim() && Number.isFinite(next)) onSave(next);
+      return;
+    }
+    if (typeof value === "boolean") {
+      if (tempValue === "true" || tempValue === "false") onSave(tempValue === "true");
+      return;
+    }
+    onSave(tempValue);
   };
 
   if (!editing) {
     return (
       <span 
+        ref={valueRef}
         role="button"
         tabIndex={0}
         className={classNames(localStyles.value, className, localStyles.editable)}
-        onClick={() => setEditing(true)}
+        onClick={startEditing}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            setEditing(true);
+            startEditing();
           }
         }}
       >
@@ -153,13 +178,18 @@ const EditableValue = ({
       className={localStyles.input}
       value={tempValue}
       onChange={(e) => setTempValue(e.target.value)}
-      onBlur={handleBlur}
+      onBlur={commit}
       onKeyDown={(e) => {
         if (isComposingKey(e)) return;
-        if (e.key === "Enter") handleBlur();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          returnFocus.current = true;
+          commit();
+        }
         if (e.key === "Escape") {
           // 止めないと、外側の Dialog まで同じ Escape で閉じる
           e.preventDefault();
+          returnFocus.current = true;
           setEditing(false);
         }
       }}

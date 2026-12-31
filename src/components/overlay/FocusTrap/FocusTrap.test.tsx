@@ -243,4 +243,52 @@ describe("FocusTrap", () => {
 
     document.body.removeChild(outsideBtn);
   });
+
+  describe("stops that the browser counts differently", () => {
+    const tab = (shiftKey = false) => fireEvent.keyDown(document.activeElement!, { key: "Tab", shiftKey });
+
+    it("wraps from any radio of a group at the end", () => {
+      render(
+        <FocusTrap>
+          <button>First</button>
+          <input type="radio" name="g" aria-label="a" defaultChecked />
+          <input type="radio" name="g" aria-label="b" />
+        </FocusTrap>,
+      );
+      screen.getByRole("radio", { name: "a" }).focus();
+      expect(tab()).toBe(false);
+      expect(screen.getByRole("button")).toHaveFocus();
+      // 戻りは、選ばれているラジオへ
+      expect(tab(true)).toBe(false);
+      expect(screen.getByRole("radio", { name: "a" })).toHaveFocus();
+    });
+
+    it("wraps from an unchecked group too", () => {
+      render(
+        <FocusTrap>
+          <button>First</button>
+          <input type="radio" name="g" aria-label="a" />
+          <input type="radio" name="g" aria-label="b" />
+        </FocusTrap>,
+      );
+      screen.getByRole("radio", { name: "a" }).focus();
+      expect(tab()).toBe(false);
+      expect(screen.getByRole("button")).toHaveFocus();
+    });
+
+    it("lets Tab reach a <summary> after the last button", () => {
+      render(
+        <FocusTrap>
+          <button>First</button>
+          <details><summary tabIndex={0}>More</summary>text</details>
+          <button>Last</button>
+          <details><summary>End</summary>text</details>
+        </FocusTrap>,
+      );
+      // jsdom は summary の tabIndex を -1 と返す。ブラウザと同じ 0 にする
+      Object.defineProperty(screen.getByText("End"), "tabIndex", { value: 0 });
+      screen.getByRole("button", { name: "Last" }).focus();
+      expect(tab()).toBe(true);
+    });
+  });
 });

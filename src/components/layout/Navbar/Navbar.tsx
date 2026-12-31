@@ -172,6 +172,7 @@ export const NavbarLink = React.forwardRef<HTMLAnchorElement, NavbarLinkProps>(
     return (
       <a
         ref={ref}
+        aria-current={active ? "page" : undefined}
         className={classNames(
           styles.link,
           active && styles.active,
@@ -276,10 +277,16 @@ export const NavbarMenuItem = React.forwardRef<
       )}
       role="button"
       tabIndex={0}
+      aria-current={active ? "page" : undefined}
       {...props}
       // スプレッドのあとに置く。handleClick は、中で props.onClick を呼ぶ（T347）。
       onClick={handleClick}
-      onKeyDown={composeEventHandlers(props.onKeyDown, (e) => { if (e.key === "Enter" || e.key === " ") { e.currentTarget.click(); } })}
+      onKeyDown={composeEventHandlers(props.onKeyDown, (e) => {
+        // 中に置いたリンクやボタンのキーは、その要素に任せる（ここでも押すと 2 回動く）
+        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        e.currentTarget.click();
+      })}
     >
       {children}
     </div>

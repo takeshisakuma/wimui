@@ -136,10 +136,17 @@ describe("Lightbox", () => {
     expect(screen.getByAltText("image-b")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "ArrowLeft" });
     expect(screen.getByAltText("image-a")).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document.body, { key: "Escape" });
     await waitFor(() => {
       expect(screen.queryByAltText("image-a")).not.toBeInTheDocument();
     });
+  });
+
+  it("reports closing once when Escape is pressed", () => {
+    const onOpenChange = vi.fn();
+    renderGallery({ open: true, onOpenChange });
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   });
 
   it("toggles zoom and resets it on navigation", () => {

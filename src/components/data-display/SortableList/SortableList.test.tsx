@@ -244,4 +244,20 @@ describe("SortableList", () => {
     const item = screen.getByText("Item 1").closest("li");
     expect(item).toHaveAttribute("draggable", "false");
   });
+
+  it("does not report a move past the last item, or onto a disabled item", () => {
+    const onSortEnd = vi.fn();
+    render(
+      <SortableList onSortEnd={onSortEnd}>
+        <SortableList.Item index={0}>One</SortableList.Item>
+        <SortableList.Item index={1} disabled>Two</SortableList.Item>
+        <SortableList.Item index={2}>Three</SortableList.Item>
+      </SortableList>,
+    );
+    const items = screen.getAllByRole("listitem");
+    fireEvent.keyDown(items[2], { key: "ArrowDown" });
+    fireEvent.dragStart(items[0], { dataTransfer: { setDragImage: vi.fn() } });
+    fireEvent.drop(items[1]);
+    expect(onSortEnd).not.toHaveBeenCalled();
+  });
 });

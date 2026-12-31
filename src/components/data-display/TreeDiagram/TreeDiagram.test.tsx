@@ -177,4 +177,12 @@ describe("TreeDiagram", () => {
     render(<TreeDiagram ref={ref} nodes={ORG} />);
     expect(ref.current).toBe(screen.getByRole("tree"));
   });
+
+  it("keeps a tab stop when the selected node is inside a collapsed branch", () => {
+    render(<TreeDiagram nodes={ORG} selectedValue="eng1" />);
+    expect(item("Linus")).toHaveAttribute("tabindex", "0");
+    fireEvent.click(screen.getByRole("button", { name: /Grace/, hidden: true }));
+    expect(screen.queryByRole("treeitem", { name: /Linus/ })).toBeNull();
+    expect(screen.getAllByRole("treeitem").filter((el) => el.tabIndex === 0)).toHaveLength(1);
+  });
 });

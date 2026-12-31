@@ -1,9 +1,11 @@
-import React, { useState, useId, forwardRef } from "react";
+import React, { useState, useId, useRef, forwardRef } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Switch } from "../../form/Switch/Switch";
 import styles from "./switch-group.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useFormReset } from "../../_internal/HiddenFormValue";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useRequiredHint } from "../../_internal/useRequiredHint";
 
 type Option = {
@@ -87,6 +89,13 @@ export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(
       }
     };
 
+    // reset で戻るのは DOM の checked だけ。持っている値も戻さないと、次の操作で前の選択が復活する
+    const ownRef = useRef<HTMLDivElement>(null);
+    const rootRef = useMergedRef(ownRef, ref);
+    useFormReset(ownRef, () => {
+      if (!isControlled) setInternalValue(defaultValue);
+    });
+
     const Component = asChild ? Slot : "div";
 
     return (
@@ -101,7 +110,7 @@ export const SwitchGroup = forwardRef<HTMLDivElement, SwitchGroupProps>(
         {requiredHint}
         <Component
           {...props}
-          ref={ref}
+          ref={rootRef}
           className={classNames("wim-switch-group", 
             styles.root,
             direction === "horizontal" && styles.horizontal,

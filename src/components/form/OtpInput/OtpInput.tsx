@@ -1,6 +1,8 @@
 import React, { useRef, useState, useId, forwardRef } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { formNs } from "@/i18n/generated/form";
 import { FieldTemplate } from "../FieldTemplate";
 import { HiddenFormValue } from "../../_internal/HiddenFormValue";
 import styles from "./otp-input.module.scss";
@@ -99,7 +101,8 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(
   ) => {
     // position は 1 始まり（読み上げの「3 桁目」に対応する）。呼び出しは
     // `digitAriaLabel(index + 1)`。
-    const { digitAriaLabel = (position: number) => `Digit ${position}` } = labels;
+    const { t } = useWimTranslation(formNs);
+    const { digitAriaLabel = (position: number) => t("otp.digit", { index: position }) } = labels;
 
     // 内部状態（非制御時にも対応できるようにするが、基本は制御コンポーネントとして使う想定）
     // 初期値も value から取る。空配列で始めると prevValue === value のまま同期が
@@ -121,7 +124,9 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(
     // value propsが変更されたら内部状態を同期 (Derived State Pattern)
     if (value !== prevValue) {
       setPrevValue(value);
-      setInternalValues(toDigits(value, length));
+      // 自分が渡した値が返ってきただけなら、割り付け直さない。途中の桁を消した値は詰まった文字列で
+      // 返るので（"1_3456" → "13456"）、割り付け直すと残りの桁が左へずれる
+      if ((value ?? "") !== internalValues.join("")) setInternalValues(toDigits(value, length));
     } else if (internalValues.length !== length) {
       // 欄の数だけが変わった。渡されている値から割り付け直す。値を渡されていなければ、残る欄の文字だけを残す
       // （そのままだと、消えた欄の文字までフォームへ送られる）
@@ -195,7 +200,8 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(
 
     /** `start` の欄から順に文字を入れ、入れた最後の次の欄（無ければ最後の欄）へフォーカスを移す。 */
     const fillFrom = (start: number, text: string) => {
-      const chars = text.slice(0, length - start).split("");
+      // 「123 456」「123-456」のように区切って書かれたコードは、区切りを落として入れる
+      const chars = text.replace(/[\s-]/g, "").slice(0, length - start).split("");
       const newValues = [...internalValues];
       chars.forEach((char, i) => {
         newValues[start + i] = char;

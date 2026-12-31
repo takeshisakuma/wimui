@@ -143,4 +143,24 @@ describe("ThoughtProcess", () => {
     render(<ThoughtProcess isCollapsible={false}>{steps}</ThoughtProcess>);
     expect(screen.getByText("First step")).toBeVisible();
   });
+
+  it("keeps the collapsed steps out of the tab order", () => {
+    render(
+      <ThoughtProcess defaultExpanded={false}>
+        <ThoughtStep><a href="#log">log</a></ThoughtStep>
+      </ThoughtProcess>,
+    );
+    expect(screen.getByText("log").closest("[inert]")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button"));
+    expect(screen.getByText("log").closest("[inert]")).toBeNull();
+  });
+
+  it("shows the steps when it is not collapsible, whatever defaultExpanded says", () => {
+    render(
+      <ThoughtProcess isCollapsible={false} defaultExpanded={false}>
+        <ThoughtStep>step</ThoughtStep>
+      </ThoughtProcess>,
+    );
+    expect(screen.getByText("step").closest("[inert]")).toBeNull();
+  });
 });

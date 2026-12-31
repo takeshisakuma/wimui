@@ -174,7 +174,8 @@ export const TreeDiagram = React.forwardRef<HTMLDivElement, TreeDiagramProps>(
     // roving tabindex: 見えているノードのうち 1 つだけが Tab で届く
     const [focused, setFocused] = useState<string | null>(null);
     const current = focused !== null && laid.has(focused) ? focused : null;
-    const tabStop = current ?? selectedValue ?? layout.nodes[0]?.value ?? null;
+    // 選んだ項目が畳んだ枝の中にあると、描かれていない。止まる場所が無くならないよう先頭へ
+    const tabStop = current ?? (selectedValue && laid.has(selectedValue) ? selectedValue : undefined) ?? layout.nodes[0]?.value ?? null;
     const itemRefs = useRef(new Map<string, HTMLDivElement>());
     const moveFocus = useRef(false);
 

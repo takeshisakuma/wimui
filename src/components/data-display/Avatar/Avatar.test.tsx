@@ -88,4 +88,12 @@ describe("Avatar", () => {
     expect(avatar).not.toHaveAttribute("role");
     expect(avatar).not.toHaveAttribute("aria-label");
   });
+
+  it("tries again when src changes after an error", () => {
+    const { rerender } = render(<Avatar src="broken.png" alt="Ann" initials="A" />);
+    fireEvent.error(screen.getByRole("img"));
+    expect(screen.getByText("A")).toBeInTheDocument();
+    rerender(<Avatar src="ok.png" alt="Ann" initials="A" />);
+    expect(screen.getByRole("img")).toHaveAttribute("src", "ok.png");
+  });
 });

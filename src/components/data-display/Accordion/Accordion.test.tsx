@@ -179,4 +179,18 @@ describe("Accordion", () => {
     const trigger = container.querySelector("button");
     expect(trigger?.id).toContain("my-accordion");
   });
+
+  it("keeps id references valid when a value contains a space", () => {
+    render(
+      <Accordion type="single" defaultValue="Getting started">
+        <AccordionItem value="Getting started">
+          <AccordionTrigger>Start</AccordionTrigger>
+          <AccordionContent>Body</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const id = screen.getByRole("button", { name: "Start" }).getAttribute("aria-controls")!;
+    expect(id).not.toMatch(/\s/);
+    expect(document.getElementById(id)).toHaveTextContent("Body");
+  });
 });

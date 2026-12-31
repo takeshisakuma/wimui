@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import classNames from "classnames";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./virtual-list.module.scss";
 
 export interface VirtualListProps<T> {
@@ -44,8 +45,9 @@ const VirtualListInner = <T,>(
   }: VirtualListProps<T>,
   ref: React.ForwardedRef<HTMLDivElement>
 ) => {
-  const localRef = useRef<HTMLDivElement>(null);
-  const containerRef = (ref as React.RefObject<HTMLDivElement>) || localRef;
+  const containerRef = useRef<HTMLDivElement>(null);
+  // 関数の ref も受ける。以前は object の ref しか想定せず、関数を渡すとスクロールしても中身が替わらなかった
+  const mergedRef = useMergedRef(ref, containerRef);
   const [scrollTop, setScrollTop] = useState(0);
 
   // コンテナの高さをピクセル値として取得（文字列の場合は 0 になることがあるが、通常は数値が渡される想定）
@@ -65,7 +67,7 @@ const VirtualListInner = <T,>(
         container.removeEventListener("scroll", handleScroll);
       }
     };
-  }, [containerRef]);
+  }, []);
 
   // 現在のスクロール位置から表示すべきアイテムのインデックスを計算
   const visibleInfo = useMemo(() => {
@@ -82,7 +84,7 @@ const VirtualListInner = <T,>(
 
   return (
     <div
-      ref={containerRef}
+      ref={mergedRef}
       className={classNames("wim-virtual-list", styles.root, className)}
       style={{ height }}
       role={role}

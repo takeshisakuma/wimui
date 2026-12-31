@@ -179,4 +179,33 @@ describe("PullToRefresh", () => {
       await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
     });
   });
+
+  it("does not take over the gesture while an ancestor is scrolled down", () => {
+    render(
+      <div data-testid="scroller">
+        <PullToRefresh onRefresh={vi.fn()}>
+          <p>Row</p>
+        </PullToRefresh>
+      </div>,
+    );
+    screen.getByTestId("scroller").scrollTop = 200;
+    fireEvent.touchStart(screen.getByText("Row"), { touches: [{ clientY: 0 }] });
+    // preventDefault されていなければ true（ふつうのスクロールのまま）
+    expect(fireEvent.touchMove(window, { touches: [{ clientY: 100 }] })).toBe(true);
+  });
+
+  it("does not refresh when the touch is cancelled", () => {
+    const onRefresh = vi.fn();
+    render(
+      <PullToRefresh onRefresh={onRefresh}>
+        <p>Row</p>
+      </PullToRefresh>,
+    );
+    fireEvent.touchStart(screen.getByText("Row"), { touches: [{ clientY: 0 }] });
+    expect(fireEvent.touchMove(window, { touches: [{ clientY: 250 }] })).toBe(false);
+    fireEvent.touchCancel(window);
+    fireEvent.touchEnd(window);
+    expect(onRefresh).not.toHaveBeenCalled();
+    expect(fireEvent.touchMove(window, { touches: [{ clientY: 260 }] })).toBe(true);
+  });
 });

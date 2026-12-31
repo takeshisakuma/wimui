@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import classNames from "classnames";
+import { scrollBehavior } from "../../_internal/scrollBehavior";
 import styles from "./anchor.module.scss";
 import { observeMove } from "../../_internal/observeMove";
 
@@ -33,6 +34,18 @@ export interface AnchorProps {
   "aria-labelledby"?: string;
 }
 
+/** リンクが指す節。日本語などの id は、href では `%E3%81%82` の形で書かれることがある */
+const findSection = (href: string): HTMLElement | null => {
+  const id = href.replace("#", "");
+  const element = document.getElementById(id);
+  if (element) return element;
+  try {
+    return document.getElementById(decodeURIComponent(id));
+  } catch {
+    return null;
+  }
+};
+
 export const Anchor = ({
   items = [],
   bounds = 5,
@@ -54,13 +67,15 @@ export const Anchor = ({
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    e.preventDefault();
-    const id = href.replace("#", "");
-    const element = document.getElementById(id);
+    // 新しいタブで開く操作（Ctrl・⌘・Shift・Alt）と、ページの中に行き先が無いリンクは、ブラウザに任せる
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const element = findSection(href);
     if (element) {
+      e.preventDefault();
       window.scrollTo({
-        top: element.offsetTop - offset,
-        behavior: "smooth",
+        // offsetTop は、位置を指定した親からの距離なので、節がその中にあるとずれる
+        top: element.getBoundingClientRect().top + window.scrollY - offset,
+        behavior: scrollBehavior(),
       });
       // Immediately set active ID for smoother UI feedback
       setActiveId(href);
@@ -111,8 +126,7 @@ export const Anchor = ({
         }
       } else {
         for (const link of flatLinks) {
-          const id = link.href.replace("#", "");
-          const element = document.getElementById(id);
+          const element = findSection(link.href);
           if (element) {
             const rect = element.getBoundingClientRect();
             if (rect.top <= offset + bounds) {
@@ -142,7 +156,7 @@ export const Anchor = ({
     const allHrefs = (links: AnchorLinkItem[]): string[] =>
       links.flatMap((link) => [link.href, ...(link.children ? allHrefs(link.children) : [])]);
     const stopObservingMoves = allHrefs(items)
-      .map((href) => document.getElementById(href.replace("#", "")))
+      .map(findSection)
       .filter((element): element is HTMLElement => element !== null)
       .map((element) => observeMove(element, handleScroll));
     handleScroll(); // Initialize
@@ -205,7 +219,7 @@ export const Anchor = ({
 
           listScrollContainer.scrollTo({
             left: clampedScrollTarget,
-            behavior: "smooth",
+            behavior: scrollBehavior(),
           });
         } else {
           const rect = activeLink.getBoundingClientRect();

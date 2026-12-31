@@ -102,4 +102,9 @@ describe("Highlight", () => {
     const mark = container.querySelector("mark") as HTMLElement;
     expect(mark.style.color).toBe("red");
   });
+
+  it("marks the longest of the overlapping words, whatever their order", () => {
+    const { container } = render(<Highlight highlight={["type", "typescript"]}>typescript</Highlight>);
+    expect(container.querySelector("mark")).toHaveTextContent(/^typescript$/);
+  });
 });

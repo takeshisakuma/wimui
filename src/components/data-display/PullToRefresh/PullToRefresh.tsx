@@ -73,6 +73,15 @@ export const PullToRefresh = React.forwardRef<HTMLDivElement, PullToRefreshProps
       }
     }, [refreshing, threshold]);
 
+    // 更新せずに、引っ張りをやめる
+    const cancelPull = useCallback(() => {
+      isPulling.current = false;
+      isDraggingRef.current = false;
+      setIsDragging(false);
+      setPullDistance(0);
+      setState("idle");
+    }, []);
+
     const handleMove = useCallback((e: MouseEvent | TouchEvent) => {
       if (!isPulling.current || refreshing) return;
 
@@ -85,13 +94,9 @@ export const PullToRefresh = React.forwardRef<HTMLDivElement, PullToRefreshProps
         setPullDistance(distance);
         setState(distance > threshold ? "releasing" : "pulling");
       } else if (diff < -10) {
-        isPulling.current = false;
-        isDraggingRef.current = false;
-        setIsDragging(false);
-        setPullDistance(0);
-        setState("idle");
+        cancelPull();
       }
-    }, [maxDistance, threshold, refreshing]);
+    }, [maxDistance, threshold, refreshing, cancelPull]);
 
     // 引っ張って離したときと、更新のボタンを押したときの両方から呼ぶ
     const runRefresh = useCallback(async () => {
@@ -129,9 +134,13 @@ export const PullToRefresh = React.forwardRef<HTMLDivElement, PullToRefreshProps
     }, [pullDistance, threshold, refreshing, runRefresh]);
 
     const handleStart = (e: React.TouchEvent | React.MouseEvent) => {
-      const container = (e.currentTarget as HTMLElement);
-      if (container.scrollTop > 0 || refreshing) return;
-      
+      if (refreshing) return;
+      // この部品は自分ではスクロールしない。スクロールするのは中の一覧か、外側（ページ）で、
+      // どれかが途中まで進んでいるなら、下への動きは「上へ戻る」スクロール。奪わない
+      for (let el: Element | null = e.target as Element; el; el = el.parentElement) {
+        if (el.scrollTop > 0) return;
+      }
+
       startY.current = "touches" in e ? e.touches[0].clientY : e.clientY;
       isPulling.current = true;
       isDraggingRef.current = true;
@@ -148,14 +157,16 @@ export const PullToRefresh = React.forwardRef<HTMLDivElement, PullToRefreshProps
       window.addEventListener("mouseup", onEnd);
       window.addEventListener("touchmove", onMove, { passive: false });
       window.addEventListener("touchend", onEnd);
+      window.addEventListener("touchcancel", cancelPull);
 
       return () => {
         window.removeEventListener("mousemove", onMove);
         window.removeEventListener("mouseup", onEnd);
         window.removeEventListener("touchmove", onMove);
         window.removeEventListener("touchend", onEnd);
+        window.removeEventListener("touchcancel", cancelPull);
       };
-    }, [isDragging, handleMove, handleEnd]);
+    }, [isDragging, handleMove, handleEnd, cancelPull]);
 
     const ContentComponent = asChild ? Slot : "div";
 

@@ -40,9 +40,11 @@ export const InputMask = ({
   });
 
   const applyMask = useCallback(
-    (val: string) => {
+    (val: string, deleting: boolean) => {
       let result = "";
       let maskIndex = 0;
+      // 入力された文字が最後に入った位置
+      let filled = 0;
 
       // 実際には入力された文字だけを取り出してマスクに当てはめる
       const rawChars = val.replace(/[^a-zA-Z0-9]/g, "");
@@ -60,6 +62,7 @@ export const InputMask = ({
             ) {
               result += char;
               rawIndex++;
+              filled = result.length;
             } else {
               // マッチしない場合はそこで止めるか、スキップするか
               // ここでは止める
@@ -69,18 +72,24 @@ export const InputMask = ({
             break;
           }
         } else {
-          result += m;
+          // 固定の文字の並び。英数字を含むとき（"+81 "）は、もう入っている分を入力として数えない
+          const literal = /^[^9a*]+/.exec(mask.slice(maskIndex))![0];
+          const fixed = literal.replace(/[^a-zA-Z0-9]/g, "");
+          if (rawChars.startsWith(fixed, rawIndex)) rawIndex += fixed.length;
+          result += literal;
+          maskIndex += literal.length - 1;
         }
         maskIndex++;
       }
 
-      return result;
+      // 消しているときは、末尾の区切りを足し直さない（足すと Backspace で先へ進めない）
+      return deleting ? result.slice(0, filled) : result;
     },
     [mask],
   );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const maskedValue = applyMask(e.target.value);
+    const maskedValue = applyMask(e.target.value, e.target.value.length < String(currentValue).length);
     if (!isControlled) {
       setInternalValue(maskedValue);
     }

@@ -555,4 +555,17 @@ describe("Tour", () => {
     expect(scss).not.toMatch(/\.highlight\s*\{[^}]*transition:/s);
     expect(scss).not.toMatch(/\.bubble\s*\{[^}]*transition:/s);
   });
+
+  it("starts from the first step when it is opened again after being dismissed", () => {
+    const steps = [
+      { target: "body", title: "First", description: "1" },
+      { target: "body", title: "Second", description: "2" },
+    ];
+    const { rerender } = render(<Tour steps={steps} open onClose={() => {}} />);
+    fireEvent.click(screen.getByText("Next"));
+    expect(screen.getByRole("dialog", { name: "Second" })).toBeInTheDocument();
+    rerender(<Tour steps={steps} open={false} onClose={() => {}} />);
+    rerender(<Tour steps={steps} open onClose={() => {}} />);
+    expect(screen.getByRole("dialog", { name: "First" })).toBeInTheDocument();
+  });
 });

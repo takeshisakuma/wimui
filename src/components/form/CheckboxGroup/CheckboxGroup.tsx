@@ -1,9 +1,11 @@
-import React, { useState, useId, forwardRef } from "react";
+import React, { useState, useId, useRef, forwardRef } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Checkbox } from "../../form/Checkbox/Checkbox";
 import styles from "./checkbox-group.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
+import { useFormReset } from "../../_internal/HiddenFormValue";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import { ChoiceLabel, choiceLabelClasses } from "../../_internal/ChoiceLabel";
 import { useRequiredHint } from "../../_internal/useRequiredHint";
 
@@ -98,6 +100,13 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
       }
     };
 
+    // reset で戻るのは DOM の checked だけ。持っている値も戻さないと、次の操作で前の選択が復活する
+    const ownRef = useRef<HTMLDivElement>(null);
+    const rootRef = useMergedRef(ownRef, ref);
+    useFormReset(ownRef, () => {
+      if (!isControlled) setInternalValue(defaultValue);
+    });
+
     const Component = asChild ? Slot : "div";
 
     return (
@@ -112,7 +121,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
         {requiredHint}
         <Component
           {...props}
-          ref={ref}
+          ref={rootRef}
           className={classNames("wim-checkbox-group", 
             styles.root,
             direction === "horizontal" && styles.horizontal,
@@ -124,9 +133,9 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
           aria-labelledby={label ? labelId : props["aria-labelledby"]}
           aria-describedby={[props["aria-describedby"], errorId, requiredId].filter(Boolean).join(" ") || undefined}
         >
-          {options.map((option) => {
-            const descriptionId = option.description ? `${id}-${option.value}-description` : undefined;
-            const labelTextId = option.description ? `${id}-${option.value}-label` : undefined;
+          {options.map((option, index) => {
+            const descriptionId = option.description ? `${id}-${index}-description` : undefined;
+            const labelTextId = option.description ? `${id}-${index}-label` : undefined;
             return (
               <Checkbox
                 key={option.value}

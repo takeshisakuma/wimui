@@ -362,4 +362,21 @@ describe("GanttChart", () => {
     expect(body?.[1]).toBeDefined();
     expect(body?.[1].replace(/\/\/.*$/gm, "")).not.toMatch(/min-height:\s*100%/);
   });
+
+  it("places bars from the first header column in week and month views", () => {
+    const task = (start: Date, end: Date) => [{ id: "a", label: "A", startDate: start, endDate: end }];
+    const bar = (el: HTMLElement) => el.querySelector<HTMLElement>("[data-gantt-bar]")!.style;
+    // 2026-01-15 は木曜。週の見出しは月曜（1/12）から始まる
+    const week = render(
+      <GanttChart viewMode="week" columnWidth={70} tasks={task(new Date(2026, 0, 15), new Date(2026, 0, 22))} />,
+    );
+    expect(bar(week.container).left).toBe("30px");
+    expect(bar(week.container).width).toBe("70px");
+    // 2 月 15 日 = 2 列目の半分（28 日のうち 14 日が過ぎた所）
+    const month = render(
+      <GanttChart viewMode="month" columnWidth={100} startDate={new Date(2026, 0, 10)} tasks={task(new Date(2026, 1, 15), new Date(2026, 2, 1))} />,
+    );
+    expect(bar(month.container).left).toBe("150px");
+    expect(bar(month.container).width).toBe("50px");
+  });
 });

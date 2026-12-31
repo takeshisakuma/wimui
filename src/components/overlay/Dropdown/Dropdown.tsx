@@ -6,6 +6,7 @@ import { BaseListItem, type BaseListItemProps } from "../../_internal/BaseListIt
 import { mergeRefs } from "../../_internal/mergeRefs";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import { Transition } from "../../layout/Transition/Transition";
+import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useCloseWhenReferenceGone } from "../../_internal/useCloseWhenReferenceGone";
 import styles from "./dropdown.module.scss";
@@ -20,9 +21,7 @@ const DropdownContext = React.createContext<{
   /** 利用者が引き金・メニューに渡した id を、対応の相手へ伝える（T346）。 */
   setTriggerIdOverride: (id: string | undefined) => void;
   setMenuIdOverride: (id: string | undefined) => void;
-  focusedIndex: number;
-  setFocusedIndex: (index: number) => void;
-  registerItem: () => number;
+  onItemFocus: (item: HTMLElement) => void;
   containerRef: React.RefObject<HTMLDivElement | null>;
   setReference: (node: HTMLElement | null) => void;
   setFloating: (node: HTMLElement | null) => void;
@@ -37,9 +36,7 @@ const DropdownContext = React.createContext<{
   triggerId: "",
   setTriggerIdOverride: () => { },
   setMenuIdOverride: () => { },
-  focusedIndex: -1,
-  setFocusedIndex: () => { },
-  registerItem: () => 0,
+  onItemFocus: () => { },
   containerRef: { current: null },
   setReference: () => { },
   setFloating: () => { },
@@ -106,7 +103,6 @@ const DropdownInner = forwardRef<HTMLDivElement, DropdownProps>(
     );
     const [focusedIndex, setFocusedIndex] = useState(-1);
     const containerRef = useRef<HTMLDivElement>(null);
-    const itemCountRef = useRef(0);
     const [align, setAlign] = useState<"left" | "right">("left");
 
     // メニューはポータルで body 直下に出す。トリガーの近くに絶対配置していると、
@@ -122,16 +118,6 @@ const DropdownInner = forwardRef<HTMLDivElement, DropdownProps>(
 
     // Combine refs
     const combinedRef = mergeRefs(containerRef, ref);
-
-    useEffect(() => {
-      itemCountRef.current = 0;
-    });
-
-    const registerItem = () => {
-      const index = itemCountRef.current;
-      itemCountRef.current += 1;
-      return index;
-    };
 
     const generatedId = useId();
     // 利用者が引き金・メニューに id を渡したら、内部の id の代わりにそれを使う（T346）。以前は、
@@ -193,15 +179,26 @@ const DropdownInner = forwardRef<HTMLDivElement, DropdownProps>(
     // 引き金が見えなくなったら閉じる（メニューが画面の左上に残らないように。T412）
     useCloseWhenReferenceGone(isOpen, elements.reference, close);
 
+    // 無効の項目は、並びから最初に外す（矢印キーでも先頭一致でも止まらない）
+    const getItems = useCallback(
+      () =>
+        Array.from(
+          (refs.floating.current ?? containerRef.current)?.querySelectorAll<HTMLElement>(
+            '[role="menuitem"]:not([aria-disabled="true"])',
+          ) ?? [],
+        ),
+      [refs.floating],
+    );
+    // 番号はここで DOM から数える。項目が自分で番号を取る形では、無効の項目も数えるので矢印キーの番号と
+    // 食い違い、項目を飛ばした（描画を 2 回する StrictMode でも同じ）
+    const onItemFocus = (item: HTMLElement) => setFocusedIndex(getItems().indexOf(item));
+
     const typeahead = useTypeahead();
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
       if (!isOpen) return;
 
-      // 無効の項目は、並びから最初に外す（矢印キーでも先頭一致でも止まらない）
-      const items = Array.from(
-        (refs.floating.current ?? containerRef.current)?.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])') || [],
-      ) as HTMLElement[];
+      const items = getItems();
 
       // 文字を打つと、文字の先頭が一致する項目へ移る（T370）
       if (isTypeaheadKey(e, typeahead.typing())) {
@@ -243,22 +240,20 @@ const DropdownInner = forwardRef<HTMLDivElement, DropdownProps>(
 
     useEffect(() => {
       if (isOpen && focusedIndex >= 0) {
-        const items = Array.from(
-          (refs.floating.current ?? containerRef.current)?.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])') || [],
-        ) as HTMLElement[];
+        const items = getItems();
         // preventScroll は必須。メニューはポータル先に生まれ、floating-ui が位置を
         // 決めるまで文書の先頭付近にいる。そこへ focus するとブラウザがその位置まで
         // スクロールし、ページ最上部へ飛ぶ（実測: 390px で scrollY 2503 → 0）。
         items[focusedIndex]?.focus({ preventScroll: true });
       }
-    }, [focusedIndex, isOpen, refs.floating]);
+    }, [focusedIndex, isOpen, getItems]);
 
     const Component = asChild ? Slot : "div";
 
     return (
       <DropdownContext.Provider
         value={{
-          isOpen, toggle, close, menuId, triggerId, setTriggerIdOverride, setMenuIdOverride, focusedIndex, setFocusedIndex, registerItem, containerRef,
+          isOpen, toggle, close, menuId, triggerId, setTriggerIdOverride, setMenuIdOverride, onItemFocus, containerRef,
           setReference: refs.setReference,
           setFloating: refs.setFloating,
           floatingStyles,
@@ -271,7 +266,7 @@ const DropdownInner = forwardRef<HTMLDivElement, DropdownProps>(
           role="none"
           className={classNames("wim-dropdown", styles.root, className)}
           ref={combinedRef}
-          onKeyDown={handleKeyDown}
+          onKeyDown={composeEventHandlers(props.onKeyDown, handleKeyDown)}
         >
           <Slottable>{children}</Slottable>
         </Component>
@@ -306,15 +301,15 @@ export const DropdownTrigger = forwardRef<HTMLDivElement, DropdownTriggerProps>(
         id={idProp ?? triggerId}
         className={classNames(styles.trigger, className)}
         // 引き金が aria-disabled のあいだは開かない（T462。disabled と違い、フォーカスは残る）
-        onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+        onClick={composeEventHandlers(props.onClick, (e: React.MouseEvent<HTMLDivElement>) => {
           if (e.currentTarget.getAttribute("aria-disabled") !== "true") toggle();
-        }}
+        })}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}
         role="button"
         tabIndex={0}
-        onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown={composeEventHandlers(props.onKeyDown, (e: React.KeyboardEvent<HTMLDivElement>) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             // toggle() を直に呼ぶとクリックが起きず、ほかのボタンと違って押せる面の onClick に
@@ -326,7 +321,7 @@ export const DropdownTrigger = forwardRef<HTMLDivElement, DropdownTriggerProps>(
             e.preventDefault();
             if (e.currentTarget.getAttribute("aria-disabled") !== "true") toggle();
           }
-        }}
+        })}
       >
         <Slottable>{children}</Slottable>
       </Component>
@@ -395,9 +390,8 @@ export interface DropdownItemProps extends BaseListItemProps {
 
 export const DropdownItem = forwardRef<HTMLDivElement, DropdownItemProps>(
   ({ children, onClick, disabled = false, className, ...props }, ref) => {
-    const { close, focusedIndex, setFocusedIndex, registerItem } = React.useContext(DropdownContext);
-    const [index] = useState(() => registerItem());
-    const isFocused = focusedIndex === index;
+    const { close, onItemFocus } = React.useContext(DropdownContext);
+    const [isFocused, setIsFocused] = useState(false);
 
     const handleClick = (e: React.SyntheticEvent<HTMLDivElement>) => {
       if (disabled) return;
@@ -419,16 +413,20 @@ export const DropdownItem = forwardRef<HTMLDivElement, DropdownItemProps>(
         ref={ref}
         className={classNames(styles.item, className)}
         onClick={handleClick}
-        onFocus={() => setFocusedIndex(index)}
+        onFocus={composeEventHandlers(props.onFocus, (e: React.FocusEvent<HTMLDivElement>) => {
+          setIsFocused(true);
+          onItemFocus(e.currentTarget);
+        })}
+        onBlur={composeEventHandlers(props.onBlur, () => setIsFocused(false))}
         disabled={disabled}
         role="menuitem"
         tabIndex={isFocused ? 0 : -1}
-        onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown={composeEventHandlers(props.onKeyDown, (e: React.KeyboardEvent<HTMLDivElement>) => {
           if (!disabled && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault();
             handleClick(e);
           }
-        }}
+        })}
       >
         {children}
       </BaseListItem>

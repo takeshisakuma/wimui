@@ -112,4 +112,11 @@ describe("BackTop", () => {
     expect(element).toHaveClass(styles.root);
     expect(element).toHaveAttribute("role", "button");
   });
+
+  it("does not let Space scroll the page, and clicks once", () => {
+    const onClick = vi.fn();
+    render(<BackTop onClick={onClick}>up</BackTop>);
+    expect(fireEvent.keyDown(screen.getByRole("button"), { key: " " })).toBe(false);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
 });

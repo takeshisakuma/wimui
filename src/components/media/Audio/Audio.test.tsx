@@ -215,4 +215,13 @@ describe("Audio", () => {
     render(<Audio src={src} />);
     expect(screen.getByTestId("audio-root")).toBeInTheDocument();
   });
+
+  it("does not restart when the parent re-renders with an inline list", () => {
+    const setSrc = vi.spyOn(window.HTMLMediaElement.prototype, "src", "set");
+    const { rerender } = render(<Audio src={["a.mp3", "b.mp3"]} />);
+    setSrc.mockClear();
+    rerender(<Audio src={["a.mp3", "b.mp3"]} />);
+    expect(setSrc).not.toHaveBeenCalled();
+    setSrc.mockRestore();
+  });
 });

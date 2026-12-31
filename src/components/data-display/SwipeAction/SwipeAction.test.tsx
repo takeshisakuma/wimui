@@ -336,4 +336,18 @@ describe("SwipeAction", () => {
       expect(root.firstElementChild).toBe(getContent(container));
     });
   });
+
+  it("settles when the touch is cancelled part-way", () => {
+    render(
+      <SwipeAction rightActions={[{ key: "d", label: "Delete", onClick: vi.fn() } as unknown as SwipeActionItem]}>
+        <span>Row</span>
+      </SwipeAction>,
+    );
+    const content = screen.getByText("Row").parentElement!;
+    fireEvent.touchStart(content, { touches: [{ clientX: 100 }] });
+    fireEvent.touchMove(content, { touches: [{ clientX: 80 }] });
+    expect(content.style.transform).toContain("-20px");
+    fireEvent.touchCancel(content);
+    expect(content.style.transform).not.toContain("-20px");
+  });
 });

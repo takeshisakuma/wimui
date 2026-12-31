@@ -77,6 +77,8 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     const [savedValue, setSavedValue] = useState(defaultValue ?? "");
     const [internalValue, setInternalValue] = useState(defaultValue ?? "");
     const inputRef = useRef<HTMLInputElement>(null);
+    const previewRef = useRef<HTMLDivElement>(null);
+    const wasEditing = useRef(false);
 
     const isControlled = value !== undefined;
     const currentValue = isControlled ? value : internalValue;
@@ -128,9 +130,10 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
     };
 
     useEffect(() => {
-      if (isEditing && inputRef.current) {
-        inputRef.current.focus();
-      }
+      if (isEditing) inputRef.current?.focus();
+      // 編集を終えると入力欄ごと消える。戻さないと、フォーカスが body へ落ちる
+      else if (wasEditing.current) previewRef.current?.focus();
+      wasEditing.current = isEditing;
     }, [isEditing]);
 
     return (
@@ -181,6 +184,7 @@ export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(
           </div>
         ) : (
           <div
+            ref={previewRef}
             className={localStyles.preview}
             onClick={handleEdit}
             onKeyDown={(e) => {

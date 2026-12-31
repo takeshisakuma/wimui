@@ -72,4 +72,13 @@ describe("Terminal", () => {
     expect(screen.getByText("Success")).toBeInTheDocument();
     expect(screen.getByText(": done")).toBeInTheDocument();
   });
+
+  it("ends the color on SGR 39 and bold on SGR 22", () => {
+    const esc = String.fromCharCode(27);
+    render(<Terminal lines={[{ content: `${esc}[31mred${esc}[39m plain ${esc}[1mbold${esc}[22m thin` }]} />);
+    expect(screen.getByText("red").style.color).not.toBe("");
+    expect(screen.getByText("plain").style.color).toBe("");
+    expect(screen.getByText("bold").style.fontWeight).toBe("bold");
+    expect(screen.getByText("thin").style.fontWeight).toBe("");
+  });
 });

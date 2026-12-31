@@ -147,8 +147,9 @@ const ContextMenuInner = ({
   };
 
   const handleContextMenu = (e: React.MouseEvent) => {
-    e.preventDefault();
+    // 無効のときは、ブラウザのメニューをそのまま出す（止めると、右クリックで何も起きない）
     if (disabled) return;
+    e.preventDefault();
     // Default context menu triggered by keyboard usually has clientX/Y as 0 or center of element
     const isKeyboard = e.clientX === 0 && e.clientY === 0;
     openMenu(e.clientX, e.clientY, isKeyboard);
@@ -218,7 +219,10 @@ const ContextMenuInner = ({
               className={styles.menu}
               style={floatingStyles}
               {...(getFloatingProps({
-                onClick: handleClose,
+                // 無効の項目と区切りのクリックでは閉じない（何も選んでいない）
+                onClick: (e: React.MouseEvent<HTMLElement>) => {
+                  if (!(e.target as Element).closest('[aria-disabled="true"], [role="separator"]')) handleClose();
+                },
                 onKeyDown(e: React.KeyboardEvent<HTMLElement>) {
                   if (isTypeaheadKey(e, typeahead.typing())) {
                     handleTypeahead(e);

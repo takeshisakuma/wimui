@@ -233,4 +233,29 @@ describe("Video", () => {
     rerender(<Video src="a.mp4" fit="contain" />);
     expect(video()).toBe("contain");
   });
+
+  it("follows the element when playback starts or stops outside the button", () => {
+    render(<Video src="a.mp4" customControls />);
+    const video = screen.getByTestId("video-element");
+    fireEvent.play(video);
+    expect(screen.getByLabelText("Pause")).toBeInTheDocument();
+    fireEvent.pause(video);
+    expect(screen.getByLabelText("Play")).toBeInTheDocument();
+  });
+
+  it("does not toggle playback on a double tap", () => {
+    vi.useFakeTimers();
+    const play = window.HTMLMediaElement.prototype.play as ReturnType<typeof vi.fn>;
+    play.mockClear();
+    render(<Video src="a.mp4" customControls />);
+    const video = screen.getByTestId("video-element");
+    fireEvent.click(video);
+    fireEvent.click(video);
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(play).not.toHaveBeenCalled();
+    fireEvent.click(video);
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(play).toHaveBeenCalledOnce();
+    vi.useRealTimers();
+  });
 });

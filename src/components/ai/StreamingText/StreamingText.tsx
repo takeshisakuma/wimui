@@ -42,7 +42,7 @@ export const StreamingText = React.forwardRef<HTMLDivElement, StreamingTextProps
           .filter((el) => el.getAttribute("role") !== "status")
           .map((el) => el.textContent ?? "")
           .join(" ")
-          .replace(/s+/g, " ")
+          .replace(/\s+/g, " ")
           .trim();
         if (text) announce(text);
       }

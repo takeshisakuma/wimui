@@ -4,7 +4,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { largeStepOf, useSliderCommon } from "../../../utilities/slider-utils";
+import { largeStepOf, trimFloat, useSliderCommon } from "../../../utilities/slider-utils";
 import { FieldTemplate } from "../FieldTemplate";
 import styles from "./range-slider.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
@@ -171,7 +171,8 @@ export const RangeSlider = ({
     e: React.MouseEvent | React.TouchEvent,
     handle: "min" | "max",
   ) => {
-    if (disabled) return;
+    // 主ボタンだけ。右クリックでは動かさない（標準の range と同じ）
+    if (disabled || ("button" in e && e.button !== 0)) return;
     dragValueRef.current = [...currentValue];
     draggingHandleRef.current = handle;
     setDraggingHandle(handle);
@@ -180,7 +181,7 @@ export const RangeSlider = ({
   };
 
   const handleTrackMouseDown = (e: React.MouseEvent | React.TouchEvent) => {
-    if (disabled) return;
+    if (disabled || ("button" in e && e.button !== 0)) return;
     const clientX =
       "touches" in e ? e.touches[0].clientX : (e as React.MouseEvent).clientX;
     const clickValue = calculateValue(clientX, trackRef.current);
@@ -198,7 +199,8 @@ export const RangeSlider = ({
     draggingHandleRef.current = targetHandle;
     setDraggingHandle(targetHandle);
 
-    const nextValues: [number, number] = [...dragValueRef.current];
+    // いまの値から始める。dragValueRef は前回のドラッグの値で、キー操作や value の変更で古くなる
+    const nextValues: [number, number] = [...currentValue];
     if (targetHandle === "min") {
       nextValues[0] = Math.min(clickValue, allowCross ? max : nextValues[1]);
     } else {
@@ -248,12 +250,15 @@ export const RangeSlider = ({
       passive: false,
     });
     document.addEventListener("touchend", handleGlobalMouseUp);
+    // 押したまま割り込まれたとき（着信・システムのジェスチャー）は touchend が来ない
+    document.addEventListener("touchcancel", handleGlobalMouseUp);
 
     return () => {
       document.removeEventListener("mousemove", handleGlobalMouseMoveRef);
       document.removeEventListener("mouseup", handleGlobalMouseUp);
       document.removeEventListener("touchmove", handleGlobalMouseMoveRef);
       document.removeEventListener("touchend", handleGlobalMouseUp);
+      document.removeEventListener("touchcancel", handleGlobalMouseUp);
     };
   }, [handleGlobalMouseMoveRef, handleGlobalMouseUp]);
 
@@ -280,6 +285,7 @@ export const RangeSlider = ({
       return;
     }
 
+    newValue = trimFloat(newValue);
     if (handle === "min") {
       const limit = allowCross ? max : nextValues[1];
       nextValues[0] = Math.min(newValue, limit);
@@ -377,12 +383,14 @@ export const RangeSlider = ({
           type="hidden"
           name={name ? `${name}-min` : ""}
           value={currentValue[0]}
+          disabled={disabled}
         />
         <input
           ref={hiddenMaxRef}
           type="hidden"
           name={name ? `${name}-max` : ""}
           value={currentValue[1]}
+          disabled={disabled}
         />
         <Slottable>{children}</Slottable>
       </Component>

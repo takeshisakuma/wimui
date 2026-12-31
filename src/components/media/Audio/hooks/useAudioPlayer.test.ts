@@ -169,9 +169,53 @@ describe("useAudioPlayer", () => {
     vi.useRealTimers();
   });
 
-  it("initializes repeatMode as 1 when loop is true", () => {
+  it("loop repeats one track, or the whole list when there are several", () => {
     const { result } = renderHook(() => useAudioPlayer({ ...options, loop: true }));
-    expect(result.current.repeatMode).toBe(1);
+    expect(result.current.repeatMode).toBe(2);
+    const single = renderHook(() => useAudioPlayer({ ...options, loop: true, playlist: playlist.slice(0, 1) }));
+    expect(single.result.current.repeatMode).toBe(1);
+  });
+
+  const setup = async (overrides: Partial<typeof options> & { crossfade?: boolean | number } = {}) => {
+    const hook = renderHook(() => useAudioPlayer({ ...options, ...overrides }));
+    const active = document.createElement("audio");
+    const next = document.createElement("audio");
+    await act(async () => {
+      (hook.result.current.activeAudioRef as React.MutableRefObject<HTMLAudioElement | null>).current = active;
+      (hook.result.current.nextAudioRef as React.MutableRefObject<HTMLAudioElement | null>).current = next;
+    });
+    return { ...hook, active, next };
+  };
+
+  it("replays the same track when repeating one track of a list", async () => {
+    const { result, active } = await setup();
+    await act(async () => result.current.setRepeatMode(1));
+    active.currentTime = 42;
+    await act(async () => result.current.handleEnded());
+    expect(result.current.currentTrackIndex).toBe(0);
+    expect(active.currentTime).toBe(0);
+    expect(active.play).toHaveBeenCalled();
+  });
+
+  it("replays a single track when repeating the whole list", async () => {
+    const { result, active } = await setup({ playlist: playlist.slice(0, 1) });
+    await act(async () => result.current.setRepeatMode(2));
+    await act(async () => result.current.handleEnded());
+    expect(active.play).toHaveBeenCalled();
+  });
+
+  it("keeps the playback rate for the next track", async () => {
+    const { result, active } = await setup();
+    await act(async () => result.current.setCurrentPlaybackRate(1.5));
+    expect(active.defaultPlaybackRate).toBe(1.5);
+  });
+
+  it("leaves Space on a button to the button", async () => {
+    const { active } = await setup({ hotkeys: true });
+    const button = document.body.appendChild(document.createElement("button"));
+    button.dispatchEvent(new KeyboardEvent("keydown", { code: "Space", bubbles: true }));
+    expect(active.play).not.toHaveBeenCalled();
+    button.remove();
   });
 
   it("initializes isMuted as true when muted is true", () => {

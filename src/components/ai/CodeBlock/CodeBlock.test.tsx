@@ -66,4 +66,9 @@ describe("CodeBlock", () => {
     fireEvent.click(screen.getByLabelText("Copy code"));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(sampleCode));
   });
+
+  it("offers the expand toggle even without a header label or copy button", () => {
+    render(<CodeBlock code={"a\nb\nc"} maxLines={1} showCopy={false} />);
+    expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false");
+  });
 });

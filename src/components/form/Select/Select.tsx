@@ -189,16 +189,9 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
         const groups = options as SelectOptionGroup[];
 
         return groups.map((group, groupIndex) => {
-          const groupOptionsFiltered = group.options.filter(
-            (opt) =>
-              opt.type === "separator" ||
-              !searchValue ||
-              (filterOption ||
-                ((o, s) =>
-                  (typeof o.label === "string" ? o.label : "")
-                    .toLowerCase()
-                    .includes(s.toLowerCase())))(opt, searchValue),
-          );
+          // 絞り込みは useSelect の結果を使う。ここで別に絞ると、条件の違いで番号がずれ、
+          // 矢印キーで光る候補と Enter で選ばれる候補が食い違う
+          const groupOptionsFiltered = group.options.filter((opt) => filteredOptions.includes(opt));
 
           if (groupOptionsFiltered.length === 0) return null;
 

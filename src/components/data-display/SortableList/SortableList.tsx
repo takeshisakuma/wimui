@@ -195,7 +195,7 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
 
     const handleDrop = (e: React.DragEvent) => {
       e.preventDefault();
-      if (draggingIndex !== null && draggingIndex !== index) {
+      if (!disabled && draggingIndex !== null && draggingIndex !== index) {
         onMove(draggingIndex, index);
       }
       setDraggingIndex(null);
@@ -211,7 +211,8 @@ export const SortableListItem = React.forwardRef<HTMLLIElement, SortableListItem
         if (index > 0) onMove(index, index - 1);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        onMove(index, index + 1); // Boundary check should be handled by consumer or based on children count if we had it
+        // 最後の項目では、下の番号が無い
+        if (Array.from(itemIndexes.values()).includes(index + 1)) onMove(index, index + 1);
       }
     };
 
