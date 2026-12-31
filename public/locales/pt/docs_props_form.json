@@ -510,7 +510,7 @@
     "rating_prop_disabled": "Se a avaliação está desabilitada",
     "rating_prop_error": "Mensagem de erro",
     "rating_prop_label": "Rótulo acessível",
-    "rating_prop_labels": "Rótulos para internacionalização",
+    "rating_prop_labels": "Substitui os nomes acessíveis das estrelas e da avaliação somente leitura. Quando omitido, segue o idioma atual da biblioteca.",
     "rating_prop_layout": "Direção do layout do rótulo e do campo",
     "rating_prop_onChange": "Callback quando o valor muda",
     "rating_prop_readOnly": "Sinalizador somente leitura (apenas exibição; diferente de disabled, não fica esmaecido)",

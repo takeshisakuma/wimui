@@ -510,7 +510,7 @@
     "rating_prop_disabled": "無効化フラグ",
     "rating_prop_error": "エラーメッセージ",
     "rating_prop_label": "アクセシビリティ用のラベル",
-    "rating_prop_labels": "国際化用のラベル",
+    "rating_prop_labels": "星と、読み取り専用のときの読み上げ名を差し替えます。省略すると、ライブラリの表示言語に従います。",
     "rating_prop_layout": "レイアウト方向",
     "rating_prop_onChange": "値変更時のコールバック",
     "rating_prop_readOnly": "読み取り専用フラグ（表示専用。disabledと異なりグレーアウトしない）",

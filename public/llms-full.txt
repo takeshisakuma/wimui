@@ -1665,7 +1665,7 @@ of a radio group. Use with `description` when the options need explaining.
     - `required: boolean` — Whether to show the required indicator
     - `name: string` — Name submitted with a native `<form>`. The rating is sent as a hidden input, and a form reset restores `defaultValue` when uncontrolled.
     - `layout: "vertical" | "horizontal"` = "vertical" — Layout direction of label and field
-    - `labels: { star?: (count: number) => string; readonly?: (value: number, max: number) => string; }` = {} — Labels for internationalization
+    - `labels: { star?: (count: number) => string; readonly?: (value: number, max: number) => string; }` = {} — Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale.
     - `asChild: boolean` = false — Whether to render as a child element.
 - **RichTextEditor** — WYSIWYG rich text editor (aka Editor)
     - `value: string` — Content (controlled), in the format given by `format`. An empty editor is reported as "".

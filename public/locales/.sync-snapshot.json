@@ -2175,6 +2175,8 @@
       "empty": "No data"
     },
     "json_viewer": {
+      "items": "{{count}} items",
+      "keys": "{{count}} keys",
       "add_item_to": "Add item to {{name}}"
     }
   },
@@ -14532,6 +14534,11 @@
     },
     "color_picker": {
       "swatches": "Color swatches"
+    },
+    "rating": {
+      "single_star": "{{count}} star",
+      "star_count": "{{count}} stars",
+      "readonly": "Rating: {{value}} out of {{max}}"
     }
   },
   "docs_props_ai": {
@@ -15843,7 +15850,7 @@
       "rating_prop_disabled": "Whether the rating is disabled",
       "rating_prop_error": "Error message",
       "rating_prop_label": "Accessible label",
-      "rating_prop_labels": "Labels for internationalization",
+      "rating_prop_labels": "Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale.",
       "rating_prop_layout": "Layout direction of label and field",
       "rating_prop_onChange": "Callback when the value changes",
       "rating_prop_readOnly": "Read-only flag (display only; unlike disabled it is not grayed out)",

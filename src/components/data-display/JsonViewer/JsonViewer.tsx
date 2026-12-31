@@ -306,7 +306,7 @@ const JsonNode = ({
   const size = isArray ? (value as unknown[]).length : Object.keys(value as object).length;
   const isEmpty = size === 0;
   const [openBracket, closeBracket] = isArray ? ["[", "]"] : ["{", "}"];
-  const count = `${size} ${isArray ? "items" : "keys"}`;
+  const count = isArray ? t("json_viewer.items", { count: size }) : t("json_viewer.keys", { count: size });
   // 配列の要素はキーを持たず、同じキーも要素ごとに繰り返されるので、パスで呼ぶ（T464）。
   // 見えている文字は、音声操作のために名前の後ろへそのまま残す
   const visibleText = expanded

@@ -68,6 +68,9 @@ export type FormKey =
   | "prompt_input.aria_label"
   | "prompt_input.attach_label"
   | "prompt_input.send_label"
+  | "rating.readonly"
+  | "rating.single_star"
+  | "rating.star_count"
   | "select.no_options"
   | "select.option"
   | "smart_search.input_label"
@@ -208,6 +211,11 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "color_picker": {
         "swatches": "Color swatches"
+      },
+      "rating": {
+        "single_star": "{{count}} star",
+        "star_count": "{{count}} stars",
+        "readonly": "Rating: {{value}} out of {{max}}"
       }
     },
     "ja": {
@@ -330,6 +338,11 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "color_picker": {
         "swatches": "色の見本"
+      },
+      "rating": {
+        "single_star": "{{count}}つ星",
+        "star_count": "{{count}}つ星",
+        "readonly": "{{max}}つ星中{{value}}つ"
       }
     },
     "pt": {
@@ -452,6 +465,11 @@ export const formNs: WimNamespace<"form", FormKey> = {
       },
       "color_picker": {
         "swatches": "Amostras de cor"
+      },
+      "rating": {
+        "single_star": "{{count}} estrela",
+        "star_count": "{{count}} estrelas",
+        "readonly": "Avaliação: {{value}} de {{max}}"
       }
     }
   },

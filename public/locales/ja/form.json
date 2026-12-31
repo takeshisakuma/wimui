@@ -125,5 +125,10 @@
   },
   "color_picker": {
     "swatches": "色の見本"
+  },
+  "rating": {
+    "single_star": "{{count}}つ星",
+    "star_count": "{{count}}つ星",
+    "readonly": "{{max}}つ星中{{value}}つ"
   }
 }
