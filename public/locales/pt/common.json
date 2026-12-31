@@ -413,7 +413,7 @@
     "action_std_rule_1_title": "Dimensionamento Unificado",
     "action_std_rule_2_desc": "Elementos interativos devem exibir um indicador de carregamento ou skeleton ao realizar operações assíncronas.",
     "action_std_rule_2_title": "Estados de Carregamento",
-    "action_std_rule_3_desc": "Ícones sempre mantêm um espaçamento de 8px em relação ao rótulo de texto.",
+    "action_std_rule_3_desc": "O espaço entre o ícone e o rótulo vem do componente (`--wim-spacing-xs` no Button). Não adicione margem própria.",
     "action_std_rule_3_title": "Alinhamento de Ícone",
     "action_std_rule_4_desc": "Todos os elementos interativos devem ter um contorno visível de 2px ao receber foco.",
     "action_std_rule_4_title": "Estados de Foco",
@@ -716,7 +716,8 @@
     "repeat_single": "Repetir uma",
     "repeat_all": "Repetir todas",
     "shuffle": "Aleatório",
-    "bass_boost": "Reforço de graves"
+    "bass_boost": "Reforço de graves",
+    "sleep_timer": "Timer de desligamento (15 min)"
   },
   "imageCompare": {
     "handle": "Arraste para comparar"
@@ -726,6 +727,7 @@
     "fit_contain": "Conter",
     "fit_cover": "Cobrir",
     "fit_fill": "Preencher",
-    "fit_scale_down": "Reduzir"
+    "fit_scale_down": "Reduzir",
+    "track": "Faixa {{number}}"
   }
 }

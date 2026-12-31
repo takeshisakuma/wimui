@@ -123,14 +123,14 @@
       "type": "(value: string | string[]) => void"
     },
     "Accordion.type": {
-      "required": true,
+      "required": false,
       "values": [
         "multiple",
         "single"
       ]
     },
     "Accordion.value": {
-      "required": true,
+      "required": false,
       "type": "string | string[]"
     },
     "AccordionRoot.asChild": {
@@ -250,6 +250,7 @@
       "type": "React.ReactNode"
     },
     "Alert.titleTag": {
+      "required": false,
       "values": [
         "div",
         "h1",
@@ -264,9 +265,11 @@
       ]
     },
     "Anchor.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Anchor.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Anchor.bounds": {
@@ -341,6 +344,7 @@
       "type": "boolean"
     },
     "AreaChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "AreaChart.data": {
@@ -584,7 +588,7 @@
       "type": "boolean"
     },
     "Audio.src": {
-      "required": true,
+      "required": false,
       "type": "string | string[] | AudioTrack | AudioTrack[]"
     },
     "Audio.tracks": {
@@ -754,7 +758,7 @@
       "type": "boolean"
     },
     "AudioCustomControls.sleepTimer": {
-      "required": false,
+      "required": true,
       "type": "boolean"
     },
     "AudioCustomControls.styles": {
@@ -770,7 +774,7 @@
       "type": "() => void"
     },
     "AudioCustomControls.volume": {
-      "required": false,
+      "required": true,
       "type": "number"
     },
     "Autosave.errorMessage": {
@@ -856,12 +860,15 @@
       "type": "number"
     },
     "BackTop.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "BackTop.aria-label": {
+      "required": false,
       "type": "string"
     },
     "BackTop.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "BackTop.asChild": {
@@ -978,6 +985,7 @@
       "type": "boolean"
     },
     "BarChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "BarChart.data": {
@@ -1107,11 +1115,11 @@
       "type": "boolean"
     },
     "BottomSheet.onOpenChange": {
-      "required": true,
+      "required": false,
       "type": "(open: boolean) => void"
     },
     "BottomSheet.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "BottomSheetBody.children": {
@@ -1345,6 +1353,7 @@
       "type": "number"
     },
     "BoxPlot.aria-label": {
+      "required": false,
       "type": "string"
     },
     "BoxPlot.data": {
@@ -1455,7 +1464,6 @@
       "type": "T | (string & {})"
     },
     "Button.className": {
-      "required": false,
       "type": "string"
     },
     "Button.fullWidth": {
@@ -1499,6 +1507,7 @@
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "Button.styles": {
+      "required": false,
       "type": "{ root?: string; loader?: string; icon?: string; }",
       "shape": {
         "icon": {
@@ -1687,6 +1696,7 @@
       "type": "number"
     },
     "CandlestickChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "CandlestickChart.data": {
@@ -1882,6 +1892,7 @@
       "type": "boolean"
     },
     "Cascader.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Cascader.className": {
@@ -1916,7 +1927,7 @@
       "type": "string"
     },
     "Cascader.label": {
-      "required": true,
+      "required": false,
       "type": "React.ReactNode"
     },
     "Cascader.layout": {
@@ -1969,7 +1980,7 @@
       "type": "string"
     },
     "Cascader.value": {
-      "required": true,
+      "required": false,
       "type": "string[]"
     },
     "Cascader.width": {
@@ -2262,7 +2273,7 @@
       "type": "string"
     },
     "CheckboxGroup.label": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "CheckboxGroup.name": {
@@ -2300,7 +2311,7 @@
       "type": "boolean"
     },
     "CheckboxGroup.value": {
-      "required": true,
+      "required": false,
       "type": "string[]"
     },
     "CheckboxGroup.variant": {
@@ -2721,6 +2732,7 @@
       "type": "boolean"
     },
     "Combobox.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "Combobox.className": {
@@ -2748,7 +2760,7 @@
       "type": "string"
     },
     "Combobox.label": {
-      "required": true,
+      "required": false,
       "type": "React.ReactNode"
     },
     "Combobox.labels": {
@@ -2811,11 +2823,11 @@
       "type": "ReactNode"
     },
     "CommandPalette.onOpenChange": {
-      "required": true,
+      "required": false,
       "type": "(open: boolean) => void"
     },
     "CommandPalette.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "CommandPaletteContent.aria-describedby": {
@@ -3161,12 +3173,15 @@
       "type": "() => void"
     },
     "CopyButton.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "CopyButton.aria-label": {
+      "required": false,
       "type": "string"
     },
     "CopyButton.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "CopyButton.asChild": {
@@ -3425,7 +3440,7 @@
       "type": "boolean"
     },
     "Dashboard.editable": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Dashboard.gap": {
@@ -3459,7 +3474,7 @@
       "type": "boolean"
     },
     "Dashboard.titleLevel": {
-      "required": true,
+      "required": false,
       "values": [
         "2",
         "3",
@@ -3476,9 +3491,11 @@
       "type": "DashboardWidget"
     },
     "DataGrid.aria-label": {
+      "required": false,
       "type": "string"
     },
     "DataGrid.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "DataGrid.ariaLabel": {
@@ -3552,6 +3569,7 @@
       "type": "boolean"
     },
     "DataGrid.infiniteScroll": {
+      "required": false,
       "type": "{ hasMore: boolean; onLoadMore: () => void; threshold?: number; }",
       "shape": {
         "hasMore": {
@@ -3589,6 +3607,7 @@
       "type": "(key: string, direction: \"asc\" | \"desc\" | \"none\") => void"
     },
     "DataGrid.pagination": {
+      "required": false,
       "type": "{ current: number; pageSize: number; total: number; onChange: (page: number, pageSize: number) => void; } | false",
       "shape": {
         "current": {
@@ -3614,7 +3633,7 @@
       "type": "string | ((record: T) => string)"
     },
     "DataGrid.selectedRowKeys": {
-      "required": true,
+      "required": false,
       "type": "string[]"
     },
     "DataGrid.selection": {
@@ -3636,6 +3655,7 @@
       }
     },
     "DataGrid.sortConfig": {
+      "required": false,
       "type": "{ key: string; direction: \"asc\" | \"desc\" | \"none\"; }",
       "shape": {
         "direction": {
@@ -3748,12 +3768,15 @@
       "type": "FieldWidth | string | number"
     },
     "DateRangePicker.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "DateRangePicker.aria-label": {
+      "required": false,
       "type": "string"
     },
     "DateRangePicker.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "DateRangePicker.className": {
@@ -3908,7 +3931,7 @@
       "type": "string"
     },
     "Dialog.closeOnOverlayClick": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Dialog.defaultOpen": {
@@ -3916,15 +3939,15 @@
       "type": "boolean"
     },
     "Dialog.onOpenChange": {
-      "required": true,
+      "required": false,
       "type": "(open: boolean) => void"
     },
     "Dialog.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Dialog.role": {
-      "required": true,
+      "required": false,
       "values": [
         "alertdialog",
         "dialog"
@@ -3950,15 +3973,15 @@
       "type": "boolean"
     },
     "Drawer.onOpenChange": {
-      "required": true,
+      "required": false,
       "type": "(open: boolean) => void"
     },
     "Drawer.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Drawer.side": {
-      "required": true,
+      "required": false,
       "values": [
         "bottom",
         "left",
@@ -3967,11 +3990,11 @@
       ]
     },
     "Drawer.slideIn": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Drawer.slideOut": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "DrawerClose.asChild": {
@@ -4058,6 +4081,7 @@
       "type": "ReactNode"
     },
     "Dropdown.Menu.show": {
+      "required": false,
       "type": "boolean"
     },
     "Dropdown.Trigger.asChild": {
@@ -4093,12 +4117,15 @@
       "type": "string"
     },
     "Dropzone.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "Dropzone.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Dropzone.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Dropzone.className": {
@@ -4193,6 +4220,7 @@
       "type": "ReactNode"
     },
     "ErrorBoundary.fallback": {
+      "required": false,
       "type": "| ReactNode | ((error: Error, errorInfo: ErrorInfo | null, reset: () => void) => ReactNode)",
       "resolvedType": "ReactNode | ((error: Error, errorInfo: ErrorInfo | null, reset: () => void) => ReactNode)"
     },
@@ -4266,9 +4294,11 @@
       "type": "Omit<AccordionProps, \"children\">"
     },
     "FAQSection.aria-label": {
+      "required": false,
       "type": "string"
     },
     "FAQSection.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "FAQSection.className": {
@@ -4346,6 +4376,7 @@
       "type": "boolean"
     },
     "FieldTemplate.styles": {
+      "required": false,
       "type": "{ root?: string; labelWrapper?: string; label?: string; content?: string; error?: string; }",
       "shape": {
         "content": {
@@ -4395,12 +4426,15 @@
       "type": "string"
     },
     "FileUpload.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "FileUpload.aria-label": {
+      "required": false,
       "type": "string"
     },
     "FileUpload.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "FileUpload.buttonLabel": {
@@ -4501,6 +4535,7 @@
       "type": "boolean"
     },
     "Flex.justify": {
+      "required": false,
       "values": [
         "around",
         "between",
@@ -4520,6 +4555,7 @@
       ]
     },
     "FloatButton.aria-label": {
+      "required": false,
       "type": "string"
     },
     "FloatButton.asChild": {
@@ -4543,6 +4579,7 @@
       "type": "React.ReactNode"
     },
     "FloatButton.iconName": {
+      "required": false,
       "type": "| \"CircleIcon\" | \"SquareIcon\" | \"LoadingIcon\" | \"ExternalLinkIcon\" | \"ArrowUpIcon\" | string"
     },
     "FloatButton.intent": {
@@ -4558,6 +4595,7 @@
       "type": "React.ReactNode"
     },
     "FloatButton.position": {
+      "required": false,
       "values": [
         "bottom-center",
         "bottom-left",
@@ -4648,6 +4686,7 @@
       "type": "boolean"
     },
     "FunnelChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "FunnelChart.data": {
@@ -4715,10 +4754,11 @@
       "type": "(ids: string[]) => void"
     },
     "Gallery.renderActions": {
+      "required": false,
       "type": "(params: { selectedIds: string[]; clearSelection: () => void; }) => React.ReactNode"
     },
     "Gallery.selectable": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Gallery.selected": {
@@ -4740,7 +4780,7 @@
       "type": "number"
     },
     "GanttChart.endDate": {
-      "required": true,
+      "required": false,
       "type": "Date"
     },
     "GanttChart.labels": {
@@ -4766,7 +4806,7 @@
       "type": "number"
     },
     "GanttChart.startDate": {
-      "required": true,
+      "required": false,
       "type": "Date"
     },
     "GanttChart.tasks": {
@@ -4812,6 +4852,7 @@
       "type": "boolean"
     },
     "GaugeChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "GaugeChart.color": {
@@ -5112,6 +5153,7 @@
       "type": "boolean"
     },
     "Heatmap.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Heatmap.colorRange": {
@@ -5119,6 +5161,7 @@
       "type": "[string, string]"
     },
     "Heatmap.data": {
+      "required": true,
       "type": "{ x: string; y: string; value: number }[]",
       "shape": {
         "value": {
@@ -5279,6 +5322,7 @@
       "type": "boolean"
     },
     "IconButton.aria-label": {
+      "required": true,
       "type": "string"
     },
     "IconButton.asChild": {
@@ -5961,6 +6005,7 @@
       }
     },
     "InputBase.styles": {
+      "required": false,
       "type": "{ root?: string; inner?: string; icon?: string; icons?: string; iconItem?: string; iconButton?: string; }",
       "shape": {
         "icon": {
@@ -6191,6 +6236,7 @@
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "InteractiveArea.styles": {
+      "required": false,
       "type": "{ inner?: string; icon?: string; title?: string; description?: string; content?: string; actions?: string; }",
       "shape": {
         "actions": {
@@ -6596,7 +6642,7 @@
       "type": "number"
     },
     "Lightbox.Trigger.src": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "Lightbox.children": {
@@ -6616,7 +6662,7 @@
       "type": "(open: boolean) => void"
     },
     "Lightbox.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "LineChart.animated": {
@@ -6624,6 +6670,7 @@
       "type": "boolean"
     },
     "LineChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "LineChart.data": {
@@ -6698,6 +6745,7 @@
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "Link.styles": {
+      "required": false,
       "type": "{ root?: string; label?: string; inner?: string; externalIcon?: string; }",
       "shape": {
         "externalIcon": {
@@ -6805,7 +6853,7 @@
       "type": "boolean"
     },
     "List.size": {
-      "required": true,
+      "required": false,
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "List.spacing": {
@@ -6986,9 +7034,11 @@
       "type": "string"
     },
     "Menu.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Menu.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Menu.asChild": {
@@ -7008,7 +7058,7 @@
       "type": "string[]"
     },
     "Menu.mode": {
-      "required": true,
+      "required": false,
       "values": [
         "horizontal",
         "inline",
@@ -7255,12 +7305,15 @@
       "type": "boolean"
     },
     "MultiSelect.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "MultiSelect.aria-label": {
+      "required": false,
       "type": "string"
     },
     "MultiSelect.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "MultiSelect.className": {
@@ -7288,7 +7341,7 @@
       "type": "string"
     },
     "MultiSelect.label": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "MultiSelect.layout": {
@@ -7333,7 +7386,7 @@
       "type": "boolean"
     },
     "MultiSelect.value": {
-      "required": true,
+      "required": false,
       "type": "string[]"
     },
     "MultiSelect.width": {
@@ -7394,7 +7447,7 @@
       "type": "boolean"
     },
     "Navbar.isMenuOpen": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Navbar.onMenuOpenChange": {
@@ -7410,6 +7463,7 @@
       "type": "boolean"
     },
     "NodeGraph.aria-label": {
+      "required": false,
       "type": "string"
     },
     "NodeGraph.backgroundVariant": {
@@ -7481,9 +7535,11 @@
       "type": "boolean"
     },
     "Notification.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Notification.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Notification.className": {
@@ -7693,9 +7749,11 @@
       "type": "React.ReactNode"
     },
     "Pagination.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Pagination.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Pagination.asChild": {
@@ -7719,6 +7777,7 @@
       "type": "boolean"
     },
     "Pagination.labels": {
+      "required": false,
       "type": "{ prevPage?: string; nextPage?: string; pageAriaLabel?: (page: number) => string; itemsPerPage?: string; goTo?: string; go?: string; pageSizeAriaLabel?: string; jumpToPageAriaLabel?: string; navAriaLabel?: string; totalLabel?: string; /** Announced to screen readers when the page changes. Receives the current page and the page count. */ pageStatus?: (current: number, totalPages: number) => string; }",
       "shape": {
         "go": {
@@ -7997,12 +8056,15 @@
       ]
     },
     "PhoneInput.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "PhoneInput.aria-label": {
+      "required": false,
       "type": "string"
     },
     "PhoneInput.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "PhoneInput.className": {
@@ -8061,9 +8123,11 @@
       "type": "boolean"
     },
     "PieChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "PieChart.data": {
+      "required": true,
       "type": "{ name: string; value: number }[]",
       "shape": {
         "name": {
@@ -8259,11 +8323,11 @@
       "type": "boolean"
     },
     "Popover.onOpenChange": {
-      "required": true,
+      "required": false,
       "type": "(open: boolean) => void"
     },
     "Popover.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Popover.placement": {
@@ -8284,7 +8348,7 @@
       ]
     },
     "Popover.variant": {
-      "required": true,
+      "required": false,
       "values": [
         "default",
         "glass"
@@ -8522,6 +8586,7 @@
       "type": "number"
     },
     "QRCode.aria-label": {
+      "required": false,
       "type": "string"
     },
     "QRCode.bgColor": {
@@ -8569,12 +8634,15 @@
       "type": "string"
     },
     "QueryBuilder.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "QueryBuilder.aria-label": {
+      "required": false,
       "type": "string"
     },
     "QueryBuilder.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "QueryBuilder.className": {
@@ -8590,7 +8658,7 @@
       "type": "QueryField[]"
     },
     "QueryBuilder.id": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "QueryBuilder.labels": {
@@ -8614,6 +8682,7 @@
       "type": "boolean"
     },
     "RadarChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "RadarChart.data": {
@@ -8677,7 +8746,7 @@
       "type": "string"
     },
     "RadioGroup.label": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "RadioGroup.name": {
@@ -8715,7 +8784,7 @@
       "type": "boolean"
     },
     "RadioGroup.value": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "RadioGroup.variant": {
@@ -8773,9 +8842,11 @@
       "type": "boolean"
     },
     "RangeSlider.aria-label": {
+      "required": false,
       "type": "string"
     },
     "RangeSlider.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "RangeSlider.asChild": {
@@ -9041,12 +9112,15 @@
       "type": "ReactNode"
     },
     "RichTextEditor.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "RichTextEditor.aria-label": {
+      "required": false,
       "type": "string"
     },
     "RichTextEditor.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "RichTextEditor.className": {
@@ -9240,6 +9314,7 @@
       "type": "FieldWidth | string | number"
     },
     "SankeyChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "SankeyChart.height": {
@@ -9345,9 +9420,11 @@
       "type": "boolean"
     },
     "ScatterChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "ScatterChart.data": {
+      "required": true,
       "type": "{ x: number; y: number; z?: number; name: string }[]",
       "shape": {
         "name": {
@@ -9397,6 +9474,7 @@
       "type": "[ number | \"auto\" | \"dataMin\" | (string & {}), number | \"auto\" | \"dataMax\" | (string & {}), ]"
     },
     "ScheduleView.aria-label": {
+      "required": false,
       "type": "string"
     },
     "ScheduleView.className": {
@@ -9615,12 +9693,15 @@
       "type": "FieldWidth | string | number"
     },
     "SegmentedControl.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "SegmentedControl.aria-label": {
+      "required": false,
       "type": "string"
     },
     "SegmentedControl.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "SegmentedControl.asChild": {
@@ -9697,6 +9778,7 @@
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "SegmentedControl.styles": {
+      "required": false,
       "type": "{ root?: string; item?: string; slider?: string; label?: string; }",
       "shape": {
         "item": {
@@ -9808,6 +9890,7 @@
       "type": "boolean"
     },
     "Select.styles": {
+      "required": false,
       "type": "{ root?: string; trigger?: string; value?: string; dropdown?: string; list?: string; option?: string; search?: string; searchInput?: string; groupLabel?: string; separator?: string; empty?: string; inputBase?: React.ComponentProps<typeof InputBase>[\"styles\"]; }",
       "shape": {
         "dropdown": {
@@ -9941,12 +10024,15 @@
       "type": "number | string"
     },
     "SignaturePad.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "SignaturePad.aria-label": {
+      "required": false,
       "type": "string"
     },
     "SignaturePad.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "SignaturePad.canvasAriaLabel": {
@@ -10325,9 +10411,11 @@
       "type": "(oldIndex: number, newIndex: number) => void"
     },
     "SourceCitation.aria-label": {
+      "required": false,
       "type": "string"
     },
     "SourceCitation.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "SourceCitation.className": {
@@ -10469,6 +10557,7 @@
       "type": "keyof typeof ALL_ICONS"
     },
     "SpeedDial.aria-label": {
+      "required": false,
       "type": "string"
     },
     "SpeedDial.direction": {
@@ -10481,7 +10570,7 @@
       ]
     },
     "SpeedDial.icon": {
-      "required": true,
+      "required": false,
       "type": "keyof typeof ALL_ICONS"
     },
     "SpeedDial.onOpenChange": {
@@ -10620,7 +10709,7 @@
       "type": "React.ReactNode"
     },
     "Splitter.orientation": {
-      "required": true,
+      "required": false,
       "values": [
         "horizontal",
         "vertical"
@@ -10651,6 +10740,7 @@
       "type": "React.ReactNode"
     },
     "Stack.align": {
+      "required": false,
       "type": "| \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\" | React.CSSProperties[\"alignItems\"]"
     },
     "Stack.asChild": {
@@ -10722,6 +10812,7 @@
       }
     },
     "Stack.justify": {
+      "required": false,
       "type": "| \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | \"stretch\" | React.CSSProperties[\"justifyContent\"]"
     },
     "Stack.m": {
@@ -11010,7 +11101,7 @@
       "type": "string"
     },
     "SwitchGroup.label": {
-      "required": true,
+      "required": false,
       "type": "string"
     },
     "SwitchGroup.name": {
@@ -11044,7 +11135,7 @@
       "type": "boolean"
     },
     "SwitchGroup.value": {
-      "required": true,
+      "required": false,
       "type": "string[]"
     },
     "TabBar.Item.active": {
@@ -11269,7 +11360,7 @@
       "type": "boolean"
     },
     "Tabs.Content.value": {
-      "required": false,
+      "required": true,
       "type": "string"
     },
     "Tabs.List.asChild": {
@@ -11284,7 +11375,7 @@
       "type": "unknown"
     },
     "Tabs.Trigger.value": {
-      "required": false,
+      "required": true,
       "type": "string"
     },
     "Tabs.asChild": {
@@ -12058,9 +12149,11 @@
       ]
     },
     "Toast.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Toast.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Toast.className": {
@@ -12108,12 +12201,15 @@
       "type": "| \"top-right\" | \"top-left\" | \"top-center\" | \"bottom-right\" | \"bottom-left\" | \"bottom-center\""
     },
     "ToggleGroup.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "ToggleGroup.aria-label": {
+      "required": false,
       "type": "string"
     },
     "ToggleGroup.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "ToggleGroup.asChild": {
@@ -12205,7 +12301,7 @@
       "type": "Extract<ComponentSize, \"sm\" | \"md\" | \"lg\">"
     },
     "ToggleGroup.value": {
-      "required": true,
+      "required": false,
       "type": "string | string[]"
     },
     "ToolCode.children": {
@@ -12289,11 +12385,11 @@
       "type": "(open: boolean) => void"
     },
     "Tooltip.open": {
-      "required": true,
+      "required": false,
       "type": "boolean"
     },
     "Tooltip.placement": {
-      "required": true,
+      "required": false,
       "values": [
         "bottom",
         "bottom-end",
@@ -12310,7 +12406,7 @@
       ]
     },
     "Tooltip.variant": {
-      "required": true,
+      "required": false,
       "values": [
         "default",
         "glass"
@@ -12366,12 +12462,15 @@
       }
     },
     "Transfer.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "Transfer.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Transfer.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "Transfer.className": {
@@ -12450,6 +12549,7 @@
       ]
     },
     "Transfer.onChange": {
+      "required": false,
       "type": "( targetKeys: string[], direction: \"toLeft\" | \"toRight\", moveKeys: string[], ) => void"
     },
     "Transfer.required": {
@@ -12711,12 +12811,15 @@
       "type": "boolean"
     },
     "TreeSelect.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "TreeSelect.aria-label": {
+      "required": false,
       "type": "string"
     },
     "TreeSelect.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "TreeSelect.asChild": {
@@ -12759,7 +12862,7 @@
       "type": "string"
     },
     "TreeSelect.label": {
-      "required": true,
+      "required": false,
       "type": "React.ReactNode"
     },
     "TreeSelect.layout": {
@@ -12820,7 +12923,7 @@
       }
     },
     "TreeSelect.value": {
-      "required": true,
+      "required": false,
       "type": "string | string[]"
     },
     "TreeSelect.width": {
@@ -12852,13 +12955,15 @@
       "type": "string"
     },
     "TreeView.aria-label": {
+      "required": false,
       "type": "string"
     },
     "TreeView.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "TreeView.checkStrategy": {
-      "required": true,
+      "required": false,
       "values": [
         "cascade",
         "exclusive"
@@ -12961,6 +13066,7 @@
       "type": "boolean"
     },
     "TreeView.styles": {
+      "required": false,
       "type": "{ root?: string; item?: string; search?: string; searchInput?: string; labelContainer?: string; iconWrapper?: string; expandBtn?: string; checkbox?: string; icon?: string; }",
       "shape": {
         "checkbox": {
@@ -13010,6 +13116,7 @@
       "type": "string | number"
     },
     "Treemap.aria-label": {
+      "required": false,
       "type": "string"
     },
     "Treemap.aspectRatio": {
@@ -13050,7 +13157,7 @@
     },
     "UsageMeter.labels": {
       "required": false,
-      "type": "{ /** Leading label (default \"Tokens\") */ label?: string; /** Unit appended to the raw counts (default \"tokens\") */ unit?: string; /** Accessible label describing the meter */ ariaLabel?: string; }",
+      "type": "{ /** Leading label (default \"Tokens\", translated) */ label?: string; /** Unit appended to the raw counts (default \"tokens\", translated) */ unit?: string; /** Accessible label describing the meter */ ariaLabel?: string; }",
       "shape": {
         "ariaLabel": {
           "required": false,
@@ -13274,6 +13381,7 @@
       "type": "boolean"
     },
     "Video.playlist": {
+      "required": false,
       "type": "{ src: string; title?: string; poster?: string }[]",
       "shape": {
         "poster": {
@@ -13303,6 +13411,7 @@
       ]
     },
     "Video.qualities": {
+      "required": false,
       "type": "{ label: string; src: string }[]",
       "shape": {
         "label": {
@@ -13502,6 +13611,7 @@
       "type": "number"
     },
     "VideoAdvancedMenu.playlist": {
+      "required": false,
       "type": "{ src: string; title?: string; poster?: string }[]",
       "shape": {
         "poster": {
@@ -13519,6 +13629,7 @@
       }
     },
     "VideoAdvancedMenu.qualities": {
+      "required": false,
       "type": "{ label: string; src: string }[]",
       "shape": {
         "label": {
@@ -13760,16 +13871,19 @@
       "type": "() => void"
     },
     "VideoControls.volume": {
-      "required": false,
+      "required": true,
       "type": "number"
     },
     "VirtualList.aria-describedby": {
+      "required": false,
       "type": "string"
     },
     "VirtualList.aria-label": {
+      "required": false,
       "type": "string"
     },
     "VirtualList.aria-labelledby": {
+      "required": false,
       "type": "string"
     },
     "VirtualList.className": {
@@ -13859,6 +13973,7 @@
       ]
     },
     "WaterfallChart.aria-label": {
+      "required": false,
       "type": "string"
     },
     "WaterfallChart.data": {

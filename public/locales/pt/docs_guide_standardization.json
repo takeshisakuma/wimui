@@ -77,7 +77,7 @@
     "label_std_use_classify": "Classificação de informações",
     "label_std_use_choice": "Operação sobre uma escolha",
     "label_std_note_title": "Guia de Uso",
-    "label_std_rule_1_desc": "Com base em dois tamanhos: small (20-24px) e medium (28-32px).",
+    "label_std_rule_1_desc": "Badge e Tag têm os mesmos três tamanhos: sm (cerca de 19px de altura), md (cerca de 22px) e lg (cerca de 27px).",
     "label_std_rule_1_title": "Dimensionamento",
     "label_std_rule_2_desc": "Unifica as cores semânticas (Sucesso, Aviso, Erro, etc.) para garantir o significado consistente das informações.",
     "label_std_rule_2_title": "Paleta de Cores",

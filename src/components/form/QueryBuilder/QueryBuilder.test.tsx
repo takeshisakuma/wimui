@@ -59,6 +59,15 @@ describe("QueryBuilder", () => {
     expect(screen.getByText("OR")).toBeInTheDocument();
   });
 
+  it("uses labels for AND / OR / NOT, and names the group with them", async () => {
+    render(<QueryBuilder fields={fields} labels={{ andLabel: "All of", orLabel: "Any of", notLabel: "Exclude" }} />);
+    expect(screen.getByText("All of")).toBeInTheDocument();
+    expect(screen.getByText("Any of")).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Exclude" })).toBeInTheDocument();
+    expect(screen.queryByText("AND")).not.toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "All of group" })).toBeInTheDocument();
+  });
+
   it("renders NOT switch", async () => {
     await renderQB({});
     expect(screen.getByRole("switch", { name: "NOT" })).toBeInTheDocument();

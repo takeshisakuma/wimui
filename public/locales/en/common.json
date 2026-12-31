@@ -406,7 +406,7 @@
     "action_std_rule_1_title": "Unified Sizing",
     "action_std_rule_2_desc": "Interactive elements performing async operations must display a spinner or skeleton.",
     "action_std_rule_2_title": "Loading State",
-    "action_std_rule_3_desc": "Icons maintain a constant 8px gap from text labels.",
+    "action_std_rule_3_desc": "The gap between an icon and its label comes from the component (`--wim-spacing-xs` in Button). Do not add your own margin.",
     "action_std_rule_3_title": "Icon Placement",
     "action_std_rule_4_desc": "All interactive elements must have a visible 2px outline when focused.",
     "action_std_rule_4_title": "Focus State",
@@ -716,7 +716,8 @@
     "repeat_single": "Repeat One",
     "repeat_all": "Repeat All",
     "shuffle": "Shuffle",
-    "bass_boost": "Bass Boost"
+    "bass_boost": "Bass Boost",
+    "sleep_timer": "Sleep Timer (15m)"
   },
   "imageCompare": {
     "handle": "Drag to compare"
@@ -726,6 +727,7 @@
     "fit_contain": "Contain",
     "fit_cover": "Cover",
     "fit_fill": "Fill",
-    "fit_scale_down": "Scale Down"
+    "fit_scale_down": "Scale Down",
+    "track": "Track {{number}}"
   }
 }

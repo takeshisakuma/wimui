@@ -93,7 +93,7 @@
     "dashboard_prop_onAdd": "Chamado quando o botão \"Adicionar Widget\" é clicado.",
     "dashboard_prop_onEditChange": "Chamado quando o modo de edição muda.",
     "dashboard_prop_onRemove": "Chamado quando um widget é removido.",
-    "dashboard_prop_showEditToggle": "Exibe o botão de alternância de edição no cabeçalho. Padrão: true.",
+    "dashboard_prop_showEditToggle": "Exibe o botão de alternância de edição no cabeçalho. Por padrão, só aparece quando o painel pode ser editado (`editable`, `defaultEditable`, `onAdd` ou `onRemove` informado).",
     "dashboard_prop_widgets": "Definições de widget a renderizar.",
     "divider_prop_orientation": "Orientação do divisor",
     "divider_prop_thickness": "Espessura da linha (px)",

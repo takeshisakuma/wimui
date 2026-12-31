@@ -342,7 +342,7 @@ export function VideoAdvancedMenu({
                 ) : (
                   <div style={{ width: 20 }} />
                 )}
-                <span>{p.title || `Track ${i + 1}`}</span>
+                <span>{p.title || t("video.track", { number: i + 1 })}</span>
               </div>
             </button>
           ))}

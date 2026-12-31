@@ -162,7 +162,7 @@ export const Heatmap = ({
                       <div>
                         {d.labelX} / {d.labelY}
                       </div>
-                      <div style={{ fontWeight: "bold" }}>Value: {d.value}</div>
+                      <div style={{ fontWeight: "bold" }}>{d.value}</div>
                     </div>
                   );
                 }

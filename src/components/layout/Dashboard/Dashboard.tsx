@@ -62,7 +62,7 @@ export interface DashboardProps
   columns?: number;
   /** Gap between widgets. Default: "md". */
   gap?: "xs" | "sm" | "md" | "lg" | "xl";
-  /** Show the edit toggle button in the header. Default: true. */
+  /** Show the edit toggle button in the header. By default it appears only when the dashboard can be edited (`editable`, `defaultEditable`, `onAdd` or `onRemove` is passed). */
   showEditToggle?: boolean;
   /**
    * Heading level for the widget titles. Match it to the page: a dashboard

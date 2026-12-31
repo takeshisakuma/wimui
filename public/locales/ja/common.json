@@ -413,7 +413,7 @@
     "action_std_rule_1_title": "統合されたサイズ調整",
     "action_std_rule_2_desc": "非同期操作を行うインタラクティブ要素は、スピナーまたはスケルトンを表示する必要があります。",
     "action_std_rule_2_title": "ローディング状態",
-    "action_std_rule_3_desc": "アイコンはテキストラベルから常に 8px の間隔を維持します。",
+    "action_std_rule_3_desc": "アイコンとラベルの間隔は部品が持ちます（Button では `--wim-spacing-xs`）。自分で余白を足さないでください。",
     "action_std_rule_3_title": "アイコンの配置",
     "action_std_rule_4_desc": "すべてのインタラクティブ要素は、フォーカス時に視認可能な 2px のアウトラインを持つ必要があります。",
     "action_std_rule_4_title": "フォーカス状態",
@@ -716,7 +716,8 @@
     "repeat_single": "1 曲リピート",
     "repeat_all": "全曲リピート",
     "shuffle": "シャッフル",
-    "bass_boost": "低音ブースト"
+    "bass_boost": "低音ブースト",
+    "sleep_timer": "スリープタイマー（15分）"
   },
   "imageCompare": {
     "handle": "ドラッグして比較"
@@ -726,6 +727,7 @@
     "fit_contain": "全体を表示",
     "fit_cover": "画面を埋める",
     "fit_fill": "引き伸ばす",
-    "fit_scale_down": "縮小のみ"
+    "fit_scale_down": "縮小のみ",
+    "track": "トラック {{number}}"
   }
 }

@@ -16,12 +16,15 @@
  * 根本は「**2 ファイル × 2 トリガー = 4 箇所が独立に腐る**」こと。人が 4 箇所を
  * 手で同期し続ける限り再発するので、機械に見張らせる。
  *
- * 見るのは 3 点:
+ * 見るのは 4 点:
  *   1. `pull_request.paths` と `push.paths` が**完全に一致**すること（#185 の形）
  *   2. 自分自身のワークフローファイル・`package.json` / `package-lock.json` を
  *      含むこと（#250 / #272 と、#9 / #10 / #19 の actions 差し替えの形）
  *   3. `workflow_dispatch` を持つこと ── `paths` をどれだけ揃えても漏れは残るので、
  *      **確かめたいときに手で起動できる**逃げ道を必ず持たせる（a11y には無かった）
+ *   4. 流す spec と、それが相対 import するファイル・読む JSON、ストーリーの材料（`STORY_SOURCES`）を
+ *      含むこと（2026-12-31。`vrt/nondeterministic-stories.js` ＝撮らないストーリーの一覧を変えても VRT が
+ *      起動せず、`sandbox/**` は VRT だけにあって a11y ほか 3 本に無かった）
  */
 
 import fs from "fs";
@@ -37,6 +40,31 @@ const REQUIRED_PATHS = ["package.json", "package-lock.json"];
 // 2026-08-22: `narrow-overflow.yml` と `tap-target.yml` も同じ形（全ストーリーを
 // ブラウザで測るゲート）なので、同じ規約で見張る。
 const TARGETS = ["vrt.yml", "a11y.yml", "tap-target.yml", "narrow-overflow.yml"];
+
+/** 全ストーリーを開く検査が描く材料。`stories/` は `sandbox/` の画面と `public/locales/` の文言を読む。 */
+const STORY_SOURCES = ["src/**", "stories/**", "sandbox/**", "public/locales/**", ".storybook/**", "playwright.config.ts"];
+
+/** spec と、それが相対 import するファイル・同じ場所の JSON を、たどれるだけ集める。 */
+function specDependencies(entry, seen = new Set()) {
+  if (seen.has(entry)) return seen;
+  seen.add(entry);
+  const src = fs.readFileSync(path.join(root, entry), "utf8");
+  const dir = path.posix.dirname(entry);
+  const add = (rel) => {
+    const base = path.posix.normalize(path.posix.join(dir, rel));
+    const hit = [base, `${base}.ts`, `${base}.js`].find((c) => {
+      const abs = path.join(root, c);
+      return fs.existsSync(abs) && fs.statSync(abs).isFile();
+    });
+    // ビルドの出力（storybook-static）は材料ではない
+    if (hit && !hit.startsWith("storybook-static/")) specDependencies(hit, seen);
+  };
+  for (const m of src.matchAll(/(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g)) add(m[1]);
+  for (const m of src.matchAll(/["']((?:\.\.?\/)?[\w./-]+\.json)["']/g)) add(m[1]);
+  return seen;
+}
+const covers = (paths, file) =>
+  paths.some((p) => p === file || (p.endsWith("/**") && file.startsWith(p.slice(0, -2))));
 
 /**
  * **main の必須チェックを持つワークフローは、`pull_request` を paths で絞らない**（CI-13・2026-10-03）。
@@ -97,6 +125,7 @@ function readTriggerPaths(file) {
 
 const errors = [];
 let checked = 0;
+let dependencyCount = 0;
 
 for (const name of TARGETS) {
   const file = path.join(root, ".github", "workflows", name);
@@ -107,6 +136,12 @@ for (const name of TARGETS) {
   checked++;
   const triggers = readTriggerPaths(file);
   const self = `.github/workflows/${name}`;
+  const specs = [
+    ...new Set([...fs.readFileSync(file, "utf8").matchAll(/playwright test (vrt\/[\w.-]+\.spec\.ts)/g)].map((m) => m[1])),
+  ];
+  if (!specs.length) errors.push(`${name}: 流している spec を読み取れなかった（書式が変わった可能性）`);
+  const dependencies = [...new Set(specs.flatMap((s) => [...specDependencies(s)]))];
+  dependencyCount += dependencies.length;
 
   for (const t of ["pull_request", "push"]) {
     if (!(t in triggers)) {
@@ -123,6 +158,14 @@ for (const name of TARGETS) {
     for (const required of [...REQUIRED_PATHS, self]) {
       if (!triggers[t].includes(required)) {
         errors.push(`${name}: \`${t}.paths\` に "${required}" が無い`);
+      }
+    }
+    for (const needed of STORY_SOURCES) {
+      if (!triggers[t].includes(needed)) errors.push(`${name}: \`${t}.paths\` に、ストーリーの材料 "${needed}" が無い`);
+    }
+    for (const dep of dependencies) {
+      if (!covers(triggers[t], dep)) {
+        errors.push(`${name}: \`${t}.paths\` に "${dep}" が無い（${specs.join(" / ")} が読む）`);
       }
     }
   }
@@ -184,7 +227,7 @@ console.log("--- Checking VRT / a11y trigger paths (T92) ---");
 // 母数を出す。「0 件」がガードの緑なのか走査対象が空なのかを出力で見分けられるように
 // する（T84 / T89 と同じ）。
 console.log(
-  `走査: paths を持つワークフロー ${checked} / ${TARGETS.length} ファイル、` +
+  `走査: paths を持つワークフロー ${checked} / ${TARGETS.length} ファイル（spec と読むファイル ${dependencyCount}）、` +
     `必須チェックのワークフロー ${checkedRequired} / ${REQUIRED_CHECK_WORKFLOWS.length} ファイル`,
 );
 

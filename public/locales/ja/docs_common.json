@@ -257,7 +257,7 @@
     "token_layout_desc": "ヘッダー、サイドバー、メインコンテンツエリアのためのグローバルレイアウトトークン。",
     "token_pccs": "PCCS",
     "token_spacings": "スペーシング",
-    "token_spacings_desc": "8pxグリッドシステムに基づいた一貫したパディング、マージン、ギャップの値。",
+    "token_spacings_desc": "パディング、マージン、ギャップに使う、1px から 35px までの 1 本の細かい段。",
     "token_theme": "テーマ",
     "token_theme_desc": "`<html>` 上の `data-theme` — light / dark / OS 追従",
     "token_type": "トークン種別",
