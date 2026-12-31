@@ -110,7 +110,7 @@ WIM UI では、保守性と一貫性を高めるためにデザイントーク�
 
 ### 4. 禁止事項
 - カラーコード (#hex, rgb, rgba, hsl, hwb, lab, lch, oklab, oklch, color()) のハードコード: これらは例外なくデザイントークンを使用してください。テーマ切り替え（ダークモード）に致命的な影響を与えます。
-  - コンポーネント固有の固定色（例: Terminal の macOS トラフィックライト）も部品の SCSS には書かず、`src/styles/_component-colors.scss` に `--wim-comp-*` として定義してください（`--wim-comp-terminal-traffic-red` や `--wim-comp-leaderboard-rank-1` が前例です）。
+  - コンポーネント固有の固定色（例: Terminal の macOS トラフィックライト）も部品の SCSS には書かず、`src/styles/_component-colors.scss` に `--wim-comp-*` として定義してください（`--wim-comp-terminal-traffic-red` が前例です）。
   - `oklch(from var(--wim-…) l c h / 0.2)` のようにトークンから作る色は、直書きではありません。
   - 唯一の例外: `mask-image` 等のアルファチャンネルのみが意味を持つ色停止（`rgb(0 0 0)` 等、画面上の色として描画されない値）。この場合も同一行に `// Exception: mask 用アルファ色停止` コメントが必須です（例: Tabs の `--_mask-opaque`）。
 - 意味不明なマジックナンバー: `3.1415px` のような値は、必ずその根拠となった計算式や背景をコメントで残してください。
