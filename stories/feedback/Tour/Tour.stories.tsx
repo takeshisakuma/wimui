@@ -21,8 +21,9 @@ const meta: Meta<typeof Tour> = {
 export default meta;
 type Story = StoryObj<typeof Tour>;
 
-// `leftOnly` は T354 の撮影用: 右端のヘルプのボタンを、左向きの 1 手順だけで指す。
-const renderTour = (leftOnly: boolean) =>
+// `only` は撮影用に 1 手順だけにする。"left" は T354（右端のヘルプのボタンを左向きで指す）、
+// "missing" は指す相手が画面に無い手順。
+const renderTour = (only?: "left" | "missing") =>
   function Render(args: React.ComponentProps<typeof Tour>) {
     const { t } = useTranslation(ALL_NAMESPACES);
     const [open, setOpen] = useState(false);
@@ -46,7 +47,12 @@ const renderTour = (leftOnly: boolean) =>
         placement: "top" as const,
       },
     ];
-    const steps = leftOnly ? [{ ...allSteps[2], placement: "left" as const }] : allSteps;
+    const steps =
+      only === "left"
+        ? [{ ...allSteps[2], placement: "left" as const }]
+        : only === "missing"
+          ? [{ ...allSteps[0], target: "#tour-step-missing" }]
+          : allSteps;
 
     return (
       <Box p="5xl">
@@ -92,7 +98,7 @@ const renderTour = (leftOnly: boolean) =>
   };
 
 export const Default: Story = {
-  render: renderTour(false),
+  render: renderTour(),
 };
 
 // 開いた姿。ほかのストーリーは閉じたまま撮られるので、開いた中身を変えても VRT と a11y の CI が
@@ -106,6 +112,13 @@ export const Open: Story = {
 // T354: この値はどのストーリーにも描かれていなかった（変えても VRT と a11y の CI が赤を出さない）。
 // docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
 export const OpenLeft: Story = {
-  render: renderTour(true),
+  render: renderTour("left"),
+  play: openWith("click", 'button:not([id^="tour-step"] button)', ".wim-tour"),
+};
+
+// 指す相手が画面に無いとき。以前は暗くなるだけで、説明も進むボタンも出なかった。
+// docs ページには載せない（撮るためのストーリー。`scripts/story-docs-baseline.json`）。
+export const OpenMissingTarget: Story = {
+  render: renderTour("missing"),
   play: openWith("click", 'button:not([id^="tour-step"] button)', ".wim-tour"),
 };
