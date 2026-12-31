@@ -180,4 +180,22 @@ describe("Watermark", () => {
     rerender(<Watermark />);
     await waitFor(() => expect(screen.getByTestId("watermark").style.backgroundImage).toBe(""));
   });
+
+  it("draws the text in the theme's text color, and again when the theme changes", async () => {
+    const root = document.documentElement;
+    const style = document.createElement("style");
+    style.textContent = "[data-testid='watermark'] span { color: rgb(1, 2, 3) !important } [data-theme='dark'] [data-testid='watermark'] span { color: rgb(250, 251, 252) !important }";
+    document.head.appendChild(style);
+    const colors: unknown[] = [];
+    mockCtx.fillText.mockImplementation(() => colors.push((mockCtx as { fillStyle?: unknown }).fillStyle));
+    try {
+      render(<Watermark content="Confidential" />);
+      await waitFor(() => expect(colors.at(-1)).toBe("rgb(1, 2, 3)"));
+      root.setAttribute("data-theme", "dark");
+      await waitFor(() => expect(colors.at(-1)).toBe("rgb(250, 251, 252)"));
+    } finally {
+      root.removeAttribute("data-theme");
+      style.remove();
+    }
+  });
 });

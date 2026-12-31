@@ -975,7 +975,7 @@ children. Defaults to the built-in "Show hidden tools (n)" (en / ja / pt).
 - **VisuallyHidden** — Hide content visually while keeping it accessible to screen readers (aka Screen Reader Only, SR Only)
     - `children: React.ReactNode` (required) — Content that is visually hidden but still read out by screen readers.
 - **Watermark** — Translucent text or images overlaid on content to indicate ownership or status
-    - `content: string | string[]` — Text content of the watermark (a string or multiple lines)
+    - `content: string | string[]` — Text content of the watermark (a string or multiple lines). Drawn in the theme's text color.
     - `image: string` — Image URL used as the watermark instead of text
     - `width: number` — Width of a single watermark tile (px)
     - `height: number` — Height of a single watermark tile (px)

@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
+import { useResolvedColor } from "../../_internal/useResolvedColor";
 import styles from "./watermark.module.scss";
 
 type WatermarkProps = {
-  /** Text content of the watermark (a string or multiple lines) */
+  /** Text content of the watermark (a string or multiple lines). Drawn in the theme's text color. */
   content?: string | string[];
   /** Image URL used as the watermark instead of text */
   image?: string;
@@ -47,10 +48,14 @@ export const Watermark = (props: WatermarkProps) => {
   const [offsetX, offsetY] = offset;
   const contentKey = Array.isArray(content) ? content.join("\n") : (content ?? "");
 
+  const layerRef = useRef<HTMLDivElement>(null);
+  const textColor = useResolvedColor(layerRef, "var(--wim-color-text-primary)");
+
   const [base64, setBase64] = useState("");
   const [markSize, setMarkSize] = useState({ w: width, h: height });
 
   useEffect(() => {
+    if (!textColor) return;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -109,7 +114,7 @@ export const Watermark = (props: WatermarkProps) => {
 
       const fontSize = 16 * ratio;
       ctx.font = `${fontSize}px sans-serif`;
-      ctx.fillStyle = "black";
+      ctx.fillStyle = textColor;
       ctx.textBaseline = "top";
 
       contentKey.split("\n").forEach((item, index) => {
@@ -125,12 +130,13 @@ export const Watermark = (props: WatermarkProps) => {
     return () => {
       cancelled = true;
     };
-  }, [contentKey, image, props.width, props.height, rotate, opacity, gapX, gapY, offsetX, offsetY, width, height]);
+  }, [contentKey, image, props.width, props.height, rotate, opacity, gapX, gapY, offsetX, offsetY, width, height, textColor]);
 
   return (
     <div className={classNames("wim-watermark", styles.wrapper, className)}>
       {children}
       <div
+        ref={layerRef}
         className={styles.root}
         data-testid="watermark"
         style={{

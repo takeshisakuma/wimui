@@ -386,7 +386,7 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T484 | **既定のふるまいの判断が要る 5 点（年末の通読）** | 起票 2026-12-31。コードを読んで確かめたもの。① `Watermark` の文字色が黒の固定で、dark の地では読めない ② `Calendar` の表示中の月が、外から替えた `value` に追従しない ③ `ScheduleView` の `locale` の既定が `"en"` で、表示言語に従わない ④ `Rating` の読み上げ名と `JsonViewer` の "items" / "keys" が英語の固定（`Rating` は `components:rating.stars` につなぐと、英語の名前が "3 stars" から "Stars: 3" に変わる） ⑤ `useBreakpointUp` と `useBreakpointDown` が、ちょうど境界の幅で両方とも真（SCSS の `down()` と同じ作り） | 判断待ち（1 つずつユーザーに聞く） |
+| T484 | **既定のふるまいの判断が要る 5 点（年末の通読）** | 起票 2026-12-31。コードを読んで確かめたもの。① ~~`Watermark` の文字色が黒の固定で、dark の地では読めない~~ → 2026-12-31 ユーザー判断: 既定の色をテーマの文字色に合わせる（`color` prop は足さない）。実装した ② `Calendar` の表示中の月が、外から替えた `value` に追従しない ③ `ScheduleView` の `locale` の既定が `"en"` で、表示言語に従わない ④ `Rating` の読み上げ名と `JsonViewer` の "items" / "keys" が英語の固定（`Rating` は `components:rating.stars` につなぐと、英語の名前が "3 stars" から "Stars: 3" に変わる） ⑤ `useBreakpointUp` と `useBreakpointDown` が、ちょうど境界の幅で両方とも真（SCSS の `down()` と同じ作り） | 判断待ち（1 つずつユーザーに聞く） |
 | T485 | **小さい候補 7 点（年末の通読）** | 起票 2026-12-31。**実物では確かめていない**（コードを読んだだけ）。直す前に、起きることを確かめる。① `GanttChart` の 1 日だけの作業の幅 ② `SankeyChart` に循環するデータを渡したとき ③ 縦軸の幅が 44px の固定のグラフで、大きい数が切れないか ④ `Splitter` の `aria-valuemin` / `aria-valuemax` が 0 / 100 の固定で、`minSize` / `maxSize` を映さない ⑤ `Slider` / `RangeSlider` のキー操作で `onAfterChange` が呼ばれない（JSDoc は「ドラッグの終わり」） ⑥ `InputMask` / `CreditCardInput` の途中を直すと、カーソルが末尾へ飛ばないか ⑦ `Cascader` で、選んだ値がホバーした道の続きに入らないか | P3・未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
