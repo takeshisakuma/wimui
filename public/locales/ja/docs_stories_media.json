@@ -7,7 +7,6 @@
     "audio_premium_features_caption": "プレイヤーが有効になる前に、スケルトンが2秒間表示されます",
     "audio_premium_features_lazy_load": "遅延読み込みとスケルトン（2秒待機）",
     "audio_premium_features_reload": "オーディオを再読み込み",
-    "audio_premium_features_title": "プレミアム機能",
     "audio_sample_web_api": "Web Audio API サンプル",
     "audio_track_2": "トラック2",
     "gallery_alt_city": "都市のスカイライン",
@@ -68,7 +67,6 @@
     "image_motion_effects_reload": "画像を再読み込み",
     "image_motion_effects_smooth_zoom": "スムーズズーム",
     "image_motion_effects_tilt_caption": "マウスを動かしてみてください",
-    "image_motion_effects_title": "モーションエフェクト",
     "image_motion_effects_zoom_caption": "ホバーで 1.1倍ズームします",
     "imagecompare_after": "After",
     "imagecompare_after_alt": "編集後の写真",
@@ -95,7 +93,6 @@
     "video_full_caption": "全機能（全部盛り）プレーヤー: 画質変更・速度・フィット・プレイリスト・レジューム再生",
     "video_premium_features_caption": "スケルトンアニメーションが2秒間表示された後、ビデオが開始されます",
     "video_premium_features_lazy_load": "遅延読み込みとスケルトン（2秒待機）",
-    "video_premium_features_reload": "ビデオを再読み込み",
-    "video_premium_features_title": "プレミアム機能"
+    "video_premium_features_reload": "ビデオを再読み込み"
   }
 }

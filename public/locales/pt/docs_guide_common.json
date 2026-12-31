@@ -23,7 +23,6 @@
     "data_structures": "Estruturas de Dados",
     "data_structures_desc": "Componentes para exibir grandes volumes de dados em formatos estruturados e legíveis.",
     "docs_only": "Auxiliares de Documentação",
-    "feedback": "Feedback",
     "form_layout": "Layout de Formulário",
     "form_layout_desc": "Componentes auxiliares para estruturar, rotular e organizar campos de formulário.",
     "inputs": "Entradas de Formulário",
@@ -54,22 +53,16 @@
     "visualization_desc": "Componentes para traduzir conjuntos de dados complexos em gráficos intuitivos e interativos."
   },
   "doc": {
-    "a11y_title": "Acessibilidade",
-    "accessibility_spec_title": "Especificação de Acessibilidade",
-    "accessibility_title": "Acessibilidade",
     "best_practices_title": "Boas Práticas",
     "choice_alt_desc": "Use um elemento nativo mais simples ou um componente diferente quando o conjunto completo de recursos não for necessário.",
     "choice_alt_title": "Alternativa",
     "choice_self_title": "Este Componente",
     "component": "Componente",
-    "design_tokens": "Tokens de Design",
-    "design_tokens_title": "Tokens de Design",
     "examples_title": "Exemplos",
     "global_standards_desc": "Para princípios fundamentais, filosofia de design e especificações básicas de acessibilidade, consulte a <a href=\"./?path=/docs/foundation-philosophy--docs\" target=\"_top\">Filosofia</a>.",
     "global_standards_title": "Padrões Globais",
     "guideline_best_practices": "Melhores Práticas",
     "keyboard_nav_title": "Navegação por Teclado",
-    "motion_title": "Movimento",
     "scenario_faq_title": "FAQ",
     "scenario_icon_title": "Uso de Ícones",
     "scenario_nav_title": "Navegação",
@@ -81,19 +74,14 @@
     "std_summary_title": "Resumo de Padronização",
     "table_header_category": "Categoria",
     "table_header_description": "Descrição",
-    "table_header_detail": "Detalhe",
-    "table_header_status": "Status",
-    "token": "Token",
     "tokens_title": "Tokens de Design",
     "usage_context": "Contexto de Uso",
     "usage_guidelines_title": "Diretrizes de Uso",
-    "usage_scenarios_title": "Cenários de Uso",
     "variant": "Variante"
   },
   "guide": {
     "do": "Fazer (Do)",
-    "dont": "Não Fazer (Don't)",
-    "refer_to_component_pages": "Consulte as páginas específicas de cada componente para detalhes."
+    "dont": "Não Fazer (Don't)"
   },
   "table": {
     "header_component": "Componente",

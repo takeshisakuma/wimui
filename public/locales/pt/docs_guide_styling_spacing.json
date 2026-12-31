@@ -40,9 +40,6 @@
     "spacings_desc": "Definições de Espaçamentos e Raio de Borda para manter layouts e formas consistentes.",
     "spacings_focus_desc": "A largura do traço e o espaçamento de deslocamento do contorno exibido no foco para garantir a acessibilidade (como esclarecer a localização atual durante a operação do teclado).",
     "spacings_focus_title": "Contorno de Foco (Focus Outline)",
-    "spacings_guideline_1": "O 1rem base segue o padrão do navegador (geralmente 16px).",
-    "spacings_guideline_2": "Use variáveis CSS como var(--wim-spacing-md) para espaçamentos; não use valores numéricos diretos.",
-    "spacings_guideline_3": "Use diferentes raios de borda dependendo do tamanho do componente (Botão: sm/md, Cartão: lg).",
     "spacings_header_name": "Nome",
     "spacings_header_token": "Token",
     "spacings_header_value": "Valor",
@@ -59,8 +56,7 @@
     "spacings_semantic_aliases_desc": "Não use tokens de escala baseados em valor diretamente nos componentes. Em vez disso, use os seguintes aliases baseados em função.",
     "spacings_thick": "Grosso (Thick)",
     "spacings_thin": "Fino (Thin)",
-    "spacings_title": "Espaçamentos e Raio",
-    "tokens_title": "Tokens de Design"
+    "spacings_title": "Espaçamentos e Raio"
   },
   "perf": {
     "animation_title": "Otimização de Animação (`will-change`)",

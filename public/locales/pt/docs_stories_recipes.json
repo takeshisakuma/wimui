@@ -5,8 +5,6 @@
     "btn_download": "Baixar",
     "btn_publish": "Publicar",
     "canvas": "Tela",
-    "canvas_empty": "Selecione um artefato no chat para visualizá-lo aqui.",
-    "canvas_title": "Visualização do Artefato",
     "chat": "Chat",
     "chat_placeholder": "Crie uma landing page para uma cafeteria",
     "device_desktop": "Desktop",
@@ -15,7 +13,6 @@
     "hello_title": "Nishiki Coffee",
     "published": "Publicado",
     "react_component": "Componente React",
-    "status_generating": "Gerando artefato...",
     "status_updated": "Artefato atualizado",
     "tab_code": "Código",
     "tab_preview": "Visualização",
@@ -159,7 +156,6 @@
     "title": "As peças que você acabaria construindo por conta própria."
   },
   "feature_comparison": {
-    "badge_popular": "MAIS POPULAR",
     "btn_started": "Iniciar teste de 14 dias",
     "cat_advanced": "Capacidades Avançadas",
     "cat_core": "Recursos Principais",
@@ -397,7 +393,6 @@
     "toggle_menu": "Alternar Menu"
   },
   "pricing": {
-    "badge": "PLANOS DE PREÇOS",
     "contact": "Contato",
     "ent_btn": "Fale conosco",
     "ent_desc": "Revisão de contrato, integração de SSO e um tempo de resposta acordado.",
@@ -406,7 +401,6 @@
     "ent_feat_3": "Gerente de conta dedicado",
     "ent_title": "Enterprise",
     "period": "/mês",
-    "pro_badge": "MAIS POPULAR",
     "pro_btn": "Atualizar para Pro",
     "pro_desc": "Receitas de padrões e um engenheiro nomeado que responde em um dia útil.",
     "pro_feat_1": "Tudo do Iniciante",
@@ -442,16 +436,12 @@
     "item_4_category": "Viagem",
     "item_4_name": "Lago turquesa, fim de junho — A1",
     "item_4_price": "$95",
-    "reviews": "avaliações",
     "title": "Novas impressões desta semana"
   },
   "profile": {
     "bio": "Bio",
-    "bio_char_count": "0 / 500 caracteres",
     "bio_placeholder": "Conte-nos um pouco sobre você",
     "btn_cancel": "Cancelar",
-    "btn_change": "Alterar",
-    "btn_remove": "Remover",
     "btn_save": "Salvar Alterações",
     "email": "Endereço de E-mail",
     "first_name": "Nome",
@@ -468,7 +458,6 @@
     "notif_email": "Notificações por E-mail",
     "notif_label": "Notificações",
     "notif_push": "Notificações Push",
-    "pic_title": "Foto de Perfil",
     "pref_title": "Preferências",
     "reg_title": "Configurações Regionais",
     "subtitle": "Gerencie seu perfil público e configurações",

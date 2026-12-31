@@ -5,8 +5,6 @@
     "btn_download": "ダウンロード",
     "btn_publish": "公開",
     "canvas": "キャンバス",
-    "canvas_empty": "チャットからアーティファクトを選択すると、ここにプレビューが表示されます。",
-    "canvas_title": "アーティファクト・プレビュー",
     "chat": "チャット",
     "chat_placeholder": "カフェのランディングページを作って",
     "device_desktop": "デスクトップ",
@@ -15,7 +13,6 @@
     "hello_title": "Nishiki Coffee",
     "published": "公開済み",
     "react_component": "React コンポーネント",
-    "status_generating": "アーティファクトを生成中...",
     "status_updated": "アーティファクトが更新されました",
     "tab_code": "コード",
     "tab_preview": "プレビュー",
@@ -159,7 +156,6 @@
     "title": "自前で作りがちな部品は、ここにある。"
   },
   "feature_comparison": {
-    "badge_popular": "一番人気",
     "btn_started": "14 日間の無料トライアルを開始",
     "cat_advanced": "高度な機能",
     "cat_core": "コア機能",
@@ -397,7 +393,6 @@
     "toggle_menu": "メニューを開閉"
   },
   "pricing": {
-    "badge": "料金プラン",
     "contact": "お問い合わせ",
     "ent_btn": "相談する",
     "ent_desc": "契約書のレビュー、SSO の配線、明文化した応答時間。",
@@ -406,7 +401,6 @@
     "ent_feat_3": "専任のアカウントマネージャー",
     "ent_title": "エンタープライズ",
     "period": "/月",
-    "pro_badge": "一番人気",
     "pro_btn": "プロにアップグレード",
     "pro_desc": "パターンのレシピと、1 営業日以内に返す担当エンジニアが付く。",
     "pro_feat_1": "スタータープランの全機能",
@@ -442,16 +436,12 @@
     "item_4_category": "旅",
     "item_4_name": "六月末のターコイズの湖 — A1",
     "item_4_price": "$95",
-    "reviews": "件のレビュー",
     "title": "今週入荷したプリント"
   },
   "profile": {
     "bio": "自己紹介",
-    "bio_char_count": "0 / 500 文字",
     "bio_placeholder": "あなたについて教えてください",
     "btn_cancel": "キャンセル",
-    "btn_change": "変更",
-    "btn_remove": "削除",
     "btn_save": "変更を保存",
     "email": "メールアドレス",
     "first_name": "名",
@@ -468,7 +458,6 @@
     "notif_email": "メール通知",
     "notif_label": "通知",
     "notif_push": "プッシュ通知",
-    "pic_title": "プロフィール写真",
     "pref_title": "設定",
     "reg_title": "地域の設定",
     "subtitle": "公開プロフィールと設定を管理します",

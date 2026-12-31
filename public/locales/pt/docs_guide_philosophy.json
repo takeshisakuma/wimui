@@ -1,14 +1,10 @@
 {
   "philosophy": {
     "title": "Filosofia",
-    "a11y": "Acessibilidade",
     "aria_support": "Utiliza WAI-ARIA para reforçar o suporte a tecnologias assistivas.",
     "feedback_desc": "Fornece feedback rápido e natural para as operações do usuário, oferecendo uma experiência \"tangível\" confortável.",
-    "focus_areas": "Focamos nos seguintes pontos para design e desenvolvimento:",
-    "interaction": "Interação",
     "kb_a11y": "Suporta operações de teclado para que todos os usuários possam usá-lo.",
     "tangible_ui": "Buscando uma UI Tangível",
-    "standard_overview_title": "Visão Geral de Padronização",
     "standard_overview_desc": "Para uma visão de alto nível de nossos padrões de design e implementação, consulte a <a href=\"./?path=/docs/standardization-overview--docs\" target=\"_top\">Visão Geral de Padronização</a>.",
     "choice_matrix_desc": "Base para todos os componentes do WIM UI e sistemas de design.",
     "scenarios_desc": "Fornecendo uma interface tangível para todas as aplicações.",
