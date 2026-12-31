@@ -93,7 +93,7 @@
     "dashboard_prop_onAdd": "\"ウィジェットを追加\" ボタンがクリックされた時に呼び出されます。",
     "dashboard_prop_onEditChange": "編集モードが変化した時に呼び出されます。",
     "dashboard_prop_onRemove": "ウィジェットが削除された時に呼び出されます。",
-    "dashboard_prop_showEditToggle": "ヘッダーに編集トグルボタンを表示します。デフォルト: true。",
+    "dashboard_prop_showEditToggle": "ヘッダーに編集の切り替えボタンを出します。省略すると、編集できるとき（`editable`・`defaultEditable`・`onAdd`・`onRemove` のどれかを渡したとき）だけ出ます。",
     "dashboard_prop_widgets": "レンダリングするウィジェット定義。",
     "divider_prop_orientation": "分割線の方向",
     "divider_prop_thickness": "線の太さ (px)",

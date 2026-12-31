@@ -731,7 +731,7 @@ readers have learnt to skip.
     - `onAdd: () => void` — Called when the "Add Widget" button is clicked.
     - `columns: number` = 3 — Number of columns. Default: 3.
     - `gap: "xs" | "sm" | "md" | "lg" | "xl"` = "md" — Gap between widgets. Default: "md".
-    - `showEditToggle: boolean` — Show the edit toggle button in the header. Default: true.
+    - `showEditToggle: boolean` — Show the edit toggle button in the header. By default it appears only when the dashboard can be edited (`editable`, `defaultEditable`, `onAdd` or `onRemove` is passed).
     - `titleLevel: 2 | 3 | 4 | 5 | 6` = 3 — Heading level for the widget titles. Match it to the page: a dashboard
 under an `h1` needs `2`, one under an `h2` section keeps `3`.
 The `label` heading sits one level above the widget titles, and never

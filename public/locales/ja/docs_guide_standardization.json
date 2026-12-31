@@ -77,7 +77,7 @@
     "label_std_use_classify": "情報の分類",
     "label_std_use_choice": "選択肢の操作",
     "label_std_note_title": "使い分けのガイド",
-    "label_std_rule_1_desc": "small (20-24px) と medium (28-32px) の2サイズを基本とします。",
+    "label_std_rule_1_desc": "Badge と Tag は同じ 3 サイズです: sm（高さ約 19px）、md（約 22px）、lg（約 27px）。",
     "label_std_rule_1_title": "サイズ指定",
     "label_std_rule_2_desc": "セマンティックカラー（Success, Warning, Errorなど）を統一し、情報の意味を一貫させます。",
     "label_std_rule_2_title": "カラーパレット",

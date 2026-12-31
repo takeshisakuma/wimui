@@ -172,7 +172,7 @@
     "token_layout_desc": "Global layout tokens for headers, sidebars, and main content areas.",
     "token_pccs": "PCCS",
     "token_spacings": "Spacings",
-    "token_spacings_desc": "Consistent padding, margin, and gap values based on an 8px grid system.",
+    "token_spacings_desc": "Padding, margin, and gap values on one compact scale, from 1px to 35px.",
     "token_theme": "Theme",
     "token_theme_desc": "`data-theme` on `<html>` — light / dark / OS follow",
     "token_type": "Token Type",
