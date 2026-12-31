@@ -1,6 +1,9 @@
 // .title の実寸。.icon の光学補正（T217）が同じ値を要るので変数にしている。
 $title-font-size: 0.9375rem;
 
+// 閉じるボタンの一辺。文字がボタンの下に潜らないように空ける余白（.root:has(> .close)）が同じ値を要る
+$close-size: 1.75rem;
+
 @layer component {
   .root {
     position: relative;
@@ -38,6 +41,11 @@ $title-font-size: 0.9375rem;
       box-shadow var(--wim-transition-fast),
       outline-color var(--wim-transition-fast),
       opacity var(--wim-transition-fast);
+  }
+
+  /* 閉じるボタンは右上に絶対配置なので、文字がその下に潜らないように、幅の分を空ける */
+  .root:has(> .close) {
+    padding-right: calc(#{$close-size} + var(--wim-spacing-xs) * 2);
   }
 
   .icon {
@@ -128,8 +136,8 @@ $title-font-size: 0.9375rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 28px; /* Exception: Structural Logic — 閉じるボタンの最小タッチ領域（WCAG 2.5.5: 44×44px 推奨に近づける） */
-    height: 28px; /* Exception: Structural Logic — 閉じるボタンの最小タッチ領域 */
+    width: $close-size; /* Exception: Structural Logic — 閉じるボタンの最小タッチ領域（WCAG 2.5.5: 44×44px 推奨に近づける） */
+    height: $close-size; /* Exception: Structural Logic — 閉じるボタンの最小タッチ領域 */
     padding: 0;
     margin: 0;
     color: inherit;

@@ -290,7 +290,9 @@
   "ThreadList": [],
   "TimePicker": [],
   "Timeline": [],
-  "Title": [],
+  "Title": [
+    "media"
+  ],
   "Toast": [],
   "ToggleGroup": [],
   "Toolbar": [

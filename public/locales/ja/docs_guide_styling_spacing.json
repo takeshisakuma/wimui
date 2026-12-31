@@ -26,7 +26,7 @@
     "theme_value": "値",
     "theme_effect": "効果",
     "theme_dark_effect": "ダークのトークンマップを強制（`[data-theme=\"dark\"]`）。",
-    "theme_light_effect": "OS がダークでもライトを強制（`:root:not([data-theme=\"light\"])` から除外）。",
+    "theme_light_effect": "OS がダークでもライトを強制（`:root:where(:not([data-theme=\"light\"]))` から除外）。",
     "theme_omit": "（属性なし）",
     "theme_omit_effect": "`:root` 上で `prefers-color-scheme: dark` に追従。",
     "theme_nested_desc": "子孫に `data-theme=\"dark\"` を付けるとダーク島を作れます（カスタムプロパティは継承）。アプリ全体のテーマは `<html>` を推奨。",

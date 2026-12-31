@@ -14,9 +14,13 @@
       box-shadow var(--wim-transition-base),
       outline-color var(--wim-transition-base),
       opacity var(--wim-transition-base),
+      visibility var(--wim-transition-base),
       transform var(--wim-transition-base);
 
-    &.hidden {
+    /* 見えないあいだは Tab でも止まらない。キーボードで押した直後（フォーカスの輪が出ている）は、
+       フォーカスを失わせないために、離れるまで出しておく */
+    &.hidden:not(:focus-visible) {
+      visibility: hidden;
       pointer-events: none;
       opacity: 0;
       transform: translateY(var(--wim-spacing-3xl));

@@ -36,7 +36,7 @@
             display: block;
             margin-bottom: var(--wim-spacing-lg);
             overflow: hidden; /* 角丸の内側にセルの境界線を収める */
-            background-color: var(--wim-color-surface);
+            background-color: var(--wim-table-row-bg, var(--wim-color-surface));
             border: var(--wim-border-width-thin) solid var(--wim-color-border);
 
             /* Toolbar / DataGrid footer と同じ枠スタンス（影なし・component 角丸）。
@@ -229,7 +229,8 @@
     }
   
     &.striped {
-      tbody tr:nth-of-type(odd) {
+      /* 選択中の行は縞より優先する（:where は詳細度を増やさない。増やすと下のホバーに勝ってしまう） */
+      tbody tr:nth-of-type(odd):where(:not(.selected)) {
         --wim-table-row-bg: var(--wim-color-surface-subtle);
 
         background-color: var(--wim-table-row-bg);

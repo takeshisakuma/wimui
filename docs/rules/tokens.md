@@ -183,6 +183,16 @@ padding: var(--wim-spacing-md);
 - 色以外の CSS 値（`padding`, `border-radius`, `font-size`, `font-weight`, `box-shadow`, `opacity`, `transition`, `z-index`, `motion` 等）もすべてトークンを使用してください。
 - `stories/` 配下の TSX では `--wim-color-*` プレフィックス付きトークンを推奨します。
 
+### ほかのトークンを `var()` で参照するトークン
+
+`var()` を含むカスタムプロパティの値は**宣言した要素で決まり**、子孫には計算済みの値が受け継がれる。`:root` だけに置くと、ページの一部だけのダーク（`data-theme="dark"`）やプリセット（`data-wim-preset`）の中で、外側の色のまま残る。
+
+- `tokens/*.json` のものは、`npm run tokens:build` がダークとプリセットの両方へ宣言し直す。手で足すものは無い
+- 手書きの SCSS（`src/tokens/_effects.scss`・`src/styles/_component-colors.scss`・`src/styles/_ui-patterns.scss`）で、ダークで変わる値を参照するものは、`:root` と `[data-theme="dark"]` の両方で宣言する
+- OS に従うダークは `:root:where(:not([data-theme="light"]))` と書く。`:where()` が無いと詳細度が上がり、プリセットに勝ってしまう
+
+`vrt/theme-scopes.e2e.spec.ts` が、付け方によらず全トークンが同じ値になることを見る。
+
 ### 公開 CSS / テーマ契約（改名禁止）
 
 | パス / 属性 | 役割 |

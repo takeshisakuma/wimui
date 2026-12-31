@@ -43,7 +43,7 @@ PCCS パレット・セマンティックカラー・不透明度（RGB トー�
 |------|----------|
 | `:root` | ライトモードのデフォルト値 |
 | `[data-theme="dark"]` | 明示的にダークモードを指定した場合（`<html>` または子孫のダーク島） |
-| `@media (prefers-color-scheme: dark)` + `:root:not([data-theme="light"])` | OS設定に連動する自動ダークモード |
+| `@media (prefers-color-scheme: dark)` + `:root:where(:not([data-theme="light"]))` | OS設定に連動する自動ダークモード |
 
 `data-theme` 未指定 → OS 追従。`ThemeToggle`（`applyToDocument`）は `light`/`dark` で属性を書き、`system` で外す。
 

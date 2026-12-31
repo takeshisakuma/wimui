@@ -40,4 +40,11 @@ describe("Marquee", () => {
       expect(c).toHaveAttribute("inert");
     }
   });
+
+  it("stacks the copies when it runs vertically", () => {
+    const { container, rerender } = render(<Marquee vertical>a</Marquee>);
+    expect(container.firstChild).toHaveClass("vertical");
+    rerender(<Marquee>a</Marquee>);
+    expect(container.firstChild).not.toHaveClass("vertical");
+  });
 });

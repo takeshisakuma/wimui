@@ -45,10 +45,6 @@
      （dark 側の上書きを消せる）。level-0 は「データが無い」であって
      小さい値ではないので、中立のまま分ける。 */
   --wim-comp-heatmap-level-0: #e5e5e5;
-  --wim-comp-heatmap-level-1: color-mix(in oklch, var(--wim-color-chart-primary) 30%, var(--wim-color-surface));
-  --wim-comp-heatmap-level-2: color-mix(in oklch, var(--wim-color-chart-primary) 55%, var(--wim-color-surface));
-  --wim-comp-heatmap-level-3: color-mix(in oklch, var(--wim-color-chart-primary) 78%, var(--wim-color-surface));
-  --wim-comp-heatmap-level-4: var(--wim-color-chart-primary);
 
   /* Stats.Trend の塗り。PCCS dp12。text-success は dk12 で、これは「subtle
      ティントの上に載る文字」として 1 段暗くした値なので、塗りに転用すると
@@ -96,7 +92,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:where(:not([data-theme="light"])) {
   --wim-comp-avatar-default: #396bb0;
   --wim-comp-avatar-s1: #ed3b6b;
   --wim-comp-avatar-s3: #fc3633;
@@ -247,4 +243,14 @@
   --wim-comp-overlay-item-hover: rgb(255 255 255 / 0.15);
   --wim-comp-overlay-menu-bg: rgb(28 28 28 / 0.95);
   --wim-comp-overlay-divider: rgb(255 255 255 / 0.1);
+}
+
+/* surface と混ぜる段。ダークの島でも、島の surface で計算し直す（var() を含むカスタムプロパティの値は、
+   宣言した要素で決まる）。:root だけに置くと、島の中もライトの地と混ぜた色のままになる。 */
+:root,
+[data-theme="dark"] {
+  --wim-comp-heatmap-level-1: color-mix(in oklch, var(--wim-color-chart-primary) 30%, var(--wim-color-surface));
+  --wim-comp-heatmap-level-2: color-mix(in oklch, var(--wim-color-chart-primary) 55%, var(--wim-color-surface));
+  --wim-comp-heatmap-level-3: color-mix(in oklch, var(--wim-color-chart-primary) 78%, var(--wim-color-surface));
+  --wim-comp-heatmap-level-4: var(--wim-color-chart-primary);
 }

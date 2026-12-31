@@ -47,7 +47,7 @@
         "value": "{pccs.gy3-5}"
       },
       "primary-soft": {
-        "value": "rgba(0, 122, 255, 0.2)"
+        "value": "oklch(from var(--wim-color-primary) l c h / 0.2)"
       },
       "surface-variant-alpha": {
         "value": "rgba(255, 255, 255, 0.05)"

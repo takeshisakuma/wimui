@@ -6,6 +6,13 @@
     overflow: hidden;
     user-select: none;
 
+    /* 縦に流すときは、複製も縦に並べる。横のままだと、複製が枠の右外に出て、1 枚目が流れ去ったあと空になる。
+       高さは親に合わせる（親が高さを持たなければ中身の高さ） */
+    &.vertical {
+      flex-direction: column;
+      height: 100%;
+    }
+
     &:hover .content {
       animation-play-state: var(--pause-on-hover, running);
     }
@@ -33,6 +40,7 @@
 
     &.vertical {
       flex-direction: column;
+      min-height: 100%;
       animation: scrollVertical var(--duration, 20s) linear
         infinite;
       will-change: transform;

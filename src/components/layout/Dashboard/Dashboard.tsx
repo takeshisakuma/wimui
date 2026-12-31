@@ -30,6 +30,7 @@ interface DashboardContextType {
   onRemove?: (id: string) => void;
   /** T140: 見出しの段はページ側の構造で決まるので、根から配る。 */
   titleLevel: DashboardTitleLevel;
+  gridColumns: number;
 }
 
 const DashboardContext = createContext<DashboardContextType | null>(null);
@@ -116,6 +117,8 @@ export const Dashboard = React.forwardRef<HTMLDivElement, DashboardProps>(
 
     const gridStyle: React.CSSProperties = {
       "--dashboard-columns": columns,
+      // 中くらいの幅では 2 列まで。1 列の指定を 2 列に増やさない
+      "--dashboard-columns-md": Math.min(columns, 2),
       ...style,
     } as React.CSSProperties;
 
@@ -132,8 +135,8 @@ export const Dashboard = React.forwardRef<HTMLDivElement, DashboardProps>(
     const showToggle = showEditToggle ?? canEdit;
 
     const contextValue = useMemo(
-      () => ({ editable: editable ?? false, onRemove, titleLevel }),
-      [editable, onRemove, titleLevel],
+      () => ({ editable: editable ?? false, onRemove, titleLevel, gridColumns: columns }),
+      [editable, onRemove, titleLevel, columns],
     );
 
     // ダッシュボードの題は、ウィジェットの題の 1 つ上の段に置く（T333）。以前は `h2` 固定で、
@@ -227,14 +230,16 @@ export const DashboardWidgetCard = ({
   className,
   ...props
 }: DashboardWidgetProps) => {
-  const { editable, onRemove, titleLevel } = useDashboardContext();
+  const { editable, onRemove, titleLevel, gridColumns } = useDashboardContext();
   /* T140: 見出しの段は**ページ側の構造**で決まる。h3 固定だと `h1` の直後に
      置いたときに段が飛ぶ（axe heading-order）。見た目はクラスが持つので、
      段を変えても描画は変わらない。 */
   const Heading = `h${titleLevel}` as "h2" | "h3" | "h4" | "h5" | "h6";
   const { t } = useWimTranslation(componentsNs);
 
-  const { id, title, description, content, span = 1, rowSpan = 1 } = widget;
+  const { id, title, description, content, span: spanProp = 1, rowSpan = 1 } = widget;
+  // 列数を超える span は、暗黙の列を作って本来の列を細くするので丸める（BentoGrid と同じ）
+  const span = Math.min(spanProp, gridColumns);
   // ウィジェットを消すのは使う側（onRemove）。ボタンにフォーカスを置いたままカードが外れると、
   // フォーカスは文書（body）へ落ちる（T402）。消えるときに、カードの外の直前の停止点へ渡す。
   const rootRef = useRef<HTMLDivElement>(null);

@@ -45,6 +45,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { readThemeSource } from "./lib/design-tokens.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -171,7 +172,7 @@ function readPalette(mode) {
     mode === "light"
       ? "src/tokens/generated/_css-vars.scss"
       : "src/tokens/generated/_css-vars-dark.scss";
-  const css = fs.readFileSync(path.join(root, file), "utf8");
+  const css = readThemeSource(path.join(root, file));
   const step = readSteps(mode);
   const read = (name) => {
     const m = new RegExp(`--wim-color-${name}:\\s*(#[0-9a-fA-F]{3,6})`).exec(css);

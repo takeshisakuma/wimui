@@ -53,7 +53,7 @@
     "theme_value": "Value",
     "theme_effect": "Effect",
     "theme_dark_effect": "Force dark token map (`[data-theme=\"dark\"]`).",
-    "theme_light_effect": "Force light map even when the OS prefers dark (`:root:not([data-theme=\"light\"])` excludes it).",
+    "theme_light_effect": "Force light map even when the OS prefers dark (`:root:where(:not([data-theme=\"light\"]))` excludes it).",
     "theme_omit": "(attribute omitted)",
     "theme_omit_effect": "Follow `prefers-color-scheme: dark` on `:root`.",
     "theme_nested_desc": "A descendant with `data-theme=\"dark\"` can scope a dark island (custom properties inherit). Prefer `<html>` for the app-wide theme.",

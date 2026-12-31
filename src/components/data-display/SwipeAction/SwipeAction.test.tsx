@@ -350,4 +350,19 @@ describe("SwipeAction", () => {
     fireEvent.touchCancel(content);
     expect(content.style.transform).not.toContain("-20px");
   });
+
+  it("marks only the actions that bring their own colour", () => {
+    render(
+      <SwipeAction
+        rightActions={[
+          { icon: "CheckIcon", label: "Own", color: "#123456", onClick: vi.fn() },
+          { icon: "CheckIcon", label: "Plain", onClick: vi.fn() },
+        ]}
+      >
+        <span>Row</span>
+      </SwipeAction>,
+    );
+    expect(screen.getByText("Own").closest("button")).toHaveClass("custom");
+    expect(screen.getByText("Plain").closest("button")).not.toHaveClass("custom");
+  });
 });

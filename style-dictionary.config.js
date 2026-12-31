@@ -37,22 +37,53 @@ StyleDictionary.registerFormat({
   }
 });
 
+/**
+ * ダーク側に出すトークンを選ぶ。light と値が違うものと、それを var() で（間接にも）参照するものだけ。
+ *
+ * 以前は全部を出していた。すると `[data-theme="dark"]` の要素で、テーマに関係のない角丸や primary まで
+ * 既定の値に宣言し直され、その中だけプリセット（data-wim-preset）や利用者の上書きが消えていた。
+ * 参照するものまで出すのは、var() を含むカスタムプロパティの値は宣言した要素で決まり、
+ * 子孫には計算済みの値が受け継がれるため。
+ */
+const lightValues = {}; // 出力の種類（vars / rgb）ごと。同じ名前でも値の書き方が違う（hex と "r, g, b"）
+const themeDependent = (tokens, light) => {
+  const picked = new Set(tokens.filter((t) => light.get(t.name) !== String(t.value)).map((t) => t.name));
+  for (let size = -1; size !== picked.size; ) {
+    size = picked.size;
+    for (const t of tokens) {
+      const refs = [...String(t.value).matchAll(/var\(--([\w-]+)/g)].map((m) => m[1]);
+      if (refs.some((ref) => picked.has(ref))) picked.add(t.name);
+    }
+  }
+  return tokens.filter((t) => picked.has(t.name));
+};
+
+/**
+ * OS の設定に従うダークのセレクタ。詳細度を `[data-theme="dark"]`・`[data-wim-preset]` と同じ (0,1,0) に
+ * 揃える。`:where()` で包まないと (0,2,0) になり、プリセットや、あとに置いた上書きに勝ってしまう。
+ */
+const OS_DARK = ':root:where(:not([data-theme="light"]))';
+
 // Custom format for theme-aware CSS variables
 StyleDictionary.registerFormat({
   name: 'css/theme-vars',
   format: ({ dictionary, options }) => {
-    const { selector, autoDark } = options;
+    const { selector, autoDark, kind } = options;
     let output = `/**\n * Do not edit directly, this file was auto-generated.\n */\n\n`;
     
+    if (!autoDark) lightValues[kind] = new Map(dictionary.allTokens.map((t) => [t.name, String(t.value)]));
+    const tokens = autoDark ? themeDependent(dictionary.allTokens, lightValues[kind]) : dictionary.allTokens;
+    if (tokens.length === 0) return output;
+
     output += `${selector} {\n`;
-    dictionary.allTokens.forEach(token => {
+    tokens.forEach(token => {
       output += `  --${token.name}: ${token.value};\n`;
     });
     output += `}\n`;
     
     if (autoDark) {
-      output += `\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n`;
-      dictionary.allTokens.forEach(token => {
+      output += `\n@media (prefers-color-scheme: dark) {\n  ${OS_DARK} {\n`;
+      tokens.forEach(token => {
         output += `    --${token.name}: ${token.value};\n`;
       });
       output += `  }\n}\n`;
@@ -107,6 +138,7 @@ const getSDConfig = (theme) => {
             format: 'css/theme-vars',
             options: {
               selector: isDark ? '[data-theme="dark"]' : ':root',
+              kind: 'vars',
               autoDark: isDark // Only dark theme outputs media query block
             },
             filter: (token) => token.path[0] === 'wim'
@@ -123,6 +155,7 @@ const getSDConfig = (theme) => {
             format: 'css/theme-vars',
             options: {
               selector: isDark ? '[data-theme="dark"]' : ':root',
+              kind: 'rgb',
               autoDark: isDark
             },
             filter: (token) => token.path[0] === 'wim' && token.name.endsWith('-rgb')

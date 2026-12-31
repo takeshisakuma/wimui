@@ -52,7 +52,7 @@
     justify-content: center;
     padding: var(--wim-spacing-md);
     font-size: var(--wim-font-size-xs);
-    color: var(--wim-color-text-on-inverse);
+    color: var(--wim-color-text-primary);
     cursor: pointer;
     background: var(--bg);
     border: none;
@@ -75,16 +75,34 @@
       outline-color: currentcolor;
     }
 
-    &.primary { --bg: var(--wim-color-primary); }
-    &.danger { --bg: var(--wim-color-danger); }
+    /* 利用者の色（action.color）の上の文字は白。下の intent を併せて渡したら、そちらの文字色になる */
+    &.custom { color: var(--wim-color-text-on-inverse); }
+
+    &.primary {
+      --bg: var(--wim-color-primary);
+
+      color: var(--wim-color-text-on-primary);
+    }
+
+    &.danger {
+      --bg: var(--wim-color-danger);
+
+      color: var(--wim-color-text-on-danger);
+    }
 
     &.warning {
       --bg: var(--wim-color-warning);
 
-      color: var(--wim-color-text-primary);
+      color: var(--wim-color-text-on-warning);
     }
-    &.success { --bg: var(--wim-color-success); }
-    &.neutral { --bg: var(--wim-color-line); }
+
+    &.success {
+      --bg: var(--wim-color-success);
+
+      color: var(--wim-color-text-on-success);
+    }
+
+    &.neutral { --bg: var(--wim-color-neutral-fill); }
   }
 
   .label {
