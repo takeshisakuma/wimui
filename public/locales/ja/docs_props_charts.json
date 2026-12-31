@@ -31,7 +31,7 @@
     "ganttChart_prop_onTaskClick": "タスクバーがクリックされたときに呼び出されます。",
     "ganttChart_prop_rowHeight": "タスク1行の高さ（ピクセル）。\n@default 40",
     "ganttChart_prop_startDate": "表示する日付範囲の開始。デフォルトは最も早いタスクの開始日。",
-    "ganttChart_prop_tasks": "チャートにバーとして描画するタスク。",
+    "ganttChart_prop_tasks": "チャートにバーとして描画するタスク。棒は `startDate` から `endDate` の終わりまで伸びます（終了日を含みます）。",
     "ganttChart_prop_viewMode": "時間軸の粒度。\n@default \"day\"",
     "gaugeChart_prop_animated": "true の場合、マウント時にチャートをアニメーションします。\n@default false",
     "gaugeChart_prop_color": "ゲージの弧の色。デフォルトはチャートカラーの1色目。",

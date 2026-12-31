@@ -3411,7 +3411,7 @@ enough on its own.
 when the chart has no visible title, or when the title is not descriptive
 enough on its own.
 - **GanttChart** — Project schedule and timeline visualization
-    - `tasks: GanttTask[]` (required) — Tasks to render as bars in the chart.
+    - `tasks: GanttTask[]` (required) — Tasks to render as bars in the chart. Each bar runs from `startDate` through the end of `endDate`.
     - `startDate: Date` — Start of the visible date range. Defaults to the earliest task start date.
     - `endDate: Date` — End of the visible date range. Defaults to the latest task end date.
     - `viewMode: "day" | "week" | "month"` = "day" — Granularity of the time axis.

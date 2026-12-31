@@ -8,6 +8,7 @@ export type GanttTask = {
   id: string;
   label: string;
   startDate: Date;
+  /** Last day of the task. The bar covers this day too, so a task from the 1st to the 5th is five days long. */
   endDate: Date;
   color?: string;
   progress?: number;
@@ -22,7 +23,7 @@ export type GanttChartLabels = {
 
 export type GanttChartProps = {
   /**
-   * Tasks to render as bars in the chart.
+   * Tasks to render as bars in the chart. Each bar runs from `startDate` through the end of `endDate`.
    */
   tasks: GanttTask[];
   /**
@@ -136,9 +137,9 @@ function getBarWidth(
   viewMode: GanttViewMode,
   columnWidth: number,
 ): number {
-  const nextDay = new Date(task.startDate);
-  nextDay.setDate(nextDay.getDate() + 1);
-  const end = getDaysDiff(task.startDate, task.endDate) < 1 ? nextDay : task.endDate;
+  // 終了日を含む（T485・ユーザー判断）。棒は、終了日の列の終わり＝翌日の始まりまで伸ばす
+  const lastDay = task.endDate < task.startDate ? task.startDate : task.endDate;
+  const end = new Date(lastDay.getFullYear(), lastDay.getMonth(), lastDay.getDate() + 1);
   const columns = toColumns(end, axisStart, viewMode) - toColumns(task.startDate, axisStart, viewMode);
   return Math.max(columns, 0.5) * columnWidth;
 }

@@ -14721,7 +14721,7 @@
       "ganttChart_prop_onTaskClick": "Called when a task bar is clicked.",
       "ganttChart_prop_rowHeight": "Height of one task row in pixels.\n@default 40",
       "ganttChart_prop_startDate": "Start of the visible date range. Defaults to the earliest task start date.",
-      "ganttChart_prop_tasks": "Tasks to render as bars in the chart.",
+      "ganttChart_prop_tasks": "Tasks to render as bars in the chart. Each bar runs from `startDate` through the end of `endDate`.",
       "ganttChart_prop_viewMode": "Granularity of the time axis.\n@default \"day\"",
       "gaugeChart_prop_animated": "If true, animates the chart on mount.\n@default false",
       "gaugeChart_prop_color": "Color of the gauge arc. Defaults to the first chart color.",

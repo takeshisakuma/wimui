@@ -368,15 +368,25 @@ describe("GanttChart", () => {
     const bar = (el: HTMLElement) => el.querySelector<HTMLElement>("[data-gantt-bar]")!.style;
     // 2026-01-15 は木曜。週の見出しは月曜（1/12）から始まる
     const week = render(
-      <GanttChart viewMode="week" columnWidth={70} tasks={task(new Date(2026, 0, 15), new Date(2026, 0, 22))} />,
+      <GanttChart viewMode="week" columnWidth={70} tasks={task(new Date(2026, 0, 15), new Date(2026, 0, 21))} />,
     );
     expect(bar(week.container).left).toBe("30px");
     expect(bar(week.container).width).toBe("70px");
     // 2 月 15 日 = 2 列目の半分（28 日のうち 14 日が過ぎた所）
     const month = render(
-      <GanttChart viewMode="month" columnWidth={100} startDate={new Date(2026, 0, 10)} tasks={task(new Date(2026, 1, 15), new Date(2026, 2, 1))} />,
+      <GanttChart viewMode="month" columnWidth={100} startDate={new Date(2026, 0, 10)} tasks={task(new Date(2026, 1, 15), new Date(2026, 1, 28))} />,
     );
     expect(bar(month.container).left).toBe("150px");
     expect(bar(month.container).width).toBe("50px");
+  });
+
+  it.each([
+    ["one day", new Date(2026, 0, 1), new Date(2026, 0, 1), "10px"],
+    ["two days", new Date(2026, 0, 1), new Date(2026, 0, 2), "20px"],
+    ["five days, with a time on the last one", new Date(2026, 0, 1, 9), new Date(2026, 0, 5, 18), "50px"],
+    ["an end before the start", new Date(2026, 0, 5), new Date(2026, 0, 1), "10px"],
+  ])("covers the end date: %s", (_name, startDate, endDate, width) => {
+    const { container } = render(<GanttChart columnWidth={10} tasks={[{ id: "a", label: "A", startDate, endDate }]} />);
+    expect(container.querySelector<HTMLElement>("[data-gantt-bar]")!.style.width).toBe(width);
   });
 });
