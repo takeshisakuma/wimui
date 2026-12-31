@@ -24,6 +24,8 @@ export function useTreeViewItemExpansion(isExpanded: boolean) {
   }, [isExpanded]);
 
   const handleTransitionEnd = (e: React.TransitionEvent) => {
+    // 入れ子の項目の終わりも上がってくる。自分のものだけを受ける
+    if (e.target !== e.currentTarget) return;
     if (e.propertyName === "grid-template-rows" && !isExpanded) {
       setShouldRender(false);
       setIsAnimating(false);

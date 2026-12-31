@@ -230,7 +230,9 @@ export const InputBase = ({
         >
           {finalRightIcons.map((icon, index) => (
             <div
-              key={`${icon.name}-${index}`}
+              // アイコンの名前を入れない。押すと絵が替わるボタン（パスワードの表示切り替え）が作り直され、
+              // フォーカスが body へ落ちる。消去ボタンは末尾に足すので、番号はずれない
+              key={index}
               className={classNames(
                 localStyles.iconItem,
                 icon.onClick && localStyles.clickable,

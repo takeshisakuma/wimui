@@ -285,8 +285,15 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
     }
   };
 
+  // 取り消された操作（touchcancel）の位置を残すと、次のタップだけで 1 枚送られる
+  const resetTouch = () => {
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
+    touchEndX.current = null;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -294,7 +301,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
   };
 
   const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
+    if (touchStartX.current === null || touchEndX.current === null) return;
     const distance = touchStartX.current - touchEndX.current;
     const minSwipeDistance = 50;
 
@@ -304,8 +311,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
       prevSlide();
     }
 
-    touchStartX.current = null;
-    touchEndX.current = null;
+    resetTouch();
   };
 
   if (originalItemCount === 0) return null;
@@ -331,6 +337,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onTouchCancel={resetTouch}
         >
           {extendedItems.map((child, index) => (
             <div

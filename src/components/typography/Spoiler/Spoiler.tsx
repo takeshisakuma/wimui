@@ -76,6 +76,10 @@ export const Spoiler = React.forwardRef<HTMLDivElement, SpoilerProps>(
     const innerRef = React.useRef<HTMLDivElement>(null);
     const [hasOverflow, setHasOverflow] = React.useState(false);
 
+    // 展開中は「あふれる」とみなしておく。閉じた直後の描画でトグルがいったん消えると、作り直された
+    // ボタンにフォーカスが戻らず、body へ落ちる。閉じたら、下の計測がすぐ正しい値にする
+    if (isExpanded && !hasOverflow) setHasOverflow(true);
+
     // 折りたたみ時のみ「全文の高さ > クランプ後の高さ」でオーバーフローを判定する。
     // 展開中は両者が一致してしまうため計測せず、直前の判定結果を保持する
     // （「折りたたむ」ボタンが消えないようにする）。
