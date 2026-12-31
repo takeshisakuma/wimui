@@ -112,3 +112,5 @@ function collect(
 - **生成物を作り直さずに読む**（docgen）── 古い値と比べて緑を返す。
 
 検査を書くとき・範囲を決めるときは、この 5 つを `prove:*` の故意の違反に入れる。
+
+実証は `scripts/prove-<名前>.mjs` に置くだけで、CI の Guard Proofs（`npm run prove:all`）が流す。名前で集めるので登録は要らない。差し込んだ違反が戻っていないときも落ちる。
