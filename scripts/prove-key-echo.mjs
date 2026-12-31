@@ -6,7 +6,7 @@
  * 通す入口:
  *   - **全量**（audit:docs / CI の i18n Check）: 引数なし
  *   - **lint-staged**: ファイルの絶対パスが引数に付く。検査は引数を読まず、いつも全部を見る
- *   - **過去の実物**: 直す前の pt/docs_overlay.json（d905c5f44）に戻すと鳴る
+ *   - **過去の実物**: 直す前の docs_overlay.json（d905c5f44）に、3 言語そろえて戻すと鳴る
  * リリース PR の経路は無い（package.json の版も生成物も読まない）。
  *
  * 実ファイルを書き換えて試し、終わったら必ず戻す。
@@ -50,7 +50,12 @@ const CASES = [
   { name: "ja でも鳴る", apply: () => set("ja", "dropdown_bp_access", "Bp Access"), hits: 1 },
   {
     name: "直す前の実物に戻すと 122 件鳴る",
-    apply: () => fs.writeFileSync(FILES.pt, execFileSync("git", ["show", `${BEFORE_FIX}:${FILES.pt}`], { encoding: "utf8" })),
+    // 3 言語とも当時のものにする。pt だけ戻すと en は今のままなので、キーを消すたびに件数が減る（#1537 で 122 → 110）
+    apply: () => {
+      for (const f of Object.values(FILES)) {
+        fs.writeFileSync(f, execFileSync("git", ["show", `${BEFORE_FIX}:${f}`], { encoding: "utf8" }));
+      }
+    },
     hits: 122,
   },
   // 鳴ってはいけない形
