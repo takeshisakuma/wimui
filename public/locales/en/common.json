@@ -544,7 +544,7 @@
     "bp_cq_why_title": "Why Use Container Queries for UI Components",
     "bp_decision_col": "Decision Criterion",
     "bp_desc": "WIM UI supports responsive design with the following breakpoints as layout switching criteria.",
-    "bp_down_desc": "Used to apply styles only at or below the specified breakpoint (max-width).",
+    "bp_down_desc": "Used to apply styles only below the specified breakpoint. The breakpoint itself is not included, so <code>up</code> and <code>down</code> never apply together.",
     "bp_lg_device": "Laptops, tablets in landscape",
     "bp_list": "Breakpoint List",
     "bp_md_device": "Tablets (e.g. iPad) in portrait",

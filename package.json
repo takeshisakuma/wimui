@@ -812,7 +812,7 @@
       "node scripts/check-chart-palette.js --update",
       "node scripts/stage-generated.js src/data/chart-palette.json --"
     ],
-    "{tokens/breakpoints.json,src/hooks/useBreakpoint.ts}": [
+    "{tokens/breakpoints.json,src/hooks/useBreakpoint.ts,src/tokens/_breakpoints.scss}": [
       "node scripts/check-breakpoints.js"
     ],
     "tokens/**/*.json": [

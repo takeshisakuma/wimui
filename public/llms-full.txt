@@ -3780,7 +3780,7 @@ Exported hooks. Prefer them over hand-rolled equivalents (`matchMedia` listeners
   const bp = useBreakpoint(); // "xs" | "sm" | "md" | "lg" | "xl"
   ```
 
-- **useBreakpointDown** — `import { useBreakpointDown } from "wimui"` — Track whether the viewport is below a named breakpoint (max-width), mirroring the SCSS `down()` mixin — the JS equivalent of HamburgerMenu's `visibleBelow`. SSR-safe.
+- **useBreakpointDown** — `import { useBreakpointDown } from "wimui"` — Track whether the viewport is below a named breakpoint, mirroring the SCSS `down()` mixin — the JS equivalent of HamburgerMenu's `visibleBelow`. SSR-safe.
   - Signature: `(breakpoint: Breakpoint): boolean`
 
   ```tsx

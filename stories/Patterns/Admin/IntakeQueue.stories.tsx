@@ -467,7 +467,7 @@ function IntakeQueue({
 
             <div data-density="compact">
               {/* Wide lot grid still overflows at tablet with the default
-                  sm (576) card break — md keeps cards through 768. */}
+                  sm (576) card break — md keeps cards below 768. */}
               <DataGrid<Lot>
                 columns={columns}
                 data={rows}

@@ -29,7 +29,7 @@
     /* モバイル環境では不要な余白になるため、PCサイズ以上で適用 */
     scrollbar-gutter: auto;
 
-    @media (width >=769px) {
+    @media (width >=768px) {
       scrollbar-gutter: stable;
     }
 

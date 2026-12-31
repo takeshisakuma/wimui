@@ -581,7 +581,7 @@
     "bp_cq_why_title": "UIコンポーネントにコンテナクエリを使う理由",
     "bp_decision_col": "判断基準",
     "bp_desc": "WIM UIはレスポンシブデザインに対応しており、以下のブレイクポイントを基準にしてレイアウトが切り替わります。",
-    "bp_down_desc": "指定したブレイクポイント<strong>以下 (max-width)</strong>でのみスタイルを適用する際に使用します。",
+    "bp_down_desc": "指定したブレイクポイント<strong>未満</strong>でのみスタイルを適用する際に使用します。ちょうどの幅は含まないので、<code>up</code> と <code>down</code> が同時に当たることはありません。",
     "bp_lg_device": "ノートPC、タブレットの横向き",
     "bp_list": "ブレイクポイント一覧",
     "bp_md_device": "タブレット（iPadなど）の縦向き",

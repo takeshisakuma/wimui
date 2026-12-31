@@ -22,7 +22,7 @@ const createMatchMediaMock = () => {
   const setWidth = (width: number) => {
     for (const [q, ls] of listeners) {
       const min = q.match(/min-width:\s*(\d+)px/);
-      const max = q.match(/max-width:\s*(\d+)px/);
+      const max = q.match(/max-width:\s*([\d.]+)px/);
       let matches = state.get(q) ?? false;
       if (min) matches = width >= Number(min[1]);
       if (max) matches = width <= Number(max[1]);
@@ -74,9 +74,18 @@ describe("useBreakpoint hooks", () => {
   });
 
   it("useBreakpointDown matches below the breakpoint", () => {
-    mock.set(`(max-width: ${BREAKPOINTS.md}px)`, true);
     const { result } = renderHook(() => useBreakpointDown("md"));
+    act(() => mock.setWidth(767));
     expect(result.current).toBe(true);
+  });
+
+  // 縦向きの iPad は 768px ちょうど。両方 true だと、広い画面用と狭い画面用が同時に出る
+  it.each(["xs", "sm", "md", "lg", "xl"] as const)("up and down never overlap around %s", (bp) => {
+    const { result } = renderHook(() => ({ up: useBreakpointUp(bp), down: useBreakpointDown(bp) }));
+    for (const [width, up] of [[BREAKPOINTS[bp] - 1, false], [BREAKPOINTS[bp] - 0.5, false], [BREAKPOINTS[bp], true], [BREAKPOINTS[bp] + 1, true]] as const) {
+      act(() => mock.setWidth(width));
+      expect(result.current).toEqual({ up, down: !up });
+    }
   });
 
   it("useBreakpoint resolves the active breakpoint and updates on resize", () => {

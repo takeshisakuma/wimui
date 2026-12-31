@@ -6,7 +6,7 @@
  * 通す入口は 2 つ:
  *   - **全量**（audit:lib / CI）: 実ファイルに故意のずれを差し込み、終わったら必ず戻す。
  *   - **lint-staged**: 同じ差し込みで、変えたファイル 1 つだけを**絶対パスで**渡す
- *     （検査は引数を使わず 2 つのファイルを丸ごと比べるので、渡し方で判定が変わらないこと）。
+ *     （検査は引数を使わず 3 つのファイルを丸ごと比べるので、渡し方で判定が変わらないこと）。
  * リリース PR の経路は無い（package.json の version も生成物も読まない）。
  *
  * Usage: npm run prove:breakpoints
@@ -17,6 +17,8 @@ import { execFileSync } from "node:child_process";
 
 const TOKENS = path.resolve("tokens/breakpoints.json");
 const HOOK = path.resolve("src/hooks/useBreakpoint.ts");
+
+const MIXINS = path.resolve("src/tokens/_breakpoints.scss");
 
 const run = (args = []) => {
   try {
@@ -79,6 +81,24 @@ withEdit(TOKENS, '"xl": { "value": "1200px" }', '"xl": { "value": "1200px" },\n 
 withEdit(HOOK, "export const BREAKPOINTS", "export const BREAKPOINT_VALUES", () => {
   const r = run();
   check("BREAKPOINTS が見つからないと落ちる（読めなかったのに緑を返さない）", r.code !== 0 && /見つからない/.test(r.out), r.out);
+});
+
+// 鳴る: 「未満」の引き幅が、CSS と JS で違う・両方 0
+withEdit(MIXINS, "$below-gap: 0.02px;", "$below-gap: 1px;", () => {
+  const r = run();
+  check("$below-gap だけ 1px にすると落ちる（全量）", r.code !== 0 && /引き幅: BELOW_GAP は 0.02/.test(r.out), r.out);
+  const s = run([MIXINS]);
+  check("同じずれで落ちる（lint-staged・_breakpoints.scss だけを渡す）", s.code !== 0, s.out);
+});
+withEdit(MIXINS, "$below-gap: 0.02px;", "$below-gap: 0px;", () => {
+  withEdit(HOOK, "const BELOW_GAP = 0.02;", "const BELOW_GAP = 0;", () => {
+    const r = run();
+    check("両方 0 にすると落ちる", r.code !== 0 && /引き幅が 0/.test(r.out), r.out);
+  });
+});
+withEdit(HOOK, "const BELOW_GAP = 0.02;", "const GAP = 0.02;", () => {
+  const r = run();
+  check("BELOW_GAP が読めないと落ちる", r.code !== 0 && /BELOW_GAP を読めない/.test(r.out), r.out);
 });
 
 // 鳴ってはいけない: 書き方だけ変えた（値は同じ）

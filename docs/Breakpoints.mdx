@@ -77,7 +77,7 @@ import { T } from "../stories/T";
   padding: 16px;
 
   @include down(sm) {
-    // Reduce padding only when screen width is 576px or less
+    // Reduce padding only when screen width is below 576px
     padding: 8px;
   }
 }
@@ -125,7 +125,7 @@ import { T } from "../stories/T";
 .wim-my-component {
   container-type: inline-size;
 
-  // Narrow layout when container is 768px or less
+  // Narrow layout when container is below 768px
   @include container-down(md) {
     .wim-my-component__fields {
       flex-direction: column;
