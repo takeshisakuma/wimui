@@ -265,6 +265,8 @@ export const SwipeAction = React.forwardRef<SwipeActionRef, SwipeActionProps>(
           onTouchStart={handleStart}
           onTouchMove={handleMove}
           onTouchEnd={() => handleEnd()}
+          // 縦スクロールなどに指を取られたとき。途中の位置で止めず、操作も実行しない
+          onTouchCancel={() => handleEnd(false)}
           onMouseDown={handleStart}
           onMouseMove={handleMove}
           onMouseUp={() => handleEnd()}

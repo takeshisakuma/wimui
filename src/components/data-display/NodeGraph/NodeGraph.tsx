@@ -137,6 +137,8 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     const [naming, setNaming] = useState(false);
     const [draft, setDraft] = useState("");
     const nameRef = useRef<HTMLInputElement>(null);
+    const addRef = useRef<HTMLButtonElement>(null);
+    const wasNaming = useRef(false);
     const selectedNodes = useMemo(() => nodes.filter((node) => node.selected), [nodes]);
     const selectedEdges = useMemo(() => edges.filter((edge) => edge.selected), [edges]);
     const hasSelection = selectedNodes.length > 0 || selectedEdges.length > 0;
@@ -150,6 +152,9 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
 
     useEffect(() => {
       if (naming) nameRef.current?.focus();
+      // 名前の欄は決めた / 取り消した時点で消える。フォーカスが body へ落ちないよう、開いたボタンへ戻す
+      else if (wasNaming.current) addRef.current?.focus();
+      wasNaming.current = naming;
     }, [naming]);
 
     const commitAdd = useCallback(() => {
@@ -260,6 +265,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
             )}
             <div className={styles.toolRow}>
               <button
+                ref={addRef}
                 type="button"
                 className={classNames("nodrag", "nopan", styles.tool)}
                 disabled={naming && !name}

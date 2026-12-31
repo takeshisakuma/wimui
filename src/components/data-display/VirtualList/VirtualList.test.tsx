@@ -117,4 +117,15 @@ describe("VirtualList", () => {
     );
     expect(container.firstChild).toHaveClass(styles.root);
   });
+
+  it("keeps following the scroll when given a function ref", () => {
+    const ref = vi.fn();
+    const items = Array.from({ length: 100 }, (_, i) => `Row ${i}`);
+    render(<VirtualList ref={ref} items={items} itemHeight={20} height={100} renderItem={(item) => item} />);
+    const list = screen.getByRole("list");
+    expect(ref).toHaveBeenCalledWith(list);
+    list.scrollTop = 1000;
+    fireEvent.scroll(list);
+    expect(screen.getByText("Row 50")).toBeInTheDocument();
+  });
 });

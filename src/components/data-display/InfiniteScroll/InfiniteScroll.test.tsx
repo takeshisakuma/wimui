@@ -186,4 +186,15 @@ describe("InfiniteScroll", () => {
     );
     expect(container.firstChild).toHaveClass("custom-class");
   });
+
+  it("does not load more while a load is in progress", () => {
+    const onLoadMore = vi.fn();
+    render(
+      <InfiniteScroll onLoadMore={onLoadMore} hasMore loading>
+        <div>Content</div>
+      </InfiniteScroll>,
+    );
+    trigger(true);
+    expect(onLoadMore).not.toHaveBeenCalled();
+  });
 });

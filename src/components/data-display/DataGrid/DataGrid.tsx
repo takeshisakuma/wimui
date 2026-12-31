@@ -245,7 +245,10 @@ export function DataGrid<T extends Record<string, unknown>>({
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!selection) return;
     const checked = e.target.checked;
-    const newKeys = checked ? data.map(getRowKey) : [];
+    // data はいまのページの行だけ。ほかのページで選んだ行は残す
+    const pageKeys = data.map(getRowKey);
+    const otherKeys = selection.selectedRowKeys.filter((key) => !pageKeys.includes(key));
+    const newKeys = checked ? [...otherKeys, ...pageKeys] : otherKeys;
     const newRecords = checked ? data : [];
     selection.onChange(newKeys, newRecords);
   };
@@ -322,7 +325,7 @@ export function DataGrid<T extends Record<string, unknown>>({
   };
 
   // 4. Infinite Scroll
-  const { loaderRef } = useInfiniteScroll(infiniteScroll as DataGridProps<Record<string, unknown>>["infiniteScroll"]);
+  const { loaderRef } = useInfiniteScroll(infiniteScroll, data.length);
 
   const colCount = columns.length + (selection ? 1 : 0);
 

@@ -173,7 +173,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
 
     if (!loop) {
       setCurrentIndex((prev) =>
-        Math.min(prev + 1, originalItemCount - displaySlides),
+        Math.min(prev + 1, Math.max(originalItemCount - displaySlides, 0)),
       );
       return;
     }
@@ -205,8 +205,9 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
   };
 
   // 無限ループのジャンプ処理
-  const handleTransitionEnd = () => {
-    if (!loop) return;
+  const handleTransitionEnd = (e: React.TransitionEvent) => {
+    // スライドの中の要素（ボタンの色など）の transitionend も泡立って来る
+    if (!loop || e.target !== e.currentTarget) return;
 
     setIsTransitioning(false);
 
@@ -250,7 +251,11 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
     if (isTransitioning || index === logicalIndex) return;
     announceText(mergedLabels.slideStatus(index + 1, originalItemCount));
   };
-  const userGoTo = (index: number) => {
+  const userGoTo = (requested: number) => {
+    // 一度に複数を見せるとき、最後のほうの番号へそのまま動くと、右に空きが出る
+    const index = Math.min(requested, lastIndex);
+    // 同じ位置だと動きが起きず transitionend も来ない。動きの途中のまま止まり、以後の操作が効かなくなる
+    if (index === logicalIndex) return;
     announce(index);
     goToSlide(index);
   };

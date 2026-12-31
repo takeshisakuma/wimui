@@ -281,4 +281,48 @@ describe("JsonViewer", () => {
     fireEvent.click(remove());
     expect(onChange.mock.calls).toEqual([[{ b: 2, c: 3 }], [{ c: 3 }]]);
   });
+
+  describe("editing keeps the data intact", () => {
+    const edit = (text: string, value: string, key = "Enter") => {
+      fireEvent.click(screen.getByText(text));
+      const input = screen.getByRole("textbox");
+      fireEvent.change(input, { target: { value } });
+      fireEvent.keyDown(input, { key });
+    };
+
+    it("starts from the current value after the data changes", () => {
+      const { rerender } = render(<JsonViewer data={{ a: "old" }} editable />);
+      rerender(<JsonViewer data={{ a: "new" }} editable />);
+      fireEvent.click(screen.getByText('"new"'));
+      expect(screen.getByRole("textbox")).toHaveValue("new");
+    });
+
+    it.each(["abc", "", " "])("ignores %j for a number", (value) => {
+      const onChange = vi.fn();
+      render(<JsonViewer data={{ a: 5 }} editable onChange={onChange} />);
+      edit("5", value);
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.getByText("5")).toBeInTheDocument();
+    });
+
+    it("does not turn an untouched string into null", () => {
+      const onChange = vi.fn();
+      render(<JsonViewer data={{ a: "null" }} editable onChange={onChange} />);
+      edit('"null"', "null");
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it.each(["Enter", "Escape"])("returns focus to the value on %s", (key) => {
+      render(<JsonViewer data={{ a: 5 }} editable />);
+      edit("5", "5", key);
+      expect(screen.getByText("5")).toHaveFocus();
+    });
+
+    it("adds under a free name when new_key is taken", () => {
+      const onChange = vi.fn();
+      render(<JsonViewer data={{ new_key: "keep" }} editable onChange={onChange} />);
+      fireEvent.click(screen.getAllByTitle("Add item")[0]);
+      expect(onChange).toHaveBeenCalledWith({ new_key: "keep", new_key_2: "" });
+    });
+  });
 });

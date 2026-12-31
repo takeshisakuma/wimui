@@ -48,11 +48,11 @@ export const InfiniteScroll = ({
   const handleObserver = useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const [target] = entries;
-      if (target.isIntersecting && hasMore) {
+      if (target.isIntersecting && hasMore && !loading) {
         onLoadMore();
       }
     },
-    [hasMore, onLoadMore],
+    [hasMore, loading, onLoadMore],
   );
 
   useEffect(() => {

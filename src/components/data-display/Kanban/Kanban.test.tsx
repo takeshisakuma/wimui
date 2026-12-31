@@ -368,4 +368,39 @@ describe("KanbanBoard", () => {
     expect(screen.getByRole("button", { name: "Move card Fix login" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Move card Write docs ?Sato$/ })).toBeInTheDocument();
   });
+
+  it("clears the dragging look when a drag is cancelled", () => {
+    const { container } = render(<DefaultBoard />);
+    const card = container.querySelector(`.${styles.card}`)!;
+    fireEvent.dragStart(card, { dataTransfer: { setData: vi.fn(), effectAllowed: "" } });
+    expect(card).toHaveClass(styles.dragging);
+    fireEvent.dragEnd(card);
+    expect(card).not.toHaveClass(styles.dragging);
+  });
+
+  it("ignores text dropped from outside the board", () => {
+    const onCardMove = vi.fn();
+    const { container } = render(<DefaultBoard onCardMove={onCardMove} />);
+    fireEvent.drop(container.querySelector(`.${styles.column}`)!, {
+      dataTransfer: { getData: () => "https://example.com" },
+    });
+    expect(onCardMove).not.toHaveBeenCalled();
+  });
+
+  it("moves cards whose ids contain a colon", () => {
+    const onMove = vi.fn();
+    const { container } = render(
+      <KanbanBoard
+        onMove={onMove}
+        columns={[
+          { id: "s:1", title: "A", items: [{ id: "c:1", content: "Card" }] },
+          { id: "s:2", title: "B", items: [] },
+        ]}
+      />,
+    );
+    const data = { dataTransfer: { setData: vi.fn(), getData: () => "s:1:c:1", effectAllowed: "" } };
+    fireEvent.dragStart(container.querySelector(`.${styles.card}`)!, data);
+    fireEvent.drop(container.querySelectorAll(`.${styles.column}`)[1], data);
+    expect(onMove).toHaveBeenCalledWith("c:1", "s:1", "s:2");
+  });
 });

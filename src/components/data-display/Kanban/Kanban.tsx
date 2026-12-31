@@ -107,6 +107,12 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
       e.dataTransfer.effectAllowed = "move";
     };
 
+    // Escape や盤の外で離したとき。ドロップしなくても必ず来る
+    const handleDragEnd = () => {
+      setDraggedItem(null);
+      setDragOverColumn(null);
+    };
+
     // ドロップ先の上を通過中
     const handleDragOver = (e: React.DragEvent, columnId: string) => {
       e.preventDefault();
@@ -117,9 +123,9 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
     const handleDrop = (e: React.DragEvent, toColumnId: string) => {
       e.preventDefault();
       setDragOverColumn(null);
-
-      const data = e.dataTransfer.getData("text/plain");
-      const [fromColumnId, itemId] = data.split(":");
+      // 盤の外から落とされた文字やファイルは、カードではない
+      if (!draggedItem) return;
+      const { itemId, columnId: fromColumnId } = draggedItem;
 
       handleMove?.(itemId, fromColumnId, toColumnId);
       setDraggedItem(null);
@@ -171,6 +177,7 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(
           dragOverColumn,
           setDragOverColumn,
           handleDragStart,
+          handleDragEnd,
           handleDragOver,
           handleDrop,
           handleMobileMove,
@@ -223,6 +230,7 @@ const KanbanContext = React.createContext<{
     itemId: string,
     columnId: string,
   ) => void;
+  handleDragEnd: () => void;
   handleDragOver: (e: React.DragEvent, columnId: string) => void;
   handleDrop: (e: React.DragEvent, toColumnId: string) => void;
   handleMobileMove: (
@@ -335,6 +343,7 @@ export const KanbanCard = ({
   const {
     draggedItem,
     handleDragStart,
+    handleDragEnd,
     handleMobileMove,
     activeMobileMenu,
     setActiveMobileMenu,
@@ -401,6 +410,7 @@ export const KanbanCard = ({
       )}
       draggable={!disabled}
       onDragStart={(e) => colId && handleDragStart(e, id, colId)}
+      onDragEnd={handleDragEnd}
     >
       <div id={contentId} className={styles.cardContent} data-part="card-content">{children}</div>
 

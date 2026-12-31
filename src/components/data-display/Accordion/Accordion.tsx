@@ -174,8 +174,10 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(func
 }, ref) {
   const { value: activeValues, accordionId } = useAccordion();
   const isLogicOpen = activeValues.includes(value);
-  const triggerId = `wim-accordion-trigger-${accordionId}-${value}`;
-  const contentId = `wim-accordion-content-${accordionId}-${value}`;
+  // id の参照（aria-controls など）は空白で区切る。値に空白があると参照が切れる
+  const idValue = value.replace(/\s/g, "%20");
+  const triggerId = `wim-accordion-trigger-${accordionId}-${idValue}`;
+  const contentId = `wim-accordion-content-${accordionId}-${idValue}`;
 
   const Component = asChild ? Slot : "div";
 

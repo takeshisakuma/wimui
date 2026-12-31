@@ -253,4 +253,13 @@ describe("NodeGraph", () => {
     expect(scss).toMatch(/right:\s*var\(--wim-spacing-md\)/);
     expect(scss).toMatch(/\.name\s*\{/);
   });
+
+  it.each(["Enter", "Escape"])("returns focus to the add button after %s in the name field", (key) => {
+    render(<NodeGraph {...defaultProps} />);
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    const field = screen.getByRole("textbox", { name: "Node name" });
+    fireEvent.change(field, { target: { value: "C" } });
+    fireEvent.keyDown(field, { key });
+    expect(screen.getByRole("button", { name: "Add" })).toHaveFocus();
+  });
 });

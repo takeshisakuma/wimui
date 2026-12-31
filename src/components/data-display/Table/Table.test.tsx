@@ -351,4 +351,21 @@ describe("Table", () => {
     expect(fireEvent.keyDown(screen.getByLabelText("Filter"), { key: " " })).toBe(true);
     expect(onSort).not.toHaveBeenCalled();
   });
+
+  it("calls both onClick and onSort on a sortable header", () => {
+    const onClick = vi.fn();
+    const onSort = vi.fn();
+    render(
+      <Table>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head sortable onSort={onSort} onClick={onClick}>Name</Table.Head>
+          </Table.Row>
+        </Table.Header>
+      </Table>,
+    );
+    fireEvent.click(screen.getByRole("columnheader"));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onSort).toHaveBeenCalledTimes(1);
+  });
 });
