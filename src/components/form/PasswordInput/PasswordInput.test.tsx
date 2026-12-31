@@ -39,4 +39,13 @@ describe("PasswordInput", () => {
     render(<PasswordInput aria-label="Password" disabled />);
     expect(screen.getByLabelText("Password")).toBeDisabled();
   });
+
+  it("keeps the toggle button, and the focus on it, when its icon changes", () => {
+    render(<PasswordInput aria-label="Password" />);
+    const toggle = screen.getByRole("button", { name: "Show password" });
+    toggle.focus();
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Hide password" })).toBe(toggle);
+    expect(toggle).toHaveFocus();
+  });
 });

@@ -480,4 +480,16 @@ describe("Carousel", () => {
     fireEvent.click(screen.getByRole("button", { name: /go to slide 5/i }));
     expect(parseFloat(trackOf().style.transform.slice("translateX(".length))).toBeCloseTo(-200 / 3);
   });
+
+  it("does not slide on a tap after a cancelled swipe", () => {
+    render(<Carousel loop={false}>{slides(3)}</Carousel>);
+    const at = (clientX: number) => ({ targetTouches: [{ clientX } as unknown as Touch] });
+    const before = trackOf().style.transform;
+    fireEvent.touchStart(trackOf(), at(300));
+    fireEvent.touchMove(trackOf(), at(100));
+    fireEvent.touchCancel(trackOf());
+    fireEvent.touchStart(trackOf(), at(300));
+    fireEvent.touchEnd(trackOf());
+    expect(trackOf().style.transform).toBe(before);
+  });
 });

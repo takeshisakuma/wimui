@@ -438,19 +438,7 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 - 実機のスクリーンリーダーで、まだ聞いていない部品（**人の手が要る**）。**聞いた記録の正本は `src/data/a11y-screen-reader.json`**（T400。ここには列挙を持たない ── 写しは片方だけ直して食い違う）。記録の無い部品が「まだ聞いていない部品」。聞いたら 1 件ずつ足す（部品・日付・読み上げソフト・ブラウザ・結果 `ok` / `fixed` / `fixed-unheard`・出典 `T123` か `MAINTENANCE 7-4 YYYY-MM-DD` か `#123`）。`check:a11y-screen-reader`（audit:docs）が、部品名の実在と出典をたどれることを見る。次に聞く部品は、記録の無い部品のうち、開く・選ぶで中身が変わるものから選ぶ。聞けるストーリーが無いもの: Alert が「あとから現れる」とき・Autosave が切り替わるとき（切り替わるストーリーを足せば聞ける）。**外れが出やすいのは、押してもフォーカスが動かず、中身だけが変わる操作**（2026-10-12 の 28 部品中の外れ 11 のうち 8）
 
 
-**2026-12-31 の通読で見つけた形**（見つけた部品は直した。ほかの部品を同じ手順で測っていない）:
-
-- `src` などの元の値を替えても、失敗・読み込み済みの状態が戻らない（Image・ChatAvatar で起きた）。数え方: `hasError` / `imageError` などの state を持つ部品で、元の prop を替えたときに戻るか
-- 既定値の配列・オブジェクト（`gap = [100, 100]`）が effect の依存に入り、描画のたびに走る（Watermark は無限に再描画していた）。数え方: 引数の既定が `[` か `{` で始まる prop のうち、依存の配列に入るもの
-- 項目の番号を、最初の描画で 1 回だけ決める（Dropdown・CommandPalette・Tabs。無効・絞り込み・StrictMode で番号がずれた）。数え方: 登録の関数が番号を返す部品
-- 押した要素が消えたあと、フォーカスが body へ落ちる（NodeGraph・JsonViewer・MultiSelect・InlineEdit・SignaturePad で起きた）。数え方: 押すと自分が消える・無効になるボタンを押して、`document.activeElement` を見る
-- `touchcancel` / `pointercancel` を聞かず、引きずったままになる（Slider・RangeSlider・Splitter・SwipeAction・PullToRefresh・ImageCompare・SignaturePad で起きた）。数え方: `touchend` / `pointerup` を聞くファイルで、対の cancel が無いもの
-- `transitionend` / `animationend` が、中の要素から上がってきたものまで受ける（Carousel で起きた）。数え方: 受け口で `e.target !== e.currentTarget` を見ていないもの
-- フォームの reset で DOM だけが戻り、部品の state が古い（CheckboxGroup・RadioGroup・SwitchGroup）。`formReset.coverage.test.tsx` は送る値だけを見るので緑だった。数え方: reset のあとにもう一度操作し、`onChange` の回数と値を見る
-- 部品の中の `<form>` の `submit` が、React の木を伝って外側の `<form>` の `onSubmit` まで届く（RichTextEditor）。数え方: `onSubmit=` を書く部品で、`stopPropagation` が無いもの
-- `localStorage` に try なしで触れる（ThemeToggle・Video）。数え方: `localStorage` の grep（2026-12-31 時点で、この 2 部品だけ）
-- `inline style` で渡す CSS 変数（ブレークポイント別など）を、入れ子の内側が外側から受け継ぐ（Grid・SimpleGrid・Stack で起きた）。数え方: `.tsx` が `"--…"` を条件付きで入れる部品のうち、根のクラスで `initial` に戻していないもの
-- `opacity: 0` で隠した操作要素に Tab で止まる・ホバーでしか見えない（BackTop・Video で起きた）。数え方: `opacity: 0` の規則のうち、`visibility` / `inert` / `:focus-visible` のどれも伴わず、中に停止点があるもの
+**2026-12-31 の通読で見つけた 11 の形**は、同じ日に全部品で測った（下の表。欠陥は 4 部品）。
 
 **測り終えた観点の分け先**（2026-10-10・ユーザーとの相談で決めた）。観点は、基本的に 1 回きりの掃除である。直したあとに同じ手順を隔週で流し直しても、ほぼ毎回 0 件になる。**毎回流す価値があるものは、人ではなく CI に流させる。** 測り終えたら、次の 3 つのどれかに分ける。
 
@@ -547,6 +535,7 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 | 2026-12-30 | 過去に直した不具合が、似た部品に残っていないか | 10 月以降の `fix` の件名を並べ、数えられる形にして全部品を grep した: 数値の 0 がそのまま出る・日付を UTC で書き出す・窓の幅で state を作る・ブラウザの言語で書く・ホバーでだけ見せる・タイマーを止めない。当たりはコードを読んで確かめた。**見たのはこの 6 つの形だけ** | `ThreadList` の削除ボタン（タッチ端末で見えない）と、コピーのボタン 5 部品 | T482・T483 |
 | 2026-12-30 | 過去に直した不具合が、似た部品に残っていないか（続き。別の 6 つの形） | `type` の無い `<button>`（全 1,253 ストーリーを jsdom で描き、`submit` のボタンを数えた）・`asChild` の子の `ref`・中の要素のキーを奪う `onKeyDown`（81 か所の一覧から怪しいものを読み、試験で確かめた）・最初の値しか見ない prop（`useState(prop)` の 117 か所）・state の更新関数の中の通知（6 か所）・`await` のあとの順番（19 か所）。**81 か所と 117 か所は一覧を目で絞ったので、測り切ってはいない** | 8 件: `Pagination` と `Carousel` がフォームを送信・`HoverCard` が開かない・`InteractiveArea` / `Table.Head` / `Carousel` がキーを奪う・`Pagination` の `pageSize`・`Video` の `fit`・`RichTextEditor` の画像の逆順・`JsonViewer` と `TreeView` の 2 回の通知。`type` は `check:button-type` にした | #1507・#1508・この行を足した PR |
 | 2026-12-30 | 上の行の測り残し 2 つ（キーを奪う `onKeyDown`・最初の値しか見ない prop）を、全数で測る。あわせて、項目が減ったあとに Tab で入れるか（測っている途中で気づいた） | **prop**: ストーリーが渡している値を React の fiber から拾い、153 部品の prop 1,064 個を差し替えて、「あとから変えた表示」と「最初からその値の表示」を比べた（表示が変わるのは 873 個）。開く部品は開いた姿で、配列は減らして測った。**キー**: 1,253 ストーリーで、`onKeyDown` を持つ要素の中に入力欄を差し込み、12 のキーが `preventDefault` されるかを見た（742 か所・151 種）。**停止点**: 矢印で動ける 94 の組で、最後の項目へ移ってから 1 つに減らし、`tabindex="0"` が残るかを見た。対照: 直前に直した `Pagination`・`Video`・`Carousel`・`InteractiveArea` は当たらない。測り間違い 2 つ: fiber は `stateNode.current` から読む（古い側を読むと 100 部品が描けていないように見える）・`width` に無効な値を渡すと jsdom が無視して差に見える | 13 件。停止点が消える 4（`DataGrid`・`TreeView`・`ToggleGroup`・`Menu`）・あとから変えた値が効かない 6（`Carousel`・`RichTextEditor` の `placeholder`・`OtpInput`・`FloatButton`・`RangeSlider`・`Slider`）・キーを奪う 3（`TreeView`・`TreeDiagram`・`Stepper`）。**仕様のまま**: `JsonViewer` の `expandDepth`・`PivotTable` の開閉・`RichTextEditor` の `format`。**判断待ち**: `DataGrid` のセルの中の入力欄で、矢印がセルの移動に使われる | 3 本の PR で直した。試験は `tabStop` / `lateValues` / `nestedKeys` の `.consumers.test.tsx` |
+| 2026-12-31 | 通読で見つけた 11 の形が、ほかの部品にも残っていないか | **ソース（313 ファイル）を構文木と grep で数え、当たったものを読んだ**: 失敗の状態・既定の配列と依存・登録の番号・cancel・`transitionend`・`onSubmit`・`localStorage`・inline の CSS 変数。**reset**: 値を持つ 31 部品で、変える → reset → もう一度同じ操作、の `onChange` を比べた。**フォーカス**: 901 ストーリーで見えているボタンを 1 つずつ（先頭 12 個まで）Enter で押した（921 回）。**透明な停止点**: 1,228 ストーリーで Tab を 14 回まで（停止 2,316）。読めなかったもの 0 | **4 部品**: `PasswordInput`（表示の切り替えで、アイコン名をキーにしたボタンが作り直され、フォーカスが body へ落ちる）・`Spoiler`（開いて始まった文を閉じると同じ）・`Carousel`（`touchcancel` のあと、タップだけで 1 枚送る）・`TreeView`（入れ子の `transitionend` を受ける。見た目だけ）。直した。**外したもの**: Alert / Notification の閉じるボタン（前後に停止点が無いストーリーだけで起きる。T392）、`Checkbox` / `Switch` / `Radio` の reset 直後の 1 回目に `onChange` が鳴らない（素の input でも同じ、React の挙動）、`ContextMenu` の `Open`（1 件だけ透明と読めたが、測り直すと不透明度は 1。並列の負荷で、開く動きの途中を読んだとみる）。先頭 13 個目以降のボタンと、開いた面の中のボタンは押していない |
 
 ---
 

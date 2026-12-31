@@ -152,4 +152,21 @@ describe("Spoiler", () => {
       ),
     ).toBe("5");
   });
+
+  it("keeps the toggle, and the focus on it, when collapsing content that started expanded", () => {
+    mockHeights({ overflowing: true });
+    render(<Spoiler defaultExpanded>{LONG_TEXT}</Spoiler>);
+    const toggle = screen.getByRole("button", { name: "Show less" });
+    toggle.focus();
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Show more" })).toBe(toggle);
+    expect(toggle).toHaveFocus();
+  });
+
+  it("removes the toggle after collapsing when the text fits", () => {
+    mockHeights({ overflowing: false });
+    render(<Spoiler defaultExpanded>{LONG_TEXT}</Spoiler>);
+    fireEvent.click(screen.getByRole("button", { name: "Show less" }));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
 });
