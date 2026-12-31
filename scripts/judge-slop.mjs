@@ -155,7 +155,10 @@ async function main() {
   }
   console.log('\n> 助言ツールです。合成ルールは docs/design/composition.md が正。決定的な検出は `check:slop`（A 層）が担当。');
 
-  process.exit(strict && failed ? 1 : 0);
+  // 採点できなかった画面を、合格と同じに扱わない
+  const errors = results.filter((r) => r.error).length;
+  if (errors) console.log(`\n⚠ ${errors} 枚は採点できていない。`);
+  process.exit(strict && (failed || errors) ? 1 : 0);
 }
 
 main();

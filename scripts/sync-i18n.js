@@ -14,6 +14,9 @@ const namespaces = fs.readdirSync(path.join(localesDir, sourceLang))
   .filter(file => file.endsWith('.json'))
   .map(file => file.replace('.json', ''));
 
+/** 翻訳に失敗した名前空間。スナップショットを進めず、次の回にもう一度訳す。 */
+const failedNamespaces = new Set();
+
 async function translateKeys(keysAndValues, targetLang) {
   if (!API_KEY) {
     console.log(`  [Skip] GOOGLE_GENERATIVE_AI_API_KEY not found in .env. Using placeholders.`);
@@ -59,7 +62,7 @@ ${JSON.stringify(keysAndValues, null, 2)}
     throw new Error('Failed to parse JSON from AI response');
   } catch (error) {
     console.error('  [Error] AI Translation failed:', error.message);
-    return {};
+    return null;
   }
 }
 
@@ -186,6 +189,11 @@ async function sync() {
 
         const translated = await translateKeys(keysToTranslate, targetLang);
 
+        if (!translated) {
+          failedNamespaces.add(ns);
+          continue;
+        }
+
         targetData = deepMerge(targetData, translated);
 
         const sortedData = sortObject(targetData);
@@ -196,11 +204,20 @@ async function sync() {
       }
     }
 
-    // 全言語処理後にスナップショットを更新
-    snapshot[ns] = sourceData;
+    // 全言語処理後にスナップショットを更新（失敗した名前空間は進めない。進めると、en が変わった
+    // キーが「訳し終えた」ことになり、古い訳のまま二度と拾われない）
+    if (!failedNamespaces.has(ns)) snapshot[ns] = sourceData;
   }
 
   fs.writeFileSync(snapshotPath, JSON.stringify(snapshot, null, 2) + '\n');
+
+  if (failedNamespaces.size > 0) {
+    console.error(`\n✗ 翻訳に失敗した名前空間: ${[...failedNamespaces].join(', ')}（もう一度流してください）`);
+    process.exitCode = 1;
+  }
 }
 
-sync().catch(err => console.error(err));
+sync().catch(err => {
+  console.error(err);
+  process.exitCode = 1;
+});

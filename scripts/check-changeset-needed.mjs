@@ -45,7 +45,6 @@ export const UNSHIPPED_DATA = {
   "src/data/a11y-screen-reader.json": "実機の読み上げの記録。部品の文書ページと一覧ページだけが読む（T400）",
   "src/data/chart-palette.json": "check:chart-palette の基準値のスナップショット",
   "src/data/component-responsive.json": "Storybook の Registry の列だけが読む",
-  "src/data/peer-imports.json": "check:imports とストーリーの peer 表示だけが読む",
 };
 
 /**
@@ -56,6 +55,7 @@ export const SHIPPED_DATA = {
   "src/data/components.json": "llms.txt の部品の一覧と説明",
   "src/data/not-planned.json": "llms.txt の「作らないもの」",
   "src/data/composable.json": "llms.txt の「既存の部品で組むもの」",
+  "src/data/peer-imports.json": "llms.txt の、部品ごとに要る peer",
 };
 
 /** 出荷物になる変更か。 */

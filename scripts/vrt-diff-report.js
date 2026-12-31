@@ -46,8 +46,9 @@ function git(args, encoding) {
   return execFileSync("git", args, { encoding, maxBuffer: 1e9 });
 }
 
+// `--no-renames`: 名前が変わった絵は R になり、下の A / M / D のどれにも入らず黙って落ちる
 function changedFiles(rev) {
-  const out = git(["show", rev, "--name-status", "--format="], "utf8");
+  const out = git(["show", rev, "--name-status", "--no-renames", "--format="], "utf8");
   return out
     .split("\n")
     .filter(Boolean)

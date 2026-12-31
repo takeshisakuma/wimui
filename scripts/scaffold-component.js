@@ -83,6 +83,7 @@ const scss = `@use "../../../tokens/breakpoints" as breakpoints;
 @layer component {
   .root {
     display: block;
+
     // Add styles using tokens. Example:
     // padding: var(--wim-spacing-md);
 
@@ -221,15 +222,18 @@ fs.writeFileSync(path.join(componentDir, `${componentName}.test.tsx`), test);
 fs.writeFileSync(path.join(storiesDir, `${componentName}.stories.tsx`), stories);
 fs.writeFileSync(path.join(storiesDir, `${componentName}.mdx`), mdx);
 
-// Also add to export file
-const exportFilePath = path.join(__dirname, `../src/${category}.ts`);
+// Also add to export file.
+// `*-core.ts` があるカテゴリ（ai / data-display）は、そちらに足す。ルートの `wimui` は core だけを
+// re-export するので、`src/ai.ts` に足すと `wimui/ai` にしか出ない。
+const barrelName = fs.existsSync(path.join(__dirname, `../src/${category}-core.ts`)) ? `${category}-core` : category;
+const exportFilePath = path.join(__dirname, `../src/${barrelName}.ts`);
 if (fs.existsSync(exportFilePath)) {
   let exportContent = fs.readFileSync(exportFilePath, 'utf8');
   const exportLine = `export * from "./components/${category}/${componentName}/${componentName}";\n`;
   if (!exportContent.includes(exportLine)) {
     exportContent += exportLine.trim() + '\n';
     fs.writeFileSync(exportFilePath, exportContent);
-    console.log(`✓ Added export to src/${category}.ts`);
+    console.log(`✓ Added export to src/${barrelName}.ts`);
   }
 }
 

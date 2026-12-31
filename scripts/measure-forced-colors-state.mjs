@@ -91,6 +91,10 @@ const index = JSON.parse(fs.readFileSync('storybook-static/index.json', 'utf8'))
 let stories = Object.values(index.entries).filter((e) => e.type === 'story' && e.title.startsWith(SCOPE));
 if (ONLY) stories = stories.filter((s) => s.id.includes(ONLY));
 if (SELFTEST) stories = stories.slice(0, 1);
+if (stories.length === 0) {
+  console.error('[FAIL] 対象のストーリーが 0 件です。--scope / --only の指定か、index.json の中身を確かめてください。');
+  process.exit(1);
+}
 fs.mkdirSync(OUT, { recursive: true });
 if (SHOTS) fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
 
@@ -478,9 +482,11 @@ const saved = (name) => ({ rows: JSON.parse(fs.readFileSync(path.join(OUT, name)
 const browser = REPORT ? null : await chromium.launch();
 let failed = 0;
 let selftestOk = true;
+let errorCount = 0;
 if (PART === 'all' || PART === 'state') {
   const result = REPORT ? saved('state.json') : await measureState(browser);
   failed += reportState(result);
+  errorCount += result.rows.filter((r) => r.error).length;
   if (SELFTEST) {
     const verdict = (control) => result.rows.find((r) => r.control === control)?.verdict;
     const ok = verdict('lost') === 'lost' && verdict('visible') === 'visible';
@@ -491,6 +497,7 @@ if (PART === 'all' || PART === 'state') {
 if (PART === 'all' || PART === 'shapes') {
   const result = REPORT ? saved('shapes.json') : await measureShapes(browser);
   failed += reportShapes(result);
+  errorCount += result.rows.filter((r) => r.error).length;
   if (SELFTEST) {
     const shapes = result.rows.flatMap((r) => r.shapes || []);
     const lostOf = (cls) => shapes.find((s) => s.cls === cls)?.lost;
@@ -509,6 +516,11 @@ if (PART === 'all' || PART === 'shapes') {
 await browser?.close();
 
 if (SELFTEST) process.exit(selftestOk ? 0 : 1);
+// 開けなかったストーリーは lost に数えられないので、緑と取り違えないよう落とす
+if (errorCount > 0) {
+  console.log(`\n✗ 測れなかったストーリーが ${errorCount} 件ある（配信しているか・--base を確かめる）。`);
+  process.exit(1);
+}
 if (failed > 0 && !ALLOW) {
   console.log(`\n✗ 強制カラーで見えなくなるものが ${failed} 件ある。`);
   process.exit(1);

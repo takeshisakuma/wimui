@@ -63,8 +63,8 @@ const git = (args, encoding = "utf8") =>
 
 function changedFiles() {
   const args = head
-    ? ["diff", "--name-only", base, head, "--", SNAPSHOT_GLOB]
-    : ["diff", "--name-only", base, "--", SNAPSHOT_GLOB];
+    ? ["diff", "--name-only", "--no-renames", base, head, "--", SNAPSHOT_GLOB]
+    : ["diff", "--name-only", "--no-renames", base, "--", SNAPSHOT_GLOB];
   return git(args).split("\n").filter(Boolean);
 }
 
