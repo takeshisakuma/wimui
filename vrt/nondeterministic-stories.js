@@ -50,6 +50,9 @@ export const NONDETERMINISTIC_STORY_IDS = [
   // 「1 度 retry で通ったのを見て除外基準を満たさないと判断したのは誤りだった」の
   // 逆側（落ちるのを見ずに除外する）を避けた結果、判断に半日かかった形。
   "components-media-video--default",
+  // 自動再生するブラウザ標準のプレーヤー。シークバーが、撮る瞬間の再生位置で塗り分けられる。
+  // 2026-12-31 に #1525 で基準を満たした: 同じコミットの update → compare が 3 回とも 320 画素で落ちた。
+  "components-media-audio--auto-play",
   // ChatMessage の isTyping アニメーションを含む
   "patterns-ai--artifacts-canvas",
 ];
