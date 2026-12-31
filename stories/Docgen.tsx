@@ -13,6 +13,8 @@ import './docgen.scss';
 interface DocgenProps {
   componentName: string;
   section?: 'tokens' | 'anatomy' | 'props' | 'test' | 'i18n' | 'import';
+  /** Props の表の見出しを出すか。子部品の表のように、すぐ上に `### …` を書くときは false */
+  heading?: boolean;
 }
 
 interface PropInfo {
@@ -52,7 +54,7 @@ interface ComponentData {
 
 const typedIndexData = indexData as Record<string, string>;
 
-export const Docgen = ({ componentName, section }: DocgenProps) => {
+export const Docgen = ({ componentName, section, heading = true }: DocgenProps) => {
   const { t } = useTranslation(ALL_NAMESPACES, { i18n });
   const [data, setData] = React.useState<ComponentData | null>(null);
   const [loading, setLoading] = React.useState(true);
@@ -143,16 +145,16 @@ export const Docgen = ({ componentName, section }: DocgenProps) => {
     // セクションを黙って消さず、注記を表示する
     if (!props || Object.keys(props).length === 0) {
       return (
-        <section id="props">
-          <h2><T k="doc.props_title" /></h2>
+        <section id={heading ? "props" : undefined}>
+          {heading && <h2><T k="doc.props_title" /></h2>}
           <p><T k="doc.props_none" /></p>
         </section>
       );
     }
 
     return (
-      <section id="props">
-        <h2><T k="doc.props_title" /></h2>
+      <section id={heading ? "props" : undefined}>
+        {heading && <h2><T k="doc.props_title" /></h2>}
         <table className="docgen-table">
           <thead>
             <tr>
