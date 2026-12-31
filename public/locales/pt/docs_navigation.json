@@ -19,7 +19,7 @@
     "affix_scenario_cta": "Páginas de Produtos: Fixando um botão \"Comprar Agora\" na parte inferior da tela para permitir ações de conversão de qualquer posição.",
     "affix_scenario_stats": "Painéis de Controle: Garantindo que os totais de nível superior ou os critérios de agregação sejam sempre consultáveis enquanto rola para verificar dados detalhados.",
     "affix_scenario_toc": "Sites de Documentação: Fixando uma tabela de conteúdo no lado direito de artigos longos para facilitar a compreensão da localização atual e o movimento das seções.",
-    "affix_target_note": "Ao usar o Affix para a rolagem de toda a página, o alvo padrão da janela funciona perfeitamente. Contudo, se estiver a usar o Affix dentro de um modal ou numa visualização de rolagem específica, lembre-se de passar o recipiente pai para a propriedade target.",
+    "affix_target_note": "Por padrão, o Affix acompanha a rolagem da janela. Dentro de um Dialog ou de outra área com rolagem, passe para `target` uma função que retorne o elemento que rola.",
     "affix_title": "Elementos fixos",
     "anchor_a11y_spec": "Cada link é focalizável pelo teclado e a rolagem é acionada pela tecla Enter. Usa `aria-current` para indicar a localização atual.",
     "anchor_accessibility_desc": "Cada item de âncora recebe atributos ARIA apropriados para acessibilidade de leitores de tela.",

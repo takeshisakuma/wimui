@@ -19,7 +19,7 @@
     "affix_scenario_cta": "Product Pages: Fixing a \"Buy Now\" button to the bottom of the screen to enable conversion actions from any position.",
     "affix_scenario_stats": "Dashboards: Ensuring that top-level totals or aggregation criteria are always referencable while scrolling to check detailed data.",
     "affix_scenario_toc": "Document Sites: Fixing a table of contents to the right side of long articles to facilitate understanding current location and section movement.",
-    "affix_target_note": "When using Affix for the entire page scroll, the default window target works perfectly. However, if you are using Affix inside a modal or a specific scrollable view, remember to pass the parent container to the target prop.",
+    "affix_target_note": "Affix follows the scroll of the window by default. Inside a Dialog or another scrollable area, pass a function that returns the scrolling element to `target`.",
     "affix_title": "Sticky elements",
     "anchor_a11y_spec": "Each link is keyboard-focusable, and scrolling is triggered by the Enter key. Uses `aria-current` to indicate the current location.",
     "anchor_accessibility_desc": "Each anchor item is assigned appropriate ARIA attributes for screen reader accessibility.",
