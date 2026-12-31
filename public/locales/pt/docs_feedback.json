@@ -204,7 +204,7 @@
     "loadingoverlay_best_practice_2": "Sempre implemente tratamento de timeout para evitar estados de loading indefinidos.",
     "loadingoverlay_blur_effects": "Blur Effects",
     "loadingoverlay_bp_choose_appropriate_scope": "Escolha o Escopo Apropriado",
-    "loadingoverlay_bp_choose_appropriate_scope_desc": "Use posicionamento absoluto para atualizações parciais de página e posicionamento fixo para operações de página inteira.",
+    "loadingoverlay_bp_choose_appropriate_scope_desc": "Cubra apenas a parte que está carregando. Por padrão, a sobreposição cobre o ancestral posicionado mais próximo; use `fixed` somente quando a página inteira estiver em espera.",
     "loadingoverlay_bp_consider_backdrop": "Considere o Fundo",
     "loadingoverlay_bp_consider_backdrop_desc": "Use fundos claros em fundos escuros e vice-versa para melhor visibilidade.",
     "loadingoverlay_bp_provide_context": "Forneça Contexto",

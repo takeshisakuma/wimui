@@ -204,7 +204,7 @@
     "loadingoverlay_best_practice_2": "無限にローディング状態が続くことを防ぐため、常にタイムアウト処理を実装しましょう。",
     "loadingoverlay_blur_effects": "ブラー効果",
     "loadingoverlay_bp_choose_appropriate_scope": "適切なスコープの選択",
-    "loadingoverlay_bp_choose_appropriate_scope_desc": "部分的な更新には絶対配置（absolute）を使用し、全画面操作には固定配置（fixed）を使用します。",
+    "loadingoverlay_bp_choose_appropriate_scope_desc": "読み込んでいる部分だけを覆います。既定では、位置指定のあるいちばん近い親を覆います。`fixed` は、画面全体が待つときだけ付けます。",
     "loadingoverlay_bp_consider_backdrop": "バックドロップの考慮",
     "loadingoverlay_bp_consider_backdrop_desc": "視認性を高めるため、暗い背景には明るいバックドロップを使用し、その逆も同様にします。",
     "loadingoverlay_bp_provide_context": "コンテキストの提供",

@@ -203,7 +203,7 @@
     "loadingoverlay_best_practice_2": "Always implement timeout handling to prevent indefinite loading states.",
     "loadingoverlay_blur_effects": "Blur Effects",
     "loadingoverlay_bp_choose_appropriate_scope": "Choose Appropriate Scope",
-    "loadingoverlay_bp_choose_appropriate_scope_desc": "Use absolute positioning for partial page updates and fixed positioning for full-page operations.",
+    "loadingoverlay_bp_choose_appropriate_scope_desc": "Cover only the part that is loading. By default the overlay covers its nearest positioned ancestor; set `fixed` only when the whole page is waiting.",
     "loadingoverlay_bp_consider_backdrop": "Consider Backdrop",
     "loadingoverlay_bp_consider_backdrop_desc": "Use light backdrops on dark backgrounds and vice versa for better visibility.",
     "loadingoverlay_bp_provide_context": "Provide Context",

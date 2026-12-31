@@ -91,7 +91,7 @@
   "doc.codeblock_design_intent": "In AI interfaces, code snippets are frequent and often lengthy. CodeBlock standardizes their presentation, ensuring consistent typography (monospaced) and providing essential utilities like copy-pasting. The collapsible feature allows users to scan the surrounding conversation without being forced to scroll through long blocks of code.",
   "doc.codeblock_guideline_1": "Always specify the language prop to display the correct language label and provide accessibility hints.",
   "doc.codeblock_guideline_2": "Use showLineNumbers for multi-line snippets where line-specific discussion might occur.",
-  "doc.codeblock_guideline_3": "Keep maxLines at a reasonable height (e.g., 10-15 lines) when isCollapsible is true.",
+  "doc.codeblock_guideline_3": "Keep `maxLines` at a reasonable height, such as 10–15 lines. When the code is longer, an expand/collapse button appears.",
   "doc.codeblock_i18n_desc": "Labels for the \"Copy\" and \"Expand/Collapse\" actions are localized via the form namespace.",
   "doc.codeblock_intro": "CodeBlock provides a robust container for displaying code snippets with optional line numbering and a built-in \"Copy to Clipboard\" utility. It supports a collapsible mode to keep long snippets from overwhelming the page layout.",
   "doc.codeblock_kb_activate": "Activate buttons or toggles.",
