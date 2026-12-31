@@ -100,7 +100,7 @@
   "doc.codediff_kb_tab": "Mover foco entre os botões Aplicar, Rejeitar, Copiar e alternância de visualização.",
   "doc.codediff_practice_1": "Forneça callbacks `onApply`/`onReject` quando o diff representa uma mudança proposta que o usuário precisa aprovar.",
   "doc.codediff_practice_2": "Prefira `filename` em vez de apenas `language` para dar ao revisor o contexto do arquivo de relance.",
-  "doc.codediff_responsive": "Abaixo de 768 px o componente muda automaticamente da visualização dividida para a unificada. O cabeçalho usa flex-wrap, mantendo os botões de ação acessíveis em telas estreitas.",
+  "doc.codediff_responsive": "Quando o componente tem menos de 768px de largura, ele muda da visualização lado a lado para a de uma coluna (unificada). Vale a largura do lugar onde ele está, não a da tela. É possível voltar pelos botões do cabeçalho.",
   "doc.codediff_scenario_1_desc": "A IA sugere modificações de arquivo; o CodeDiffViewer permite ao usuário inspecionar e aplicar mudanças com um clique.",
   "doc.codediff_scenario_1_title": "Edição de Código Agêntica",
   "doc.codediff_scenario_2_desc": "Exibir os principais hunks de um diff de pull request ao lado de um resumo de IA.",

@@ -51,7 +51,7 @@
     "design_intent": "O Dashboard tem dois modos: um modo de exibição para ver widgets lado a lado, e um modo de gerenciamento para adicionar e remover widgets. Mantendo o escopo em adicionar/remover sem dnd-kit, as dependências são minimizadas enquanto se realiza uma UI de gerenciamento dinâmico que o BentoGrid sozinho não consegue fornecer.",
     "columns_guidance": "Escolha `columns` a partir do conteúdo em vez de manter o padrão 3. Três colunas iguais são o formato mais genérico de dashboard: use 2 quando um gráfico lidera e o resto o apoia, 4 para uma linha de pequenos cartões de KPI e uma coluna quando os widgets são lidos de cima para baixo.",
     "keyboard_desc": "Tecla Tab para mover entre elementos interativos nos widgets e o botão de edição. Enter/Espaço para ativar botões focados (alternância de edição, remover, adicionar).",
-    "responsive_desc": "Usa container queries. Alterna automaticamente para 2 colunas em `md` e 1 coluna em `sm`. A prop `columns` é passada para a propriedade CSS customizada `--dashboard-columns`.",
+    "responsive_desc": "O número de colunas depende da largura do lugar onde o Dashboard está, não da tela: no máximo duas abaixo de 768px e uma abaixo de 576px. Acima disso, vale o valor de `columns`.",
     "scenario_1": "Painel administrativo SaaS: exibir e gerenciar cartões KPI, gráficos e feeds de atividade como widgets",
     "scenario_2": "Página de configurações pessoais: uma tela inicial onde os usuários podem personalizar quais widgets exibir",
     "scenario_3": "Painel de operações: visão geral de múltiplos dados como métricas de servidor e contagens de pedidos",

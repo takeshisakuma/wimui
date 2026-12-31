@@ -100,7 +100,7 @@
   "doc.codediff_kb_tab": "Apply・Reject・Copy・ビュー切り替えボタン間でフォーカスを移動します。",
   "doc.codediff_practice_1": "差分がユーザーの操作を必要とする提案変更を表す場合は `onApply`/`onReject` コールバックを提供します。",
   "doc.codediff_practice_2": "レビュアーにファイルのコンテキストを伝えるため、`language` のみより `filename` を優先します。",
-  "doc.codediff_responsive": "768px 未満では自動的に分割ビューから統合ビューに切り替わります。ヘッダーは flex-wrap で折り返し、狭い画面でもアクションボタンにアクセスできます。",
+  "doc.codediff_responsive": "部品の幅が 768px 未満になると、左右に並べる表示から 1 列（統合）の表示に切り替わります。画面ではなく、置いた場所の幅で決まります。ヘッダーのボタンで、左右に並べる表示に戻せます。",
   "doc.codediff_scenario_1_desc": "AIがファイル変更を提案し、CodeDiffViewerでユーザーが確認・適用をワンクリックで行います。",
   "doc.codediff_scenario_1_title": "エージェント型コード編集",
   "doc.codediff_scenario_2_desc": "プルリクエストの主要な差分ハンクをAIサマリーと並べて表示します。",
