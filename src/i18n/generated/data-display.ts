@@ -4,7 +4,6 @@ import type { WimNamespace } from "../instance";
 
 export type DataDisplayKey =
   | "avatar_group.show_everyone"
-  | "calendar.aria_date"
   | "calendar.choose_month"
   | "calendar.choose_year"
   | "calendar.months"
@@ -12,7 +11,6 @@ export type DataDisplayKey =
   | "calendar.next_years"
   | "calendar.prev_year"
   | "calendar.prev_years"
-  | "calendar.title"
   | "calendar.years"
   | "calendar_heatmap.cell"
   | "calendar_heatmap.less"

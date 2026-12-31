@@ -11,7 +11,6 @@
     "group_label": "Response feedback"
   },
   "source_citation": {
-    "open_source": "Open source",
     "source_label": "Source {{index}}"
   },
   "code_block": {
@@ -22,10 +21,7 @@
   },
   "button": {
     "clear": "Clear",
-    "close": "Close",
-    "dismiss": "Dismiss",
-    "label": "Button",
-    "consistency": "Consistency"
+    "label": "Button"
   },
   "dropzone": {
     "description": "Drag and drop files here, or click to select"
@@ -41,7 +37,6 @@
     "error_summary_title": "There is a problem with the form"
   },
   "phone": {
-    "number": "Phone number",
     "select_country": "Select country",
     "countries": {
       "US": "United States",
@@ -57,8 +52,7 @@
     }
   },
   "select": {
-    "no_options": "No options found",
-    "option": "Option 1"
+    "no_options": "No options found"
   },
   "tag_input": {
     "input_label": "Tags"

@@ -18,8 +18,6 @@ export const CANONICAL = { ns: "common", key: "doc.std_column_component" };
  * ns は locale ファイル名（拡張子なし）。key は flatten したドットパス。
  */
 export const ALIASES = [
-  { ns: "common", key: "std.column_component" },
-  { ns: "common", key: "std.std_column_component" },
   { ns: "components", key: "table.header_component" },
   { ns: "data-display", key: "table.header_component" },
   { ns: "docs_guide_common", key: "table.header_component" },

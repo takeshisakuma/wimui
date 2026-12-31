@@ -19,9 +19,6 @@
   },
   "button": {
     "clear": "Limpar",
-    "close": "Fechar",
-    "consistency": "Consistência",
-    "dismiss": "Descartar",
     "label": "Botão"
   },
   "code_block": {
@@ -71,7 +68,6 @@
     "digit": "Dígito {{index}}"
   },
   "phone": {
-    "number": "Número de telefone",
     "select_country": "Selecionar país",
     "countries": {
       "US": "Estados Unidos",
@@ -92,8 +88,7 @@
     "send_label": "Enviar"
   },
   "select": {
-    "no_options": "Nenhuma opção encontrada",
-    "option": "Opção 1"
+    "no_options": "Nenhuma opção encontrada"
   },
   "tag_input": {
     "input_label": "Tags"
@@ -106,7 +101,6 @@
     "task_todo": "Tarefa pendente"
   },
   "source_citation": {
-    "open_source": "Abrir fonte",
     "source_label": "Fonte {{index}}"
   },
   "terminal": {

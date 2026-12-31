@@ -1,7 +1,5 @@
 {
   "calendar": {
-    "aria_date": "{{day}}/{{month}}/{{year}}",
-    "title": "{{month}}/{{year}}",
     "choose_month": "Escolher mês",
     "choose_year": "Escolher ano",
     "months": "Meses de {{year}}",

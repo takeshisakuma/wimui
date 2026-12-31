@@ -1,6 +1,5 @@
 {
   "a11y": {
-    "avatar": "Avatar",
     "close": "Close",
     "rte_editor": "Rich text editor",
     "rte_toolbar": "Formatting toolbar",
@@ -27,8 +26,6 @@
     "rte_image_upload": "Choose a file",
     "rte_image_upload_failed": "The image could not be uploaded.",
     "rte_image_invalid": "Enter a URL that starts with http:// or https://, or a relative path.",
-    "expand": "Expand",
-    "collapse": "Collapse",
     "expand_label": "Expand {{label}}",
     "collapse_label": "Collapse {{label}}"
   },
@@ -37,7 +34,6 @@
     "aria_task_bar": "{{label}}: {{start}} – {{end}}"
   },
   "signature": {
-    "canvas_label": "Signature canvas",
     "clear": "Clear"
   },
   "spoiler": {
@@ -65,37 +61,16 @@
     "querybuilder_logic_andor_desc": "They determine how rules within a group are joined. Since they are mutually exclusive, they are provided as a selection.",
     "querybuilder_logic_not_title": "NOT is a \"Negation Flag\"",
     "querybuilder_logic_not_desc": "An operator that inverts the entire joined result. Since it can be applied to either AND or OR states, it is an independent switch.",
-    "querybuilder_token_destructive": "Border and background highlight color for excluded groups.",
-    "querybuilder_token_border": "Border color for groups and rules.",
-    "querybuilder_token_bg_secondary": "Background color for groups (auto-switches in dark mode).",
-    "querybuilder_token_bg_component": "Background color for individual rule rows.",
-    "querybuilder_token_radius": "Corner radius for groups and rules (8px).",
-    "querybuilder_token_transition": "Animation for border color change on hover.",
     "querybuilder_design_intent": "QueryBuilder enables end-users to construct complex, nested logical queries without writing code. Use it when search criteria are dynamic and user-defined rather than fixed.",
     "querybuilder_choice_matrix_desc": "Choose the right component based on the complexity of your search requirements:",
     "querybuilder_choice_self_when": "When users need to build arbitrary nested conditions with AND/OR/NOT logic across multiple field types.",
     "querybuilder_choice_filterbar_when": "When the filters are a fixed, known set of fields — a search box plus a few selects is enough.",
-    "querybuilder_anatomy_root_label": "Root Group",
-    "querybuilder_anatomy_root": "The top-level rule group. Always present and cannot be deleted. Contains the combinator toggle and the rules list.",
-    "querybuilder_anatomy_group_label": "Nested Group",
-    "querybuilder_anatomy_group": "A sub-group nestable up to maxDepth levels. Supports its own AND/OR/NOT combinator.",
-    "querybuilder_anatomy_rule_label": "Rule Row",
-    "querybuilder_anatomy_rule": "A single condition consisting of a Field selector, an Operator selector, and a Value input.",
-    "querybuilder_anatomy_combinator_label": "Combinator",
-    "querybuilder_anatomy_combinator": "SegmentedControl (AND / OR) that determines how rules within the group are joined.",
-    "querybuilder_anatomy_not_label": "NOT Flag",
-    "querybuilder_anatomy_not": "Switch that inverts the entire group result. When active, the group is visually highlighted as excluded.",
-    "querybuilder_content_guideline_1": "Use concise, user-recognizable field labels. Avoid exposing raw technical identifiers as field names.",
-    "querybuilder_content_guideline_2": "Limit maxDepth to 3 or fewer to prevent queries so complex they confuse users.",
-    "querybuilder_motion_desc": "Group add/remove uses a subtle fade transition via --transition-fast. Hovering over group borders animates the border-color.",
     "querybuilder_a11y_desc": "The root element carries role=\"region\" with aria-label. Each rule row has role=\"group\". Field, Operator, and Value inputs carry individual aria-labels. Add and remove actions are announced via an aria-live=\"polite\" live region. Rules and nested groups are numbered by position (\"Rule 2\", \"Group 3, OR\", \"Rule 3.1\"), so rows on the same field can be told apart.",
     "querybuilder_scenario_1": "Admin dashboard search: Build multi-condition filters against a user table (e.g., age > 18 AND city = Tokyo).",
     "querybuilder_scenario_2": "Report generator: Let users define export conditions across multiple fields before generating a report.",
     "querybuilder_best_practice_1": "Always provide a defaultQuery so the component does not start in an empty state that may confuse first-time users.",
     "querybuilder_best_practice_2": "Validate the generated QueryGroup on the server; never rely solely on the client-side query structure.",
-    "querybuilder_responsive_desc": "Rule rows wrap vertically on narrow containers. Add Rule and Add Group buttons remain accessible on mobile layouts.",
     "querybuilder_keyboard_desc": "Tab moves focus through Field, Operator, Value, Add Rule, Add Group, and Remove buttons in DOM order. Within the SegmentedControl (AND/OR), arrow keys switch the combinator. The NOT Switch is toggled with Space.",
-    "querybuilder_i18n_desc": "Field labels are resolved through i18n keys passed in the fields array. Operator labels, combinator labels (AND/OR/NOT), and button labels use the components namespace.",
     "nodeGraph_desc": "Visualizes complex networks and relationships between nodes.",
     "scheduleView_desc": "Displays tasks or events on a chronological timeline or calendar view.",
     "promptInput_desc": "Interactive input optimized for AI prompt engineering with multi-line support and action triggers.",
@@ -165,13 +140,11 @@
     "device": "Device"
   },
   "btn": {
-    "guide_link_btn": "Guide: Link vs Button",
     "page_transition": "When transitioning pages but needing visual emphasis as a button (semantics is `<a>`)."
   },
   "chat": {
     "placeholder": "Hello!",
-    "placeholder_interactive": "What time is the meeting tomorrow?",
-    "send_button": "Send"
+    "placeholder_interactive": "What time is the meeting tomorrow?"
   },
   "colors": {
     "tone_mapping": "Main Tone Mapping:"
@@ -180,8 +153,6 @@
     "info_only_in_p_desc": "Providing critical info only through placeholders."
   },
   "dashboard": {
-    "desc": "Dashboard for managing WIM UI component development status.",
-    "overall_progress": "Overall Progress",
     "progress": "Overall Development Progress",
     "title": "Component Development Dashboard",
     "total_components": "Total Components"
@@ -195,11 +166,6 @@
     "faqsection_format": "FAQ Section",
     "guide_desc": "Groups information and provides layout cohesion.",
     "guide_title": "Data Container Usage Guide"
-  },
-  "datagrid": {
-    "empty": "No data available",
-    "loading_more": "Loading more rows",
-    "select_row": "Select row {{index}}"
   },
   "dataindicator": {
     "avatar_label": "Visualizing people or identity",
@@ -220,8 +186,6 @@
     "indicator_usage": "Online status, ready state.",
     "qrcode_label": "External integration, scan guidance",
     "qrcode_usage": "URL sharing, authentication.",
-    "relativetime_label": "Freshness of a point in time",
-    "relativetime_usage": "\"3 minutes ago\" in feeds, chats, tables.",
     "watermark_label": "Copyright or info protection",
     "watermark_usage": "Confidentiality, preview images."
   },
@@ -231,95 +195,8 @@
   "ensure": {
     "contrast": "Ensure sufficient contrast."
   },
-  "ex-large": {
-    "paragraph": "Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph, Extra Large paragraph",
-    "span": "Extra Large Text"
-  },
-  "ex-small": {
-    "paragraph": "Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph, Extra Small paragraph",
-    "span": "Extra Small Text"
-  },
-  "flow": {
-    "checkbox": "Select Multiple → Click Apply",
-    "radio": "Select → Applied (Save button not required)",
-    "switch": "Toggle → Applied (Save button not required)"
-  },
-  "heading": {
-    "text": "Headline"
-  },
-  "icon": {
-    "AlertCircleIcon": "AlertCircle icon",
-    "BellIcon": "Bell icon",
-    "CalendarIcon": "Calendar icon",
-    "ChartIcon": "Chart icon",
-    "CheckCircleIcon": "CheckCircle icon",
-    "CheckIcon": "Check icon",
-    "ChevronDownIcon": "ChevronDown icon",
-    "ChevronLeftIcon": "ChevronLeft icon",
-    "ChevronRightIcon": "ChevronRight icon",
-    "ChevronUpIcon": "ChevronUp icon",
-    "CircleIcon": "Circle icon",
-    "ClockIcon": "Clock icon",
-    "CloseIcon": "Close icon",
-    "CloseSmallIcon": "CloseSmall icon",
-    "CopyIcon": "Copy icon",
-    "DocumentIcon": "Document icon",
-    "DownloadIcon": "Download icon",
-    "EditIcon": "Edit icon",
-    "EmailIcon": "Email icon",
-    "ExternalLinkIcon": "ExternalLink icon",
-    "EyeIcon": "Eye icon",
-    "EyeOffIcon": "EyeOff icon",
-    "FilterIcon": "Filter icon",
-    "HelpCircleIcon": "HelpCircle icon",
-    "HomeIcon": "Home icon",
-    "HourglassIcon": "Hourglass icon",
-    "ImageIcon": "Image icon",
-    "InfoCircleIcon": "InfoCircle icon",
-    "LoadingIcon": "Loading icon",
-    "LogInIcon": "LogIn icon",
-    "LogOutIcon": "LogOut icon",
-    "MaximizeIcon": "Maximize icon",
-    "MinimizeIcon": "Minimize icon",
-    "MinusIcon": "Minus icon",
-    "MonitorIcon": "Monitor icon",
-    "MoonIcon": "Moon icon",
-    "MoreHorizontalIcon": "MoreHorizontal icon",
-    "MoreVerticalIcon": "MoreVertical icon",
-    "MuteIcon": "Mute icon",
-    "PauseIcon": "Pause icon",
-    "PdfIcon": "Pdf icon",
-    "PhoneIcon": "Phone icon",
-    "PlayIcon": "Play icon",
-    "PlusIcon": "Plus icon",
-    "ProjectIcon": "Project icon",
-    "RefreshIcon": "Refresh icon",
-    "RepeatIcon": "Repeat icon",
-    "SearchIcon": "Search icon",
-    "SettingsIcon": "Settings icon",
-    "ShareIcon": "Share icon",
-    "ShuffleIcon": "Shuffle icon",
-    "SkipBackIcon": "SkipBack icon",
-    "SkipForwardIcon": "SkipForward icon",
-    "SmartphoneIcon": "Smartphone icon",
-    "SpinnerIcon": "Spinner icon",
-    "SquareIcon": "Square icon",
-    "StarIcon": "Star icon",
-    "SunIcon": "Sun icon",
-    "ThumbDownIcon": "ThumbDown icon",
-    "ThumbUpIcon": "ThumbUp icon",
-    "TrashIcon": "Trash icon",
-    "UploadIcon": "Upload icon",
-    "UserIcon": "User icon",
-    "VideoIcon": "Video icon",
-    "VolumeIcon": "Volume icon"
-  },
   "important": {
     "rule": "Constraint"
-  },
-  "large": {
-    "paragraph": "Large paragraph,Large paragraph, Large paragraph, Large paragraph, Large paragraph, Large paragraph, Large paragraph, Large paragraph, Large paragraph, Large paragraph",
-    "span": "Large Text"
   },
   "legend": {
     "all_devices": "All Devices (PC, Tablet, Mobile)",
@@ -332,13 +209,6 @@
     "link_examples": "Navigating to other pages, anchor links, external sites.",
     "link_typical": "Typical Action (Link)",
     "roles_title": "Component Roles & Typical Actions"
-  },
-  "medium": {
-    "paragraph": "Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph, Medium paragraph",
-    "span": "Medium Text"
-  },
-  "planned": {
-    "for_implementation": "Planned for implementation"
   },
   "rating": {
     "stars": "Stars: {{count}}",
@@ -356,10 +226,6 @@
   "screen": {
     "reader": "Screen Reader Accessibility"
   },
-  "small": {
-    "paragraph": "Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph, Small paragraph",
-    "span": "Small Text"
-  },
   "smart": {
     "search_ai_title": "AI Smart Search (Example)",
     "search_match": "Semantic match for \"{{val}}\"",
@@ -371,10 +237,7 @@
   },
   "snackbar": "Snackbar",
   "status": {
-    "disabled": "Disabled",
-    "done": "Done",
-    "enabled": "Enabled",
-    "planning": "Planning"
+    "disabled": "Disabled"
   },
   "table": {
     "header_a11y": "Accessibility",
@@ -384,7 +247,6 @@
     "header_component": "Component",
     "header_components": "Components",
     "header_conditions": "Conditions",
-    "header_consistency": "Consistency",
     "header_content": "Content",
     "header_criticality": "Criticality/Urgency",
     "header_description": "Description",
@@ -393,7 +255,6 @@
     "header_example": "Example",
     "header_feature": "Feature",
     "header_flexibility": "Flexible Layout",
-    "header_flow": "Flow",
     "header_format": "Format",
     "header_guideline": "Guideline",
     "header_impl_effect": "Implementation/Effect",
@@ -403,7 +264,6 @@
     "header_placeholder_use": "Separate placeholder available",
     "header_placement": "Placement",
     "header_platform": "Platform",
-    "header_priority": "Priority",
     "header_problems": "Problems",
     "header_progress": "Progress",
     "header_purpose": "Purpose",
@@ -414,19 +274,11 @@
     "header_role": "Role",
     "header_rule": "Rule",
     "header_scannability": "Scannability",
-    "header_specific_usage": "Specific Use Cases",
-    "header_status": "Status",
     "header_target": "Target / Goal",
     "header_timing": "Timing",
     "header_type": "Type",
     "header_usage": "Main Use Cases",
-    "header_visibility": "Visibility",
-    "header_visual_features": "Visual Features"
-  },
-  "term": {
-    "checkbox": "Checkbox",
-    "radio": "Radio Button",
-    "switch": "Switch"
+    "header_visibility": "Visibility"
   },
   "tier1": {
     "desc": "Smallest building blocks that rarely depend on other components.",
@@ -443,10 +295,6 @@
   "tier4": {
     "desc": "Components that wrap multiple components to complete specific sections or complex features of the application.",
     "role": "Provides complete UI units and domain-specific features."
-  },
-  "timing": {
-    "deferred": "Deferred (Requires Confirmation)",
-    "immediate": "Immediate"
   },
   "toast": "Toast",
   "too": {
@@ -588,7 +436,6 @@
       "not": "NOT",
       "add_rule": "Add rule",
       "add_group": "Add group",
-      "remove_rule": "Remove",
       "remove_group": "Remove group",
       "field": "Field",
       "operator": "Operator",
