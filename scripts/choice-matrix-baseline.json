@@ -29,8 +29,6 @@
     "docs_data_display_complex.json :: doc.stats_choice_self_when",
     "docs_data_heavy.json :: doc.datagrid_choice_alt_when",
     "docs_data_heavy.json :: doc.datagrid_choice_self_when",
-    "docs_data_heavy.json :: doc.table_choice_alt_when",
-    "docs_data_heavy.json :: doc.table_choice_self_when",
     "docs_data_heavy.json :: doc.treeview_choice_alt_when",
     "docs_data_heavy.json :: doc.treeview_choice_self_when",
     "docs_form_advanced.json :: doc.cascader_choice_alt_when",
