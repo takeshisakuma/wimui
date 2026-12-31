@@ -732,6 +732,12 @@
     }
   },
   "overrides": {
+    "@npmcli/map-workspaces": {
+      "glob": "^15.0.16"
+    },
+    "@npmcli/package-json": {
+      "glob": "^15.0.16"
+    },
     "svgo": {
       "css-select": "^7.0.0",
       "css-what": "^8.1.0"
