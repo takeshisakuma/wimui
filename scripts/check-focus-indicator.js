@@ -10,7 +10,7 @@
  *
  * ## 何を見るか（`:focus` / `:focus-visible` のブロック自身の宣言。`:focus-within` は見ない）
  *
- *   1. focus-hidden      `outline: none` にして、同じブロックに代わりの表示（box-shadow /
+ *   1. focus-hidden      `outline: none` / `0`（`outline-style: none` も）にして、同じブロックに代わりの表示（box-shadow /
  *                        枠 / 背景 / outline / 下線）が無い。フォーカスが消える。
  *   2. focus-primary     outline / box-shadow / 枠の値に `--wim-color-primary` を使っている。
  *                        `--wim-color-focus-outline` を使う（テーマごとに 3:1 以上になる色）。
@@ -48,6 +48,7 @@
 import fs from 'fs';
 import path from 'path';
 import { globSync } from 'glob';
+import { foldDeclarations } from './lib/scss-lines.js';
 
 const args = process.argv.slice(2);
 const probeIndex = args.indexOf('--probe');
@@ -79,6 +80,9 @@ function excused(rawLines, i) {
   return false;
 }
 
+/** 消している値か。`box-shadow: 0 0 0 3px …` は表示なので、`0` は単独のときだけ。 */
+const isOff = (value) => /^(none\b|0(px)?\s*(!important)?$)/.test(value.trim());
+
 /** 値が淡い色だけでできているか（透明度付きの色、field-focus）。 */
 const isFaint = (value) => {
   if (/--wim-shadow-field-focus/.test(value)) return true;
@@ -94,7 +98,7 @@ export function scan(files, { honourExcuses = true } = {}) {
     const raw = fs.readFileSync(file, 'utf8');
     const rawLines = raw.split('\n');
     const fileSource = stripComments(raw);
-    const lines = fileSource.split('\n');
+    const { lines, ends } = foldDeclarations(fileSource.split('\n'));
     const stack = [];
     let pending = '';
     lines.forEach((line, i) => {
@@ -119,7 +123,10 @@ export function scan(files, { honourExcuses = true } = {}) {
           pending = '';
           if (!b) continue;
           const push = (rule, detail, at) => {
-            if (honourExcuses && (excused(rawLines, at) || excused(rawLines, b.line))) return;
+            if (honourExcuses) {
+              if (excused(rawLines, b.line)) return;
+              for (let k = at; k <= ends[at]; k += 1) if (excused(rawLines, k)) return;
+            }
             hits.push({ file, line: at + 1, rule, detail, text: rawLines[at].trim().slice(0, 100) });
           };
           const isFocus = FOCUS_SELECTOR.test(b.sel);
@@ -128,10 +135,10 @@ export function scan(files, { honourExcuses = true } = {}) {
           const focusAncestors = stack.filter((a) => FOCUS_SELECTOR.test(a.sel) || FOCUS_WITHIN_SELECTOR.test(a.sel));
           const nestedInFocus = focusAncestors.length > 0 && !focusAncestors.some((a) => a.forcedColorsOutline || /:not\(:focus-visible\)/.test(a.sel));
           if ((isFocus || FOCUS_WITHIN_SELECTOR.test(b.sel) || nestedInFocus) && !/:not\(:focus-visible\)/.test(b.sel) && !b.forcedColorsOutline) {
-            const outlines = b.decls.filter((d) => d.prop === 'outline');
+            const outlines = b.decls.filter((d) => /^outline(-style)?$/.test(d.prop));
             const removed = outlines.find((d) => /^(none|0)\b/.test(d.value.trim()));
             const kept = outlines.some((d) => d !== removed);
-            const others = b.decls.filter((d) => ALT_INDICATOR.test(d.prop) && d.prop !== 'outline' && !/^none\b/.test(d.value.trim()));
+            const others = b.decls.filter((d) => ALT_INDICATOR.test(d.prop) && d.prop !== 'outline' && !isOff(d.value));
             const focusShadow = b.decls.find((d) => d.prop === 'box-shadow' && FOCUS_SHADOW.test(d.value));
             if (b.cancelled !== undefined) push('focus-forced-colors', 'mixin のあとで outline を消していて、打ち消している（強制カラーで消える）', b.cancelled);
             else if (!kept) {
@@ -145,8 +152,8 @@ export function scan(files, { honourExcuses = true } = {}) {
           for (const d of indicators) {
             if (/var\(--wim-color-primary\)/.test(d.value)) push('focus-primary', 'フォーカスの表示に primary を使っている', d.line);
           }
-          const outlineNone = b.decls.find((d) => d.prop === 'outline' && /^none\b/.test(d.value.trim()));
-          const alts = b.decls.filter((d) => ALT_INDICATOR.test(d.prop) && !/^none\b/.test(d.value.trim()));
+          const outlineNone = b.decls.find((d) => /^outline(-style)?$/.test(d.prop) && isOff(d.value));
+          const alts = b.decls.filter((d) => ALT_INDICATOR.test(d.prop) && !isOff(d.value));
           // `:focus` だけで outline を消す書き方は、キーボード用の表示を別の規則で出し直して
           // いれば正当（マウスのときの輪だけを消す定番）。`:focus:not(:focus-visible)` は
           // 定義上キーボード操作に一致しない。同じファイルに `:focus-visible` / `:focus-within`
@@ -177,9 +184,9 @@ const normalise = (f) => (path.isAbsolute(f) ? path.relative(process.cwd(), f) :
 const isMain = normalise(process.argv[1] ?? '').endsWith('scripts/check-focus-indicator.js');
 if (isMain) {
   const targets = probeFiles.length > 0 ? probeFiles : stagedFiles.length > 0 ? stagedFiles : null;
-  const files = (targets ? targets.map(normalise) : globSync('src/components/**/*.scss', { posix: true }))
+  const files = (targets ? targets.map(normalise) : globSync('src/{components,styles}/**/*.scss', { posix: true }))
     .filter((f) => f.endsWith('.scss'))
-    .filter((f) => probeFiles.length > 0 || f.startsWith('src/components/'))
+    .filter((f) => probeFiles.length > 0 || /^src\/(components|styles)\//.test(f))
     .filter((f) => fs.existsSync(f));
 
   console.log('--- check:focus-indicator (部品が自前で書くフォーカス表示) ---');

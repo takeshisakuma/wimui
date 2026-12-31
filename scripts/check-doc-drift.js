@@ -130,6 +130,12 @@ const staleExclusions = Object.keys(NOT_IN_GALLERY).filter((n) => !shipped.inclu
  * 見ておらず、**「ズレなし」が「3 分の 2 を見ていない」の意味だった**。
  * 空の props で上書きされないよう、中身のあるほうを勝たせる。
  */
+// docgen は gitignore された生成物なので、読む前に作り直す。古いまま読むと、直した値を古い値と比べて
+// 緑を返し、まだ作られていなければ 0 件と比べて緑を返す（check-prop-vocabulary と同じ扱い）。
+{
+  const { generateDocgenData } = await import("./docgen-plugin.js");
+  await generateDocgenData();
+}
 const docgen = {};
 for (const f of walk(path.join(root, "src", "data"), /^docgen_.*\.json$/)) {
   if (path.basename(f) === "docgen_index.json") continue;
@@ -138,6 +144,10 @@ for (const f of walk(path.join(root, "src", "data"), /^docgen_.*\.json$/)) {
     if (existing && !Object.keys(entry.props ?? {}).length) continue;
     docgen[name] = entry;
   }
+}
+if (Object.keys(docgen).length === 0) {
+  console.error("✗ docgen を 1 件も読めませんでした。読み方が実態とずれています。");
+  process.exit(1);
 }
 const locales = {};
 const flatten = (obj, prefix = "") => {

@@ -41,8 +41,11 @@
  *                     プロパティ名を書かないもの（`transition: var(--wim-transition-fast)`。
  *                     CSS の仕様で `all` と同じ）。テーマや密度を切り替えたときに色・余白・幅まで
  *                     ふわっと動く。生成された CSS によく出る書き方で、静止画の VRT には映らない。
- *                     **1 行の宣言だけを見る** ── 複数行に分けた宣言は各行にプロパティ名が
- *                     あるのが普通なので対象外（そこに `all` が紛れても拾えない）。
+ *                     複数行に分けた宣言は 1 行に畳んでから見る。`transition-property: all` も同じ。
+ *
+ * 見る場所は `src/components` と `src/styles`（共有の mixin）。最初は部品だけを見ていて、
+ * `indicator-item-base` の `transition: all` が SegmentedControl / ToggleGroup / TabNavigation に
+ * 出荷されていた（2026-12-31）。
  *
  * ## 逃がし方（ベースラインを持たない理由）
  *
@@ -61,6 +64,7 @@
 import fs from 'fs';
 import path from 'path';
 import { globSync } from 'glob';
+import { foldDeclarations } from './lib/scss-lines.js';
 
 const args = process.argv.slice(2);
 const probeIndex = args.indexOf('--probe');
@@ -183,13 +187,10 @@ const EASING_WORDS = new Set([
 ]);
 
 /**
- * `transition` の値が全プロパティを動かすか。1 行で完結した宣言（`;` で終わる）だけを見る。
- * `none` は動かさないので対象外。
+ * `transition` の値が全プロパティを動かすか。`none` は動かさないので対象外。
  */
 function transitionAllProblem(value) {
-  const v = value.trim();
-  if (!v.endsWith(';')) return null; // 複数行の宣言の 1 行目
-  const body = v.slice(0, -1).trim();
+  const body = value.split(';')[0].trim();
   if (/^none$/i.test(body)) return null;
   for (const item of splitTopLevel(body, ',')) {
     const words = splitTopLevel(item, ' ');
@@ -202,7 +203,13 @@ function transitionAllProblem(value) {
   return null;
 }
 
-function hoverLiftProblem(value) {
+function hoverLiftProblem(prop, value) {
+  // 個別のプロパティ（`translate` / `scale`）は、transform の関数に読み替えて同じ基準で見る
+  if (prop === 'scale') return hoverLiftProblem('transform', `scale(${value.split(';')[0].trim()})`);
+  if (prop === 'translate') {
+    const y = splitTopLevel(value.split(';')[0].trim(), ' ')[1];
+    return y ? hoverLiftProblem('transform', `translateY(${y})`) : null;
+  }
   // 上へ動かす: lift トークン（none を除く）か、負の長さ。`-50%` は中央寄せ。
   if (/translateY\(\s*var\(--wim-lift-(?!none)/.test(value)) return '上へ浮かせている（lift トークン）';
   const ty = value.match(/translateY\(\s*(-\d*\.?\d+)(px|rem|em)\s*\)/);
@@ -271,12 +278,14 @@ export function scan(files, { honourExcuses = true } = {}) {
   for (const file of files) {
     const raw = fs.readFileSync(file, 'utf8');
     const rawLines = raw.split('\n');
-    const lines = stripComments(raw).split('\n');
+    const { lines, ends } = foldDeclarations(stripComments(raw).split('\n'));
     const stack = [];
     let pending = '';
     lines.forEach((line, i) => {
       const push = (rule, detail) => {
-        if (honourExcuses && excused(rawLines, i)) return;
+        if (honourExcuses) {
+          for (let k = i; k <= ends[i]; k += 1) if (excused(rawLines, k)) return;
+        }
         hits.push({ file, line: i + 1, rule, detail, text: rawLines[i].trim().slice(0, 110) });
       };
       // 宣言の判定は、この行を読み始めた時点の入れ子で行う（1 行 1 宣言が前提）。
@@ -294,9 +303,12 @@ export function scan(files, { honourExcuses = true } = {}) {
           const t = transitionAllProblem(value);
           if (t) push('transition-all', t);
         }
+        if (prop === 'transition-property' && /\ball\b/.test(value)) {
+          push('transition-all', '全プロパティを動かす（transition-property: all）');
+        }
         // `&:not(:hover)` はホバーしていないときなので外す。
-        if (prop === 'transform' && /:hover/.test(selectors.replace(/:not\([^)]*\)/g, ''))) {
-          const p = hoverLiftProblem(value);
+        if (/^(transform|translate|scale)$/.test(prop) && /:hover/.test(selectors.replace(/:not\([^)]*\)/g, ''))) {
+          const p = hoverLiftProblem(prop, value);
           if (p) push('hover-lift', p);
         }
         if (prop === 'backdrop-filter' && !/^\s*none\b/.test(value)) {
@@ -333,10 +345,10 @@ const normalise = (f) =>
 const isMain = normalise(process.argv[1] ?? '').endsWith('scripts/check-component-slop.js');
 if (isMain) {
   const targets = probeFiles.length > 0 ? probeFiles : stagedFiles.length > 0 ? stagedFiles : null;
-  const files = (targets ? targets.map(normalise) : globSync('src/components/**/*.scss', { posix: true }))
+  const files = (targets ? targets.map(normalise) : globSync('src/{components,styles}/**/*.scss', { posix: true }))
     .filter((f) => f.endsWith('.scss'))
-    // lint-staged は stories の SCSS も渡す。見るのは部品本体だけ（--probe は任意の場所を見る）。
-    .filter((f) => probeFiles.length > 0 || f.startsWith('src/components/'))
+    // lint-staged は stories の SCSS も渡す。見るのは部品本体と共有の mixin だけ（--probe は任意の場所を見る）。
+    .filter((f) => probeFiles.length > 0 || /^src\/(components|styles)\//.test(f))
     .filter((f) => fs.existsSync(f));
 
   console.log('--- check:component-slop (部品 SCSS の質感と動き) ---');

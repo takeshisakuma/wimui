@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { needsChangeset, readNameStatus, UNSHIPPED_DATA, SHIPPED_DATA } from "./check-changeset-needed.mjs";
+import { needsChangeset, readNameStatus, shippedFieldsChanged, UNSHIPPED_DATA, SHIPPED_DATA } from "./check-changeset-needed.mjs";
 
 /**
  * changeset の付け忘れの警告（changeset-reminder）。
@@ -52,6 +52,14 @@ describe("check-changeset-needed", () => {
   it("llms.txt を通って出荷される src/data は鳴る", () => {
     expect(needsChangeset(["src/data/components.json"], []).needed).toBe(true);
     expect(needsChangeset(["src/data/not-planned.json"], []).needed).toBe(true);
+  });
+
+  it("package.json は、利用者に届く欄が変わったときだけ数える", () => {
+    const base = { version: "1.0.0", scripts: { a: "x" }, dependencies: { classnames: "^2.5.1" }, devDependencies: { vite: "8.0.0" } };
+    expect(shippedFieldsChanged(base, { ...base, dependencies: { classnames: "^2.6.0" } })).toEqual(["dependencies"]);
+    expect(shippedFieldsChanged(base, { ...base, peerDependencies: { react: ">=18" } })).toEqual(["peerDependencies"]);
+    // Version PR の version・scripts・devDependencies は出荷物に届かない
+    expect(shippedFieldsChanged(base, { ...base, version: "1.0.1", scripts: {}, devDependencies: {} })).toEqual([]);
   });
 
   it("テストだけの変更は鳴らない", () => {

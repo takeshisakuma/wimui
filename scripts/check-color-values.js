@@ -22,6 +22,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 
 const ROOTS = ['src', 'stories', 'sandbox'];
 
@@ -77,15 +78,46 @@ for (const f of walk('src/components')) {
   if (/\b\w*[Cc]olor\?:[^;]*WimColor/.test(src)) OPEN_COLOR.add(path.basename(f, '.tsx'));
 }
 
+/**
+ * 部品の `color` に渡している文字列を、構文木から集める。
+ *
+ * 以前は `color="X"` の形だけを正規表現で見ていたので、`color={ok ? "secondary" : "tertiary"}` の
+ * ように式で渡した値と、前の属性に `>`（矢印関数）があるタグを読んでいなかった。2026-12-31 に、
+ * 色にならない `tertiary` が 2 か所残っているのを、この形で見つけた。
+ */
+function colorLiterals(file, src) {
+  const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const out = [];
+  const literals = (n) => {
+    if (!n) return [];
+    if (ts.isStringLiteralLike(n)) return [n.text];
+    if (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || ts.isSatisfiesExpression(n)) return literals(n.expression);
+    if (ts.isConditionalExpression(n)) return [...literals(n.whenTrue), ...literals(n.whenFalse)];
+    // `a ?? "x"` / `a || "x"` / `a && "x"`。比較（`a === "x"`）の右辺は色ではない
+    if (ts.isBinaryExpression(n) && /^(\?\?|\|\||&&)$/.test(n.operatorToken.getText(sf))) {
+      return [...literals(n.left), ...literals(n.right)];
+    }
+    return [];
+  };
+  const visit = (n) => {
+    if (ts.isJsxAttribute(n) && n.name.getText(sf) === 'color' && n.initializer) {
+      const tag = n.parent.parent.tagName.getText(sf);
+      const value = ts.isJsxExpression(n.initializer) ? n.initializer.expression : n.initializer;
+      if (/^[A-Z]/.test(tag)) for (const v of literals(value)) out.push({ tag, value: v });
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return out;
+}
+
 const files = ROOTS.flatMap((r) => walk(r)).filter((f) => !/\.test\./.test(f));
 
 const findings = [];
 let scanned = 0;
 for (const file of files) {
   const src = fs.readFileSync(file, 'utf8');
-  // `<Tag …  color="X"` の Tag を拾う（同じ開始タグの中に限る）
-  for (const m of src.matchAll(/<([A-Z][\w.]*)((?:\s+[^<>]*?)?)\bcolor="([^"]+)"/g)) {
-    const [, tag, , value] = m;
+  for (const { tag, value } of colorLiterals(file, src)) {
     scanned += 1;
     if (COLOR_KEYS.has(value) || OTHER_KEYS.has(value) || isRawCss(value)) continue;
     const base = tag.split('.').pop();
@@ -97,6 +129,10 @@ for (const file of files) {
 
 console.log('--- check:color-values（色にならない色指定）---\n');
 console.log(`走査した色リテラル: ${scanned} 件 / mappedColors を持つコンポーネント: ${MAPPED.size} 件`);
+if (scanned === 0 || COLOR_KEYS.size === 0 || OPEN_COLOR.size === 0) {
+  console.error('\n✗ 色の指定か、色のキーの一覧を 1 つも読めませんでした。読み方が実態とずれています。');
+  process.exit(1);
+}
 
 if (findings.length === 0) {
   console.log('\n✓ 解決できない色指定はありません。');
