@@ -130,7 +130,8 @@ export const Gallery = React.forwardRef<HTMLDivElement, GalleryProps>(
         if (width < BREAKPOINTS.xs) {
           setActualColumns(1);
         } else if (width < BREAKPOINTS.sm) {
-          setActualColumns(2);
+          // 狭い幅では 2 列まで。1 列の指定を 2 列に増やさない
+          setActualColumns(Math.min(columns, 2));
         } else {
           setActualColumns(columns);
         }
@@ -204,6 +205,7 @@ export const Gallery = React.forwardRef<HTMLDivElement, GalleryProps>(
 
     const gridStyle: React.CSSProperties = {
       "--gallery-columns": actualColumns,
+      "--gallery-columns-sm": Math.min(columns, 2),
       ...style,
     } as React.CSSProperties;
 

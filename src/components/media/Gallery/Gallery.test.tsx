@@ -288,4 +288,11 @@ describe("Gallery", () => {
     renderAtWidth(width, <Gallery items={items} columns={3} />);
     expect(screen.getAllByRole("row")).toHaveLength(rows);
   });
+
+  // 1 列の指定は、2 列に切り替わる幅（480〜575px）でも 1 列のまま。以前は、この幅だけ 2 列に増えていた
+  it.each([479, 480, 575, 576])("columns=1 は、器の幅 %spx でも 1 列のまま", (width) => {
+    renderAtWidth(width, <Gallery items={sampleItems} columns={1} />);
+    expect(screen.getAllByRole("row")).toHaveLength(sampleItems.length);
+    expect(screen.getByRole("grid").style.getPropertyValue("--gallery-columns-sm")).toBe("1");
+  });
 });
