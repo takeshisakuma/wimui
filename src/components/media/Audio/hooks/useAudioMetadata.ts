@@ -20,14 +20,17 @@ export function useAudioMetadata({
     setFetchedMeta({ title: "", artist: "", cover: "" });
   }
 
-  useEffect(() => {
-    if (!currentTrack) return;
+  // 曲の object は、配列を直書きすると描画のたびに別物になる。中身の値で見て、読み直しを防ぐ
+  const src = currentTrack?.src;
+  const needsMetadata =
+    showMetadata && !!currentTrack && !currentTrack.title && !currentTrack.artist && !currentTrack.coverArt;
 
-    if (showMetadata && !currentTrack.title && !currentTrack.artist && !currentTrack.coverArt) {
+  useEffect(() => {
+    if (src && needsMetadata) {
       const controller = new AbortController();
       import("music-metadata")
         .then(async (mm) => {
-          const response = await fetch(currentTrack.src, { signal: controller.signal });
+          const response = await fetch(src, { signal: controller.signal });
           if (!response.ok || !response.body) {
             throw new Error(`Failed to fetch audio file: ${response.status}`);
           }
@@ -67,7 +70,7 @@ export function useAudioMetadata({
       // アンマウント時（トラック切替時）も接続を破棄する
       return () => controller.abort();
     }
-  }, [currentTrack, showMetadata]);
+  }, [src, needsMetadata]);
 
   const metaTitle = currentTrack?.title || fetchedMeta.title || "";
   const metaArtist = currentTrack?.artist || fetchedMeta.artist || "";

@@ -54,13 +54,22 @@ export const Affix = React.forwardRef<HTMLDivElement, AffixProps>(function Affix
   const timeoutRef = useRef<number | null>(null);
   const affixedRef = useRef<boolean>(false);
 
-  const updatePosition = useCallback(() => {
+  const updatePosition = useCallback((remeasure = false) => {
     if (!placeholderRef.current) return;
 
     const targetElement = target();
     if (!targetElement) return;
 
-    const placeholderRect = placeholderRef.current.getBoundingClientRect();
+    // 固定中の置き場は、固定した時点の幅と高さを px で持つ。窓の大きさが変わったら、いったん外して測り直す
+    const placeholder = placeholderRef.current;
+    const fixed = fixedRef.current;
+    const saved = remeasure && affixedRef.current && fixed ? [placeholder.style.cssText, fixed.style.cssText] : null;
+    if (saved && fixed) {
+      placeholder.style.width = placeholder.style.height = "";
+      fixed.style.cssText = "";
+    }
+    const placeholderRect = placeholder.getBoundingClientRect();
+    if (saved && fixed) [placeholder.style.cssText, fixed.style.cssText] = saved;
     const targetRect =
       targetElement === window || targetElement instanceof Window
         ? { top: 0, bottom: window.innerHeight }
@@ -130,11 +139,17 @@ export const Affix = React.forwardRef<HTMLDivElement, AffixProps>(function Affix
       if (timeoutRef.current) {
         window.cancelAnimationFrame(timeoutRef.current);
       }
-      timeoutRef.current = window.requestAnimationFrame(updatePosition);
+      timeoutRef.current = window.requestAnimationFrame(() => updatePosition());
+    };
+    const handleResize = () => {
+      if (timeoutRef.current) {
+        window.cancelAnimationFrame(timeoutRef.current);
+      }
+      timeoutRef.current = window.requestAnimationFrame(() => updatePosition(true));
     };
 
     targetElement.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleScroll);
+    window.addEventListener("resize", handleResize);
 
     // スクロールしなくても、置き場の位置は変わる（上にある中身の高さが変わったとき）。以前は scroll と
     // resize しか聞いておらず、置き場が画面の中へ戻っても、固定が解けなかった（T344）。
@@ -145,7 +160,7 @@ export const Affix = React.forwardRef<HTMLDivElement, AffixProps>(function Affix
 
     return () => {
       targetElement.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("resize", handleResize);
       stopObservingMove?.();
       if (timeoutRef.current) {
         window.cancelAnimationFrame(timeoutRef.current);

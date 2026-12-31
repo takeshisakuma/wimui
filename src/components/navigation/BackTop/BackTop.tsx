@@ -4,6 +4,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Icon } from "../../media/Icon/Icon";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { scrollBehavior } from "../../_internal/scrollBehavior";
 import styles from "./backtop.module.scss";
 import { ChevronUpIcon } from "@/icon";
 
@@ -91,17 +92,17 @@ export const BackTop = React.forwardRef<HTMLDivElement, BackTopProps>(
       if (targetElement === window || targetElement instanceof Window) {
         window.scrollTo({
           top: 0,
-          behavior: "smooth",
+          behavior: scrollBehavior(),
         });
       } else if (targetElement instanceof Document) {
         document.documentElement.scrollTo({
           top: 0,
-          behavior: "smooth",
+          behavior: scrollBehavior(),
         });
       } else {
         (targetElement as HTMLElement).scrollTo({
           top: 0,
-          behavior: "smooth",
+          behavior: scrollBehavior(),
         });
       }
 
@@ -134,6 +135,8 @@ export const BackTop = React.forwardRef<HTMLDivElement, BackTopProps>(
         aria-describedby={ariaDescribedBy}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
+            // 止めないと、空白でページが下へ送られ、asChild の button ではクリックが 2 回起きる
+            e.preventDefault();
             e.currentTarget.click();
           }
         }}

@@ -36,7 +36,9 @@ export const Avatar = ({
   className,
   ...props
 }: AvatarProps) => {
-  const [hasError, setHasError] = useState(false);
+  // 失敗は src ごとに覚える。真偽値で持つと、src を替えても代わりの表示のまま戻らない
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const hasError = !!src && failedSrc === src;
 
   const renderFallback = () => {
     if (initials) {
@@ -73,7 +75,7 @@ export const Avatar = ({
       )}
     >
       {src && !hasError ? (
-        <img src={src} alt={alt} onError={() => setHasError(true)} />
+        <img src={src} alt={alt} onError={() => setFailedSrc(src)} />
       ) : (
         renderFallback()
       )}

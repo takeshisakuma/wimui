@@ -246,7 +246,9 @@ export const Image = ({
   style,
   ...props
 }: ImageProps) => {
-  const [hasError, setHasError] = React.useState(false);
+  // 失敗は src ごとに覚える。真偽値で持つと、src を替えても代わりの表示のまま戻らない
+  const [failedSrc, setFailedSrc] = React.useState<string>();
+  const hasError = !!src && failedSrc === src;
 
   // 共通メディアローダーフックの使用
   const {
@@ -438,7 +440,7 @@ export const Image = ({
             data-testid="image-element"
             {...props}
             onLoad={composeEventHandlers(props.onLoad, notifyLoaded)}
-            onError={composeEventHandlers(props.onError, () => setHasError(true))}
+            onError={composeEventHandlers(props.onError, () => setFailedSrc(src))}
           />
         )}
         {hasError && (

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import type { SelectOption, SelectOptionGroup, SelectProps } from "./Select";
+import { scrollBehavior } from "../../_internal/scrollBehavior";
 import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import { isComposingKey } from "../../_internal/composingKey";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
@@ -94,7 +95,7 @@ export function useSelect({
     if (focusedIndex >= 0 && listItemsRef.current[focusedIndex]) {
       listItemsRef.current[focusedIndex]?.scrollIntoView({
         block: "nearest",
-        behavior: "smooth",
+        behavior: scrollBehavior(),
       });
     }
   }, [focusedIndex]);

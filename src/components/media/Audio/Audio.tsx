@@ -46,11 +46,11 @@ type AudioProps = Omit<React.ComponentPropsWithoutRef<"audio">, "src"> & {
   visualizer?: boolean;
   /** Whether to show track metadata (title, artist, cover art) */
   showMetadata?: boolean;
-  /** Whether to fade in when playback starts (or the duration in seconds) */
+  /** Whether to fade in when playback starts (or the duration in milliseconds) */
   fadeIn?: boolean | number;
-  /** Whether to fade out when playback ends (or the duration in seconds) */
+  /** Whether to fade out when playback pauses (or the duration in milliseconds) */
   fadeOut?: boolean | number;
-  /** Whether to crossfade between tracks (or the duration in seconds) */
+  /** Whether to crossfade between tracks (or the duration in milliseconds) */
   crossfade?: boolean | number;
   /** Whether to show the playback-rate control */
   playbackRate?: boolean;
@@ -149,15 +149,18 @@ export const Audio = ({
     showMetadata,
   });
 
-  // Apply src and start playback when track changes
+  // Apply src and start playback when track changes.
+  // 曲は src の文字で見る（配列を直書きすると描画のたびに別物になり、頭から鳴り直す）。要素は
+  // loading="lazy" では画面に近づくまで無いので、現れたときにも走らせる
   useEffect(() => {
     if (!currentTrack || !activeAudioRef.current) return;
     activeAudioRef.current.src = currentTrack.src;
+    if (player.resumeAtRef.current > 0) activeAudioRef.current.currentTime = player.resumeAtRef.current;
     if (autoPlay || isPlaying) {
       playActivePlayer();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentTrackIndex, currentTrack]);
+  }, [currentTrackIndex, currentTrack?.src, isIntersecting]);
 
   const radiusClass = radius !== "none" ? styles[`radius${radius.charAt(0).toUpperCase() + radius.slice(1)}`] : null;
 
@@ -221,6 +224,11 @@ export const Audio = ({
               {...props}
               onTimeUpdate={composeEventHandlers(props.onTimeUpdate, handleTimeUpdate)}
               onEnded={composeEventHandlers(props.onEnded, handleEnded)}
+              // メディアキーなど、ボタン以外でも変わるので、表示は要素の側に合わせる（曲の終わりは onEnded が決める）
+              onPlay={composeEventHandlers(props.onPlay, () => player.setIsPlaying(true))}
+              onPause={composeEventHandlers(props.onPause, (e: React.SyntheticEvent<HTMLAudioElement>) => {
+                if (!e.currentTarget.ended) player.setIsPlaying(false);
+              })}
               onLoadedMetadata={(e) => {
                 setDuration(e.currentTarget.duration);
                 notifyLoaded();

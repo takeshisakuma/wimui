@@ -209,4 +209,12 @@ describe("Image", () => {
     const filterSvg = container.querySelector("filter")?.closest("svg");
     expect(filterSvg).toHaveAttribute("aria-hidden", "true");
   });
+
+  it("tries again when src changes after an error", () => {
+    const { rerender } = render(<Image src="broken.png" alt="A" />);
+    fireEvent.error(screen.getByTestId("image-element"));
+    expect(screen.getByTestId("image-fallback")).toBeInTheDocument();
+    rerender(<Image src="ok.png" alt="A" />);
+    expect(screen.getByTestId("image-element")).toHaveAttribute("src", "ok.png");
+  });
 });

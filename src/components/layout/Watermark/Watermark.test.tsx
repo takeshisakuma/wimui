@@ -167,4 +167,17 @@ describe("Watermark", () => {
     await waitFor(() => expect(mockCtx.fillText).toHaveBeenCalled());
   });
 
+  it("draws once with the default gap and offset", async () => {
+    render(<Watermark content="Draft" />);
+    await waitFor(() => expect(screen.getByTestId("watermark").style.backgroundImage).toContain("data:"));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(mockCtx.fillText).toHaveBeenCalledOnce();
+  });
+
+  it("clears the mark when the content is removed", async () => {
+    const { rerender } = render(<Watermark content="Draft" />);
+    await waitFor(() => expect(screen.getByTestId("watermark").style.backgroundImage).toContain("data:"));
+    rerender(<Watermark />);
+    await waitFor(() => expect(screen.getByTestId("watermark").style.backgroundImage).toBe(""));
+  });
 });

@@ -198,4 +198,14 @@ describe("NavbarMenuItem", () => {
     fireEvent.keyDown(item, { key: " " });
     expect(onClick).toHaveBeenCalled();
   });
+
+  it("leaves the keys of a link inside Navbar.MenuItem to the link", () => {
+    const onClick = vi.fn();
+    render(<NavbarMenuItem active onClick={onClick}><a href="#x">link</a></NavbarMenuItem>);
+    fireEvent.keyDown(screen.getByRole("link"), { key: "Enter" });
+    expect(onClick).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(screen.getByRole("button"), { key: " " })).toBe(false);
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button")).toHaveAttribute("aria-current", "page");
+  });
 });

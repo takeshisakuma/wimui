@@ -94,6 +94,12 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
   const { t } = useWimTranslation(commonNs);
   const [currentStep, setCurrentStep] = useState(0);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
+  // 途中で閉じても、次に開いたときは最初のステップから始める
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    setCurrentStep(0);
+  }
   const step = steps[currentStep];
   const target = step?.target;
 

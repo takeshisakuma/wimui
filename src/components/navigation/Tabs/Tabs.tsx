@@ -18,9 +18,6 @@ type TabsContextType = {
   onValueChange: (val: string) => void;
   orientation?: "horizontal" | "vertical";
   id: string;
-  items: string[];
-  registerItem: (val: string) => void;
-  unregisterItem: (val: string) => void;
   panels: string[];
   registerPanel: (val: string) => void;
   unregisterPanel: (val: string) => void;
@@ -77,7 +74,6 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
     const [internalValue, setInternalValue] = useState<string | undefined>(
       defaultValue,
     );
-    const [items, setItems] = useState<string[]>([]);
     const [panels, setPanels] = useState<string[]>([]);
     const id = useId();
 
@@ -93,14 +89,6 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
       },
       [isControlled, onChange],
     );
-
-    const registerItem = useCallback((val: string) => {
-      setItems((prev) => (prev.includes(val) ? prev : [...prev, val]));
-    }, []);
-
-    const unregisterItem = useCallback((val: string) => {
-      setItems((prev) => prev.filter((i) => i !== val));
-    }, []);
 
     const registerPanel = useCallback((val: string) => {
       setPanels((prev) => (prev.includes(val) ? prev : [...prev, val]));
@@ -119,9 +107,6 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
           onValueChange: handleValueChange,
           orientation,
           id,
-          items,
-          registerItem,
-          unregisterItem,
           panels,
           registerPanel,
           unregisterPanel,
@@ -146,6 +131,9 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   },
 );
 
+/** 空白を含む値（"Tab 1"）をそのまま id にすると、aria-controls / aria-labelledby では 2 つの id に割れて対応が切れる */
+const idPart = (value: string) => value.replace(/\s/g, (c) => encodeURIComponent(c));
+
 export type TabsListProps = React.ComponentPropsWithoutRef<"div"> & {
   /**
    * If true, the tab list will be rendered as its child, merging its props onto that child.
@@ -155,7 +143,7 @@ export type TabsListProps = React.ComponentPropsWithoutRef<"div"> & {
 
 export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
   ({ asChild = false, className, children, ...props }, ref) => {
-    const { orientation, value, items, onValueChange } = useTabs();
+    const { orientation, value, onValueChange } = useTabs();
     const [isDragging, setIsDragging] = React.useState(false);
     const [startX, setStartX] = React.useState(0);
     const [scrollLeft, setScrollLeft] = React.useState(0);
@@ -189,6 +177,11 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
+      // 並びは DOM から読む。登録の順だと、あとから途中に足したタブが最後に数えられる
+      const tabs = Array.from(
+        containerRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [],
+      ).filter((tab) => tab.closest('[role="tablist"]') === containerRef.current);
+      const items = tabs.map((tab) => tab.dataset.value ?? "");
       const currentIndex = value ? items.indexOf(value) : -1;
       // 無効のタブは飛ばす（T366）。以前は数えていて、矢印で無効のタブが選ばれ、
       // フォーカスだけが元のタブに残っていた（無効のボタンにはフォーカスが乗らない）。
@@ -197,10 +190,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         current: currentIndex,
         count: items.length,
         orientation,
-        isDisabled: (i) =>
-          !!containerRef.current
-            ?.querySelector(`[data-value="${items[i]}"]`)
-            ?.hasAttribute("disabled"),
+        isDisabled: (i) => tabs[i].hasAttribute("disabled"),
       });
 
       if (nextIndex !== null) {
@@ -208,10 +198,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         const nextValue = items[nextIndex];
         if (nextValue) {
           onValueChange(nextValue);
-          const tab = containerRef.current?.querySelector(
-            `[data-value="${nextValue}"]`,
-          ) as HTMLElement;
-          tab?.focus();
+          tabs[nextIndex].focus();
         }
       }
     };
@@ -272,16 +259,9 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
       value: activeValue,
       onValueChange,
       id,
-      registerItem,
-      unregisterItem,
       panels,
     } = useTabs();
     const isActive = activeValue === value;
-
-    React.useEffect(() => {
-      registerItem(value);
-      return () => unregisterItem(value);
-    }, [value, registerItem, unregisterItem]);
 
     const Component = asChild ? Slot : "button";
 
@@ -293,8 +273,8 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         aria-selected={isActive}
         // TabsContent を使わない構成では参照先が存在せず
         // aria-valid-attr-value 違反になるため、パネル登録時のみ付与
-        aria-controls={panels.includes(value) ? `wim-tabs-${id}-panel-${value}` : undefined}
-        id={`wim-tabs-${id}-tab-${value}`}
+        aria-controls={panels.includes(value) ? `wim-tabs-${id}-panel-${idPart(value)}` : undefined}
+        id={`wim-tabs-${id}-tab-${idPart(value)}`}
         data-value={value}
         disabled={disabled}
         tabIndex={isActive ? 0 : -1}
@@ -338,8 +318,8 @@ export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
       <Component
         ref={ref}
         role="tabpanel"
-        id={`wim-tabs-${id}-panel-${value}`}
-        aria-labelledby={`wim-tabs-${id}-tab-${value}`}
+        id={`wim-tabs-${id}-panel-${idPart(value)}`}
+        aria-labelledby={`wim-tabs-${id}-tab-${idPart(value)}`}
         tabIndex={0}
         className={classNames(styles.content, className)}
         {...props}

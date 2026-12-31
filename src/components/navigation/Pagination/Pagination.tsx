@@ -178,8 +178,8 @@ export const Pagination = ({
   }, [current]);
 
   const paginationRange = useMemo(() => {
-    // totalPages + siblingCount + firstPage + lastPage + 2*ellipses
-    const totalNumbers = siblingCount + 5;
+    // 現在のページ + 両側の siblingCount + 最初 + 最後 + 省略記号 2 つ
+    const totalNumbers = 2 * siblingCount + 5;
 
     // Case 1: If the number of pages is less than the page numbers we want to show
     if (totalNumbers >= totalPages) {
@@ -256,7 +256,7 @@ export const Pagination = ({
     }
   };
 
-  const startItem = (current - 1) * currentPageSize + 1;
+  const startItem = Math.min((current - 1) * currentPageSize + 1, total);
   const endItem = Math.min(current * currentPageSize, total);
 
   const Nav = asChild ? Slot : "nav";
@@ -310,20 +310,20 @@ export const Pagination = ({
           </li>
           <li className={classNames(styles.item, styles.simplePager)}>
             <span>
-              {current} / {totalPages}
+              {current} / {Math.max(totalPages, 1)}
             </span>
           </li>
           <li
             className={classNames(
               styles.item,
-              current === totalPages && styles.disabled,
+              current >= totalPages && styles.disabled,
             )}
           >
             <button
               type="button"
               className={styles.button}
               onClick={() => handlePageChange(current + 1)}
-              aria-disabled={current === totalPages || undefined}
+              aria-disabled={current >= totalPages || undefined}
               aria-label={nextPage}
             >
               <Icon component={ChevronRightIcon} size="sm" />
@@ -367,7 +367,7 @@ export const Pagination = ({
             {/* Mobile Page Indicator */}
             <li className={classNames(styles.item, styles.mobileIndicator)}>
               <span>
-                {current} / {totalPages}
+                {current} / {Math.max(totalPages, 1)}
               </span>
             </li>
 
@@ -404,14 +404,14 @@ export const Pagination = ({
             <li
               className={classNames(
                 styles.item,
-                current === totalPages && styles.disabled,
+                current >= totalPages && styles.disabled,
               )}
             >
               <button
                 type="button"
                 className={styles.button}
                 onClick={() => handlePageChange(current + 1)}
-                aria-disabled={current === totalPages || undefined}
+                aria-disabled={current >= totalPages || undefined}
                 aria-label={nextPage}
               >
                 <Icon component={ChevronRightIcon} size="sm" />

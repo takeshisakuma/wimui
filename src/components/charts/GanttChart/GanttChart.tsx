@@ -118,30 +118,29 @@ function getHeaderCells(
   return cells;
 }
 
-function getUnitDays(viewMode: GanttViewMode): number {
-  if (viewMode === "day") return 1;
-  if (viewMode === "week") return 7;
-  return 30.44;
-}
-
-function getBarLeft(
-  task: GanttTask,
-  chartStart: Date,
-  viewMode: GanttViewMode,
-  columnWidth: number,
-): number {
-  const days = getDaysDiff(chartStart, task.startDate);
-  return (days / getUnitDays(viewMode)) * columnWidth;
+/**
+ * 日付が、見出しの何列目に当たるか。`axisStart` は先頭の見出しの日付 ── 週の表示では月曜、月の表示では
+ * 1 日へ切り下げてあるので、表の開始日から測ると、その分だけ棒が左へずれる。
+ */
+function toColumns(date: Date, axisStart: Date, viewMode: GanttViewMode): number {
+  if (viewMode !== "month") return getDaysDiff(axisStart, date) / (viewMode === "week" ? 7 : 1);
+  const months =
+    (date.getFullYear() - axisStart.getFullYear()) * 12 + date.getMonth() - axisStart.getMonth();
+  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  return months + (date.getDate() - 1) / daysInMonth;
 }
 
 function getBarWidth(
   task: GanttTask,
+  axisStart: Date,
   viewMode: GanttViewMode,
   columnWidth: number,
 ): number {
-  const days = Math.max(getDaysDiff(task.startDate, task.endDate), 1);
-  const minWidth = columnWidth * 0.5;
-  return Math.max((days / getUnitDays(viewMode)) * columnWidth, minWidth);
+  const nextDay = new Date(task.startDate);
+  nextDay.setDate(nextDay.getDate() + 1);
+  const end = getDaysDiff(task.startDate, task.endDate) < 1 ? nextDay : task.endDate;
+  const columns = toColumns(end, axisStart, viewMode) - toColumns(task.startDate, axisStart, viewMode);
+  return Math.max(columns, 0.5) * columnWidth;
 }
 
 const DEFAULT_COLUMN_WIDTHS: Record<GanttViewMode, number> = {
@@ -197,6 +196,7 @@ export const GanttChart = ({
     [chartStart, chartEnd, viewMode, locale],
   );
 
+  const axisStart = headerCells[0]?.date ?? chartStart;
   const totalWidth = headerCells.length * colWidth;
 
   // 棒は自分の表の中から探す（文書全体から探すと、2 つ並べたときに 1 つ目へ飛ぶ）
@@ -273,8 +273,8 @@ export const GanttChart = ({
             data-gantt-body="true"
           >
             {tasks.map((task, index) => {
-              const left = getBarLeft(task, chartStart, viewMode, colWidth);
-              const width = getBarWidth(task, viewMode, colWidth);
+              const left = toColumns(task.startDate, axisStart, viewMode) * colWidth;
+              const width = getBarWidth(task, axisStart, viewMode, colWidth);
               const startStr = dateFormat.format(task.startDate);
               const endStr = dateFormat.format(task.endDate);
 

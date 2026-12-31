@@ -218,7 +218,10 @@ const ContextMenuInner = ({
               className={styles.menu}
               style={floatingStyles}
               {...(getFloatingProps({
-                onClick: handleClose,
+                // 無効の項目と区切りのクリックでは閉じない（何も選んでいない）
+                onClick: (e: React.MouseEvent<HTMLElement>) => {
+                  if (!(e.target as Element).closest('[aria-disabled="true"], [role="separator"]')) handleClose();
+                },
                 onKeyDown(e: React.KeyboardEvent<HTMLElement>) {
                   if (isTypeaheadKey(e, typeahead.typing())) {
                     handleTypeahead(e);

@@ -8,6 +8,7 @@ import { ThreadList } from "./ai/ThreadList/ThreadList";
 import { ChatInput } from "./ai/ChatUI/ChatUI";
 import { ThoughtProcess } from "./ai/ThoughtProcess/ThoughtProcess";
 import { UsageMeter } from "./ai/UsageMeter/UsageMeter";
+import { Popconfirm } from "./overlay/Popconfirm/Popconfirm";
 import { ModelSelector } from "./ai/ModelSelector/ModelSelector";
 import { ThemeToggle } from "./form/ThemeToggle/ThemeToggle";
 import { RangeSlider } from "./form/RangeSlider/RangeSlider";
@@ -171,5 +172,12 @@ describe("runtime strings follow the active locale", () => {
     expect(screen.getByPlaceholderText("メッセージを入力...")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "思考の過程" })).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "トークン: 100 中 10" })).toBeInTheDocument();
+  });
+
+  it("Popconfirm: default button labels", () => {
+    setWimLocale("ja");
+    render(<Popconfirm title="?"><button>delete</button></Popconfirm>);
+    fireEvent.click(screen.getByText("delete"));
+    expect(screen.getByText("キャンセル")).toBeInTheDocument();
   });
 });

@@ -129,6 +129,7 @@ export const Video = ({
     advancedControls,
     poster,
     containerRef: mediaLoaderRef,
+    isMounted: isIntersecting,
   });
 
   const {
@@ -215,8 +216,9 @@ export const Video = ({
             onLoadedMetadata={composeEventHandlers(props.onLoadedMetadata, player.handleLoadedMetadata)}
             onLoadedData={composeEventHandlers(props.onLoadedData, notifyLoaded)}
             onEnded={composeEventHandlers(props.onEnded, player.handleEnded)}
-            onPlay={composeEventHandlers(props.onPlay, () => {})}
-            onPause={composeEventHandlers(props.onPause, () => {})}
+            // 自動再生・ピクチャーインピクチャー・メディアキーでも変わるので、表示は要素の側に合わせる
+            onPlay={composeEventHandlers(props.onPlay, () => player.setIsPlaying(true))}
+            onPause={composeEventHandlers(props.onPause, () => player.setIsPlaying(false))}
             onClick={composeEventHandlers(props.onClick, player.handleVideoClick)}
           >
             {tracks?.map((track, i) => <track key={i} {...track} />)}

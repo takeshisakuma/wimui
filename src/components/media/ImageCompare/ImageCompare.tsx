@@ -181,6 +181,7 @@ export const ImageCompare = React.forwardRef<HTMLDivElement, ImageCompareProps>(
         onPointerDown={composeEventHandlers(props.onPointerDown, handlePointerDown)}
         onPointerMove={composeEventHandlers(props.onPointerMove, handlePointerMove)}
         onPointerUp={composeEventHandlers(props.onPointerUp, handlePointerUp)}
+        onPointerCancel={composeEventHandlers(props.onPointerCancel, handlePointerUp)}
         // style は、props を広げたあとに置く。先に置くと、広げた props の中の style（利用者が渡したもの）が、
         // ここで組んだ style を丸ごと置き換える（部品が入れた値が消える）。
         style={{ width, height, ...props.style }}
@@ -207,7 +208,6 @@ export const ImageCompare = React.forwardRef<HTMLDivElement, ImageCompareProps>(
             aria-valuemin={0}
             aria-valuemax={100}
             onKeyDown={handleKeyDown}
-            onPointerDown={handlePointerDown}
           >
             <Icon component={ChevronLeftIcon} size="sm" className={styles.arrow} />
             <Icon component={ChevronRightIcon} size="sm" className={styles.arrow} />

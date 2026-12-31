@@ -118,4 +118,12 @@ describe("WaterfallChart", () => {
       height: "120px",
     });
   });
+
+  it("does not show floating point noise in the running total", () => {
+    const { container } = render(
+      <WaterfallChart data={[{ name: "a", value: 1.1 }, { name: "b", value: 2.2 }, { name: "t", value: 0, total: true }]} />,
+    );
+    expect(container.querySelector("table")).toHaveTextContent("3.3");
+    expect(container.querySelector("table")?.textContent).not.toContain("3.30000");
+  });
 });

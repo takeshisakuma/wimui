@@ -42,6 +42,11 @@ export const Watermark = (props: WatermarkProps) => {
     className,
   } = props;
 
+  // 配列のまま effect の依存に入れると、既定値や直書きの配列は描画のたびに別物なので、描き直しが止まらない
+  const [gapX, gapY] = gap;
+  const [offsetX, offsetY] = offset;
+  const contentKey = Array.isArray(content) ? content.join("\n") : (content ?? "");
+
   const [base64, setBase64] = useState("");
   const [markSize, setMarkSize] = useState({ w: width, h: height });
 
@@ -49,6 +54,12 @@ export const Watermark = (props: WatermarkProps) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    let cancelled = false;
+    const show = (w: number, h: number) => {
+      if (cancelled) return;
+      setBase64(canvas.toDataURL());
+      setMarkSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
 
     const ratio = window.devicePixelRatio || 1;
 
@@ -73,27 +84,26 @@ export const Watermark = (props: WatermarkProps) => {
           h = h!;
         }
 
-        const canvasWidth = (gap[0] + w) * ratio;
-        const canvasHeight = (gap[1] + h) * ratio;
+        const canvasWidth = (gapX + w) * ratio;
+        const canvasHeight = (gapY + h) * ratio;
         canvas.width = canvasWidth;
         canvas.height = canvasHeight;
 
-        ctx.translate(offset[0] * ratio, offset[1] * ratio);
+        ctx.translate(offsetX * ratio, offsetY * ratio);
         ctx.rotate((rotate * Math.PI) / 180);
         ctx.globalAlpha = opacity;
         ctx.drawImage(img, 0, 0, w * ratio, h * ratio);
-        setBase64(canvas.toDataURL());
-        setMarkSize({ w, h });
+        show(w, h);
       };
-    } else if (content) {
+    } else if (contentKey) {
       const w = width;
       const h = height;
-      const canvasWidth = (gap[0] + w) * ratio;
-      const canvasHeight = (gap[1] + h) * ratio;
+      const canvasWidth = (gapX + w) * ratio;
+      const canvasHeight = (gapY + h) * ratio;
       canvas.width = canvasWidth;
       canvas.height = canvasHeight;
 
-      ctx.translate(offset[0] * ratio, offset[1] * ratio);
+      ctx.translate(offsetX * ratio, offsetY * ratio);
       ctx.rotate((rotate * Math.PI) / 180);
       ctx.globalAlpha = opacity;
 
@@ -102,16 +112,20 @@ export const Watermark = (props: WatermarkProps) => {
       ctx.fillStyle = "black";
       ctx.textBaseline = "top";
 
-      const contents = Array.isArray(content) ? content : [content];
-      contents.forEach((item, index) => {
+      contentKey.split("\n").forEach((item, index) => {
         ctx.fillText(item, 0, index * fontSize * 1.5);
       });
+      setTimeout(() => show(w, h), 0);
+    } else {
+      // 文も画像も無くなったら、前の透かしを消す
       setTimeout(() => {
-        setBase64(canvas.toDataURL());
-        setMarkSize({ w, h });
+        if (!cancelled) setBase64("");
       }, 0);
     }
-  }, [content, image, props.width, props.height, rotate, opacity, gap, offset, width, height]);
+    return () => {
+      cancelled = true;
+    };
+  }, [contentKey, image, props.width, props.height, rotate, opacity, gapX, gapY, offsetX, offsetY, width, height]);
 
   return (
     <div className={classNames("wim-watermark", styles.wrapper, className)}>
@@ -121,8 +135,8 @@ export const Watermark = (props: WatermarkProps) => {
         data-testid="watermark"
         style={{
           zIndex,
-          backgroundImage: `url(${base64})`,
-          backgroundSize: `${gap[0] + markSize.w}px ${gap[1] + markSize.h}px`,
+          backgroundImage: base64 ? `url(${base64})` : undefined,
+          backgroundSize: `${gapX + markSize.w}px ${gapY + markSize.h}px`,
         }}
       />
     </div>

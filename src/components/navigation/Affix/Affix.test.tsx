@@ -213,4 +213,21 @@ describe("Affix", () => {
     const innerDiv = container.firstChild?.firstChild as HTMLElement;
     expect(innerDiv).not.toHaveClass(styles.affixed);
   });
+
+  it("measures the width again when the window is resized while pinned", () => {
+    // 置き場の幅: px で固定していればその値、外していれば親の幅（400 → 200）
+    let parentWidth = 400;
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const width = parseFloat(this.style.width) || parentWidth;
+      return { top: -10, bottom: 30, width, height: 40 } as DOMRect;
+    });
+    render(<Affix offsetTop={0}><div>Bar</div></Affix>);
+    const fixed = screen.getByText("Bar").parentElement!;
+    expect(fixed.style.width).toBe("400px");
+    parentWidth = 200;
+    fireEvent(window, new Event("resize"));
+    act(() => void vi.advanceTimersByTime(50));
+    expect(fixed.style.width).toBe("200px");
+    rect.mockRestore();
+  });
 });

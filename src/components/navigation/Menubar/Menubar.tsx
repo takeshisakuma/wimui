@@ -16,6 +16,7 @@ import { Transition } from "../../layout/Transition/Transition";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
+import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { useEscapeLayer } from "../../_internal/escapeStack";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import localStyles from "./menubar.module.scss";
@@ -104,7 +105,15 @@ const MenubarRoot = React.forwardRef<HTMLDivElement, MenubarProps>(
       else triggersRef.current.delete(id);
     }, []);
 
-    const getTriggerIds = useCallback(() => Array.from(triggersRef.current.keys()), []);
+    // 並びは DOM の順（登録の順だと、途中に足したメニューが最後になる）。無効のメニューへは移らない
+    const getTriggerIds = useCallback(
+      () =>
+        Array.from(triggersRef.current)
+          .filter(([, el]) => !(el as HTMLButtonElement).disabled)
+          .sort(([, a], [, b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+          .map(([id]) => id),
+      [],
+    );
 
     const focusTrigger = useCallback((id: string) => {
       triggersRef.current.get(id)?.focus();
@@ -334,7 +343,7 @@ const MenubarTrigger = React.forwardRef<HTMLButtonElement, MenubarTriggerProps>(
         aria-controls={isOpen ? contentId : undefined}
         disabled={disabled}
         className={classNames(localStyles.trigger, isOpen && localStyles.triggerOpen, className)}
-        onClick={toggle}
+        onClick={composeEventHandlers(props.onClick, toggle)}
         onKeyDown={handleKeyDown}
         onMouseEnter={handleMouseEnter}
       >
@@ -478,7 +487,7 @@ const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentProps>(
           align === "end" ? localStyles.alignEnd : localStyles.alignStart,
           className,
         )}
-        onKeyDown={handleKeyDown}
+        onKeyDown={(event) => composeEventHandlers(props.onKeyDown, handleKeyDown)(event)}
         data-side={floatingProps["data-side"]}
         style={{ ...props.style, ...floatingProps.style }}
       >
@@ -517,12 +526,12 @@ const MenubarItem = React.forwardRef<HTMLDivElement, MenubarItemProps>(
         role="menuitem"
         tabIndex={-1}
         onClick={handleActivate}
-        onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown={composeEventHandlers(props.onKeyDown, (event: React.KeyboardEvent<HTMLDivElement>) => {
           if (!disabled && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
             handleActivate(event);
           }
-        }}
+        })}
       >
         {children}
       </BaseListItem>

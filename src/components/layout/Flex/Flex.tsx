@@ -79,6 +79,8 @@ export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
         "3xl",
         "4xl",
         "5xl",
+        "6xl",
+        "7xl",
       ];
       if (typeof val === "string" && tokens.includes(val)) {
         return `var(--wim-spacing-${val})`;

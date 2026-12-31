@@ -154,4 +154,9 @@ describe("Alert", () => {
       expect(document.body).toHaveFocus();
     });
   });
+
+  it("leaves no empty icon box when icon is false", () => {
+    render(<Alert intent="success" title="Saved" icon={false} />);
+    expect(screen.getByRole("alert").children).toHaveLength(1);
+  });
 });

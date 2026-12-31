@@ -147,7 +147,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
       if (typeof fallback === "function") {
         return fallback(error, errorInfo, this.reset);
       }
-      if (fallback) {
+      // null は「何も出さない」という指定（Suspense の fallback と同じ）
+      if (fallback !== undefined) {
         return fallback;
       }
 

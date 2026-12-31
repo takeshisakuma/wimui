@@ -96,7 +96,8 @@ const toRows = (data: WaterfallItem[]): Row[] => {
       };
     }
     const start = running;
-    running += value;
+    // 足し算の誤差（1.1 + 2.2 = 3.3000000000000003）を、表と棒の値に出さない
+    running = Number((running + value).toPrecision(12));
     const span: BarSpan = start < running ? [start, running] : [running, start];
     return {
       name: item.name,

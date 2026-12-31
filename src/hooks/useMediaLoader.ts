@@ -21,7 +21,8 @@ export const useMediaLoader = (options: UseMediaLoaderOptions = {}) => {
   // メディア自体がデータロードを完了したか
   const [hasMediaLoaded, setHasMediaLoaded] = React.useState(false);
   // 交差状態（画面内に入ったか）
-  const [isIntersecting, setIsIntersecting] = React.useState(loading === "eager");
+  const [hasIntersected, setIsIntersecting] = React.useState(false);
+  const isIntersecting = hasIntersected || loading === "eager";
   // 読み込み状態（遅延がある場合に使用）
   const [isLoadedDelayed, setIsLoadedDelayed] = React.useState(false);
 

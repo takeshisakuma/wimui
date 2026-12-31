@@ -1,6 +1,7 @@
 import React, { useEffect, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
+import { scrollBehavior } from "../../_internal/scrollBehavior";
 import styles from "./float-button.module.scss";
 import { Icon } from "../../media/Icon/Icon";
 import { ComponentSizeBasic, ButtonIntent } from "../../../types/tokens";
@@ -111,7 +112,7 @@ export const FloatButton = React.forwardRef<HTMLButtonElement, FloatButtonProps>
       if (backTop && !ariaDisabled) {
         window.scrollTo({
           top: 0,
-          behavior: "smooth",
+          behavior: scrollBehavior(),
         });
       }
       onClick?.(e);

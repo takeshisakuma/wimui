@@ -7,6 +7,7 @@ import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { observeMove } from "../../_internal/observeMove";
 import { InlinePortal } from "../../_internal/InlinePortal";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { scrollBehavior } from "../../_internal/scrollBehavior";
 import styles from "./cascader.module.scss";
 import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
@@ -150,7 +151,7 @@ export const Cascader = ({
       // 一覧は body の影の箱にある（T432）。部品の箱の中を探すと見つからず、スクロールしなかった
       const el = portalRef.current?.querySelector(`#${itemId}`);
       if (el) {
-        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        el.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
       }
     }
   }, [focusedLevel, focusedIndexes, isOpen, id]);

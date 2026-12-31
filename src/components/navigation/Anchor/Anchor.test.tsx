@@ -229,4 +229,14 @@ describe("Anchor", () => {
     const { container } = render(<Anchor items={[]} />);
     expect(container.querySelector(`.${styles.list}`)).toBeEmptyDOMElement();
   });
+
+  it("leaves modified clicks and links without a section to the browser", () => {
+    render(<Anchor items={[{ key: "a", href: "#missing", title: "Missing" }]} />);
+    expect(fireEvent.click(screen.getByText("Missing"))).toBe(true);
+    const section = document.createElement("div");
+    vi.mocked(document.getElementById).mockImplementation((id) => (id === "\u7bc0" ? section : null));
+    render(<Anchor items={[{ key: "b", href: "#%E7%AF%80", title: "Encoded" }]} />);
+    expect(fireEvent.click(screen.getByText("Encoded"), { ctrlKey: true })).toBe(true);
+    expect(fireEvent.click(screen.getByText("Encoded"))).toBe(false);
+  });
 });

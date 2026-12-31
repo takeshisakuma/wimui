@@ -254,6 +254,12 @@ export const LightboxContent = ({
   useEffect(() => {
     if (!open) clearAnnouncement();
   }, [open, clearAnnouncement]);
+  // 次に開いた画像が、前の拡大のまま出ないようにする
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    setZoom(1);
+  }
 
   const goTo = useCallback(
     (index: number) => {
@@ -281,17 +287,17 @@ export const LightboxContent = ({
 
   // Keyboard Navigation
   useEffect(() => {
-    if (!open) return;
+    // Escape は OverlayBase が受ける（ここでも受けると、閉じる通知が 2 回届き、closeOnEscape も効かない）
+    if (!open || items.length < 2) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") handlePrev();
       if (e.key === "ArrowRight") handleNext();
-      if (e.key === "Escape") setOpen(false);
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, handlePrev, handleNext, setOpen]);
+  }, [open, items.length, handlePrev, handleNext]);
 
   const currentItem = items[currentIndex];
 
