@@ -51,26 +51,12 @@ interface Category {
 }
 
 export const ComponentDashboard = ({ data }: { data: Category[] }) => {
-  // Calculate progress for each category
-  const progressData = data.map((cat) => {
-    const total = cat.components.length;
-    // For simplicity, we assume components in the list are 100% implemented
-    // In a real scenario, we might have a 'status' field in components.json
-    return {
-      id: cat.id,
-      nameKey: cat.nameKey,
-      count: total,
-      total: total,
-      percentage: 100,
-    };
-  });
-
   const totalComponents = data.reduce((acc, cat) => acc + cat.components.length, 0);
 
   return (
     <div className="component-dashboard">
       <h1><T k="dashboard.title" /></h1>
-      <p style={{ marginBottom: '16px' }}><T k="dashboard.intro" /></p>
+      <p style={{ marginBottom: '16px' }}><T k="doc.registry_intro" /></p>
       
       <div className="wim-component-dashboard__stat-box">
         <span className="wim-component-dashboard__stat-label">
@@ -85,19 +71,19 @@ export const ComponentDashboard = ({ data }: { data: Category[] }) => {
         <T k="dashboard.tokens_link" />
       </p>
 
-      <h2><T k="dashboard.progress" /></h2>
+      <h2><T k="doc.registry_count_title" /></h2>
       <table>
         <thead>
           <tr>
             <th><T k="table.header_category" /></th>
-            <th><T k="table.header_progress" /></th>
+            <th><T k="doc.registry_count_header" /></th>
           </tr>
         </thead>
         <tbody>
-          {progressData.map((prog) => (
-            <tr key={prog.id}>
-              <td><a href={`#${prog.id}`}><T k={prog.nameKey} /></a></td>
-              <td>{prog.percentage}% ({prog.count}/{prog.total})</td>
+          {data.map((cat) => (
+            <tr key={cat.id}>
+              <td><a href={`#${cat.id}`}><T k={cat.nameKey} /></a></td>
+              <td>{cat.components.length}</td>
             </tr>
           ))}
         </tbody>
