@@ -18,6 +18,7 @@ import {
 } from "../../helpers";
 import { type ChartAxisDomain } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { pointTable } from "../../_internal/chartTableData";
 
 import styles from "./scatter-chart.module.scss";
@@ -90,6 +91,7 @@ export const ScatterChart = ({
   "aria-label": ariaLabel,
 }: ScatterChartProps) => {
   const name = ariaLabel ?? title;
+  const fontLoadCount = useFontLoadCount();
   const table = pointTable(data, xAxisName, yAxisName, "Z");
   return (
     <div
@@ -126,6 +128,7 @@ export const ScatterChart = ({
             />
             {/* 幅は目盛りの文字に合わせる（AreaChart / BarChart / LineChart と同じ）。 */}
             <YAxis
+              key={fontLoadCount}
               type="number"
               dataKey="y"
               name={yAxisName}
