@@ -157,7 +157,6 @@
     "loader_sizes_desc": "Escolha o tamanho apropriado com base no local de exibição.",
     "loader_title": "Loader Animado",
     "loadingOverlay_desc": "Bloqueia a interface com um indicador de progresso central",
-    "loadingoverlay_a11y_1": "O componente inclui `role=\"status\"` e `aria-live=\"polite\"` para anúncios de leitores de tela.",
     "loadingoverlay_a11y_3": "O overlay é uma região role=\"status\", portanto o que ele contém é o que é lido. Com uma message, a mensagem é lida. Sem ela, um texto interno \"Carregando\" é lido em seu lugar (o spinner em si é decoração e não tem texto). Ao passar seus próprios children, inclua neles o texto a ser lido: nada é adicionado.",
     "loadingoverlay_a11y_busy": "O overlay em si não recebe aria-busy. Em uma região role=\"status\", esse atributo informa às tecnologias assistivas que elas podem adiar o anúncio, e o overlay é removido quando o carregamento termina, de modo que essa espera nunca seria encerrada. Para indicar o que está sendo carregado, defina aria-busy=\"true\" no elemento que o overlay cobre e remova-o quando o carregamento terminar.",
     "loadingoverlay_backdrop_variants": "Backdrop Variants",
