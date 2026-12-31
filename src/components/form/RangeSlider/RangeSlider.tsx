@@ -5,6 +5,7 @@ import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { largeStepOf, trimFloat, useSliderCommon } from "../../../utilities/slider-utils";
+import { useKeyCommit } from "../../_internal/useKeyCommit";
 import { FieldTemplate } from "../FieldTemplate";
 import styles from "./range-slider.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
@@ -27,7 +28,7 @@ type RangeSliderProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | 
   disabled?: boolean;
   /** Callback when the value changes */
   onChange?: (value: [number, number]) => void;
-  /** Callback when dragging ends */
+  /** Called once when a change is finished: when dragging ends, or when the arrow key is released */
   onAfterChange?: (value: [number, number]) => void;
   /** Additional class names */
   className?: string;
@@ -262,6 +263,8 @@ export const RangeSlider = ({
     };
   }, [handleGlobalMouseMoveRef, handleGlobalMouseUp]);
 
+  const { noteKeyChange, commitProps } = useKeyCommit(onAfterChange);
+
   const handleKeyDown = (e: React.KeyboardEvent, handle: "min" | "max") => {
     if (disabled) return;
 
@@ -294,6 +297,7 @@ export const RangeSlider = ({
       nextValues[1] = Math.max(newValue, limit);
     }
 
+    if (nextValues[0] !== currentValue[0] || nextValues[1] !== currentValue[1]) noteKeyChange(nextValues);
     if (!isControlled) {
       setInternalValue(nextValues);
     }
@@ -357,6 +361,7 @@ export const RangeSlider = ({
             onMouseDown={(e) => handleMouseDown(e, "min")}
             onTouchStart={(e) => handleMouseDown(e, "min")}
             onKeyDown={(e) => handleKeyDown(e, "min")}
+            {...commitProps}
           />
           <div
             ref={thumbMaxRef}
@@ -376,6 +381,7 @@ export const RangeSlider = ({
             onMouseDown={(e) => handleMouseDown(e, "max")}
             onTouchStart={(e) => handleMouseDown(e, "max")}
             onKeyDown={(e) => handleKeyDown(e, "max")}
+            {...commitProps}
           />
         </div>
         <input

@@ -1639,7 +1639,7 @@ of a radio group. Use with `description` when the options need explaining.
     - `allowCross: boolean` = false — Whether both handles may hold the same value (they never cross)
     - `disabled: boolean` = false — Whether the slider is disabled
     - `onChange: (value: [number, number]) => void` — Callback when the value changes
-    - `onAfterChange: (value: [number, number]) => void` — Callback when dragging ends
+    - `onAfterChange: (value: [number, number]) => void` — Called once when a change is finished: when dragging ends, or when the arrow key is released
     - `className: string` — Additional class names
     - `name: string` — Name attribute
     - `label: string` — Accessible label
@@ -1815,7 +1815,7 @@ so the unit does not have to be repeated in the label.
     - `step: number` = 1 — Step value
     - `disabled: boolean` = false — Whether the slider is disabled
     - `onChange: (value: number) => void` — Callback when the value changes
-    - `onAfterChange: (value: number) => void` — Callback when dragging ends
+    - `onAfterChange: (value: number) => void` — Called once when a change is finished: when dragging ends, or when the arrow key is released
     - `name: string` — Name attribute
     - `label: React.ReactNode` — Accessible label
     - `error: string` — Error message

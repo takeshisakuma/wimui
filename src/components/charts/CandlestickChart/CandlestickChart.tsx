@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Title } from "../../typography/Title/Title";
-import { CHART_THEME, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
+import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { ohlcTable } from "../../_internal/chartTableData";
 import { type BarSpan, spanPixel, spanDomain } from "../../_internal/barSpan";
@@ -173,7 +173,7 @@ export const CandlestickChart = ({
           <RechartsBarChart
             {...CHART_HIDDEN_A11Y_PROPS}
             data={rows}
-            margin={{ top: 8, right: 30, left: 0, bottom: 5 }}
+            margin={{ top: 8, right: 30, left: AXIS_MARGIN_LEFT, bottom: 5 }}
           >
             <CartesianGrid {...CHART_THEME.grid} vertical={false} />
             {/* 期間の名前は凡例で代替できないので、間引かせず全部出す（T136）。 */}
@@ -185,7 +185,7 @@ export const CandlestickChart = ({
               axisLine={false}
             />
             <YAxis
-              width={44}
+              width="auto"
               domain={domain}
               {...CHART_THEME.axis}
               tickLine={false}

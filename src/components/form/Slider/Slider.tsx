@@ -3,6 +3,7 @@ import { useFormReset } from "../../_internal/HiddenFormValue";
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { largeStepOf, trimFloat, useSliderCommon } from "../../../utilities/slider-utils";
+import { useKeyCommit } from "../../_internal/useKeyCommit";
 import { FieldTemplate } from "../FieldTemplate";
 import { useWrappingLabel } from "../../_internal/wrappingLabel";
 import styles from "./slider.module.scss";
@@ -24,7 +25,7 @@ export interface SliderProps extends Omit<React.ComponentPropsWithoutRef<"div">,
   disabled?: boolean;
   /** Callback when the value changes */
   onChange?: (value: number) => void;
-  /** Callback when dragging ends */
+  /** Called once when a change is finished: when dragging ends, or when the arrow key is released */
   onAfterChange?: (value: number) => void;
   /** Name attribute */
   name?: string;
@@ -99,6 +100,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     // 範囲の外の既定値や、あとから狭まった範囲でも、値はその中に収める（標準の `<input type="range">` と同じ）
     const currentValue = isControlled ? value! : clamp(internalValue, min, max);
     const dragValueRef = useRef(currentValue);
+    const { noteKeyChange, commitProps } = useKeyCommit(onAfterChange);
 
     const toPct = useCallback(
       // 渡された値が範囲の外でも、つまみは線の上に置く
@@ -204,6 +206,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
       }
 
       newValue = trimFloat(newValue);
+      if (newValue !== currentValue) noteKeyChange(newValue);
       if (!isControlled) {
         setInternalValue(newValue);
       }
@@ -256,6 +259,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
               aria-invalid={error ? true : undefined}
               tabIndex={disabled ? -1 : 0}
               onKeyDown={handleKeyDown}
+              {...commitProps}
             />
           </div>
           <input

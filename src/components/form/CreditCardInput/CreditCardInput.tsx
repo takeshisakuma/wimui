@@ -2,6 +2,7 @@ import React, { useState, useCallback, useMemo, useEffect, useRef } from "react"
 import classNames from "classnames";
 import { Slot } from "@radix-ui/react-slot";
 import { useAnnounce } from "../../_internal/useAnnounce";
+import { setFormattedValue } from "../../_internal/setFormattedValue";
 import { useFormReset } from "../../_internal/HiddenFormValue";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { Input, InputProps } from "../Input/Input";
@@ -131,7 +132,7 @@ export const CreditCardInput = React.forwardRef<HTMLInputElement, CreditCardInpu
         }
 
         // イベントを写して作り直すと name / id / preventDefault が落ちる。要素の値を整えて、元のイベントを渡す
-        if (e.target.value !== formattedValue) e.target.value = formattedValue;
+        setFormattedValue(e.target, formattedValue);
         onChange?.(e);
       },
       [isControlled, onChange],
