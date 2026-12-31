@@ -13,6 +13,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { DOCS_ONLY_COMPONENTS } from './lib/docs-only-components.js';
 
 const wantLib = process.argv.includes('--lib');
 const wantDocs = process.argv.includes('--docs');
@@ -35,11 +36,6 @@ function report(title, names) {
 
 const COMPONENTS_BASE = 'src/components';
 const INTERNAL_DIR = path.join(COMPONENTS_BASE, '_internal');
-const DOCS_ONLY_COMPONENTS = new Set([
-  'T', 'SourceCode', 'RefTable', 'Meta', 'Canvas', 'Controls',
-  'PlatformIcons', 'colorSwatch', 'ContrastChecker',
-  'Charts', // チャートカテゴリの概要ページ（src/components に実体なし）
-]);
 
 /**
  * src/components を2階層スキャンして実コンポーネント名のSetを返す。

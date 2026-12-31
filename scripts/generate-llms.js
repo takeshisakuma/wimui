@@ -19,6 +19,9 @@ import { resolveLocale } from './lib/locale-keys.js';
 import { literalTypeAliases } from './lib/prop-types.js';
 import { publicHooks } from './lib/public-hooks.js';
 import { compoundMemberChecker } from './lib/compound-members.js';
+import { publicExports } from './lib/public-exports.js';
+import { DOCS_ONLY_COMPONENTS } from './lib/docs-only-components.js';
+import { globSync } from 'glob';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -112,10 +115,20 @@ const typeStrRaw = (t) => {
   return raw || t.name || 'unknown';
 };
 
-const importPathFor = (name) => {
+// import の案内は、公開の入口に在る名前から引く（置き場のカテゴリから組み立てない。lib/public-exports.js）。
+const { importPathOf, exportsOfFile } = await publicExports(ROOT);
+const peerImports = readJSON('src/data/peer-imports.json');
+/** その部品のページで import する名前と場所。`Confirm` のように同じ名前の export が無いものは、中身の名前を並べる。 */
+const importInfoOf = (name) => {
   const cat = nameToExportCat[name];
-  return EXPORT_CATS.has(cat) ? `wimui/${cat}` : 'wimui';
+  const own = importPathOf(name, cat);
+  if (own) return { names: [name], from: own };
+  const [file] = globSync(`src/components/*/${name}/${name}.tsx`, { cwd: ROOT, posix: true });
+  const names = file ? exportsOfFile(file) : [];
+  if (names.length === 0) return null;
+  return { names, from: importPathOf(names[0], cat) };
 };
+const peersOf = (name) => peerImports[name]?.peers ?? (nameToExportCat[name] === 'charts' ? ['recharts'] : []);
 
 // Top-level components only: skip dotted sub-parts (Card.Header) and internals.
 const isTopLevel = (name) =>
@@ -130,12 +143,19 @@ const rootOnly = [];
 const seen = new Set();
 for (const group of catalog) {
   for (const comp of group.components) {
-    if (!isTopLevel(comp.name) || seen.has(comp.name)) continue;
+    if (!isTopLevel(comp.name) || seen.has(comp.name) || DOCS_ONLY_COMPONENTS.has(comp.name)) continue;
     seen.add(comp.name);
+    const importInfo = importInfoOf(comp.name);
+    if (!importInfo) {
+      console.error(`✗ ${comp.name}: カタログに在るのに、どの公開の入口からも import できません。`);
+      console.error('  src/<category>.ts に export を足すか、配らない名前なら scripts/lib/docs-only-components.js に書いてください。');
+      process.exit(1);
+    }
     // `aliases` は「他所の語彙で来た読者/エージェントが辿り着けるようにする」ためのもの
     // （T46）。外部の実在する体系が使っている語だけを載せる規約なので、そのまま流す。
     const entry = {
       name: comp.name,
+      importInfo,
       desc: resolve(comp.descKey),
       aliases: comp.aliases,
       // `disambiguation` は「同じ語が他所では別物を指す」ことの警告（T46）。
@@ -179,9 +199,13 @@ import { Stack, Grid } from "${pkg.name}/layout";
 
 ## Import paths
 
-Every component works from the root barrel \`"${pkg.name}"\`. For smaller bundles, import from its category subpath instead:
+The root barrel \`"${pkg.name}"\` exports every component that needs no optional peer. Each category also has its own subpath:
 
-${[...EXPORT_CATS].map((c) => `- \`${pkg.name}/${c}\``).join('\n')}
+${[...EXPORT_CATS].map((c) => `- \`${pkg.name}/${c}\`${c === 'charts' ? ' — not on the root barrel; needs `recharts`' : ''}`).join('\n')}
+
+Components that need an optional peer are **only** on their own subpath — not on the root, not on the category. Install the peers with them:
+
+${Object.entries(peerImports).map(([n, p]) => `- \`${n}\` — \`${p.packagePath}\` (${p.peers.map((x) => `\`${x}\``).join(', ')})`).join('\n')}
 `;
 
 // 合成ルールは SSOT から引く（T39）。以前はここに本文を書き写しており、
@@ -300,7 +324,7 @@ export function BillingOverview() {
       <Grid cols={{ base: 1, sm: 2, lg: 3 }} gap="md">
         <Stats><Stats.Label>MRR</Stats.Label><Stats.Value>$48,210</Stats.Value><Stats.Trend>+6.4%</Stats.Trend></Stats>
         <Stats><Stats.Label>Active workspaces</Stats.Label><Stats.Value>1,204</Stats.Value><Stats.Description>176 idle over 30 days</Stats.Description></Stats>
-        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend>+23 today</Stats.Trend></Stats>
+        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend intent="danger">+23 today</Stats.Trend></Stats>
       </Grid>
 
       {/* Dense data region */}
@@ -385,17 +409,17 @@ export function NotificationSettings() {
       <Card padding="lg">
         <Stack gap="md">
           <SettingRow label="Deliverability alerts" hint="Bounce-rate spikes and blocklist hits.">
-            <Switch defaultChecked />
+            <Switch aria-label="Deliverability alerts" defaultChecked />
           </SettingRow>
           <Divider />
           <SettingRow label="Weekly summary" hint="Every Monday, 09:00 in your timezone.">
-            <Switch />
+            <Switch aria-label="Weekly summary" />
           </SettingRow>
           <Divider />
           <SettingRow label="Digest timezone">
             <Select
               aria-label="Digest timezone"
-              value="jst"
+              defaultValue="jst"
               options={[
                 { label: "Asia/Tokyo (JST)", value: "jst" },
                 { label: "Europe/Berlin (CET)", value: "cet" },
@@ -768,7 +792,7 @@ const catalogSection = (withProps) => {
     if (!comps.length) continue;
     comps.sort((a, b) => a.name.localeCompare(b.name));
     lines.push(`\n### ${cat} — \`import { … } from "${pkg.name}/${cat}"\`\n`);
-    for (const { name, desc, aliases, disambiguation } of comps) {
+    for (const { name, desc, aliases, disambiguation, importInfo } of comps) {
       // "aka" は語彙の橋渡し。利用者やエージェントが別の体系の名前（Overflow Menu /
       // Kebab / Waffle 等）で探しても、実装名に辿り着けるようにする。
       const aka = aliases?.length ? ` (aka ${aliases.join(', ')})` : '';
@@ -776,6 +800,10 @@ const catalogSection = (withProps) => {
       // 取り違え注意は箇条書きの子として出す。別名と同じ行に混ぜると
       // 「その語で呼んでよい」と読めてしまうため、明示的に分ける。
       if (disambiguation) lines.push(`  - ⚠️ Not the same as elsewhere: ${disambiguation}`);
+      // 見出しの場所からは import できないものと、別の名前で配っているものは、その場で断る
+      if (importInfo.from !== `${pkg.name}/${cat}` || importInfo.names[0] !== name) {
+        lines.push(`  - Import: \`import { ${importInfo.names.join(', ')} } from "${importInfo.from}"\``);
+      }
       if (!withProps) continue;
       const dg = docgen[name];
       if (!dg?.props) continue;
@@ -973,7 +1001,7 @@ const propLines = (props) =>
     const d = p.description ? ` — ${p.description.replace(/\s*\n\s*/g, ' ')}` : '';
     return `- \`${pn}: ${typeStr(p.tsType)}\`${req}${def}${d}`;
   });
-const componentDoc = ({ name, desc, aliases, disambiguation }) => {
+const componentDoc = ({ name, desc, aliases, disambiguation, importInfo }) => {
   const lines = [`# ${name} — ${pkg.name}`, ''];
   if (desc) lines.push(`> ${desc}`, '');
   if (aliases?.length) lines.push(`Also known as: ${aliases.join(', ')}`, '');
@@ -983,13 +1011,16 @@ const componentDoc = ({ name, desc, aliases, disambiguation }) => {
     '',
     '```ts',
     `import "${pkg.name}/styles.css"; // once per app — required`,
-    `import { ${name} } from "${importPathFor(name)}";`,
+    `import { ${importInfo.names.join(', ')} } from "${importInfo.from}";`,
     '```',
   );
+  const peers = peersOf(name);
+  if (peers.length) lines.push('', `Needs these optional peers installed: ${peers.map((p) => `\`${p}\``).join(', ')}.`);
   const dg = docgen[name];
   const props = propLines(dg?.props);
   if (props.length) lines.push('', '## Props', '', ...props);
-  for (const sub of Object.keys(docgen).filter((k) => k.startsWith(`${name}.`)).sort()) {
+  const siblings = importInfo.names.filter((n) => n !== name && docgen[n]);
+  for (const sub of [...siblings, ...Object.keys(docgen).filter((k) => k.startsWith(`${name}.`)).sort()]) {
     const subProps = propLines(docgen[sub].props);
     lines.push('', `## ${sub}`, '', ...(subProps.length ? subProps : ['(no props of its own)']));
   }

@@ -376,6 +376,7 @@
     "check:part-api": "node scripts/check-part-api.js",
     "check:hooks-docs": "node scripts/check-hooks-docs.js",
     "prove:hooks-docs": "node scripts/prove-hooks-docs.mjs",
+    "prove:llms-imports": "node scripts/prove-llms-imports.mjs",
     "check:a11y-screen-reader": "node scripts/check-a11y-screen-reader.js",
     "prove:a11y-screen-reader": "node scripts/prove-a11y-screen-reader.mjs",
     "check:spread-order": "node scripts/check-spread-order.js",

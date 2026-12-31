@@ -305,9 +305,14 @@ function resolveScssPath(componentDir, componentName) {
   return null;
 }
 
+/** コメントを外す。コメントで触れただけのトークン・クラスを「使っているもの」として文書に出さない。 */
+function stripScssComments(scssContent) {
+  return scssContent.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/gm, '$1');
+}
+
 function extractTokens(scssContent) {
   const tokenRegex = /--wim-[\w-]+/g;
-  const matches = scssContent.match(tokenRegex) || [];
+  const matches = stripScssComments(scssContent).match(tokenRegex) || [];
   return [...new Set(matches)].sort();
 }
 
@@ -332,7 +337,8 @@ const ANATOMY_MODIFIER_CLASSES = new Set([
 // - CSS Modules（*.module.scss）は .root と共通修飾子を除いたユニークなクラス名を
 //   構成要素として抽出する（style: 'module'。クラス名はビルド時にハッシュ化される）
 // 返り値: { style: 'global' | 'module', parts: string[] }
-function extractAnatomy(scssContent, componentName, isModule) {
+function extractAnatomy(rawScss, componentName, isModule) {
+  const scssContent = stripScssComments(rawScss);
   const kebabName = componentName.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const anatomyRegex = new RegExp(`\\.wim-${kebabName}__([\\w-]+)`, 'g');
   const legacy = [];

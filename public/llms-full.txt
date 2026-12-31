@@ -4,7 +4,7 @@
 
 ## What this is
 
-**wimui** v0.97.0 — a React 19 component library: 236 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
+**wimui** v0.97.0 — a React 19 component library: 226 documented components across 10 categories, with design tokens, dark mode, i18n (en/ja/pt-BR) and WAI-ARIA compliant a11y. Peer deps: react ^19, react-dom ^19 (plus optional peers for specific components — see package.json).
 
 ## Install & required setup
 
@@ -30,7 +30,7 @@ import { Stack, Grid } from "wimui/layout";
 
 ## Import paths
 
-Every component works from the root barrel `"wimui"`. For smaller bundles, import from its category subpath instead:
+The root barrel `"wimui"` exports every component that needs no optional peer. Each category also has its own subpath:
 
 - `wimui/layout`
 - `wimui/form`
@@ -40,8 +40,21 @@ Every component works from the root barrel `"wimui"`. For smaller bundles, impor
 - `wimui/overlay`
 - `wimui/typography`
 - `wimui/media`
-- `wimui/charts`
+- `wimui/charts` — not on the root barrel; needs `recharts`
 - `wimui/ai`
+
+Components that need an optional peer are **only** on their own subpath — not on the root, not on the category. Install the peers with them:
+
+- `RichTextEditor` — `wimui/form/rich-text-editor` (`@tiptap/react`, `@tiptap/pm`, `@tiptap/core`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/extension-image`, `@tiptap/markdown`, `marked`)
+- `Markdown` — `wimui/data-display/markdown` (`react-markdown`, `remark-gfm`)
+- `QRCode` — `wimui/data-display/qr-code` (`qrcode.react`)
+- `NodeGraph` — `wimui/data-display/node-graph` (`@xyflow/react`)
+- `ScheduleView` — `wimui/data-display/schedule-view` (`@fullcalendar/react`, `temporal-polyfill`)
+- `JsonDiffViewer` — `wimui/data-display/json-diff-viewer` (`diff`)
+- `StreamingText` — `wimui/ai/streaming-text` (`react-markdown`, `remark-gfm`)
+- `CodeDiffViewer` — `wimui/ai/code-diff-viewer` (`diff`)
+- `MarkdownRenderer` — `wimui/ai/markdown-renderer` (`react-markdown`, `remark-gfm`)
+- `InteractiveGraph` — `wimui/ai/interactive-graph` (`@xyflow/react`)
 
 ## Composition rules — build screens that don't look AI-generated
 
@@ -170,7 +183,7 @@ export function BillingOverview() {
       <Grid cols={{ base: 1, sm: 2, lg: 3 }} gap="md">
         <Stats><Stats.Label>MRR</Stats.Label><Stats.Value>$48,210</Stats.Value><Stats.Trend>+6.4%</Stats.Trend></Stats>
         <Stats><Stats.Label>Active workspaces</Stats.Label><Stats.Value>1,204</Stats.Value><Stats.Description>176 idle over 30 days</Stats.Description></Stats>
-        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend>+23 today</Stats.Trend></Stats>
+        <Stats><Stats.Label>Failed webhooks</Stats.Label><Stats.Value>137</Stats.Value><Stats.Trend intent="danger">+23 today</Stats.Trend></Stats>
       </Grid>
 
       {/* Dense data region */}
@@ -252,17 +265,17 @@ export function NotificationSettings() {
       <Card padding="lg">
         <Stack gap="md">
           <SettingRow label="Deliverability alerts" hint="Bounce-rate spikes and blocklist hits.">
-            <Switch defaultChecked />
+            <Switch aria-label="Deliverability alerts" defaultChecked />
           </SettingRow>
           <Divider />
           <SettingRow label="Weekly summary" hint="Every Monday, 09:00 in your timezone.">
-            <Switch />
+            <Switch aria-label="Weekly summary" />
           </SettingRow>
           <Divider />
           <SettingRow label="Digest timezone">
             <Select
               aria-label="Digest timezone"
-              value="jst"
+              defaultValue="jst"
               options={[
                 { label: "Asia/Tokyo (JST)", value: "jst" },
                 { label: "Europe/Berlin (CET)", value: "cet" },
@@ -1668,6 +1681,7 @@ of a radio group. Use with `description` when the options need explaining.
     - `labels: { star?: (count: number) => string; readonly?: (value: number, max: number) => string; }` = {} — Overrides the accessible names of the stars and of the read-only rating. Defaults follow the library's current locale.
     - `asChild: boolean` = false — Whether to render as a child element.
 - **RichTextEditor** — WYSIWYG rich text editor (aka Editor)
+  - Import: `import { RichTextEditor } from "wimui/form/rich-text-editor"`
     - `value: string` — Content (controlled), in the format given by `format`. An empty editor is reported as "".
     - `defaultValue: string` = "" — Initial content (uncontrolled), in the format given by `format`
     - `onChange: (value: string) => void` — Callback when the content changes, in the format given by `format`. The content only contains what the editor's schema
@@ -2664,6 +2678,7 @@ in; use `"center"` only when the empty state is the only thing in its region.
     - `className: string` — Additional class names.
     - `container: React.RefObject<HTMLElement | null>` — Target whose scroll events are observed (defaults to window).
 - **JsonDiffViewer** — Compares two JSON values as a formatted side-by-side or unified diff, built on top of CodeDiffViewer.
+  - Import: `import { JsonDiffViewer } from "wimui/data-display/json-diff-viewer"`
     - `before: unknown` (required) — JSON value before the change
     - `after: unknown` (required) — JSON value after the change
     - `indent: number` = 2 — Indentation spaces for JSON.stringify (default: 2)
@@ -2695,6 +2710,7 @@ Without it, pointer devices show the move button in the card's corner on hover o
     - `fullWidth: boolean` = false — Whether to take full width of parent
     - `hoverable: boolean` = false — Whether items highlight on hover
 - **Markdown** — A component for safely rendering text in Markdown format.
+  - Import: `import { Markdown } from "wimui/data-display/markdown"`
     - `content: string` — Markdown string to render. Provide either `content` or `children`.
     - `children: string` — Markdown string to render (when passed as children).
     - `gfm: boolean` = true — Whether to enable GitHub Flavored Markdown (default: true).
@@ -2707,6 +2723,7 @@ always pauses it, regardless of this option (WCAG 2.2.2).
     - `vertical: boolean` = false — Whether to scroll vertically.
     - `repeat: number` = 2 — Number of times the content is repeated. May need adjusting for a seamless loop. Defaults to `2`.
 - **NodeGraph** — Visualizes complex networks and relationships between nodes.
+  - Import: `import { NodeGraph } from "wimui/data-display/node-graph"`
     - `nodes: Node[]` (required) — Controlled nodes
     - `edges: Edge[]` (required) — Controlled edges
     - `onNodesChange: OnNodesChange` (required) — Called when nodes change (position, selection, add, removal)
@@ -2791,6 +2808,7 @@ renders inline, next to whatever follows it.
     - `children: React.ReactNode` (required) — The content to be wrapped and pulled
     - `asChild: boolean` = false — If true, the content div will be rendered as its child
 - **QRCode** — QR generator
+  - Import: `import { QRCode } from "wimui/data-display/qr-code"`
     - `value: string` (required) — Value encoded in the QR code
     - `size: number` = 128 — Size of the QR code in px
     - `level: "L" | "M" | "Q" | "H"` = "M" — Error correction level
@@ -2835,6 +2853,7 @@ first day, as in `Calendar`.
     - `fallback: React.ReactNode` — Content shown when the date or baseDate cannot be parsed.
     - `asChild: boolean` = false — If true, the component will be rendered as its child, merging its props onto that child.
 - **ScheduleView** — Displays tasks or events on a chronological timeline or calendar view.
+  - Import: `import { ScheduleView } from "wimui/data-display/schedule-view"`
     - `events: ScheduleViewEvent[]` = [] — List of calendar events
     - `initialView: "timeGridWeek" | "timeGridDay" | "dayGridMonth"` = "timeGridWeek" — Initial view mode
     - `editable: boolean` = true — Whether events can be dragged to new times
@@ -2988,6 +3007,7 @@ anything is measured; long text is truncated and read in full by assistive techn
 @default false
     - `onOpenChange: (open: boolean) => void` — Called with the next state when the sheet is opened or closed.
 - **Confirm** — Opens a confirmation dialog from code with await confirm() and returns true or false. (aka Alert Dialog, Confirmation Dialog, Confirm Dialog)
+  - Import: `import { ConfirmProvider, useConfirm } from "wimui/overlay"`
 - **ContextMenu** — Right-click menus
     - `children: ReactNode` (required) — Element that opens the context menu on right-click.
     - `menu: ReactNode` (required) — Menu items to display in the context menu
@@ -3609,6 +3629,7 @@ to a heading or in the corner of a card.
     - `showFullscreenToggle: boolean` = false — Whether to show a full-screen toggle (default: false)
     - `className: string` — Additional CSS class
 - **ChatUI** — A comprehensive set of components for building chat interfaces with support for messages, avatars, timestamps, and interactive input. (aka Chat, AI Chat Dialogue)
+  - Import: `import { ChatAvatar, ChatContainer, ChatInput, ChatInputArea, ChatMessage, ChatMessageList, ChatSystemMessage, ChatToolCall } from "wimui/ai"`
 - **CodeBlock** — Syntax-highlighted code block with copy button, line numbers, and collapsible overflow. (aka Code Snippet, Code Highlight)
     - `code: string` (required) — The code string to display
     - `language: string` — Programming language label shown in the header (e.g. "tsx", "bash")
@@ -3620,6 +3641,7 @@ Pass a CSS value (e.g. "300px") or a number of lines (e.g. 20).
 When set, an expand/collapse toggle is shown.
     - `className: string` — Additional CSS class
 - **CodeDiffViewer** — Displays code changes as a side-by-side or unified diff, with line-level highlighting and Apply/Reject actions. (aka Code Comparison)
+  - Import: `import { CodeDiffViewer } from "wimui/ai/code-diff-viewer"`
     - `before: string` (required) — Code before the change
     - `after: string` (required) — Code after the change
     - `language: string` — Language label shown in header
@@ -3631,6 +3653,7 @@ When set, an expand/collapse toggle is shown.
     - `isApplying: boolean` = false — Whether the change is currently being applied
     - `isApplied: boolean` = false — Whether the change has been successfully applied
 - **InteractiveGraph** — InteractiveGraph provides a canvas for visualizing node-based data. Ideal for RAG knowledge bases, agent workflows, or state machines.
+  - Import: `import { InteractiveGraph } from "wimui/ai/interactive-graph"`
     - `nodes: Node[]` (required) — Initial nodes
     - `edges: Edge[]` (required) — Initial edges
     - `height: string | number` — Height of the container
@@ -3640,6 +3663,7 @@ When set, an expand/collapse toggle is shown.
     - `showMiniMap: boolean` — Whether to show the minimap
     - `showControls: boolean` — Whether to show controls
 - **MarkdownRenderer** — MarkdownRenderer converts a markdown string into WIM UI components. It uses react-markdown under the hood and applies WIM's typography system. (aka Markdown Render)
+  - Import: `import { MarkdownRenderer } from "wimui/ai/markdown-renderer"`
     - `content: string` (required) — The markdown string to render
     - `baseLevel: (typeof TITLE_SIZE_STEPS)[number]` = "2xl" — Visual size of markdown `h1`. `h2`–`h4` step one Title size down from this,
 clamped at `xs`. Does not change the HTML heading tag — that stays as
@@ -3687,6 +3711,7 @@ where it is (nothing is set to `disabled`).
     - `aria-label: string` — Accessible name for the citation.
     - `aria-labelledby: string` — ID of the element that labels the citation. Takes precedence over `aria-label`.
 - **StreamingText** — Renders text with a typewriter-like animation, ideal for AI chat responses.
+  - Import: `import { StreamingText } from "wimui/ai/streaming-text"`
     - `content: string` (required) — The markdown text content to render
     - `isStreaming: boolean` = false — When true, a blinking cursor is shown at the end of the content
     - `components: Components` — Override the default markdown component renderers
