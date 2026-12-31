@@ -11,6 +11,7 @@ import {
 import { Title } from "../../typography/Title/Title";
 import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { summaryTable } from "../../_internal/chartTableData";
 import { type BarSpan, spanPixel, spanDomain } from "../../_internal/barSpan";
 import styles from "./box-plot.module.scss";
@@ -165,6 +166,7 @@ export const BoxPlot = ({
   "aria-label": ariaLabel,
 }: BoxPlotProps) => {
   const name = ariaLabel ?? title;
+  const fontLoadCount = useFontLoadCount();
   const rows: Row[] = (data ?? []).map((item) => ({
     ...item,
     span: [item.min, item.max] as BarSpan,
@@ -203,6 +205,7 @@ export const BoxPlot = ({
               axisLine={false}
             />
             <YAxis
+              key={fontLoadCount}
               width="auto"
               domain={domain}
               {...CHART_THEME.axis}

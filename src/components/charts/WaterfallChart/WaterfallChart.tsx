@@ -11,6 +11,7 @@ import {
 import { Title } from "../../typography/Title/Title";
 import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { stepTable } from "../../_internal/chartTableData";
 import { type BarSpan, isFiniteNumber } from "../../_internal/barSpan";
 import styles from "./waterfall-chart.module.scss";
@@ -181,6 +182,7 @@ export const WaterfallChart = ({
   "aria-label": ariaLabel,
 }: WaterfallChartProps) => {
   const name = ariaLabel ?? title;
+  const fontLoadCount = useFontLoadCount();
   const rows = toRows(data);
   const table = stepTable(
     rows.map((row) => ({
@@ -221,6 +223,7 @@ export const WaterfallChart = ({
               axisLine={false}
             />
             <YAxis
+              key={fontLoadCount}
               width="auto"
               {...CHART_THEME.axis}
               tickLine={false}

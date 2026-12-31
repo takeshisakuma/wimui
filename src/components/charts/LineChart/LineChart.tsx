@@ -18,6 +18,7 @@ import {
 } from "../../helpers";
 import { type ChartAxisDomain } from "../../helpers";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { seriesTable } from "../../_internal/chartTableData";
 
 import styles from "./line-chart.module.scss";
@@ -87,6 +88,7 @@ export const LineChart = ({
   "aria-label": ariaLabel,
 }: LineChartProps) => {
   const name = ariaLabel ?? title;
+  const fontLoadCount = useFontLoadCount();
   const table = seriesTable(data, xAxisKey, keys);
   return (
     <div
@@ -124,6 +126,7 @@ export const LineChart = ({
             />
             {/* 幅は目盛りの文字に合わせる。44px の固定だったときは、6 桁から左が切れた（T485）。 */}
             <YAxis
+              key={fontLoadCount}
               width="auto"
               domain={yDomain}
               {...CHART_THEME.axis}
