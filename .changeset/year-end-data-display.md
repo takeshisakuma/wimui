@@ -29,3 +29,4 @@ data-display の通読で見つけた不具合を直した。
 - `TreeView`: 絞り込みで開いた枝を、読み上げでも「開いている」と伝える。`TreeView.Item` の開閉ボタンの名前が、英語に固定されていた。
 - `Accordion`: `value` に空白があると、見出しと中身の対応（`aria-controls`・`aria-labelledby`）が切れていた。
 - `VirtualList`: 関数の `ref` を渡すと、スクロールしても中身が替わらなかった。
+- `Kanban`: カードの移動ボタンが、押しているあいだ見た目を変える（マウス操作のとき、変わらなかった）。

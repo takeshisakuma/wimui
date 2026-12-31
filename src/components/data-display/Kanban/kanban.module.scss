@@ -1,3 +1,5 @@
+@use "../../../styles/pressed-mixins" as pressed;
+
 @layer component {
   .root {
     // T218: **スクロール容器は包含ブロックを作ること。** `position: static` のままだと
@@ -165,6 +167,10 @@
 
     &:hover {
       background: var(--wim-color-surface-hover);
+    }
+
+    &:active {
+      @include pressed.tinted;
     }
 
     &:focus-visible {
