@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
@@ -23,6 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const OverflowEscape: Story = {
   render: function Render() {
     const [show, setShow] = useState(false);
+    const triggerRef = useRef<HTMLButtonElement>(null);
     const { t } = useTranslation(ALL_NAMESPACES);
     return (
       <Card
@@ -56,6 +57,7 @@ export const OverflowEscape: Story = {
           </div>
 
           <Button
+            ref={triggerRef}
             onClick={() => setShow(!show)}
             variant="solid"
 
@@ -93,8 +95,11 @@ export const OverflowEscape: Story = {
                   <Box mt="md" style={{ textAlign: "right" }}>
                     <Button
                       size="sm"
-                      onClick={() => setShow(false)}
-
+                      onClick={() => {
+                        setShow(false);
+                        // Portal は描く場所を変えるだけで、フォーカスは面倒を見ない。閉じる側が引き金へ戻す
+                        triggerRef.current?.focus();
+                      }}
                     >{t("story.portal_btn_ok")}</Button>
                   </Box>
                 </Stack>

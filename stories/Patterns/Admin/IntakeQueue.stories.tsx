@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
 import {
@@ -203,6 +203,14 @@ function IntakeQueue({
   const [rejected, setRejected] = useState(0);
   const [cancelling, setCancelling] = useState(false);
 
+  // 一括操作のバーは、選択が空になると、押したボタンごと消える。フォーカスを置いたまま消えると body へ
+  // 落ち、キーボードの利用者はページの先頭からやり直しになるので、続きの作業がある表の先頭へ移す。
+  const gridRef = useRef<HTMLDivElement>(null);
+  const clearSelection = () => {
+    setSelected([]);
+    gridRef.current?.focus();
+  };
+
   const numberFormat = useMemo(
     () => new Intl.NumberFormat(i18n.language),
     [i18n.language],
@@ -402,7 +410,7 @@ function IntakeQueue({
                       okType="danger"
                       onConfirm={() => {
                         setRejected(selected.length);
-                        setSelected([]);
+                        clearSelection();
                       }}
                     >
                       <Button variant="outline" size="sm" intent="danger">
@@ -411,7 +419,7 @@ function IntakeQueue({
                     </Popconfirm>
                   </Toolbar.Group>
                   <Toolbar.Group>
-                    <Button variant="ghost" size="sm" onClick={() => setSelected([])}>
+                    <Button variant="ghost" size="sm" onClick={clearSelection}>
                       {t("intake.bulk_clear")}
                     </Button>
                   </Toolbar.Group>
@@ -465,7 +473,13 @@ function IntakeQueue({
               )}
             </Toolbar>
 
-            <div data-density="compact">
+            <div
+              ref={gridRef}
+              role="group"
+              aria-label={t("intake.grid_label")}
+              tabIndex={-1}
+              data-density="compact"
+            >
               {/* Wide lot grid still overflows at tablet with the default
                   sm (576) card break — md keeps cards below 768. */}
               <DataGrid<Lot>
