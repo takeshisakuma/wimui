@@ -94,6 +94,8 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
   const { t } = useWimTranslation(commonNs);
   const [currentStep, setCurrentStep] = useState(0);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
+  // 測る前（吹き出しはまだ出さない）と、相手が画面に無いと分かったあと（中央に出す）を分ける
+  const [isTargetMissing, setIsTargetMissing] = useState(false);
   // 途中で閉じても、次に開いたときは最初のステップから始める
   const [prevOpen, setPrevOpen] = useState(open);
   if (open !== prevOpen) {
@@ -107,12 +109,14 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
     if (!open || !target) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setTargetRect(null);
+      setIsTargetMissing(false);
       return;
     }
 
     let cancelled = false;
     const apply = (next: DOMRect | null) => {
       if (cancelled) return;
+      setIsTargetMissing(!next);
       setTargetRect((prev) => {
         if (!next) return null;
         if (prev && rectsEqual(prev, next)) return prev;
@@ -184,7 +188,7 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
   const descriptionId = useId();
   const bubbleRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
-  const hasBubble = open && !!step && !!targetRect;
+  const hasBubble = open && !!step && (!!targetRect || isTargetMissing);
 
   // 吹き出しが出たら、進むボタンへフォーカスを移す。FocusTrap の initialFocus には任せない:
   // 吹き出しは対象を測ってから出る（フォントを待つこともある）ので、罠が付いた時点ではまだ無い。
@@ -267,6 +271,10 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
       bubbleStyle.top = targetRect.top + targetRect.height / 2;
       bubbleStyle.transform = "translateY(-50%)";
     }
+  } else {
+    bubbleStyle.top = "50%";
+    bubbleStyle.left = "50%";
+    bubbleStyle.transform = "translate(-50%, -50%)";
   }
 
   return (
@@ -284,24 +292,26 @@ export const Tour = ({ steps, open, onClose, onFinish }: TourProps) => {
           role="dialog"
           aria-modal="true"
           aria-label={step.title}
-          aria-describedby={targetRect ? descriptionId : undefined}
+          aria-describedby={hasBubble ? descriptionId : undefined}
         >
-          {targetRect && (
+          {hasBubble && (
             <>
-              <div
-                className={styles.highlight}
-                style={{
-                  top: targetRect.top - 4,
-                  left: targetRect.left - 4,
-                  width: targetRect.width + 8,
-                  height: targetRect.height + 8,
-                }}
-              />
+              {targetRect && (
+                <div
+                  className={styles.highlight}
+                  style={{
+                    top: targetRect.top - 4,
+                    left: targetRect.left - 4,
+                    width: targetRect.width + 8,
+                    height: targetRect.height + 8,
+                  }}
+                />
+              )}
               <div
                 ref={bubbleRef}
                 className={classNames("wim-tour", styles.bubble)}
                 // 向きはここでしか観測できない。クラスは一つも持たない（位置は inline style）。
-                data-placement={effectivePlacement}
+                data-placement={targetRect ? effectivePlacement : "center"}
                 style={bubbleStyle}
               >
                 <div className={styles.inner}>

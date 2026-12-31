@@ -437,7 +437,7 @@ describe("Tour", () => {
   it("does not paint the bubble before the target is measured (T194)", () => {
     const tsx = readFileSync("src/components/feedback/Tour/Tour.tsx", "utf8");
     expect(tsx).not.toMatch(/if \(!targetRect\) return null/);
-    expect(tsx).toContain("{targetRect && (");
+    expect(tsx).toContain("{hasBubble && (");
     expect(tsx).not.toMatch(/setTimeout\(\s*measure\s*,\s*100\s*\)/);
     expect(tsx).toContain("waitForTargetFonts");
     expect(tsx).toContain("fonts.load");
@@ -457,7 +457,7 @@ describe("Tour", () => {
     expect(tsx).not.toMatch(/addEventListener\(\s*["']loadingdone["']\s*,\s*measure/);
   });
 
-  it("shows the mask before the spotlight when the target is missing (T196)", () => {
+  it("shows the step in the middle, without a spotlight, when the target is missing", () => {
     render(
       <Tour
         steps={[{ target: "#missing", title: "Gone", description: "x" }]}
@@ -465,9 +465,27 @@ describe("Tour", () => {
         onClose={() => {}}
       />,
     );
+    // マスクだけを残すと、画面が暗いまま、説明も進むボタンも出ない
     expect(screen.getByRole("button", { name: "Dismiss tour" })).toBeInTheDocument();
-    expect(screen.queryByText("Gone")).not.toBeInTheDocument();
     expect(document.querySelector(`.${styles.highlight}`)).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Gone" })).toHaveAccessibleDescription("x");
+    expect(document.querySelector(`.${styles.bubble}`)).toHaveAttribute("data-placement", "center");
+    expect(screen.getByRole("button", { name: "Finish" })).toHaveFocus();
+  });
+
+  it("can move past a step whose target is missing", () => {
+    render(
+      <Tour
+        steps={[steps[0], { target: "#missing", title: "Gone", description: "x" }, steps[1]]}
+        open
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Gone")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Step 2")).toBeInTheDocument();
+    expect(document.querySelector(`.${styles.highlight}`)).toBeInTheDocument();
   });
 
   it("does not paint the spotlight until the target font has loaded (T197)", async () => {
