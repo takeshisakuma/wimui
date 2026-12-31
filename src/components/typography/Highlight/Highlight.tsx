@@ -42,6 +42,8 @@ export const Highlight = React.forwardRef<HTMLElement, HighlightProps>(
 
       const queries = (Array.isArray(highlight) ? highlight : [highlight])
         .filter((q) => q.length > 0)
+        // 長い語から当てる。["a", "ab"] の順だと "ab" が "a" だけ光る
+        .sort((a, b) => b.length - a.length)
         .map((q) => q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 
       if (queries.length === 0) return null;

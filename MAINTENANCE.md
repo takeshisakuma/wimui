@@ -438,6 +438,18 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 - 実機のスクリーンリーダーで、まだ聞いていない部品（**人の手が要る**）。**聞いた記録の正本は `src/data/a11y-screen-reader.json`**（T400。ここには列挙を持たない ── 写しは片方だけ直して食い違う）。記録の無い部品が「まだ聞いていない部品」。聞いたら 1 件ずつ足す（部品・日付・読み上げソフト・ブラウザ・結果 `ok` / `fixed` / `fixed-unheard`・出典 `T123` か `MAINTENANCE 7-4 YYYY-MM-DD` か `#123`）。`check:a11y-screen-reader`（audit:docs）が、部品名の実在と出典をたどれることを見る。次に聞く部品は、記録の無い部品のうち、開く・選ぶで中身が変わるものから選ぶ。聞けるストーリーが無いもの: Alert が「あとから現れる」とき・Autosave が切り替わるとき（切り替わるストーリーを足せば聞ける）。**外れが出やすいのは、押してもフォーカスが動かず、中身だけが変わる操作**（2026-10-12 の 28 部品中の外れ 11 のうち 8）
 
 
+**2026-12-31 の通読で見つけた形**（見つけた部品は直した。ほかの部品を同じ手順で測っていない）:
+
+- `src` などの元の値を替えても、失敗・読み込み済みの状態が戻らない（Image・ChatAvatar で起きた）。数え方: `hasError` / `imageError` などの state を持つ部品で、元の prop を替えたときに戻るか
+- 既定値の配列・オブジェクト（`gap = [100, 100]`）が effect の依存に入り、描画のたびに走る（Watermark は無限に再描画していた）。数え方: 引数の既定が `[` か `{` で始まる prop のうち、依存の配列に入るもの
+- 項目の番号を、最初の描画で 1 回だけ決める（Dropdown・CommandPalette・Tabs。無効・絞り込み・StrictMode で番号がずれた）。数え方: 登録の関数が番号を返す部品
+- 押した要素が消えたあと、フォーカスが body へ落ちる（NodeGraph・JsonViewer・MultiSelect・InlineEdit・SignaturePad で起きた）。数え方: 押すと自分が消える・無効になるボタンを押して、`document.activeElement` を見る
+- `touchcancel` / `pointercancel` を聞かず、引きずったままになる（Slider・RangeSlider・Splitter・SwipeAction・PullToRefresh・ImageCompare・SignaturePad で起きた）。数え方: `touchend` / `pointerup` を聞くファイルで、対の cancel が無いもの
+- `transitionend` / `animationend` が、中の要素から上がってきたものまで受ける（Carousel で起きた）。数え方: 受け口で `e.target !== e.currentTarget` を見ていないもの
+- フォームの reset で DOM だけが戻り、部品の state が古い（CheckboxGroup・RadioGroup・SwitchGroup）。`formReset.coverage.test.tsx` は送る値だけを見るので緑だった。数え方: reset のあとにもう一度操作し、`onChange` の回数と値を見る
+- 部品の中の `<form>` の `submit` が、React の木を伝って外側の `<form>` の `onSubmit` まで届く（RichTextEditor）。数え方: `onSubmit=` を書く部品で、`stopPropagation` が無いもの
+- `localStorage` に try なしで触れる（ThemeToggle・Video）。数え方: `localStorage` の grep（2026-12-31 時点で、この 2 部品だけ）
+
 **測り終えた観点の分け先**（2026-10-10・ユーザーとの相談で決めた）。観点は、基本的に 1 回きりの掃除である。直したあとに同じ手順を隔週で流し直しても、ほぼ毎回 0 件になる。**毎回流す価値があるものは、人ではなく CI に流させる。** 測り終えたら、次の 3 つのどれかに分ける。
 
 | 分け先 | 当てはまるもの | 例 |

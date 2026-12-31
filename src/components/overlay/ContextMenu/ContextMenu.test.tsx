@@ -708,4 +708,11 @@ describe("asChild inside a table (T96)", () => {
     await new Promise((resolve) => setTimeout(resolve, 400));
     expect(screen.getByText("Locked")).toBeInTheDocument();
   });
+
+  it("leaves the browser's own menu alone when disabled", () => {
+    const { rerender } = render(<ContextMenu menu={<span />} disabled><span>Area</span></ContextMenu>);
+    expect(fireEvent.contextMenu(screen.getByText("Area"))).toBe(true);
+    rerender(<ContextMenu menu={<span />}><span>Area</span></ContextMenu>);
+    expect(fireEvent.contextMenu(screen.getByText("Area"))).toBe(false);
+  });
 });

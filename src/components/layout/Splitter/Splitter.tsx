@@ -174,11 +174,13 @@ const Splitter = ({
       // タッチイベント（passive: false で preventDefault を有効化）
       window.addEventListener("touchmove", handleMove, { passive: false });
       window.addEventListener("touchend", handleEnd);
+      window.addEventListener("touchcancel", handleEnd);
       return () => {
         window.removeEventListener("mousemove", handleMove);
         window.removeEventListener("mouseup", handleEnd);
         window.removeEventListener("touchmove", handleMove);
         window.removeEventListener("touchend", handleEnd);
+        window.removeEventListener("touchcancel", handleEnd);
       };
     }
   }, [resizingIndex, handleMove, handleEnd]);

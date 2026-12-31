@@ -123,7 +123,8 @@ export const SourceCitationList = React.forwardRef<HTMLDivElement, SourceCitatio
     return (
       <div ref={ref} className={classNames(styles.list, className)} {...props}>
         {sources.map((source, i) => (
-          <SourceCitation key={source.url ?? source.title} index={i + 1} {...source} />
+          // 同じ資料を 2 回引くことがあるので、番号も key に入れる
+          <SourceCitation key={`${source.url ?? source.title}-${i}`} index={i + 1} {...source} />
         ))}
       </div>
     );

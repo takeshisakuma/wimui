@@ -147,8 +147,9 @@ const ContextMenuInner = ({
   };
 
   const handleContextMenu = (e: React.MouseEvent) => {
-    e.preventDefault();
+    // 無効のときは、ブラウザのメニューをそのまま出す（止めると、右クリックで何も起きない）
     if (disabled) return;
+    e.preventDefault();
     // Default context menu triggered by keyboard usually has clientX/Y as 0 or center of element
     const isKeyboard = e.clientX === 0 && e.clientY === 0;
     openMenu(e.clientX, e.clientY, isKeyboard);

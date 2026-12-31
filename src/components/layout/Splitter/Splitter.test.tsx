@@ -181,4 +181,18 @@ describe("Splitter", () => {
     expect(handle).toHaveAttribute("aria-valuenow", "50");
   });
 
+  it("stops resizing when the touch is cancelled", () => {
+    render(
+      <Splitter>
+        <Splitter.Panel>A</Splitter.Panel>
+        <Splitter.Handle />
+        <Splitter.Panel>B</Splitter.Panel>
+      </Splitter>,
+    );
+    const idle = screen.getByTestId("splitter-root").className;
+    fireEvent.touchStart(screen.getByRole("separator"), { touches: [{ clientX: 0, clientY: 0 }] });
+    expect(screen.getByTestId("splitter-root").className).not.toBe(idle);
+    fireEvent.touchCancel(window);
+    expect(screen.getByTestId("splitter-root").className).toBe(idle);
+  });
 });

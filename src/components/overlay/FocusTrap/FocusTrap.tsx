@@ -26,6 +26,11 @@ export type FocusTrapProps = {
   className?: string;
 };
 
+/** 名前でつながったラジオの組。ブラウザは組を 1 つの停止点として扱う */
+const isSameRadioGroup = (a: Element, b: Element) =>
+  a instanceof HTMLInputElement && b instanceof HTMLInputElement &&
+  a.type === "radio" && b.type === "radio" && a.name !== "" && a.name === b.name && a.form === b.form;
+
 /**
  * Utility component that keeps focus inside a region.
  * Used by dialogs, modals, and similar overlays.
@@ -63,9 +68,13 @@ export const FocusTrap = ({
     const getFocusableElements = () => {
       return Array.from(
         root.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          'button, [href], input, select, textarea, summary, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"])',
         ),
-      ).filter((el) => {
+      ).filter((el, _, all) => {
+        // 選ばれたラジオがある組は、そこにしか止まらない
+        if (all.some((other) => other !== el && isSameRadioGroup(other, el) && (other as HTMLInputElement).checked)) return false;
+        // 祖先ごと隠れている要素（畳んだ中身など）には止まらない
+        if (el.checkVisibility && !el.checkVisibility()) return false;
         const style = window.getComputedStyle(el);
         return (
           // Tab で届かない要素は端として数えない。セレクタの `button` / `input` などは tabindex="-1" でも
@@ -109,33 +118,15 @@ export const FocusTrap = ({
       // 根の外にフォーカスがあるときは触らない（入れ子の面は自分の FocusTrap が見る）。
       if (!active || !root.contains(active)) return;
 
-      // いまの要素が停止点の一覧に無いことがある（スクリプトでフォーカスした tabindex="-1" の入れ物など）。
-      // 「一覧の端と同じか」ではなく、「進む方向に停止点が残っているか」で折り返す。
-      const index = focusableElements.indexOf(active as HTMLElement);
-      if (e.shiftKey) {
-        // Shift + Tab
-        const hasPrevious =
-          index >= 0
-            ? index > 0
-            : focusableElements.some(
-                (el) => el.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING,
-              );
-        if (!hasPrevious) {
-          e.preventDefault();
-          lastElement.focus();
-        }
-      } else {
-        // Tab
-        const hasNext =
-          index >= 0
-            ? index < focusableElements.length - 1
-            : focusableElements.some(
-                (el) => active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
-              );
-        if (!hasNext) {
-          e.preventDefault();
-          firstElement.focus();
-        }
+      // 「一覧の端と同じか」ではなく、「進む方向に停止点が残っているか」で折り返す。いまの要素が一覧に
+      // 無いこと（スクリプトでフォーカスした tabindex="-1" の入れ物）も、ラジオの組の途中のこともある。
+      const direction = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+      const hasMore = focusableElements.some(
+        (el) => active.compareDocumentPosition(el) & direction && !isSameRadioGroup(active, el),
+      );
+      if (!hasMore) {
+        e.preventDefault();
+        (e.shiftKey ? lastElement : firstElement).focus();
       }
     };
 
