@@ -279,7 +279,7 @@
     "scheduleView_prop_editable": "イベントを別の時間にドラッグできるかどうか",
     "scheduleView_prop_events": "カレンダーイベントのリスト",
     "scheduleView_prop_initialView": "初期表示モード",
-    "scheduleView_prop_locale": "ロケール文字列（例: \"ja\"、\"pt\"）",
+    "scheduleView_prop_locale": "ロケール文字列（例: \"ja\"、\"pt\"）。省略すると、ライブラリの表示言語に従います。",
     "scheduleView_prop_onDateSelect": "日付/時間範囲が選択された時に呼び出されます",
     "scheduleView_prop_onEventChange": "イベントがリサイズされた時に呼び出されます",
     "scheduleView_prop_onEventClick": "イベントがクリックされた時に呼び出されます",

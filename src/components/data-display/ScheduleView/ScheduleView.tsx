@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { getWimFormatLocale, getWimLocale, subscribeWimLocale } from "@/i18n/instance";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import classNames from "classnames";
@@ -16,6 +17,7 @@ import type {
 } from "@fullcalendar/react";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useEscapeLayer } from "../../_internal/escapeStack";
+import { toIntlLocale } from "../../_internal/weekStart";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import interactionPlugin from "@fullcalendar/react/interaction";
@@ -72,7 +74,7 @@ export interface ScheduleViewProps {
   slotMaxTime?: string;
   /** Duration of each time slot, e.g. "00:30:00" */
   slotDuration?: string;
-  /** Locale string, e.g. "ja", "pt" */
+  /** Locale string, e.g. "ja", "pt". Defaults to the library's current locale. */
   locale?: string;
   /** Whether clicking elsewhere on the page will clear the current selection */
   unselectAuto?: boolean;
@@ -90,8 +92,21 @@ const PLUGINS = [classicThemePlugin, timeGridPlugin, dayGridPlugin, interactionP
  * en と pt-BR で鳴り、ja はロケールが説明を持たないので鳴らない）。期間は見出しに出ているので、名前は文字に揃える。
  */
 function todayTextFor(locale: string): string {
-  return locales.find((l) => l.code === locale.toLowerCase())?.todayText ?? "Today";
+  // FullCalendar と同じ引き当て方: "ja-JP" は "ja" へ落ちる
+  const code = locale.toLowerCase();
+  const match = locales.find((l) => l.code === code) ?? locales.find((l) => l.code === code.split("-")[0]);
+  return match?.todayText ?? "Today";
 }
+
+/**
+ * `locale` を渡さないときは、ほかの部品と同じ表示言語に従う（T484）。内蔵の "pt" はブラジルの
+ * ポルトガル語なので、FullCalendar でもそちらを引く（"pt" はポルトガル本国で、週が月曜から始まる）。
+ */
+const useDefaultLocale = () => {
+  const requested = useSyncExternalStore(subscribeWimLocale, getWimFormatLocale, getWimFormatLocale);
+  const locale = toIntlLocale(requested, getWimLocale());
+  return locale === "pt" ? "pt-BR" : locale;
+};
 
 const buttonClass = (info: ButtonInfo) =>
   classNames(styles.button, info.isSelected && styles.buttonSelected);
@@ -126,7 +141,7 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
       slotMinTime = "08:00:00",
       slotMaxTime = "20:00:00",
       slotDuration = "00:30:00",
-      locale = "en",
+      locale: localeProp,
       className,
       "aria-label": ariaLabelProp,
       ...props
@@ -134,6 +149,8 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
     ref
   ) => {
     const { t } = useWimTranslation(commonNs);
+    const defaultLocale = useDefaultLocale();
+    const locale = localeProp ?? defaultLocale;
     const ariaLabel = ariaLabelProp ?? t("scheduleView.label");
     const calendarRef = useRef<CalendarRef>(null);
     const rootRef = useRef<HTMLDivElement>(null);

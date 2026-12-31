@@ -2846,7 +2846,7 @@ first day, as in `Calendar`.
     - `slotMinTime: string` = "08:00:00" — First hour displayed in the time grid (e.g. "08:00:00")
     - `slotMaxTime: string` = "20:00:00" — Last hour displayed in the time grid (e.g. "20:00:00")
     - `slotDuration: string` = "00:30:00" — Duration of each time slot, e.g. "00:30:00"
-    - `locale: string` = "en" — Locale string, e.g. "ja", "pt"
+    - `locale: string` — Locale string, e.g. "ja", "pt". Defaults to the library's current locale.
     - `unselectAuto: boolean` = true — Whether clicking elsewhere on the page will clear the current selection
     - `className: string` — Additional CSS class
     - `aria-label: string` — Accessible label for the schedule region

@@ -269,7 +269,7 @@
     "scheduleView_prop_editable": "Whether events can be dragged to new times",
     "scheduleView_prop_events": "List of calendar events",
     "scheduleView_prop_initialView": "Initial view mode",
-    "scheduleView_prop_locale": "Locale string, e.g. \"ja\", \"pt\"",
+    "scheduleView_prop_locale": "Locale string, e.g. \"ja\", \"pt\". Defaults to the library's current locale.",
     "scheduleView_prop_onDateSelect": "Called when a date/time range is selected",
     "scheduleView_prop_onEventChange": "Called when an event is resized",
     "scheduleView_prop_onEventClick": "Called when an event is clicked",

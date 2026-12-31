@@ -279,7 +279,7 @@
     "scheduleView_prop_editable": "Se os eventos podem ser arrastados para novos horários",
     "scheduleView_prop_events": "Lista de eventos do calendário",
     "scheduleView_prop_initialView": "Modo de exibição inicial",
-    "scheduleView_prop_locale": "String de locale, ex.: \"ja\", \"pt\"",
+    "scheduleView_prop_locale": "String de locale, ex.: \"ja\", \"pt\". Quando omitido, segue o idioma atual da biblioteca.",
     "scheduleView_prop_onDateSelect": "Chamado quando um intervalo de data/hora é selecionado",
     "scheduleView_prop_onEventChange": "Chamado quando um evento é redimensionado",
     "scheduleView_prop_onEventClick": "Chamado quando um evento é clicado",
