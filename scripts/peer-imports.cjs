@@ -1,5 +1,5 @@
 /**
- * Shared peer-import map for Docgen, unify-imports, and check:imports.
+ * Shared peer-import map for Docgen and check:imports.
  * Charts category uses wimui/charts + recharts; named entries live in
  * src/data/peer-imports.json.
  */
