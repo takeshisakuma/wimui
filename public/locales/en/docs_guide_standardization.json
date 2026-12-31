@@ -216,7 +216,6 @@
     "action_std_note_title": "Note on Legacy Components",
     "std_design_intent_desc": "Reference documentation for architectural standards and design tokens.",
     "std_choice_matrix_desc": "Refer to individual component pages for specific selection criteria.",
-    "std_anatomy_desc": "Technical tokens and global style definitions.",
     "std_content_guidelines_desc": "Follow WIM UI voice and tone guidelines for all text content.",
     "std_motion_spec_desc": "Standard transitions defined in effects tokens.",
     "std_a11y_spec_desc": "All internal tokens are tested for WCAG contrast compliance.",
