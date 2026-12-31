@@ -223,7 +223,7 @@
     "visuallyHidden_prop_children": "表示されないが、スクリーンリーダーには読み上げられるコンテンツ。",
     "watermark_prop_children": "ウォーターマークが重ねられるコンテンツ",
     "watermark_prop_className": "追加のクラス名",
-    "watermark_prop_content": "ウォーターマークのテキスト内容（文字列または複数行）",
+    "watermark_prop_content": "ウォーターマークのテキスト内容（文字列または複数行）。テーマの文字色で描きます。",
     "watermark_prop_gap": "ウォーターマークタイル間の間隔 [x, y]（px）",
     "watermark_prop_height": "ウォーターマーク1タイルの高さ（px）",
     "watermark_prop_image": "テキストの代わりにウォーターマークとして使用する画像 URL",

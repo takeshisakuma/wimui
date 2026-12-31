@@ -223,7 +223,7 @@
     "visuallyHidden_prop_children": "Content that is visually hidden but still read out by screen readers.",
     "watermark_prop_children": "Content overlaid by the watermark",
     "watermark_prop_className": "Additional class names",
-    "watermark_prop_content": "Text content of the watermark (a string or multiple lines)",
+    "watermark_prop_content": "Text content of the watermark (a string or multiple lines). Drawn in the theme's text color.",
     "watermark_prop_gap": "Gap between watermark tiles [x, y] (px)",
     "watermark_prop_height": "Height of a single watermark tile (px)",
     "watermark_prop_image": "Image URL used as the watermark instead of text",

@@ -223,7 +223,7 @@
     "visuallyHidden_prop_children": "Conteúdo visualmente oculto, mas ainda lido pelos leitores de tela.",
     "watermark_prop_children": "Conteúdo sobre o qual a marca d'água é sobreposta",
     "watermark_prop_className": "Nomes de classe adicionais",
-    "watermark_prop_content": "Conteúdo de texto da marca d'água (uma string ou várias linhas)",
+    "watermark_prop_content": "Conteúdo de texto da marca d'água (uma string ou várias linhas). Desenhado na cor de texto do tema.",
     "watermark_prop_gap": "Espaçamento entre os blocos de marca d'água [x, y] (px)",
     "watermark_prop_height": "Altura de um único bloco de marca d'água (px)",
     "watermark_prop_image": "URL da imagem usada como marca d'água em vez de texto",

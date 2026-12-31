@@ -975,7 +975,7 @@ children. Defaults to the built-in "Show hidden tools (n)" (en / ja / pt).
 - **VisuallyHidden** — Hide content visually while keeping it accessible to screen readers (aka Screen Reader Only, SR Only)
     - `children: React.ReactNode` (required) — Content that is visually hidden but still read out by screen readers.
 - **Watermark** — Translucent text or images overlaid on content to indicate ownership or status
-    - `content: string | string[]` — Text content of the watermark (a string or multiple lines)
+    - `content: string | string[]` — Text content of the watermark (a string or multiple lines). Drawn in the theme's text color.
     - `image: string` — Image URL used as the watermark instead of text
     - `width: number` — Width of a single watermark tile (px)
     - `height: number` — Height of a single watermark tile (px)
@@ -2846,7 +2846,7 @@ first day, as in `Calendar`.
     - `slotMinTime: string` = "08:00:00" — First hour displayed in the time grid (e.g. "08:00:00")
     - `slotMaxTime: string` = "20:00:00" — Last hour displayed in the time grid (e.g. "20:00:00")
     - `slotDuration: string` = "00:30:00" — Duration of each time slot, e.g. "00:30:00"
-    - `locale: string` = "en" — Locale string, e.g. "ja", "pt"
+    - `locale: string` — Locale string, e.g. "ja", "pt". Defaults to the library's current locale.
     - `unselectAuto: boolean` = true — Whether clicking elsewhere on the page will clear the current selection
     - `className: string` — Additional CSS class
     - `aria-label: string` — Accessible label for the schedule region

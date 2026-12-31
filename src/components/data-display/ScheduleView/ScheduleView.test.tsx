@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { setWimLocale } from "../../../i18n/instance";
 import { ScheduleView } from "./ScheduleView";
 import { useEscapeLayer } from "../../_internal/escapeStack";
 
@@ -28,10 +29,10 @@ vi.mock("@fullcalendar/react", async () => {
       </button>
     );
   };
-  const FullCalendar = () => {
+  const FullCalendar = ({ locale, todayHint }: { locale: string; todayHint: () => string }) => {
     const [month, setMonth] = useState(true);
     return (
-      <div data-testid="fullcalendar">
+      <div data-testid="fullcalendar" data-locale={locale} data-today={todayHint()}>
         {month && <MoreLink />}
         <button type="button" onClick={() => setMonth(false)}>
           week
@@ -90,6 +91,24 @@ describe("ScheduleView", () => {
   it("renders FullCalendar", () => {
     render(<ScheduleView />);
     expect(screen.getByTestId("fullcalendar")).toBeInTheDocument();
+  });
+
+  it("follows the library's locale, unless one is passed", () => {
+    const { rerender } = render(<ScheduleView />);
+    const calendar = screen.getByTestId("fullcalendar");
+    const now = () => [calendar.dataset.locale, calendar.dataset.today];
+    try {
+      expect(now()).toEqual(["en", "Today"]);
+      act(() => setWimLocale("ja-JP"));
+      expect(now()).toEqual(["ja-JP", "今日"]);
+      // 内蔵の pt はブラジル（日曜始まり）。FullCalendar の "pt" は本国（月曜始まり）
+      act(() => setWimLocale("pt"));
+      expect(now()).toEqual(["pt-BR", "Hoje"]);
+      rerender(<ScheduleView locale="en" />);
+      expect(now()).toEqual(["en", "Today"]);
+    } finally {
+      act(() => setWimLocale("en"));
+    }
   });
 
   it("applies className to the root element", () => {
