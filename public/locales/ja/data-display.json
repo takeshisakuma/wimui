@@ -1,7 +1,5 @@
 {
   "calendar": {
-    "aria_date": "{{year}}年{{month}}月{{day}}日",
-    "title": "{{year}}年 {{month}}月",
     "choose_month": "月を選ぶ",
     "choose_year": "年を選ぶ",
     "months": "{{year}}年の月",

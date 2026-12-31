@@ -19,9 +19,6 @@
   },
   "button": {
     "clear": "クリア",
-    "close": "閉じる",
-    "consistency": "一貫性",
-    "dismiss": "閉じる",
     "label": "ボタン"
   },
   "code_block": {
@@ -71,7 +68,6 @@
     "digit": "{{index}}番目の桁"
   },
   "phone": {
-    "number": "電話番号",
     "select_country": "国を選択",
     "countries": {
       "US": "アメリカ合衆国",
@@ -92,8 +88,7 @@
     "send_label": "送信"
   },
   "select": {
-    "no_options": "該当する選択肢がありません",
-    "option": "項目1"
+    "no_options": "該当する選択肢がありません"
   },
   "tag_input": {
     "input_label": "タグ"
@@ -106,7 +101,6 @@
     "task_todo": "未完了のタスク"
   },
   "source_citation": {
-    "open_source": "ソースを開く",
     "source_label": "ソース {{index}}"
   },
   "terminal": {
