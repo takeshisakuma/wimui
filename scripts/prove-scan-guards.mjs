@@ -25,6 +25,11 @@ const ACTIONS = "public/locales/en/docs_actions.json";
 const TAGINPUT = "stories/form/TagInput/TagInput.stories.tsx";
 const CODE = "stories/typography/Code/Code.stories.tsx";
 const NEWS = "stories/Patterns/Newsroom/Newsroom.stories.tsx";
+const CHOICE = "scripts/choice-matrix-baseline.json";
+// 「直した 1 件」は、一覧に済んだ名前を 1 つ足して作る。実在の決まり文句を目印にすると、
+// 文を書き直すたびに目印が消えてこの実証が落ちる（2026-12-31、CopyButton の文を直して落ちた）。一覧が空でも効く
+const CHOICE_GHOST = '"docs_actions.json :: doc.prove_temp_choice_self_when"';
+const choiceIsEmpty = JSON.parse(fs.readFileSync(CHOICE, "utf8")).known.length === 0;
 const CASES = [
   { guard: "check-ci-paths.js" },
   {
@@ -177,11 +182,11 @@ const CASES = [
   {
     guard: "check-choice-matrix.js",
     name: "1 件書き直して、別の 1 件を同語反復にする（件数は同じ）",
-    file: ACTIONS,
-    find: "When CopyButton functionality with standard options is required.",
-    put: "The reader needs the exact text on the clipboard.",
+    file: CHOICE,
+    find: '"known": [',
+    put: `"known": [${CHOICE_GHOST}${choiceIsEmpty ? "" : ","}`,
     also: [ACTIONS, "One action dominates and the rest are variations of it.", "When SplitButton functionality with standard options is required."],
-    match: /\+ .*splitbutton_choice_self_when[\s\S]*- .*copybutton_choice_self_when/,
+    match: /\+ .*splitbutton_choice_self_when[\s\S]*- .*prove_temp_choice_self_when/,
   },
   { guard: "check-i18n-ignore.js" },
   {
