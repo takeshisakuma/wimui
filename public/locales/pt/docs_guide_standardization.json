@@ -203,7 +203,6 @@
     "state_std_rules_title": "Regras Comuns",
     "state_std_title": "Padronização de Componentes de Área de Estado",
     "std_a11y_spec_desc": "Todos os tokens internos são testados para conformidade de contraste WCAG.",
-    "std_anatomy_desc": "Tokens técnicos e definições de estilo global.",
     "std_best_practices_desc": "Use tokens semânticos em vez de valores codificados.",
     "std_cat_display": "Padronização de Exibição e Informação",
     "std_cat_display_desc": "Padrões para organizar informações e transmitir significados com precisão.",

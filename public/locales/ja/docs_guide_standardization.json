@@ -203,7 +203,6 @@
     "state_std_rules_title": "共通ルール",
     "state_std_title": "ステートエリアコンポーネントの標準化",
     "std_a11y_spec_desc": "すべての内部トークンは、WCAGのコントラスト準拠テスト済みです。",
-    "std_anatomy_desc": "技術的なトークンとグローバルなスタイルの定義です。",
     "std_best_practices_desc": "ハードコードされた値の代わりにセマンティックトークンを使用してください。",
     "std_cat_display": "表示と情報の標準化",
     "std_cat_display_desc": "情報を整理し、意味を正確に伝えるための標準です。",
