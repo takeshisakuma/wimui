@@ -54,8 +54,9 @@ import { Docgen } from "../../Docgen";
 <Canvas of={StatsStories.Flat} />
 
 ## <T k="doc.design_intent_title" />
-<Docgen componentName="Stats" section="anatomy" />
 <p><T k="doc.stats_design_intent" /></p>
+
+<Docgen componentName="Stats" section="anatomy" />
 
 ## <T k="doc.choice_matrix_title" />
 <table>
@@ -154,16 +155,16 @@ import { Docgen } from "../../Docgen";
 <Docgen componentName="Stats" section="props" />
 
 ### <T k="doc.stats_label_props" />
-<Docgen componentName="Stats.Label" section="props" />
+<Docgen componentName="Stats.Label" section="props" heading={false} />
 
 ### <T k="doc.stats_value_props" />
-<Docgen componentName="Stats.Value" section="props" />
+<Docgen componentName="Stats.Value" section="props" heading={false} />
 
 ### <T k="doc.stats_desc_props" />
-<Docgen componentName="Stats.Description" section="props" />
+<Docgen componentName="Stats.Description" section="props" heading={false} />
 
 ### <T k="doc.stats_trend_props" />
-<Docgen componentName="Stats.Trend" section="props" />
+<Docgen componentName="Stats.Trend" section="props" heading={false} />
 
 <Docgen componentName="Stats" section="tokens" />
 

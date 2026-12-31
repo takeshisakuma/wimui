@@ -24,7 +24,7 @@ Storybookのmdxは以下のセクション構成で記載してください。�
 | 7 | A11y Spec（アクセシビリティ仕様） | `## <T k="doc.a11y_spec_title" />` |
 | 8 | Real World Scenarios（ユースケース） | `## <T k="doc.real_world_scenarios_title" />` |
 | 9 | Best Practices（ベストプラクティス） | `## <T k="doc.best_practices_title" />` |
-| 10 | Props（プロパティ一覧） | `<Docgen section="props" />` により見出し込みで自動挿入 |
+| 10 | Props（プロパティ一覧） | `<Docgen section="props" />` により見出し込みで自動挿入。子部品の表の上に `### …` を書くときは `heading={false}` を付ける（見出しが 2 つ並ぶため。`audit-mdx` が落とす） |
 | 11 | デザイントークンの活用 | `<Docgen section="tokens" />` により見出し込みで自動挿入 |
 | 12 | レスポンシブデザインへの対応 | `## <T k="doc.responsive_title" />` |
 | 13 | キーボードナビゲーション | `## <T k="doc.keyboard_nav_title" />` |

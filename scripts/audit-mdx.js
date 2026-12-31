@@ -273,12 +273,15 @@ const emitterNames = Object.keys(HEADING_EMITTERS);
 const emitterRe = new RegExp('<(' + emitterNames.join('|') + ')[ \t\r\n/>]');
 
 [...componentFiles, ...guideFiles].forEach(file => {
-  const src = stripNonProse(fs.readFileSync(file, 'utf8'));
+  const raw = fs.readFileSync(file, 'utf8');
+  const src = stripNonProse(raw);
   const heads = [];
   const at = idx => src.slice(0, idx).split('\n').length;
   for (const m of src.matchAll(/^(#{1,6})\s+/gm)) heads.push({ idx: m.index, lvl: m[1].length, how: 'md' });
   for (const m of src.matchAll(/<h([1-6])[ \t\r\n>]/g)) heads.push({ idx: m.index, lvl: Number(m[1]), how: 'h' + m[1] });
   for (const m of src.matchAll(new RegExp(emitterRe.source, 'g'))) {
+    // `heading={false}` の Docgen は見出しを描かない（子部品の props の表）
+    if (m[1] === 'Docgen' && /^<Docgen[^>]*\sheading=\{false\}/.test(src.slice(m.index))) continue;
     heads.push({ idx: m.index, lvl: HEADING_EMITTERS[m[1]], how: '<' + m[1] + '/>' });
   }
   if (heads.length === 0) return;
@@ -295,6 +298,20 @@ const emitterRe = new RegExp('<(' + emitterNames.join('|') + ')[ \t\r\n/>]');
       allPass = false;
     }
     prev = h.lvl;
+  }
+
+  // 見出しのすぐ下で Docgen がまた見出しを描くと、「デザイントークン」が 2 つ並ぶ
+  // （2027-01-01 に Button で見つかり、5 ページと子部品の props の表 30 か所に在った）。
+  // 間に文があれば、前の節の本文なので数えない。h1 はページの名前なので対象外。
+  for (const m of src.matchAll(/^#{2,6} .+\n\s*(<Docgen[^>]*>)/gm)) {
+    if (/\sheading=\{false\}/.test(m[1])) continue;
+    // src はコード例を空白にしてある。元の文書でも空のときだけ数える
+    const between = raw.slice(m.index, m.index + m[0].length - m[1].length).split('\n').slice(1).join('');
+    if (between.trim() !== '') continue;
+    console.log(
+      `[FAIL] ${file}:${at(m.index)} has a heading directly above <Docgen>, which renders its own heading — remove the MDX heading, or pass heading={false} for a sub-component props table.`,
+    );
+    allPass = false;
   }
 });
 
