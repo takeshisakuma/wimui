@@ -325,4 +325,17 @@ describe("ChatSystemMessage", () => {
     const { container } = render(<ChatSystemMessage>Model changed</ChatSystemMessage>);
     expect(container.querySelector("[role=status],[role=alert],[aria-live]")).toBeNull();
   });
+
+  it("ChatInput: starts from defaultValue", () => {
+    render(<ChatInput defaultValue="draft" />);
+    expect(screen.getByRole("textbox")).toHaveValue("draft");
+  });
+
+  it("ChatAvatar: tries again when src changes after an error", () => {
+    const { rerender } = render(<ChatAvatar src="/broken.png" alt="Ann" />);
+    fireEvent.error(screen.getByRole("img"));
+    expect(screen.queryByRole("img")).toBeNull();
+    rerender(<ChatAvatar src="/ok.png" alt="Ann" />);
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/ok.png");
+  });
 });

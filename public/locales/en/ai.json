@@ -2,5 +2,16 @@
   "ai_label": {
     "text": "AI",
     "name": "AI-generated"
+  },
+  "chat_input": {
+    "placeholder": "Type a message..."
+  },
+  "thought_process": {
+    "title": "Thinking Process"
+  },
+  "usage_meter": {
+    "label": "Tokens",
+    "unit": "tokens",
+    "used_of_max": "{{label}}: {{used}} of {{max}}"
   }
 }

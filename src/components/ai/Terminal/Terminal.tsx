@@ -79,6 +79,12 @@ function parseAnsi(text: string): React.ReactNode {
         Object.assign(next, { color: undefined, bold: undefined });
       } else if (code === 1) {
         next.bold = true;
+      } else if (code === 22) {
+        // 22 は太字の終わり、39 は前景色を既定へ戻す。chalk などは 0 ではなくこちらで閉じるので、
+        // 知らないと、色と太字が行の終わりまで続く
+        next.bold = undefined;
+      } else if (code === 39) {
+        next.color = undefined;
       } else if (ANSI_FG[code]) {
         next.color = ANSI_FG[code];
       }

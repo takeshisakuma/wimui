@@ -2,6 +2,7 @@ import React, { forwardRef, useId } from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { aiNs } from "@/i18n/generated/ai";
 import { formNs } from "@/i18n/generated/form";
 import { ComponentSizeBasic, FeedbackIntent } from "../../../types/tokens";
 import { Icon } from "../../media/Icon/Icon";
@@ -429,12 +430,14 @@ export const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       showAttach = false,
       maxRows = 8,
       className,
+      defaultValue,
+      placeholder,
       ...props
     },
     ref,
   ) => {
-    const { t } = useWimTranslation(commonNs);
-    const [internalValue, setInternalValue] = React.useState("");
+    const { t } = useWimTranslation([commonNs, aiNs]);
+    const [internalValue, setInternalValue] = React.useState(() => String(defaultValue ?? ""));
     const isControlled = props.value !== undefined;
     const value = isControlled ? (props.value as string) : internalValue;
 
@@ -489,7 +492,7 @@ export const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             ref={textareaRef}
             className={styles.field}
             value={value}
-            placeholder={props.placeholder || "Type a message..."}
+            placeholder={placeholder || t("chat_input.placeholder")}
             rows={1}
             {...props}
             // スプレッドのあとに置く。handleInputChange は、中で props.onChange を呼ぶ（T347）。
@@ -547,7 +550,8 @@ export const ChatAvatar = ({
   className,
   ...props
 }: ChatAvatarProps): React.ReactElement => {
-  const [imageError, setImageError] = React.useState(false);
+  // 失敗は src ごとに覚える。真偽値で持つと、src を替えても頭文字のまま戻らない
+  const [failedSrc, setFailedSrc] = React.useState<string>();
   const { t } = useWimTranslation(commonNs);
 
   const alt = altProp || t("chat.user_avatar");
@@ -562,12 +566,12 @@ export const ChatAvatar = ({
       )}
       {...props}
     >
-      {src && !imageError ? (
+      {src && failedSrc !== src ? (
         <img
           src={src}
           alt={alt}
           className={styles.image}
-          onError={() => setImageError(true)}
+          onError={() => setFailedSrc(src)}
         />
       ) : (
         <div className={styles.fallback}>

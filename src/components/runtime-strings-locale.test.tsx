@@ -5,6 +5,9 @@ import { QueryBuilder, type QueryGroup } from "./form/QueryBuilder/QueryBuilder"
 import { PhoneInput } from "./form/PhoneInput/PhoneInput";
 import { Carousel } from "./data-display/Carousel/Carousel";
 import { ThreadList } from "./ai/ThreadList/ThreadList";
+import { ChatInput } from "./ai/ChatUI/ChatUI";
+import { ThoughtProcess } from "./ai/ThoughtProcess/ThoughtProcess";
+import { UsageMeter } from "./ai/UsageMeter/UsageMeter";
 import { ModelSelector } from "./ai/ModelSelector/ModelSelector";
 import { ThemeToggle } from "./form/ThemeToggle/ThemeToggle";
 import { RangeSlider } from "./form/RangeSlider/RangeSlider";
@@ -154,5 +157,19 @@ describe("runtime strings follow the active locale", () => {
     setWimLocale("pt");
     render(<ImageCompare before="a.png" after="b.png" />);
     expect(screen.getByRole("slider", { name: "Arraste para comparar" })).toBeInTheDocument();
+  });
+
+  it("ai: ChatInput / ThoughtProcess / UsageMeter", () => {
+    setWimLocale("ja");
+    render(
+      <>
+        <ChatInput />
+        <ThoughtProcess><span>step</span></ThoughtProcess>
+        <UsageMeter used={10} max={100} />
+      </>,
+    );
+    expect(screen.getByPlaceholderText("メッセージを入力...")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "思考の過程" })).toBeInTheDocument();
+    expect(screen.getByRole("meter", { name: "トークン: 100 中 10" })).toBeInTheDocument();
   });
 });

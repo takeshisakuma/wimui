@@ -1,14 +1,16 @@
 import React from "react";
 import classNames from "classnames";
 import { ComponentSizeBasic } from "../../../types/tokens";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { aiNs } from "@/i18n/generated/ai";
 import { useFormatLocale } from "../../_internal/useFormatLocale";
 import styles from "./usage-meter.module.scss";
 
 /** Labels for internationalization. */
 export type UsageMeterLabels = {
-  /** Leading label (default "Tokens") */
+  /** Leading label (default "Tokens", translated) */
   label?: string;
-  /** Unit appended to the raw counts (default "tokens") */
+  /** Unit appended to the raw counts (default "tokens", translated) */
   unit?: string;
   /** Accessible label describing the meter */
   ariaLabel?: string;
@@ -60,7 +62,8 @@ export const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
     },
     ref,
   ) => {
-    const { label = "Tokens", unit = "tokens", ariaLabel } = labels ?? {};
+    const { t } = useWimTranslation(aiNs);
+    const { label = t("usage_meter.label"), unit = t("usage_meter.unit"), ariaLabel } = labels ?? {};
 
     const locale = useFormatLocale();
     const formatNumber = (n: number): string => n.toLocaleString(locale);
@@ -78,7 +81,7 @@ export const UsageMeter = React.forwardRef<HTMLDivElement, UsageMeterProps>(
       : `${formatNumber(used)} ${unit}`;
 
     const resolvedAriaLabel =
-      ariaLabel ?? (hasMax ? `${label}: ${used} of ${max}` : `${label}: ${used}`);
+      ariaLabel ?? (hasMax ? t("usage_meter.used_of_max", { label, used, max }) : `${label}: ${used}`);
 
     const showTrack = showBar && hasMax;
 

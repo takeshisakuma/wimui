@@ -38,12 +38,12 @@ describe("StreamingText", () => {
   it("announces the finished text once when streaming ends", () => {
     const { container, rerender } = render(<StreamingText content="Hel" isStreaming />);
     const region = screen.getByRole("status");
-    rerender(<StreamingText content="Hello **world**" isStreaming />);
+    rerender(<StreamingText content="Hello  **sunny** seas" isStreaming />);
     expect(region).toBeEmptyDOMElement();
-    rerender(<StreamingText content="Hello **world**" isStreaming={false} />);
+    rerender(<StreamingText content="Hello  **sunny** seas" isStreaming={false} />);
     expect(container.firstChild).not.toHaveAttribute("aria-busy");
     expect(screen.getByRole("status")).toBe(region);
-    expect(region).toHaveTextContent(/^Hello world$/);
+    expect(region).toHaveTextContent(/^Hello sunny seas$/);
   });
 
   it("does not announce text that was already complete when it was placed", () => {

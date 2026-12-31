@@ -1,5 +1,5 @@
 import React from "react";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
@@ -48,63 +48,66 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   className,
 }) => {
   const { t } = useWimTranslation(formNs);
+  // 描画のたびに作ると、React には別の部品に見えて本文が丸ごと作り直される
+  // （開いた CodeBlock が閉じ、文字の選択も消える）
+  const components = React.useMemo<Components>(
+    () => ({
+      /* T160: HTML の段は markdown のまま。動かすのは Title の size だけ。
+         既定 2xl は従来の h1→2xl / h2→xl / h3→lg / h4→md。ページ見出しが
+         md なら baseLevel="md" で ## が sm になり、本文が見出しを上回らない。 */
+      h1: ({ children }) => <Title tag="h1" size={sizeForMarkdownHeading(1, baseLevel)} className={styles.heading}>{children}</Title>,
+      h2: ({ children }) => <Title tag="h2" size={sizeForMarkdownHeading(2, baseLevel)} className={styles.heading}>{children}</Title>,
+      h3: ({ children }) => <Title tag="h3" size={sizeForMarkdownHeading(3, baseLevel)} className={styles.heading}>{children}</Title>,
+      h4: ({ children }) => <Title tag="h4" size={sizeForMarkdownHeading(4, baseLevel)} className={styles.heading}>{children}</Title>,
+      p: ({ children }) => <Text className={styles.paragraph}>{children}</Text>,
+      a: ({ href, children }) => <Link href={href}>{children}</Link>,
+      blockquote: ({ children }) => <Blockquote>{children}</Blockquote>,
+      ul: ({ children }) => <ul className={styles.list}>{children}</ul>,
+      ol: ({ children, start }) => <ol className={styles.list} start={start}>{children}</ol>,
+      li: ({ children }) => <li className={styles.listItem}>{children}</li>,
+      code: ({ children }) => <code className={styles.inlineCode}>{children}</code>,
+      // コードの塊は pre で受ける。code の側で言語の有無から見分けると、言語を書かない ``` が
+      // 行の中のコードの見た目になり、書いた塊は pre の中に div が入る
+      pre: ({ children }) => {
+        const code = React.Children.toArray(children)[0];
+        const { className: codeClass, children: text } = React.isValidElement<React.ComponentProps<"code">>(code)
+          ? code.props
+          : { className: undefined, children };
+        return (
+          <CodeBlock
+            code={String(text ?? "").replace(/\n$/, "")}
+            language={/language-(\S+)/.exec(codeClass || "")?.[1]}
+            className={styles.codeBlock}
+          />
+        );
+      },
+      table: ({ children }) => (
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>{children}</table>
+        </div>
+      ),
+      // style は、列の揃え（`:-:` / `--:`）
+      th: ({ children, style }) => <th className={styles.th} style={style}>{children}</th>,
+      td: ({ children, style }) => <td className={styles.td} style={style}>{children}</td>,
+      // GFM タスクリストの checkbox は remark-gfm が名無しで出力するため
+      // 状態を表す aria-label を補う（axe: label）
+      input: ({ type, checked, disabled }) =>
+        type === "checkbox" ? (
+          <input
+            type="checkbox"
+            checked={checked}
+            disabled={disabled}
+            readOnly
+            aria-label={checked ? t("markdown.task_done") : t("markdown.task_todo")}
+          />
+        ) : null,
+    }),
+    [baseLevel, t],
+  );
+
   return (
     <div className={classNames("wim-markdown-renderer", styles.root, className)}>
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        components={{
-          /* T160: HTML の段は markdown のまま。動かすのは Title の size だけ。
-             既定 2xl は従来の h1→2xl / h2→xl / h3→lg / h4→md。ページ見出しが
-             md なら baseLevel="md" で ## が sm になり、本文が見出しを上回らない。 */
-          h1: ({ children }) => <Title tag="h1" size={sizeForMarkdownHeading(1, baseLevel)} className={styles.heading}>{children}</Title>,
-          h2: ({ children }) => <Title tag="h2" size={sizeForMarkdownHeading(2, baseLevel)} className={styles.heading}>{children}</Title>,
-          h3: ({ children }) => <Title tag="h3" size={sizeForMarkdownHeading(3, baseLevel)} className={styles.heading}>{children}</Title>,
-          h4: ({ children }) => <Title tag="h4" size={sizeForMarkdownHeading(4, baseLevel)} className={styles.heading}>{children}</Title>,
-          p: ({ children }) => <Text className={styles.paragraph}>{children}</Text>,
-          a: ({ href, children }) => <Link href={href}>{children}</Link>,
-          blockquote: ({ children }) => <Blockquote>{children}</Blockquote>,
-          ul: ({ children }) => <ul className={styles.list}>{children}</ul>,
-          ol: ({ children }) => <ol className={styles.list}>{children}</ol>,
-          li: ({ children }) => <li className={styles.listItem}>{children}</li>,
-          code({ className, children, ...props }) {
-            const match = /language-(\w+)/.exec(className || "");
-            const isInline = !match;
-            if (isInline) {
-              return (
-                <code className={styles.inlineCode} {...props}>
-                  {children}
-                </code>
-              );
-            }
-            return (
-              <CodeBlock
-                code={String(children).replace(/\n$/, "")}
-                language={match[1]}
-                className={styles.codeBlock}
-              />
-            );
-          },
-          table: ({ children }) => (
-            <div className={styles.tableWrapper}>
-              <table className={styles.table}>{children}</table>
-            </div>
-          ),
-          th: ({ children }) => <th className={styles.th}>{children}</th>,
-          td: ({ children }) => <td className={styles.td}>{children}</td>,
-          // GFM タスクリストの checkbox は remark-gfm が名無しで出力するため
-          // 状態を表す aria-label を補う（axe: label）
-          input: ({ type, checked, disabled }) =>
-            type === "checkbox" ? (
-              <input
-                type="checkbox"
-                checked={checked}
-                disabled={disabled}
-                readOnly
-                aria-label={checked ? t("markdown.task_done") : t("markdown.task_todo")}
-              />
-            ) : null,
-        }}
-      >
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {content}
       </ReactMarkdown>
     </div>
