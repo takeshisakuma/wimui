@@ -329,7 +329,7 @@
     "content_guideline_2": "`title` é para rótulos curtos (~20 caracteres); `caption` para informações complementares (~50 caracteres).",
     "design_intent": "O Gallery foi projetado não apenas como uma grade de imagens, mas como um componente interativo de seleção de mídia com estado de seleção. Ativar `selectable` muda para o modo de seleção múltipla e ações em massa, cobrindo o caso de uso de \"gerenciar e operar\", diferente do Masonry (foco em layout) e do Lightbox (foco em navegação).",
     "keyboard_desc": "Teclas de seta para mover o foco, Espaço para alternar a seleção quando selecionável, Enter (ou o clique na foto) para disparar `onItemClick`, Ctrl/Cmd+A para selecionar tudo, Escape para limpar a seleção, Home/End para ir ao primeiro/último.",
-    "responsive_desc": "Usa container queries. Alterna automaticamente para 2 colunas em `sm` e 1 coluna em `xs`. A prop `columns` é refletida com base na largura real do componente, não na largura da viewport.",
+    "responsive_desc": "O número de colunas depende da largura do lugar onde a Gallery está, não da tela: no máximo duas abaixo de 576px e uma abaixo de 480px. Acima disso, vale o valor de `columns`.",
     "scenario_1": "Biblioteca de mídia: seleção múltipla de imagens para exclusão em massa, download ou marcação em painel administrativo",
     "scenario_2": "Seletor de arquivos: seleção múltipla de arquivos para operações de upload ou anexo",
     "scenario_3": "Álbum de fotos: aplicar ações em massa como curtir ou compartilhar em fotos selecionadas",

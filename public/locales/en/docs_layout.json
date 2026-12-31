@@ -506,7 +506,7 @@
     "variation_editable": "Edit Mode",
     "variation_editable_desc": "Clicking the edit button shows a remove button on each widget and an \"Add Widget\" button.",
     "variation_two_col": "Two Columns",
-    "responsive_desc": "Uses container queries. Auto-switches to 2 columns at `md` and 1 column at `sm`. The `columns` prop is passed to the `--dashboard-columns` CSS custom property.",
+    "responsive_desc": "The number of columns follows the width of the place where the Dashboard sits, not the screen: at most two columns below 768px, and one below 576px. Above that, `columns` is used as is.",
     "keyboard_desc": "Tab key to move between interactive elements in widgets and the edit button. Enter/Space to activate focused buttons (edit toggle, remove, add)."
   }
 }
