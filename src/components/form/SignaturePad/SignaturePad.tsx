@@ -200,8 +200,13 @@ export const SignaturePad = ({
     return () => window.removeEventListener("mouseup", handleMouseUp);
   }, []);
 
+  // ボタンそのものを押したときだけ消す。部品ごと <label> で囲むと、描き終わりの click やラベルの文字の
+  // click で、ブラウザが中の最初のボタン（＝これ）も押したことにする
+  const clearIntentRef = useRef(false);
+
   const clear = () => {
-    // 描く動きがボタンの上で終わっても click は起きない（押した要素と離した要素が違う）
+    if (!clearIntentRef.current) return;
+    clearIntentRef.current = false;
     if (disabled || isEmpty || !canvasRef.current) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -265,6 +270,12 @@ export const SignaturePad = ({
             variant="outline"
             size="sm"
             data-testid="signature-clear"
+            onMouseDown={() => {
+              clearIntentRef.current = true;
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") clearIntentRef.current = true;
+            }}
             onClick={clear}
             disabled={disabled}
             // 消すと空になる。disabled にすると、押したボタンからフォーカスが外れる

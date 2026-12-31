@@ -4,6 +4,7 @@ import { describe, it, expect, vi } from "vitest";
 import { act, createEvent, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as Form from "../../form";
+import { Label } from "../typography/Label/Label";
 import { RichTextEditor } from "../form/RichTextEditor/RichTextEditor";
 import { trimFloat } from "../../utilities/slider-utils";
 
@@ -305,11 +306,15 @@ describe("SignaturePad", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
     vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:x");
     const onChange = vi.fn();
-    render(<Form.SignaturePad onChange={onChange} />);
+    render(<Label label="Sign here"><Form.SignaturePad onChange={onChange} /></Label>);
     const canvas = screen.getByTestId("signature-canvas");
     fireEvent.mouseDown(canvas);
     fireEvent.mouseMove(canvas);
     fireEvent.mouseUp(canvas);
+    // <label> の中の click は、最初のボタン（「消す」）へも届く。描いたものは残る
+    fireEvent.click(canvas);
+    fireEvent.click(screen.getByText("Sign here"));
+    expect(ctx.clearRect).not.toHaveBeenCalled();
     const clear = screen.getByTestId("signature-clear");
     clear.focus();
     await userEvent.keyboard("{Enter}");

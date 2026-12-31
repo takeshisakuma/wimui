@@ -85,6 +85,18 @@ test.describe("SignaturePad", () => {
       await expect(clearButton).toBeDisabled();
     });
 
+    test("the clear button works from the keyboard, and keeps focus", async ({ page }) => {
+      await page.goto(STORY_URL(DEFAULT_STORY), { waitUntil: "networkidle" });
+      const clearButton = page.getByTestId("signature-clear");
+
+      await drawOnCanvas(page, page.getByTestId("signature-canvas"), 50, 50, 150, 100);
+      await expect(clearButton).toBeEnabled();
+      await clearButton.focus();
+      await page.keyboard.press("Enter");
+      await expect(clearButton).toBeDisabled();
+      await expect(clearButton).toBeFocused();
+    });
+
     test("canvas is transparent after clearing", async ({ page }) => {
       await page.goto(STORY_URL(DEFAULT_STORY), { waitUntil: "networkidle" });
       const canvas = page.locator('[data-testid="signature-canvas"]');
