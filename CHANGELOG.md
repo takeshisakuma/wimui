@@ -1,5 +1,187 @@
 # wimui
 
+## 0.97.0
+
+### Minor Changes
+
+- ae92628: **画面や器の幅がちょうど境界（480・576・768・992・1200px）のとき、「狭い側」に入らなくなった。** `useBreakpointDown("md")` は 768px ちょうどで false になり、`useBreakpointUp("md")` と同時に true になることはない。以前は両方が true で、狭い画面用と広い画面用のメニューが同時に出た。
+
+  部品の CSS も同じ境界にそろえた。**縦向きの iPad（768px）では、`Sidebar`・`AppShell`・`Navbar`・`HamburgerMenu`（`visibleBelow="md"`）が、狭い画面用から広い画面用の表示に変わる。** 境界より 1px でも狭い幅の表示は変わらない。
+
+  自分の CSS で `@media (max-width: 768px)` と書いて部品に合わせている場合は、`@media (max-width: 767.98px)` に直す。
+
+- ae92628: **`GanttChart` の棒が、終了日（`endDate`）を含むようになった。2 日以上の作業は、棒が 1 日分長くなる。** 1 日から 5 日の作業は、5 日の列の終わりまで伸びる（以前は 4 日の列まで。1 日だけの作業と、翌日に終わる作業が同じ長さだった）。
+
+  作業の終わりを「翌日の日付」で渡しているアプリでは、棒が 1 日長く見える。`endDate` には、作業の最後の日を渡す。
+
+- ae92628: `Rating` の星と読み取り専用の読み上げ名（"3 stars"・"Rating: 3 out of 5"）と、`JsonViewer` の件数（"12 items"・"3 keys"）が、表示言語に従う。以前は英語の固定だった。**表示言語を日本語やポルトガル語にしているアプリでは、文言が英語から変わる。** 英語の文言は変わらない。`Rating` は、`labels` を渡していればそちらを優先する。
+- b4eb93e: `ScheduleView` は、`locale` を渡さなければ、ほかの部品と同じ表示言語（`setWimLocale` など）に従う。以前は英語の固定だった。**表示言語を日本語やポルトガル語にしていて `locale` を渡していないアプリでは、見出しとボタンが英語から変わる。** 英語のままにするには `locale="en"` を渡す。
+
+  「今日」ボタンの読み上げ名は、`"ja-JP"` のような地域つきの `locale` でも、見えている文字と揃う。
+
+### Patch Changes
+
+- c3ca084: ai の部品の、通読で見つけた不具合をまとめて直した。
+
+  - `StreamingText`: 書き上がった本文の読み上げから、小文字の s がすべて消えていた（"sunny" が "unny" になる）。
+  - `MarkdownRenderer`: 親が描き直すたびに本文が丸ごと作り直され、開いた `CodeBlock` が閉じていた。言語を書かない ``` も `CodeBlock` で描く（以前は行の中のコードの見た目）。`3.` から始まる番号付きリストの番号・表の列の揃え・`c++` のような言語名を捨てない。
+  - `Terminal`: ANSI の 39（既定の色）と 22（太字の終わり）に従う。以前は、色と太字が行の終わりまで続いた。
+  - `CodeBlock`: `showCopy={false}` で言語もファイル名も無いとき、`maxLines` で畳んだ残りを開くボタンが出なかった。
+  - `ThoughtProcess`: 閉じた中のリンクに Tab で入ってしまわないようにした。`isCollapsible={false}` のときは、`defaultExpanded` に関係なく開いておく。
+  - `ChatInput`: `defaultValue` が効く。
+  - `ChatAvatar`: 画像の読み込みに失敗したあと、`src` を替えると読み直す。
+  - `ChatInput` の案内文・`ThoughtProcess` の題・`UsageMeter` のラベルと単位の既定の文言が、表示言語（en / ja / pt）に従う。渡した文言は、これまで通り優先する。
+
+- b4eb93e: `Calendar`・`RangeCalendar`: 外から渡した `value`（範囲は開始日）が別の月の日に替わったら、その月を表示する。以前は元の月のままで、選んだ日が見えなかった。利用者が月を送って見ているあいだは動かさない。
+- 985d521: ダークとプリセットの色・角丸・影が、付け方によって違っていたのを揃えた。
+
+  - OS の設定に従うダークで、`data-wim-preset` の角丸と primary が効かず、既定の値のままだった。影も、`data-theme="dark"` を明示したときより薄かった。
+  - ページの一部だけに `data-theme="dark"` を付けたとき、影・`CalendarHeatmap` の濃淡・タイムラインの線がライトの色のままだった。その中で、プリセットや、自分で上書きしたテーマに関係のないトークン（角丸など）が既定に戻ることもなくなった。
+  - ページの一部だけに `data-wim-preset` を付けたとき、ボタンのホバーやフォーカスの輪など、primary から作る色が既定の青のままだった。
+  - ダークの `--wim-color-primary-soft` が、決め打ちの青ではなく primary に追従する。
+
+  OS に従うダークのセレクタは `:root:where(:not([data-theme="light"]))` になり、`:root` や `[data-theme="dark"]` と同じ詳細度になった。`:root` で上書きしたトークンは、`styles.css` より後ろに書いてあれば、OS に従うダークでも効く。
+
+- 379e6c4: The show/hide button of `PasswordInput` and the toggle of a `Spoiler` that starts expanded keep focus when pressed (the button used to be recreated, so focus fell back to the page). `Carousel` no longer slides on a plain tap after a swipe that the browser cancelled.
+- 985d521: 全部品のスタイルの通読で見つけた不具合を直した。
+
+  - `Grid`・`SimpleGrid`・`Stack`: 入れ子の内側が、外側のブレークポイント別の列数・向き・間隔を受け継いでいた（内側の `cols={2}` が 4 列になる）。
+  - `Dashboard`: `columns` を超える `span` を列数に丸める。`columns={1}` が、中くらいの幅で 2 列に増えなくなった。
+  - `Alert`・`Toast`・`Notification`: 長い文字が閉じるボタンの下に潜っていた。
+  - `Video`: 独自の操作部がホバーでしか出ず、キーボードでは見えなかった。`Video`・`Audio` の再生位置は、フォーカスの輪郭が出て、押せる高さが 4px から 24px になった。
+  - `BackTop`: 見えないあいだも Tab で止まっていた。
+  - `Table`: `striped` の奇数行で、選択中の色が見えなかった。
+  - `Timeline`: アイコン付きの点で `warning`・`info`・`neutral` の色が付いていなかった。
+  - `SwipeAction`: `intent` を省いた操作と `neutral` の文字が、薄い地に白で読めなかった。ダークの `danger`・`warning` の文字色も、ほかの部品と揃えた。
+  - `LoadingOverlay`: `backdropVariant="light"` の文言が白で読めなかった。
+  - `Marquee`: `vertical` で複製が横に並び、2 周目が空になっていた。高さは親に合わせる。
+  - `FloatButton`: 左端に置いたとき、説明が画面の外に出ていた。
+  - `Badge`: 点だけの表示の大きさが sm・lg より md のほうが小さかった。sm・md・lg の順に大きくなる（既定の md は約 5px から約 6px）。
+  - `List`: 英単語が途中で折り返されていた。
+  - `Span`: 押せないのに、カーソルが指の形になっていた。
+  - `Title`: 大きいサイズが、Chrome 139 以前などで本文の大きさまで縮んでいた。
+  - `BottomSheet`・`CommandPalette`: スマホでアドレスバーが出ているあいだ、画面より高くならない。
+
+- ae92628: 年末の通読で見つけた残りを直した。
+
+  - `AreaChart`・`BarChart`・`LineChart`・`ScatterChart`・`WaterfallChart`・`BoxPlot`・`CandlestickChart`: 縦軸の幅を目盛りの文字に合わせる。44px の固定だったので、6 桁から左が切れていた。小さい数では軸が狭くなり、その分だけ図が広がる。
+  - `InputMask`・`CreditCardInput`: 途中を直しても、カーソルが末尾へ飛ばない。
+  - `Slider`・`RangeSlider`: 矢印キーなどで値を変えたときも、キーを離したら `onAfterChange` を 1 回呼ぶ（以前はドラッグのときだけ）。
+  - `Splitter`: 取っ手の動ける範囲（`aria-valuemin`・`aria-valuemax`）が、両側の面の `minSize`・`maxSize` を反映する。以前は 0 と 100 の固定だった。
+
+- 2c34850: The sleep timer button of `Audio` and the fallback name of an untitled `Video` playlist item now follow the display language (they were always English). `QueryBuilder` takes `labels.andLabel`, `labels.orLabel` and `labels.notLabel`, so you can reword AND / OR / NOT (they stay AND / OR / NOT in every language by default). The tooltip of `Heatmap` shows the number without the untranslated word "Value:". A few rules of `Tabs` and `Lightbox` that sat outside `@layer component` are now inside it, so your own styles can override them.
+- b4eb93e: `Watermark` の文字を、テーマの文字色で描く。黒の固定だったので、dark の地ではほとんど見えなかった。テーマを切り替えると描き直す。light の見た目は変わらない。
+- c3ca084: data-display の通読で見つけた不具合を直した。
+
+  **操作**
+
+  - `Carousel`: 表示中の番号の点を押すと、以後の操作が効かなくなっていた。中の要素のアニメーションの終わりを、スライドの終わりと取り違えていた。`loop={false}` で複数を見せるとき、最後のほうの点で右に空きが出ていた。
+  - `Kanban`: ドラッグを取り消しても、カードがドラッグ中の見た目のままだった。`id` に `:` があると別のカードとして通知していた。盤の外から落とした文字では `onMove` を呼ばない。
+  - `SortableList`: 最後の項目の下矢印と、無効の項目へのドロップで `onSortEnd` を呼ばない。
+  - `PullToRefresh`: ページや外側の一覧が下へ進んでいるとき、指で上へ戻る動きを奪っていた。途中で取り消されたタッチでは更新しない。
+  - `SwipeAction`: タッチが取り消されると、途中の位置で止まっていた。
+  - `TreeView`: 無効の項目を Enter / Space で選べた。仮想化した木で、Home / End の行き先へフォーカスが移らなかった。
+  - `TreeDiagram`: 選んだ項目が畳んだ枝の中にあると、Tab で入れなかった。
+  - `NodeGraph`・`JsonViewer`: 名前や値の入力を終えると、フォーカスが文書の先頭へ落ちていた。
+  - `Table.Head`: `sortable` のとき、渡した `onClick` を捨てない。
+
+  **データ**
+
+  - `DataGrid`: 「すべて選択」が、ほかのページの選択を消していた。`infiniteScroll` は、描画のたびに `onLoadMore` を呼ばない。
+  - `InfiniteScroll`: 読み込み中（`loading`）は `onLoadMore` を呼ばない。
+  - `JsonViewer`: 項目を消したあとなどに、古い値で上書きすることがあった。数として読めない入力は捨てる（前は `null` 相当の `NaN` や 0 になった）。「項目を足す」が、既にある `new_key` を消していた。値を変えずに編集を終えたときは `onChange` を呼ばない。
+
+  **表示**
+
+  - `QRCode`: `renderAs="canvas"` で、既定の色だと全面が黒くなり読み取れなかった。
+  - `RelativeTime`: 「60 秒前」「24 時間前」ではなく、「1 分前」「昨日」と出す。
+  - `TreeView`: 絞り込みで開いた枝を、読み上げでも「開いている」と伝える。`TreeView.Item` の開閉ボタンの名前が、英語に固定されていた。
+  - `Accordion`: `value` に空白があると、見出しと中身の対応（`aria-controls`・`aria-labelledby`）が切れていた。
+  - `VirtualList`: 関数の `ref` を渡すと、スクロールしても中身が替わらなかった。
+  - `Kanban`: カードの移動ボタンが、押しているあいだ見た目を変える（マウス操作のとき、変わらなかった）。
+
+- c3ca084: form の通読で見つけた不具合を直した。
+
+  **フォームとしての動き**
+
+  - `RadioGroup`・`CheckboxGroup`・`SwitchGroup`: フォームの reset で見た目だけが戻り、持っている値は古いままだった（次の操作が無視されたり、前の選択が復活したりした）。`CreditCardInput` は値が、`CounterTextarea` は文字数が戻らなかった。
+  - `Combobox`: 候補を選ぶ Enter で、囲んでいるフォームまで送信していた。
+  - `RichTextEditor`: リンク・画像のダイアログの決定が、外側の `<form>` の `onSubmit` を呼んでいた。
+  - `Slider`・`RangeSlider`: 無効のときは値を送らない（素の無効の入力欄と同じ）。
+
+  **入力**
+
+  - `InputMask`: 末尾の区切りが足し直され、Backspace で消せなかった。`+81 99` のように固定の数字を含むマスクで、打つたびに数字が重なっていた。
+  - `OtpInput`: 値を制御しているとき、途中の桁を消すと残りの桁が左へずれた。貼り付けた文字の空白とハイフンを落とす。
+  - `RangeSlider`: キーで動かしたあとに線を押すと、もう片方のつまみが前の位置へ戻っていた。
+  - `Slider`・`RangeSlider`: 小数の `step` で `0.30000000000000004` のような値を渡さない。取り消されたタッチでドラッグを終える。右クリックでは動かさない。
+  - `Dropzone`: `multiple` でないときは、落とした最初の 1 つだけを受ける。文字やリンクを落としても、選んだファイルを消さない。中の文字の上を通っても、強調が点滅しない。
+  - `Mentions`: `onClick`・`onFocus` などが 2 回呼ばれていた。改行でも候補を閉じる。
+
+  **キーボードと読み上げ**
+
+  - `SignaturePad`: 「消す」がキーボードで効かなかった。
+  - `RadioGroup`: `name` を渡さないとき、矢印キーで選択肢を移れなかった。内部の名前を付けるので、`name` なしのグループも `FormData` に自動の名前で入る。
+  - `MultiSelect`: 選んだ項目の削除ボタンで Enter を押すと、削除されずに一覧が開いていた。
+  - `MultiSelect`・`InlineEdit`: 押した要素が消えたあと、フォーカスが文書の先頭へ落ちていた。
+  - `Select`: グループと検索を併せて使うと、光っている候補と Enter で選ばれる候補がずれることがあった。
+  - `Rating`: 半分の星で Enter を押すと、切り上げられていた。
+  - `ToggleGroup`: 矢印キーで選択中の項目へ移ると、選択が外れることがあった。
+  - `RadioGroup`・`CheckboxGroup`・`Menubar`: 値に空白があると、名前や説明の対応が切れていた。
+  - `Combobox`・`OtpInput`: 「見つかりません」と桁の名前の既定が、英語に固定されていた。
+
+  **その他**
+
+  - `ThemeToggle`・`Video`: ブラウザの保存先を使えない設定で、描画ごと落ちていた。
+  - 全部品: `ref` に、後始末を返す関数（React 19）を渡したとき、外れるときに後始末を呼ぶ。前は呼ばずに `null` を渡していた。
+  - `wimui/rhf`: メッセージの無いエラーで、入力欄の要素の中までメッセージを探しに行くことがあった。
+
+  **そのほかの部品**
+
+  - `FocusTrap`（`Dialog`・`Drawer` など）: 最後がラジオの組のとき、Tab でフォーカスが外へ出ていた。`<summary>` と、操作部のある動画・音声にも Tab で届く。
+  - `ContextMenu`: `disabled` のとき、ブラウザの右クリックのメニューを出す（前は何も出なかった）。
+  - `Splitter`: 取り消されたタッチで、幅の変更を終える。
+  - `Highlight`: `["type", "typescript"]` のように重なる語では、長いほうを光らせる。
+  - `SourceCitationList`: 同じ資料を 2 回並べても、React の警告を出さない。
+
+- c3ca084: 全部品の通読で見つけた不具合を直した（overlay・navigation・layout・feedback・charts・media）。
+
+  **操作**
+
+  - `Dropdown`: 無効の項目があるとき、矢印キーが項目を飛ばしていた（React の StrictMode では、無効の項目が無くても）。
+  - `CommandPalette`: 絞り込んだあとの Enter が効かず、無効の項目があると別の項目を選んでいた。
+  - `Pagination`: `siblingCount` が 2 以上のとき、ページ番号が 1 つも出ない・同じページが省略記号に隠れることがあった。0 件のとき「次へ」が押せて「1 / 0」と出ていた。省略記号を出すかどうかの境目は `siblingCount * 2 + 5` ページ（前は `siblingCount + 5`）。
+  - `Menubar`: 矢印キーで無効のメニューを開けていた。`Menubar`・`Tabs` は、途中に足した項目も並びの順に移る。
+  - `Tabs`: `value` に空白があると、タブと中身の対応（`aria-controls`・`aria-labelledby`）が切れていた。
+  - `BackTop`・`Navbar.MenuItem`: Space でページも下へ送られていた。中のリンクで Enter を押すと 2 回動いていた。
+  - `ContextMenu`: 無効の項目と区切りを押しても閉じない。
+  - `Anchor`: Ctrl / ⌘ を押したクリックと、ページの中に行き先が無いリンクをブラウザに任せる。位置を指定した親の中の節と、`%E3%81%82` の形の href でも正しく移る。
+  - `Dropdown`・`Menubar`・`Menu.Item`: 渡した `onClick`・`onKeyDown`・`onFocus` を捨てない（`Menu.Item` は、渡すと部品の処理が消えていた）。
+  - `Anchor`・`BackTop`・`FloatButton`・`Select`・`Cascader`: 「視差効果を減らす」の設定では、スクロールを動かさずすぐ移す。
+
+  **表示**
+
+  - `Watermark`: 既定の `gap`・`offset`（と直書きの配列）で、描き直しが止まらなかった。文と画像を外すと、透かしも消える。
+  - `GanttChart`: 週と月の表示で、棒が見出しの日付からずれていた。
+  - `WaterfallChart`: 合計に `3.3000000000000003` のような誤差を出さない。
+  - `Affix`: 固定しているあいだに窓の幅を変えても、元の幅のままだった。
+  - `Flex`: `gap` の `6xl`・`7xl` が効かなかった。
+  - `Alert`・`Notification`: `icon={false}` で空の枠を残さない。
+  - `ErrorBoundary`: `fallback={null}` は、何も出さない（前は既定の画面）。
+  - `Progress`: `max={0}` で `NaN%` にならない。
+  - `Popconfirm`: ボタンの既定の文言が、表示言語に従う。
+  - `Navbar.Link`・`Navbar.MenuItem`: `active` を `aria-current="page"` でも伝える。
+
+  **状態**
+
+  - `Tour`: 途中で閉じて開き直すと、途中のステップから始まっていた。
+  - `SnackbarProvider`: 続けて呼ぶと最後の 1 件だけを出す。出る前に `hideMessage` したものは出さない。
+  - `Image`・`Avatar`: 読み込みに失敗したあと、`src` を替えると読み直す。
+  - `Lightbox`: Escape で `onOpenChange(false)` が 2 回届いていた。開き直すと、拡大は元に戻る。
+  - `ImageCompare`: つまみを押すと `onPositionChange` が 2 回届いていた。
+  - `Video`: 自動再生・ピクチャーインピクチャー・メディアキーで再生が変わっても、ボタンの表示がずれない。2 回タップの 10 秒送りで、再生が切り替わらない。`loading="lazy"`（既定）でも `resumePlayback` が効く。画質や動画を替えても、再生速度が残る。
+  - `Audio`: クロスフェードのあと、2 つの音が重なって鳴り続けていた。音量が二重に掛かっていた。リストの中の 1 曲リピートと、1 曲だけの全曲リピートが効く。`src` に配列を直書きしても、親の描き直しで頭に戻らない。`loading="lazy"`（既定）でも `autoPlay` が効く。`hotkeys` の Space が、ボタンの押下を奪わない。複数の曲の `loop` は、全曲リピートとして表示する（動きは前と同じ）。
+
 ## 0.96.4
 
 ### Patch Changes
