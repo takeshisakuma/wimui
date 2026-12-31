@@ -21,7 +21,7 @@ export type CalendarProps = UseCalendarProps & {
   className?: string;
   /** Whether the calendar is disabled */
   disabled?: boolean;
-  /** Selected date (controlled, single mode) */
+  /** Selected date (controlled, single mode). Changing it to a day in another month shows that month. */
   value?: Date;
   /** Callback when a date is selected (single mode) */
   onChange?: (date: Date) => void;
@@ -128,6 +128,22 @@ export const Calendar = ({
   // 月・年の一覧で Tab の停止点にする項目（月は 0〜11、年は西暦）
   const [focusedMonth, setFocusedMonth] = useState(month);
   const [focusedYear, setFocusedYear] = useState(year);
+
+  // 渡された日が別の日に替わったら、その月を見せる（T484）。日で比べるので、描画のたびに作り直した
+  // 同じ日の Date では動かない ── 利用者が月を送って見ているところを、引き戻さない。
+  const givenDate = value ?? (rangeMode ? rangeProp?.start : undefined) ?? null;
+  const givenKey = givenDate && dateKey(givenDate);
+  const [shownKey, setShownKey] = useState(givenKey);
+  if (givenKey !== shownKey) {
+    setShownKey(givenKey);
+    if (givenDate && !inView(givenDate)) {
+      setViewDate(new Date(givenDate.getFullYear(), givenDate.getMonth(), 1));
+      setFocusedDate(givenDate);
+      setFocusedMonth(givenDate.getMonth());
+      setFocusedYear(givenDate.getFullYear());
+    }
+  }
+
   const levelGridRef = useRef<HTMLDivElement>(null);
   const pendingLevelFocus = useRef(false);
   const yearPageStart = Math.floor(year / YEARS_PER_PAGE) * YEARS_PER_PAGE;

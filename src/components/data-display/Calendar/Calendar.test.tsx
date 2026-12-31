@@ -390,4 +390,26 @@ describe("Calendar month and year levels (T381)", () => {
       document.removeEventListener("keydown", listener);
     }
   });
+
+  it("shows the month of a value set from outside, without pulling the user back", () => {
+    const { rerender } = render(<Calendar value={new Date(2024, 0, 15)} />);
+    rerender(<Calendar value={new Date(2024, 4, 10)} />);
+    expect(screen.getByText("2024 / 5")).toBeInTheDocument();
+    expect(document.querySelector('[data-calendar-day][tabindex="0"]')).toHaveAttribute("data-date", "2024-5-10");
+
+    // 月を送って見ているあいだの再描画（同じ日・新しい Date）と、値を空にしたときは動かない
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    rerender(<Calendar value={new Date(2024, 4, 10)} />);
+    expect(screen.getByText("2024 / 6")).toBeInTheDocument();
+    rerender(<Calendar />);
+    expect(screen.getByText("2024 / 6")).toBeInTheDocument();
+  });
+
+  it("follows the start of a range set from outside, but not its end", () => {
+    const { rerender } = render(<Calendar rangeMode range={{ start: new Date(2024, 0, 15), end: null }} />);
+    rerender(<Calendar rangeMode range={{ start: new Date(2024, 0, 15), end: new Date(2024, 2, 3) }} />);
+    expect(screen.getByText("2024 / 1")).toBeInTheDocument();
+    rerender(<Calendar rangeMode range={{ start: new Date(2024, 4, 10), end: new Date(2024, 5, 3) }} />);
+    expect(screen.getByText("2024 / 5")).toBeInTheDocument();
+  });
 });
