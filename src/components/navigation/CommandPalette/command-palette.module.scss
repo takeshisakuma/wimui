@@ -35,7 +35,7 @@
     @media (width <= 640px) {
       max-width: 100%;
       height: auto;
-      max-height: calc(100vh - var(--wim-spacing-2xl) - var(--wim-spacing-2xl));
+      max-height: calc(100dvh - var(--wim-spacing-2xl) - var(--wim-spacing-2xl));
     }
   }
   
@@ -129,7 +129,7 @@
     overflow-y: auto;
   
     @media (width <= 640px) {
-      max-height: calc(100vh - 120px); /* Exception: Structural Logic — 狭幅時にヘッダ/フッタ分を除いた残り高さ */
+      max-height: calc(100dvh - 120px); /* Exception: Structural Logic — 狭幅時にヘッダ/フッタ分を除いた残り高さ */
     }
   }
   

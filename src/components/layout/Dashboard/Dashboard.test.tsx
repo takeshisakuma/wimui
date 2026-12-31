@@ -223,4 +223,12 @@ describe("Dashboard", () => {
       expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
     });
   });
+
+  // 列数を超える span は暗黙の列を作り、本来の列が細くなる（2 列に span 4 で 612px 612px 0 0 だった）
+  it("clamps a span wider than the columns", () => {
+    render(<Dashboard columns={2} widgets={[{ id: "a", title: "A", content: "a", span: 4 }]} />);
+    const card = screen.getByRole("heading", { name: "A" }).closest("[class*=widget][class*=span]")!;
+    expect(card).toHaveClass("span-2");
+    expect(card).not.toHaveClass("span-4");
+  });
 });

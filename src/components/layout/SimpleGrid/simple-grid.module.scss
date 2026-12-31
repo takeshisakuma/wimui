@@ -16,6 +16,14 @@
   .root {
     box-sizing: border-box;
 
+    // 入れ子の内側が、外側のブレークポイント別の値を受け継がないように戻す（Box と同じ）。
+    // 自分の分は inline style が入れるので、ここより勝つ
+    --wim-simple-grid-cols: initial;
+    --wim-simple-grid-cols-sm: initial;
+    --wim-simple-grid-cols-md: initial;
+    --wim-simple-grid-cols-lg: initial;
+    --wim-simple-grid-cols-xl: initial;
+
     // Default column variable
     grid-template-columns: var(--wim-simple-grid-cols);
     width: 100%;

@@ -143,6 +143,18 @@ function readGeneratedTokens() {
 }
 
 const generated = readGeneratedTokens();
+
+// 手書きのトークン。族は作らない（族は生成トークンだけ）が、名前は実在する。`_presets.scss` は手書きの
+// トークン（`--wim-comp-control-default-fg` など）も宣言し直すので、その族の兄弟を誤記と数えないために読む。
+const handwritten = new Set(
+  [
+    "src/tokens/_effects.scss",
+    "src/styles/_component-colors.scss",
+    "src/styles/_ui-patterns.scss",
+  ].flatMap((f) =>
+    [...fs.readFileSync(path.join(root, f), "utf8").matchAll(/(--wim-[a-z0-9-]+)\s*:/g)].map((m) => m[1]),
+  ),
+);
 const families = new Set(
   [...generated].map((n) => n.slice(0, n.lastIndexOf("-") + 1)),
 );
@@ -159,7 +171,7 @@ for (const file of [...walk(COMPONENTS), ...walk(STORIES)]) {
   src.split("\n").forEach((line, i) => {
     for (const m of line.matchAll(ANY_REF)) {
       const name = m[1];
-      if (generated.has(name)) continue;
+      if (generated.has(name) || handwritten.has(name)) continue;
       const family = name.slice(0, name.lastIndexOf("-") + 1);
       if (!families.has(family)) continue; // コンポーネント固有のフック
       typos.push({ name, rel, line: i + 1, family });

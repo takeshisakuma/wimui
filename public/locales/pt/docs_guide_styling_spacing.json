@@ -26,7 +26,7 @@
     "theme_value": "Valor",
     "theme_effect": "Efeito",
     "theme_dark_effect": "Força o mapa dark (`[data-theme=\"dark\"]`).",
-    "theme_light_effect": "Força light mesmo se o SO preferir dark (`:root:not([data-theme=\"light\"])` exclui).",
+    "theme_light_effect": "Força light mesmo se o SO preferir dark (`:root:where(:not([data-theme=\"light\"]))` exclui).",
     "theme_omit": "(atributo omitido)",
     "theme_omit_effect": "Segue `prefers-color-scheme: dark` em `:root`.",
     "theme_nested_desc": "Um descendente com `data-theme=\"dark\"` pode criar uma ilha dark (as custom properties herdam). Prefira `<html>` para o tema da app.",

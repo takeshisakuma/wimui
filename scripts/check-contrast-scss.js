@@ -42,6 +42,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { globSync } from 'glob';
 import { parseColor, composite, contrastRatio, fmt } from './lib/color.js';
+import { readThemeSource } from './lib/design-tokens.js';
 
 const TEXT_MIN = 4.5;
 const EXCUSE = 'contrast-ok';
@@ -61,7 +62,7 @@ const listAll = argv.includes('--list');
 
 // --- トークン解決（check-contrast.js と同じ規則） --------------------------
 function readVars(file) {
-  const src = fs.readFileSync(file, 'utf8');
+  const src = readThemeSource(file);
   const map = {};
   for (const m of src.matchAll(/^\s*(--wim-[a-z0-9-]+):\s*([^;]+);/gim)) {
     if (!(m[1] in map)) map[m[1]] = m[2].trim();

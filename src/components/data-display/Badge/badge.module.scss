@@ -28,9 +28,9 @@
       font-size: var(--wim-font-size-2xs); // Use 2xs for small badge
 
       &.iconOnly {
-        width: var(--wim-badge-dot-sm, var(--wim-spacing-md));
+        width: var(--wim-badge-dot-sm, var(--wim-spacing-xs));
         min-width: 0;
-        height: var(--wim-badge-dot-sm, var(--wim-spacing-md));
+        height: var(--wim-badge-dot-sm, var(--wim-spacing-xs));
         min-height: 0;
         padding: 0;
       }
@@ -43,9 +43,9 @@
       font-size: var(--wim-font-size-xs);
 
       &.iconOnly {
-        width: var(--wim-badge-dot-md, var(--wim-spacing-xs));
+        width: var(--wim-badge-dot-md, var(--wim-spacing-sm));
         min-width: 0;
-        height: var(--wim-badge-dot-md, var(--wim-spacing-xs));
+        height: var(--wim-badge-dot-md, var(--wim-spacing-sm));
         min-height: 0;
         padding: 0;
       }

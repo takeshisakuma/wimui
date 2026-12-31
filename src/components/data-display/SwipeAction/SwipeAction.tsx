@@ -227,6 +227,7 @@ export const SwipeAction = React.forwardRef<SwipeActionRef, SwipeActionProps>(
             key={i}
             className={classNames(
               localStyles.action,
+              action.color && localStyles.custom,
               action.intent && localStyles[action.intent],
               full && i === outerIndex && localStyles.outer,
             )}

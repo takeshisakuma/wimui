@@ -449,6 +449,8 @@ git branch -vv | grep ": gone]"   # 追跡先が消えたローカルブラン�
 - フォームの reset で DOM だけが戻り、部品の state が古い（CheckboxGroup・RadioGroup・SwitchGroup）。`formReset.coverage.test.tsx` は送る値だけを見るので緑だった。数え方: reset のあとにもう一度操作し、`onChange` の回数と値を見る
 - 部品の中の `<form>` の `submit` が、React の木を伝って外側の `<form>` の `onSubmit` まで届く（RichTextEditor）。数え方: `onSubmit=` を書く部品で、`stopPropagation` が無いもの
 - `localStorage` に try なしで触れる（ThemeToggle・Video）。数え方: `localStorage` の grep（2026-12-31 時点で、この 2 部品だけ）
+- `inline style` で渡す CSS 変数（ブレークポイント別など）を、入れ子の内側が外側から受け継ぐ（Grid・SimpleGrid・Stack で起きた）。数え方: `.tsx` が `"--…"` を条件付きで入れる部品のうち、根のクラスで `initial` に戻していないもの
+- `opacity: 0` で隠した操作要素に Tab で止まる・ホバーでしか見えない（BackTop・Video で起きた）。数え方: `opacity: 0` の規則のうち、`visibility` / `inert` / `:focus-visible` のどれも伴わず、中に停止点があるもの
 
 **測り終えた観点の分け先**（2026-10-10・ユーザーとの相談で決めた）。観点は、基本的に 1 回きりの掃除である。直したあとに同じ手順を隔週で流し直しても、ほぼ毎回 0 件になる。**毎回流す価値があるものは、人ではなく CI に流させる。** 測り終えたら、次の 3 つのどれかに分ける。
 

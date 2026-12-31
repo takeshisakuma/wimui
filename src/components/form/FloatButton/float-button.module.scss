@@ -287,6 +287,12 @@
       transition: opacity var(--wim-transition-fast);
     }
 
+    // 左端に置いたときは右へ出す（左へ出すと画面の外になる）
+    &:is(.topLeft, .bottomLeft) .description {
+      right: auto;
+      left: var(--wim-spacing-5xl);
+    }
+
     // `:focus-within` が無いと、キーボードで辿ったときにラベルが出ない
     // （説明が読めるのがマウス利用者だけになる）。
     &:hover .description,

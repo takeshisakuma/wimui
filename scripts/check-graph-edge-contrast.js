@@ -30,6 +30,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { globSync } from "glob";
+import { readThemeSource } from "./lib/design-tokens.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -98,7 +99,7 @@ for (const file of graphScss) {
 
 /** `_component-colors.scss` / 生成トークンから、テーマごとの値を読む。 */
 function readVar(file, name) {
-  const src = fs.readFileSync(path.join(root, file), "utf8");
+  const src = readThemeSource(path.join(root, file));
   const hits = [...src.matchAll(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{3,8})\\s*;`, "g"))].map(
     (m) => m[1],
   );

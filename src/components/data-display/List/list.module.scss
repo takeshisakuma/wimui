@@ -189,7 +189,9 @@
   .text {
     min-width: 0;
     line-height: inherit;
-    word-break: break-all;
+
+    /* 長い URL などは折り返し、英単語は途中で切らない */
+    overflow-wrap: anywhere;
   }
 
 }

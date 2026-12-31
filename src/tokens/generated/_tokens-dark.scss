@@ -89,7 +89,7 @@ $wim-color-border-inverse: #393939;
 $wim-color-text-on-inverse: #fff;
 $wim-color-text-muted-on-inverse: #b6b6b6;
 $wim-color-primary-muted: rgba(var(--wim-color-primary-rgb), 0.2);
-$wim-color-primary-soft: rgba(0, 122, 255, 0.2);
+$wim-color-primary-soft: oklch(from var(--wim-color-primary) l c h / 0.2);
 $wim-color-overlay: rgba(0, 0, 0, 0.7);
 $wim-color-overlay-soft: rgba(255, 255, 255, 0.2);
 $wim-color-overlay-strong: rgba(0, 0, 0, 0.8);

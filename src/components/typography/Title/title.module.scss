@@ -1,15 +1,27 @@
 @use "sass:list";
+@use "../../../tokens/breakpoints" as breakpoints;
 
 /* Display Title sizes: interpolate between font-size tokens from
    --wim-breakpoint-xs → --wim-breakpoint-xl. Max stays the existing
    Title→token mapping; min is one step down (xl / 2xl) or two (3xl / 4xl)
-   so large heroes do not dominate narrow viewports. */
+   so large heroes do not dominate narrow viewports.
+
+   長さ÷長さの計算を知らないブラウザ（Chrome 139 以前など）では、clamp() の宣言ごと無効になり、
+   見出しが本文の大きさまで縮む。その場合は、幅で 2 段に切り替える。 */
 @mixin fluid-display-size($min, $max) {
-  font-size: clamp(
-    var(--wim-font-size-#{$min}),
-    calc(var(--wim-font-size-#{$min}) + (var(--wim-font-size-#{$max}) - var(--wim-font-size-#{$min})) * ((100vw - var(--wim-breakpoint-xs)) / (var(--wim-breakpoint-xl) - var(--wim-breakpoint-xs)))),
-    var(--wim-font-size-#{$max})
-  );
+  font-size: var(--wim-font-size-#{$min});
+
+  @include breakpoints.up(xl) {
+    font-size: var(--wim-font-size-#{$max});
+  }
+
+  @supports (width: calc(1rem * (1rem / 1rem))) {
+    font-size: clamp(
+      var(--wim-font-size-#{$min}),
+      calc(var(--wim-font-size-#{$min}) + (var(--wim-font-size-#{$max}) - var(--wim-font-size-#{$min})) * ((100vw - var(--wim-breakpoint-xs)) / (var(--wim-breakpoint-xl) - var(--wim-breakpoint-xs)))),
+      var(--wim-font-size-#{$max})
+    );
+  }
 }
 
 /* 段ごとの行高（欧文, 和文）。大きい段ほど比率を下げる ── 比率を固定すると、字が大きいほど

@@ -51,7 +51,7 @@ export const Marquee = ({
 
   return (
     <div
-      className={classNames("wim-marquee", styles.root, className)}
+      className={classNames("wim-marquee", styles.root, vertical && styles.vertical, className)}
       style={
         {
           "--duration": `${duration}s`,

@@ -24,14 +24,21 @@
 
   /* --- Dynamic OKLCH Shadows --- */
   --wim-shadow-color: oklch(0% 0 0deg / 0.1);
-  --wim-shadow-xs: 0 1px 2px var(--wim-shadow-color), 0 1px 1px oklch(0% 0 0deg / 0.05);
-  --wim-shadow-sm: 0 2px 4px var(--wim-shadow-color), 0 1px 2px oklch(0% 0 0deg / 0.12);
-  --wim-shadow-md: 0 4px 12px var(--wim-shadow-color), 0 2px 4px oklch(0% 0 0deg / 0.05);
-  --wim-shadow-lg: 0 12px 24px var(--wim-shadow-color), 0 8px 16px oklch(0% 0 0deg / 0.08);
 
   /* --- Glassmorphism Tokens --- */
   --wim-glass-bg: rgb(255 255 255 / 0.7);
   --wim-glass-border: rgb(255 255 255 / 0.1);
+}
+
+/* --wim-shadow-color を参照する影。ダークの島（<html> 以外の data-theme="dark"）でも宣言し直す。
+   var() を含むカスタムプロパティの値は宣言した要素で決まり、子孫には計算済みの値が受け継がれるので、
+   :root だけに置くと、島の中もライトの影のままになる。 */
+:root,
+[data-theme="dark"] {
+  --wim-shadow-xs: 0 1px 2px var(--wim-shadow-color), 0 1px 1px oklch(0% 0 0deg / 0.05);
+  --wim-shadow-sm: 0 2px 4px var(--wim-shadow-color), 0 1px 2px oklch(0% 0 0deg / 0.12);
+  --wim-shadow-md: 0 4px 12px var(--wim-shadow-color), 0 2px 4px oklch(0% 0 0deg / 0.05);
+  --wim-shadow-lg: 0 12px 24px var(--wim-shadow-color), 0 8px 16px oklch(0% 0 0deg / 0.08);
 }
 
 /* Dark mode shadow & glass overrides */
@@ -42,7 +49,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:where(:not([data-theme="light"])) {
     --wim-shadow-color: oklch(from var(--wim-color-primary) calc(l * 0.2) c h / 0.4);
     --wim-glass-bg: rgb(0 0 0 / 0.6);
     --wim-glass-border: rgb(255 255 255 / 0.08);

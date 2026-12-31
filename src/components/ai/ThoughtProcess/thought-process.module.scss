@@ -130,12 +130,6 @@
 
   // Compact layout at narrow container widths
   @container (max-width: 480px) { /* Exception: Structural Logic — fixed compact-layout switch */
-    .root {
-      border-right: none;
-      border-left: none;
-      border-radius: 0;
-    }
-
     .header {
       padding: var(--wim-spacing-xs) var(--wim-spacing-sm);
     }

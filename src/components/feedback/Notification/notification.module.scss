@@ -28,6 +28,11 @@
     align-items: flex-start;
   }
 
+  /* 閉じるボタンは右上に絶対配置なので、文字がその下に潜らないように、幅の分を空ける */
+  .content:has(> .close) {
+    padding-right: calc(var(--wim-tap-target-min) + var(--wim-spacing-xs));
+  }
+
   .icon {
     display: flex;
     flex-shrink: 0;

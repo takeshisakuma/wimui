@@ -158,6 +158,12 @@
   --wim-tab-nav-height: var(--wim-height-md);
 }
 
+/* 色を参照するものは、ダークの島でも宣言し直す（var() を含むカスタムプロパティの値は、宣言した要素で決まる） */
+[data-theme="dark"] {
+  --wim-indicator-line-color: var(--wim-color-border-secondary);
+  --wim-indicator-active-color: var(--wim-color-primary);
+}
+
 .wim-ui-connector {
   position: relative;
   background-color: var(--wim-indicator-line-color);

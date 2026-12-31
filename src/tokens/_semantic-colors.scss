@@ -31,7 +31,7 @@
    メディアクエリによるOS設定の自動検出もここでカバーします。
 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:where(:not([data-theme="light"])) {
     /* _css-vars-dark.scss の内容を適用するようにStyle Dictionaryで制御 */
   }
 }

@@ -65,6 +65,11 @@
     box-shadow: var(--wim-shadow-overlay);
   }
 
+  /* 閉じるボタンは右上に絶対配置なので、文字がその下に潜らないように、幅の分を空ける */
+  .root:has(> .closeButton) {
+    padding-right: calc(var(--wim-height-xs) + var(--wim-spacing-xs) * 2);
+  }
+
   .icon {
     display: flex;
     flex-shrink: 0;

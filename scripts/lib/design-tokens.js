@@ -18,9 +18,20 @@ export const THEME_VAR_FILES = [
   ['dark', 'src/tokens/generated/_css-vars-dark.scss'],
 ];
 
+/**
+ * 生成済み CSS 変数の中身。ダークのファイルには**ダークで変わるものしか無い**（残りは `:root` の値がそのまま効く）
+ * ので、後ろに light を足して返す。読む側はどれも「最初に出た宣言」を採るので、ダークにあるものはダークが勝つ。
+ */
+export function readThemeSource(file) {
+  const src = fs.readFileSync(file, 'utf8');
+  return file.endsWith('_css-vars-dark.scss')
+    ? `${src}\n${fs.readFileSync(file.replace('_css-vars-dark.scss', '_css-vars.scss'), 'utf8')}`
+    : src;
+}
+
 /** `--wim-*` の宣言を集める。同名が複数回出る場合は最初（`:root`）を採る。 */
 export function readVars(file) {
-  const src = fs.readFileSync(file, 'utf8');
+  const src = readThemeSource(file);
   const map = {};
   for (const m of src.matchAll(/^\s*(--wim-[a-z0-9-]+):\s*([^;]+);/gim)) {
     if (!(m[1] in map)) map[m[1]] = m[2].trim();

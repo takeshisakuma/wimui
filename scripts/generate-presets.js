@@ -79,6 +79,60 @@ for (const p of presets) {
   scss += `\n[data-wim-preset="${p.name}"] {\n${decls(block)}\n}\n`;
 }
 
+// --- 上書きしたトークンから派生するもの -------------------------------------
+//
+// `--wim-color-primary-hover: oklch(from var(--wim-color-primary) …)` のような値は、宣言した要素（:root）で
+// 計算され、子孫には計算済みの値が受け継がれる。だからページの一部だけにプリセットを付けると、ボタンの色は
+// 変わるのに、hover・フォーカスの輪・薄い塗りは既定の色のままになる。プリセットの要素でも宣言し直す。
+
+/** セレクタのリストに `selector` を含む（@media の外の）ブロックから、宣言を集める。 */
+const declarationsOf = (file, selector) => {
+  const src = readFileSync(join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const found = [];
+  for (const m of src.matchAll(/^((?:[:[][^{}]*?))\{([^{}]*)\}/gm)) {
+    if (!m[1].split(',').some((s) => s.trim() === selector)) continue;
+    for (const d of m[2].matchAll(/(--wim-[\w-]+)\s*:\s*([^;]+);/g)) found.push([d[1], d[2].trim()]);
+  }
+  return found;
+};
+
+// styles.css に出る順（tokens.entry.scss）。同じ名前はあとが勝つ。
+const TOKEN_FILES = [
+  'src/tokens/generated/_css-vars.scss',
+  'src/tokens/generated/_css-vars-rgb.scss',
+  'src/tokens/generated/_css-vars-dark.scss',
+  'src/tokens/_effects.scss',
+  'src/styles/_ui-patterns.scss',
+  'src/styles/_component-colors.scss',
+];
+const light = new Map(TOKEN_FILES.flatMap((f) => declarationsOf(f, ':root')));
+const dark = new Map([...light, ...TOKEN_FILES.flatMap((f) => declarationsOf(f, '[data-theme="dark"]'))]);
+
+const seeds = new Set(presets.flatMap((p) => [...radiusDecls(p.radius), ...accentDecls(p.accent)].map(([k]) => k)));
+const derivedNames = (map) => {
+  const names = new Set(seeds);
+  for (let size = 0; size !== names.size; ) {
+    size = names.size;
+    for (const [name, value] of map) {
+      if ([...value.matchAll(/var\((--wim-[\w-]+)/g)].some((m) => names.has(m[1]))) names.add(name);
+    }
+  }
+  return [...names].filter((n) => !seeds.has(n));
+};
+// 片方のテーマだけで派生するもの（light の focus-outline など）も、両方に出す。light の分だけを
+// 出すと、ダークのページの中のプリセットで light の式が効いてしまう。
+const derived = [...new Set([...derivedNames(light), ...derivedNames(dark)])].sort();
+if (derived.length === 0) throw new Error('generate-presets: 派生トークンが 0 件（トークンの読み方が壊れている）');
+const derivedDecls = (map, indent) => decls(derived.map((n) => [n, map.get(n).replace(/\s+/g, ' ')]), indent);
+
+// 詳細度は (0,1,0) に揃える（`:where()`）。同じ要素に data-theme と data-wim-preset が付く場合と、
+// ダークの中の一部にプリセットが付く場合の両方を受ける。
+const within = (scope) => [`:where(${scope})[data-wim-preset]`, `:where(${scope}) [data-wim-preset]`];
+scss += `\n/* 上の値から派生するもの。一部にだけ付けたプリセットでも、その中で計算し直す。 */\n`;
+scss += `[data-wim-preset] {\n${derivedDecls(light)}\n}\n`;
+scss += `\n${within('[data-theme="dark"]').join(',\n')} {\n${derivedDecls(dark)}\n}\n`;
+scss += `\n@media (prefers-color-scheme: dark) {\n  ${within(':root:not([data-theme="light"])').join(',\n  ')} {\n${derivedDecls(dark, '    ')}\n  }\n}\n`;
+
 writeFileSync(join(ROOT, 'src/tokens/generated/_presets.scss'), scss);
 
 // --- presets.ts ------------------------------------------------------------

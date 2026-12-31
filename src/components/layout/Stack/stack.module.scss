@@ -4,6 +4,14 @@
   .root {
     box-sizing: border-box;
 
+    // 入れ子の内側が、外側のブレークポイント別の値を受け継がないように戻す（Box と同じ）。
+    // 自分の分は inline style が入れるので、ここより勝つ
+    --wim-stack-dir: initial;
+    --wim-stack-dir-sm: initial;
+    --wim-stack-dir-md: initial;
+    --wim-stack-dir-lg: initial;
+    --wim-stack-dir-xl: initial;
+
     @include breakpoints.up(sm) {
       flex-direction: var(--wim-stack-dir-sm, var(--wim-stack-dir)) !important;
     }
