@@ -144,14 +144,18 @@
     "support_phone": "Telefone, 24 h"
   },
   "hero": {
-    "btn_components": "Explorar os {{count}} componentes",
-    "btn_tokens": "Ler a referência de tokens",
-    "card_caption": "Feito com Stats, Badge e Sparkline — sem CSS personalizado.",
-    "card_label": "Usuários ativos semanais",
-    "desc": "Design tokens, modo escuro, troca de densidade, verificações WCAG AA e três idiomas já vêm integrados em cada componente — para que sua equipe gaste o tempo no produto.",
-    "eyebrow": "React 19 · TypeScript · {{count}} componentes · en / ja / pt",
-    "meta": "Licença MIT",
-    "title": "A biblioteca de componentes que cuida da parte chata."
+    "btn_pricing": "Ver preços",
+    "day_open": "1 turno em aberto",
+    "day_request": "Hana Ito pode assumir o turno das 15:00.",
+    "day_title": "Sábado",
+    "desc": "A equipe informa as folgas pelo celular e você vê os conflitos enquanto monta a escala. Quando alguém não pode ir, a troca é combinada entre eles e você só recebe o aviso.",
+    "eyebrow": "Escalas de trabalho para cafés, lojas e clínicas",
+    "meta": "Grátis para uma unidade, com qualquer número de funcionários.",
+    "shift_open": "Em aberto",
+    "staff_1": "Mao Kobayashi",
+    "staff_2": "Riku Nakamura",
+    "staff_3": "Clara Mendes",
+    "title": "A escala da próxima semana, pronta na quinta."
   },
   "import": {
     "breadcrumb_intake": "Entrada",
@@ -437,16 +441,16 @@
     "title": "Depois que a escala saiu da parede"
   },
   "welcome": {
-    "btn_start": "Começar a Construir",
-    "btn_tour": "Fazer um Tour",
-    "step_1_desc": "Uma vez, na entrada do app: import \"wimui/styles.css\"",
-    "step_1_title": "Importe a folha de estilo",
-    "step_2_desc": "import { Button } from \"wimui\"",
-    "step_2_title": "Coloque o primeiro botão",
-    "step_3_desc": "{{count}} componentes, agrupados pelo que fazem: entrada, listas, notificações e mais.",
-    "step_3_title": "Encontre componentes pela finalidade",
-    "subtitle": "Importe a folha de estilo uma vez e depois use os componentes conforme precisar.",
-    "title": "wimui está instalado"
+    "btn_start": "Definir horários",
+    "btn_tour": "Ver um exemplo",
+    "step_1_desc": "Abertura e fechamento de cada dia da semana.",
+    "step_1_title": "Defina o horário de funcionamento",
+    "step_2_desc": "Informe um telefone ou e-mail, e a pessoa recebe um link para entrar.",
+    "step_2_title": "Convide a equipe",
+    "step_3_desc": "Todos recebem uma notificação no celular quando você publica.",
+    "step_3_title": "Distribua os turnos e publique",
+    "subtitle": "Leva cerca de dez minutos. Você pode parar quando quiser e continuar depois.",
+    "title": "Vamos montar sua primeira semana"
   },
   "wholesale": {
     "agree": "Li os termos de atacado e a tabela de preços.",

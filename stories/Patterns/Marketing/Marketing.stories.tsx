@@ -2,21 +2,19 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
-import { COMPONENT_COUNT } from "../../libraryFacts";
 import {
   Badge,
   Box,
   Button,
   Card,
-  Code,
   Container,
+  Divider,
   Grid,
   Icon,
   List,
   ListItem,
   Persona,
   Stack,
-  Stats,
   Table,
   TableBody,
   TableCell,
@@ -26,7 +24,6 @@ import {
   Text,
   Title,
 } from "wimui";
-import { Sparkline } from "wimui/charts";
 import { CheckIcon, CloseIcon } from "@/icon";
 
 const meta: Meta = {
@@ -38,9 +35,17 @@ const meta: Meta = {
 
 export default meta;
 
+// 下の料金プラン・利用者の声と同じ、架空のシフト管理アプリの紹介。wimui 自身の紹介にすると、
+// 自分の製品の画面を作る人が、どこを差し替えればよいか読み取れない。
 export const HeroSection: StoryObj = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
+    const shifts = [
+      { time: "07:00–13:00", name: t("hero.staff_1") },
+      { time: "09:00–15:00", name: t("hero.staff_2") },
+      { time: "12:00–18:00", name: t("hero.staff_3") },
+      { time: "15:00–21:00", name: null },
+    ];
     return (
       <div
         style={{
@@ -54,7 +59,7 @@ export const HeroSection: StoryObj = {
         <Container>
           <Grid cols={{ base: 1, md: "3fr 2fr" }} gap={{ base: 32, lg: 64 }} align="center">
             <Stack gap="2xl">
-              <Text content={t("hero.eyebrow", { count: COMPONENT_COUNT })} size="sm" color="text-secondary" />
+              <Text content={t("hero.eyebrow")} size="sm" color="text-secondary" />
               <Stack gap="xl">
                 <Title tag="h1" size="3xl" style={{ maxWidth: "22ch" }}>
                   {t("hero.title")}
@@ -69,37 +74,43 @@ export const HeroSection: StoryObj = {
 
               <Stack direction="row" align="center" gap="lg" wrap="wrap">
                 <Button variant="solid" size="md">
-                  {t("hero.btn_components", { count: COMPONENT_COUNT })}
+                  {t("pricing.starter_btn")}
                 </Button>
                 <Button variant="ghost" size="md">
-                  {t("hero.btn_tokens")}
+                  {t("hero.btn_pricing")}
                 </Button>
               </Stack>
 
-              <Stack direction="row" align="center" gap="md" wrap="wrap">
-                <Code code="npm install wimui" />
-                <Text content={t("hero.meta")} size="sm" color="text-tertiary" />
-              </Stack>
+              <Text content={t("hero.meta")} size="sm" color="text-tertiary" />
             </Stack>
 
-            <Stats>
+            {/* 右は、売っているアプリの画面の一部。数字の飾りではなく、開くと最初に見えるものを置く */}
+            <Card variant="outline" padding="xl">
               <Stack gap="lg">
-                <Stack direction="row" justify="space-between" align="center">
-                  <Stats.Label>{t("hero.card_label")}</Stats.Label>
-                  <Badge intent="success" variant="subtle" content={t("story.trend_vs_last_month", { value: "+8.3%" })} />
+                <Stack direction="row" justify="space-between" align="center" gap="md">
+                  <Title tag="h2" size="sm">
+                    {t("hero.day_title")}
+                  </Title>
+                  {/* Badge は横並びで文字の幅より縮み、文字が面からはみ出すので、縮まないようにする */}
+                  <Badge intent="warning" variant="subtle" content={t("hero.day_open")} style={{ flexShrink: 0 }} />
                 </Stack>
-                <Stats.Value>24,807</Stats.Value>
-                <Sparkline
-                  data={[14, 16, 15, 19, 18, 17, 21, 24, 22, 26, 25, 29]}
-                  type="area"
-                  color="var(--wim-color-success)"
-                  width="100%"
-                  height={48}
-                  showLastDot
-                />
-                <Stats.Description>{t("hero.card_caption")}</Stats.Description>
+                <Stack gap="md">
+                  {shifts.map((shift) => (
+                    <Stack key={shift.time} direction="row" justify="space-between" align="center" gap="md">
+                      <Text
+                        content={shift.time}
+                        size="sm"
+                        color="text-secondary"
+                        style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}
+                      />
+                      <Text content={shift.name ?? t("hero.shift_open")} size="sm" weight={shift.name ? undefined : "semibold"} />
+                    </Stack>
+                  ))}
+                </Stack>
+                <Divider />
+                <Text content={t("hero.day_request")} size="sm" color="text-secondary" />
               </Stack>
-            </Stats>
+            </Card>
           </Grid>
         </Container>
       </div>
