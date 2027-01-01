@@ -23,11 +23,16 @@ const data = [
 export const Default: Story = {
   args: {
     data,
-    xAxisName: "Price",
-    yAxisName: "Quantity",
   },
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);
-    return <ScatterChart {...args} title={t("story.chart_price_vs_quantity")} />;
+    return (
+      <ScatterChart
+        {...args}
+        title={t("story.chart_price_vs_quantity")}
+        xAxisName={t("story.chart_price_axis")}
+        yAxisName={t("story.chart_quantity_axis")}
+      />
+    );
   },
 };

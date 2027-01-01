@@ -66,6 +66,8 @@
     "chart_narrow_tiles": "Green stock by origin (narrow tiles)",
     "chart_performance_trends": "Performance Trends",
     "chart_price_vs_quantity": "Price vs Quantity",
+    "chart_price_axis": "Price",
+    "chart_quantity_axis": "Quantity",
     "chart_sales_funnel": "Sales Funnel",
     "chart_stacked_performance": "Stacked Performance",
     "chart_system_load": "System Load",
