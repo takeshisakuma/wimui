@@ -14887,6 +14887,10 @@
       "open": "Open",
       "period": "Period"
     },
+    "pie_chart": {
+      "name": "Name",
+      "value": "Value"
+    },
     "sankey_chart": {
       "from": "From",
       "to": "To",
@@ -14894,6 +14898,9 @@
     },
     "scatter_chart": {
       "data_points": "Data points",
+      "name": "Name"
+    },
+    "treemap": {
       "name": "Name"
     },
     "waterfall_chart": {

@@ -13,6 +13,8 @@ import {
   CHART_THEME,
   CHART_HIDDEN_A11Y_PROPS,
 } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { pairTable } from "../../_internal/chartTableData";
 
@@ -64,8 +66,9 @@ export const PieChart = ({
   animated = false,
   "aria-label": ariaLabel,
 }: PieChartProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
-  const table = pairTable(data, "name", "value");
+  const table = pairTable(data, "name", "value", [t("pie_chart.name"), t("pie_chart.value")]);
   return (
     <div
       className={`wim-pie-chart ${styles.root}`}

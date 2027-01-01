@@ -11,6 +11,8 @@ import {
   type ChartDataPoint,
   CHART_HIDDEN_A11Y_PROPS,
 } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { flattenLeaves, pairTable } from "../../_internal/chartTableData";
 import styles from "./treemap.module.scss";
@@ -241,10 +243,11 @@ export const Treemap = ({
   title,
   "aria-label": ariaLabel,
 }: TreemapProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
   // 描かれているのは葉のタイルだけなので、表も葉だけを並べる（入れ子で渡される
   // 形も受けるため）。
-  const table = pairTable(flattenLeaves(data), "name", dataKey);
+  const table = pairTable(flattenLeaves(data), "name", dataKey, [t("treemap.name"), dataKey]);
   // 濃淡の両端は**データ**が決める（index ではない）。recharts が内部で
   // 並べ替えても、値から引く限り同じタイルは同じ濃さになる。
   const range = useMemo(() => {
