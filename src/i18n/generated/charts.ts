@@ -14,11 +14,14 @@ export type ChartsKey =
   | "candlestick_chart.low"
   | "candlestick_chart.open"
   | "candlestick_chart.period"
+  | "pie_chart.name"
+  | "pie_chart.value"
   | "sankey_chart.from"
   | "sankey_chart.to"
   | "sankey_chart.value"
   | "scatter_chart.data_points"
   | "scatter_chart.name"
+  | "treemap.name"
   | "waterfall_chart.change"
   | "waterfall_chart.running_total"
   | "waterfall_chart.step";
@@ -42,6 +45,10 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "open": "Open",
         "period": "Period"
       },
+      "pie_chart": {
+        "name": "Name",
+        "value": "Value"
+      },
       "sankey_chart": {
         "from": "From",
         "to": "To",
@@ -49,6 +56,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
       },
       "scatter_chart": {
         "data_points": "Data points",
+        "name": "Name"
+      },
+      "treemap": {
         "name": "Name"
       },
       "waterfall_chart": {
@@ -73,6 +83,10 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "open": "始値",
         "period": "期間"
       },
+      "pie_chart": {
+        "name": "名前",
+        "value": "値"
+      },
       "sankey_chart": {
         "from": "流れ元",
         "to": "流れ先",
@@ -80,6 +94,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
       },
       "scatter_chart": {
         "data_points": "データ点",
+        "name": "名前"
+      },
+      "treemap": {
         "name": "名前"
       },
       "waterfall_chart": {
@@ -104,6 +121,10 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "open": "Abertura",
         "period": "Período"
       },
+      "pie_chart": {
+        "name": "Nome",
+        "value": "Valor"
+      },
       "sankey_chart": {
         "from": "Origem",
         "to": "Destino",
@@ -111,6 +132,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
       },
       "scatter_chart": {
         "data_points": "Pontos de dados",
+        "name": "Nome"
+      },
+      "treemap": {
         "name": "Nome"
       },
       "waterfall_chart": {

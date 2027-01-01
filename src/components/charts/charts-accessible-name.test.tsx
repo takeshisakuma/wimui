@@ -479,8 +479,8 @@ const EXPECTED_TABLE: Record<
     ],
   },
   FunnelChart: { columns: ["name", "value"], rows: [["Visit", "100"]] },
-  PieChart: { columns: ["name", "value"], rows: [["A", "1"]] },
-  Treemap: { columns: ["name", "value"], rows: [["A", "10"]] },
+  PieChart: { columns: ["Name", "Value"], rows: [["A", "1"]] },
+  Treemap: { columns: ["Name", "value"], rows: [["A", "10"]] },
   // 流れ型: 1 行が 1 本の流れ。ノードの一覧は出さない（端点は from / to に出る）。
   // 増減型: 変化は符号つきの文字、running total は数。`total` の段は足し直さない。
   WaterfallChart: {
@@ -520,6 +520,11 @@ const EXPECTED_TABLE: Record<
 
 describe("charts: 併記の表の見出しの言語", () => {
   it.each([
+    ["PieChart", "ja", ["名前", "値"]],
+    ["PieChart", "pt", ["Nome", "Valor"]],
+    // 値の列は利用者が選んだ `dataKey` なので、訳さない
+    ["Treemap", "ja", ["名前", "value"]],
+    ["Treemap", "pt", ["Nome", "value"]],
     ["SankeyChart", "ja", ["流れ元", "流れ先", "値"]],
     ["SankeyChart", "pt", ["Origem", "Destino", "Valor"]],
     ["WaterfallChart", "ja", ["項目", "増減", "累計"]],
