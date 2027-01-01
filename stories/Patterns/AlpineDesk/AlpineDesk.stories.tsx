@@ -35,7 +35,7 @@ import sceneWide from "@/media/scene_wide.svg";
 import sceneLandscape from "@/media/scene_landscape.svg";
 import sampleVideo from "@/media/videosample.mp4";
 import sampleCaptions from "@/media/videosample.en.vtt?url";
-import videoPoster from "@/media/video_poster.webp";
+import videoPoster from "./reel_poster.svg";
 import audioSample from "@/media/audiosample.mp3";
 
 /**
