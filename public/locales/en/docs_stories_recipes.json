@@ -86,14 +86,18 @@
     "title": "Priced by how many shops you run, not how many people."
   },
   "hero": {
-    "eyebrow": "React 19 · TypeScript · {{count}} components · en / ja / pt",
-    "title": "The component library that does the boring parts.",
-    "desc": "Design tokens, dark mode, density switching, WCAG AA checks and three languages are wired into every component — so your team can spend the time on the product instead.",
-    "btn_components": "Browse all {{count}} components",
-    "btn_tokens": "Read the token reference",
-    "meta": "MIT license",
-    "card_label": "Weekly active users",
-    "card_caption": "Built with Stats, Badge and Sparkline — no custom CSS."
+    "btn_pricing": "See pricing",
+    "day_open": "1 open shift",
+    "day_request": "Hana Ito can take the 15:00 shift.",
+    "day_title": "Saturday",
+    "desc": "Staff enter their days off on their phones, and you see the clashes while you plan. When someone can't make it, they find a swap themselves and you just get the news.",
+    "eyebrow": "Shift planning for cafés, shops and clinics",
+    "meta": "Free for one location, however many people work there.",
+    "shift_open": "Open",
+    "staff_1": "Mao Kobayashi",
+    "staff_2": "Riku Nakamura",
+    "staff_3": "Clara Mendes",
+    "title": "Next week's shifts, settled by Thursday."
   },
   "error": {
     "title": "Something's missing.",
@@ -153,16 +157,16 @@
     "btn_submit": "Create Workspace"
   },
   "welcome": {
-    "title": "wimui is installed",
-    "subtitle": "Import the stylesheet once, then pull in components as you need them.",
-    "step_1_title": "Import the stylesheet",
-    "step_1_desc": "Once, at your app's entry point: import \"wimui/styles.css\"",
-    "step_2_title": "Place your first button",
-    "step_2_desc": "import { Button } from \"wimui\"",
-    "step_3_title": "Find components by purpose",
-    "step_3_desc": "{{count}} components, grouped by what they do: input, lists, notifications and more.",
-    "btn_start": "Start Building",
-    "btn_tour": "Take a Tour"
+    "btn_start": "Set opening hours",
+    "btn_tour": "Try a sample shop",
+    "step_1_desc": "Opening and closing times for each day of the week.",
+    "step_1_title": "Set your opening hours",
+    "step_2_desc": "Enter a phone number or email, and they get a link to join.",
+    "step_2_title": "Invite your staff",
+    "step_3_desc": "Everyone gets a notification on their phone when you publish.",
+    "step_3_title": "Place the shifts and publish",
+    "subtitle": "It takes about ten minutes. You can stop anytime and pick up where you left off.",
+    "title": "Let's plan your first week"
   },
   "checklist": {
     "title": "Onboarding Checklist",

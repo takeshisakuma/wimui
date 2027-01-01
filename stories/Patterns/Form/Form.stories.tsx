@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
-import { COMPONENT_COUNT } from "../../libraryFacts";
 import {
   Alert,
   Button,
@@ -15,6 +14,7 @@ import {
   DescriptionListTerm,
   Divider,
   Group,
+  Icon,
   Input,
   Link,
   PasswordInput,
@@ -30,6 +30,7 @@ import {
   Textarea,
   Title,
 } from "wimui";
+import { CalendarIcon } from "@/icon";
 
 const meta: Meta = {
   title: "Patterns/Form",
@@ -371,6 +372,7 @@ export const MultiStepForm: StoryObj = {
   },
 };
 
+// Marketing の料金プランと同じ、架空のシフト管理アプリに登録した直後の画面
 export const WelcomeScreen: StoryObj = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
@@ -392,7 +394,7 @@ export const WelcomeScreen: StoryObj = {
       },
       {
         title: t("welcome.step_3_title"),
-        description: t("welcome.step_3_desc", { count: COMPONENT_COUNT }),
+        description: t("welcome.step_3_desc"),
         intent: "wait" as const,
       },
     ];
@@ -425,11 +427,9 @@ export const WelcomeScreen: StoryObj = {
                 alignItems: "center",
                 justifyContent: "center",
                 color: "var(--wim-color-text-on-primary)",
-                fontWeight: "bold",
-                fontSize: "1.5rem",
               }}
             >
-              W
+              <Icon component={CalendarIcon} size="xl" />
             </div>
 
             <Stack gap="md" align="center">
@@ -452,7 +452,7 @@ export const WelcomeScreen: StoryObj = {
               className="wim-welcome-steps"
             />
 
-            <Group gap="md">
+            <Group gap="md" justify="center">
               <Button variant="solid" size="lg">
                 {t("welcome.btn_start")}
               </Button>
