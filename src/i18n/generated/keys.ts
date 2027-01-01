@@ -3,6 +3,7 @@
 // 名前空間から決まる（useWimTranslation.ts の WimKeyOf）。ここは、名前空間をまたいでキーを
 // 受け渡す場所のための型。
 import type { AiKey } from "./ai";
+import type { ChartsKey } from "./charts";
 import type { CommonKey } from "./common";
 import type { ComponentsKey } from "./components";
 import type { DataDisplayKey } from "./data-display";
@@ -14,6 +15,8 @@ import type { PasswordKey } from "./password";
 export type WimI18nKey =
   | AiKey
   | `ai:${AiKey}`
+  | ChartsKey
+  | `charts:${ChartsKey}`
   | CommonKey
   | `common:${CommonKey}`
   | ComponentsKey

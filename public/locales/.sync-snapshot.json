@@ -14860,5 +14860,11 @@
       "unit": "tokens",
       "used_of_max": "{{label}}: {{used}} of {{max}}"
     }
+  },
+  "charts": {
+    "scatter_chart": {
+      "data_points": "Data points",
+      "name": "Name"
+    }
   }
 }
