@@ -363,7 +363,7 @@ export const BulkUpload: StoryObj = {
   render: () => <ImportJobScreen initialPhase="review" />,
 };
 
-/** まだ 1 度も取り込んでいない。0 件と読み込み中と未実行は別の状態。 */
+/** 今回の取り込みを始めていない（過去の取り込みは下に残る）。0 件と読み込み中と未実行は別の状態。 */
 export const NotStarted: StoryObj = {
   render: () => <ImportJobScreen initialPhase="idle" />,
 };

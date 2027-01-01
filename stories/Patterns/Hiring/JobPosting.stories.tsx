@@ -74,8 +74,8 @@ type Story = StoryObj<typeof meta>;
 const ns = (k: string) => `docs_stories_recipes:hiring.${k}`;
 
 /** VRT を決定的にするため、日付は固定値で持つ。 */
-const OPENS_AT = new Date("2026-08-17T00:00:00+09:00");
-const CLOSES_AT = new Date("2026-09-14T00:00:00+09:00");
+const OPENS_AT = new Date(2026, 7, 17);
+const CLOSES_AT = new Date(2026, 8, 14);
 
 /**
  * 求人票を書く画面。**主役は本文のエディタ**で、右のレールは条件欄。
@@ -287,14 +287,18 @@ export const Default: Story = {
   },
 };
 
+/** 有料媒体の 30 日分の料金（円）。自社ページは無料。 */
+const BOARD_FEES: Record<string, number> = { minna: 7300, baristas: 5500 };
+
 /**
  * 掲載先と出稿の支払い。**主役は媒体の一覧**で、支払いはその結果。
- * 有料媒体を切るまで金額が動かないので、順番どおりに縦に置く。
+ * 金額は、オンにした有料媒体から出す。
  */
 export const Distribution: Story = {
   render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
+    const { t, i18n } = useTranslation(ALL_NAMESPACES);
     const [boards, setBoards] = useState(["own", "minna"]);
+    const fee = boards.reduce((sum, board) => sum + (BOARD_FEES[board] ?? 0), 0);
 
     return (
       <Box p="2xl">
@@ -325,7 +329,9 @@ export const Distribution: Story = {
 
           <Stack gap="md">
             <Text size="sm" color="text-secondary">
-              {t(ns("dist_charge"), { amount: "12,800" })}
+              {fee > 0
+                ? t(ns("dist_charge"), { amount: new Intl.NumberFormat(i18n.language).format(fee) })
+                : t(ns("dist_charge_none"))}
             </Text>
             <CreditCardInput
               label={t(ns("card_label"))}
@@ -344,7 +350,9 @@ export const Distribution: Story = {
           </Stack>
 
           <Group gap="sm" align="center">
-            <Button variant="solid">{t(ns("dist_submit"))}</Button>
+            <Button variant="solid" disabled={boards.length === 0}>
+              {t(ns("dist_submit"))}
+            </Button>
             <Text size="xs" color="text-tertiary">
               {t(ns("dist_footnote"))}
             </Text>

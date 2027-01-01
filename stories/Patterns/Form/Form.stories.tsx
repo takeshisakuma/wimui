@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
+import { COMPONENT_COUNT } from "../../libraryFacts";
 import {
   Alert,
   Button,
@@ -396,7 +397,7 @@ export const WelcomeScreen: StoryObj = {
       },
       {
         title: t("welcome.step_3_title"),
-        description: t("welcome.step_3_desc"),
+        description: t("welcome.step_3_desc", { count: COMPONENT_COUNT }),
         intent: "wait" as const,
       },
     ];
