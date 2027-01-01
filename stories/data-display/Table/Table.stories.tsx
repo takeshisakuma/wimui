@@ -433,8 +433,9 @@ export const MobileCard: Story = {
   globals: { viewport: { value: "mobile1" } },
 };
 
-/** 狭い幅では、合計の行も本文と同じカードになる。数字の列は、見出しごと右に揃える */
-export const MobileCardWithFooter: Story = {
+/** 合計の行。数字の列は、見出しごと右に揃える */
+export const WithFooter: Story = {
+  args: { fullWidth: true },
   render: function Render(args) {
     const { t } = useTranslation(ALL_NAMESPACES);
     const columns = [t("story.pivottable_product"), t("story.pivottable_q1"), t("story.pivottable_q2")];
@@ -444,7 +445,7 @@ export const MobileCardWithFooter: Story = {
     ];
     const align = (i: number) => (i === 0 ? undefined : { textAlign: "right" as const });
     return (
-      <Table {...args} mobileCard fullWidth>
+      <Table {...args}>
         <Table.Header>
           <Table.Row>
             {columns.map((column, i) => (
@@ -477,5 +478,17 @@ export const MobileCardWithFooter: Story = {
       </Table>
     );
   },
-  globals: { viewport: { value: "mobile1" } },
+};
+
+/** 狭い幅では、合計の行も本文と同じカードになる。文書と比較画像でもカードになるよう、置く幅を狭める */
+export const MobileCardWithFooter: Story = {
+  ...WithFooter,
+  args: { fullWidth: true, mobileCard: true },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
