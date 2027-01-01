@@ -114,11 +114,11 @@
     }
   
     a {
-      /* 見た目は Link の primary と同じ（色と、薄く出しておく下線） */
+      /* 下線は Link の primary とそろえる（薄く出しておき、ホバーで濃くする） */
       color: var(--wim-color-text-accent);
       text-decoration: var(--wim-decoration-underline);
       text-decoration-thickness: var(--wim-border-width-thin);
-      text-decoration-color: color-mix(in oklch, currentcolor 60%, transparent);
+      text-decoration-color: color-mix(in oklch, currentcolor 70%, transparent);
       text-underline-offset: var(--wim-text-underline-offset);
       transition: text-decoration-color var(--wim-transition-base);
   
