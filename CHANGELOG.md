@@ -1,5 +1,11 @@
 # wimui
 
+## 0.98.0
+
+### Minor Changes
+
+- 5902321: Add `wimui-mcp`, an MCP server that gives coding agents the documentation of the installed version: the setup and composition rules, a search over the components, and the documents of several components in one call. It runs locally and adds no dependency. See "Using with AI" for the configuration.
+
 ## 0.97.1
 
 ### Patch Changes
