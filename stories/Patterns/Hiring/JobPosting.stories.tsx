@@ -6,19 +6,12 @@ import {
   AppShell,
   Box,
   Button,
-  Checkbox,
-  ColorInput,
-  ColorPicker,
   Combobox,
-  Container,
-  CreditCardInput,
   DateRangePicker,
-  Divider,
   FieldTemplate,
   Grid,
   Group,
   Header,
-  ImageCropper,
   Input,
   InputGroup,
   InputGroupText,
@@ -28,17 +21,13 @@ import {
   RadioGroup,
   RangeSlider,
   SegmentedControl,
-  SignaturePad,
-  Slider,
   SmartSearchInput,
   SplitButton,
   Stack,
-  SwitchGroup,
   TagInput,
   Text,
   ThemeToggle,
   Title,
-  ToggleGroup,
 } from "wimui";
 import { RichTextEditor } from "wimui/form/rich-text-editor";
 import type { QueryGroup } from "wimui";
@@ -287,201 +276,6 @@ export const Default: Story = {
   },
 };
 
-/** 有料媒体の 30 日分の料金（円）。自社ページは無料。 */
-const BOARD_FEES: Record<string, number> = { minna: 7300, baristas: 5500 };
-
-/**
- * 掲載先と出稿の支払い。**主役は媒体の一覧**で、支払いはその結果。
- * 金額は、オンにした有料媒体から出す。
- */
-export const Distribution: Story = {
-  render: function Render() {
-    const { t, i18n } = useTranslation(ALL_NAMESPACES);
-    const [boards, setBoards] = useState(["own", "minna"]);
-    const fee = boards.reduce((sum, board) => sum + (BOARD_FEES[board] ?? 0), 0);
-
-    return (
-      <Box p="2xl">
-        <Container size="sm" fluid={false}>
-        <Stack gap="2xl">
-          <Stack gap="3xs">
-            <Title tag="h2" size="sm">
-              {t(ns("dist_title"))}
-            </Title>
-            <Text size="sm" color="text-secondary">
-              {t(ns("dist_lead"))}
-            </Text>
-          </Stack>
-
-          <SwitchGroup
-            value={boards}
-            onChange={setBoards}
-            label={t(ns("dist_boards_label"))}
-            options={[
-              { label: t(ns("board_own")), value: "own" },
-              { label: t(ns("board_minna")), value: "minna" },
-              { label: t(ns("board_baristas")), value: "baristas" },
-              { label: t(ns("board_hw")), value: "hw", disabled: true },
-            ]}
-          />
-
-          <Divider />
-
-          <Stack gap="md">
-            <Text size="sm" color="text-secondary">
-              {fee > 0
-                ? t(ns("dist_charge"), { amount: new Intl.NumberFormat(i18n.language).format(fee) })
-                : t(ns("dist_charge_none"))}
-            </Text>
-            <CreditCardInput
-              label={t(ns("card_label"))}
-              defaultValue="4111111111111111"
-              width="md"
-            />
-            <RadioGroup
-              label={t(ns("bill_label"))}
-              defaultValue="company"
-              direction="horizontal"
-              options={[
-                { label: t(ns("bill_company")), value: "company" },
-                { label: t(ns("bill_reimburse")), value: "reimburse" },
-              ]}
-            />
-          </Stack>
-
-          <Group gap="sm" align="center">
-            <Button variant="solid" disabled={boards.length === 0}>
-              {t(ns("dist_submit"))}
-            </Button>
-            <Text size="xs" color="text-tertiary">
-              {t(ns("dist_footnote"))}
-            </Text>
-          </Group>
-        </Stack>
-        </Container>
-      </Box>
-    );
-  },
-};
-
-/**
- * 採用ページの体裁。**主役は写真**で、色はその上に載る帯の設定。
- * 比率は排他の選択なので `ToggleGroup`（選択状態が要る）。
- */
-export const PageStyle: Story = {
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const [ratio, setRatio] = useState(16 / 9);
-    const [bandColor, setBandColor] = useState("#123f35");
-    const [bandOpacity, setBandOpacity] = useState(68);
-    const [headlineColor, setHeadlineColor] = useState("#f3ece1");
-
-    /** 帯は写真の上に重なるので、不透明度は**アルファ**で持つ。
-        `opacity` を使うと見出しの文字まで薄くなる。 */
-    const band = (() => {
-      const n = parseInt(bandColor.slice(1), 16);
-      const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-      return `rgba(${r}, ${g}, ${b}, ${bandOpacity / 100})`;
-    })();
-
-    return (
-      <Box p="2xl">
-        <Grid
-          cols={{ base: 1, lg: "minmax(0, 1fr) minmax(0, 18rem)" }}
-          gap="2xl"
-        >
-          <Stack gap="md">
-            <Stack gap="3xs">
-              <Title tag="h2" size="sm">
-                {t(ns("style_title"))}
-              </Title>
-              <Text size="xs" color="text-tertiary">
-                {t(ns("style_hint"))}
-              </Text>
-            </Stack>
-            <ImageCropper
-              src="./images/sample-landscape.png"
-              aspectRatio={ratio}
-              applyLabel={t(ns("style_apply"))}
-            />
-
-            {/* **右の 3 つが効く先**。ここが無いと、色も不透明度も動かしても
-                画面に何も起きない＝操作できるだけの飾りになる。
-                写真の上に帯を敷き、その上に見出しを載せる実際の並び。 */}
-            <Stack gap="2xs">
-              <Text size="xs" color="text-tertiary">
-                {t(ns("style_preview_label"))}
-              </Text>
-              <Box
-                style={{
-                  backgroundImage: "url(./images/sample-landscape.png)",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  aspectRatio: "16 / 5",
-                  display: "flex",
-                  alignItems: "flex-end",
-                }}
-              >
-                <Box p="lg" style={{ backgroundColor: band, width: "100%" }}>
-                  {/* 見出しの色を確かめる面なので、色は state から当てる。 */}
-                  <Text size="lg" weight="bold" style={{ color: headlineColor }}>
-                    {t(ns("style_preview_headline"))}
-                  </Text>
-                </Box>
-              </Box>
-            </Stack>
-          </Stack>
-
-          <Stack gap="xl">
-            {/* 排他の選択なので `ToggleGroup`。`ButtonGroup` は操作を束ねるもので
-                選択状態を持たないため、3 つとも同じ見た目のまま残る。 */}
-            <ToggleGroup
-              label={t(ns("ratio_label"))}
-              defaultValue="wide"
-              size="sm"
-              onChange={(v) =>
-                setRatio(v === "square" ? 1 : v === "classic" ? 4 / 3 : 16 / 9)
-              }
-              options={[
-                { label: t(ns("ratio_wide")), value: "wide" },
-                { label: t(ns("ratio_classic")), value: "classic" },
-                { label: t(ns("ratio_square")), value: "square" },
-              ]}
-            />
-
-            <Stack gap="md">
-              <ColorPicker
-                label={t(ns("band_color_label"))}
-                value={bandColor}
-                onChange={(e) => setBandColor(e.target.value)}
-                fullWidth
-              />
-              <Slider
-                label={t(ns("band_opacity_label"))}
-                min={0}
-                max={100}
-                step={4}
-                value={bandOpacity}
-                onChange={setBandOpacity}
-              />
-              <ColorInput
-                label={t(ns("headline_color_label"))}
-                value={headlineColor}
-                onChange={(e) => setHeadlineColor(e.target.value)}
-                fullWidth
-              />
-            </Stack>
-
-            <Text size="xs" color="text-tertiary">
-              {t(ns("style_contrast_note"))}
-            </Text>
-          </Stack>
-        </Grid>
-      </Box>
-    );
-  },
-};
-
 /**
  * 選考段階ごとの条件。**段階を切り替えたら条件も件数も入れ替わる**ので、
  * `SegmentedControl`（ビューの切り替え）が意味を持つ。切り替えても後ろが
@@ -621,51 +415,6 @@ export const TalentPool: Story = {
               </Button>
             </Group>
           </Grid>
-        </Stack>
-      </Box>
-    );
-  },
-};
-
-/**
- * 内定通知の返送。**主役は署名**なので、条件は上に短く置いて読ませる。
- */
-export const Offer: Story = {
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-
-    return (
-      <Box p="2xl">
-        <Stack gap="xl">
-          <Stack gap="3xs">
-            <Title tag="h2" size="sm">
-              {t(ns("offer_title"))}
-            </Title>
-            <Text size="sm" color="text-secondary">
-              {t(ns("offer_terms"))}
-            </Text>
-          </Stack>
-
-          {/* `width` は canvas にしか効かず、消去ボタンの行は親いっぱいに広がる。
-              列そのものを canvas 幅に合わせないと、ボタンが 670px 離れて座る。 */}
-          <Grid cols={{ base: "minmax(0, 1fr)", sm: "20rem" }}>
-            <SignaturePad
-              label={t(ns("offer_sign_label"))}
-              width={320}
-              height={160}
-              canvasAriaLabel={t(ns("offer_sign_aria"))}
-              clearLabel={t(ns("offer_sign_clear"))}
-            />
-          </Grid>
-
-          <Checkbox defaultChecked={false}>{t(ns("offer_confirm"))}</Checkbox>
-
-          <Group gap="sm" align="center">
-            <Button variant="solid">{t(ns("offer_submit"))}</Button>
-            <Text size="xs" color="text-tertiary">
-              {t(ns("offer_footnote"))}
-            </Text>
-          </Group>
         </Stack>
       </Box>
     );

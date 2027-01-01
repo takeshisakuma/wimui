@@ -256,4 +256,4 @@ React 18 / zod 3 は非対応。詳細は README。
 - `valueFieldProps` / `checkedFieldProps` — 値コールバック型・checked 型へのマッピング（ClearedValue の `null` とそのまま噛み合う）
 - `zodResolver` — `@hookform/resolvers/zod` の再エクスポート
 - ルート `wimui` / `wimui/form` からは export しない（peer 未導入でもコアが壊れないようにする）
-- 例: `stories/Patterns/Form/ReactHookForm.stories.tsx`（基本＋ DatePicker / Rating / Switch レシピ）
+- 例: `stories/Patterns/Form/ReactHookForm.stories.tsx`（`WithZod` と、`register` だけの `NativeFields`）

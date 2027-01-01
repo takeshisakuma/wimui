@@ -894,28 +894,20 @@
         "color-contrast"
       ]
     },
+    "getting-started-playground--default": {
+      "light": [
+        "color-contrast"
+      ],
+      "dark": [
+        "color-contrast"
+      ]
+    },
     "patterns-admin--intake-queue-empty": {
       "light": [
         "th-has-data-cells"
       ],
       "dark": [
         "th-has-data-cells"
-      ]
-    },
-    "patterns-alpinedesk--listen": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
-    "patterns-alpinedesk--restore": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
       ]
     },
     "patterns-captions--discard-take": {
@@ -934,47 +926,7 @@
         "color-contrast"
       ]
     },
-    "patterns-hiring--page-style": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
-    "patterns-oncall--incident-triage": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
-    "patterns-playground--default": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
     "patterns-roastery--default": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
-    "patterns-roastery--quality": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
-    "patterns-roastery--supply": {
       "light": [
         "color-contrast"
       ],

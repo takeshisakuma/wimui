@@ -8,14 +8,11 @@ import {
   Button,
   Card,
   Checkbox,
-  DatePicker,
   Input,
   PasswordInput,
   RadioGroup,
-  Rating,
   Select,
   Stack,
-  Switch,
   Textarea,
 } from "wimui";
 import {
@@ -39,20 +36,7 @@ const makeSchema = (t: Translate) =>
     }),
   });
 
-const makePickersSchema = (t: Translate) =>
-  z.object({
-    eventDate: z
-      .union([z.instanceof(Date), z.null()])
-      .refine((value): value is Date => value instanceof Date, {
-        message: t("rhf.err_date"),
-      }),
-    notify: z.boolean(),
-    score: z.number().min(1, t("rhf.err_score")),
-  });
-
 type FormValues = z.infer<ReturnType<typeof makeSchema>>;
-type PickersFormValues = z.input<ReturnType<typeof makePickersSchema>>;
-type PickersSubmitValues = z.output<ReturnType<typeof makePickersSchema>>;
 
 const meta: Meta = {
   title: "Patterns/Form/React Hook Form",
@@ -244,89 +228,6 @@ export const NativeFields: StoryObj = {
           </Button>
         </Stack>
       </form>
-    );
-  },
-};
-
-/** DatePicker / Switch / Rating via valueFieldProps and checkedFieldProps. */
-export const WithPickers: StoryObj = {
-  name: "DatePicker / Rating / Switch",
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const pickersSchema = React.useMemo(() => makePickersSchema(t), [t]);
-    const {
-      control,
-      handleSubmit,
-      formState: { isSubmitting },
-      reset,
-    } = useForm<PickersFormValues, unknown, PickersSubmitValues>({
-      resolver: zodResolver(pickersSchema),
-      defaultValues: {
-        eventDate: null,
-        notify: false,
-        score: 0,
-      },
-    });
-
-    return (
-      <Card
-        variant="outline"
-        padding="xl"
-        style={{
-          width: "min(100vw - 2rem, 28rem)",
-        }}
-      >
-        <form
-          onSubmit={handleSubmit(() => {
-            reset();
-          })}
-        >
-          <Stack gap="lg">
-            <FormField
-              control={control}
-              name="eventDate"
-              render={({ field, error }) => (
-                <DatePicker
-                  {...valueFieldProps(field)}
-                  label={t("rhf.label_event_date")}
-                  error={error}
-                  fullWidth
-                  required
-                />
-              )}
-            />
-            <FormField
-              control={control}
-              name="notify"
-              render={({ field, invalid }) => (
-                <Switch {...checkedFieldProps(field)} error={invalid}>
-                  {t("rhf.notify_reminders")}
-                </Switch>
-              )}
-            />
-            <FormField
-              control={control}
-              name="score"
-              render={({ field, error }) => (
-                <Rating
-                  {...valueFieldProps(field)}
-                  label={t("rhf.label_score")}
-                  error={error}
-                  required
-                />
-              )}
-            />
-            <Button
-              type="submit"
-              variant="solid"
-              disabled={isSubmitting}
-              fullWidth
-            >
-              {t("rhf.submit")}
-            </Button>
-          </Stack>
-        </form>
-      </Card>
     );
   },
 };

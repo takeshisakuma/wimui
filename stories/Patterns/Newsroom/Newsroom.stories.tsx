@@ -7,26 +7,16 @@ import {
   Badge,
   Box,
   Button,
-  Dialog,
-  Drawer,
-  DrawerBody,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
   Group,
   HamburgerMenu,
   Header,
   Icon,
   Kanban,
   Sidebar,
-  SortableList,
   Stack,
   Tag,
   Text,
   Title,
-  Transfer,
   TreeView,
   VirtualList,
 } from "wimui";
@@ -286,125 +276,6 @@ export const Default: Story = {
           </AppShell.Main>
         </AppShell.Body>
       </AppShell>
-    );
-  },
-};
-
-/**
- * 校閲の割り当て。`Transfer` は「候補から選ぶ」形が本来の用途なので、
- * ボードから離してダイアログに置く（画面の主役を割らない）。
- */
-export const AssignDesk: Story = {
-  render: () => {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const [targetKeys, setTargetKeys] = useState<string[]>([
-      "d-ikeda",
-      "d-santos",
-    ]);
-    const dataSource = [
-      { key: "d-ikeda", title: "池田 さやか", description: t(ns("desk_city")) },
-      {
-        key: "d-santos",
-        title: "Rafael Santos",
-        description: t(ns("desk_politics")),
-      },
-      {
-        key: "d-tanabe",
-        title: "田辺 一志",
-        description: t(ns("desk_markets")),
-      },
-      {
-        key: "d-oyelaran",
-        title: "Bisi Oyelaran",
-        description: t(ns("desk_sports")),
-      },
-      {
-        key: "d-mori",
-        title: "森 千夏",
-        description: t(ns("desk_night")),
-        disabled: true,
-      },
-    ];
-
-    return (
-      <Box p="lg">
-        <Dialog open onOpenChange={() => undefined}>
-          <Dialog.Content>
-            <Dialog.Header>
-              <Dialog.Title>{t(ns("assign_title"))}</Dialog.Title>
-              <Dialog.Description>{t(ns("assign_desc"))}</Dialog.Description>
-            </Dialog.Header>
-            <Transfer
-              dataSource={dataSource}
-              targetKeys={targetKeys}
-              onChange={setTargetKeys}
-            />
-            <Dialog.Footer>
-              <Button variant="ghost">{t(ns("cancel"))}</Button>
-              <Button variant="solid">{t(ns("assign_save"))}</Button>
-            </Dialog.Footer>
-          </Dialog.Content>
-        </Dialog>
-      </Box>
-    );
-  },
-};
-
-/**
- * 1 面の組み。順序そのものが情報なので `SortableList` を使う。
- * **Drawer に置くのは、ボードと同時に主役を張らせないため。**
- */
-export const FrontPageOrder: Story = {
-  render: () => {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const [order, setOrder] = useState([
-      { id: "a-8829", label: t(ns("h_election")), slot: t(ns("slot_lead")) },
-      { id: "a-8798", label: t(ns("h_transit")), slot: t(ns("slot_second")) },
-      { id: "a-8812", label: t(ns("h_longform")), slot: t(ns("slot_feature")) },
-      { id: "a-8764", label: t(ns("h_market")), slot: t(ns("slot_below")) },
-    ]);
-
-    return (
-      <Box p="lg">
-        <Drawer open onOpenChange={() => undefined}>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>{t(ns("front_title"))}</DrawerTitle>
-              <DrawerDescription>{t(ns("front_desc"))}</DrawerDescription>
-            </DrawerHeader>
-            <DrawerBody>
-              <SortableList
-                onSortEnd={(from, to) =>
-                  setOrder((prev) => {
-                    const next = [...prev];
-                    const [moved] = next.splice(from, 1);
-                    next.splice(to, 0, moved);
-                    return next;
-                  })
-                }
-              >
-                {order.map((item, index) => (
-                  <SortableList.Item key={item.id} index={index}>
-                    {/* ハンドルは項目の先頭に置く（SortableList 自身のストーリーと同じ）。
-                        末尾に置くと掴む場所が行ごとに右端へ散り、テキストが右へ寄って見える。 */}
-                    <SortableList.DragHandle />
-                    <Stack gap="2xs">
-                      <Text size="sm">{item.label}</Text>
-                      <Text size="xs" color="text-tertiary">
-                        {item.slot}
-                      </Text>
-                    </Stack>
-                  </SortableList.Item>
-                ))}
-              </SortableList>
-            </DrawerBody>
-            <DrawerFooter>
-              <Button variant="ghost">{t(ns("cancel"))}</Button>
-              <Button variant="solid">{t(ns("front_lock"))}</Button>
-            </DrawerFooter>
-          </DrawerContent>
-        </Drawer>
-      </Box>
     );
   },
 };

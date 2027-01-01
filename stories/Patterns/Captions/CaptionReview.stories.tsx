@@ -426,10 +426,6 @@ const CaptionReviewScreen = ({
   );
 };
 
-export const CaptionReview: StoryObj = {
-  render: () => <CaptionReviewScreen />,
-};
-
 /** クロームからしか辿れない導線を撮る（`⌘K` は VRT では押せない）。 */
 export const JumpPalette: StoryObj = {
   render: () => <CaptionReviewScreen paletteOpen />,

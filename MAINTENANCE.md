@@ -298,7 +298,7 @@ npx http-server@14 storybook-static -p 6007 -c-1 --silent &
 node - <<'EOF'
 import { chromium } from "playwright";
 const ids = process.argv.slice(2).length ? process.argv.slice(2)
-  : ["patterns-captions--caption-review"]; // 対象のストーリー ID を渡す
+  : ["patterns-newsroom--default"]; // 対象のストーリー ID を渡す
 const browser = await chromium.launch();
 for (const id of ids) for (const width of [390, 768]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });

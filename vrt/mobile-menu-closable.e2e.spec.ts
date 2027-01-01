@@ -14,9 +14,9 @@ const STORIES = [
   "components-application-shell-appshell--with-sidebar",
   "patterns-newsroom--default",
   // Sidebar を AppShell.Body に直接置く組み方（AppShell.Sidebar の枠を通さない）
-  "patterns-captions--caption-review",
+  "patterns-captions--jump-palette",
   // AppShell の外。見出しの下の箱に --wim-sidebar-drawer-position を置く（DeployAssistant のレシピ）
-  "patterns-playground--default",
+  "getting-started-playground--default",
 ];
 const WIDTHS = [256, 390];
 
@@ -28,6 +28,11 @@ for (const width of WIDTHS) {
       test(`${id}: the opened menu can be closed`, async ({ page }) => {
         await page.goto(url(id));
         await waitForStoryReady(page);
+        // 検索の面を開いた姿で始まる画面は、先に面を閉じる
+        if (id === "patterns-captions--jump-palette") {
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+        }
 
         await page.getByRole("button", { name: "Open menu" }).first().click();
         const panel = page.locator('[role="dialog"], .wim-sidebar[class*="mobile-open"]').first();
