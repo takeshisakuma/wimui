@@ -63,12 +63,22 @@
 
     // Priorities
     &.primary {
-      --_color: color-mix(in oklch, var(--wim-color-primary) 50%, var(--wim-color-text-primary));
+      --_color: var(--wim-color-text-accent);
 
       color: var(--_color);
 
+      /* 下線は、ホバーの前から薄く出しておく。色だけだと、明るいテーマでは本文の黒と見分けにくく、
+         ホバーの無い端末では手がかりが無かった。60% は、線が白とアプリの地の両方で 3:1 を超える濃さ。 */
+      .label {
+        text-decoration-color: color-mix(in oklch, currentcolor 60%, transparent);
+      }
+
       &:hover {
         color: oklch(from var(--_color) calc(l * 0.9) c h);
+
+        .label {
+          text-decoration-color: currentcolor;
+        }
       }
     }
 
