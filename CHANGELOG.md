@@ -1,5 +1,13 @@
 # wimui
 
+## 0.99.1
+
+### Patch Changes
+
+- 4b1e374: `SankeyChart`, `WaterfallChart`, `BoxPlot` and `CandlestickChart`: the column headings of the screen-reader table now follow the current language. They were always in English. The tooltips of `WaterfallChart`, `BoxPlot` and `CandlestickChart` now list the same values (change and running total, the five-number summary, open / high / low / close) instead of an internal "span" range.
+- d87088e: `PieChart` and `Treemap`: the column headings of the screen-reader table that the component names itself now follow the current language. They were the raw keys "name" and "value". `Treemap` still uses your `dataKey` as the heading of its value column.
+- 2f3b375: `ScatterChart`: the legend entry and the first column of the screen-reader table now follow the current language. They were always "Data Points" and "Name".
+
 ## 0.99.0
 
 ### Minor Changes
