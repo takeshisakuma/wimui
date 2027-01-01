@@ -63,12 +63,27 @@
 
     // Priorities
     &.primary {
-      --_color: color-mix(in oklch, var(--wim-color-primary) 50%, var(--wim-color-text-primary));
+      /* 色は primary から作る。text-accent は既定の青で固定なので、使うとプリセットや、
+         --wim-color-primary を差し替えたテーマで、リンクだけが青のまま残る。
+         文字色と半分ずつ混ぜて明暗どちらの地でも読める明るさにし、明るいテーマでは本文の黒に
+         近くなりすぎないよう明るさの下限を置く。混ぜて薄まった彩度は戻す。 */
+      --_mix: color-mix(in oklch, var(--wim-color-primary) 50%, var(--wim-color-text-primary));
+      --_color: oklch(from var(--_mix) max(l, 0.37) calc(c * 1.6) h);
 
       color: var(--_color);
 
+      /* 下線は、ホバーの前から薄く出しておく。色だけだと、明るいテーマでは本文の黒と見分けにくく、
+         ホバーの無い端末では手がかりが無かった。濃さは、カードと画面の地の両方で 3:1 を超える値。 */
+      .label {
+        text-decoration-color: color-mix(in oklch, currentcolor 70%, transparent);
+      }
+
       &:hover {
-        color: oklch(from var(--_color) calc(l * 0.9) c h);
+        color: color-mix(in oklch, var(--_color) 75%, var(--wim-color-text-primary));
+
+        .label {
+          text-decoration-color: currentcolor;
+        }
       }
     }
 
