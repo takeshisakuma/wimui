@@ -74,8 +74,8 @@ type Story = StoryObj<typeof meta>;
 const ns = (k: string) => `docs_stories_recipes:hiring.${k}`;
 
 /** VRT を決定的にするため、日付は固定値で持つ。 */
-const OPENS_AT = new Date("2026-08-17T00:00:00+09:00");
-const CLOSES_AT = new Date("2026-09-14T00:00:00+09:00");
+const OPENS_AT = new Date(2026, 7, 17);
+const CLOSES_AT = new Date(2026, 8, 14);
 
 /**
  * 求人票を書く画面。**主役は本文のエディタ**で、右のレールは条件欄。

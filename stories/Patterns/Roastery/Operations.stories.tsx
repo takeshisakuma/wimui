@@ -311,7 +311,7 @@ export const Supply: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
 
-    const day = (iso: string) => new Date(`${iso}T00:00:00+09:00`);
+    const day = (iso: string) => new Date(`${iso}T00:00:00`);
     const tasks = [
       {
         id: "l-2291",
@@ -390,8 +390,8 @@ export const Supply: Story = {
 
           <GanttChart
             tasks={tasks}
-            startDate={new Date("2026-08-03T00:00:00+09:00")}
-            endDate={new Date("2026-08-19T00:00:00+09:00")}
+            startDate={day("2026-08-03")}
+            endDate={day("2026-08-19")}
             viewMode="day"
           />
 
