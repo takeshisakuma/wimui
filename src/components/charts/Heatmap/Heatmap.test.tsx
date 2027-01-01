@@ -12,6 +12,11 @@ type XAxisProps = {
   tickFormatter?: (val: number) => string;
 };
 
+type ScatterProps = {
+  data: Array<{ x: number; y: number }>;
+  shape: (props: { cx: number; cy: number; payload: unknown }) => React.ReactNode;
+};
+
 // Mock Recharts components
 vi.mock("recharts", async () => {
   const original = await vi.importActual<typeof import("recharts")>("recharts");
@@ -39,8 +44,16 @@ vi.mock("recharts", async () => {
       return <div data-testid="yaxis">{label}</div>;
     },
     ZAxis: () => null,
-    Scatter: ({ children }: React.PropsWithChildren<object>) => <div>{children}</div>,
-    Cell: () => null,
+    // 本物と同じく、面（左 64・上 4・幅 200・高さ 100、2 列 × 2 行）の中の座標を渡して形を描かせる
+    Scatter: ({ data, shape }: ScatterProps) => (
+      <svg>
+        {data.map((d, i) => (
+          <React.Fragment key={i}>
+            {shape({ cx: 64 + (d.x + 0.5) * 100, cy: 4 + (2 - d.y - 0.5) * 50, payload: d })}
+          </React.Fragment>
+        ))}
+      </svg>
+    ),
   };
 });
 
@@ -91,6 +104,22 @@ describe("Heatmap", () => {
       <Heatmap data={data} xAxisKey={xAxisKey} yAxisKey={yAxisKey} />,
     );
     expect(screen.getByTestId("yaxis")).toHaveTextContent("1");
+  });
+
+  it("fills the plot area with cells that touch neither each other nor the axis labels", () => {
+    const { container } = render(<Heatmap data={data} xAxisKey={xAxisKey} yAxisKey={yAxisKey} />);
+    const box = (rect: Element) => ["x", "y", "width", "height"].map((name) => Number(rect.getAttribute(name)));
+    const [first, second] = container.querySelectorAll("rect");
+    // A / 1 は左下、B / 2 は右上。どちらも 100 × 50 のマスから、すき間の 2px を引いた大きさ
+    expect(box(first)).toEqual([65, 55, 98, 48]);
+    expect(box(second)).toEqual([165, 5, 98, 48]);
+  });
+
+  it("skips a cell whose category is not in the axis", () => {
+    const { container } = render(
+      <Heatmap data={[...data, { x: "Z", y: "1", value: 5 }]} xAxisKey={xAxisKey} yAxisKey={yAxisKey} />,
+    );
+    expect(container.querySelectorAll("rect")).toHaveLength(2);
   });
 
   it("renders without title", () => {
