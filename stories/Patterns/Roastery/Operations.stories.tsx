@@ -51,6 +51,13 @@ type Story = StoryObj<typeof meta>;
 
 const ns = (k: string) => `docs_stories_recipes:roastery.${k}`;
 
+type Row = Record<string, string | number>;
+type ColumnNames = Record<string, string>;
+
+/** 図の凡例と読み上げ用の表には、データの列名がそのまま出る。列名を、読む人の言葉に替えて渡す。 */
+const renameColumns = (rows: Row[], names: ColumnNames) =>
+  rows.map((row) => Object.fromEntries(Object.entries(names).map(([column, name]) => [name, row[column]])));
+
 /** 週次の焙煎量（kg）。丸めない・等間隔にしない。 */
 const ROAST_WEEKS = [
   { week: "W27", house: 412, wholesale: 838 },
@@ -77,6 +84,9 @@ const PICKUPS = [
 export const Default: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
+
+    const roast = { week: t(ns("col_week")), house: t(ns("col_own_shops")), wholesale: t(ns("col_wholesale")) };
+    const pickup = { shop: t(ns("col_shop")), bags: t(ns("col_bags")) };
 
     const tile = (label: string, value: string, series: number[], note: string) => (
       <Stack gap="2xs">
@@ -159,9 +169,9 @@ export const Default: Story = {
                 span: 3,
                 content: (
                   <AreaChart
-                    data={ROAST_WEEKS}
-                    keys={["house", "wholesale"]}
-                    xAxisKey="week"
+                    data={renameColumns(ROAST_WEEKS, roast)}
+                    keys={[roast.house, roast.wholesale]}
+                    xAxisKey={roast.week}
                     stacked
                     height={280}
                   />
@@ -173,9 +183,9 @@ export const Default: Story = {
                 description: t(ns("chart_pickups_desc")),
                 content: (
                   <BarChart
-                    data={PICKUPS}
-                    keys={["bags"]}
-                    xAxisKey="shop"
+                    data={renameColumns(PICKUPS, pickup)}
+                    keys={[pickup.bags]}
+                    xAxisKey={pickup.shop}
                     height={280}
                   />
                 ),
@@ -195,6 +205,9 @@ export const Default: Story = {
 export const Quality: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
+
+    const cup = { axis: t(ns("col_trait")), lot: t(ns("col_this_lot")), house: t(ns("col_house_standard")) };
+    const daily = { day: t(ns("col_day")), yield: t(ns("col_yield")) };
 
     const cupping = [
       { axis: t(ns("cup_acidity")), lot: 8.2, house: 7.5 },
@@ -248,9 +261,9 @@ export const Quality: Story = {
                    幅を使うのは散布図のほうなので、そちらを 2 列にする。 */
                 content: (
                   <RadarChart
-                    data={cupping}
-                    keys={["lot", "house"]}
-                    indexKey="axis"
+                    data={renameColumns(cupping, cup)}
+                    keys={[cup.lot, cup.house]}
+                    indexKey={cup.axis}
                     height={300}
                   />
                 ),
@@ -287,9 +300,9 @@ export const Quality: Story = {
                   /* 84.1〜85.4% の動きを見る図なので、0 起点だと平らになる
                      （T134）。範囲をデータに合わせる。 */
                   <LineChart
-                    data={yields}
-                    keys={["yield"]}
-                    xAxisKey="day"
+                    data={renameColumns(yields, daily)}
+                    keys={[daily.yield]}
+                    xAxisKey={daily.day}
                     yDomain={["auto", "auto"]}
                     height={280}
                   />
