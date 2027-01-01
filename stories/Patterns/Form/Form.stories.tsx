@@ -71,28 +71,20 @@ export const LoginForm: StoryObj = {
                   placeholder={t("login.email_placeholder")}
                   fullWidth
                 />
-                <Input
-                  id="login-password"
-                  label={t("login.password")}
-                  type="password"
-                  fullWidth
-                />
+                <PasswordInput id="login-password" label={t("login.password")} fullWidth />
                 <Stack direction="column" gap="sm" align="start">
                   <Checkbox id="remember-me">{t("login.remember_me")}</Checkbox>
-                  <Link
-                    href="#"
-                    style={{ fontSize: "var(--wim-font-size-sm)" }}
-                  >
+                  <Link href="#" size="sm">
                     {t("login.forgot_password")}
                   </Link>
                 </Stack>
                 <Stack gap="sm">
-                  <Button variant="solid" style={{ width: "100%" }}>
+                  <Button variant="solid" fullWidth>
                     {t("login.sign_in")}
                   </Button>
                   <Button
                     variant="outline"
-                    style={{ width: "100%" }}
+                    fullWidth
                     onClick={() => {}}
                   >
                     {t("login.sign_in_google")}
@@ -107,7 +99,7 @@ export const LoginForm: StoryObj = {
                 size="sm"
                 color="text-tertiary"
               />
-              <Link href="#" style={{ fontSize: "var(--wim-font-size-sm)" }}>
+              <Link href="#" size="sm">
                 {t("login.sign_up")}
               </Link>
             </Stack>
@@ -192,14 +184,9 @@ export const SignupForm: StoryObj = {
                     />
                   )}
                 </Stack>
-                <Input
-                  id="signup-confirm"
-                  label={t("signup.confirm_password")}
-                  type="password"
-                  fullWidth
-                />
+                <PasswordInput id="signup-confirm" label={t("signup.confirm_password")} fullWidth />
                 <Checkbox id="signup-terms">{t("signup.terms")}</Checkbox>
-                <Button variant="solid" style={{ width: "100%" }}>
+                <Button variant="solid" fullWidth>
                   {t("signup.btn")}
                 </Button>
               </Stack>
@@ -211,7 +198,7 @@ export const SignupForm: StoryObj = {
                 size="sm"
                 color="text-tertiary"
               />
-              <Link href="#" style={{ fontSize: "var(--wim-font-size-sm)" }}>
+              <Link href="#" size="sm">
                 {t("signup.sign_in")}
               </Link>
             </Stack>
@@ -289,13 +276,7 @@ export const MultiStepForm: StoryObj = {
                     defaultValue={formData.email}
                     fullWidth
                   />
-                  <Input
-                    id="ms-password"
-                    label={t("multistep.password")}
-                    type="password"
-                    defaultValue="••••••••"
-                    fullWidth
-                  />
+                  <PasswordInput id="ms-password" label={t("multistep.password")} fullWidth />
                 </Stack>
               )}
 
@@ -524,7 +505,7 @@ export const ProgressChecklist: StoryObj = {
                 <Text
                   content={`${Math.round((completedCount / total) * 100)}%`}
                   size="sm"
-                  style={{ fontWeight: 600 }}
+                  weight="semibold"
                 />
               </Stack>
               <Progress

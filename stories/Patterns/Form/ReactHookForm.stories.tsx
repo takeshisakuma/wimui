@@ -187,7 +187,7 @@ export const WithZod: StoryObj = {
               type="submit"
               variant="solid"
               disabled={isSubmitting}
-              style={{ width: "100%" }}
+              fullWidth
             >
               {t("rhf.submit")}
             </Button>
@@ -320,7 +320,7 @@ export const WithPickers: StoryObj = {
               type="submit"
               variant="solid"
               disabled={isSubmitting}
-              style={{ width: "100%" }}
+              fullWidth
             >
               {t("rhf.submit")}
             </Button>
