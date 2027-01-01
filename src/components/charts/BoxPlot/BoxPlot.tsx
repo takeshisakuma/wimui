@@ -10,7 +10,10 @@ import {
 } from "recharts";
 import { Title } from "../../typography/Title/Title";
 import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { ChartRowTooltip } from "../../_internal/ChartRowTooltip";
 import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { summaryTable } from "../../_internal/chartTableData";
 import { type BarSpan, spanPixel, spanDomain } from "../../_internal/barSpan";
@@ -165,13 +168,21 @@ export const BoxPlot = ({
   title,
   "aria-label": ariaLabel,
 }: BoxPlotProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
   const fontLoadCount = useFontLoadCount();
   const rows: Row[] = (data ?? []).map((item) => ({
     ...item,
     span: [item.min, item.max] as BarSpan,
   }));
-  const table = summaryTable(data ?? []);
+  const table = summaryTable(data ?? [], [
+    t("box_plot.group"),
+    t("box_plot.min"),
+    t("box_plot.q1"),
+    t("box_plot.median"),
+    t("box_plot.q3"),
+    t("box_plot.max"),
+  ]);
   // 分布は値域の中の位置を語るので、軸は 0 起点にしない（`spanDomain`）。
   const domain = spanDomain(rows.map((row) => row.span));
 
@@ -215,6 +226,7 @@ export const BoxPlot = ({
             <Tooltip
               contentStyle={CHART_THEME.tooltip.contentStyle}
               cursor={CHART_THEME.tooltip.cursor}
+              content={(props) => <ChartRowTooltip tooltip={props} data={rows} table={table} />}
             />
             {/* 1 本の Bar + カスタム shape。2 本重ねると recharts が横に並べ、
                 ヒゲと箱の中心が 12px ずれる（実測）。 */}

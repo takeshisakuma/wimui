@@ -3,28 +3,120 @@
 import type { WimNamespace } from "../instance";
 
 export type ChartsKey =
+  | "box_plot.group"
+  | "box_plot.max"
+  | "box_plot.median"
+  | "box_plot.min"
+  | "box_plot.q1"
+  | "box_plot.q3"
+  | "candlestick_chart.close"
+  | "candlestick_chart.high"
+  | "candlestick_chart.low"
+  | "candlestick_chart.open"
+  | "candlestick_chart.period"
+  | "sankey_chart.from"
+  | "sankey_chart.to"
+  | "sankey_chart.value"
   | "scatter_chart.data_points"
-  | "scatter_chart.name";
+  | "scatter_chart.name"
+  | "waterfall_chart.change"
+  | "waterfall_chart.running_total"
+  | "waterfall_chart.step";
 
 export const chartsNs: WimNamespace<"charts", ChartsKey> = {
   name: "charts",
   resources: {
     "en": {
+      "box_plot": {
+        "group": "Group",
+        "max": "Max",
+        "median": "Median",
+        "min": "Min",
+        "q1": "Q1",
+        "q3": "Q3"
+      },
+      "candlestick_chart": {
+        "close": "Close",
+        "high": "High",
+        "low": "Low",
+        "open": "Open",
+        "period": "Period"
+      },
+      "sankey_chart": {
+        "from": "From",
+        "to": "To",
+        "value": "Value"
+      },
       "scatter_chart": {
         "data_points": "Data points",
         "name": "Name"
+      },
+      "waterfall_chart": {
+        "change": "Change",
+        "running_total": "Running total",
+        "step": "Step"
       }
     },
     "ja": {
+      "box_plot": {
+        "group": "グループ",
+        "max": "最大値",
+        "median": "中央値",
+        "min": "最小値",
+        "q1": "第1四分位数",
+        "q3": "第3四分位数"
+      },
+      "candlestick_chart": {
+        "close": "終値",
+        "high": "高値",
+        "low": "安値",
+        "open": "始値",
+        "period": "期間"
+      },
+      "sankey_chart": {
+        "from": "流れ元",
+        "to": "流れ先",
+        "value": "値"
+      },
       "scatter_chart": {
         "data_points": "データ点",
         "name": "名前"
+      },
+      "waterfall_chart": {
+        "change": "増減",
+        "running_total": "累計",
+        "step": "項目"
       }
     },
     "pt": {
+      "box_plot": {
+        "group": "Grupo",
+        "max": "Máximo",
+        "median": "Mediana",
+        "min": "Mínimo",
+        "q1": "1º quartil",
+        "q3": "3º quartil"
+      },
+      "candlestick_chart": {
+        "close": "Fechamento",
+        "high": "Máxima",
+        "low": "Mínima",
+        "open": "Abertura",
+        "period": "Período"
+      },
+      "sankey_chart": {
+        "from": "Origem",
+        "to": "Destino",
+        "value": "Valor"
+      },
       "scatter_chart": {
         "data_points": "Pontos de dados",
         "name": "Nome"
+      },
+      "waterfall_chart": {
+        "change": "Variação",
+        "running_total": "Total acumulado",
+        "step": "Etapa"
       }
     }
   },

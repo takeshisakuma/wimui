@@ -2,6 +2,8 @@ import React from "react";
 import { Sankey, Tooltip, ResponsiveContainer } from "recharts";
 import { Title } from "../../typography/Title/Title";
 import { CHART_COLORS, CHART_THEME, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { linkTable } from "../../_internal/chartTableData";
 import {
@@ -178,6 +180,7 @@ export const SankeyChart = ({
   title,
   "aria-label": ariaLabel,
 }: SankeyChartProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
 
   // recharts は source / target を**添字**で受けるので、名前から引き直す。
@@ -204,7 +207,11 @@ export const SankeyChart = ({
     return true;
   });
 
-  const table = linkTable(usable);
+  const table = linkTable(usable, [
+    t("sankey_chart.from"),
+    t("sankey_chart.to"),
+    t("sankey_chart.value"),
+  ]);
 
   return (
     <div
