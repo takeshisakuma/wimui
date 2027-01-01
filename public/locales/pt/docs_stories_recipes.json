@@ -7,8 +7,6 @@
     "canvas": "Tela",
     "chat": "Chat",
     "chat_placeholder": "Crie uma landing page para uma cafeteria",
-    "device_desktop": "Desktop",
-    "get_started": "Ver o cardápio",
     "hello_desc": "Aberto das 7h às 19h, a dois quarteirões da estação Sakae.",
     "hello_title": "Nishiki Coffee",
     "published": "Publicado",
@@ -137,8 +135,7 @@
     "btn_home": "Voltar para a Página Inicial",
     "btn_support": "Contatar Suporte",
     "desc": "A página que você está procurando não existe ou foi movida. Verifique o URL ou volte para a página inicial.",
-    "help_desc": "Verifique nossa página de status para qualquer manutenção em andamento.",
-    "help_title": "Precisa de ajuda?",
+    "help_desc": "Se outras páginas também falharem, a página de status mostra se há uma interrupção.",
     "title": "Algo está faltando."
   },
   "feature": {
@@ -172,14 +169,17 @@
     "feat_components": "Biblioteca de componentes principais",
     "feat_custom": "Branding personalizado",
     "feat_patterns": "Padrões de UI avançados",
-    "feat_sla": "SLA de 99.9%",
+    "feat_sla": "Garantia de disponibilidade",
     "feat_sso": "SSO e SAML",
-    "feat_support": "Suporte da comunidade",
+    "feat_support": "Canal de suporte",
     "feat_updates": "Atualizações semanais",
     "included": "Incluído",
     "not_included": "Não incluído",
     "subtitle": "Os mesmos componentes em todos os níveis. Suporte, padrões e controles crescem com o plano.",
-    "title": "Planos, recurso por recurso"
+    "title": "Planos, recurso por recurso",
+    "support_community": "Comunidade",
+    "support_email": "E-mail",
+    "support_phone": "Telefone, 24 h"
   },
   "hero": {
     "btn_components": "Explorar os {{count}} componentes",
@@ -307,12 +307,10 @@
   },
   "maintenance": {
     "btn_notify": "Notifique-me",
-    "desc": "Estamos melhorando as coisas. Nosso serviço estará de volta em breve.",
-    "eta": "Hoje, 18h00 JST",
-    "eta_label": "Conclusão prevista",
+    "desc": "Estamos movendo o sistema de pedidos para um novo servidor. Os pedidos já feitos não são afetados.",
+    "eta": "A previsão de retorno é hoje, às 18h (horário do Japão).",
     "notify_placeholder": "seu@email.com",
     "notify_title": "Receba uma notificação quando voltarmos",
-    "status": "Manutenção programada em andamento",
     "title": "Em Manutenção"
   },
   "multistep": {
@@ -389,11 +387,10 @@
     "warroom_title": "Sala de guerra"
   },
   "page": {
-    "notifications": "Notificações",
+    "notifications": "Notificações, 3 não lidas",
     "qty_decrease": "Diminuir quantidade",
     "qty_increase": "Aumentar quantidade",
-    "remove_item": "Remover item",
-    "toggle_menu": "Alternar Menu"
+    "remove_item": "Remover item"
   },
   "pricing": {
     "contact": "Contato",
@@ -469,7 +466,10 @@
     "visibility": "Visibilidade",
     "visibility_friends": "Amigos - Apenas amigos podem ver seu perfil",
     "visibility_private": "Privado - Apenas você pode ver seu perfil",
-    "visibility_public": "Público - Todos podem ver seu perfil"
+    "visibility_public": "Público - Todos podem ver seu perfil",
+    "value_first_name": "Misaki",
+    "value_last_name": "Ohno",
+    "value_bio": "Cuido da torra. Às quintas e sextas, confiro o café verde que chega."
   },
   "rhf": {
     "accept_terms": "Aceito os termos",

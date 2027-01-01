@@ -7,8 +7,6 @@
     "canvas": "キャンバス",
     "chat": "チャット",
     "chat_placeholder": "カフェのランディングページを作って",
-    "device_desktop": "デスクトップ",
-    "get_started": "メニューを見る",
     "hello_desc": "7:00〜19:00 営業。栄駅から徒歩 2 分。",
     "hello_title": "Nishiki Coffee",
     "published": "公開済み",
@@ -137,8 +135,7 @@
     "btn_home": "ホームに戻る",
     "btn_support": "サポートに問い合わせる",
     "desc": "お探しのページは存在しないか、移動した可能性があります。URLを確認するか、ホームに戻ってください。",
-    "help_desc": "ステータスページでメンテナンス状況を確認してください。",
-    "help_title": "お困りですか？",
+    "help_desc": "つながらないページが続くときは、ステータスページで障害の有無を確認できます。",
     "title": "ページが見つかりません"
   },
   "feature": {
@@ -172,14 +169,17 @@
     "feat_components": "コア・コンポーネント・ライブラリ",
     "feat_custom": "カスタム・ブランディング",
     "feat_patterns": "高度なUIパターン",
-    "feat_sla": "99.9% SLA",
+    "feat_sla": "稼働率の保証",
     "feat_sso": "SSO & SAML",
-    "feat_support": "コミュニティ・サポート",
+    "feat_support": "サポート窓口",
     "feat_updates": "毎週のアップデート",
     "included": "含まれる",
     "not_included": "含まれない",
     "subtitle": "コンポーネントは全プラン共通。サポート・パターン・管理機能がプランに応じて広がります。",
-    "title": "プラン別の機能一覧"
+    "title": "プラン別の機能一覧",
+    "support_community": "コミュニティ",
+    "support_email": "メール",
+    "support_phone": "電話（24 時間）"
   },
   "hero": {
     "btn_components": "{{count}} コンポーネントを見る",
@@ -307,12 +307,10 @@
   },
   "maintenance": {
     "btn_notify": "通知を受け取る",
-    "desc": "より良いサービスのために改善中です。まもなく戻ってまいります。",
-    "eta": "本日 18:00 JST",
-    "eta_label": "完了予定",
+    "desc": "注文システムを新しいサーバーへ移しています。受付済みの注文には影響しません。",
+    "eta": "再開の予定は本日 18:00（日本時間）です。",
     "notify_placeholder": "your@email.com",
     "notify_title": "復旧時に通知を受け取る",
-    "status": "予定メンテナンス実施中",
     "title": "メンテナンス中"
   },
   "multistep": {
@@ -389,11 +387,10 @@
     "warroom_title": "対応チャット"
   },
   "page": {
-    "notifications": "通知",
+    "notifications": "通知（未読 3 件）",
     "qty_decrease": "数量を減らす",
     "qty_increase": "数量を増やす",
-    "remove_item": "アイテムを削除",
-    "toggle_menu": "メニューを開閉"
+    "remove_item": "アイテムを削除"
   },
   "pricing": {
     "contact": "お問い合わせ",
@@ -469,7 +466,10 @@
     "visibility": "公開設定",
     "visibility_friends": "友達のみ - 友達だけがプロフィールを見ることができます",
     "visibility_private": "非公開 - あなただけがプロフィールを見ることができます",
-    "visibility_public": "公開 - すべてのユーザーがあなたのプロフィールを見ることができます"
+    "visibility_public": "公開 - すべてのユーザーがあなたのプロフィールを見ることができます",
+    "value_first_name": "美咲",
+    "value_last_name": "大野",
+    "value_bio": "焙煎担当。週の後半は、仕入れた生豆の検品をしています。"
   },
   "rhf": {
     "accept_terms": "利用規約に同意する",

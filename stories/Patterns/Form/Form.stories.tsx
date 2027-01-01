@@ -676,13 +676,13 @@ export const UserProfileForm: StoryObj = {
                         <Input
                           id="profile-first-name"
                           label={t("profile.first_name")}
-                          defaultValue="John"
+                          defaultValue={t("profile.value_first_name")}
                           fullWidth
                         />
                         <Input
                           id="profile-last-name"
                           label={t("profile.last_name")}
-                          defaultValue="Doe"
+                          defaultValue={t("profile.value_last_name")}
                           fullWidth
                         />
                       </div>
@@ -690,7 +690,7 @@ export const UserProfileForm: StoryObj = {
                         id="profile-email"
                         label={t("profile.email")}
                         type="email"
-                        defaultValue="john.doe@example.com"
+                        defaultValue="misaki.ohno@example.com"
                         fullWidth
                       />
                       <Textarea
@@ -699,7 +699,7 @@ export const UserProfileForm: StoryObj = {
                         placeholder={t("profile.bio_placeholder")}
                         rows={4}
                         fullWidth
-                        defaultValue="I am a software engineer based in Tokyo."
+                        defaultValue={t("profile.value_bio")}
                       />
                     </Stack>
                   </Stack>
