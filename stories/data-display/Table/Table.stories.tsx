@@ -432,3 +432,63 @@ export const MobileCard: Story = {
   },
   globals: { viewport: { value: "mobile1" } },
 };
+
+/** 合計の行。数字の列は、見出しごと右に揃える */
+export const WithFooter: Story = {
+  args: { fullWidth: true },
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    const columns = [t("story.pivottable_product"), t("story.pivottable_q1"), t("story.pivottable_q2")];
+    const rows = [
+      [t("story.pivottable_drip"), 412, 388],
+      [t("story.pivottable_latte"), 286, 301],
+    ];
+    const align = (i: number) => (i === 0 ? undefined : { textAlign: "right" as const });
+    return (
+      <Table {...args}>
+        <Table.Header>
+          <Table.Row>
+            {columns.map((column, i) => (
+              <Table.Head key={column} style={align(i)}>
+                {column}
+              </Table.Head>
+            ))}
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {rows.map((row) => (
+            <Table.Row key={row[0]}>
+              {row.map((value, i) => (
+                <Table.Cell key={columns[i]} label={columns[i]} style={align(i)}>
+                  {value}
+                </Table.Cell>
+              ))}
+            </Table.Row>
+          ))}
+        </Table.Body>
+        <Table.Footer>
+          <Table.Row>
+            {[t("story.selectionbar_col_total"), 698, 689].map((value, i) => (
+              <Table.Cell key={columns[i]} label={columns[i]} style={align(i)}>
+                {value}
+              </Table.Cell>
+            ))}
+          </Table.Row>
+        </Table.Footer>
+      </Table>
+    );
+  },
+};
+
+/** 狭い幅では、合計の行も本文と同じカードになる。文書と比較画像でもカードになるよう、置く幅を狭める */
+export const MobileCardWithFooter: Story = {
+  ...WithFooter,
+  args: { fullWidth: true, mobileCard: true },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};

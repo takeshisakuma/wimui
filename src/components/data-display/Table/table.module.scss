@@ -15,17 +15,16 @@
           display: none;
         }
 
-        /* 本文との区切り。参照だけあってスタイルが無く、合計行が本文行と
-           見分けられなかった（T58）。 */
+        /* 合計行を本文行と見分ける（T58）。区切りの線は、行がカードになるので要らない。 */
         tfoot {
-          border-top: var(--wim-border-width-thin) solid var(--wim-color-border);
-
           td, th {
             font-weight: var(--wim-font-weight-medium);
           }
         }
 
-        tbody {
+        /* `tfoot` も同じカードにする。本文だけをカードにしていた間は、合計行が列のまま残り、
+           折り返せない中身（ボタンなど）があると画面の外へはみ出していた（2027-01-01）。 */
+        tbody, tfoot {
           display: block;
 
           /* 表としての面（surface）は行がカードになった時点で不要。残すとカードと
@@ -568,11 +567,16 @@
   }
 
   .headContent {
-    display: flex;
+    /* inline にして、`th` に渡した `text-align` を効かせる（flex のままだと幅いっぱいに広がり、
+       中央や右に揃えた列で、見出しだけが左に残る）。`vertical-align` が無いと、基準線の下の余白で
+       選択列のある表の見出しが 2〜3px 高くなる（実測）。 */
+    display: inline-flex;
     gap: var(--wim-spacing-xs);
     align-items: center;
+    vertical-align: top;
 
     .selection & {
+      display: flex;
       justify-content: center;
     }
   }
