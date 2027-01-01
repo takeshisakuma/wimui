@@ -1,5 +1,16 @@
 # wimui
 
+## 0.99.0
+
+### Minor Changes
+
+- 5043766: `Heatmap` now fills its plot area with cells. It used to draw a 20px square per cell, so a large chart looked like scattered dots and the bottom row overlapped the X axis labels. Props are unchanged; the axis lines are gone.
+
+### Patch Changes
+
+- f7f1153: Disabled `Checkbox`, `Radio` and `Transfer` rows now show their box. The border used the same pale color as the fill and the fade was applied twice, so the box was nearly invisible on a white surface. A disabled, checked `Checkbox` now draws a check mark instead of a slanted bar.
+- ca9c7b3: `Table`: with `mobileCard` / `mobileCardMd`, a `Table.Footer` row now becomes a card like the body rows instead of staying in columns and overflowing. `text-align` set on `Table.Head` now moves the heading text; it used to stay on the left.
+
 ## 0.98.0
 
 ### Minor Changes
