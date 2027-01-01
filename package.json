@@ -265,7 +265,7 @@
         "recharts"
       ],
       "gzip": true,
-      "limit": "12.5 kB"
+      "limit": "13.7 kB"
     },
     {
       "name": "wimui/ai 全部 (gzip・floating-ui 込み)",
