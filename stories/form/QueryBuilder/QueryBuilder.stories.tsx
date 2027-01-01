@@ -128,7 +128,7 @@ export const Predefined: Story = {
           id: "rule1",
           field: "firstName",
           operator: "=",
-          value: "John",
+          value: "Misaki",
         },
         {
           id: "group1",

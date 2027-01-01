@@ -3,7 +3,6 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
 import {
-  Alert,
   Badge,
   Box,
   Button,
@@ -12,11 +11,12 @@ import {
   Container,
   Divider,
   Grid,
-  Header,
   Icon,
   Image,
+  Indicator,
   Input,
   InputGroup,
+  Navbar,
   PageHeader,
   Persona,
   Rating,
@@ -41,6 +41,12 @@ export default meta;
 export const DashboardHeader: StoryObj = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
+    const links = [
+      t("dashboard.header_dashboard"),
+      t("dashboard.header_projects"),
+      t("dashboard.header_team"),
+      t("dashboard.header_settings"),
+    ];
     return (
       <div
         style={{
@@ -49,153 +55,46 @@ export const DashboardHeader: StoryObj = {
         }}
       >
         <style>{`
-          @media (max-width: 992px) {
-            .desktop-only { display: none !important; }
-            .header-persona [data-part] { display: none !important; }
-            .mobile-only { display: block !important; }
-            .header-search { width: 100% !important; max-width: 160px; }
-          }
-          @media (min-width: 993px) {
-            .mobile-only { display: none !important; }
-            .header-search { width: 240px; }
-          }
+          .dashboard-search { width: 240px; }
+          @media (max-width: 991px) { .dashboard-search { display: none; } }
         `}</style>
-        <Header
-          bordered
-          sticky
-          background="surface"
-          style={{ padding: "0 var(--wim-spacing-xl)" }}
-        >
-          <Header.Section
-            align="start"
-            style={{ gap: "var(--wim-spacing-2xl)", flex: 1, overflow: "hidden" }}
-          >
-            <button
-              aria-label={t("docs_stories_recipes:page.toggle_menu")}
-              className="mobile-only"
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                padding: "var(--wim-spacing-lg)",
-              }}
-            >
-              <Icon name="AlignJustifyIcon" size="md" color="secondary" />
-            </button>
-            <Stack
-              direction="row"
-              align="center"
-              gap="sm"
-              style={{ flexShrink: 0 }}
-            >
-              <div
-                style={{
-                  width: "var(--wim-spacing-4xl)",
-                  height: "var(--wim-spacing-4xl)",
-                  // intent-surface-ok: アプリのロゴマーク。ブランドの面であって
-                  // intent（状態）の面ではないので、Badge/Tag に寄せる対象ではない。
-                  backgroundColor: "var(--wim-color-primary)",
-                  borderRadius: "var(--wim-radius-md)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--wim-color-text-on-primary)",
-                  fontWeight: "bold",
-                }}
-              >
-                W
-              </div>
-              <span
-                style={{
-                  fontSize: "var(--wim-font-size-sm)",
-                  fontWeight: "bold",
-                  color: "var(--wim-color-text-primary)",
-                }}
-              >
-                WIM UI
-              </span>
-            </Stack>
-
-            <Stack
-              asChild
-              direction="row"
-              gap="lg"
-              className="desktop-only"
-              style={{ marginLeft: "var(--wim-spacing-4xl)" }}
-            >
-              <nav>
-                {[
-                  t("dashboard.header_dashboard"),
-                  t("dashboard.header_projects"),
-                  t("dashboard.header_team"),
-                  t("dashboard.header_settings"),
-                ].map((label) => (
-                  <a
-                    key={label}
-                    href="/"
-                    style={{
-                      color: "var(--wim-color-text-primary)",
-                      textDecoration: "none",
-                      fontSize: "var(--wim-font-size-sm)",
-                    }}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-            </Stack>
-          </Header.Section>
-
-          <Header.Section align="end" style={{ gap: "var(--wim-spacing-2xl)", flexShrink: 0 }}>
-            <div className="header-search">
+        {/* 狭い幅では、リンクを畳んで Navbar.Menu に入れる */}
+        <Navbar bordered sticky fluid>
+          <Navbar.Brand>{t("story.sidebar_wimui")}</Navbar.Brand>
+          <Navbar.Content justify="start" hiddenOnMobile>
+            {links.map((label, i) => (
+              <Navbar.Link key={label} href="#" active={i === 0}>
+                {label}
+              </Navbar.Link>
+            ))}
+          </Navbar.Content>
+          <Navbar.Content justify="end">
+            <div className="dashboard-search">
               <Input
+                aria-label={t("dashboard.header_search_placeholder")}
                 placeholder={t("dashboard.header_search_placeholder")}
                 fullWidth
                 leftIcon="SearchIcon"
               />
             </div>
-            <Divider
-              orientation="vertical"
-              style={{ height: "var(--wim-spacing-4xl)" }}
-            />
-            <div
-              style={{
-                position: "relative",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <Icon
-                name="BellIcon"
-                size="md"
-                color="secondary"
-                aria-label={t("docs_stories_recipes:page.notifications")}
-              />
-              <Badge
-                intent="danger"
-                size="sm"
-                content="3"
-                style={{
-                  position: "absolute",
-                  top: "calc(-1 * var(--wim-spacing-sm))",
-                  right: "calc(-1 * var(--wim-spacing-sm))",
-                  minWidth: "var(--wim-spacing-xl)",
-                  height: "var(--wim-spacing-xl)",
-                  padding: 0,
-                }}
-              />
-            </div>
-            {/* 名前と所属は Persona が並べる（T414）。狭い幅では、以前と同じく名前と所属を隠してアバターだけ残す */}
-            <Persona
-              className="header-persona"
-              size="sm"
-              name="Aoi Tanaka"
-              description={t("dashboard.header_admin")}
-              style={{ cursor: "pointer" }}
-            />
-          </Header.Section>
-        </Header>
+            {/* 点は見た目だけなので、件数はボタンの名前で伝える */}
+            <Button variant="ghost" aria-label={t("docs_stories_recipes:page.notifications")}>
+              <Indicator color="danger">
+                <Icon name="BellIcon" />
+              </Indicator>
+            </Button>
+            {/* 名前と所属は Persona が並べる（T414） */}
+            <Persona size="sm" name="Aoi Tanaka" description={t("dashboard.header_admin")} />
+          </Navbar.Content>
+          <Navbar.Toggle />
+          <Navbar.Menu>
+            {links.map((label, i) => (
+              <Navbar.MenuItem key={label} active={i === 0}>
+                {label}
+              </Navbar.MenuItem>
+            ))}
+          </Navbar.Menu>
+        </Navbar>
 
         <Container style={{ padding: "var(--wim-spacing-4xl)" }}>
           <Stack gap="xl">
@@ -312,14 +211,7 @@ export const ErrorPage: StoryObj = {
               style={{ textAlign: "center" }}
             />
           </Stack>
-          <Alert
-            intent="info"
-            title={t("error.help_title")}
-            titleTag="h2"
-            style={{ textAlign: "left" }}
-          >
-            {t("error.help_desc")}
-          </Alert>
+          <Text content={t("error.help_desc")} size="sm" color="text-secondary" />
           <Stack direction={{ base: "column", sm: "row" }} gap="xl">
             <Button variant="solid">{t("error.btn_home")}</Button>
             <Button variant="outline">{t("error.btn_support")}</Button>
@@ -353,7 +245,7 @@ export const MaintenancePage: StoryObj = {
             `Result` に `iconSurface` を足して解消した）。intent="warning" が
             --wim-color-warning-subtle を敷くので、手で色を指定するところは無くなる。
             title に Title を渡しているのは、`Result` の見出しが <div> だからで、
-            ここはページの h1 が要る（下の Alert が h2 なので、抜けると heading-order）。
+            ここはページの h1 が要る。
           */}
           <Result
             intent="warning"
@@ -367,10 +259,8 @@ export const MaintenancePage: StoryObj = {
             description={t("maintenance.desc")}
           />
 
-          {/* h1 直後の見出しなので h2（axe: heading-order） */}
-          <Alert intent="info" title={t("maintenance.eta_label")} titleTag="h2">
-            {t("maintenance.eta")}
-          </Alert>
+          {/* 待つ人がいちばん知りたい 1 行。枠で囲まず、文字の太さで立てる（必須ルール 12） */}
+          <Text content={t("maintenance.eta")} weight="bold" />
 
           {/*
             `padding="xl"` は 22.4px（`--wim-spacing-3xl`）で、包んでいる
@@ -402,12 +292,6 @@ export const MaintenancePage: StoryObj = {
               </InputGroup>
             </Stack>
           </Card>
-
-          <Text
-            content={t("maintenance.status")}
-            size="sm"
-            color="text-secondary"
-          />
         </Stack>
       </Center>
     );
@@ -534,7 +418,8 @@ export const ProductCard: StoryObj = {
                   >
                     {p.price}
                   </span>
-                  <Button size="sm" variant="solid">
+                  {/* 同じ重さの操作が並ぶ一覧なので、塗りにしない（必須ルール 6） */}
+                  <Button size="sm" variant="outline">
                     {t("product.btn_add")}
                   </Button>
                 </Stack>

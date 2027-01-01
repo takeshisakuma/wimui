@@ -55,7 +55,10 @@
     "notif_email": "Email Notifications",
     "notif_push": "Push Notifications",
     "btn_cancel": "Cancel",
-    "btn_save": "Save Changes"
+    "btn_save": "Save Changes",
+    "value_first_name": "Misaki",
+    "value_last_name": "Ohno",
+    "value_bio": "I run the roaster. Thursdays and Fridays I check incoming green coffee."
   },
   "pricing": {
     "contact": "Contact",
@@ -96,8 +99,7 @@
   "error": {
     "title": "Something's missing.",
     "desc": "The page you are looking for doesn't exist or has been moved. Check the URL or head back home.",
-    "help_title": "Need help?",
-    "help_desc": "Check our status page for any ongoing maintenance.",
+    "help_desc": "If other pages fail too, the status page lists any outage.",
     "btn_home": "Back to Homepage",
     "btn_support": "Contact Support"
   },
@@ -213,13 +215,11 @@
   },
   "maintenance": {
     "title": "Under Maintenance",
-    "desc": "We're making things better. Our service will be back shortly.",
-    "eta_label": "Expected completion",
-    "eta": "Today, 6:00 PM JST",
+    "desc": "We are moving the order system to a new server. Orders already placed are not affected.",
+    "eta": "We expect to be back today at 6:00 PM JST.",
     "notify_title": "Get notified when we're back",
     "notify_placeholder": "your@email.com",
-    "btn_notify": "Notify Me",
-    "status": "Scheduled maintenance in progress"
+    "btn_notify": "Notify Me"
   },
   "product": {
     "btn_add": "Add to cart",
@@ -273,8 +273,6 @@
     "canvas": "Canvas",
     "chat": "Chat",
     "chat_placeholder": "Create a landing page for a coffee shop",
-    "device_desktop": "Desktop",
-    "get_started": "See the menu",
     "hello_desc": "Open 7:00-19:00, two blocks from Sakae station.",
     "hello_title": "Nishiki Coffee",
     "published": "Published",
@@ -298,19 +296,21 @@
     "feat_components": "Core components library",
     "feat_custom": "Custom branding",
     "feat_patterns": "Advanced UI patterns",
-    "feat_sla": "99.9% SLA",
+    "feat_sla": "Uptime guarantee",
     "feat_sso": "SSO & SAML",
-    "feat_support": "Community support",
+    "feat_support": "Support channel",
     "feat_updates": "Weekly updates",
     "included": "Included",
     "not_included": "Not included",
     "subtitle": "Same components on every tier. Support, patterns and controls scale with the plan.",
-    "title": "Plans, feature by feature"
+    "title": "Plans, feature by feature",
+    "support_community": "Community",
+    "support_email": "Email",
+    "support_phone": "Phone, 24/7"
   },
   "page": {
-    "notifications": "Notifications",
+    "notifications": "Notifications, 3 unread",
     "remove_item": "Remove item",
-    "toggle_menu": "Toggle Menu",
     "qty_decrease": "Decrease quantity",
     "qty_increase": "Increase quantity"
   },

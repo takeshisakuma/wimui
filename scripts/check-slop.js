@@ -408,6 +408,13 @@ const hypeRe = new RegExp([...HYPE_WORDS, ...HYPE_PHRASES].map(esc).join('|'), '
 // pt の `alicerce` に刺さる。hype と違い名前は派生形を拾う必要がないので境界を付けられる。
 const nameRe = new RegExp(`\\b(?:${PLACEHOLDER_NAMES.map(esc).join('|')})\\b`, 'i');
 const emptyCopyRe = new RegExp(EMPTY_COPY.map(esc).join('|'), 'i');
+/**
+ * **姓と名を別々の欄に分けた定型名**（2027-01-01）。`defaultValue="John"` と `defaultValue="Doe"` は、
+ * 1 行ずつ見ると上の `John Doe` に当たらない。リテラルがその語だけのときと、メールアドレスの形を見る
+ * （文の中の John は、実在の人名でもありうるので見ない）。
+ */
+const SPLIT_NAME_RE = /^(?:john|jane|doe|(?:john|jane)[._-]?(?:doe|smith)@.+)$/i;
+const splitNameHit = (line) => stringLiterals(line).find((s) => SPLIT_NAME_RE.test((s ?? '').trim()));
 // 入力欄 placeholder の**氏名例**（"John Doe" 等）は正当な UX なので名前スキャンから外す。
 // **emptyCopy には適用しない** — 適用すると `"dashboard_chart_placeholder": "Chart placeholder"`
 // のように**キー名に placeholder を含むだけ**の行が丸ごと素通りする（実測で 1 件）。
@@ -517,7 +524,7 @@ for (const file of COPY_SCAN_FILES) {
     if (ec) emptyCopyHits.push(`${file}:${i + 1}: 「${ec[0]}」 ${line.trim().slice(0, 80)}`);
     // 入力欄プレースホルダの氏名例は正当（スコープ外）
     if (!isPlaceholderKey(line)) {
-      const nm = line.match(nameRe);
+      const nm = line.match(nameRe) ?? (splitNameHit(line) ? [splitNameHit(line)] : null);
       if (nm) nameHits.push(`${file}:${i + 1}: 「${nm[0]}」 ${line.trim().slice(0, 80)}`);
     }
     if (isEnglishSource(file)) {

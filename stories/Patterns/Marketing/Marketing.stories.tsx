@@ -23,6 +23,12 @@ import {
   Progress,
   Stack,
   Stats,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Text,
   Title,
   VisuallyHidden,
@@ -706,6 +712,9 @@ export const ComparisonTable: StoryObj = {
       </span>
     );
     const planCell = (included: boolean) => (included ? <Check /> : <Dash />);
+    // intent-surface-ok: 比較表で薦めるプランの列に帯を敷いている。「列を通して強調する」形の
+    // 部品はライブラリに無く、Badge に寄せると帯ではなく点になって列の対応が読めなくなる。
+    const proBand = { background: "var(--wim-color-primary-muted)" };
 
     return (
       <Container
@@ -713,22 +722,6 @@ export const ComparisonTable: StoryObj = {
       >
         <style>{`
           .compare-wrap { max-width: 800px; margin-inline: auto; }
-          .compare-cards { display: none; flex-direction: column; gap: var(--wim-spacing-sm); }
-          .compare-pro-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            /* intent-surface-ok: same Pro emphasis band as the matrix column. */
-            background: var(--wim-color-primary-muted);
-            margin-inline: calc(var(--wim-spacing-md) * -1);
-            padding-inline: var(--wim-spacing-md);
-            padding-block: var(--wim-spacing-2xs);
-            border-radius: var(--wim-radius-component);
-          }
-          @media (max-width: 767px) {
-            .compare-matrix { display: none; }
-            .compare-cards { display: flex; }
-          }
         `}</style>
         <Stack className="compare-wrap" gap="md" style={{ marginBottom: "var(--wim-spacing-3xl)" }}>
           <Title tag="h2" size="xl">
@@ -737,150 +730,30 @@ export const ComparisonTable: StoryObj = {
           <Text content={t("compare.subtitle")} color="secondary" />
         </Stack>
 
-        {/* Narrow: one card per feature — the 4-col matrix crushes below ~768. */}
-        <div className="compare-wrap compare-cards">
-          {features.map((f, i) => (
-            <Card key={i} padding="md" variant="outline">
-              <Stack gap="sm">
-                <Text size="sm" weight="bold">
-                  {f.label}
-                </Text>
-                <Group justify="between" align="center">
-                  <Text size="sm" color="secondary">
-                    {t("compare.col_free")}
-                  </Text>
-                  {planCell(f.free)}
-                </Group>
-                <div className="compare-pro-row">
-                  <Text size="sm" weight="bold" color="text-accent">
-                    {t("compare.col_pro")}
-                  </Text>
-                  {planCell(f.pro)}
-                </div>
-                <Group justify="between" align="center">
-                  <Text size="sm" color="secondary">
-                    {t("compare.col_enterprise")}
-                  </Text>
-                  {planCell(f.ent)}
-                </Group>
-              </Stack>
-            </Card>
-          ))}
-        </div>
-
-        <div
-          className="compare-wrap compare-matrix"
-          style={{
-            overflow: "hidden",
-            borderRadius: "var(--wim-radius-container)",
-            border: "var(--wim-border-width-thin) solid var(--wim-color-border)",
-            boxShadow: "var(--wim-shadow-sm)",
-          }}
-        >
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "separate",
-              borderSpacing: 0,
-              background: "var(--wim-color-surface)",
-            }}
-          >
-            <thead>
-                <tr
-                style={{
-                  borderBottom: "var(--wim-border-width-thin) solid var(--wim-color-border)",
-                }}
-              >
-                <th
-                  style={{
-                    padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                    textAlign: "left",
-                    fontWeight: 600,
-                    background: "var(--wim-color-surface-subtle)",
-                    fontSize: "var(--wim-font-size-sm)",
-                  }}
-                >
-                  {t("compare.col_feature")}
-                </th>
-                <th
-                  style={{
-                    padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                    textAlign: "center",
-                    fontWeight: 600,
-                    background: "var(--wim-color-surface-subtle)",
-                    fontSize: "var(--wim-font-size-sm)",
-                  }}
-                >
-                  {t("compare.col_free")}
-                </th>
-                <th
-                  style={{
-                    padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                    textAlign: "center",
-                    fontWeight: 700,
-                    // intent-surface-ok: 比較表で薦めるプランの列に帯を敷いている。
-                    // 「列を通して強調する」形の部品はライブラリに無く、Badge に
-                    // 寄せると帯ではなく点になって列の対応が読めなくなる。
-                    background: "var(--wim-color-primary-muted)",
-                    fontSize: "var(--wim-font-size-sm)",
-                    color: "var(--wim-color-text-accent)",
-                  }}
-                >
-                  {t("compare.col_pro")}
-                </th>
-                <th
-                  style={{
-                    padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                    textAlign: "center",
-                    fontWeight: 600,
-                    background: "var(--wim-color-surface-subtle)",
-                    fontSize: "var(--wim-font-size-sm)",
-                  }}
-                >
-                  {t("compare.col_enterprise")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {features.map((f, i) => (
-                <tr
-                  key={i}
-                  style={{
-                    borderBottom:
-                      i < features.length - 1
-                        ? "1px solid var(--wim-color-border)"
-                        : "none",
-                  }}
-                >
-                  <td
-                    style={{
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      fontSize: "var(--wim-font-size-sm)",
-                    }}
-                  >
-                    {f.label}
-                  </td>
-                  <td style={{ padding: "var(--wim-spacing-md) var(--wim-spacing-xl)", textAlign: "center" }}>
-                    {planCell(f.free)}
-                  </td>
-                  <td
-                    style={{
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      textAlign: "center",
-                      // intent-surface-ok: 上のヘッダセルと同じ帯の続き。
-                      // ここで切れると強調が列にならない。
-                      background: "var(--wim-color-primary-muted)",
-                    }}
-                  >
+        {/* 狭い幅では、Table の mobileCard が機能 1 つ = カード 1 枚に組み替える */}
+        <div className="compare-wrap">
+          <Table card fullWidth mobileCard>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("compare.col_feature")}</TableHead>
+                <TableHead>{t("compare.col_free")}</TableHead>
+                <TableHead style={proBand}>{t("compare.col_pro")}</TableHead>
+                <TableHead>{t("compare.col_enterprise")}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {features.map((f) => (
+                <TableRow key={f.label}>
+                  <TableCell label={t("compare.col_feature")}>{f.label}</TableCell>
+                  <TableCell label={t("compare.col_free")}>{planCell(f.free)}</TableCell>
+                  <TableCell label={t("compare.col_pro")} style={proBand}>
                     {planCell(f.pro)}
-                  </td>
-                  <td style={{ padding: "var(--wim-spacing-md) var(--wim-spacing-xl)", textAlign: "center" }}>
-                    {planCell(f.ent)}
-                  </td>
-                </tr>
+                  </TableCell>
+                  <TableCell label={t("compare.col_enterprise")}>{planCell(f.ent)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </Container>
     );
@@ -890,6 +763,17 @@ export const ComparisonTable: StoryObj = {
 export const FeatureComparison: StoryObj = {
   render: function Render() {
     const { t } = useTranslation([...ALL_NAMESPACES, "docs_stories_recipes"]);
+
+    const trial = t("docs_stories_recipes:feature_comparison.btn_started");
+    const plans = [
+      { key: "starter", label: t("docs_stories_recipes:feature_comparison.col_starter"), action: trial },
+      { key: "pro", label: t("docs_stories_recipes:feature_comparison.col_pro"), action: trial },
+      {
+        key: "enterprise",
+        label: t("docs_stories_recipes:feature_comparison.col_enterprise"),
+        action: t("docs_stories_recipes:pricing.contact"),
+      },
+    ] as const;
 
     const features = [
       {
@@ -909,9 +793,9 @@ export const FeatureComparison: StoryObj = {
           },
           {
             name: t("docs_stories_recipes:feature_comparison.feat_support"),
-            starter: "Community",
-            pro: "Email",
-            enterprise: "24/7 Phone",
+            starter: t("docs_stories_recipes:feature_comparison.support_community"),
+            pro: t("docs_stories_recipes:feature_comparison.support_email"),
+            enterprise: t("docs_stories_recipes:feature_comparison.support_phone"),
           },
         ],
       },
@@ -993,21 +877,6 @@ export const FeatureComparison: StoryObj = {
 
     return (
       <Box py="3xl" px="xl" style={{ background: "var(--wim-color-surface-app)" }}>
-        <style>{`
-          /* T216: 4 列の表は 768px を下回ると列が潰れる（実測 390px で機能名の
-             列が 55.77px・1 行 116.53px。入れ子が深い Audit の一覧では
-             列 26.08px・行 375.31px）。角丸のために表を overflow: hidden の箱へ
-             直接入れているので横スクロールにも逃げられない。
-             同じファイルの ComparisonTable と同じ「狭幅はカード」へ切り替える
-             （DESIGN.md「テーブルは内部スクロールで済ませず狭幅モードを明示する」）。 */
-          .fc-cards { display: none; flex-direction: column; gap: var(--wim-spacing-2xl); }
-          .fc-card-group { display: flex; flex-direction: column; gap: var(--wim-spacing-sm); }
-          .fc-card-row { display: flex; justify-content: space-between; align-items: center; }
-          @media (max-width: 767px) {
-            .fc-matrix { display: none; }
-            .fc-cards { display: flex; }
-          }
-        `}</style>
         <Container style={{ maxWidth: "1000px" }}>
           <Stack gap="md" style={{ marginBottom: "var(--wim-spacing-3xl)" }}>
             <Title tag="h2" size="xl">
@@ -1018,252 +887,52 @@ export const FeatureComparison: StoryObj = {
             </Text>
           </Stack>
 
-          {/* 狭幅: 機能 1 つ = カード 1 枚。4 列の表は 768px 未満で列が潰れる。 */}
-          <div className="fc-cards">
-            {features.map((cat, i) => (
-              <div className="fc-card-group" key={i}>
-                <Text size="xs" weight="bold" color="primary">
-                  {cat.category}
-                </Text>
-                {cat.items.map((item, j) => (
-                  <Card key={j} padding="md" variant="outline">
-                    <Stack gap="sm">
-                      <Text size="sm" weight="bold">
-                        {item.name}
+          {/* 狭い幅では、Table の mobileCard が機能 1 つ = カード 1 枚に組み替える（T216） */}
+          <Table card fullWidth mobileCard>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("docs_stories_recipes:feature_comparison.col_feature")}</TableHead>
+                {plans.map((plan) => (
+                  <TableHead key={plan.key}>{plan.label}</TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {features.map((cat) => (
+                <React.Fragment key={cat.category}>
+                  <TableRow>
+                    {/* カード表示のセルは値を右へ寄せるので、区切りの行だけ左へ戻す */}
+                    <TableCell colSpan={4} style={{ justifyContent: "flex-start" }}>
+                      <Text size="xs" weight="bold" color="text-secondary">
+                        {cat.category}
                       </Text>
-                      <div className="fc-card-row">
-                        <Text size="sm" color="secondary">
-                          {t("docs_stories_recipes:feature_comparison.col_starter")}
-                        </Text>
-                        {renderValue(item.starter)}
-                      </div>
-                      <div className="fc-card-row">
-                        <Text size="sm" color="secondary">
-                          {t("docs_stories_recipes:feature_comparison.col_pro")}
-                        </Text>
-                        {renderValue(item.pro)}
-                      </div>
-                      <div className="fc-card-row">
-                        <Text size="sm" color="secondary">
-                          {t("docs_stories_recipes:feature_comparison.col_enterprise")}
-                        </Text>
-                        {renderValue(item.enterprise)}
-                      </div>
-                    </Stack>
-                  </Card>
+                    </TableCell>
+                  </TableRow>
+                  {cat.items.map((item) => (
+                    <TableRow key={item.name}>
+                      <TableCell label={t("docs_stories_recipes:feature_comparison.col_feature")}>{item.name}</TableCell>
+                      {plans.map((plan) => (
+                        <TableCell key={plan.key} label={plan.label}>
+                          {renderValue(item[plan.key])}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </React.Fragment>
+              ))}
+              {/* mobileCard は tbody の行だけをカードにするので、申し込みの行も tbody に置く */}
+              <TableRow>
+                <TableCell />
+                {plans.map((plan) => (
+                  <TableCell key={plan.key} label={plan.label}>
+                    <Button variant={plan.key === "pro" ? "solid" : "outline"} size="sm" fullWidth>
+                      {plan.action}
+                    </Button>
+                  </TableCell>
                 ))}
-              </div>
-            ))}
-
-            {/* 表の tfoot にある申し込み導線。狭幅でも落とさない。 */}
-            <Card padding="md" variant="outline">
-              <Stack gap="sm">
-                <div className="fc-card-row">
-                  <Text size="sm" weight="bold">
-                    {t("docs_stories_recipes:feature_comparison.col_starter")}
-                  </Text>
-                  <Button variant="outline" size="sm">
-                    {t("docs_stories_recipes:feature_comparison.btn_started")}
-                  </Button>
-                </div>
-                <div className="fc-card-row">
-                  <Text size="sm" weight="bold">
-                    {t("docs_stories_recipes:feature_comparison.col_pro")}
-                  </Text>
-                  <Button variant="solid" size="sm">
-                    {t("docs_stories_recipes:feature_comparison.btn_started")}
-                  </Button>
-                </div>
-                <div className="fc-card-row">
-                  <Text size="sm" weight="bold">
-                    {t("docs_stories_recipes:feature_comparison.col_enterprise")}
-                  </Text>
-                  <Button variant="outline" size="sm">
-                    {t("docs_stories_recipes:pricing.contact")}
-                  </Button>
-                </div>
-              </Stack>
-            </Card>
-          </div>
-
-          <Box
-            className="fc-matrix"
-            radius="container"
-            shadow="sm"
-            style={{
-              overflow: "hidden",
-              border: "var(--wim-border-width-thin) solid var(--wim-color-border)",
-            }}
-          >
-            <table
-              className="wim-feature-comparison-table"
-              style={{
-                width: "100%",
-                borderCollapse: "separate",
-                borderSpacing: 0,
-                background: "var(--wim-color-surface)",
-              }}
-            >
-              <thead>
-                <tr style={{ background: "var(--wim-color-surface-subtle)" }}>
-                  <th
-                    style={{
-                      textAlign: "left",
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      borderBottom: "1px solid var(--wim-color-border)",
-                    }}
-                  >
-                    <Text weight="bold" color="text-secondary" size="sm">
-                      {t("docs_stories_recipes:feature_comparison.col_feature")}
-                    </Text>
-                  </th>
-                  <th
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      borderBottom: "1px solid var(--wim-color-border)",
-                    }}
-                  >
-                    <Text weight="bold" size="sm">
-                      {t(
-                        "docs_stories_recipes:feature_comparison.col_starter",
-                      )}
-                    </Text>
-                  </th>
-                  <th
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      borderBottom: "1px solid var(--wim-color-border)",
-                    }}
-                  >
-                    <Text weight="bold" size="sm">
-                      {t("docs_stories_recipes:feature_comparison.col_pro")}
-                    </Text>
-                  </th>
-                  <th
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                      borderBottom: "1px solid var(--wim-color-border)",
-                    }}
-                  >
-                    <Text weight="bold" size="sm">
-                      {t(
-                        "docs_stories_recipes:feature_comparison.col_enterprise",
-                      )}
-                    </Text>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {features.map((cat, i) => (
-                  <React.Fragment key={i}>
-                    <tr>
-                      <td
-                        colSpan={4}
-                        style={{
-                          padding: "var(--wim-feature-comparison-cat-padding, var(--wim-spacing-sm)) var(--wim-spacing-xl)",
-                          background: "var(--wim-color-surface-variant)",
-                          borderBottom: "1px solid var(--wim-color-border)",
-                        }}
-                      >
-                        <Text size="xs" weight="bold" color="primary">
-                          {cat.category}
-                        </Text>
-                      </td>
-                    </tr>
-                    {cat.items.map((item, j) => (
-                      <tr key={j}>
-                        <td
-                          style={{
-                            padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                            borderBottom: "1px solid var(--wim-color-border)",
-                          }}
-                        >
-                          <Text size="sm">{item.name}</Text>
-                        </td>
-                        <td
-                          style={{
-                            textAlign: "center",
-                            padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                            borderBottom: "1px solid var(--wim-color-border)",
-                          }}
-                        >
-                          {renderValue(item.starter)}
-                        </td>
-                        <td
-                          style={{
-                            textAlign: "center",
-                            padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                            borderBottom: "1px solid var(--wim-color-border)",
-                          }}
-                        >
-                          {renderValue(item.pro)}
-                        </td>
-                        <td
-                          style={{
-                            textAlign: "center",
-                            padding: "var(--wim-spacing-md) var(--wim-spacing-xl)",
-                            borderBottom: "1px solid var(--wim-color-border)",
-                          }}
-                        >
-                          {renderValue(item.enterprise)}
-                        </td>
-                      </tr>
-                    ))}
-                  </React.Fragment>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td
-                    style={{
-                      padding: "var(--wim-feature-comparison-footer-padding, var(--wim-spacing-xl))",
-                    }}
-                  />
-                  <td
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-feature-comparison-footer-padding, var(--wim-spacing-xl))",
-                    }}
-                  >
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      style={{ width: "100%" }}
-                    >
-                      {t("docs_stories_recipes:feature_comparison.btn_started")}
-                    </Button>
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-feature-comparison-footer-padding, var(--wim-spacing-xl))",
-                    }}
-                  >
-                    <Button variant="solid" size="sm" style={{ width: "100%" }}>
-                      {t("docs_stories_recipes:feature_comparison.btn_started")}
-                    </Button>
-                  </td>
-                  <td
-                    style={{
-                      textAlign: "center",
-                      padding: "var(--wim-feature-comparison-footer-padding, var(--wim-spacing-xl))",
-                    }}
-                  >
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      style={{ width: "100%" }}
-                    >
-                      {t("docs_stories_recipes:pricing.contact")}
-                    </Button>
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </Box>
+              </TableRow>
+            </TableBody>
+          </Table>
         </Container>
       </Box>
     );

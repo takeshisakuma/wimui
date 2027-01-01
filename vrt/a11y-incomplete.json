@@ -950,14 +950,6 @@
         "color-contrast"
       ]
     },
-    "patterns-page--dashboard-header": {
-      "light": [
-        "color-contrast"
-      ],
-      "dark": [
-        "color-contrast"
-      ]
-    },
     "patterns-playground--default": {
       "light": [
         "color-contrast"
