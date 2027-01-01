@@ -111,8 +111,9 @@
     // Disabled state
     &:disabled {
       cursor: not-allowed;
-      border-color: var(--wim-color-disabled);
-      opacity: var(--wim-opacity-disabled);
+
+      // 輪が見える色にし、薄くするのは .root に任せる（理由は Checkbox 側の注記）
+      border-color: var(--wim-color-text-disabled);
 
       &::after {
         background-color: var(--wim-color-text-on-disabled);

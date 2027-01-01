@@ -210,8 +210,9 @@
 
       &.disabled {
         background-color: var(--wim-color-disabled);
-        border-color: var(--wim-color-disabled);
-        opacity: var(--wim-opacity-disabled);
+
+        // 枠は塗りと別の色にし、薄くするのは行に任せる（理由は Checkbox 側の注記）
+        border-color: var(--wim-color-text-disabled);
 
         &.checked::after {
           border-color: var(--wim-color-text-on-disabled);

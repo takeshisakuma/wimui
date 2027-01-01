@@ -136,13 +136,18 @@
     &:disabled {
       cursor: not-allowed;
       background-color: var(--wim-color-disabled);
-      border-color: var(--wim-color-disabled);
-      opacity: var(--wim-opacity-disabled);
 
-      &:checked::after,
+      // 枠は塗りと別の色にする。以前は枠も塗りも同じ淡色で、白い面では箱が見えなかった（比 1.03）。
+      // 薄くするのは .root が受け持つ（ここでも掛けると二重になる）
+      border-color: var(--wim-color-text-disabled);
+
+      // チェックの印は枠の 2 辺で描くので、塗らない（塗ると斜めの棒になる）
+      &:checked::after {
+        border-color: var(--wim-color-text-on-disabled);
+      }
+
       &:indeterminate::after {
         background-color: var(--wim-color-text-on-disabled);
-        border-color: var(--wim-color-text-on-disabled);
       }
     }
   }
