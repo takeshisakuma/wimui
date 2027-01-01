@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
+import { CHART_COUNT, COMPONENT_COUNT } from "../../libraryFacts";
 import {
   Avatar,
   AvatarGroup,
@@ -54,7 +55,7 @@ export const HeroSection: StoryObj = {
         <Container>
           <Grid cols={{ base: 1, md: "3fr 2fr" }} gap={{ base: 32, lg: 64 }} align="center">
             <Stack gap="2xl">
-              <Text content={t("hero.eyebrow")} size="sm" color="text-secondary" />
+              <Text content={t("hero.eyebrow", { count: COMPONENT_COUNT })} size="sm" color="text-secondary" />
               <Stack gap="xl">
                 <Title tag="h1" size="3xl" style={{ maxWidth: "22ch" }}>
                   {t("hero.title")}
@@ -69,7 +70,7 @@ export const HeroSection: StoryObj = {
 
               <Stack direction="row" align="center" gap="lg" wrap="wrap">
                 <Button variant="solid" size="md">
-                  {t("hero.btn_components")}
+                  {t("hero.btn_components", { count: COMPONENT_COUNT })}
                 </Button>
                 <Button variant="ghost" size="md">
                   {t("hero.btn_tokens")}
@@ -484,7 +485,7 @@ export const FeatureSection: StoryObj = {
     };
     const items = [
       {
-        title: t("feature.item_1_title"),
+        title: t("feature.item_1_title", { count: CHART_COUNT }),
         desc: t("feature.item_1_desc"),
         icon: (
           <span style={iconWrap}>
@@ -603,7 +604,7 @@ export const CTASection: StoryObj = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
     const stats = [
-      { value: "205", label: t("cta.stat_1_label") },
+      { value: String(COMPONENT_COUNT), label: t("cta.stat_1_label") },
       { value: "3", label: t("cta.stat_2_label") },
       { value: "AA", label: t("cta.stat_3_label") },
     ];

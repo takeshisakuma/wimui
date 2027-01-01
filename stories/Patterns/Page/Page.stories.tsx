@@ -556,9 +556,9 @@ export const ShoppingCart: StoryObj = {
       { name: t("cart.item_3_name"), price: t("cart.item_3_price"), qty: 2 },
     ];
     const summaryRows = [
-      { label: t("cart.subtotal"), value: "$567.00" },
+      { label: t("cart.subtotal"), value: t("cart.subtotal_value") },
       { label: t("cart.shipping"), value: t("cart.shipping_free") },
-      { label: t("cart.tax"), value: "$56.70" },
+      { label: t("cart.tax"), value: t("cart.tax_value") },
     ];
     return (
       <Container
@@ -664,7 +664,7 @@ export const ShoppingCart: StoryObj = {
                   content={t("cart.total")}
                   style={{ fontWeight: 700 }}
                 />
-                <Text content="$623.70" style={{ fontWeight: 700 }} />
+                <Text content={t("cart.total_value")} style={{ fontWeight: 700 }} />
               </Stack>
               <Stack gap="sm">
                 <Text

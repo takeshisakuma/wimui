@@ -64,7 +64,8 @@ export default meta;
  * 下書きの保存時刻は固定する（VRT を決定的にするため）。
  */
 const SAVED_AT = new Date("2026-07-28T10:42:00+09:00");
-const FIRST_DELIVERY = new Date("2026-08-17T00:00:00+09:00");
+// 納品曜日（火・金）のうちの 1 日にする。2026-08-18 は火曜
+const FIRST_DELIVERY = new Date("2026-08-18T00:00:00+09:00");
 
 /** 申込者の固有名詞。翻訳せず、値として持つ。 */
 const APPLICANT = {

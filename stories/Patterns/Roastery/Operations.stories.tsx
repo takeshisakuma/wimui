@@ -71,7 +71,8 @@ const PICKUPS = [
 
 /**
  * 今日の焙煎。**主役は週次の推移**（面積の積み上げ＝合計と内訳を同時に見る）。
- * 上の 3 つは今日の数字で、`Sparkline` が直近 2 週間の形だけを見せる。
+ * 上の 4 つは今日の数字で、`Sparkline` が直近 7 焙煎日の形だけを見せる。
+ * 数は互いに合わせる: 26 回 × 12 kg × 歩留まり 84.6 % ＝ 264 kg、6 日分で週の合計（1,624 kg）とほぼ同じ。
  */
 export const Default: Story = {
   render: function Render() {
@@ -116,8 +117,8 @@ export const Default: Story = {
                 title: t(ns("kpi_roasted")),
                 content: tile(
                   t(ns("kpi_roasted")),
-                  "1,624 kg",
-                  [1250, 1349, 1472, 1428, 1609, 1584, 1624],
+                  "264 kg",
+                  [271, 258, 280, 249, 276, 267, 264],
                   t(ns("kpi_roasted_note")),
                 ),
               },
@@ -126,8 +127,8 @@ export const Default: Story = {
                 title: t(ns("kpi_batches")),
                 content: tile(
                   t(ns("kpi_batches")),
-                  "38",
-                  [31, 34, 36, 33, 39, 37, 38],
+                  "26",
+                  [27, 25, 28, 25, 27, 26, 26],
                   t(ns("kpi_batches_note")),
                 ),
               },
