@@ -10,7 +10,10 @@ import {
 } from "recharts";
 import { Title } from "../../typography/Title/Title";
 import { CHART_THEME, AXIS_MARGIN_LEFT, CHART_HIDDEN_A11Y_PROPS } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
+import { ChartRowTooltip } from "../../_internal/ChartRowTooltip";
 import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { stepTable } from "../../_internal/chartTableData";
 import { type BarSpan, isFiniteNumber } from "../../_internal/barSpan";
@@ -181,6 +184,7 @@ export const WaterfallChart = ({
   title,
   "aria-label": ariaLabel,
 }: WaterfallChartProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
   const fontLoadCount = useFontLoadCount();
   const rows = toRows(data);
@@ -190,6 +194,11 @@ export const WaterfallChart = ({
       change: signed(row),
       running: row.running,
     })),
+    [
+      t("waterfall_chart.step"),
+      t("waterfall_chart.change"),
+      t("waterfall_chart.running_total"),
+    ],
   );
 
   return (
@@ -232,6 +241,7 @@ export const WaterfallChart = ({
             <Tooltip
               contentStyle={CHART_THEME.tooltip.contentStyle}
               cursor={CHART_THEME.tooltip.cursor}
+              content={(props) => <ChartRowTooltip tooltip={props} data={rows} table={table} />}
             />
             {/* 1 本の Bar + カスタム shape。2 本重ねると recharts が横に並べる。 */}
             <Bar dataKey="span" shape={<WaterfallStep />} isAnimationActive={false} />

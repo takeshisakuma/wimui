@@ -1,7 +1,8 @@
 import React from "react";
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
+import { setWimLocale } from "@/i18n/instance";
 
 import { AreaChart } from "./AreaChart/AreaChart";
 import { BarChart } from "./BarChart/BarChart";
@@ -516,6 +517,28 @@ const EXPECTED_TABLE: Record<
   // 装飾。値を読ませる部品ではない（名前が無ければ `aria-hidden`）。
   Sparkline: null,
 };
+
+describe("charts: 併記の表の見出しの言語", () => {
+  it.each([
+    ["SankeyChart", "ja", ["流れ元", "流れ先", "値"]],
+    ["SankeyChart", "pt", ["Origem", "Destino", "Valor"]],
+    ["WaterfallChart", "ja", ["項目", "増減", "累計"]],
+    ["WaterfallChart", "pt", ["Etapa", "Variação", "Total acumulado"]],
+    ["BoxPlot", "ja", ["グループ", "最小値", "第1四分位数", "中央値", "第3四分位数", "最大値"]],
+    ["BoxPlot", "pt", ["Grupo", "Mínimo", "1º quartil", "Mediana", "3º quartil", "Máximo"]],
+    ["CandlestickChart", "ja", ["期間", "始値", "高値", "安値", "終値"]],
+    ["CandlestickChart", "pt", ["Período", "Abertura", "Máxima", "Mínima", "Fechamento"]],
+  ])("%s の見出しが %s になる", (name, locale, columns) => {
+    act(() => setWimLocale(locale));
+    try {
+      const { container } = render(CASES.find((c) => c.name === name)!.bare());
+      const head = Array.from(container.querySelectorAll("thead th")).map((th) => th.textContent);
+      expect(head).toEqual(columns);
+    } finally {
+      act(() => setWimLocale("en"));
+    }
+  });
+});
 
 describe("charts: アクセシブル名（T230 の台帳）", () => {
   it("走査対象が src/components/charts のディレクトリと一致する", () => {

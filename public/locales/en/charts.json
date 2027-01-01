@@ -1,6 +1,31 @@
 {
+  "box_plot": {
+    "group": "Group",
+    "max": "Max",
+    "median": "Median",
+    "min": "Min",
+    "q1": "Q1",
+    "q3": "Q3"
+  },
+  "candlestick_chart": {
+    "close": "Close",
+    "high": "High",
+    "low": "Low",
+    "open": "Open",
+    "period": "Period"
+  },
+  "sankey_chart": {
+    "from": "From",
+    "to": "To",
+    "value": "Value"
+  },
   "scatter_chart": {
     "data_points": "Data points",
     "name": "Name"
+  },
+  "waterfall_chart": {
+    "change": "Change",
+    "running_total": "Running total",
+    "step": "Step"
   }
 }
