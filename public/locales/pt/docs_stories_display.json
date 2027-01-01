@@ -66,6 +66,8 @@
     "chart_narrow_tiles": "Estoque verde por origem (blocos estreitos)",
     "chart_performance_trends": "Tendências de Desempenho",
     "chart_price_vs_quantity": "Preço vs Quantidade",
+    "chart_price_axis": "Preço",
+    "chart_quantity_axis": "Quantidade",
     "chart_sales_funnel": "Funil de Vendas",
     "chart_stacked_performance": "Desempenho Empilhado",
     "chart_system_load": "Carga do Sistema",

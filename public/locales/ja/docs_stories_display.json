@@ -66,6 +66,8 @@
     "chart_narrow_tiles": "産地別の生豆在庫（タイルが狭い場合）",
     "chart_performance_trends": "パフォーマンス推移",
     "chart_price_vs_quantity": "価格と数量",
+    "chart_price_axis": "価格",
+    "chart_quantity_axis": "数量",
     "chart_sales_funnel": "販売ファネル",
     "chart_stacked_performance": "積み上げパフォーマンス",
     "chart_system_load": "システム負荷",

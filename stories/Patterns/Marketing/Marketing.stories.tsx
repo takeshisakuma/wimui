@@ -766,7 +766,7 @@ export const FeatureComparison: StoryObj = {
 
     const trial = t("docs_stories_recipes:feature_comparison.btn_started");
     const plans = [
-      { key: "starter", label: t("docs_stories_recipes:feature_comparison.col_starter"), action: trial },
+      { key: "starter", label: t("docs_stories_recipes:feature_comparison.col_starter"), action: t("docs_stories_recipes:pricing.starter_btn") },
       { key: "pro", label: t("docs_stories_recipes:feature_comparison.col_pro"), action: trial },
       {
         key: "enterprise",
@@ -780,20 +780,20 @@ export const FeatureComparison: StoryObj = {
         category: t("docs_stories_recipes:feature_comparison.cat_core"),
         items: [
           {
-            name: t("docs_stories_recipes:feature_comparison.feat_components"),
+            name: t("docs_stories_recipes:feature_comparison.feat_schedule"),
             starter: true,
             pro: true,
             enterprise: true,
           },
           {
-            name: t("docs_stories_recipes:feature_comparison.feat_updates"),
+            name: t("docs_stories_recipes:feature_comparison.feat_swaps"),
             starter: true,
             pro: true,
             enterprise: true,
           },
           {
             name: t("docs_stories_recipes:feature_comparison.feat_support"),
-            starter: t("docs_stories_recipes:feature_comparison.support_community"),
+            starter: t("docs_stories_recipes:feature_comparison.support_help"),
             pro: t("docs_stories_recipes:feature_comparison.support_email"),
             enterprise: t("docs_stories_recipes:feature_comparison.support_phone"),
           },
@@ -803,19 +803,19 @@ export const FeatureComparison: StoryObj = {
         category: t("docs_stories_recipes:feature_comparison.cat_advanced"),
         items: [
           {
-            name: t("docs_stories_recipes:feature_comparison.feat_patterns"),
+            name: t("docs_stories_recipes:feature_comparison.feat_payroll"),
             starter: false,
             pro: true,
             enterprise: true,
           },
           {
-            name: t("docs_stories_recipes:feature_comparison.feat_custom"),
+            name: t("docs_stories_recipes:feature_comparison.feat_overtime"),
             starter: false,
             pro: true,
             enterprise: true,
           },
           {
-            name: t("docs_stories_recipes:feature_comparison.feat_analytics"),
+            name: t("docs_stories_recipes:feature_comparison.feat_forecast"),
             starter: false,
             pro: false,
             enterprise: true,
