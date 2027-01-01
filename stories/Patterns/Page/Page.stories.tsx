@@ -280,7 +280,7 @@ export const MaintenancePage: StoryObj = {
             <Stack gap="md">
               <Text
                 content={t("maintenance.notify_title")}
-                style={{ fontWeight: 600 }}
+                weight="semibold"
               />
               <InputGroup>
                 <Input
@@ -409,15 +409,9 @@ export const ProductCard: StoryObj = {
                   align="center"
                   style={{ marginTop: "var(--wim-spacing-xs)" }}
                 >
-                  <span
-                    style={{
-                      fontSize: "var(--wim-font-size-lg)",
-                      fontWeight: 700,
-                      margin: 0,
-                    }}
-                  >
+                  <Text size="lg" weight="bold">
                     {p.price}
-                  </span>
+                  </Text>
                   {/* 同じ重さの操作が並ぶ一覧なので、塗りにしない（必須ルール 6） */}
                   <Button size="sm" variant="outline">
                     {t("product.btn_add")}
@@ -555,7 +549,7 @@ export const ShoppingCart: StoryObj = {
                 <Text
                   content={t("cart.coupon_label")}
                   size="sm"
-                  style={{ fontWeight: 600 }}
+                  weight="semibold"
                 />
                 <InputGroup>
                   <Input
@@ -566,10 +560,10 @@ export const ShoppingCart: StoryObj = {
                   <Button variant="outline">{t("cart.btn_apply")}</Button>
                 </InputGroup>
               </Stack>
-              <Button variant="solid" style={{ width: "100%" }}>
+              <Button variant="solid" fullWidth>
                 {t("cart.btn_checkout")}
               </Button>
-              <Button variant="ghost" style={{ width: "100%" }}>
+              <Button variant="ghost" fullWidth>
                 {t("cart.btn_continue")}
               </Button>
             </Stack>

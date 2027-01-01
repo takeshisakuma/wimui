@@ -207,7 +207,7 @@ export const PricingTable: StoryObj = {
                 content={t("pricing.period")}
                 color="text-primary"
                 size="lg"
-                style={{ marginLeft: "-2px", fontWeight: 600 }}
+                weight="semibold"
               />
             </div>
             <div
@@ -242,7 +242,7 @@ export const PricingTable: StoryObj = {
                 {t("pricing.starter_feat_4")}
               </ListItem>
             </List>
-            <Button variant="outline" style={{ width: "100%", alignSelf: "end" }}>
+            <Button variant="outline" fullWidth style={{ alignSelf: "end" }}>
               {t("pricing.starter_btn")}
             </Button>
           </Card>
@@ -290,7 +290,7 @@ export const PricingTable: StoryObj = {
                 content={t("pricing.period")}
                 color="text-primary"
                 size="lg"
-                style={{ marginLeft: "-2px", fontWeight: 600 }}
+                weight="semibold"
               />
             </div>
             <div
@@ -321,7 +321,7 @@ export const PricingTable: StoryObj = {
                 {t("pricing.pro_feat_4")}
               </ListItem>
             </List>
-            <Button variant="solid" style={{ width: "100%", alignSelf: "end" }}>
+            <Button variant="solid" fullWidth style={{ alignSelf: "end" }}>
               {t("pricing.pro_btn")}
             </Button>
           </Card>
@@ -365,7 +365,7 @@ export const PricingTable: StoryObj = {
                 content={t("pricing.period")}
                 color="text-primary"
                 size="lg"
-                style={{ marginLeft: "-2px", fontWeight: 600 }}
+                weight="semibold"
               />
             </div>
             <div
@@ -393,7 +393,7 @@ export const PricingTable: StoryObj = {
                 {t("pricing.ent_feat_3")}
               </ListItem>
             </List>
-            <Button variant="outline" style={{ width: "100%", alignSelf: "end" }}>
+            <Button variant="outline" fullWidth style={{ alignSelf: "end" }}>
               {t("pricing.ent_btn")}
             </Button>
           </Card>
