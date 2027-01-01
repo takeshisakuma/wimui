@@ -78,19 +78,50 @@ const APPLICANT = {
   receiptNumber: "WS-2607-0184",
 };
 
-/** アップロード済みの書類。1 件はサイズ超過で受理されていない（＝不完全な行）。 */
-const DOCUMENTS = [
-  {
-    name: "hokenjo-eigyo-kyoka.pdf",
-    sizeLabel: "1.2 MB",
-    accepted: true,
-  },
-  {
-    name: "hoji-shiire-keikaku-2026H2.xlsx",
-    sizeLabel: "8.4 MB",
-    accepted: false,
-  },
-];
+type UploadedDoc = { name: string; sizeLabel: string; accepted: boolean };
+
+/** アップロード済みの書類。仕入計画はサイズ超過で受理されていない（＝不完全な行）。 */
+const LICENCE: UploadedDoc = {
+  name: "hokenjo-eigyo-kyoka.pdf",
+  sizeLabel: "1.2 MB",
+  accepted: true,
+};
+const PURCHASING_PLAN: UploadedDoc = {
+  name: "hoji-shiire-keikaku-2026H2.pdf",
+  sizeLabel: "8.4 MB",
+  accepted: false,
+};
+
+/** 書類 1 件の行。どの欄のファイルか分かるように、それぞれの欄のすぐ下に置く。 */
+function DocumentRow({ doc }: { doc: UploadedDoc }) {
+  const { t } = useTranslation(ALL_NAMESPACES);
+  return (
+    <Group justify="between" gap="sm" wrap="nowrap">
+      <Group gap="xs" wrap="nowrap">
+        <Icon
+          name={doc.accepted ? "DocumentIcon" : "AlertCircleIcon"}
+          size="sm"
+          color={doc.accepted ? "text-tertiary" : "danger"}
+        />
+        <Text size="sm">{doc.name}</Text>
+        <Text size="xs" color="text-tertiary">
+          {doc.sizeLabel}
+        </Text>
+      </Group>
+      <Group gap="2xs" wrap="nowrap">
+        <Tag intent={doc.accepted ? "success" : "danger"} variant="subtle" size="sm">
+          {doc.accepted ? t("wholesale.doc_accepted") : t("wholesale.doc_too_large")}
+        </Tag>
+        <IconButton
+          iconName="TrashIcon"
+          variant="ghost"
+          size="sm"
+          aria-label={t("wholesale.doc_remove", { name: doc.name })}
+        />
+      </Group>
+    </Group>
+  );
+}
 
 const CATEGORY_VALUE = ["food_service", "bakery", "eat_in"];
 
@@ -101,8 +132,8 @@ type ApplicationProps = {
   initialStep?: number;
   /** 送信を試みてサーバ側の検証に落ちた状態。 */
   invalid?: boolean;
-  /** SMS の確認コードが一致しなかった状態。 */
-  codeMismatch?: boolean;
+  /** SMS の確認コードの期限が切れた状態。 */
+  codeExpired?: boolean;
   /** 受付が完了した状態。 */
   accepted?: boolean;
 };
@@ -110,7 +141,7 @@ type ApplicationProps = {
 function WholesaleApplication({
   initialStep = 0,
   invalid = false,
-  codeMismatch = false,
+  codeExpired = false,
   accepted = false,
 }: ApplicationProps) {
   const { t } = useTranslation(ALL_NAMESPACES);
@@ -140,7 +171,9 @@ function WholesaleApplication({
   const [email, setEmail] = useState(APPLICANT.email);
   const [phone, setPhone] = useState(APPLICANT.phone);
   const [countryCode, setCountryCode] = useState("JP");
-  const [code, setCode] = useState(codeMismatch ? "418203" : "4192");
+  const [code, setCode] = useState(codeExpired ? "418203" : "4192");
+  // 送り直したら、期限切れの表示を消して新しいコードを待つ
+  const [expired, setExpired] = useState(codeExpired);
   const [agreed, setAgreed] = useState(false);
 
   const categoryOptions: CascaderOption[] = useMemo(
@@ -449,51 +482,16 @@ function WholesaleApplication({
                         noFileLabel={t("wholesale.license_none")}
                         onChange={() => undefined}
                       />
-                      <Stack gap="2xs">
-                        {DOCUMENTS.map((doc) => (
-                          <React.Fragment key={doc.name}>
-                            <Group justify="between" gap="sm" wrap="nowrap">
-                              <Group gap="xs" wrap="nowrap">
-                                <Icon
-                                  name={doc.accepted ? "DocumentIcon" : "AlertCircleIcon"}
-                                  size="sm"
-                                  color={doc.accepted ? "text-tertiary" : "danger"}
-                                />
-                                <Text size="sm">{doc.name}</Text>
-                                <Text size="xs" color="text-tertiary">
-                                  {doc.sizeLabel}
-                                </Text>
-                              </Group>
-                              <Group gap="2xs" wrap="nowrap">
-                                <Tag
-                                  intent={doc.accepted ? "success" : "danger"}
-                                  variant="subtle"
-                                  size="sm"
-                                >
-                                  {doc.accepted
-                                    ? t("wholesale.doc_accepted")
-                                    : t("wholesale.doc_too_large")}
-                                </Tag>
-                                <IconButton
-                                  iconName="TrashIcon"
-                                  variant="ghost"
-                                  size="sm"
-                                  aria-label={t("wholesale.doc_remove", { name: doc.name })}
-                                />
-                              </Group>
-                            </Group>
-                            <Divider />
-                          </React.Fragment>
-                        ))}
-                      </Stack>
+                      <DocumentRow doc={LICENCE} />
                       <Dropzone
                         label={t("wholesale.field_extra_docs")}
                         description={t("wholesale.extra_docs_desc")}
-                        accept=".pdf,.xlsx,.jpg"
+                        accept=".pdf,.jpg,.png"
                         multiple
                         onChange={() => undefined}
                         error={t("wholesale.error_too_large")}
                       />
+                      <DocumentRow doc={PURCHASING_PLAN} />
                       <CounterTextarea
                         label={t("wholesale.field_note")}
                         fullWidth
@@ -537,15 +535,29 @@ function WholesaleApplication({
                         length={6}
                         value={code}
                         onChange={setCode}
-                        error={codeMismatch ? t("wholesale.error_code") : undefined}
+                        error={expired ? t("wholesale.error_code") : undefined}
                         // digitAriaLabel は 1 始まりの桁番号で呼ばれる（OtpInput.tsx:205）。
                         labels={{
                           digitAriaLabel: (index) => t("wholesale.code_digit", { index }),
                         }}
                       />
-                      <Text size="xs" color="text-tertiary">
-                        {t("wholesale.code_hint", { phone: APPLICANT.phone })}
-                      </Text>
+                      <Group gap="md" align="center">
+                        <Text size="xs" color="text-tertiary">
+                          {t(expired ? "wholesale.code_hint_expired" : "wholesale.code_hint", {
+                            phone: APPLICANT.phone,
+                          })}
+                        </Text>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setExpired(false);
+                            setCode("");
+                          }}
+                        >
+                          {t("wholesale.code_resend")}
+                        </Button>
+                      </Group>
 
                       <Divider />
 
@@ -650,8 +662,8 @@ export const Documents: StoryObj = {
 };
 
 export const Contact: StoryObj = {
-  name: "Wholesale account / code mismatch",
-  render: () => <WholesaleApplication initialStep={3} codeMismatch />,
+  name: "Wholesale account / code expired",
+  render: () => <WholesaleApplication initialStep={3} codeExpired />,
 };
 
 export const Accepted: StoryObj = {

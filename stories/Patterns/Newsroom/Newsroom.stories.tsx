@@ -315,35 +315,48 @@ export const RevisionLog: Story = {
     return (
       <Box p="lg">
         <Stack gap="sm">
-          <Title tag="h2" size="sm">
-            {t(ns("log_title"))}
-          </Title>
-          <VirtualList
-            items={entries}
-            height={320}
-            itemHeight={44}
-            aria-label={t(ns("log_title"))}
-            renderItem={(entry) => (
-              <Group justify="between" align="center" wrap="nowrap">
-                {/* 行は固定高さなので、狭いときは折り返さずに切り詰める。
-                    320px では担当名と操作が入りきらず、以前は次の行に重なっていた。 */}
-                <Group gap="sm" align="center" wrap="nowrap" style={{ minWidth: 0 }}>
-                  <Text size="sm" truncate>
-                    {entry.actor}
+          <Stack gap="3xs">
+            <Title tag="h2" size="sm">
+              {t(ns("log_title"))}
+            </Title>
+            <Text size="xs" color="text-tertiary">
+              {t(ns("log_count"), { count: entries.length })}
+            </Text>
+          </Stack>
+          {/* 線で囲み、続きがスクロールで出ると分かるようにする。高さは、行（44px）の文字の途中で切れない値。
+              面（Card）を敷くか、先読みの行が画面の下端をまたぐ高さにすると、axe が見えない行の背景を
+              決められなくなる */}
+          <Box
+            radius="md"
+            style={{ border: "var(--wim-border-width-thin) solid var(--wim-color-border)" }}
+          >
+            <VirtualList
+              items={entries}
+              height={344}
+              itemHeight={44}
+              aria-label={t(ns("log_title"))}
+              renderItem={(entry) => (
+                <Group justify="between" align="center" wrap="nowrap">
+                  {/* 行は固定高さなので、狭いときは折り返さずに切り詰める。
+                      320px では担当名と操作が入りきらず、以前は次の行に重なっていた。 */}
+                  <Group gap="sm" align="center" wrap="nowrap" style={{ minWidth: 0 }}>
+                    <Text size="sm" truncate>
+                      {entry.actor}
+                    </Text>
+                    <Text size="sm" color="secondary" truncate>
+                      {entry.action}
+                    </Text>
+                    <Badge intent="neutral" variant="subtle" size="sm">
+                      {entry.id}
+                    </Badge>
+                  </Group>
+                  <Text size="xs" color="text-tertiary" nowrap>
+                    {entry.ago}
                   </Text>
-                  <Text size="sm" color="secondary" truncate>
-                    {entry.action}
-                  </Text>
-                  <Badge intent="neutral" variant="subtle" size="sm">
-                    {entry.id}
-                  </Badge>
                 </Group>
-                <Text size="xs" color="text-tertiary" nowrap>
-                  {entry.ago}
-                </Text>
-              </Group>
-            )}
-          />
+              )}
+            />
+          </Box>
         </Stack>
       </Box>
     );

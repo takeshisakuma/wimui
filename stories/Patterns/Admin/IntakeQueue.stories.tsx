@@ -27,7 +27,6 @@ import {
   RelativeTime,
   SearchInput,
   Select,
-  Skeleton,
   Snackbar,
   Stack,
   Tag,
@@ -373,15 +372,10 @@ function IntakeQueue({
             }
             title={t("intake.title")}
             description={
-              loading ? (
-                // Skeleton の text は高さ 0.8em で、先頭の子だと上の余白も 0。そのまま置くと題に貼り付き、
-                // 読み込み後に 1 行ぶんの文と入れ替わって下が跳ぶ。行ボックスの高さを取り、その真ん中に置く
-                <div style={{ paddingBlock: "calc((1lh - 0.8em) / 2)" }}>
-                  <Skeleton variant="text" width="18rem" />
-                </div>
-              ) : (
-                t("intake.summary", { total: TOTAL_LOTS, hold: holdCount })
-              )
+              // 再取得中も、前の件数と行は読めるまま残す。更新中なのは、この文と更新ボタンで伝える
+              loading
+                ? t("intake.refreshing", { total: TOTAL_LOTS })
+                : t("intake.summary", { total: TOTAL_LOTS, hold: holdCount })
             }
             actions={<Button icon="PlusIcon">{t("intake.action_register")}</Button>}
           />
@@ -467,6 +461,7 @@ function IntakeQueue({
                       variant="ghost"
                       size="sm"
                       aria-label={t("intake.refresh")}
+                      loading={loading}
                     />
                   </Toolbar.Group>
                 </>

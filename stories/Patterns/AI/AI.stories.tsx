@@ -153,7 +153,7 @@ export default function WelcomeCard() {
                   <Title tag="h2" size="sm">
                     WelcomeCard.tsx
                   </Title>
-                  {!isMobile && <Badge content="v2" intent="neutral" size="sm" variant="subtle" />}
+                  {!isMobile && <Badge content="v3" intent="neutral" size="sm" variant="subtle" />}
                 </Flex>
                 <IconButton variant="ghost" size="sm" iconName="CopyIcon" aria-label={t("docs_stories_recipes:artifacts.btn_copy")} />
                 <IconButton variant="ghost" size="sm" iconName="DownloadIcon" aria-label={t("docs_stories_recipes:artifacts.btn_download")} />

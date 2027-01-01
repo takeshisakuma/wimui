@@ -35,17 +35,14 @@ import type { QueryGroup } from "wimui";
 /**
  * 8 枚目の合成画面（T32 / T109）。**狙いは「重い入力」の層**で、
  * 単体では成立していても隣り合わせると崩れやすい部品
- * （`RichTextEditor` / `ImageCropper` / `QueryBuilder` / `SignaturePad` /
- * `CreditCardInput` / `ColorPicker`）を、無理なく同居する題材に載せる。
+ * （`RichTextEditor` / `QueryBuilder`）を、無理なく同居する題材に載せる。
  *
  * 題材は `Patterns/Admin` `Patterns/Form` と同じ Kiyosumi Roasters の採用側。
- * **1 画面に全部は載せない** ── 求人票を書く / 掲載先と支払い / 採用ページの体裁 /
- * 応募者の抽出 / 内定の署名、と**作業ごとにストーリーを分ける**。
+ * **1 画面に全部は載せない** ── 求人票を書く / 応募者の抽出、と**作業ごとにストーリーを分ける**。
  *
- * **主役はストーリーごとに 1 つ**（Default = 本文のエディタ、PageStyle = 写真、
- * TalentPool = 条件式）。primary の面もそれぞれ 1 箇所に絞る。
+ * **主役はストーリーごとに 1 つ**（Default = 本文のエディタ、TalentPool = 条件式）。primary の面もそれぞれ 1 箇所に絞る。
  *
- * **載せなかったもの**: `FloatButton`（この 5 画面はどれもデスクトップの編集作業で、
+ * **載せなかったもの**: `FloatButton`（この 2 画面はどちらもデスクトップの編集作業で、
  * 画面に浮かせる操作が無い＝置くと「スロットを埋める」ことになる）／`InputBase`
  * （入力の殻そのもので、`Input` / `Combobox` 等の内側で必ず通る）／
  * **`ButtonGroup`**（joined は「1 つの操作面」を作るもので、境目を共有して
@@ -73,6 +70,7 @@ const CLOSES_AT = new Date(2026, 8, 14);
 export const Default: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
+    const [hours, setHours] = useState<[number, number]>([24, 36]);
 
     /** 社内メモで呼べる相手。並びは役職順でも五十音順でもない。 */
     const teammates = [
@@ -239,13 +237,20 @@ export const Default: Story = {
                       <InputGroupText>{t(ns("pay_unit"))}</InputGroupText>
                     </InputGroup>
                   </FieldTemplate>
-                  <RangeSlider
-                    label={t(ns("hours_label"))}
-                    min={8}
-                    max={40}
-                    step={2}
-                    defaultValue={[24, 36]}
-                  />
+                  <Stack gap="2xs">
+                    <RangeSlider
+                      label={t(ns("hours_label"))}
+                      min={8}
+                      max={40}
+                      step={2}
+                      value={hours}
+                      onChange={setHours}
+                    />
+                    {/* つまみは値を文字で出さないので、選んでいる範囲をここに書く */}
+                    <Text size="sm" color="text-secondary">
+                      {t(ns("hours_value"), { from: hours[0], to: hours[1] })}
+                    </Text>
+                  </Stack>
                 </Stack>
 
                 {/* T130 の修正後は、内側の 2 つの入力に名前が既定で付く
@@ -281,14 +286,14 @@ export const Default: Story = {
  * `SegmentedControl`（ビューの切り替え）が意味を持つ。切り替えても後ろが
  * 変わらないなら、それはただの選択肢＝ラジオで足りる。
  */
-const QUERIES: Record<string, QueryGroup> = {
+const makeQueries = (early: string): Record<string, QueryGroup> => ({
   applied: {
     id: "root",
     combinator: "and",
     not: false,
     rules: [
       { id: "a-1", field: "years", operator: ">=", value: 1 },
-      { id: "a-2", field: "shift", operator: "contains", value: "early" },
+      { id: "a-2", field: "shift", operator: "contains", value: early },
     ],
   },
   screening: {
@@ -297,7 +302,7 @@ const QUERIES: Record<string, QueryGroup> = {
     not: false,
     rules: [
       { id: "s-1", field: "years", operator: ">=", value: 2 },
-      { id: "s-2", field: "shift", operator: "contains", value: "early" },
+      { id: "s-2", field: "shift", operator: "contains", value: early },
       {
         id: "s-g1",
         combinator: "or",
@@ -318,7 +323,7 @@ const QUERIES: Record<string, QueryGroup> = {
       { id: "i-2", field: "commute", operator: "<=", value: 30 },
     ],
   },
-};
+});
 
 /**
  * 応募者の抽出。**主役は条件式**で、検索欄と選考段階の切替はその入口。
@@ -326,7 +331,7 @@ const QUERIES: Record<string, QueryGroup> = {
  */
 export const TalentPool: Story = {
   render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
+    const { t, i18n } = useTranslation(ALL_NAMESPACES);
     const [stage, setStage] = useState("screening");
 
     /**
@@ -363,7 +368,7 @@ export const TalentPool: Story = {
             />
             {/* 見ているデータの切り替え（即時反映）は `SegmentedControl`。
                 `ToggleGroup` は「チェックボックス／ラジオのボタン版」＝**値を持つ
-                入力**で、ツールバーや設定の側（この画面では PageStyle の切り抜き比率）。
+                入力**で、ツールバーや設定の側。
                 docs の design intent が両者をこう分けている。 */}
             <SegmentedControl
               value={stage}
@@ -381,7 +386,7 @@ export const TalentPool: Story = {
               `defaultQuery` は非制御なので、`key` を変えないと段階を切り替えても
               前の条件が残り、「切り替わったのに何も起きない」画面になる。 */}
           <QueryBuilder
-            key={stage}
+            key={`${stage}-${i18n.language}`}
             fields={[
               { name: "applied_on", label: t(ns("field_applied")), type: "date" },
               { name: "years", label: t(ns("field_years")), type: "number" },
@@ -391,7 +396,7 @@ export const TalentPool: Story = {
             ]}
             /* `operator` は記号で渡す（`>=` / `<=` / `=`）。`greater_equal` の
                ような語を渡すと、演算子の Select が**空のまま黙って描画される**。 */
-            defaultQuery={QUERIES[stage]}
+            defaultQuery={makeQueries(t(ns("shift_early")))[stage]}
           />
 
           {/* **`ButtonGroup`（joined）は使わない。** あれはセグメント状に

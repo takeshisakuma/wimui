@@ -3,13 +3,13 @@
     "assistant_message": "Criei um componente React para seu cartão de boas-vindas. Você pode visualizá-lo e conferir o código no painel à direita.",
     "btn_copy": "Copiar Código",
     "btn_download": "Baixar",
-    "btn_publish": "Publicar",
+    "btn_publish": "Publicar v3",
     "canvas": "Tela",
     "chat": "Chat",
     "chat_placeholder": "Crie uma landing page para uma cafeteria",
     "hello_desc": "Aberto das 7h às 19h, a dois quarteirões da estação Sakae.",
     "hello_title": "Nishiki Coffee",
-    "published": "Publicado",
+    "published": "v2 publicada",
     "react_component": "Componente React",
     "status_updated": "Artefato atualizado",
     "tab_code": "Código",
@@ -57,7 +57,9 @@
     "status_fps": "23,976 fps · SDH",
     "status_saved": "Salvo há 4 minutos",
     "subtitle": "Duas linhas passam de 21 caracteres por segundo. O falante em 00:04:18 nunca foi atribuído.",
-    "title": "Rolo 3 · linhas 41–46"
+    "title": "Rolo 3 · linhas 41–46",
+    "palette_group_edit": "Editar",
+    "palette_reel": "Rolo 2, Porto"
   },
   "cart": {
     "btn_apply": "Aplicar",
@@ -119,7 +121,7 @@
     "btn_started": "Iniciar teste de 14 dias",
     "cat_advanced": "Folha e custos",
     "cat_core": "Escalas",
-    "cat_security": "Segurança e Admin",
+    "cat_security": "Segurança e suporte",
     "col_enterprise": "Enterprise",
     "col_feature": "Recurso",
     "col_pro": "Pro",
@@ -250,7 +252,8 @@
     "status_unchecked": "Não inspecionado",
     "summary": "{{total}} lotes estão na fila. {{hold}} estão retidos aguardando a prova de xícara.",
     "title": "Fila de inspeção",
-    "weight_unit": "kg"
+    "weight_unit": "kg",
+    "refreshing": "Atualizando {{total}} lotes. A lista continua disponível."
   },
   "login": {
     "email": "E-mail",
@@ -353,29 +356,28 @@
     "first_name": "Nome",
     "info_title": "Informações Pessoais",
     "lang_en": "Inglês",
-    "lang_es": "Espanhol",
     "lang_ja": "Japonês",
     "lang_label": "Idioma",
     "last_name": "Sobrenome",
     "nav_billing": "Faturamento",
     "nav_general": "Informações Gerais",
-    "nav_notifications": "Notificações",
     "nav_security": "Segurança da Conta",
     "notif_email": "Notificações por E-mail",
     "notif_label": "Notificações",
     "notif_push": "Notificações Push",
-    "pref_title": "Preferências",
+    "pref_title": "Visibilidade e notificações",
     "reg_title": "Configurações Regionais",
     "subtitle": "Gerencie seu perfil público e configurações",
     "title": "Editar Perfil",
     "tz_label": "Fuso Horário",
-    "visibility": "Visibilidade",
+    "visibility": "Quem pode ver seu perfil",
     "visibility_friends": "Amigos - Apenas amigos podem ver seu perfil",
     "visibility_private": "Privado - Apenas você pode ver seu perfil",
     "visibility_public": "Público - Todos podem ver seu perfil",
     "value_first_name": "Misaki",
     "value_last_name": "Ohno",
-    "value_bio": "Cuido da torra. Às quintas e sextas, confiro o café verde que chega."
+    "value_bio": "Cuido da torra. Às quintas e sextas, confiro o café verde que chega.",
+    "lang_pt": "Português"
   },
   "rhf": {
     "accept_terms": "Aceito os termos",
@@ -399,7 +401,9 @@
     "role_admin": "Administrador",
     "role_editor": "Editor",
     "role_viewer": "Leitor",
-    "submit": "Enviar"
+    "account_title": "Configure sua conta",
+    "account_submit": "Concluir configuração",
+    "sign_in": "Entrar"
   },
   "signup": {
     "btn": "Criar Conta",
@@ -415,7 +419,9 @@
     "terms": "Concordo com os Termos de Serviço e a Política de Privacidade",
     "title": "Criar uma conta",
     "tz_est": "EST (Horário Padrão do Leste)",
-    "tz_jst": "JST (Horário Padrão do Japão)"
+    "tz_jst": "JST (Horário Padrão do Japão)",
+    "terms_link": "Termos de Serviço",
+    "privacy_link": "Política de Privacidade"
   },
   "testimonial": {
     "p1_name": "Mika Sato",
@@ -514,8 +520,8 @@
     "lead_contact": "O código vai para o celular informado nesta página.",
     "lead_delivery": "Depois da primeira entrega, a agenda pode mudar uma vez por mês.",
     "lead_documents": "PDF, JPG ou PNG, até 5 MB por arquivo.",
-    "license_button": "Escolher arquivo",
-    "license_none": "Nenhum arquivo escolhido",
+    "license_button": "Trocar arquivo",
+    "license_none": "Substitui o arquivo abaixo",
     "next": "Continuar",
     "note_value": "O moedor de Nakameguro fica na moagem grossa para café de máquina, então uma torra um pouco mais escura funciona melhor lá do que em Kuramae.",
     "org": "Kiyosumi Roasters · Atendimento a atacado",
@@ -526,14 +532,16 @@
     "review_deliver_to": "Entrega",
     "review_deliver_to_value": "{{count}} lojas, {{kg}} kg por mês",
     "review_documents": "Documentos",
-    "review_documents_value": "Alvará anexado, 1 arquivo recusado",
+    "review_documents_value": "Alvará anexado. O plano de compras passou de 5 MB e não foi enviado.",
     "step_business": "Seu negócio",
     "step_contact": "Contato e código",
     "step_delivery": "Condições de entrega",
     "step_documents": "Documentos",
     "stepper_label": "Etapas da solicitação",
     "submit": "Enviar a solicitação",
-    "title": "Solicitar uma conta de atacado"
+    "title": "Solicitar uma conta de atacado",
+    "code_hint_expired": "Enviado para {{phone}} há 15 minutos. O código vale por 10 minutos.",
+    "code_resend": "Enviar novo código"
   },
   "newsroom": {
     "title": "Fechamento da noite — quinta",
@@ -577,7 +585,8 @@
     "log_move": "mandou para a edição",
     "log_assign": "trocou o responsável",
     "log_kill": "tirou da página",
-    "minutes_ago": "há {{count}} min"
+    "minutes_ago": "há {{count}} min",
+    "log_count": "{{count}} alterações, da mais recente à mais antiga"
   },
   "hiring": {
     "org": "Kiyosumi Roasters · Contratação",
@@ -642,7 +651,9 @@
     "field_licence": "Licença sanitária",
     "pool_count": "{{matched}} de {{total}} candidaturas atendem",
     "pool_save": "Salvar esta regra",
-    "pool_export": "Exportar CSV"
+    "pool_export": "Exportar CSV",
+    "hours_value": "De {{from}} a {{to}} horas",
+    "shift_early": "manhã"
   },
   "roastery": {
     "title": "Torrefação — terça",

@@ -373,12 +373,20 @@ const CaptionReviewScreen = ({
               {t("docs_stories_recipes:captions.palette_empty")}
             </CommandPaletteEmpty>
             <CommandPaletteGroup heading={t("docs_stories_recipes:captions.palette_group_jump")}>
-              <CommandPaletteItem>
+              <CommandPaletteItem shortcut={["F"]}>
                 {t("docs_stories_recipes:captions.palette_next_flag")}
               </CommandPaletteItem>
               <CommandPaletteItem>
                 {t("docs_stories_recipes:captions.palette_unknown_speaker")}
               </CommandPaletteItem>
+              <CommandPaletteItem>{t("docs_stories_recipes:captions.palette_reel")}</CommandPaletteItem>
+            </CommandPaletteGroup>
+            <CommandPaletteGroup heading={t("docs_stories_recipes:captions.palette_group_edit")}>
+              <CommandPaletteItem shortcut={["⌘", "Shift", "S"]}>
+                {t("docs_stories_recipes:captions.menu_timing_snap")}
+              </CommandPaletteItem>
+              <CommandPaletteItem>{t("docs_stories_recipes:captions.menu_timing_shift")}</CommandPaletteItem>
+              <CommandPaletteItem>{t("docs_stories_recipes:captions.menu_file_export")}</CommandPaletteItem>
             </CommandPaletteGroup>
           </CommandPaletteList>
         </CommandPaletteContent>

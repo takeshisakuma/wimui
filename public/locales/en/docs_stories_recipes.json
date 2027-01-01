@@ -32,7 +32,6 @@
     "subtitle": "Manage your public profile and settings",
     "nav_general": "General Info",
     "nav_security": "Account Security",
-    "nav_notifications": "Notifications",
     "nav_billing": "Billing",
     "info_title": "Personal Information",
     "first_name": "First Name",
@@ -44,10 +43,9 @@
     "lang_label": "Language",
     "lang_en": "English",
     "lang_ja": "Japanese",
-    "lang_es": "Spanish",
     "tz_label": "Timezone",
-    "pref_title": "Preferences",
-    "visibility": "Visibility",
+    "pref_title": "Visibility and notifications",
+    "visibility": "Who can see your profile",
     "visibility_public": "Public - Everyone can see your profile",
     "visibility_private": "Private - Only you can see your profile",
     "visibility_friends": "Friends - Only friends can see your profile",
@@ -58,7 +56,8 @@
     "btn_save": "Save Changes",
     "value_first_name": "Misaki",
     "value_last_name": "Ohno",
-    "value_bio": "I run the roaster. Thursdays and Fridays I check incoming green coffee."
+    "value_bio": "I run the roaster. Thursdays and Fridays I check incoming green coffee.",
+    "lang_pt": "Portuguese"
   },
   "pricing": {
     "contact": "Contact",
@@ -130,7 +129,9 @@
     "terms": "I agree to the Terms of Service and Privacy Policy",
     "title": "Create an account",
     "tz_est": "EST (Eastern Standard Time)",
-    "tz_jst": "JST (Japan Standard Time)"
+    "tz_jst": "JST (Japan Standard Time)",
+    "terms_link": "Terms of Service",
+    "privacy_link": "Privacy Policy"
   },
   "multistep": {
     "title": "Set up your workspace",
@@ -229,13 +230,13 @@
     "assistant_message": "I've created a React component for your welcome card. You can preview it and check the code on the right panel.",
     "btn_copy": "Copy Code",
     "btn_download": "Download",
-    "btn_publish": "Publish",
+    "btn_publish": "Publish v3",
     "canvas": "Canvas",
     "chat": "Chat",
     "chat_placeholder": "Create a landing page for a coffee shop",
     "hello_desc": "Open 7:00-19:00, two blocks from Sakae station.",
     "hello_title": "Nishiki Coffee",
-    "published": "Published",
+    "published": "v2 is live",
     "react_component": "React Component",
     "status_updated": "Artifact updated",
     "tab_code": "Code",
@@ -246,7 +247,7 @@
     "btn_started": "Start 14-day trial",
     "cat_advanced": "Payroll and costs",
     "cat_core": "Scheduling",
-    "cat_security": "Security & Admin",
+    "cat_security": "Security and support",
     "col_enterprise": "Enterprise",
     "col_feature": "Feature",
     "col_pro": "Pro",
@@ -292,11 +293,13 @@
     "err_bio": "Keep it under 200 characters",
     "accept_terms": "Accept terms",
     "err_accept": "You must accept the terms",
-    "submit": "Submit",
     "label_username": "Username",
     "label_password": "Password",
     "err_required": "Required",
-    "err_min8": "Min 8 characters"
+    "err_min8": "Min 8 characters",
+    "account_title": "Set up your account",
+    "account_submit": "Finish setup",
+    "sign_in": "Sign in"
   },
   "intake": {
     "action_register": "Log an arrival",
@@ -354,7 +357,8 @@
     "status_unchecked": "Not inspected",
     "summary": "{{total}} lots are in the queue. {{hold}} are on hold pending a cupping result.",
     "title": "Inspection queue",
-    "weight_unit": "kg"
+    "weight_unit": "kg",
+    "refreshing": "Refreshing {{total}} lots. You can keep working on the list."
   },
   "wholesale": {
     "org": "Kiyosumi Roasters · Wholesale desk",
@@ -416,8 +420,8 @@
     "field_first_delivery": "First delivery",
     "delivery_note": "Public holidays roll over to the next delivery day.",
     "field_license": "Food business licence",
-    "license_button": "Choose a file",
-    "license_none": "No file chosen",
+    "license_button": "Replace file",
+    "license_none": "Replaces the file below",
     "doc_accepted": "Checked",
     "doc_too_large": "Over 5 MB",
     "doc_remove": "Remove {{name}}",
@@ -438,7 +442,7 @@
     "review_deliver_to": "Delivery",
     "review_deliver_to_value": "{{count}} stores, {{kg}} kg a month",
     "review_documents": "Documents",
-    "review_documents_value": "Licence attached, 1 file rejected",
+    "review_documents_value": "Licence attached. The purchasing plan was over 5 MB and was not uploaded.",
     "agree": "I have read the wholesale terms and the price table.",
     "agree_link": "Open the terms",
     "back": "Back",
@@ -447,7 +451,9 @@
     "done_title": "Application received",
     "done_desc": "A roaster calls the number you gave us once the licence check clears.",
     "done_receipt": "Reference",
-    "done_back": "Back to the form"
+    "done_back": "Back to the form",
+    "code_hint_expired": "Sent to {{phone}} 15 minutes ago. Codes last 10 minutes.",
+    "code_resend": "Send a new code"
   },
   "import": {
     "breadcrumb_intake": "Intake",
@@ -533,7 +539,9 @@
     "status_fps": "23.976 fps · SDH",
     "status_saved": "Saved 4 minutes ago",
     "subtitle": "Two lines run faster than 21 characters per second. The speaker on 00:04:18 never got attributed.",
-    "title": "Reel 3 · lines 41–46"
+    "title": "Reel 3 · lines 41–46",
+    "palette_group_edit": "Edit",
+    "palette_reel": "Reel 2, Harbour"
   },
   "newsroom": {
     "title": "Evening desk — Thursday",
@@ -577,7 +585,8 @@
     "log_move": "moved it to the desk",
     "log_assign": "reassigned it",
     "log_kill": "pulled it from the page",
-    "minutes_ago": "{{count}} min ago"
+    "minutes_ago": "{{count}} min ago",
+    "log_count": "{{count}} changes, newest first"
   },
   "hiring": {
     "org": "Kiyosumi Roasters · Hiring",
@@ -642,7 +651,9 @@
     "field_licence": "Food hygiene licence",
     "pool_count": "{{matched}} of {{total}} applicants match",
     "pool_save": "Save this rule",
-    "pool_export": "Export CSV"
+    "pool_export": "Export CSV",
+    "hours_value": "{{from}} to {{to}} hours",
+    "shift_early": "early"
   },
   "roastery": {
     "title": "Roastery floor — Tuesday",
