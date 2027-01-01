@@ -57,7 +57,7 @@ export const LoginForm: StoryObj = {
         >
           <Stack gap="xl">
             <Stack align="center" gap="md">
-              <Title tag="h2" size="xl" align="center" style={{ lineHeight: 1 }}>
+              <Title tag="h2" size="md" align="center">
                 {t("login.title")}
               </Title>
               <Text content={t("login.subtitle")} color="text-secondary" size="sm" />
@@ -143,7 +143,7 @@ export const SignupForm: StoryObj = {
         >
           <Stack gap="xl">
             <Stack align="center" gap="sm">
-              <Title tag="h2" size="xl" align="center">
+              <Title tag="h2" size="md" align="center">
                 {t("signup.title")}
               </Title>
               <Text
@@ -185,7 +185,19 @@ export const SignupForm: StoryObj = {
                   )}
                 </Stack>
                 <PasswordInput id="signup-confirm" label={t("signup.confirm_password")} fullWidth />
-                <Checkbox id="signup-terms">{t("signup.terms")}</Checkbox>
+                {/* 規約の本文へのリンクは、チェックボックスの文字の中ではなく隣に置く。中に置くと、読もうと
+                    押したときに同意まで切り替わりやすい */}
+                <Stack gap="xs" align="start">
+                  <Checkbox id="signup-terms">{t("signup.terms")}</Checkbox>
+                  <Group gap="md">
+                    <Link href="#" size="sm" external>
+                      {t("signup.terms_link")}
+                    </Link>
+                    <Link href="#" size="sm" external>
+                      {t("signup.privacy_link")}
+                    </Link>
+                  </Group>
+                </Stack>
                 <Button variant="solid" fullWidth>
                   {t("signup.btn")}
                 </Button>
@@ -263,6 +275,8 @@ export const MultiStepForm: StoryObj = {
             <Stepper
               steps={steps}
               current={step}
+              // 説明の無い短い題だけなので、丸の下に置く。隣に置くと題が線の上に浮き、丸とずれて見える
+              labelPlacement="vertical"
               direction={isWide ? "horizontal" : "vertical"}
             />
 
@@ -566,7 +580,7 @@ export const ProgressChecklist: StoryObj = {
 
 export const UserProfileForm: StoryObj = {
   render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
+    const { t, i18n } = useTranslation(ALL_NAMESPACES);
     return (
       <Center
         style={{
@@ -632,7 +646,6 @@ export const UserProfileForm: StoryObj = {
                 <Stack gap="sm" align="stretch">
                   <Sidebar.Item active>{t("profile.nav_general")}</Sidebar.Item>
                   <Sidebar.Item>{t("profile.nav_security")}</Sidebar.Item>
-                  <Sidebar.Item>{t("profile.nav_notifications")}</Sidebar.Item>
                   <Sidebar.Item>{t("profile.nav_billing")}</Sidebar.Item>
                 </Stack>
               </div>
@@ -700,15 +713,19 @@ export const UserProfileForm: StoryObj = {
                       }}
                     >
                       <Select
+                        // 表示中の言語を選んだ状態にする（日本語の画面で「英語」と出ていた）
+                        key={i18n.language}
+                        fullWidth
                         label={t("profile.lang_label")}
                         options={[
                           { label: t("profile.lang_en"), value: "en" },
                           { label: t("profile.lang_ja"), value: "ja" },
-                          { label: t("profile.lang_es"), value: "es" },
+                          { label: t("profile.lang_pt"), value: "pt" },
                         ]}
-                        defaultValue="en"
+                        defaultValue={i18n.language}
                       />
                       <Select
+                        fullWidth
                         label={t("profile.tz_label")}
                         options={[
                           { label: "UTC", value: "utc" },

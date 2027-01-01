@@ -14,6 +14,7 @@ import {
   Select,
   Stack,
   Textarea,
+  Title,
 } from "wimui";
 import {
   FormField,
@@ -83,6 +84,9 @@ export const WithZod: StoryObj = {
           })}
         >
           <Stack gap="lg">
+            <Title tag="h2" size="md">
+              {t("rhf.account_title")}
+            </Title>
             <FormField
               control={control}
               name="name"
@@ -173,7 +177,7 @@ export const WithZod: StoryObj = {
               disabled={isSubmitting}
               fullWidth
             >
-              {t("rhf.submit")}
+              {t("rhf.account_submit")}
             </Button>
           </Stack>
         </form>
@@ -194,6 +198,9 @@ export const NativeFields: StoryObj = {
     return (
       <form onSubmit={handleSubmit(() => undefined)} style={{ width: "20rem" }}>
         <Stack gap="md">
+          <Title tag="h2" size="md">
+            {t("rhf.sign_in")}
+          </Title>
           <FormField
             control={control}
             name="username"
@@ -224,7 +231,7 @@ export const NativeFields: StoryObj = {
             )}
           />
           <Button type="submit" variant="solid">
-            {t("rhf.submit")}
+            {t("rhf.sign_in")}
           </Button>
         </Stack>
       </form>

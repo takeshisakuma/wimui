@@ -492,12 +492,6 @@ export const FeatureComparison: StoryObj = {
             pro: true,
             enterprise: true,
           },
-          {
-            name: t("docs_stories_recipes:feature_comparison.feat_support"),
-            starter: t("docs_stories_recipes:feature_comparison.support_help"),
-            pro: t("docs_stories_recipes:feature_comparison.support_email"),
-            enterprise: t("docs_stories_recipes:feature_comparison.support_phone"),
-          },
         ],
       },
       {
@@ -543,6 +537,12 @@ export const FeatureComparison: StoryObj = {
             starter: false,
             pro: "99%",
             enterprise: "99.9%",
+          },
+          {
+            name: t("docs_stories_recipes:feature_comparison.feat_support"),
+            starter: t("docs_stories_recipes:feature_comparison.support_help"),
+            pro: t("docs_stories_recipes:feature_comparison.support_email"),
+            enterprise: t("docs_stories_recipes:feature_comparison.support_phone"),
           },
         ],
       },

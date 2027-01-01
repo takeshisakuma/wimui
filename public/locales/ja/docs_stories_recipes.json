@@ -3,13 +3,13 @@
     "assistant_message": "ウェルカムカード用の React コンポーネントを作成しました。右側のパネルでプレビューとコードを確認できます。",
     "btn_copy": "コードをコピー",
     "btn_download": "ダウンロード",
-    "btn_publish": "公開",
+    "btn_publish": "v3 を公開",
     "canvas": "キャンバス",
     "chat": "チャット",
     "chat_placeholder": "カフェのランディングページを作って",
     "hello_desc": "7:00〜19:00 営業。栄駅から徒歩 2 分。",
     "hello_title": "Nishiki Coffee",
-    "published": "公開済み",
+    "published": "v2 を公開中",
     "react_component": "React コンポーネント",
     "status_updated": "アーティファクトが更新されました",
     "tab_code": "コード",
@@ -57,7 +57,9 @@
     "status_fps": "23.976 fps ・ SDH",
     "status_saved": "4 分前に保存",
     "subtitle": "2 行が毎秒 21 文字を超えている。00:04:18 の話者は最後まで割り当てられなかった。",
-    "title": "リール 3 ・ 41〜46 行"
+    "title": "リール 3 ・ 41〜46 行",
+    "palette_group_edit": "編集",
+    "palette_reel": "リール 2「港」"
   },
   "cart": {
     "btn_apply": "適用",
@@ -119,7 +121,7 @@
     "btn_started": "14 日間の無料トライアルを開始",
     "cat_advanced": "給与と人件費",
     "cat_core": "シフト作成",
-    "cat_security": "セキュリティ & 管理",
+    "cat_security": "セキュリティとサポート",
     "col_enterprise": "エンタープライズ",
     "col_feature": "機能",
     "col_pro": "プロ",
@@ -250,7 +252,8 @@
     "status_unchecked": "未検品",
     "summary": "検品キューに {{total}} ロット。うち {{hold}} 件がカッピング結果待ちで保留中です。",
     "title": "検品キュー",
-    "weight_unit": "kg"
+    "weight_unit": "kg",
+    "refreshing": "{{total}} ロットを更新しています。一覧はそのまま操作できます。"
   },
   "login": {
     "email": "メールアドレス",
@@ -353,29 +356,28 @@
     "first_name": "名",
     "info_title": "個人情報",
     "lang_en": "英語",
-    "lang_es": "スペイン語",
     "lang_ja": "日本語",
     "lang_label": "言語",
     "last_name": "姓",
     "nav_billing": "お支払い",
     "nav_general": "基本情報",
-    "nav_notifications": "通知",
     "nav_security": "セキュリティ",
     "notif_email": "メール通知",
     "notif_label": "通知",
     "notif_push": "プッシュ通知",
-    "pref_title": "設定",
+    "pref_title": "公開範囲と通知",
     "reg_title": "地域の設定",
     "subtitle": "公開プロフィールと設定を管理します",
     "title": "プロフィールの編集",
     "tz_label": "タイムゾーン",
-    "visibility": "公開設定",
+    "visibility": "プロフィールの公開範囲",
     "visibility_friends": "友達のみ - 友達だけがプロフィールを見ることができます",
     "visibility_private": "非公開 - あなただけがプロフィールを見ることができます",
     "visibility_public": "公開 - すべてのユーザーがあなたのプロフィールを見ることができます",
     "value_first_name": "美咲",
     "value_last_name": "大野",
-    "value_bio": "焙煎担当。週の後半は、仕入れた生豆の検品をしています。"
+    "value_bio": "焙煎担当。週の後半は、仕入れた生豆の検品をしています。",
+    "lang_pt": "ポルトガル語"
   },
   "rhf": {
     "accept_terms": "利用規約に同意する",
@@ -399,7 +401,9 @@
     "role_admin": "管理者",
     "role_editor": "編集者",
     "role_viewer": "閲覧者",
-    "submit": "送信"
+    "account_title": "アカウントの設定",
+    "account_submit": "設定を完了する",
+    "sign_in": "サインイン"
   },
   "signup": {
     "btn": "アカウントを作成",
@@ -415,7 +419,9 @@
     "terms": "利用規約とプライバシーポリシーに同意します",
     "title": "アカウントを作成する",
     "tz_est": "EST（東部標準時）",
-    "tz_jst": "JST（日本標準時）"
+    "tz_jst": "JST（日本標準時）",
+    "terms_link": "利用規約",
+    "privacy_link": "プライバシーポリシー"
   },
   "testimonial": {
     "p1_name": "佐藤 美佳",
@@ -514,8 +520,8 @@
     "lead_contact": "確認コードはこの画面の携帯番号に送ります。",
     "lead_delivery": "初回納品のあとは、月に 1 回まで変更できます。",
     "lead_documents": "PDF・JPG・PNG、1 ファイル 5 MB まで。",
-    "license_button": "ファイルを選ぶ",
-    "license_none": "ファイル未選択",
+    "license_button": "差し替える",
+    "license_none": "下のファイルと入れ替わります",
     "next": "次へ",
     "note_value": "中目黒のグラインダーはバッチブリュー向けに粗めで固定しているため、蔵前より少し深めの焙煎のほうが合います。",
     "org": "清澄焙煎所 · 卸売窓口",
@@ -526,14 +532,16 @@
     "review_deliver_to": "納品",
     "review_deliver_to_value": "{{count}} 店舗、月 {{kg}} kg",
     "review_documents": "書類",
-    "review_documents_value": "許可証を添付、1 件は未受理",
+    "review_documents_value": "営業許可証を添付。仕入計画は 5 MB を超えたため未提出",
     "step_business": "事業者情報",
     "step_contact": "担当者と確認コード",
     "step_delivery": "納品条件",
     "step_documents": "書類",
     "stepper_label": "申し込みの手順",
     "submit": "申し込む",
-    "title": "卸売取引の申し込み"
+    "title": "卸売取引の申し込み",
+    "code_hint_expired": "{{phone}} に 15 分前に送信しました。コードの有効期限は 10 分です。",
+    "code_resend": "コードを再送する"
   },
   "newsroom": {
     "title": "夕刊デスク — 木曜",
@@ -577,7 +585,8 @@
     "log_move": "がデスクに回した",
     "log_assign": "が担当を替えた",
     "log_kill": "が面から落とした",
-    "minutes_ago": "{{count}} 分前"
+    "minutes_ago": "{{count}} 分前",
+    "log_count": "{{count}} 件・新しい順"
   },
   "hiring": {
     "org": "Kiyosumi Roasters・採用",
@@ -630,7 +639,7 @@
     "memo_value": "@Marta 出す前に時給の行を見てもらえますか",
     "memo_placeholder": "@ で担当を呼べます",
     "pool_title": "応募者",
-    "pool_hint": "条件はいまの選考段階にだけ効きます。保存した条件は、新しい応募があったときにも走ります。",
+    "pool_hint": "条件はいまの選考段階にだけ効きます。保存した条件は、新しい応募にも自動で当てはめます。",
     "pool_search_placeholder": "氏名・在籍店・きっかけ",
     "stage_applied": "応募",
     "stage_screening": "書類",
@@ -642,7 +651,9 @@
     "field_licence": "食品衛生責任者",
     "pool_count": "{{total}} 人中 {{matched}} 人が条件に合致",
     "pool_save": "この条件を保存",
-    "pool_export": "CSV に書き出す"
+    "pool_export": "CSV に書き出す",
+    "hours_value": "{{from}}〜{{to}} 時間",
+    "shift_early": "早番"
   },
   "roastery": {
     "title": "焙煎場 — 火曜",
