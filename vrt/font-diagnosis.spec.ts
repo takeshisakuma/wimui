@@ -73,7 +73,6 @@ const FAILING_STORY_IDS = [
   "components-typography-icons-code--long-content",
   "components-data-indicators-countdown--locale-override",
   "components-data-indicators-relativetime--locale-override",
-  "patterns-captions--caption-review",
   "patterns-captions--discard-take",
   "patterns-captions--jump-palette",
   "patterns-newsroom--default",

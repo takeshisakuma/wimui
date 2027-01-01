@@ -6,7 +6,7 @@ const url = (id: string) => `/iframe.html?id=${id}&viewMode=story&globals=locale
 // Header の左右の組が 1 行に入りきらないとき、以前は折り返さず、組の中の文字が詰まって
 // 2 行に折れていた（390px の Newsroom で見出しも右の文も 2 行。ユーザーの報告・2026-11-22）。
 // いまは後ろの組が次の段へ落ち、右に寄る。
-const STORIES = ["patterns-newsroom--default", "patterns-alpinedesk--batch"];
+const STORIES = ["patterns-newsroom--default", "patterns-hiring--default"];
 
 test.describe("Header drops the end section to the next row when it does not fit (390px)", () => {
   test.use({ viewport: { width: 390, height: 700 } });

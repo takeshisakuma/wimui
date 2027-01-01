@@ -82,7 +82,7 @@ async function main() {
     process.exit(0);
   }
 
-  let files = globSync(`${SNAPSHOT_DIR}/light-patterns-*.png`, { posix: true }).filter((f) => fs.existsSync(f));
+  let files = globSync(`${SNAPSHOT_DIR}/light-{patterns-*,getting-started-playground-*}.png`, { posix: true }).filter((f) => fs.existsSync(f));
   if (only) files = files.filter((f) => f.includes(only));
   files = files.slice(0, limit);
 

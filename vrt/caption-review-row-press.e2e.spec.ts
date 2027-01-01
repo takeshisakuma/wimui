@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { waitForStoryReady } from "./story-ready";
 
-const URL = "/iframe.html?id=patterns-captions--caption-review&viewMode=story&globals=locale:en";
+const URL = "/iframe.html?id=patterns-captions--jump-palette&viewMode=story&globals=locale:en";
 
 // T431: 押せる行の中の Popover を押すと、押下が行まで伝わり、変更履歴のパネルも開いていた。
 // 説明の Popover はパネルの暗幕の下に隠れて読めない。Popover の面は body に描かれるが、
@@ -10,6 +10,9 @@ test.describe("CaptionReview: pressing inside a clickable row", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(URL);
     await waitForStoryReady(page);
+    // この画面は検索の面を開いた姿で始まるので、先に閉じる
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
   const history = (page: import("@playwright/test").Page) => page.getByText("revision history");

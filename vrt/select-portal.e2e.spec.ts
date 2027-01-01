@@ -42,7 +42,7 @@ test.describe("Select list is drawn outside clipping boxes (1280px)", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
   test("Playground: every timezone option can be clicked", async ({ page }) => {
-    await page.goto(url("patterns-playground--default"));
+    await page.goto(url("getting-started-playground--default"));
     await waitForStoryReady(page);
     // 引き金はラベルの名前で引く（状態や表示中の値で引くと、開いた・選んだあとに見失う）
     const trigger = page.getByRole("combobox", { name: "Digest timezone" });

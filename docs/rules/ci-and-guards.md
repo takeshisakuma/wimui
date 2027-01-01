@@ -28,7 +28,7 @@
 ## prefix による VRT の除外は、その部品を**使う側**まで及ばない（2026-08-04）
 
 `vrt.spec.ts` の `NONDETERMINISTIC_STORY_PREFIXES` は**ストーリー ID の prefix** で切るので、
-`components-ai-chatui--` を除外しても、**`ChatUI` を内部で使うレシピ**（`patterns-playground--default` 等）は
+`components-ai-chatui--` を除外しても、**`ChatUI` を内部で使うレシピ**（`getting-started-playground--default` 等）は
 別 ID なので対象に残る。T63 で `ChatUI` の影の描き方を変えたとき、「ChatUI は除外だから VRT に影響しない」と
 PR に書いて **light / dark の 2 枚で落ちた**。
 
@@ -43,7 +43,7 @@ PR に書いて **light / dark の 2 枚で落ちた**。
 
 **paths フィルタは、撮影対象の一覧とは別に管理されている。** 片方だけ増やすと、**そのストーリーは撮られる対象なのに、変えても走らない**という状態になる。走らなければベースラインは古いまま残り、**次に別の理由で VRT を起動した PR が、自分と無関係な差分で落ちる**。
 
-実例（#219 → #220）: `sandbox/**` が `vrt.yml` の paths に無かった。`sandbox` は `patterns-playground--default` として VRT の対象に入っているのに、レシピを 1 つ足した #219 では **PR でも main でも VRT が 1 度も走らなかった**。main のベースラインが古いまま残り、`src/**` を触った #220 が `patterns-playground--default` の light / dark 2 枚で落ちた。**落ちた PR は原因を作っていない。**
+実例（#219 → #220）: `sandbox/**` が `vrt.yml` の paths に無かった。`sandbox` は `getting-started-playground--default` として VRT の対象に入っているのに、レシピを 1 つ足した #219 では **PR でも main でも VRT が 1 度も走らなかった**。main のベースラインが古いまま残り、`src/**` を触った #220 が `getting-started-playground--default` の light / dark 2 枚で落ちた。**落ちた PR は原因を作っていない。**
 
 **同型は 3 度目**:
 

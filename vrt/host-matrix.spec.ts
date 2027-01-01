@@ -88,8 +88,8 @@ const CANARIES: Canary[] = [
     // `sb-unstyled` が守っているのはここ。T27 で壊れていたのもここ。
     name: "Playground gallery (docs prose)",
     reference: {
-      label: "canvas (Patterns/Playground)",
-      url: (theme) => iframe("patterns-playground--default", "story", theme),
+      label: "canvas (Getting Started/Playground)",
+      url: (theme) => iframe("getting-started-playground--default", "story", theme),
       root: "[data-host-canary]",
     },
     others: [

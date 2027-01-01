@@ -130,7 +130,7 @@ const isAuditComparison = (file) => file.startsWith('stories/Audit/');
 // 渡されなかったファイルの分が「もう当てはまらない場所」と報告されてしまう
 // （全体の一覧と、部分集合を比べても意味がない）。
 // 走査対象は数百ファイル程度なので、毎回全量で数える。引数は互換のため無視する。
-const TSX_GLOBS = ['stories/Patterns/**/*.tsx', 'sandbox/**/*.tsx'];
+const TSX_GLOBS = ['stories/Patterns/**/*.tsx', 'stories/Playground/**/*.tsx', 'sandbox/**/*.tsx'];
 const MDX_GLOBS = ['docs/*.mdx'];
 
 // `--probe` は受け入れ条件の検証専用。過去のコミットから取り出したファイルを渡して

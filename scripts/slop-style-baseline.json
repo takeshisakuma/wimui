@@ -30,7 +30,6 @@
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [default-override] style={{ textAlign: \"center\", margin: 0 }}",
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [default-override] style={{ textAlign: \"center\", margin: 0 }} #2",
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [default-override] style={{ textAlign: \"center\", margin: 0 }} #3",
-    "stories/Patterns/Marketing/Marketing.stories.tsx :: [px-literal] <Card padding=\"xl\" style={{ maxWidth: \"1100px\", margin: \"0 auto\" }}>",
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [px-literal] <Container style={{ maxWidth: \"1000px\" }}>",
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [px-literal] maxWidth: \"1100px\",",
     "stories/Patterns/Marketing/Marketing.stories.tsx :: [px-literal] minHeight: \"600px\",",

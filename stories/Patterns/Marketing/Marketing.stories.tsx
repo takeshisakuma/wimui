@@ -2,25 +2,19 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
-import { CHART_COUNT, COMPONENT_COUNT } from "../../libraryFacts";
+import { COMPONENT_COUNT } from "../../libraryFacts";
 import {
-  Avatar,
-  AvatarGroup,
   Badge,
-  BentoGrid,
-  BentoGridItem,
   Box,
   Button,
   Card,
   Code,
   Container,
   Grid,
-  Group,
   Icon,
   List,
   ListItem,
   Persona,
-  Progress,
   Stack,
   Stats,
   Table,
@@ -31,7 +25,6 @@ import {
   TableRow,
   Text,
   Title,
-  VisuallyHidden,
 } from "wimui";
 import { Sparkline } from "wimui/charts";
 import { CheckIcon, CloseIcon } from "@/icon";
@@ -463,298 +456,6 @@ export const Testimonial: StoryObj = {
             </Card>
           ))}
         </Grid>
-      </Container>
-    );
-  },
-};
-
-export const FeatureSection: StoryObj = {
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const demoWrap: React.CSSProperties = {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      width: "100%",
-      height: "100%",
-      minHeight: "6rem",
-      padding: "var(--wim-spacing-xl)",
-    };
-    // アイコンにトークン準拠の左右余白（8px = spacing-md）を持たせて窮屈さを解消。
-    // 上に少し余白（4px = spacing-2xs）を足し、アイコン上端を右の見出し文字の上端に揃える。
-    // itemTitle は line-height:normal・font-size 固定で言語別の上書きが無いため、
-    // この固定値で en/ja/pt とも同様に揃う。
-    const iconWrap: React.CSSProperties = {
-      display: "inline-flex",
-      paddingInline: "var(--wim-spacing-md)",
-      paddingTop: "var(--wim-spacing-2xs)",
-    };
-    const items = [
-      {
-        title: t("feature.item_1_title", { count: CHART_COUNT }),
-        desc: t("feature.item_1_desc"),
-        icon: (
-          <span style={iconWrap}>
-            <Icon name="ChartIcon" />
-          </span>
-        ),
-        span: 2 as const,
-        header: (
-          <div style={demoWrap}>
-            <Sparkline
-              data={[9, 12, 11, 15, 13, 17, 16, 21, 19, 23, 26, 24]}
-              type="area"
-              color="var(--wim-color-primary)"
-              width="100%"
-              height={72}
-              showLastDot
-            />
-          </div>
-        ),
-      },
-      {
-        title: t("feature.item_2_title"),
-        desc: t("feature.item_2_desc"),
-        icon: (
-          <span style={iconWrap}>
-            <Icon name="LoadingIcon" />
-          </span>
-        ),
-        span: 1 as const,
-        header: (
-          <div style={demoWrap}>
-            <Progress value={72} label={t("feature.item_2_demo_label")} />
-          </div>
-        ),
-      },
-      {
-        title: t("feature.item_3_title"),
-        desc: t("feature.item_3_desc"),
-        icon: (
-          <span style={iconWrap}>
-            <Icon name="CheckIcon" />
-          </span>
-        ),
-        span: 1 as const,
-        header: (
-          <div style={demoWrap}>
-            <Group gap="sm" wrap="wrap" justify="center">
-              <Badge
-                intent="success"
-                variant="subtle"
-                content={t("feature.item_3_badge_1")}
-              />
-              <Badge
-                intent="info"
-                variant="subtle"
-                content={t("feature.item_3_badge_2")}
-              />
-              <Badge
-                intent="primary"
-                variant="subtle"
-                content={t("feature.item_3_badge_3")}
-              />
-            </Group>
-          </div>
-        ),
-      },
-      {
-        title: t("feature.item_4_title"),
-        desc: t("feature.item_4_desc"),
-        icon: (
-          <span style={iconWrap}>
-            <Icon name="UserIcon" />
-          </span>
-        ),
-        span: 2 as const,
-        header: (
-          <div style={demoWrap}>
-            <AvatarGroup size="md" max={4}>
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Avatar key={i} />
-              ))}
-            </AvatarGroup>
-          </div>
-        ),
-      },
-    ];
-    return (
-      <Container
-        style={{ padding: "var(--wim-spacing-5xl) var(--wim-spacing-xl)", background: "var(--wim-color-surface-app)" }}
-      >
-        <Stack gap="md" style={{ marginBottom: "var(--wim-spacing-3xl)" }}>
-          <Text content={t("feature.badge")} size="sm" color="text-secondary" />
-          <Title tag="h2" size="xl">
-            {t("feature.title")}
-          </Title>
-          <Text content={t("feature.subtitle")} color="text-secondary" />
-        </Stack>
-        <BentoGrid rowHeight="13rem">
-          {items.map((item, i) => (
-            <BentoGridItem
-              key={i}
-              title={item.title}
-              description={item.desc}
-              header={item.header}
-              span={item.span}
-              icon={item.icon}
-            />
-          ))}
-        </BentoGrid>
-      </Container>
-    );
-  },
-};
-
-export const CTASection: StoryObj = {
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const stats = [
-      { value: String(COMPONENT_COUNT), label: t("cta.stat_1_label") },
-      { value: "3", label: t("cta.stat_2_label") },
-      { value: "AA", label: t("cta.stat_3_label") },
-    ];
-    return (
-      <div
-        style={{
-          background: "var(--wim-color-surface-app)",
-          padding: "var(--wim-spacing-5xl) var(--wim-spacing-xl)",
-        }}
-      >
-        <Container>
-          <Card padding="xl" style={{ maxWidth: "1100px", margin: "0 auto" }}>
-            <Grid cols={{ base: 1, md: "3fr 2fr" }} gap={{ base: 32, lg: 64 }} align="center">
-              <Stack gap="2xl">
-                <Stack gap="md">
-                  <Title tag="h2" size="xl">
-                    {t("cta.title")}
-                  </Title>
-                  <Text content={t("cta.desc")} color="text-secondary" />
-                </Stack>
-                <Stack direction="row" align="center" gap="lg" wrap="wrap">
-                  <Button variant="solid" size="md">
-                    {t("cta.btn_primary")}
-                  </Button>
-                  <Button variant="ghost" size="md">
-                    {t("cta.btn_secondary")}
-                  </Button>
-                </Stack>
-              </Stack>
-              <Grid cols={3} gap={{ base: 16, lg: 32 }}>
-                {stats.map((s, i) => (
-                  <Stack key={i} gap="xs">
-                    <Text content={s.value} size="xl" weight="bold" />
-                    <Text content={s.label} size="sm" color="text-secondary" />
-                  </Stack>
-                ))}
-              </Grid>
-            </Grid>
-          </Card>
-        </Container>
-      </div>
-    );
-  },
-};
-
-export const ComparisonTable: StoryObj = {
-  render: function Render() {
-    const { t } = useTranslation(ALL_NAMESPACES);
-    const features = [
-      {
-        label: t("compare.feat_1"),
-        free: true,
-        pro: true,
-        ent: true,
-      },
-      {
-        label: t("compare.feat_2"),
-        free: false,
-        pro: true,
-        ent: true,
-      },
-      {
-        label: t("compare.feat_3"),
-        free: false,
-        pro: true,
-        ent: true,
-      },
-      {
-        label: t("compare.feat_4"),
-        free: false,
-        pro: false,
-        ent: true,
-      },
-      {
-        label: t("compare.feat_5"),
-        free: false,
-        pro: false,
-        ent: true,
-      },
-      {
-        label: t("compare.feat_6"),
-        free: false,
-        pro: true,
-        ent: true,
-      },
-    ];
-    const Check = () => (
-      <Icon name="CheckIcon" size="sm" color="success" aria-label={t("docs_stories_recipes:feature_comparison.included")} />
-    );
-    // T205: 素の `<span>`（generic）に `aria-label` を付けても読まれる保証が
-    // 無い（axe `aria-prohibited-attr`）。ダッシュは見た目だけにして、
-    // 意味は読み上げ用テキストで渡す。
-    const Dash = () => (
-      <span style={{ color: "var(--wim-color-text-disabled)", fontWeight: 300 }}>
-        <span aria-hidden="true">—</span>
-        <VisuallyHidden>
-          {t("docs_stories_recipes:feature_comparison.not_included")}
-        </VisuallyHidden>
-      </span>
-    );
-    const planCell = (included: boolean) => (included ? <Check /> : <Dash />);
-    // intent-surface-ok: 比較表で薦めるプランの列に帯を敷いている。「列を通して強調する」形の
-    // 部品はライブラリに無く、Badge に寄せると帯ではなく点になって列の対応が読めなくなる。
-    const proBand = { background: "var(--wim-color-primary-muted)" };
-
-    return (
-      <Container
-        style={{ padding: "var(--wim-spacing-5xl) var(--wim-spacing-xl)", background: "var(--wim-color-surface-app)" }}
-      >
-        <style>{`
-          .compare-wrap { max-width: 800px; margin-inline: auto; }
-        `}</style>
-        <Stack className="compare-wrap" gap="md" style={{ marginBottom: "var(--wim-spacing-3xl)" }}>
-          <Title tag="h2" size="xl">
-            {t("compare.title")}
-          </Title>
-          <Text content={t("compare.subtitle")} color="secondary" />
-        </Stack>
-
-        {/* 狭い幅では、Table の mobileCard が機能 1 つ = カード 1 枚に組み替える */}
-        <div className="compare-wrap">
-          <Table card fullWidth mobileCard>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t("compare.col_feature")}</TableHead>
-                <TableHead>{t("compare.col_free")}</TableHead>
-                <TableHead style={proBand}>{t("compare.col_pro")}</TableHead>
-                <TableHead>{t("compare.col_enterprise")}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {features.map((f) => (
-                <TableRow key={f.label}>
-                  <TableCell label={t("compare.col_feature")}>{f.label}</TableCell>
-                  <TableCell label={t("compare.col_free")}>{planCell(f.free)}</TableCell>
-                  <TableCell label={t("compare.col_pro")} style={proBand}>
-                    {planCell(f.pro)}
-                  </TableCell>
-                  <TableCell label={t("compare.col_enterprise")}>{planCell(f.ent)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
       </Container>
     );
   },
