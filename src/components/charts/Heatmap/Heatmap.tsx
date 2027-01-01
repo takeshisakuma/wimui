@@ -6,7 +6,6 @@ import {
   YAxis,
   ZAxis,
   Tooltip,
-  Cell,
   ResponsiveContainer,
 } from "recharts";
 import { Title } from "../../typography/Title/Title";
@@ -61,6 +60,20 @@ export type HeatmapProps = {
   "aria-label"?: string;
 };
 
+type HeatmapCell = {
+  x: number;
+  y: number;
+  value: number;
+  labelX: string;
+  labelY: string;
+};
+
+/** 面の左端と上端（px）。マスの大きさをここから出すので、軸の幅と余白は固定で渡す。 */
+const MARGIN = { top: 4, right: 4, bottom: 0, left: 4 };
+const Y_AXIS_WIDTH = 60;
+/** 隣り合うマスのすき間（px）。 */
+const CELL_GAP = 2;
+
 export const Heatmap = ({
   data,
   xAxisKey,
@@ -78,7 +91,7 @@ export const Heatmap = ({
   // 行が y、列が x。交点に値が無いセルは空欄のままにする（0 と混ぜない）。
   const table = matrixTable(data, xAxisKey, yAxisKey);
   // Convert x/y labels to numeric indexes for ScatterChart
-  const formattedData = data.map((d) => ({
+  const formattedData: HeatmapCell[] = data.map((d) => ({
     x: xAxisKey.indexOf(d.x),
     y: yAxisKey.indexOf(d.y),
     value: d.value,
@@ -105,6 +118,29 @@ export const Heatmap = ({
     return `color-mix(in oklch, ${colorRange[1]} ${percent}%, ${colorRange[0]})`;
   };
 
+  /**
+   * 面を列数 × 行数で等分したマスを描く。以前は散布図の点（20px 四方の固定）だったので、面が
+   * 大きいほどまばらな点に見え、下の段は軸の線の上に乗って横軸の文字に重なっていた（2027-01-01）。
+   *
+   * 軸の範囲は両端に半マスぶん広げてあるので、中心の座標は「端 + (番号 + 0.5) × マスの大きさ」。
+   * そこから大きさを逆算する（recharts の `usePlotArea` は 3.0 に無く、peer の下限が 3.0 のため使わない）。
+   */
+  const renderCell = ({ cx = 0, cy = 0, payload }: { cx?: number; cy?: number; payload?: HeatmapCell }) => {
+    if (!payload || payload.x < 0 || payload.y < 0) return <g />;
+    const width = (cx - MARGIN.left - Y_AXIS_WIDTH) / (payload.x + 0.5);
+    const height = (cy - MARGIN.top) / (yAxisKey.length - payload.y - 0.5);
+    return (
+      <rect
+        x={cx - width / 2 + CELL_GAP / 2}
+        y={cy - height / 2 + CELL_GAP / 2}
+        width={Math.max(width - CELL_GAP, 0)}
+        height={Math.max(height - CELL_GAP, 0)}
+        rx={2}
+        fill={getColor(payload.value)}
+      />
+    );
+  };
+
   return (
     <div
       className={`wim-heatmap ${styles.root}`}
@@ -124,31 +160,31 @@ export const Heatmap = ({
       {/* 描画そのものは支援技術から隠し、同じ値を下の表で渡す（T230）。 */}
       <div className={styles.container} style={{ height }} aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          {/* 実測（410px 幅のカード）: 左端のセルが Y 軸のラベルに接し（508 と 510）、
-              右には 34px が空いて**左に寄って見えた**。軸の内側に余白を取り、
-              右の余白は詰めて左右を揃える。 */}
-          <ScatterChart
-            {...CHART_HIDDEN_A11Y_PROPS}
-            margin={{ top: 20, right: 4, left: 8, bottom: 20 }}
-          >
+          <ScatterChart {...CHART_HIDDEN_A11Y_PROPS} margin={MARGIN}>
             <XAxis
               type="number"
               dataKey="x"
+              domain={[-0.5, xAxisKey.length - 0.5]}
               ticks={Array.from({ length: xAxisKey.length }, (_, i) => i)}
               tickFormatter={(val) => xAxisKey[val]}
-              padding={{ left: 20, right: 20 }}
               {...CHART_THEME.axis}
+              axisLine={false}
+              tickLine={false}
             />
             <YAxis
               type="number"
               dataKey="y"
+              width={Y_AXIS_WIDTH}
+              domain={[-0.5, yAxisKey.length - 0.5]}
               ticks={Array.from({ length: yAxisKey.length }, (_, i) => i)}
               tickFormatter={(val) => yAxisKey[val]}
               {...CHART_THEME.axis}
+              axisLine={false}
+              tickLine={false}
             />
-            <ZAxis type="number" dataKey="value" range={[400, 400]} />
+            <ZAxis type="number" dataKey="value" />
             <Tooltip
-              cursor={CHART_THEME.tooltip.cursor}
+              cursor={false}
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   const d = payload[0].payload;
@@ -173,13 +209,9 @@ export const Heatmap = ({
                 有効のままだと VRT update がセル描画前の空フレームを掴み得る） */}
             <Scatter
               data={formattedData}
-              shape="square"
+              shape={renderCell}
               isAnimationActive={animated}
-            >
-              {formattedData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={getColor(entry.value)} />
-              ))}
-            </Scatter>
+            />
           </ScatterChart>
         </ResponsiveContainer>
       </div>
