@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 出荷物（`src/` / `tokens/`）を変えた PR に changeset が付いているかを見る（2026-09-21）。
+ * 出荷物（`src/` / `tokens/` / `bin/`）を変えた PR に changeset が付いているかを見る（2026-09-21）。
  * `.github/workflows/changeset-reminder.yml` が PR にコメントし、**ジョブを落とす**
  * （2026-10-03・ユーザー判断。T292。main の必須チェックではないので、マージは止めない）。
  * 2026-09-21 から 12 日は警告だけだった。その間に出た 3 本は、3 本とも警告が付いたまま
@@ -62,13 +62,13 @@ export const SHIPPED_DATA = {
 export function isShipped(file) {
   if (/\.test\.[cm]?[jt]sx?$/.test(file)) return false;
   if (Object.hasOwn(UNSHIPPED_DATA, file)) return false;
-  return /^src\//.test(file) || /^tokens\//.test(file);
+  return /^src\//.test(file) || /^tokens\//.test(file) || /^bin\//.test(file);
 }
 
 /** `package.json` の、利用者の手元の結果が変わる欄。`version` は Version PR が書くので入れない。 */
 const SHIPPED_FIELDS = [
   "dependencies", "peerDependencies", "peerDependenciesMeta", "optionalDependencies",
-  "exports", "main", "module", "types", "typesVersions", "files", "sideEffects", "engines", "type",
+  "exports", "bin", "main", "module", "types", "typesVersions", "files", "sideEffects", "engines", "type",
 ];
 
 /** 2 つの `package.json` のあいだで変わった、利用者に届く欄。 */

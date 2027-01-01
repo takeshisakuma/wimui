@@ -15,6 +15,7 @@ on:
       # lockfile だけの依存の更新（間接依存の vite など）でも、公開物のビルドを通す（#1389 で vite 8.4 がビルドを壊したまま緑でマージされた）
       - "package-lock.json"
       - "vite.config.ts"
+      - "bin/**"
       - "scripts/smoke/**"
       - "scripts/build-style-entries.js"
       - "scripts/fix-cjs-empty-css.js"
@@ -35,6 +36,7 @@ on:
       # lockfile だけの依存の更新（間接依存の vite など）でも、公開物のビルドを通す（#1389 で vite 8.4 がビルドを壊したまま緑でマージされた）
       - "package-lock.json"
       - "vite.config.ts"
+      - "bin/**"
       - "scripts/smoke/**"
       - "scripts/build-style-entries.js"
       - "scripts/fix-cjs-empty-css.js"

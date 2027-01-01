@@ -4,6 +4,7 @@
  *
  * 1 回の測定 = 依頼（tasks.json）× 腕（with / without）× 繰り返し。
  *   - with:    npm から入れた wimui そのまま（README・llms.txt・dist/llms/ が読める）
+ *   - mcp:     with に、その版の MCP サーバー（wimui-mcp・T385）を足したもの
  *   - without: 同じ版から llms.txt / llms-full.txt / dist/llms/ を消したもの
  *              （「測り方が差を拾えるか」の対照。受け入れ条件）
  *
@@ -16,7 +17,7 @@
  *
  * Usage:
  *   node scripts/vibe/run.mjs [--pkg wimui@0.70.0 | --pkg ./wimui-0.71.0.tgz]
- *                             [--arm with|without|both] [--model sonnet]
+ *                             [--arm with|without|mcp|both] [--model sonnet]
  *                             [--tasks sign-in,orders-table] [--repeat 1] [--keep]
  *   node scripts/vibe/run.mjs --score-only <dir> --task <id>   # 採点だけ（エージェントを呼ばない）
  */
@@ -112,7 +113,11 @@ function prepareBase(root, arm) {
   return { base, version, hasLlms: fs.existsSync(path.join(dist, "llms.txt")) };
 }
 
-function runAgent(dir, task) {
+function runAgent(dir, task, arm) {
+  const mcpServers =
+    arm === "mcp"
+      ? { wimui: { command: "node", args: [path.join(dir, "node_modules", "wimui", "bin", "wimui-mcp.mjs")] } }
+      : {};
   const res = spawnSync(
     "claude",
     [
@@ -127,13 +132,13 @@ function runAgent(dir, task) {
       "project",
       "--strict-mcp-config",
       "--mcp-config",
-      JSON.stringify({ mcpServers: {} }),
+      JSON.stringify({ mcpServers }),
       "--disable-slash-commands",
       "--no-session-persistence",
       "--permission-mode",
       "acceptEdits",
       "--allowedTools",
-      "Read,Write,Edit,Glob,Grep",
+      arm === "mcp" ? "Read,Write,Edit,Glob,Grep,mcp__wimui" : "Read,Write,Edit,Glob,Grep",
       "--disallowedTools",
       "Bash,WebFetch,WebSearch,Agent,Task",
     ],
@@ -203,7 +208,7 @@ for (const arm of arms) {
       const dir = path.join(root, arm, `${task.id}-${rep}`);
       fs.cpSync(prepared.base, dir, { recursive: true });
       fs.mkdirSync(path.join(dir, "src"), { recursive: true });
-      const agent = runAgent(dir, task);
+      const agent = runAgent(dir, task, arm);
       const score = scoreDir(dir, task);
       runs.push({ task: task.id, arm, rep, agent, score: { ...score, tsc: { ...score.tsc, errors: score.tsc.errors.slice(0, 20) } } });
       console.log(

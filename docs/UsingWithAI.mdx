@@ -43,6 +43,26 @@ https://takeshisakuma.github.io/wimui/llms-full.txt`}</Command>
 # or reference the export directly: wimui/llms.txt  •  wimui/llms-full.txt
 # one component (package only): wimui/llms/Select.md  →  node_modules/wimui/dist/llms/Select.md`}</Command>
 
+  <h2><T k="withai.mcp_title" /></h2>
+  <p><T k="withai.mcp_desc" /></p>
+  <ul>
+    <li><T k="withai.mcp_tool_rules" /></li>
+    <li><T k="withai.mcp_tool_search" /></li>
+    <li><T k="withai.mcp_tool_get" /></li>
+  </ul>
+  <p><T k="withai.mcp_setup" /></p>
+  <Command>{`{
+  "mcpServers": {
+    "wimui": {
+      "command": "node",
+      "args": ["node_modules/wimui/bin/wimui-mcp.mjs"]
+    }
+  }
+}`}</Command>
+  <p><T k="withai.mcp_claude" /></p>
+  <Command>{`claude mcp add wimui -- node node_modules/wimui/bin/wimui-mcp.mjs`}</Command>
+  <p className="note"><T k="withai.mcp_note" /></p>
+
   <h2><T k="withai.prompts_title" /></h2>
   <p><T k="withai.prompts_desc" /></p>
 
