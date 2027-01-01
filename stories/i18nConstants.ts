@@ -5,6 +5,7 @@
 export const ALL_NAMESPACES = [
   "ai",
   "audit",
+  "charts",
   "common",
   "components",
   "data-display",

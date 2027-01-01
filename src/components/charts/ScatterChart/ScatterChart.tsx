@@ -17,6 +17,8 @@ import {
   CHART_HIDDEN_A11Y_PROPS,
 } from "../../helpers";
 import { type ChartAxisDomain } from "../../helpers";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { ChartDataTable } from "../../_internal/ChartDataTable";
 import { useFontLoadCount } from "../../_internal/useFontLoadCount";
 import { pointTable } from "../../_internal/chartTableData";
@@ -90,9 +92,10 @@ export const ScatterChart = ({
   animated = false,
   "aria-label": ariaLabel,
 }: ScatterChartProps) => {
+  const { t } = useWimTranslation(chartsNs);
   const name = ariaLabel ?? title;
   const fontLoadCount = useFontLoadCount();
-  const table = pointTable(data, xAxisName, yAxisName, "Z");
+  const table = pointTable(data, t("scatter_chart.name"), xAxisName, yAxisName, "Z");
   return (
     <div
       className={`wim-scatter-chart ${styles.root}`}
@@ -144,7 +147,7 @@ export const ScatterChart = ({
             />
             <Legend verticalAlign="top" height={36} {...CHART_THEME.legend} />
             <Scatter
-              name="Data Points"
+              name={t("scatter_chart.data_points")}
               data={data}
               fill={CHART_COLORS[0]}
               isAnimationActive={animated}

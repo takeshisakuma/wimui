@@ -1,6 +1,7 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
+import { setWimLocale } from "@/i18n/instance";
 import { ScatterChart } from "./ScatterChart";
 
 // Mock ResponsiveContainer and other Recharts components
@@ -28,5 +29,19 @@ describe("ScatterChart", () => {
   it("renders without crashing", () => {
     const { container } = render(<ScatterChart data={data} />);
     expect(container.firstChild).toBeInTheDocument();
+  });
+
+  it.each([
+    ["en", "Name"],
+    ["ja", "名前"],
+    ["pt", "Nome"],
+  ])("names the point column of the data table in %s", (locale, label) => {
+    act(() => setWimLocale(locale));
+    try {
+      render(<ScatterChart data={data} title="Analysis" />);
+      expect(screen.getAllByRole("columnheader")[0]).toHaveTextContent(label);
+    } finally {
+      act(() => setWimLocale("en"));
+    }
   });
 });
