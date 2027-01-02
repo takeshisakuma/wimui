@@ -40,7 +40,7 @@
   --wim-color-text-accent: oklch(from var(--wim-color-primary) min(l, 0.37) c h);
   --wim-comp-chat-bubble-sent: #9ad47f;
   --wim-comp-control-default-border: var(--wim-color-primary);
-  --wim-comp-control-default-fg: var(--wim-color-primary);
+  --wim-comp-control-default-fg: oklch(from var(--wim-color-primary) min(l, 0.47) c h);
   --wim-indicator-active-color: var(--wim-color-primary);
   --wim-shadow-color: oklch(0% 0 0deg / 0.1);
   --wim-shadow-field-focus: 0 0 0 2px oklch(from var(--wim-color-primary) l c h / 0.2);
