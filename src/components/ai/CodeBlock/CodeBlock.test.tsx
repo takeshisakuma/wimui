@@ -28,6 +28,14 @@ describe("CodeBlock", () => {
     expect(screen.queryByText("tsx")).not.toBeInTheDocument();
   });
 
+  // T504: ファイル名に小文字化を当てていて、`dueDate.ts` が `duedate.ts` と見えていた
+  it("does not lowercase a filename, only a language name", () => {
+    const { rerender } = render(<CodeBlock code={sampleCode} filename="dueDate.ts" language="ts" />);
+    expect(screen.getByText("dueDate.ts")).not.toHaveClass("language");
+    rerender(<CodeBlock code={sampleCode} language="TypeScript" />);
+    expect(screen.getByText("TypeScript")).toHaveClass("language");
+  });
+
   it("shows copy button by default", () => {
     render(<CodeBlock code={sampleCode} />);
     expect(screen.getByLabelText("Copy code")).toBeInTheDocument();

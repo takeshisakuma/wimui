@@ -43,15 +43,24 @@
   .lang {
     @include font.mono-family;
 
+    /* 長いパスは折り返す（T504）。縮まないと、右のボタンが根の `overflow: hidden` に切られて押せない。
+       省略記号で切らないのは、末尾のファイル名がいちばん要る部分なので */
+    min-width: 0;
     font-size: var(--wim-font-size-xs);
     font-weight: var(--wim-font-weight-medium);
     color: var(--wim-color-text-secondary);
-    text-transform: lowercase;
     letter-spacing: var(--wim-letter-spacing-wide);
+    overflow-wrap: anywhere;
+  }
+
+  // ファイル名が無いときに出す言語名だけを小文字にする（CodeDiffViewer と揃える）
+  .language {
+    text-transform: lowercase;
   }
 
   .headerActions {
     display: flex;
+    flex-shrink: 0;
     gap: var(--wim-spacing-2xs);
     align-items: center;
   }
