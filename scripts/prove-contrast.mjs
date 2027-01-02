@@ -18,7 +18,8 @@ import { resolveColorToken } from './lib/design-tokens.js';
 const LIGHT = 'src/tokens/generated/_css-vars.scss';
 const DARK = 'src/tokens/generated/_css-vars-dark.scss';
 const PRESETS = 'src/tokens/generated/_presets.scss';
-const original = Object.fromEntries([LIGHT, DARK, PRESETS].map((f) => [f, fs.readFileSync(f, 'utf8')]));
+const COMPONENT = 'src/styles/_component-colors.scss';
+const original = Object.fromEntries([LIGHT, DARK, PRESETS, COMPONENT].map((f) => [f, fs.readFileSync(f, 'utf8')]));
 const restore = () => Object.entries(original).forEach(([f, s]) => fs.writeFileSync(f, s));
 
 let failed = 0;
@@ -50,6 +51,8 @@ const CASES = [
   ['dark の明るさが足りないと、既定は通っても Bold で鳴る', () => edit(DARK, accent, '$1oklch(from var(--wim-color-primary) max(l, 0.81) calc(c * 0.62) h);'), 1, 'dark+bold'],
   ['light で primary をそのまま使うと鳴る（T45 の形）', () => edit(LIGHT, accent, '$1var(--wim-color-primary);'), 1, 'light'],
   ['解釈できない式は、黙って通さずに落とす', () => edit(LIGHT, accent, '$1oklch(from var(--wim-color-primary) pow(l, 2) c h);'), 1, '解釈できません'],
+  ['dark の進み具合の塗りを primary に戻すと鳴る（1.14 で出荷していた形）', () => edit(COMPONENT, /(--wim-comp-progress-fill: )var\(--wim-color-text-accent\)/g, '$1var(--wim-color-primary)'), 1, 'dark progress-fill と surface-variant'],
+  ['進み具合の塗りの宣言を読めないと落とす', () => edit(COMPONENT, /--wim-comp-progress-fill/g, '--wim-comp-x'), 1, '進み具合の塗り'],
   ['プリセットを読めないと落とす', () => edit(PRESETS, /data-wim-preset=/g, 'data-x='), 1, '読めませんでした'],
 ];
 

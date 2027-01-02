@@ -62,7 +62,7 @@
   .track {
     position: absolute;
     height: 100%;
-    background-color: var(--wim-color-primary);
+    background-color: var(--wim-comp-progress-fill);
     border-radius: var(--wim-radius-full);
 
     @media (forced-colors: active) {
