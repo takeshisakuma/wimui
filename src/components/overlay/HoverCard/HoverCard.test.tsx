@@ -322,7 +322,7 @@ describe("HoverCard", () => {
     expect(screen.getByText("Card").style.getPropertyValue("--wim-hover-card-offset")).toBe("");
   });
 
-  // aria-describedby では届かなかった（ナレーターは、カードが現れる前に引き金を読み終える。T499）
+  // aria-describedby では届かなかった（実機のナレーターで確認。T499）
   it("announces the card when focus opens it, from a region that was there before", () => {
     render(
       <HoverCard>

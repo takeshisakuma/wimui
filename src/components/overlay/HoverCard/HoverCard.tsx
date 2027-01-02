@@ -114,9 +114,9 @@ const HoverCardInner = ({
 
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus]);
 
-  // キーボードで開いたカードの中身を、読み上げに届ける（T499）。`aria-describedby` では届かない ──
-  // カードはフォーカスが当たってから現れるので、ナレーターは説明が付く前に読み終える（2027-01-02 に
-  // 実機で確認）。ホバーで開いたときは告げない（ポインタの下の文字は、読み上げソフトが自分で読む）
+  // キーボードで開いたカードの中身を、読み上げに届ける（T499）。開いたときに `aria-describedby` を
+  // 付ける形では、ナレーターで読まれなかった（2027-01-02 に実機で確認。同じ付け方の Tooltip は読まれた。
+  // 引き金が、あちらはボタン・こちらは役割の無い div という違いはあるが、原因は切り分けていない）。ホバーで開いたときは告げない（ポインタの下の文字は、読み上げソフトが自分で読む）
   const cardRef = useRef<HTMLDivElement>(null);
   const { announce, clear, region } = useAnnounce();
   const wasOpen = useRef(isOpen);
