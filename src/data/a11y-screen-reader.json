@@ -693,6 +693,17 @@
         "#1414"
       ],
       "note": "「4111」と打つと「Visa」と読まれる"
+    },
+    {
+      "component": "NodeGraph",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "#1596"
+      ],
+      "note": "ノードの名前（直す前は「ので」とだけ読まれた）"
     }
   ]
 }
