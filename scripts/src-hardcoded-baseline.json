@@ -1,4 +1,4 @@
 {
-  "comment": "src/components に直書きのまま残す UI 文字列（scripts/check-src-hardcoded.js）。GanttChart の \"Gantt Chart\" は意図して残した ── charts は翻訳を 1 つも読んでおらず、読ませると wimui/charts が 12.5 → 21.84 kB になる（docs/rules/build.md）。",
+  "comment": "src/components に直書きのまま残す UI 文字列（scripts/check-src-hardcoded.js）。今は 1 件も無い。足すときは、訳さない理由をここに書く。",
   "known": []
 }

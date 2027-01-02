@@ -81,11 +81,13 @@ const CASES = [
   { guard: "check-src-hardcoded.js", name: "値の文字列は鳴らない", file: QB, find: '<Switch\n              size="md"', put: '<Switch\n              data-kind="Not"\n              size="md"', quiet: true },
   {
     guard: "check-src-hardcoded.js",
+    // 一覧は空（最後の 1 件だった GanttChart の "Gantt Chart" は T489 で訳した）。残してある 1 件は、ここで足して作る
     name: "残してある 1 件を、別の直書きに替える（件数は同じ）",
-    file: "src/components/charts/GanttChart/GanttChart.tsx",
-    find: "Gantt Chart",
-    put: "Project Schedule",
-    match: /\+ .*Project Schedule[\s\S]*- .*Gantt Chart/,
+    file: QB,
+    find: "{notLabel}</Switch>",
+    put: "NOT</Switch>",
+    also: ["scripts/src-hardcoded-baseline.json", '"known": []', '"known": ["src/prove-temp.tsx :: [object] Ghost Label"]'],
+    match: /\+ .*NOT[\s\S]*- .*Ghost Label/,
   },
   { guard: "check-doc-token-refs.js" },
   {

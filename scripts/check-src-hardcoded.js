@@ -137,8 +137,8 @@ for (const file of files) if (fs.existsSync(file)) scan(file);
  * いずれも**英語のフォールバックが UI に出る**形なので、本来は t() に通したい。
  * 2026-10-04: 残りを翻訳キーへ移して 1（QueryBuilder の演算子 → components:query.builder.operators.* /
  * PhoneInput の国名 → form:phone.countries.* / Carousel → components:carousel.*）。
- * **残る 1 件は GanttChart の "Gantt Chart" で、意図して残した。** charts は翻訳を 1 つも読んでおらず、読ませると
- * 翻訳の塊が丸ごと入って `wimui/charts` が 12.5 → 21.84 kB になる（docs/rules/build.md の 2026-10-04 の見直し）。
+ * 残りは 0 件。最後の 1 件だった GanttChart の "Gantt Chart" は T489 で訳した（翻訳を名前空間ごとに分けたので、
+ * charts に翻訳の塊が丸ごと入ることはなくなった）。
  */
 const BASELINE = "scripts/src-hardcoded-baseline.json";
 
