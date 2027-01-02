@@ -24,6 +24,7 @@ import { PlusIcon, TrashIcon } from "@/icon";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { useGraphLabels } from "../../_internal/useGraphLabels";
+import { useEdgesMeasuredWithFonts } from "../../_internal/useEdgesMeasuredWithFonts";
 import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./node-graph.module.scss";
 
@@ -127,7 +128,6 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     ref,
   ) => {
     const { t } = useWimTranslation(commonNs);
-    const graphLabels = useGraphLabels();
     const ariaLabel = ariaLabelProp ?? t("nodeGraph.label");
     const addLabel = t("nodeGraph.add_node");
     const nameLabel = t("nodeGraph.node_name");
@@ -136,6 +136,10 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     const resolvedDeleteKey =
       deleteKeyCode === undefined ? [...DEFAULT_DELETE_KEYS] : deleteKeyCode;
     const canEdit = resolvedDeleteKey != null;
+    // 案内は「Delete で削除」と言うので、別のキーに替えたときは言わない（T492）
+    const canDelete = [resolvedDeleteKey].flat().includes("Delete");
+    const graphLabels = useGraphLabels({ canSelect: true, canMove: nodesDraggable, canDelete });
+    const measuredEdges = useEdgesMeasuredWithFonts(edges, edgeTypes);
     const [naming, setNaming] = useState(false);
     const [draft, setDraft] = useState("");
     const nameRef = useRef<HTMLInputElement>(null);
@@ -232,7 +236,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
       >
         <ReactFlow
           nodes={nodes}
-          edges={edges}
+          edges={measuredEdges}
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}

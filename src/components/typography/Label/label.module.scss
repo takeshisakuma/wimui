@@ -28,11 +28,15 @@
       cursor: pointer; // Ensure the header is clickable
     }
 
+    /* inline-flex にして、利用者が渡した `text-align` で寄るようにする（flex だと効かなかった。T490）。
+       `vertical-align` は、行の中に置いたぶんの余白が下に付かないように */
     .header {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
       gap: var(--wim-spacing-xs);
       align-items: center;
+      max-width: 100%;
+      vertical-align: top;
     }
   }
 }

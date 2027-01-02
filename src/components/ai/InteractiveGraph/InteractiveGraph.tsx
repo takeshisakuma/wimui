@@ -11,6 +11,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import classNames from "classnames";
 import { useGraphLabels } from "../../_internal/useGraphLabels";
+import { useEdgesMeasuredWithFonts } from "../../_internal/useEdgesMeasuredWithFonts";
 import styles from "./interactive-graph.module.scss";
 
 export interface InteractiveGraphProps {
@@ -32,6 +33,9 @@ export interface InteractiveGraphProps {
   showControls?: boolean;
 }
 
+/** 見るだけのグラフ。変更を受け取る props が無いので、キーボードでは選択も移動も削除もできない（T492）。 */
+const KEYBOARD = { canSelect: false, canMove: false, canDelete: false };
+
 /**
  * InteractiveGraph provides a canvas for visualizing node-based data.
  * Ideal for RAG knowledge bases, agent workflows, or state machines.
@@ -47,7 +51,8 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
   showMiniMap = true,
   showControls = true,
 }) => {
-  const graphLabels = useGraphLabels();
+  const graphLabels = useGraphLabels(KEYBOARD);
+  const measuredEdges = useEdgesMeasuredWithFonts(edges);
   const containerStyle = useMemo(
     () => ({
       height,
@@ -66,7 +71,7 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
           `WimProvider` の `root` を別の要素にしたときは外れていた） */}
       <ReactFlow
         nodes={nodes}
-        edges={edges}
+        edges={measuredEdges}
         fitView
         ariaLabelConfig={graphLabels}
       >
