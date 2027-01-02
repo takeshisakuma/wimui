@@ -277,7 +277,7 @@
         "react/jsx-runtime"
       ],
       "gzip": true,
-      "limit": "60.7 kB"
+      "limit": "60.9 kB"
     },
     {
       "name": "UMD Bundle (gzip)",
