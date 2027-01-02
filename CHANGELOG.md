@@ -1,5 +1,19 @@
 # wimui
 
+## 0.102.0
+
+### Minor Changes
+
+- 5e4b90f: `ChatToolCall`: new `status="cancelled"`, for a call the user stopped before it finished. It is shown as "Cancelled" (translated) in the quiet secondary color. Before, a stopped call had to be shown as running, done, or failed, and none of them was true.
+
+  The `ChatUI` and `CodeDiffViewer` docs now say where to move focus when a pressed button, such as Stop or Reject, is removed.
+
+  `ChatToolCallStatus` has one more value. If you map it with a `Record` or an exhaustive `switch`, add `cancelled`.
+
+### Patch Changes
+
+- f0d2708: `ChatToolCall` and `ThoughtProcess`: the spinner of a running step is visible in the dark theme. Its contrast with the background was 1.61:1 and is now about 7:1. It uses the same blue as `AgentStatus`.
+
 ## 0.101.0
 
 ### Minor Changes
