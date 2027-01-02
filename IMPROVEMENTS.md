@@ -387,10 +387,6 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T494 | **light で、`warning`（橙）の進み具合が、残りの部分と見分けにくい** | 起票 2027-01-02（T493 の作業中に気づいた）・P3。`Progress`・`ProgressRing`・`UsageMeter`・`ScrollProgress` の橙 `#ff7f00` は、残りの部分との比が 2.32、ページの地との比が 1.85 で、図形の基準の 3 に届かない（`primary` は 6.59、`danger` は 4.96。dark は 5.42 で足りている）。案: ⓐ 少し濃い橙 `#e66800`（残りの部分とは 3.03、地とは 2.41） ⓑ 濃い橙 `#d15500`（3.85・3.06。どちらにも届くが、赤に近づく） ⓒ 警告の文字の色 `#6b4919`（7.43・5.91。茶色に見える）。T493 と同じく、進み具合の塗りだけを替え、`--wim-color-warning` は動かさない。`neutral` は T495。**2027-01-02 ユーザーが ⓑ に決定**（#1597） | 未着手 |
-| T495 | **`neutral` の `Progress` は、進み具合がまったく見えない** | 起票 2027-01-02（T494 の絵で気づいた）・P2。塗り（`--wim-color-disabled`）と残りの部分が両テーマとも同じ色で、比は 1:1（light `#f5f5f5`・dark `#4f4f4f`）。`ProgressRing` の `neutral`（`--wim-color-neutral-fill`）も、残りの部分との比が light 1.86・dark 1.13 で見分けにくい。`Progress` の Colors のストーリーの「Secondary」と「Neutral」で見られる。直すなら、T493 の進み具合の塗りに `neutral` も足し、`check:contrast` の対象にする | 未着手 |
-| T497 | **`PasswordStrength` の棒が、残りの部分と見分けにくい** | 起票 2027-01-02（T495 の作業中に気づいた）・P3。T493〜T495 と同じ形。点いた棒と消えた棒の比（ブラウザで実測）は、dark の「Strong」の緑 1.36、light の「Fair」の橙 1.47 で、図形の基準の 3 に届かない。強さは下の文字でも分かる。棒は進み具合の塗りのトークンを使っていない | 未着手 |
-| T498 | **Tab で止まるのに、名前の無い所がある（`Tabs`・`TabNavigation`・`Table`・`Carousel`）** | 起票 2027-01-02（T496 と同じ形を、全 1,177 ストーリー・フォーカスの当たる要素のべ 5,537 個で測った）・P2。`Tabs` と `TabNavigation` は、選択中のタブの前に、名前の無い枠（tablist）へ 1 回余計に止まる。`height` / `maxHeight` のある `Table` はスクロールする枠に、`Carousel` は region に、名前が無い。**測っていないもの**: 開かないと出てこない面（開いたのは 169 か所だけ）。**実機で聞かないと決められないもの**: `ScrollArea`・`CodeDiffViewer` の枠、`ContextMenu`・`HoverCard` の引き金（役割の無い要素で、中の文字が名前の代わりに読まれることがある）、名前を渡さない `TreeView`・`TreeSelect` | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
