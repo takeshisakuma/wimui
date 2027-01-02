@@ -1,5 +1,33 @@
 # wimui
 
+## 0.101.0
+
+### Minor Changes
+
+- b9b7ffe: - `Tabs`: new `containerClassName`, a class for the outer container. Use it to give the tabs a height: the tabs fill the container and the open panel scrolls. Before, neither `className` nor `style` reached the outer container, so the tabs could not fill the rest of a column. Nothing changes when it is not passed.
+  - `Splitter.Panel`: a panel given `aria-label` or `aria-labelledby` always has `role="group"`. Before, the name had no effect unless the panel scrolled.
+
+### Patch Changes
+
+- cf9cb64: Screen readers now hear what an AI chat is doing.
+
+  - **`AgentStatus`**: a change of `status` or `message` is read out, a moment after it appears, so that a message added at the same time does not drown it out. Before, nothing was, because the visible label was hidden from screen readers and only the region's name changed. `role="status"` is now on a visually hidden element inside the root. With `showLabel={false}` the label stays in the region for screen readers.
+  - **`ChatMessageList`**: it is now a `role="log"` named "Conversation" (translated), so a message added to it is read out. Pass `aria-label` to rename it, or `aria-live="off"` to keep it quiet. When it scrolls it is a tab stop, so a conversation with nothing to press in it can be scrolled from the keyboard.
+  - **`ChatToolCall`**, **`StreamingText`**: inside the list, a tool call is not announced on its own, and a streamed answer is read once, when it is complete.
+
+  If your app already announces new messages through its own live region, remove that or pass `aria-live="off"` to `ChatMessageList`, or they are read twice.
+
+- 866669a: `CodeBlock` and `CodeDiffViewer` headers:
+
+  - A long `filename` wraps instead of pushing the buttons out of the frame, where they were cut off and could not be pressed.
+  - `CodeBlock` shows `filename` as written. It was lowercased, so `dueDate.ts` read as `duedate.ts`. A `language` label is still lowercase.
+
+- e16435a: `CodeDiffViewer`: screen readers now hear which lines were added and which were removed. The "+" and "−" marks were hidden from them with nothing in their place. Changed lines start with "Added" or "Removed" (translated). The words are not visible and are not included when the code is selected and copied.
+- f08d0a1: `Terminal`:
+
+  - The copy button no longer includes ANSI color codes in the copied text.
+  - `autoScroll` pauses while the reader has scrolled up, and resumes when they return to the bottom. Before, every new line pulled them back down. Turning `autoScroll` back on, or clearing the output, starts following again.
+
 ## 0.100.2
 
 ### Patch Changes
