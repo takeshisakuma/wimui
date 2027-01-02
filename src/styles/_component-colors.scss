@@ -75,7 +75,12 @@
      以前は InteractiveGraph が border-secondary（10% alpha）で light 1.25 / dark 2.25、
      NodeGraph は指定が無く React Flow 既定の #b1b1b7 で light 2.13（dark だけ偶然 5.41）。 */
   --wim-comp-graph-edge: #767676; /* surface-app #e5e5e5 上で 3.61 / surface #fff 上で 4.54 */
-  --wim-comp-control-default-fg: var(--wim-color-primary);
+
+  /* 地の無いボタン（ghost / outline）の文字。primary のままだと、明るめの primary がページの地
+     （surface-app）に直に載ったとき AA を割る（Bold の赤で 4.23）。明るさに上限を付ける。0.47 は、
+     hover の薄い地の上でも全プリセットが 4.5 を超える値（check:contrast が見る）。既定の primary は
+     これより暗いので動かない。枠と塗りは primary のまま。 */
+  --wim-comp-control-default-fg: oklch(from var(--wim-color-primary) min(l, 0.47) c h);
   --wim-comp-control-default-bg: var(--wim-color-surface);
   --wim-comp-control-default-border: var(--wim-color-primary);
 
