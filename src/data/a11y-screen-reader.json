@@ -814,6 +814,50 @@
         "T503"
       ],
       "note": "出力が足されるたびに、1 行ずつ読まれる。必要な情報なので今のままでよい（ユーザー判断）"
+    },
+    {
+      "component": "AgentStatus",
+      "date": "2027-01-03",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1605"
+      ],
+      "note": "状態が変わっても読まれなかった。会話への追加と同時に告げると消されるので、0.7 秒遅らせて読まれた"
+    },
+    {
+      "component": "ChatUI",
+      "date": "2027-01-03",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1605"
+      ],
+      "note": "届いた返事が読まれなかった。一覧を role=\"log\" にした。入力中の点に見えない文字を足すと、その前に差し込まれた返事が読まれなかったので、足していない"
+    },
+    {
+      "component": "StreamingText",
+      "date": "2027-01-03",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "#1605"
+      ],
+      "note": "会話の一覧の中で、流れ終わった返事が 1 回だけ読まれた"
+    },
+    {
+      "component": "CodeDiffViewer",
+      "date": "2027-01-03",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed-unheard",
+      "sources": [
+        "#1606"
+      ],
+      "note": "追加した行と削除した行の頭に「追加」「削除」を足した。直したあとは聞いていない"
     }
   ]
 }
