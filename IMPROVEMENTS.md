@@ -387,14 +387,10 @@ T389 の残りの 3 つ（③ HeroUI・⑧ Primer / Polaris・① の MUI の co
 
 | # | 改善 | 内容 | 状態 |
 |---|---|---|---|
-| T486 | **プリセットを替えても、強調の文字とアイコンが青のまま残る** | 起票 2027-01-02（定期点検 7-4）。`--wim-color-text-accent` は既定の青で固定で、`[data-wim-preset]` が宣言し直す色に入っていない。Bold（赤）の画面で、`Tabs` の選択中・`Stepper`・`Spinner`・`Badge` の subtle など 39 ページに青が残る。`LineChart` の点の塗り（`--wim-color-primary-fill`）も同じ。案: ⓐ プリセットの要素で、`Link` と同じ式を使って primary から作り直す（勧め。既定の見た目は変わらない） ⓑ 既定の `text-accent` も primary から作る（`--wim-color-primary` だけを替えた人にも効くが、既定の色が少し動く） ⓒ 今のまま。どれも、明暗と全プリセットでコントラストを測る | 判断待ち |
 | T487 | **狭い所で、文字が面からはみ出すか、1 文字幅に潰れる** | 起票 2027-01-02（定期点検 7-4）・P2。①`Badge`・`Checkbox`・`Radio`・`ToggleGroup` の項目・`CommandPalette` の引き金は、`min-width` を自分で持つので、横並びで文字より縮む ②`Gallery` の選択中の件数は、操作のボタンが 3 つあると 390px で 1 文字ずつ縦に並ぶ ③`mobileCard` の `Table` に `caption` を入れると、同じように縦に並ぶ ④`Banner` は 640px 未満で区切りを消すだけなので、題と説明がくっつく（`tonightSettlements`）。足すなら: 390px で中身を全部入れたストーリー | 未着手 |
 | T488 | **無効の `Switch` が、二重に薄くなって見えにくい** | 起票 2027-01-02（定期点検 7-4）・P2。外側と内側に 0.5 ずつ掛かって 0.25 になる（#1564 で直した `Checkbox` と同じ形）。無効の `Fieldset` の中では、`Fieldset` の 0.6 と重なって 0.3 | 未着手 |
-| T489 | **表示言語を替えても、英語のまま残る文字** | 起票 2027-01-02（定期点検 7-4）・P3。`NodeGraph`・`InteractiveGraph` の拡大・縮小などのボタンと線の読み上げ（React Flow の `ariaLabelConfig` に訳を渡せる）・`GanttChart` の既定の名前「Gantt Chart」・`ScheduleView` の読み上げ用の「Timed」 | 未着手 |
 | T490 | **小さい 2 点（`Label` の文字揃え・`NodeGraph` の線の文字の地）** | 起票 2027-01-02（定期点検 7-4）・P3。①`Label` に `style={{ textAlign: "center" }}` を渡しても左のまま ②`NodeGraph` は、書体があとから届くと、線の文字の地が最大 6px 狭いまま残る | 未着手 |
-| T491 | **dark の `ModelSelector` で、選択中の印が見えない** | 起票 2027-01-02（T486 の作業中に気づいた）・P2。チェック印が `--wim-color-primary` のままで、選択中の行の地との比が 1.14:1（図形の基準は 3:1。light は 6.59）。`--wim-color-text-accent` に替えれば、両テーマとプリセットに付いてくる | 未着手 |
 | T492 | **編集できない `NodeGraph` が、できない操作を読み上げで案内する** | 起票 2027-01-02（T489 の作業中に気づいた）・P3。読み取り専用のストーリーでも「矢印キーで動かす」「Delete で削除」と説明する（矢印キーで動かないことは確かめた）。React Flow の既定の文言のときから同じ。`InteractiveGraph` も同じ説明を出すが、実際に動くかは未確認 | 未着手 |
-| T493 | **dark で、進み具合を示す棒と輪の色が、残りの部分とほぼ同じ明るさ** | 起票 2027-01-02（T491 の作業中に気づいた）・P2。`Progress`・`ProgressRing`・`Slider`・`RangeSlider`・`UsageMeter` の既定の色は、進んだ部分（`--wim-color-primary`）と残りの部分の比が 1.14:1（図形の基準は 3:1。light は 5.24〜6.59）。青と灰色の色味の違いで境目は見えるが、明るさだけでは区別できず、色を見分けにくい人には伝わりにくい。`ProgressRing` の `success` も 1.36。`ScrollProgress` はページの地との比が 2.32。進んだ部分を明るくするか、残りの部分を暗くするかは見た目の判断が要る | 未着手 |
 
 ### コンポーネント追加の検討（2026-09-28 起票）
 
