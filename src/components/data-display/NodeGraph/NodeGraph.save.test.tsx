@@ -12,7 +12,9 @@ const edges = [{ id: "e1-2", source: "1", target: "2", label: "Go" }];
 
 const Reader = ({ onReady }: { onReady: (flow: ReactFlowInstance) => void }) => {
   const flow = useReactFlow();
-  useEffect(() => onReady(flow), [flow, onReady]);
+  useEffect(() => {
+    onReady(flow);
+  }, [flow, onReady]);
   return null;
 };
 
@@ -30,7 +32,7 @@ describe("NodeGraph saved with toObject", () => {
     render(
       <ReactFlowProvider>
         <NodeGraph nodes={nodes} edges={edges} onNodesChange={() => {}} onEdgesChange={() => {}} />
-        <Reader onReady={(instance) => (flow = instance)} />
+        <Reader onReady={(instance) => void (flow = instance)} />
       </ReactFlowProvider>,
     );
     await act(async () => {
