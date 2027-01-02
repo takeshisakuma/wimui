@@ -35,11 +35,16 @@
   }
 
   .filename {
+    min-width: 0;
     font-size: var(--wim-font-size-xs);
     font-weight: var(--wim-font-weight-medium);
     color: var(--wim-color-text-secondary);
     letter-spacing: var(--wim-letter-spacing-wide);
-    white-space: nowrap;
+
+    // 長いパスは折り返す（T504）。折り返さないと、表示の切り替えが根の `overflow: hidden` に切られて押せない。
+    // パスの途中に、無いハイフンを足さない（T91）
+    hyphens: manual;
+    overflow-wrap: anywhere;
   }
 
   // ファイル名が無いときに出す言語名だけを小文字にする（CodeBlock の言語名と揃える）
@@ -49,6 +54,7 @@
 
   .viewToggle {
     display: flex;
+    flex-shrink: 0;
     overflow: hidden;
     border: var(--wim-border-width-thin) solid var(--wim-color-border);
     border-radius: var(--wim-radius-sm);
@@ -323,6 +329,8 @@
   }
 
   .prefix {
+    /* 見えない「追加」「削除」は絶対配置なので、ここを基準にする。無いと、スクロールする器の外が基準になり、ページの高さが伸びる */
+    position: relative;
     display: table-cell;
     flex-shrink: 0;
     width: 1.5em;

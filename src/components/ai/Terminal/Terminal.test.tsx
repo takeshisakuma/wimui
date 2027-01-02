@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { Terminal, type TerminalLine } from "./Terminal";
 
 vi.mock("react-i18next", async () => ({
@@ -80,6 +80,70 @@ describe("Terminal", () => {
     expect(screen.getByText("plain").style.color).toBe("");
     expect(screen.getByText("bold").style.fontWeight).toBe("bold");
     expect(screen.getByText("thin").style.fontWeight).toBe("");
+  });
+
+  // T503: 制御コードがそのままコピーされていた
+  it("copies the text without ANSI codes", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const esc = String.fromCharCode(27);
+    render(<Terminal lines={[{ type: "input", content: "test" }, { content: `${esc}[32m✓${esc}[39m ${esc}[1;31mdone${esc}[0m` }]} />);
+    fireEvent.click(screen.getByLabelText("Copy output"));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("$ test\n✓ done"));
+    vi.unstubAllGlobals();
+  });
+
+  // T503: 上へ戻って読んでいても、次の行で末尾へ引き戻されていた
+  describe("autoScroll", () => {
+    const setup = (autoScroll = true) => {
+      const size = { scrollHeight: 500, clientHeight: 100 };
+      const view = (n: number, auto = autoScroll) => (
+        <Terminal autoScroll={auto} lines={Array.from({ length: n }, (_, i) => ({ content: `line ${i}` }))} />
+      );
+      const result = render(view(1));
+      const log = screen.getByRole("log");
+      Object.defineProperty(log, "scrollHeight", { configurable: true, get: () => size.scrollHeight });
+      Object.defineProperty(log, "clientHeight", { configurable: true, get: () => size.clientHeight });
+      const scrollTo = (top: number) => {
+        log.scrollTop = top;
+        fireEvent.scroll(log);
+      };
+      return { size, log, scrollTo, show: (n: number, auto?: boolean) => result.rerender(view(n, auto)) };
+    };
+
+    it("follows new lines while the reader is at the bottom", () => {
+      const { log, show } = setup();
+      show(2);
+      expect(log.scrollTop).toBe(500);
+    });
+
+    it("stays where the reader scrolled up to, and resumes at the bottom", () => {
+      const { log, show, scrollTo, size } = setup();
+      show(2);
+      scrollTo(50);
+      show(3);
+      expect(log.scrollTop).toBe(50);
+      scrollTo(400);
+      size.scrollHeight = 600;
+      show(4);
+      expect(log.scrollTop).toBe(600);
+    });
+
+    it("follows again after the output is cleared, or when autoScroll is turned back on", () => {
+      const { log, show, scrollTo, size } = setup();
+      show(2);
+      scrollTo(0);
+      size.scrollHeight = 100;
+      show(0);
+      size.scrollHeight = 500;
+      show(5);
+      expect(log.scrollTop).toBe(500);
+      scrollTo(0);
+      show(5, false);
+      expect(log.scrollTop).toBe(0);
+      show(5, true);
+      expect(log.scrollTop).toBe(500);
+    });
   });
 
   it("names the log by aria-label, then title, then a default", () => {

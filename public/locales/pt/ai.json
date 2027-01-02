@@ -17,7 +17,9 @@
   "code_diff_viewer": {
     "before": "Código antes",
     "after": "Código depois",
-    "unified": "Alterações de código"
+    "unified": "Alterações de código",
+    "added": "Adicionada",
+    "removed": "Removida"
   },
   "code_block": {
     "label": "Código"

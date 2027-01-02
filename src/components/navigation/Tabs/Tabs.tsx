@@ -56,6 +56,11 @@ export interface TabsProps extends Omit<React.ComponentPropsWithoutRef<"div">, "
    * @default "horizontal"
    */
   orientation?: "horizontal" | "vertical";
+  /**
+   * Class for the outer container. Use it to give the tabs a height, for example to fill the rest of a column:
+   * the tabs then fill the container and the open panel scrolls. `className` goes to the inner bordered box
+   */
+  containerClassName?: string;
 }
 
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
@@ -67,6 +72,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
       onChange,
       orientation = "horizontal",
       className,
+      containerClassName,
       children,
       ...props
     },
@@ -113,13 +119,14 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
           unregisterPanel,
         }}
       >
-        <div className={styles.container}>
+        <div className={classNames(styles.container, containerClassName)}>
           <Root
             ref={ref}
             className={classNames(
               "wim-tabs",
               styles.root,
               styles[orientation],
+              containerClassName && styles.fill,
               className,
             )}
             {...props}

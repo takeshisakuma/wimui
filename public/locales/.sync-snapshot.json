@@ -2138,7 +2138,7 @@
     "doc.codeblock_scenario_3_desc": "Using the collapsible mode to show truncated stack traces or logs.",
     "doc.codeblock_scenario_3_title": "Log Viewer",
     "doc.codediff_a11y_1": "Apply and Reject buttons carry descriptive visible labels and are keyboard-reachable.",
-    "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output.",
+    "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output. Added and removed lines start with the words \"Added\" and \"Removed\" for screen readers.",
     "doc.codediff_a11y_3": "The copy button label changes to Copied! after activation and reverts after 2s.",
     "doc.codediff_a11y_4": "View-toggle buttons use aria-pressed to reflect the active view for assistive technology.",
     "doc.codediff_a11y_5": "When the code is wider than its frame, the frame becomes a tab stop and a role=\"group\" named \"Code before\", \"Code after\" or, in the unified view, \"Code changes\".",
@@ -2235,7 +2235,7 @@
     "doc.terminal_intro": "Terminal renders command input, output, errors, and info lines in a dark monospace window. It supports ANSI SGR color codes, auto-scroll to the latest output, and optional copy/clear actions.",
     "doc.terminal_kb_activate": "Activate the focused button.",
     "doc.terminal_kb_tab": "Move focus between Copy and Clear buttons.",
-    "doc.terminal_practice_1": "Keep `autoScroll` enabled while the agent is running; disable it if the user scrolls up to inspect earlier output.",
+    "doc.terminal_practice_1": "Keep `autoScroll` enabled while the agent is running. It pauses on its own while the user has scrolled up to read earlier output, and resumes when they return to the bottom.",
     "doc.terminal_practice_2": "Set an explicit `height` to cap vertical growth when embedding the terminal in a constrained layout.",
     "doc.terminal_scenario_1_desc": "Streaming shell output from an AI agent building a project or running tests.",
     "doc.terminal_scenario_1_title": "Agentic Shell Execution",
@@ -12027,7 +12027,7 @@
       "streamingText_prop_components": "Override the default markdown component renderers",
       "streamingText_prop_content": "The markdown text content to render",
       "streamingText_prop_isStreaming": "When true, a blinking cursor is shown at the end of the content",
-      "terminal_prop_autoScroll": "Scroll to bottom when lines change",
+      "terminal_prop_autoScroll": "Scroll to the bottom when lines change. Pauses while the reader has scrolled up, and resumes when they return to the bottom",
       "terminal_prop_className": "Additional CSS class",
       "terminal_prop_height": "Explicit height; omit to let the terminal grow with content",
       "terminal_prop_lines": "Lines to display",
@@ -14085,7 +14085,8 @@
       "tabs_prop_orientation": "Orientation of the tab list, affecting layout and arrow-key navigation.\n@default \"horizontal\"",
       "tabs_prop_value": "Controlled value of the selected tab. Use together with onChange.",
       "breadcrumb_prop_overflow": "What happens when the items do not fit on one line. \"wrap\" moves them onto more lines; \"collapse\" keeps the first item and the current page and folds the levels in between into a \"…\" button that lists them.\n@default \"wrap\"",
-      "breadcrumb_prop_moreLabel": "Accessible name of the \"…\" button, from the number of hidden levels. Defaults to a localized \"Show hidden levels (n)\"."
+      "breadcrumb_prop_moreLabel": "Accessible name of the \"…\" button, from the number of hidden levels. Defaults to a localized \"Show hidden levels (n)\".",
+      "tabs_prop_containerClassName": "Class for the outer container. Use it to give the tabs a height, for example to fill the rest of a column: the tabs then fill the container and the open panel scrolls. `className` goes to the inner bordered box"
     }
   },
   "docs_props_overlay": {
@@ -14648,7 +14649,9 @@
     "code_diff_viewer": {
       "before": "Code before",
       "after": "Code after",
-      "unified": "Code changes"
+      "unified": "Code changes",
+      "added": "Added",
+      "removed": "Removed"
     },
     "code_block": {
       "label": "Code"

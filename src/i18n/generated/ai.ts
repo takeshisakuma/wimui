@@ -8,8 +8,10 @@ export type AiKey =
   | "chat_input.placeholder"
   | "chat_message_list.label"
   | "code_block.label"
+  | "code_diff_viewer.added"
   | "code_diff_viewer.after"
   | "code_diff_viewer.before"
+  | "code_diff_viewer.removed"
   | "code_diff_viewer.unified"
   | "terminal.label"
   | "thought_process.title"
@@ -39,7 +41,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       "code_diff_viewer": {
         "before": "Code before",
         "after": "Code after",
-        "unified": "Code changes"
+        "unified": "Code changes",
+        "added": "Added",
+        "removed": "Removed"
       },
       "code_block": {
         "label": "Code"
@@ -70,7 +74,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       "code_diff_viewer": {
         "before": "変更前のコード",
         "after": "変更後のコード",
-        "unified": "コードの差分"
+        "unified": "コードの差分",
+        "added": "追加",
+        "removed": "削除"
       },
       "code_block": {
         "label": "コード"
@@ -101,7 +107,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       "code_diff_viewer": {
         "before": "Código antes",
         "after": "Código depois",
-        "unified": "Alterações de código"
+        "unified": "Alterações de código",
+        "added": "Adicionada",
+        "removed": "Removida"
       },
       "code_block": {
         "label": "Código"

@@ -195,4 +195,17 @@ describe("Splitter", () => {
     fireEvent.touchCancel(window);
     expect(screen.getByTestId("splitter-root").className).toBe(idle);
   });
+
+  // T505: 役割の無い div に付けた名前は無効になる
+  it("gives a named panel the group role, and leaves an unnamed one alone", () => {
+    render(
+      <Splitter>
+        <Splitter.Panel aria-label="Files">A</Splitter.Panel>
+        <Splitter.Handle />
+        <Splitter.Panel>B</Splitter.Panel>
+      </Splitter>,
+    );
+    expect(screen.getByRole("group", { name: "Files" })).toHaveTextContent("A");
+    expect(screen.getAllByTestId("splitter-panel")[1]).not.toHaveAttribute("role");
+  });
 });

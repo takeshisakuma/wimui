@@ -29,6 +29,17 @@
     border: var(--wim-border-width-thin) solid var(--wim-color-border-secondary);
     border-radius: var(--wim-radius-component);
 
+    // 外側の箱に高さを渡せるとき（containerClassName）だけ、その高さに収めて、開いているパネルを送る（T505）。
+    // 常に当てると、高さの決まったグリッドの升などに置いた、今ある画面の枠が伸びる
+    &.fill {
+      height: 100%;
+
+      .content {
+        min-height: 0;
+        overflow: auto;
+      }
+    }
+
     &.vertical {
       flex-direction: row;
 
