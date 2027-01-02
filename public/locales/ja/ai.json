@@ -26,5 +26,8 @@
   },
   "terminal": {
     "label": "ターミナル"
+  },
+  "chat_message_list": {
+    "label": "会話"
   }
 }

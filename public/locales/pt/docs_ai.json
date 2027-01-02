@@ -1,7 +1,7 @@
 {
   "doc.agentStatus_desc": "Indicador de estado do agente em tempo real (pensando / executando / aguardando)",
-  "doc.agentstatus_a11y_1": "O elemento raiz tem role=status e aria-live=polite, anunciando mudanças de estado para leitores de tela.",
-  "doc.agentstatus_a11y_2": "O ícone/ponto indicador é aria-hidden; o rótulo de texto (ou aria-label) carrega o significado.",
+  "doc.agentstatus_a11y_1": "O componente contém uma região de status. Quando o rótulo muda, o novo rótulo é lido em voz alta um instante depois, para que uma mensagem adicionada ao mesmo tempo não o encubra.",
+  "doc.agentstatus_a11y_2": "O ícone e o ponto ficam ocultos para leitores de tela; o rótulo de texto carrega o significado. Com showLabel igual a false, o rótulo continua na região, mas não fica visível.",
   "doc.agentstatus_choice_self": "Mostrar estado do agente de IA em tempo real (thinking/running)",
   "doc.agentstatus_choice_streaming": "Transmitir saída de texto enquanto o modelo gera",
   "doc.agentstatus_choice_thought": "Mostrar um log estruturado de etapas de raciocínio anteriores",

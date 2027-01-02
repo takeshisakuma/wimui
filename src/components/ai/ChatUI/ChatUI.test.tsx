@@ -57,6 +57,39 @@ describe("ChatMessageList", () => {
       "custom-list",
     );
   });
+
+  it("is a named log, so that added messages are read out", () => {
+    render(<ChatMessageList><ChatMessage>Hi</ChatMessage></ChatMessageList>);
+    expect(screen.getByRole("log", { name: "Conversation" })).toBeInTheDocument();
+  });
+
+  it("lets the app name it or keep it quiet", () => {
+    render(<ChatMessageList aria-label="Support chat" aria-live="off">Hi</ChatMessageList>);
+    expect(screen.getByRole("log", { name: "Support chat" })).toHaveAttribute("aria-live", "off");
+  });
+
+  it("is a tab stop only while it overflows", () => {
+    const height = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(500);
+    const { unmount } = render(<ChatMessageList>Hi</ChatMessageList>);
+    expect(screen.getByRole("log")).toHaveAttribute("tabindex", "0");
+    unmount();
+    height.mockRestore();
+    render(<ChatMessageList>Hi</ChatMessageList>);
+    expect(screen.getByRole("log")).not.toHaveAttribute("tabindex");
+  });
+
+  it("does not read out a tool call's status changes", () => {
+    render(<ChatMessageList><ChatToolCall name="read_file" status="running" data-testid="call" /></ChatMessageList>);
+    expect(screen.getByTestId("call")).toHaveAttribute("aria-live", "off");
+  });
+});
+
+describe("ChatMessage typing", () => {
+  // T501: 点の後ろに見えない文字が在ると、その前に差し込まれた返事をナレーターが読まなかった
+  it("adds no hidden text after the dots", () => {
+    render(<ChatMessage isTyping />);
+    expect(document.body).toHaveTextContent(/^$/);
+  });
 });
 
 describe("ChatMessage", () => {

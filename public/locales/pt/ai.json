@@ -26,5 +26,8 @@
   },
   "terminal": {
     "label": "Terminal"
+  },
+  "chat_message_list": {
+    "label": "Conversa"
   }
 }
