@@ -33,7 +33,7 @@
     "codeDiffViewer_prop_isApplying": "Whether the change is currently being applied",
     "codeDiffViewer_prop_language": "Language label shown in header",
     "codeDiffViewer_prop_onApply": "Called when user clicks Apply",
-    "codeDiffViewer_prop_onReject": "Called when user clicks Reject",
+    "codeDiffViewer_prop_onReject": "Called when user clicks Reject. If you then remove the button, move focus to where the user goes next, such as the message field",
     "codeDiffViewer_prop_view": "Display mode",
     "interactiveGraphContent_prop_className": "Additional CSS class",
     "interactiveGraphContent_prop_edges": "Initial edges",

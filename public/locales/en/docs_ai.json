@@ -252,5 +252,6 @@
   "doc.voicevisualizer_scenario_1_desc": "Display the microphone level while a user is speaking to an AI assistant, confirming the voice is being captured.",
   "doc.voicevisualizer_scenario_1_title": "Voice Input Indicator",
   "doc.voicevisualizer_scenario_2_desc": "Show frequency bars during TTS output to give visual feedback while the AI is speaking.",
-  "doc.voicevisualizer_scenario_2_title": "Audio Playback Visualizer"
+  "doc.voicevisualizer_scenario_2_title": "Audio Playback Visualizer",
+  "doc.codediff_practice_focus": "When Apply or Reject is removed after it is pressed, move focus to where the user goes next, such as the message field. Otherwise focus is lost and keyboard users start again from the top of the page."
 }

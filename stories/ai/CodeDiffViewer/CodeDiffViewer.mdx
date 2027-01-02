@@ -61,7 +61,31 @@ import { Docgen } from "../../Docgen";
   <li><T k="docs_ai:doc.codediff_practice_1" /></li>
   <li><T k="docs_ai:doc.codediff_practice_2" /></li>
   <li><T k="docs_ai:doc.codediff_content_guidelines_1" /></li>
+  <li><T k="docs_ai:doc.codediff_practice_focus" /></li>
 </ul>
+
+```tsx
+import { useRef, useState } from "react";
+import { PromptInput } from "wimui/ai";
+import { CodeDiffViewer } from "wimui/ai/code-diff-viewer";
+
+function Review({ before, after }: { before: string; after: string }) {
+  const requestRef = useRef<HTMLTextAreaElement>(null);
+  const [open, setOpen] = useState(true);
+
+  const reject = () => {
+    setOpen(false); // the Reject button that had focus is removed
+    requestRef.current?.focus();
+  };
+
+  return (
+    <>
+      <CodeDiffViewer before={before} after={after} onReject={open ? reject : undefined} />
+      <PromptInput ref={requestRef} label="Your request" />
+    </>
+  );
+}
+```
 
 ## <T k="common:doc.variations" />
 

@@ -199,7 +199,8 @@
     "chatui_tool_calls_desc": "ThoughtProcess mostra o raciocínio do modelo em etapas e AgentStatus mostra o estado do agente inteiro em uma linha; ChatToolCall é uma ação no mundo externo e o que voltou dela. O status faz parte do nome do botão de abrir e não é anunciado quando muda, porque a mudança não vem de uma ação do usuário. Quando o usuário interrompe uma chamada, passe status=\"cancelled\": ela não falhou nem foi concluída. Um ChatSystemMessage adicionado à lista é lido em voz alta. A prop metadata de ChatMessage fica na mesma linha do horário. Toque em \"Tentar de novo\" no exemplo para refazer a chamada que falhou.",
     "chatui_tool_states": "Estados da chamada de ferramenta e intents da mensagem do sistema",
     "chatui_toolcall_props": "Propriedades de ChatToolCall",
-    "chatui_system_props": "Propriedades de ChatSystemMessage"
+    "chatui_system_props": "Propriedades de ChatSystemMessage",
+    "chatui_bp_focus_desc": "Quando um botão for removido depois de pressionado, como Parar, mova o foco para onde o usuário vai depois, geralmente o campo de mensagem. Caso contrário, o foco se perde e quem usa o teclado recomeça do topo da página."
   },
   "doc.jsondiff_intro": "JsonDiffViewer compara dois valores JSON lado a lado ou em forma unificada, com destaque de diff em nível de linha. Serializa ambos os valores com JSON.stringify e delega a renderização ao CodeDiffViewer.",
   "doc.jsondiff_design_intent": "Otimizado para comparar respostas de API, payloads de webhook e objetos de configuração. Ao delegar ao CodeDiffViewer com language=json, herda todos os controles de diff mantendo sua própria API mínima.",

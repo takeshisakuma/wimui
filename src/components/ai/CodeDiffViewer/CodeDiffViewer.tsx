@@ -27,7 +27,7 @@ export interface CodeDiffViewerProps extends React.ComponentPropsWithoutRef<"div
   view?: DiffView;
   /** Called when user clicks Apply */
   onApply?: () => void;
-  /** Called when user clicks Reject */
+  /** Called when user clicks Reject. If you then remove the button, move focus to where the user goes next, such as the message field */
   onReject?: () => void;
   /** Additional CSS class */
   className?: string;

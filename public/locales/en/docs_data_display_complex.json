@@ -199,7 +199,8 @@
     "chatui_tool_calls_desc": "ThoughtProcess shows the model's reasoning as steps and AgentStatus shows the whole agent's state on one line; ChatToolCall is one action against the outside world and what came back. Its status is part of the toggle's name and is not announced when it changes, because the change is not something the user did. When the user stops a call, pass status=\"cancelled\": it did not fail, and it did not complete. A ChatSystemMessage added to the list is read out. The metadata prop of ChatMessage sits on the timestamp line. Press \"Try again\" in the example to run the failed call again.",
     "chatui_tool_states": "Tool call states and system message intents",
     "chatui_toolcall_props": "ChatToolCall Props",
-    "chatui_system_props": "ChatSystemMessage Props"
+    "chatui_system_props": "ChatSystemMessage Props",
+    "chatui_bp_focus_desc": "When a button is removed after it is pressed, such as Stop, move focus to where the user goes next, usually the message field. Otherwise focus is lost and keyboard users start again from the top of the page."
   },
   "doc.jsondiff_intro": "JsonDiffViewer compares two JSON values side-by-side or in unified form, with line-level diff highlighting. It serializes both values with JSON.stringify and delegates rendering to CodeDiffViewer.",
   "doc.jsondiff_design_intent": "Optimized for comparing API responses, webhook payloads, and configuration objects. By delegating to CodeDiffViewer with language=json, it inherits all diff controls while keeping its own API minimal.",

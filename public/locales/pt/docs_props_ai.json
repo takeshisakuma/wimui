@@ -33,7 +33,7 @@
     "codeDiffViewer_prop_isApplying": "Se a alteração está sendo aplicada no momento",
     "codeDiffViewer_prop_language": "Rótulo de linguagem exibido no cabeçalho",
     "codeDiffViewer_prop_onApply": "Chamado quando o usuário clica em Aplicar",
-    "codeDiffViewer_prop_onReject": "Chamado quando o usuário clica em Rejeitar",
+    "codeDiffViewer_prop_onReject": "Chamado quando o usuário clica em Rejeitar. Se você remover o botão em seguida, mova o foco para onde o usuário vai depois, como o campo de mensagem",
     "codeDiffViewer_prop_view": "Modo de exibição",
     "interactiveGraphContent_prop_className": "Classe CSS adicional",
     "interactiveGraphContent_prop_edges": "Arestas iniciais",

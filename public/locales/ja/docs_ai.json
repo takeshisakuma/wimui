@@ -252,5 +252,6 @@
   "doc.voicevisualizer_scenario_1_desc": "ユーザーがAIアシスタントに話しかける際にマイクレベルを表示し、音声がキャプチャされていることを確認します。",
   "doc.voicevisualizer_scenario_1_title": "音声入力インジケーター",
   "doc.voicevisualizer_scenario_2_desc": "AIが発話中のTTS出力中に周波数バーを表示し、視覚的なフィードバックを提供します。",
-  "doc.voicevisualizer_scenario_2_title": "オーディオ再生ビジュアライザー"
+  "doc.voicevisualizer_scenario_2_title": "オーディオ再生ビジュアライザー",
+  "doc.codediff_practice_focus": "適用や却下のボタンを、押されたあとに消すときは、メッセージの入力欄など、次に使う場所へフォーカスを移してください。移さないとフォーカスが失われ、キーボードの利用者はページの先頭からやり直しになります。"
 }

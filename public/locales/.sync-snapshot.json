@@ -2304,7 +2304,8 @@
     "doc.voicevisualizer_scenario_1_desc": "Display the microphone level while a user is speaking to an AI assistant, confirming the voice is being captured.",
     "doc.voicevisualizer_scenario_1_title": "Voice Input Indicator",
     "doc.voicevisualizer_scenario_2_desc": "Show frequency bars during TTS output to give visual feedback while the AI is speaking.",
-    "doc.voicevisualizer_scenario_2_title": "Audio Playback Visualizer"
+    "doc.voicevisualizer_scenario_2_title": "Audio Playback Visualizer",
+    "doc.codediff_practice_focus": "When Apply or Reject is removed after it is pressed, move focus to where the user goes next, such as the message field. Otherwise focus is lost and keyboard users start again from the top of the page."
   },
   "docs_charts": {
     "doc": {
@@ -3475,7 +3476,8 @@
       "chatui_tool_calls_desc": "ThoughtProcess shows the model's reasoning as steps and AgentStatus shows the whole agent's state on one line; ChatToolCall is one action against the outside world and what came back. Its status is part of the toggle's name and is not announced when it changes, because the change is not something the user did. When the user stops a call, pass status=\"cancelled\": it did not fail, and it did not complete. A ChatSystemMessage added to the list is read out. The metadata prop of ChatMessage sits on the timestamp line. Press \"Try again\" in the example to run the failed call again.",
       "chatui_tool_states": "Tool call states and system message intents",
       "chatui_toolcall_props": "ChatToolCall Props",
-      "chatui_system_props": "ChatSystemMessage Props"
+      "chatui_system_props": "ChatSystemMessage Props",
+      "chatui_bp_focus_desc": "When a button is removed after it is pressed, such as Stop, move focus to where the user goes next, usually the message field. Otherwise focus is lost and keyboard users start again from the top of the page."
     },
     "doc.jsondiff_intro": "JsonDiffViewer compares two JSON values side-by-side or in unified form, with line-level diff highlighting. It serializes both values with JSON.stringify and delegates rendering to CodeDiffViewer.",
     "doc.jsondiff_design_intent": "Optimized for comparing API responses, webhook payloads, and configuration objects. By delegating to CodeDiffViewer with language=json, it inherits all diff controls while keeping its own API minimal.",
@@ -11964,7 +11966,7 @@
       "codeDiffViewer_prop_isApplying": "Whether the change is currently being applied",
       "codeDiffViewer_prop_language": "Language label shown in header",
       "codeDiffViewer_prop_onApply": "Called when user clicks Apply",
-      "codeDiffViewer_prop_onReject": "Called when user clicks Reject",
+      "codeDiffViewer_prop_onReject": "Called when user clicks Reject. If you then remove the button, move focus to where the user goes next, such as the message field",
       "codeDiffViewer_prop_view": "Display mode",
       "interactiveGraphContent_prop_className": "Additional CSS class",
       "interactiveGraphContent_prop_edges": "Initial edges",

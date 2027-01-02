@@ -252,5 +252,6 @@
   "doc.voicevisualizer_scenario_1_desc": "Exibir o nível do microfone enquanto um usuário fala com um assistente de IA, confirmando que a voz está sendo capturada.",
   "doc.voicevisualizer_scenario_1_title": "Indicador de Entrada de Voz",
   "doc.voicevisualizer_scenario_2_desc": "Mostrar barras de frequência durante a saída TTS para dar feedback visual enquanto a IA está falando.",
-  "doc.voicevisualizer_scenario_2_title": "Visualizador de Reprodução de Áudio"
+  "doc.voicevisualizer_scenario_2_title": "Visualizador de Reprodução de Áudio",
+  "doc.codediff_practice_focus": "Quando Aplicar ou Rejeitar for removido depois de pressionado, mova o foco para onde o usuário vai depois, como o campo de mensagem. Caso contrário, o foco se perde e quem usa o teclado recomeça do topo da página."
 }
