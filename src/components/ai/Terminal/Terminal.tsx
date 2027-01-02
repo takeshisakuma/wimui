@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef } from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
+import { aiNs } from "@/i18n/generated/ai";
 import { Icon } from "../../media/Icon/Icon";
 import { CheckIcon, CopyIcon, CloseIcon } from "@/icon";
 import { useCopyFeedback } from "../../_internal/useCopyFeedback";
@@ -130,7 +131,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
       className,
       style,
       // 名前と説明の参照は、包みではなくログ（role="log"）へ届ける（T340）。名前は、渡したものが
-      // あればそれ、無ければこれまでどおり title。
+      // あればそれ、無ければこれまでどおり title。どちらも無ければ既定の名前（T500）。
       "aria-label": ariaLabel,
       "aria-labelledby": ariaLabelledBy,
       "aria-describedby": ariaDescribedBy,
@@ -138,7 +139,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
     },
     ref
   ) => {
-    const { t } = useWimTranslation(formNs);
+    const { t } = useWimTranslation([formNs, aiNs]);
     const { copied, copy, region } = useCopyFeedback(t("terminal.copied_label"));
     const bodyRef = useRef<HTMLDivElement>(null);
     const bodyTabStop = useScrollTabStop(bodyRef);
@@ -201,7 +202,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
 
         {/* スクロールするログは、はみ出しているときだけ Tab で止まる（T461・axe: scrollable-region-focusable。
             オーバーフローの有無はフォントメトリクス依存で CI Linux のみ発生し得る） */}
-        <div ref={bodyRef} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title)} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={bodyTabStop}>
+        <div ref={bodyRef} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title ?? t("terminal.label"))} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={bodyTabStop}>
           {lines.map((line, i) => (
             <div
               key={line.id ?? i}

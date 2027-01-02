@@ -81,4 +81,15 @@ describe("Terminal", () => {
     expect(screen.getByText("bold").style.fontWeight).toBe("bold");
     expect(screen.getByText("thin").style.fontWeight).toBe("");
   });
+
+  it("names the log by aria-label, then title, then a default", () => {
+    const { rerender } = render(<Terminal lines={lines} />);
+    expect(screen.getByRole("log", { name: "Terminal" })).toBeInTheDocument();
+
+    rerender(<Terminal lines={lines} title="Build" />);
+    expect(screen.getByRole("log", { name: "Build" })).toBeInTheDocument();
+
+    rerender(<Terminal lines={lines} title="Build" aria-label="Deploy log" />);
+    expect(screen.getByRole("log", { name: "Deploy log" })).toBeInTheDocument();
+  });
 });
