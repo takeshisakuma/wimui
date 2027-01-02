@@ -14,9 +14,9 @@ vi.mock("react-i18next", async () => ({
 }));
 
 vi.mock("@xyflow/react", async () => ({
+  // 線の部品など、ここで差し替えないものは本物を使う
+  ...(await vi.importActual<typeof import("@xyflow/react")>("@xyflow/react")),
   // 13 から onNodesChange / onEdgesChange は Changeset のクラスを受ける。部品が作る変更の形を見るので、本物を使う
-  NodeChangeset: (await vi.importActual<typeof import("@xyflow/react")>("@xyflow/react")).NodeChangeset,
-  EdgeChangeset: (await vi.importActual<typeof import("@xyflow/react")>("@xyflow/react")).EdgeChangeset,
   ReactFlow: ({
     children,
     deleteKeyCode,
