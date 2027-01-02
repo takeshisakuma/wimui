@@ -13,6 +13,7 @@
     "remaining": "残り{{time}}"
   },
   "table": {
+    "scroll_area": "スクロールできる表",
     "header_component": "コンポーネント",
     "header_overview": "概要"
   },

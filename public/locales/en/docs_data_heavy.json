@@ -86,7 +86,7 @@
     "kanban_scenario_project_title": "Project Management",
     "kanban_scenario_support_title": "Support Queue",
     "table": "Table",
-    "table_a11y_desc": "The markup stays a real table, so rows, cells and headers keep their native semantics without any ARIA. Two things are added. A sortable header becomes focusable and carries aria-sort with ascending, descending or none, and it responds to Enter and Space as well as click. When height or maxHeight makes the table scroll, the wrapper is given tabIndex 0 so the region can be reached and scrolled by keyboard; it is marked role=\"none\" so that wrapper does not add a layer of its own between the table and the reader.",
+    "table_a11y_desc": "The markup stays a real table, so rows, cells and headers keep their native semantics without any ARIA. Two things are added. A sortable header becomes focusable and carries aria-sort with ascending, descending or none, and it responds to Enter and Space as well as click. When height or maxHeight makes the table scroll, the wrapper is given tabIndex 0 so it can be reached and scrolled by keyboard; it becomes role=\"group\" with the name you gave the table (aria-label or aria-labelledby), or \"Scrollable table\" if there is none.",
     "table_basic": "Basic Table",
     "table_basic_desc": "This is the simplest table configuration.",
     "table_best_practice_1": "When you use `mobileCard`, give every `Table.Cell` a `label`. The column headers are not visible in the card layout, so without it the values appear with nothing to say what they are.",

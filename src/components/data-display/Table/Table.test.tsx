@@ -103,6 +103,18 @@ describe("Table", () => {
     expect(wrapper.style.maxHeight).toBe("600px");
   });
 
+  it("names the frame only when it scrolls, after the table when that has a name (T498)", () => {
+    const { rerender } = render(<Table aria-label="Orders" />);
+    const frame = screen.getByTestId("table-container");
+    expect(frame).toHaveAttribute("role", "none");
+    expect(frame).not.toHaveAttribute("aria-label");
+    rerender(<Table aria-label="Orders" maxHeight={200} />);
+    expect(frame).toHaveAttribute("role", "group");
+    expect(frame).toHaveAttribute("aria-label", "Orders");
+    rerender(<Table maxHeight={200} />);
+    expect(frame).toHaveAttribute("aria-label", "Scrollable table");
+  });
+
   it("renders TableRow with selected class", () => {
     render(
       <Table>

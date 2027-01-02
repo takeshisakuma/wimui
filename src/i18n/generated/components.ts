@@ -37,6 +37,7 @@ export type ComponentsKey =
   | "applayout.device"
   | "btn.page_transition"
   | "carousel.go_to_slide"
+  | "carousel.label"
   | "carousel.next_slide"
   | "carousel.prev_slide"
   | "carousel.roledescription"
@@ -586,6 +587,7 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "total": "Total"
       },
       "carousel": {
+        "label": "Slides",
         "slide": "Slide {{number}}",
         "prev_slide": "Previous slide",
         "next_slide": "Next slide",
@@ -727,6 +729,7 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "total": "合計"
       },
       "carousel": {
+        "label": "スライド",
         "slide": "スライド {{number}}",
         "prev_slide": "前のスライド",
         "next_slide": "次のスライド",
@@ -868,6 +871,7 @@ export const componentsNs: WimNamespace<"components", ComponentsKey> = {
         "total": "Total"
       },
       "carousel": {
+        "label": "Slides",
         "slide": "Slide {{number}}",
         "prev_slide": "Slide anterior",
         "next_slide": "Próximo slide",

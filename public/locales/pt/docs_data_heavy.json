@@ -163,7 +163,7 @@
     "scheduleview_scenario_shift": "Gestão de Turnos",
     "scheduleview_scenario_shift_desc": "Arrastar e soltar turnos de pessoal na grelha de tempo semanal.",
     "table": "Tabela",
-    "table_a11y_desc": "A marcação continua sendo uma tabela real, então linhas, células e cabeçalhos mantêm sua semântica nativa sem nenhum ARIA. Duas coisas são acrescentadas. Um cabeçalho ordenável torna-se focalizável e recebe aria-sort com ascending, descending ou none, respondendo a Enter e Espaço além do clique. Quando height ou maxHeight faz a tabela rolar, o invólucro recebe tabIndex 0 para que a região possa ser alcançada e rolada pelo teclado; ele é marcado como role=\"none\" para que esse invólucro não acrescente uma camada própria entre a tabela e o leitor.",
+    "table_a11y_desc": "A marcação continua sendo uma tabela real, então linhas, células e cabeçalhos mantêm sua semântica nativa sem nenhum ARIA. Duas coisas são acrescentadas. Um cabeçalho ordenável torna-se focalizável e recebe aria-sort com ascending, descending ou none, respondendo a Enter e Espaço além do clique. Quando height ou maxHeight faz a tabela rolar, o invólucro recebe tabIndex 0 para que possa ser alcançado e rolado pelo teclado; ele passa a ter role=\"group\" com o nome dado à tabela (aria-label ou aria-labelledby), ou \"Tabela rolável\" se não houver nenhum.",
     "table_basic": "Tabela Básica",
     "table_basic_desc": "Esta é a configuração mais simples da tabela.",
     "table_best_practice_1": "Ao usar `mobileCard`, passe um `label` para cada `Table.Cell`. Os cabeçalhos das colunas não aparecem no layout de cartão; sem ele, os valores ficam sem nada que diga o que são.",

@@ -163,7 +163,7 @@
     "scheduleview_scenario_shift": "シフト管理",
     "scheduleview_scenario_shift_desc": "週次タイムグリッドでスタッフのシフトをドラッグ配置する。",
     "table": "テーブル",
-    "table_a11y_desc": "markup は本物の table のままなので、行・セル・見出しはネイティブの意味を保ち、ARIA を足していません。加えているのは 2 つです。並べ替え可能な見出しはフォーカス可能になり、aria-sort に ascending / descending / none を持ち、クリックだけでなく Enter と Space にも応答します。height や maxHeight でスクロールする場合は、外側の要素に tabIndex 0 を与えてキーボードで到達・スクロールできるようにし、role=\"none\" を付けます ── 読み上げ側から見て、その外側が table との間に余計な層を作らないようにするためです。",
+    "table_a11y_desc": "markup は本物の table のままなので、行・セル・見出しはネイティブの意味を保ち、ARIA を足していません。加えているのは 2 つです。並べ替え可能な見出しはフォーカス可能になり、aria-sort に ascending / descending / none を持ち、クリックだけでなく Enter と Space にも応答します。height や maxHeight でスクロールする場合は、外側の要素に tabIndex 0 を与えてキーボードで到達・スクロールできるようにします。その要素は role=\"group\" になり、表に付けた名前（aria-label か aria-labelledby）を持ちます。無ければ「スクロールできる表」になります。",
     "table_basic": "基本的なテーブル",
     "table_basic_desc": "最もシンプルなテーブルの構成です。",
     "table_best_practice_1": "`mobileCard` を使うときは、各 `Table.Cell` に `label` を渡します。カード表示では列の見出しが見えなくなるので、`label` が無いと、値だけが並んで何の値か分かりません。",

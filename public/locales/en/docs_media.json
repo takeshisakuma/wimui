@@ -46,7 +46,7 @@
     "audio_scenario_3": "Background BGM & Notifications: Use autoPlay + muted for ambient background music, or trigger short notification sounds after user actions.",
     "audio_styling": "Styling",
     "audio_styling_desc": "Flexibly change the appearance, including border radius and color schemes.",
-    "carousel_a11y_spec": "Support navigation with arrow keys and provide appropriate labels (aria-label) for each slide. A means for users to pause during auto-play must be provided. Slides outside the viewport, including the copies used for looping, are inert: they are not announced and Tab skips them. If focus is inside a slide that moves out of view, it goes to the carousel region.",
+    "carousel_a11y_spec": "Support navigation with arrow keys and provide appropriate labels (aria-label) for each slide. A means for users to pause during auto-play must be provided. Slides outside the viewport, including the copies used for looping, are inert: they are not announced and Tab skips them. If focus is inside a slide that moves out of view, it goes to the carousel region. Name the carousel itself with aria-label, such as \"Featured products\"; the default name is \"Slides\".",
     "carousel_accessibility_desc": "Supports keyboard navigation (arrow keys). slides carry aria-labels, and autoplay pauses on interaction.",
     "carousel_aspect_ratio": "Fixed Aspect Ratio",
     "carousel_aspect_ratio_desc": "Combine with the AspectRatio component to maintain consistent slide dimensions.",
