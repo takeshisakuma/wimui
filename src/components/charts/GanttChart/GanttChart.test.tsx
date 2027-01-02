@@ -68,6 +68,18 @@ describe("GanttChart", () => {
     expect(bars[0]).toHaveFocus();
   });
 
+  it("names the chart in the WIM UI locale, unless a label is passed (T489)", () => {
+    try {
+      act(() => setWimLocale("ja"));
+      const { rerender } = render(<GanttChart tasks={tasks} />);
+      expect(screen.getByRole("grid", { name: "ガントチャート" })).toBeInTheDocument();
+      rerender(<GanttChart tasks={tasks} labels={{ ariaChart: "Plan" }} />);
+      expect(screen.getByRole("grid", { name: "Plan" })).toBeInTheDocument();
+    } finally {
+      act(() => setWimLocale("en"));
+    }
+  });
+
   it("writes dates in the WIM UI locale and follows a change", () => {
     const range = { startDate: today, endDate: new Date(2026, 1, 28) };
     const headers = (name: string) =>

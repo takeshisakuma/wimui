@@ -1,0 +1,18 @@
+{
+  "graph": {
+    "controls": "Controles do grafo",
+    "zoom_in": "Ampliar",
+    "zoom_out": "Reduzir",
+    "fit_view": "Ajustar à tela",
+    "toggle_interactivity": "Ativar ou desativar a interação",
+    "minimap": "Minimapa",
+    "handle": "Ponto de conexão",
+    "node_help": "Pressione Enter ou Espaço para selecionar um nó e use as setas para movê-lo. Pressione Delete para remover ou Escape para cancelar.",
+    "node_help_no_move": "Pressione Enter ou Espaço para selecionar um nó. Pressione Delete para remover ou Escape para cancelar.",
+    "edge_help": "Pressione Enter ou Espaço para selecionar uma conexão. Pressione Delete para remover ou Escape para cancelar.",
+    "moved_up": "Nó selecionado movido para cima. Posição: x {{x}}, y {{y}}",
+    "moved_down": "Nó selecionado movido para baixo. Posição: x {{x}}, y {{y}}",
+    "moved_left": "Nó selecionado movido para a esquerda. Posição: x {{x}}, y {{y}}",
+    "moved_right": "Nó selecionado movido para a direita. Posição: x {{x}}, y {{y}}"
+  }
+}

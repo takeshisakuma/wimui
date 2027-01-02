@@ -51,5 +51,8 @@
     "items": "{{count}}件",
     "keys": "{{count}}キー",
     "add_item_to": "{{name}} に項目を追加"
+  },
+  "schedule_view": {
+    "timed": "時間指定"
   }
 }

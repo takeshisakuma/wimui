@@ -83,6 +83,7 @@ export const ALL_NAMESPACES = [
   "docs_typography",
   "docs_utility",
   "form",
+  "graph",
   "layout",
   "navigation",
   "password"

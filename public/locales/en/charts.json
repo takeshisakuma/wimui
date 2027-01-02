@@ -34,5 +34,8 @@
     "change": "Change",
     "running_total": "Running total",
     "step": "Step"
+  },
+  "gantt_chart": {
+    "label": "Gantt Chart"
   }
 }

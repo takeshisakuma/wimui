@@ -23,6 +23,7 @@ import { Icon } from "../../media/Icon/Icon";
 import { PlusIcon, TrashIcon } from "@/icon";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { useGraphLabels } from "../../_internal/useGraphLabels";
 import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./node-graph.module.scss";
 
@@ -126,6 +127,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     ref,
   ) => {
     const { t } = useWimTranslation(commonNs);
+    const graphLabels = useGraphLabels();
     const ariaLabel = ariaLabelProp ?? t("nodeGraph.label");
     const addLabel = t("nodeGraph.add_node");
     const nameLabel = t("nodeGraph.node_name");
@@ -239,6 +241,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
           nodesDraggable={nodesDraggable}
           nodesConnectable={nodesConnectable}
           deleteKeyCode={resolvedDeleteKey}
+          ariaLabelConfig={graphLabels}
           fitView={fitView}
           fitViewOptions={fitViewOptions}
           defaultEdgeOptions={defaultEdgeOptions}

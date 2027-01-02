@@ -1,16 +1,22 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { InteractiveGraph } from "./InteractiveGraph";
+import { setWimLocale } from "@/i18n/instance";
 import type { Node, Edge } from "@xyflow/react";
+
+// test-setup の代わりのフックは言語の変更を購読しないので、本物を使う
+vi.unmock("@/i18n/useWimTranslation");
 
 vi.mock("@xyflow/react", () => ({
   ReactFlow: ({
     children,
+    ariaLabelConfig,
   }: {
     children?: React.ReactNode;
+    ariaLabelConfig?: Record<string, unknown>;
   }) => (
-    <div data-testid="react-flow">
+    <div data-testid="react-flow" data-zoom-in={String(ariaLabelConfig?.["controls.zoomIn.ariaLabel"])}>
       {children}
     </div>
   ),
@@ -36,6 +42,18 @@ const sampleEdges: Edge[] = [
 ];
 
 describe("InteractiveGraph", () => {
+  it("translates React Flow's own labels and follows a language change (T489)", () => {
+    render(<InteractiveGraph nodes={sampleNodes} edges={sampleEdges} />);
+    const flow = screen.getByTestId("react-flow");
+    try {
+      expect(flow).toHaveAttribute("data-zoom-in", "Zoom in");
+      act(() => setWimLocale("ja"));
+      expect(flow).toHaveAttribute("data-zoom-in", "拡大");
+    } finally {
+      act(() => setWimLocale("en"));
+    }
+  });
+
   it("renders inside ReactFlowProvider", () => {
     render(<InteractiveGraph nodes={sampleNodes} edges={sampleEdges} />);
     expect(screen.getByTestId("react-flow-provider")).toBeInTheDocument();

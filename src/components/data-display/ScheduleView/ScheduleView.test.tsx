@@ -29,10 +29,10 @@ vi.mock("@fullcalendar/react", async () => {
       </button>
     );
   };
-  const FullCalendar = ({ locale, todayHint }: { locale: string; todayHint: () => string }) => {
+  const FullCalendar = ({ locale, todayHint, timedText }: { locale: string; todayHint: () => string; timedText?: string }) => {
     const [month, setMonth] = useState(true);
     return (
-      <div data-testid="fullcalendar" data-locale={locale} data-today={todayHint()}>
+      <div data-testid="fullcalendar" data-locale={locale} data-today={todayHint()} data-timed={timedText}>
         {month && <MoreLink />}
         <button type="button" onClick={() => setMonth(false)}>
           week
@@ -106,6 +106,21 @@ describe("ScheduleView", () => {
       expect(now()).toEqual(["pt-BR", "Hoje"]);
       rerender(<ScheduleView locale="en" />);
       expect(now()).toEqual(["en", "Today"]);
+    } finally {
+      act(() => setWimLocale("en"));
+    }
+  });
+
+  it("translates the time section's label, unless the calendar uses another language (T489)", () => {
+    const { rerender } = render(<ScheduleView />);
+    const calendar = screen.getByTestId("fullcalendar");
+    try {
+      act(() => setWimLocale("ja-JP"));
+      expect(calendar.dataset.timed).toBe("時間指定");
+      act(() => setWimLocale("pt"));
+      expect(calendar.dataset.timed).toBe("Com horário");
+      rerender(<ScheduleView locale="fr" />);
+      expect(calendar.dataset.timed).toBeUndefined();
     } finally {
       act(() => setWimLocale("en"));
     }

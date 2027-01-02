@@ -34,5 +34,8 @@
     "change": "Variação",
     "running_total": "Total acumulado",
     "step": "Etapa"
+  },
+  "gantt_chart": {
+    "label": "Gráfico de Gantt"
   }
 }

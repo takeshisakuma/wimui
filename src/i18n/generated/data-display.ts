@@ -23,6 +23,7 @@ export type DataDisplayKey =
   | "json_viewer.items"
   | "json_viewer.keys"
   | "kanban.moved"
+  | "schedule_view.timed"
   | "selection_bar.clear"
   | "selection_bar.cleared"
   | "selection_bar.label"
@@ -87,6 +88,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "items": "{{count}} items",
         "keys": "{{count}} keys",
         "add_item_to": "Add item to {{name}}"
+      },
+      "schedule_view": {
+        "timed": "Timed"
       }
     },
     "ja": {
@@ -138,6 +142,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "items": "{{count}}件",
         "keys": "{{count}}キー",
         "add_item_to": "{{name}} に項目を追加"
+      },
+      "schedule_view": {
+        "timed": "時間指定"
       }
     },
     "pt": {
@@ -189,6 +196,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
         "items": "{{count}} itens",
         "keys": "{{count}} chaves",
         "add_item_to": "Adicionar item a {{name}}"
+      },
+      "schedule_view": {
+        "timed": "Com horário"
       }
     }
   },

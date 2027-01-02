@@ -14,6 +14,7 @@ export type ChartsKey =
   | "candlestick_chart.low"
   | "candlestick_chart.open"
   | "candlestick_chart.period"
+  | "gantt_chart.label"
   | "pie_chart.name"
   | "pie_chart.value"
   | "sankey_chart.from"
@@ -65,6 +66,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "change": "Change",
         "running_total": "Running total",
         "step": "Step"
+      },
+      "gantt_chart": {
+        "label": "Gantt Chart"
       }
     },
     "ja": {
@@ -103,6 +107,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "change": "増減",
         "running_total": "累計",
         "step": "項目"
+      },
+      "gantt_chart": {
+        "label": "ガントチャート"
       }
     },
     "pt": {
@@ -141,6 +148,9 @@ export const chartsNs: WimNamespace<"charts", ChartsKey> = {
         "change": "Variação",
         "running_total": "Total acumulado",
         "step": "Etapa"
+      },
+      "gantt_chart": {
+        "label": "Gráfico de Gantt"
       }
     }
   },

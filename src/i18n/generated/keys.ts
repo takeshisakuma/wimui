@@ -8,6 +8,7 @@ import type { CommonKey } from "./common";
 import type { ComponentsKey } from "./components";
 import type { DataDisplayKey } from "./data-display";
 import type { FormKey } from "./form";
+import type { GraphKey } from "./graph";
 import type { LayoutKey } from "./layout";
 import type { NavigationKey } from "./navigation";
 import type { PasswordKey } from "./password";
@@ -25,6 +26,8 @@ export type WimI18nKey =
   | `data-display:${DataDisplayKey}`
   | FormKey
   | `form:${FormKey}`
+  | GraphKey
+  | `graph:${GraphKey}`
   | LayoutKey
   | `layout:${LayoutKey}`
   | NavigationKey
