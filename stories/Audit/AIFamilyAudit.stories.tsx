@@ -155,7 +155,7 @@ export const Overview: StoryObj = {
 
         {/* ChatToolCall / ChatSystemMessage Check（会話の中で、吹き出しでない部品） */}
         <ComparisonGrid title={t("audit:ai_chat_parts_check")}>
-          {(["waiting", "running", "done", "error"] as const).map((status) => (
+          {(["waiting", "running", "done", "error", "cancelled"] as const).map((status) => (
             <ComponentGroup
               key={status}
               label={`${t("audit:label_chat_tool_call")} — ${t("audit:label_status", { status })}`}

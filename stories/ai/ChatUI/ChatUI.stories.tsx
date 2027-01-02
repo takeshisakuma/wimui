@@ -607,6 +607,7 @@ export const ToolCallStates: Story = {
                 <ChatToolCall name="book_slot" status="waiting" />
                 <ChatToolCall name="search_open_slots" status="running" />
                 <ChatToolCall name="list_appointments" status="done" summary={t("story.chat_tool_summary_found")} />
+                <ChatToolCall name="search_open_slots" status="cancelled" />
                 <ChatToolCall
                   name="book_slot"
                   status="error"

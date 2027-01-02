@@ -323,6 +323,14 @@ describe("ChatToolCall", () => {
     expect(screen.getByRole("button", { name: /run_query.*Error/ })).toBeInTheDocument();
   });
 
+  it("shows a call the user stopped as cancelled, neither busy nor an error", () => {
+    const { container } = render(<ChatToolCall name="run_tests" status="cancelled" input="npm test" />);
+    expect(screen.getByRole("button", { name: /run_tests.*Cancelled/ })).toBeInTheDocument();
+    expect(container.querySelector("[aria-busy]")).toBeNull();
+    expect(container.querySelector(".toolSpinner")).toBeNull();
+    expect(container.querySelector(".error")).toBeNull();
+  });
+
   it("is not a button when there is nothing to expand", () => {
     render(<ChatToolCall name="ping" status="running" />);
     expect(screen.queryByRole("button")).toBeNull();

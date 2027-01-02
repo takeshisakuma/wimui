@@ -196,7 +196,7 @@
     "chatui_c_toolcall": "One call the assistant made to a tool, with its arguments and result. Collapsed to one line by default.",
     "chatui_c_system": "A notice that nobody said (the conversation started, the model changed, an answer failed). No bubble and no sender.",
     "chatui_tool_calls": "Tool calls, system messages and metadata",
-    "chatui_tool_calls_desc": "ThoughtProcess shows the model's reasoning as steps and AgentStatus shows the whole agent's state on one line; ChatToolCall is one action against the outside world and what came back. Its status is part of the toggle's name and is not announced when it changes, because the change is not something the user did. ChatSystemMessage does not announce itself either: when a notice is the result of the user's action, announce it from the app. The metadata prop of ChatMessage sits on the timestamp line. Press \"Try again\" in the example to run the failed call again.",
+    "chatui_tool_calls_desc": "ThoughtProcess shows the model's reasoning as steps and AgentStatus shows the whole agent's state on one line; ChatToolCall is one action against the outside world and what came back. Its status is part of the toggle's name and is not announced when it changes, because the change is not something the user did. When the user stops a call, pass status=\"cancelled\": it did not fail, and it did not complete. A ChatSystemMessage added to the list is read out. The metadata prop of ChatMessage sits on the timestamp line. Press \"Try again\" in the example to run the failed call again.",
     "chatui_tool_states": "Tool call states and system message intents",
     "chatui_toolcall_props": "ChatToolCall Props",
     "chatui_system_props": "ChatSystemMessage Props"

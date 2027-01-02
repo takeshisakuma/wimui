@@ -7,6 +7,7 @@ export type AiKey =
   | "ai_label.text"
   | "chat_input.placeholder"
   | "chat_message_list.label"
+  | "chat_tool_call.cancelled"
   | "code_block.label"
   | "code_diff_viewer.added"
   | "code_diff_viewer.after"
@@ -53,6 +54,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "Conversation"
+      },
+      "chat_tool_call": {
+        "cancelled": "Cancelled"
       }
     },
     "ja": {
@@ -86,6 +90,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "会話"
+      },
+      "chat_tool_call": {
+        "cancelled": "中止"
       }
     },
     "pt": {
@@ -119,6 +126,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "Conversa"
+      },
+      "chat_tool_call": {
+        "cancelled": "Cancelado"
       }
     }
   },
