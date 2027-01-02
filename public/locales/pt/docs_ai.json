@@ -183,7 +183,7 @@
   "doc.terminal_intro": "Terminal renderiza entrada de comandos, saída, erros e linhas de informação em uma janela monospace escura. Suporta códigos de cor ANSI SGR, rolagem automática e ações opcionais de copiar/limpar.",
   "doc.terminal_kb_activate": "Ativar o botão em foco.",
   "doc.terminal_kb_tab": "Mover foco entre os botões Copiar e Limpar.",
-  "doc.terminal_practice_1": "Mantenha `autoScroll` habilitado enquanto o agente está em execução; desative quando o usuário rolar para inspecionar saída anterior.",
+  "doc.terminal_practice_1": "Mantenha `autoScroll` habilitado enquanto o agente está em execução. Ele pausa sozinho enquanto o usuário rolou para cima para ler saídas anteriores e retoma quando ele volta ao fim.",
   "doc.terminal_practice_2": "Defina um `height` explícito para limitar o crescimento vertical ao embutir o terminal em um layout restrito.",
   "doc.terminal_scenario_1_desc": "Saída de shell em streaming de um agente de IA construindo um projeto ou executando testes.",
   "doc.terminal_scenario_1_title": "Execução de Shell Agêntica",

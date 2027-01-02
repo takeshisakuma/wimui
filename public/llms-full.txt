@@ -3720,7 +3720,8 @@ where it is (nothing is set to `disabled`).
     - `lines: TerminalLine[]` = [] — Lines to display
     - `title: string` — Window title shown in header bar
     - `height: string | number` — Explicit height; omit to let the terminal grow with content
-    - `autoScroll: boolean` = true — Scroll to bottom when lines change
+    - `autoScroll: boolean` = true — Scroll to the bottom when lines change. Pauses while the reader has scrolled up, and resumes when they
+return to the bottom
     - `prompt: string` = "$" — Prompt prefix for input lines
     - `showCopy: boolean` = true — Whether to show the copy button
     - `showWindowControls: boolean` = false — Whether to show the three decorative window-control dots in the title bar (off by default: they do nothing and imitate one operating system)

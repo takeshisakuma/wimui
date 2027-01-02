@@ -96,7 +96,7 @@
     "streamingText_prop_components": "デフォルトの markdown コンポーネントレンダラーを上書きします",
     "streamingText_prop_content": "レンダリングする markdown テキストコンテンツ",
     "streamingText_prop_isStreaming": "true の場合、コンテンツの末尾に点滅するカーソルが表示されます",
-    "terminal_prop_autoScroll": "行が変化した時に最下部までスクロールします",
+    "terminal_prop_autoScroll": "行が変わったときに末尾までスクロールします。利用者が上へ戻っているあいだは止まり、末尾へ戻ると再開します",
     "terminal_prop_className": "追加の CSS クラス",
     "terminal_prop_height": "明示的な高さ。指定しないとターミナルがコンテンツに合わせて拡大します",
     "terminal_prop_lines": "表示する行",

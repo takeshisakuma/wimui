@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useLayoutEffect, useRef } from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
@@ -25,7 +25,10 @@ export interface TerminalProps extends React.ComponentPropsWithoutRef<"div"> {
   title?: string;
   /** Explicit height; omit to let the terminal grow with content */
   height?: string | number;
-  /** Scroll to bottom when lines change */
+  /**
+   * Scroll to the bottom when lines change. Pauses while the reader has scrolled up, and resumes when they
+   * return to the bottom
+   */
   autoScroll?: boolean;
   /** Prompt prefix for input lines */
   prompt?: string;
@@ -58,14 +61,15 @@ interface AnsiState {
   bold?: boolean;
 }
 
+const SGR = new RegExp(`${String.fromCharCode(27)}\\[([0-9;]*)m`, "g");
+
 function parseAnsi(text: string): React.ReactNode {
-  const RESET = new RegExp(`${String.fromCharCode(27)}\\[([0-9;]*)m`, "g");
   const parts: React.ReactNode[] = [];
   let cursor = 0;
   let state: AnsiState = {};
   let key = 0;
 
-  for (const match of text.matchAll(RESET)) {
+  for (const match of text.matchAll(SGR)) {
     if (match.index! > cursor) {
       parts.push(
         <span key={key++} style={{ color: state.color, fontWeight: state.bold ? "bold" : undefined }}>
@@ -104,6 +108,9 @@ function parseAnsi(text: string): React.ReactNode {
 
   return parts.length === 1 ? parts[0] : <>{parts}</>;
 }
+
+/** 末尾からこの距離（1 行ほど）までは、末尾を見ているとみなす */
+const BOTTOM_TOLERANCE = 24;
 
 /* ── Component ── */
 
@@ -144,16 +151,31 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
     const bodyRef = useRef<HTMLDivElement>(null);
     const bodyTabStop = useScrollTabStop(bodyRef);
 
-    useEffect(() => {
-      if (autoScroll && bodyRef.current) {
-        bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
-      }
+    // 利用者が上へ戻って読んでいるあいだは送らない（T503）。以前は、次の行が届くたびに末尾へ引き戻していた
+    const followingRef = useRef(true);
+    const prevAutoScrollRef = useRef(autoScroll);
+    const handleScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+      const { scrollHeight, scrollTop, clientHeight } = e.currentTarget;
+      followingRef.current = scrollHeight - scrollTop - clientHeight <= BOTTOM_TOLERANCE;
+    }, []);
+
+    // 描画と同じ回に送る。useEffect だと、行が増えてから送るまでの間に前の scroll が届き、上へ戻ったと読み違える
+    useLayoutEffect(() => {
+      const body = bodyRef.current;
+      if (!body) return;
+      // autoScroll を入れ直したときと、消して溢れなくなったときは、末尾を追うところから始める
+      const resumed = autoScroll && !prevAutoScrollRef.current;
+      prevAutoScrollRef.current = autoScroll;
+      if (resumed || body.scrollHeight <= body.clientHeight) followingRef.current = true;
+      if (autoScroll && followingRef.current) body.scrollTop = body.scrollHeight;
     }, [lines, autoScroll]);
 
     const handleCopy = useCallback(() => {
       const text = lines
         .map((l) => (l.type === "input" ? `${prompt} ${l.content}` : l.content))
-        .join("\n");
+        .join("\n")
+        // 色の制御コードは画面に出ない文字なので、貼り付けた先にも出さない（T503）
+        .replace(SGR, "");
       void copy(text);
     }, [lines, prompt, copy]);
 
@@ -202,7 +224,7 @@ export const Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(
 
         {/* スクロールするログは、はみ出しているときだけ Tab で止まる（T461・axe: scrollable-region-focusable。
             オーバーフローの有無はフォントメトリクス依存で CI Linux のみ発生し得る） */}
-        <div ref={bodyRef} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title ?? t("terminal.label"))} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={bodyTabStop}>
+        <div ref={bodyRef} onScroll={handleScroll} className={styles.body} role="log" aria-live="polite" aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? title ?? t("terminal.label"))} aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} tabIndex={bodyTabStop}>
           {lines.map((line, i) => (
             <div
               key={line.id ?? i}

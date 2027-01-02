@@ -96,7 +96,7 @@
     "streamingText_prop_components": "Override the default markdown component renderers",
     "streamingText_prop_content": "The markdown text content to render",
     "streamingText_prop_isStreaming": "When true, a blinking cursor is shown at the end of the content",
-    "terminal_prop_autoScroll": "Scroll to bottom when lines change",
+    "terminal_prop_autoScroll": "Scroll to the bottom when lines change. Pauses while the reader has scrolled up, and resumes when they return to the bottom",
     "terminal_prop_className": "Additional CSS class",
     "terminal_prop_height": "Explicit height; omit to let the terminal grow with content",
     "terminal_prop_lines": "Lines to display",
