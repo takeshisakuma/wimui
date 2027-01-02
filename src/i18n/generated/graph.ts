@@ -4,8 +4,11 @@ import type { WimNamespace } from "../instance";
 
 export type GraphKey =
   | "graph.controls"
+  | "graph.edge"
   | "graph.edge_help"
   | "graph.edge_help_select_only"
+  | "graph.edge_name"
+  | "graph.edge_name_labeled"
   | "graph.fit_view"
   | "graph.handle"
   | "graph.minimap"
@@ -13,6 +16,7 @@ export type GraphKey =
   | "graph.moved_left"
   | "graph.moved_right"
   | "graph.moved_up"
+  | "graph.node"
   | "graph.node_help"
   | "graph.node_help_no_delete"
   | "graph.node_help_no_move"
@@ -42,7 +46,11 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "moved_up": "Moved the selected node up. Position: x {{x}}, y {{y}}",
         "moved_down": "Moved the selected node down. Position: x {{x}}, y {{y}}",
         "moved_left": "Moved the selected node left. Position: x {{x}}, y {{y}}",
-        "moved_right": "Moved the selected node right. Position: x {{x}}, y {{y}}"
+        "moved_right": "Moved the selected node right. Position: x {{x}}, y {{y}}",
+        "node": "node",
+        "edge": "connection",
+        "edge_name": "{{source}} to {{target}}",
+        "edge_name_labeled": "{{label}}: {{source}} to {{target}}"
       }
     },
     "ja": {
@@ -63,7 +71,11 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "moved_up": "選択したノードを上に動かしました。位置: x {{x}}、y {{y}}",
         "moved_down": "選択したノードを下に動かしました。位置: x {{x}}、y {{y}}",
         "moved_left": "選択したノードを左に動かしました。位置: x {{x}}、y {{y}}",
-        "moved_right": "選択したノードを右に動かしました。位置: x {{x}}、y {{y}}"
+        "moved_right": "選択したノードを右に動かしました。位置: x {{x}}、y {{y}}",
+        "node": "ノード",
+        "edge": "接続線",
+        "edge_name": "{{source}}から{{target}}",
+        "edge_name_labeled": "{{label}}、{{source}}から{{target}}"
       }
     },
     "pt": {
@@ -84,7 +96,11 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "moved_up": "Nó selecionado movido para cima. Posição: x {{x}}, y {{y}}",
         "moved_down": "Nó selecionado movido para baixo. Posição: x {{x}}, y {{y}}",
         "moved_left": "Nó selecionado movido para a esquerda. Posição: x {{x}}, y {{y}}",
-        "moved_right": "Nó selecionado movido para a direita. Posição: x {{x}}, y {{y}}"
+        "moved_right": "Nó selecionado movido para a direita. Posição: x {{x}}, y {{y}}",
+        "node": "nó",
+        "edge": "conexão",
+        "edge_name": "{{source}} para {{target}}",
+        "edge_name_labeled": "{{label}}: {{source}} para {{target}}"
       }
     }
   },

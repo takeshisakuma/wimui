@@ -14699,7 +14699,11 @@
       "moved_up": "Moved the selected node up. Position: x {{x}}, y {{y}}",
       "moved_down": "Moved the selected node down. Position: x {{x}}, y {{y}}",
       "moved_left": "Moved the selected node left. Position: x {{x}}, y {{y}}",
-      "moved_right": "Moved the selected node right. Position: x {{x}}, y {{y}}"
+      "moved_right": "Moved the selected node right. Position: x {{x}}, y {{y}}",
+      "node": "node",
+      "edge": "connection",
+      "edge_name": "{{source}} to {{target}}",
+      "edge_name_labeled": "{{label}}: {{source}} to {{target}}"
     }
   }
 }

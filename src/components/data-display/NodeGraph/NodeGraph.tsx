@@ -24,7 +24,9 @@ import { PlusIcon, TrashIcon } from "@/icon";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
 import { useGraphLabels } from "../../_internal/useGraphLabels";
+import { useGraphNames } from "../../_internal/useGraphNames";
 import { useGraphEdgeTypes } from "../../_internal/graphEdgeTypes";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import { isComposingKey } from "../../_internal/composingKey";
 import styles from "./node-graph.module.scss";
 
@@ -139,6 +141,9 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
     // 案内は「Delete で削除」と言うので、別のキーに替えたときは言わない（T492）
     const canDelete = [resolvedDeleteKey].flat().includes("Delete");
     const graphLabels = useGraphLabels({ canSelect: true, canMove: nodesDraggable, canDelete });
+    const rootRef = useRef<HTMLDivElement>(null);
+    const mergedRef = useMergedRef(ref, rootRef);
+    useGraphNames(rootRef, nodes, edges);
     const graphEdgeTypes = useGraphEdgeTypes(edgeTypes);
     const [naming, setNaming] = useState(false);
     const [draft, setDraft] = useState("");
@@ -228,7 +233,7 @@ export const NodeGraph = React.forwardRef<HTMLDivElement, NodeGraphProps>(
 
     return (
       <div
-        ref={ref}
+        ref={mergedRef}
         className={classNames("wim-node-graph", styles.root, className)}
         role="region"
         aria-label={ariaLabel}

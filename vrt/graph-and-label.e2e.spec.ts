@@ -40,6 +40,22 @@ test("InteractiveGraph describes no keys, because none work", async ({ page }) =
   expect(await descriptions(page)).toEqual([""]);
 });
 
+// 名前が無く、「node」とだけ読まれていた（T496）
+for (const id of ["components-visualization-nodegraph--read-only", "components-ai-interactivegraph--default"]) {
+  test(`${id}: nodes and connections have translated names`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=locale:ja`);
+    await waitForStoryReady(page);
+    const nodes = page.locator(".react-flow__node");
+    const texts = await nodes.allInnerTexts();
+    expect(texts.length).toBeGreaterThan(2);
+    for (const [i, text] of texts.entries()) await expect(nodes.nth(i)).toHaveAccessibleName(text);
+    for (const node of await nodes.all()) await expect(node).toHaveAttribute("aria-roledescription", "ノード");
+    const edge = page.locator(".react-flow__edge").first();
+    await expect(edge).toHaveAttribute("aria-roledescription", "接続線");
+    await expect(edge).toHaveAccessibleName(new RegExp(`${texts[0]}から${texts[1]}$`));
+  });
+}
+
 // React Flow は線の文字の幅を 1 度しか測らない。書体があとから届くと、地が狭いまま残っていた（T490）
 test("NodeGraph: the background of an edge label fits the text after a late web font", async ({ page }) => {
   let release = () => {};
