@@ -492,3 +492,29 @@ export const MobileCardWithFooter: Story = {
     ),
   ],
 };
+
+/** 表題があるとき。カードになっても、表題は 1 行の幅を使う */
+export const MobileCardWithCaption: Story = {
+  args: { fullWidth: true, mobileCard: true },
+  decorators: MobileCardWithFooter.decorators,
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Table {...args}>
+        <caption>{t("story.pivottable_caption")}</caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>{t("story.pivottable_product")}</Table.Head>
+            <Table.Head>{t("story.pivottable_q1")}</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell label={t("story.pivottable_product")}>{t("story.pivottable_drip")}</Table.Cell>
+            <Table.Cell label={t("story.pivottable_q1")}>412</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    );
+  },
+};

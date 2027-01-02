@@ -198,3 +198,15 @@ export const NoIcon: Story = {
     intent: "info",
   },
 };
+
+/** 狭い幅。区切りの代わりに、題と説明を段で分ける */
+export const Narrow: Story = {
+  ...WithCloseAndAction,
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 390 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
