@@ -217,11 +217,18 @@ export interface ChatToolCallProps extends Omit<React.ComponentPropsWithoutRef<"
 }
 
 /** 文字列の引数と結果。長いと内側でスクロールするので、そのときだけ Tab で止まる（T461。CodeBlock と同じ） */
-const ToolCode = ({ children }: { children: string }) => {
+const ToolCode = ({ label, children }: { label: string; children: string }) => {
   const ref = React.useRef<HTMLPreElement>(null);
   const tabStop = useScrollTabStop(ref);
   return (
-    <pre ref={ref} className={styles.toolCode} tabIndex={tabStop}>
+    <pre
+      ref={ref}
+      className={styles.toolCode}
+      tabIndex={tabStop}
+      // 止まるときは名前も付ける。無いと、中身がまるごと名前の代わりに読まれる（T499）
+      role={tabStop === 0 ? "group" : undefined}
+      aria-label={tabStop === 0 ? label : undefined}
+    >
       {children}
     </pre>
   );
@@ -306,13 +313,13 @@ export const ChatToolCall = ({
           {input != null && (
             <div className={styles.toolSection}>
               <div className={styles.toolLabel}>{t("chat.tool_input")}</div>
-              {typeof input === "string" ? <ToolCode>{input}</ToolCode> : input}
+              {typeof input === "string" ? <ToolCode label={t("chat.tool_input")}>{input}</ToolCode> : input}
             </div>
           )}
           {output != null && (
             <div className={styles.toolSection}>
               <div className={styles.toolLabel}>{t("chat.tool_output")}</div>
-              {typeof output === "string" ? <ToolCode>{output}</ToolCode> : output}
+              {typeof output === "string" ? <ToolCode label={t("chat.tool_output")}>{output}</ToolCode> : output}
             </div>
           )}
         </div>

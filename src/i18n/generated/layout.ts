@@ -4,7 +4,8 @@ import type { WimNamespace } from "../instance";
 
 export type LayoutKey =
   | "a11y.sidebar_drawer"
-  | "a11y.toolbar_more";
+  | "a11y.toolbar_more"
+  | "scroll_area.label";
 
 export const layoutNs: WimNamespace<"layout", LayoutKey> = {
   name: "layout",
@@ -13,18 +14,27 @@ export const layoutNs: WimNamespace<"layout", LayoutKey> = {
       "a11y": {
         "toolbar_more": "Show hidden tools ({{count}})",
         "sidebar_drawer": "Navigation"
+      },
+      "scroll_area": {
+        "label": "Scrollable area"
       }
     },
     "ja": {
       "a11y": {
         "toolbar_more": "省略したツールを表示（{{count}} 件）",
         "sidebar_drawer": "ナビゲーション"
+      },
+      "scroll_area": {
+        "label": "スクロールできる領域"
       }
     },
     "pt": {
       "a11y": {
         "toolbar_more": "Mostrar ferramentas ocultas ({{count}})",
         "sidebar_drawer": "Navegação"
+      },
+      "scroll_area": {
+        "label": "Área rolável"
       }
     }
   },

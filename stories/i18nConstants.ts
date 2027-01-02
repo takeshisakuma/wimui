@@ -86,5 +86,6 @@ export const ALL_NAMESPACES = [
   "graph",
   "layout",
   "navigation",
+  "overlay",
   "password"
 ];

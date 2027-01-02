@@ -2,5 +2,8 @@
   "a11y": {
     "toolbar_more": "省略したツールを表示（{{count}} 件）",
     "sidebar_drawer": "ナビゲーション"
+  },
+  "scroll_area": {
+    "label": "スクロールできる領域"
   }
 }

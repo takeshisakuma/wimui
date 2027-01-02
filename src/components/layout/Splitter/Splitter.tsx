@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { layoutNs } from "@/i18n/generated/layout";
 import classNames from "classnames";
 import styles from "./splitter.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
@@ -266,6 +267,7 @@ const SplitterPanel = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMergedRef(ref, panelRef);
   const tabStop = useScrollTabStop(panelRef, { watchChildren: true });
+  const { t } = useWimTranslation(layoutNs);
   return (
     <div
       className={classNames(styles.panel, className)}
@@ -275,6 +277,10 @@ const SplitterPanel = ({
         flex: size !== undefined ? `0 0 ${size}%` : "1 1 0%",
       }}
       tabIndex={tabStop}
+      // 止まるときは名前も付ける。無いと、中身がまるごと名前の代わりに読まれる（T499）。
+      // 中身は利用者の画面なので、何の枠かは aria-label で渡してもらう
+      role={tabStop === 0 ? "group" : undefined}
+      aria-label={tabStop === 0 && !props["aria-labelledby"] ? t("scroll_area.label") : undefined}
       {...props}
       ref={mergedRef}
     >

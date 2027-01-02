@@ -2,6 +2,7 @@ import React, { useCallback, useId } from "react";
 import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
+import { aiNs } from "@/i18n/generated/ai";
 import { Icon } from "../../media/Icon/Icon";
 import { CopyIcon, CheckIcon, ChevronDownIcon } from "@/icon";
 import { useCopyFeedback } from "../../_internal/useCopyFeedback";
@@ -51,7 +52,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     },
     ref
   ) => {
-    const { t } = useWimTranslation(formNs);
+    const { t } = useWimTranslation([formNs, aiNs]);
     const { copied, copy, region } = useCopyFeedback(t("code_block.copied_label"));
     const [expanded, setExpanded] = React.useState(false);
     const bodyId = useId();
@@ -118,6 +119,9 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
           )}
           // 横スクロール領域はキーボードで到達可能にする（axe: scrollable-region-focusable）
           tabIndex={bodyTabStop}
+          // 止まるときは名前も付ける。無いと、コードがまるごと名前の代わりに読まれる（T499）
+          role={bodyTabStop === 0 ? "group" : undefined}
+          aria-label={bodyTabStop === 0 ? (filename ?? t("code_block.label")) : undefined}
           style={
             isCollapsible && !expanded
               ? ({ "--_max-lines": maxLines } as React.CSSProperties)

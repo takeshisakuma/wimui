@@ -6,6 +6,10 @@ export type AiKey =
   | "ai_label.name"
   | "ai_label.text"
   | "chat_input.placeholder"
+  | "code_block.label"
+  | "code_diff_viewer.after"
+  | "code_diff_viewer.before"
+  | "code_diff_viewer.unified"
   | "thought_process.title"
   | "usage_meter.label"
   | "usage_meter.unit"
@@ -29,6 +33,14 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "label": "Tokens",
         "unit": "tokens",
         "used_of_max": "{{label}}: {{used}} of {{max}}"
+      },
+      "code_diff_viewer": {
+        "before": "Code before",
+        "after": "Code after",
+        "unified": "Code changes"
+      },
+      "code_block": {
+        "label": "Code"
       }
     },
     "ja": {
@@ -46,6 +58,14 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "label": "トークン",
         "unit": "トークン",
         "used_of_max": "{{label}}: {{max}} 中 {{used}}"
+      },
+      "code_diff_viewer": {
+        "before": "変更前のコード",
+        "after": "変更後のコード",
+        "unified": "コードの差分"
+      },
+      "code_block": {
+        "label": "コード"
       }
     },
     "pt": {
@@ -63,6 +83,14 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "label": "Tokens",
         "unit": "tokens",
         "used_of_max": "{{label}}: {{used}} de {{max}}"
+      },
+      "code_diff_viewer": {
+        "before": "Código antes",
+        "after": "Código depois",
+        "unified": "Alterações de código"
+      },
+      "code_block": {
+        "label": "Código"
       }
     }
   },

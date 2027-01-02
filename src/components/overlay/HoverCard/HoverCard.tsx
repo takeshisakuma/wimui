@@ -1,4 +1,4 @@
-import React, { useState, ReactNode } from "react";
+import React, { useEffect, useRef, useState, ReactNode } from "react";
 import {
   useFloating,
   useHover,
@@ -9,9 +9,13 @@ import {
 } from "@floating-ui/react";
 import classNames from "classnames";
 import { useEscapeLayer } from "../../_internal/escapeStack";
+import { useAnnounce } from "../../_internal/useAnnounce";
 import { useInlineFloating } from "../../_internal/useInlineFloating";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./hover-card.module.scss";
+
+/** 引き金の名前を読み終える前に書き込むと、かき消されて読まれない（FileUpload で実測した間） */
+const ANNOUNCE_DELAY_MS = 700;
 
 /**
  * ホバーの開閉は Floating UI に委ねる（**位置決めは委ねない**）。
@@ -35,11 +39,13 @@ import styles from "./hover-card.module.scss";
 const HoverCardContext = React.createContext<{
   isOpen: boolean;
   refs: ReturnType<typeof useFloating>["refs"] | null;
+  cardRef: React.RefObject<HTMLDivElement | null> | null;
   getReferenceProps: (props?: React.HTMLProps<Element>) => Record<string, unknown>;
   getFloatingProps: (props?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
 }>({
   isOpen: false,
   refs: null,
+  cardRef: null,
   getReferenceProps: () => ({}),
   getFloatingProps: () => ({}),
 });
@@ -108,11 +114,34 @@ const HoverCardInner = ({
 
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus]);
 
+  // キーボードで開いたカードの中身を、読み上げに届ける（T499）。開いたときに `aria-describedby` を
+  // 付ける形では、ナレーターで読まれなかった（2027-01-02 に実機で確認。同じ付け方の Tooltip は読まれた。
+  // 引き金が、あちらはボタン・こちらは役割の無い div という違いはあるが、原因は切り分けていない）。ホバーで開いたときは告げない（ポインタの下の文字は、読み上げソフトが自分で読む）
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { announce, clear, region } = useAnnounce();
+  const wasOpen = useRef(isOpen);
+  useEffect(() => {
+    if (wasOpen.current === isOpen) return;
+    wasOpen.current = isOpen;
+    const card = cardRef.current;
+    const trigger = refs.domReference.current;
+    // innerText は段落の境目に改行が入る（textContent は前後の語がくっつく）。jsdom には無い
+    const text = (card?.innerText ?? card?.textContent ?? "").replace(/\s+/g, " ").trim();
+    if (isOpen && text && trigger?.contains(document.activeElement)) {
+      announce(text, { delay: ANNOUNCE_DELAY_MS });
+    } else {
+      clear();
+    }
+  }, [isOpen, refs, announce, clear]);
+
   return (
     <HoverCardContext.Provider
-      value={{ isOpen, refs, getReferenceProps, getFloatingProps }}
+      value={{ isOpen, refs, cardRef, getReferenceProps, getFloatingProps }}
     >
-      <div className={classNames("wim-hover-card", styles.root, className)}>{children}</div>
+      <div className={classNames("wim-hover-card", styles.root, className)}>
+        {children}
+        {region}
+      </div>
     </HoverCardContext.Provider>
   );
 };
@@ -180,12 +209,12 @@ export const HoverCardContent = ({
   sideOffset,
   ...props
 }: HoverCardContentProps & React.HTMLAttributes<HTMLDivElement>) => {
-  const { isOpen, refs, getFloatingProps } = React.useContext(HoverCardContext);
+  const { isOpen, refs, cardRef, getFloatingProps } = React.useContext(HoverCardContext);
 
   // 画面の端からはみ出す分だけ、内側へ寄せる（T342）。向きは、利用者が `side` で決めるので変えない ──
   // 使うのは横のずれだけ（基準と面の両方に、このカードを渡す）。
   const { setReference, setFloating, floatingProps } = useInlineFloating({ open: isOpen });
-  const setRefs = useMergedRef<HTMLDivElement>(refs?.setFloating, setReference, setFloating);
+  const setRefs = useMergedRef<HTMLDivElement>(refs?.setFloating, cardRef, setReference, setFloating);
 
   if (!isOpen) return null;
 

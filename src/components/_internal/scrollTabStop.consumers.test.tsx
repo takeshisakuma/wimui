@@ -19,7 +19,7 @@ const cases: [string, ReactElement, () => HTMLElement, string | null][] = [
   ["CodeBlock", <CodeBlock key="c" code="const a = 1" />, () => screen.getByText("const a = 1").closest("pre")!.parentElement!, null],
   ["CodeDiffViewer", <CodeDiffViewer key="d" before="a" after="b" />, () => document.querySelector<HTMLElement>(".body")!, null],
   ["ChatToolCall", <ChatToolCall key="t" name="ping" input="payload" defaultExpanded />, () => screen.getByText("payload"), null],
-  ["Terminal", <Terminal key="e" lines={[{ content: "ok" }]} />, () => screen.getByRole("log"), null],
+  ["Terminal", <Terminal key="e" title="Build" lines={[{ content: "ok" }]} />, () => screen.getByRole("log"), null],
   // 本文へ飛ぶリンクの飛び先なので、Tab では止まらなくても、フォーカスは受け取る
   ["AppShell", <AppShell key="a">Body</AppShell>, () => screen.getByRole("main"), "-1"],
   ["Kanban", <KanbanBoard key="k" columns={[]} aria-label="Board" />, () => screen.getByRole("region", { name: "Board" }), null],
@@ -40,5 +40,15 @@ describe("scroll containers are Tab stops only while they overflow", () => {
     contentWidth = 300;
     rerender(<div>{element}</div>);
     expect(target()).toHaveAttribute("tabindex", "0");
+  });
+
+  // Tab で止まるのに役割も名前も無いと、中身がまるごと名前の代わりに読まれる（T499）。
+  // 本文の領域（AppShell の main）は、ランドマークとして伝わるので名前は要らない
+  it.each(cases.filter(([name]) => name !== "AppShell"))("%s has a role and a name while it is a stop", (_name, element, target) => {
+    contentWidth = 300;
+    render(element);
+    expect(target()).toHaveAttribute("tabindex", "0");
+    expect(target()).toHaveAttribute("role");
+    expect(target()).toHaveAccessibleName();
   });
 });

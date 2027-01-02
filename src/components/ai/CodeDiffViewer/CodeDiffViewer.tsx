@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { diffLines, type Change } from "diff";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
+import { aiNs } from "@/i18n/generated/ai";
 import { Icon } from "../../media/Icon/Icon";
 import { BREAKPOINTS } from "@/hooks/useBreakpoint";
 import { AlignJustifyIcon, CheckIcon, CloseIcon, ColumnsIcon, CopyIcon, SpinnerIcon } from "@/icon";
@@ -151,12 +152,19 @@ function SplitRow({ line }: { line: SplitLine }) {
  * - Managed by: App consumption
  * - Scroll lock: No
  */
-/** 横にスクロールする器。はみ出しているときだけ Tab で止まる（T461。axe: scrollable-region-focusable） */
-const ScrollPane = ({ className, children }: { className?: string; children: React.ReactNode }) => {
+/** 横にスクロールする器。はみ出しているときだけ Tab で止まる（T461。axe: scrollable-region-focusable）。
+ * 止まるときは名前も付ける。無いと、コードがまるごと名前の代わりに読まれる（T499） */
+const ScrollPane = ({ className, label, children }: { className?: string; label: string; children: React.ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
   const tabStop = useScrollTabStop(ref);
   return (
-    <div ref={ref} className={className} tabIndex={tabStop}>
+    <div
+      ref={ref}
+      className={className}
+      tabIndex={tabStop}
+      role={tabStop === 0 ? "group" : undefined}
+      aria-label={tabStop === 0 ? label : undefined}
+    >
       {children}
     </div>
   );
@@ -179,7 +187,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
     },
     ref
   ) => {
-    const { t } = useWimTranslation(formNs);
+    const { t } = useWimTranslation([formNs, aiNs]);
     const { copied, copy, region } = useCopyFeedback(t("code_diff_viewer.copied_label"));
 
     // 器が狭い間は unified、広ければ `view` の値。manualView は利用者がボタンで選んだ値で、境目をまたいだら捨てる。
@@ -294,7 +302,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
           </div>
         </div>
 
-        <ScrollPane className={styles.body}>
+        <ScrollPane className={styles.body} label={t("code_diff_viewer.unified")}>
           {currentView === "unified" ? (
             <div className={styles.unified}>
               {unifiedLines.map((line, i) => (
@@ -303,13 +311,13 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
             </div>
           ) : (
             <div className={styles.split}>
-              <ScrollPane className={styles.splitPane}>
+              <ScrollPane className={styles.splitPane} label={t("code_diff_viewer.before")}>
                 {splitLines.left.map((line, i) => (
                   <SplitRow key={i} line={line} />
                 ))}
               </ScrollPane>
               <div className={styles.splitDivider} aria-hidden="true" />
-              <ScrollPane className={styles.splitPane}>
+              <ScrollPane className={styles.splitPane} label={t("code_diff_viewer.after")}>
                 {splitLines.right.map((line, i) => (
                   <SplitRow key={i} line={line} />
                 ))}

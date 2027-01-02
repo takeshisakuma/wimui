@@ -235,6 +235,61 @@ describe("ContextMenu", () => {
     });
   });
 
+  // Chrome は Shift+F10 とメニューキーを、要素の中央の座標で届ける（T499）
+  it.each([
+    ["Shift+F10", { key: "F10", shiftKey: true }, 0],
+    ["the Menu key", { key: "ContextMenu" }, 0],
+    ["assistive technology (button -1)", null, -1],
+  ])("moves focus to the first item when opened with %s", async (_, key, button) => {
+    render(
+      <ContextMenu menu={<ContextMenuItem>Item 1</ContextMenuItem>}>
+        <div data-testid="trigger">Trigger</div>
+      </ContextMenu>,
+    );
+
+    const container = screen.getByTestId("context-menu-trigger");
+    container.focus();
+    if (key) fireEvent.keyDown(container, key);
+    fireEvent.contextMenu(container, { clientX: 640, clientY: 360, button });
+
+    await waitFor(() => expect(screen.getByRole("menuitem")).toHaveFocus());
+  });
+
+  it("leaves focus where it was when opened with the pointer, even after a menu key", async () => {
+    render(
+      <ContextMenu menu={<ContextMenuItem>Item 1</ContextMenuItem>}>
+        <div data-testid="trigger">Trigger</div>
+      </ContextMenu>,
+    );
+
+    const container = screen.getByTestId("context-menu-trigger");
+    container.focus();
+    fireEvent.keyDown(container, { key: "ContextMenu" });
+    fireEvent.pointerDown(container, { button: 2 });
+    fireEvent.contextMenu(container, { clientX: 640, clientY: 360, button: 2 });
+
+    await waitFor(() => expect(screen.getByRole("menuitem")).toBeInTheDocument());
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(container).toHaveFocus();
+  });
+
+  it("describes how to open the menu, unless it is disabled", () => {
+    const { rerender } = render(
+      <ContextMenu menu={null}>
+        <div>Trigger</div>
+      </ContextMenu>,
+    );
+    const container = screen.getByTestId("context-menu-trigger");
+    expect(container).toHaveAttribute("aria-description", expect.stringMatching(/Shift\+F10|context_menu/));
+
+    rerender(
+      <ContextMenu disabled menu={null}>
+        <div>Trigger</div>
+      </ContextMenu>,
+    );
+    expect(container).not.toHaveAttribute("aria-description");
+  });
+
   it("opens menu with Space key", async () => {
     render(
       <ContextMenu menu={<ContextMenuItem>Item 1</ContextMenuItem>}>

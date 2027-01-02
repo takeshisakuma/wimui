@@ -11,6 +11,7 @@ import type { FormKey } from "./form";
 import type { GraphKey } from "./graph";
 import type { LayoutKey } from "./layout";
 import type { NavigationKey } from "./navigation";
+import type { OverlayKey } from "./overlay";
 import type { PasswordKey } from "./password";
 
 export type WimI18nKey =
@@ -32,5 +33,7 @@ export type WimI18nKey =
   | `layout:${LayoutKey}`
   | NavigationKey
   | `navigation:${NavigationKey}`
+  | OverlayKey
+  | `overlay:${OverlayKey}`
   | PasswordKey
   | `password:${PasswordKey}`;

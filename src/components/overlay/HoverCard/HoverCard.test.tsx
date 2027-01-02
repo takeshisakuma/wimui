@@ -253,6 +253,8 @@ describe("HoverCard", () => {
 
   it("closes only the card, not the dialog around it, on the first Escape", () => {
     const onDialogChange = vi.fn();
+    // ダイアログが引き金へフォーカスを移すので、中身は告知の領域にも書かれる
+    const card = { ignore: "[role=status]" };
     render(
       <OverlayBase open onOpenChange={onDialogChange}>
         <HoverCard openDelay={0}>
@@ -263,10 +265,10 @@ describe("HoverCard", () => {
     );
     fireEvent.mouseEnter(screen.getByText("Trigger"));
     act(() => { vi.runAllTimers(); });
-    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(screen.getByText("Content", card)).toBeInTheDocument();
 
     fireEvent.keyDown(document.body, { key: "Escape" });
-    expect(screen.queryByText("Content")).not.toBeInTheDocument();
+    expect(screen.queryByText("Content", card)).not.toBeInTheDocument();
     expect(onDialogChange).not.toHaveBeenCalled();
 
     fireEvent.keyDown(document.body, { key: "Escape" });
@@ -318,5 +320,46 @@ describe("HoverCard", () => {
     );
     // 渡さなければ、CSS の既定（--wim-spacing-md）のまま
     expect(screen.getByText("Card").style.getPropertyValue("--wim-hover-card-offset")).toBe("");
+  });
+
+  // aria-describedby では届かなかった（実機のナレーターで確認。T499）
+  it("announces the card when focus opens it, from a region that was there before", () => {
+    render(
+      <HoverCard>
+        <HoverCardTrigger>Trigger</HoverCardTrigger>
+        <HoverCardContent>Card</HoverCardContent>
+      </HoverCard>,
+    );
+    const region = screen.getByRole("status");
+    expect(region).toBeEmptyDOMElement();
+
+    act(() => screen.getByText("Trigger").focus());
+    expect(screen.getByText("Card")).toBeInTheDocument();
+    expect(region).toBeEmptyDOMElement();
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(region).toHaveTextContent("Card");
+
+    act(() => screen.getByText("Trigger").blur());
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(region).toBeEmptyDOMElement();
+  });
+
+  it("does not announce a card that the pointer opened", () => {
+    render(
+      <HoverCard openDelay={0}>
+        <HoverCardTrigger>Trigger</HoverCardTrigger>
+        <HoverCardContent>Card</HoverCardContent>
+      </HoverCard>,
+    );
+    fireEvent.mouseEnter(screen.getByText("Trigger"));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByText("Card")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 });

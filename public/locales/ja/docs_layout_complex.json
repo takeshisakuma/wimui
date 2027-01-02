@@ -76,7 +76,7 @@
     "masonry_spacing_adj": "スペーシングの調整",
     "masonry_spacing_adj_desc": "spacing プロパティを使用して、要素間の距離を調整できます。",
     "masonry_title": "要素を効率的に配置するメイソンリーレイアウト",
-    "splitter_a11y_desc": "ドラッグ用のハンドルは role=\"separator\" で、aria-orientation と名前を持ち、フォーカス可能です。そのためペインの大きさはドラッグだけでなく矢印キーでも変えられます。この組み合わせ（tabIndex と aria-value 系を持つ separator）は ARIA 1.2 ではフォーカス可能なウィジェットとして正しいのですが、jsx-a11y はこの形を認識せず誤検出します。リンタに合わせて意味論を変えるのではなく、その要素でだけ規則を無効化し、理由をコメントで残しています。",
+    "splitter_a11y_desc": "ドラッグ用のハンドルは role=\"separator\" で、aria-orientation と名前を持ち、フォーカス可能です。そのためペインの大きさはドラッグだけでなく矢印キーでも変えられます。この組み合わせ（tabIndex と aria-value 系を持つ separator）は ARIA 1.2 ではフォーカス可能なウィジェットとして正しいのですが、jsx-a11y はこの形を認識せず誤検出します。リンタに合わせて意味論を変えるのではなく、その要素でだけ規則を無効化し、理由をコメントで残しています。中身がはみ出したパネルは Tab で止まり、role=\"group\" と既定の名前「スクロールできる領域」を持ちます。何のパネルかは、パネルの aria-label で渡してください。",
     "splitter_best_practice_1": "それぞれの `Splitter.Panel` に `minSize` を付けます。付けないと、幅が 0 になるまで動かせるので、中身が消えたように見えます。",
     "splitter_best_practice_2": "狭い画面では、2 つに分けず、縦に積むか切り替えにします。割合で分けるので、スマートフォンでは、どちらも読めない幅になります。",
     "splitter_choice_alt_when": "幅の割合が決まっていて、動かす必要が無いとき。",

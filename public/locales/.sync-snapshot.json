@@ -2117,7 +2117,7 @@
     "doc.codeblock_a11y_1": "The copy button has a descriptive aria-label which updates when the content is successfully copied.",
     "doc.codeblock_a11y_2": "The code content is wrapped in a <pre> and <code> tag for semantic correctness.",
     "doc.codeblock_a11y_3": "Line numbers are user-select: none to prevent them from being included in manual text selections.",
-    "doc.codeblock_a11y_4": "All buttons are focusable and support keyboard activation.",
+    "doc.codeblock_a11y_4": "All buttons are focusable and support keyboard activation. When the code overflows, its frame becomes a tab stop and a role=\"group\" named after filename, or \"Code\" without one.",
     "doc.codeblock_choice_inline": "Inline code within text",
     "doc.codeblock_choice_self_long": "Displaying long files or logs",
     "doc.codeblock_choice_self_short": "Displaying short snippets of code",
@@ -2141,6 +2141,7 @@
     "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output.",
     "doc.codediff_a11y_3": "The copy button label changes to Copied! after activation and reverts after 2s.",
     "doc.codediff_a11y_4": "View-toggle buttons use aria-pressed to reflect the active view for assistive technology.",
+    "doc.codediff_a11y_5": "When the code is wider than its frame, the frame becomes a tab stop and a role=\"group\" named \"Code before\", \"Code after\" or, in the unified view, \"Code changes\".",
     "doc.codediff_choice_ai": "AI-proposed code change with approve/reject",
     "doc.codediff_choice_codeblock": "Display code without changes",
     "doc.codediff_choice_json": "Compare two JSON payloads",
@@ -3310,7 +3311,7 @@
       "charts_scenario_report_desc": "Visualizing monthly trends in sales, user growth, or resource consumption.",
       "charts_scenario_report_title": "Monthly Reports",
       "charts_treemap_desc": "Displays hierarchical data using nested rectangles.",
-      "chatui_a11y_desc": "The composer sends on Enter and inserts a newline on Shift+Enter, which is the convention people expect from a chat box but is not something a screen reader can discover, so state it in the surrounding copy if the surface is unfamiliar. The icon-only controls for attaching a file and sending take their names from the translations rather than from the glyph. Message bubbles are plain content: give the transcript region a name and, when messages arrive without the user acting, announce them through a live region you control. When several replies carry an AIResponseFeedback, pass each one an aria-label that says which reply it rates; its buttons have the same names in every reply.",
+      "chatui_a11y_desc": "The composer sends on Enter and inserts a newline on Shift+Enter, which is the convention people expect from a chat box but is not something a screen reader can discover, so state it in the surrounding copy if the surface is unfamiliar. The icon-only controls for attaching a file and sending take their names from the translations rather than from the glyph. Message bubbles are plain content: give the transcript region a name and, when messages arrive without the user acting, announce them through a live region you control. When several replies carry an AIResponseFeedback, pass each one an aria-label that says which reply it rates; its buttons have the same names in every reply. Long tool arguments and results that scroll are role=\"group\" tab stops named \"Input\" and \"Output\".",
       "chatui_avatar_props": "ChatAvatar Props",
       "chatui_avatar_sizes": "Avatar Sizes",
       "chatui_basic_ui": "Basic Chat Interface",
@@ -7633,7 +7634,7 @@
       "masonry_spacing_adj": "Adjusting Spacing",
       "masonry_spacing_adj_desc": "Adjust distance between elements with the spacing property.",
       "masonry_title": "Masonry layout for efficient element placement",
-      "splitter_a11y_desc": "The drag handle is role=\"separator\" with aria-orientation and a name, and it is focusable, so the panes can be resized with the arrow keys and not only by dragging. That combination — a separator with tabIndex and aria-value attributes — is a focusable widget under ARIA 1.2, but jsx-a11y does not recognise the pattern and flags it, so the rule is disabled at that element with a comment rather than the semantics being changed to satisfy the linter.",
+      "splitter_a11y_desc": "The drag handle is role=\"separator\" with aria-orientation and a name, and it is focusable, so the panes can be resized with the arrow keys and not only by dragging. That combination — a separator with tabIndex and aria-value attributes — is a focusable widget under ARIA 1.2, but jsx-a11y does not recognise the pattern and flags it, so the rule is disabled at that element with a comment rather than the semantics being changed to satisfy the linter. A panel whose content overflows becomes a tab stop and a role=\"group\" named \"Scrollable area\"; pass aria-label to the panel to say what it holds.",
       "splitter_best_practice_1": "Give each `Splitter.Panel` a `minSize`. Without it a panel can be dragged down to nothing, and its content seems to have disappeared.",
       "splitter_best_practice_2": "On narrow screens, stack the panels or switch between them instead. The space is split by percentage, so on a phone neither side is wide enough to read.",
       "splitter_choice_alt_when": "When the proportions are set and nothing needs to be dragged.",
@@ -8610,7 +8611,7 @@
       "contextmenu_feat_3_desc": "Easily disable any item or the entire menu based on permissions.",
       "contextmenu_feat_4": "Grouping and Dividers",
       "contextmenu_feat_4_desc": "Keep complex menus organized and easy to scan.",
-      "contextmenu_keyboard_desc": "Arrow keys navigate menu items. Typing a letter moves to the item that starts with it. Enter or Space activates the focused item and closes the menu. Escape closes the menu.",
+      "contextmenu_keyboard_desc": "With focus on the region, Shift+F10, the Menu key, Enter or Space opens the menu and moves focus to the first item; screen readers announce Shift+F10 only, because Narrator keeps Enter for itself. Arrow keys navigate menu items. Typing a letter moves to the item that starts with it. Enter or Space activates the focused item and closes the menu. Escape closes the menu.",
       "contextmenu_long_desc_1": "A component for showing context-sensitive menus on right-click. Useful for secondary actions like file operations.",
       "contextmenu_note": "Right-click context menus may not be fully supported on mobile. Consider using BottomSheet as an alternative.",
       "contextmenu_scenario_1": "Integrating ContextMenu into workflows for data collection or display.",
@@ -8698,7 +8699,7 @@
       "hovercard_feat_interaction": "Interaction",
       "hovercard_feat_interaction_desc": "HoverCards are designed for hovering over the displayed content itself or clicking links within it.",
       "hovercard_feat_interaction_rich": "Enhanced interactivity including links, media, and nested buttons.",
-      "hovercard_keyboard_desc": "Tab focuses the trigger element. The hover card appears when the trigger receives focus. Escape closes the card. Focus is not trapped inside the card.",
+      "hovercard_keyboard_desc": "Tab focuses the trigger element. The hover card appears when the trigger receives focus. Its content is then announced to screen readers through a status region. Escape closes the card. Focus is not trapped inside the card.",
       "hovercard_long_desc": "A component to display additional information when hovered.",
       "hovercard_pc_only": "PC Only",
       "hovercard_pc_only_desc": "This component is designed primarily for PCs as it assumes pointer hover operations. It may not work as intended on touch devices.",
@@ -11758,7 +11759,7 @@
       "qrcode_var_logo": "With Logo Image",
       "qrcode_var_logo_desc": "Use imageSettings to place a logo image in the center of the QR code.",
       "qrcode_var_size_desc": "You can specify the width and height of the QR code with the size prop.",
-      "scrollarea_a11y_desc": "The scrolling region is tabIndex 0, so it is reachable by keyboard and can be scrolled with the arrow keys and Page Up / Page Down. This matters because a region that scrolls but cannot receive focus is unreachable for anyone not using a pointer. Note that the region becomes a tab stop even when its content is entirely static, so do not wrap content that already fits.",
+      "scrollarea_a11y_desc": "The scrolling region is tabIndex 0, so it is reachable by keyboard and can be scrolled with the arrow keys and Page Up / Page Down. This matters because a region that scrolls but cannot receive focus is unreachable for anyone not using a pointer. Note that the region becomes a tab stop even when its content is entirely static, so do not wrap content that already fits. The region is a role=\"group\" named \"Scrollable area\"; pass aria-label (or aria-labelledby) to say what it holds, such as \"Terms of use\".",
       "scrollarea_best_practice_1": "Use ScrollArea for internal regions with high content density, like file explorers or sidebar navigation menus.",
       "scrollarea_best_practice_2": "Set a fixed height or max-height on the ScrollArea to trigger the custom scrollbar behavior.",
       "scrollarea_choice_alt_when": "When browser-native scrollbars are sufficient or preferred for specific accessibility reasons (use a standard Box with overflow: auto instead).",
@@ -14595,6 +14596,9 @@
     "a11y": {
       "toolbar_more": "Show hidden tools ({{count}})",
       "sidebar_drawer": "Navigation"
+    },
+    "scroll_area": {
+      "label": "Scrollable area"
     }
   },
   "docs_guide_hooks": {
@@ -14640,6 +14644,14 @@
       "label": "Tokens",
       "unit": "tokens",
       "used_of_max": "{{label}}: {{used}} of {{max}}"
+    },
+    "code_diff_viewer": {
+      "before": "Code before",
+      "after": "Code after",
+      "unified": "Code changes"
+    },
+    "code_block": {
+      "label": "Code"
     }
   },
   "charts": {
@@ -14706,6 +14718,11 @@
       "edge": "connection",
       "edge_name": "{{source}} to {{target}}",
       "edge_name_labeled": "{{label}}: {{source}} to {{target}}"
+    }
+  },
+  "overlay": {
+    "context_menu": {
+      "how_to_open": "Press Shift+F10 to open the menu"
     }
   }
 }

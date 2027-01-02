@@ -25,6 +25,8 @@ import { BaseListItem } from "../../_internal/BaseListItem";
 import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_internal/typeahead";
 import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useMergedRef } from "../../../hooks/useMergedRef";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { overlayNs } from "@/i18n/generated/overlay";
 import styles from "./context-menu.module.scss";
 
 export type ContextMenuProps = {
@@ -66,6 +68,9 @@ const ContextMenuInner = ({
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+  const { t } = useWimTranslation(overlayNs);
+  // 直前の操作が、メニューを開くキー（Shift+F10・メニューキー）だったか（T499）
+  const menuKeyRef = useRef(false);
 
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -150,13 +155,18 @@ const ContextMenuInner = ({
     // 無効のときは、ブラウザのメニューをそのまま出す（止めると、右クリックで何も起きない）
     if (disabled) return;
     e.preventDefault();
-    // Default context menu triggered by keyboard usually has clientX/Y as 0 or center of element
-    const isKeyboard = e.clientX === 0 && e.clientY === 0;
+    // Shift+F10 とメニューキーは、Chrome では要素の中央の座標で届く。座標だけで見分けるとマウスと
+    // 取り違え、フォーカスがメニューに入らず項目を選べない（T499）。button が -1 なのは、キーや支援技術から開いたとき
+    const isKeyboard =
+      menuKeyRef.current || e.button === -1 || (e.clientX === 0 && e.clientY === 0);
+    menuKeyRef.current = false;
     openMenu(e.clientX, e.clientY, isKeyboard);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
+    // 領域の中のボタンなどから開いたときも数えるので、下の target の判定より先に見る
+    menuKeyRef.current = e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey);
     // 領域そのものにフォーカスがあるときだけ開く。メニューは Portal の中でも、React のイベントは
     // この引き金まで伝わるので、項目の上の Enter / 空白で開き直して先頭へ戻ってしまう（T425）。
     // 領域の中のボタンや入力欄のキーも、ここで止めると、その要素が押せず文字も打てない（7-4）
@@ -190,6 +200,13 @@ const ContextMenuInner = ({
       )}
       onContextMenu={handleContextMenu}
       onKeyDown={handleKeyDown}
+      onPointerDown={() => {
+        menuKeyRef.current = false;
+      }}
+      // 見た目にも役割にも「メニューがある」手がかりが無いので、開き方を説明として読ませる（T499）。
+      // Enter は案内しない ── ナレーターは Enter を自分の操作に使い、ここまで届かない（2027-01-02 に実機で確認）。
+      // asChild で `<tr>` などに載ることがあり、隠した文字の要素は足せないので、属性で渡す
+      aria-description={disabled ? undefined : t("context_menu.how_to_open")}
       // role="button" を付けると内包する任意の children（Button 等）で
       // nested-interactive 違反になるため、フォーカス可能な汎用領域に留める
       // （aria-haspopup はロール無しでは不許可属性なので付けない）

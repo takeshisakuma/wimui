@@ -9564,6 +9564,9 @@
     "ScrollPane.className": {
       "type": "string"
     },
+    "ScrollPane.label": {
+      "type": "string"
+    },
     "ScrollProgress.intent": {
       "required": false,
       "values": [
@@ -12305,6 +12308,9 @@
       "type": "string | string[]"
     },
     "ToolCode.children": {
+      "type": "string"
+    },
+    "ToolCode.label": {
       "type": "string"
     },
     "Toolbar.Group.asChild": {
