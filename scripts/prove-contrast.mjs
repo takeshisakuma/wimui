@@ -54,6 +54,8 @@ const CASES = [
   ['ghost の文字の宣言を読めないと落とす', () => edit(COMPONENT, /--wim-comp-control-default-fg:/g, '--wim-comp-x:'), 1, '読めませんでした'],
   ['解釈できない式は、黙って通さずに落とす', () => edit(LIGHT, accent, '$1oklch(from var(--wim-color-primary) pow(l, 2) c h);'), 1, '解釈できません'],
   ['dark の進み具合の塗りを primary に戻すと鳴る（1.14 で出荷していた形）', () => edit(COMPONENT, /(--wim-comp-progress-fill: )var\(--wim-color-text-accent\)/g, '$1var(--wim-color-primary)'), 1, 'dark progress-fill と surface-variant'],
+  ['light の警告の塗りを元の橙に戻すと鳴る（2.32 で出荷していた形）', () => edit(COMPONENT, /(--wim-comp-progress-fill-warning: )oklch[^;]+/, '$1var(--wim-color-warning)'), 1, 'light progress-fill-warning と surface-variant'],
+  ['neutral の塗りを残りの部分と同じ色に戻すと鳴る（1.00 で出荷していた形）', () => edit(COMPONENT, /(--wim-comp-progress-fill-neutral: )[^;]+/g, '$1var(--wim-color-disabled)'), 1, 'dark progress-fill-neutral と surface-variant'],
   ['進み具合の塗りの宣言を読めないと落とす', () => edit(COMPONENT, /--wim-comp-progress-fill/g, '--wim-comp-x'), 1, '進み具合の塗り'],
   ['プリセットを読めないと落とす', () => edit(PRESETS, /data-wim-preset=/g, 'data-x='), 1, '読めませんでした'],
 ];

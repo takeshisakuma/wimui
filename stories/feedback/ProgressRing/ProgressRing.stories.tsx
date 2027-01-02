@@ -70,6 +70,7 @@ export const Intents: Story = {
         <ProgressRing {...args} intent="success" value={100} showValue label={label} />
         <ProgressRing {...args} intent="warning" value={45} showValue label={label} />
         <ProgressRing {...args} intent="danger" value={15} showValue label={label} />
+        <ProgressRing {...args} intent="neutral" value={60} showValue label={label} />
       </Group>
     );
   },

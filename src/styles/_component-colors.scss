@@ -90,6 +90,10 @@
   --wim-comp-progress-fill-success: var(--wim-color-success);
   --wim-comp-progress-fill-info: var(--wim-color-info);
 
+  /* 元の色のままでは、残りの部分にもページの地にも 3:1 に届かない（T494・T495）。明るさだけ抑える */
+  --wim-comp-progress-fill-warning: oklch(from var(--wim-color-warning) min(l, 0.6) c h);
+  --wim-comp-progress-fill-neutral: oklch(from var(--wim-color-text-tertiary) max(l, 0.58) c h);
+
   /* Tooltip の面と文字。light は surface-inverse（暗い面に白い文字）。 */
   --wim-comp-tooltip-bg: var(--wim-color-surface-inverse);
   --wim-comp-tooltip-fg: var(--wim-color-text-on-inverse);
@@ -165,6 +169,8 @@
   --wim-comp-progress-fill: var(--wim-color-text-accent);
   --wim-comp-progress-fill-success: var(--wim-color-text-success);
   --wim-comp-progress-fill-info: var(--wim-color-text-info);
+  --wim-comp-progress-fill-warning: var(--wim-color-warning);
+  --wim-comp-progress-fill-neutral: var(--wim-color-text-tertiary);
 
   /* dark の Tooltip は明るい面に暗い文字（反転）。surface-inverse は dark でも #262626 のままで、
      ページの地（surface-app #262626）と同じ色になり、吹き出しが影と文字だけで浮いていた。
@@ -245,6 +251,8 @@
   --wim-comp-progress-fill: var(--wim-color-text-accent);
   --wim-comp-progress-fill-success: var(--wim-color-text-success);
   --wim-comp-progress-fill-info: var(--wim-color-text-info);
+  --wim-comp-progress-fill-warning: var(--wim-color-warning);
+  --wim-comp-progress-fill-neutral: var(--wim-color-text-tertiary);
 
   /* dark の Tooltip は明るい面に暗い文字（反転）。surface-inverse は dark でも #262626 のままで、
      ページの地（surface-app #262626）と同じ色になり、吹き出しが影と文字だけで浮いていた。

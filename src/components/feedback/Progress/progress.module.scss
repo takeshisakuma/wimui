@@ -58,7 +58,7 @@
   }
 
   .warning .bar {
-    background-color: var(--wim-color-warning);
+    background-color: var(--wim-comp-progress-fill-warning);
   }
 
   .danger .bar {
@@ -66,7 +66,7 @@
   }
 
   .neutral .bar {
-    background-color: var(--wim-color-disabled);
+    background-color: var(--wim-comp-progress-fill-neutral);
   }
 
   .info .bar {

@@ -90,7 +90,7 @@
   }
 
   .warning .indicator {
-    stroke: var(--wim-color-warning);
+    stroke: var(--wim-comp-progress-fill-warning);
   }
 
   .danger .indicator {
@@ -102,7 +102,7 @@
   }
 
   .neutral .indicator {
-    stroke: var(--wim-color-neutral-fill);
+    stroke: var(--wim-comp-progress-fill-neutral);
   }
 
   /* Indeterminate — 弧を一定長にして回す */

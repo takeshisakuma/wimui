@@ -26,7 +26,7 @@
       }
     }
 
-    /* dark で地に沈む 3 色は、ほかの進み具合の部品と同じ塗りにする（T493）。 */
+    /* そのままでは見分けにくい色は、ほかの進み具合の部品と同じ塗りにする（T493・T494・T495）。 */
     &.primary .bar {
       background-color: var(--wim-comp-progress-fill);
     }
@@ -37,6 +37,14 @@
 
     &.info .bar {
       background-color: var(--wim-comp-progress-fill-info);
+    }
+
+    &.warning .bar {
+      background-color: var(--wim-comp-progress-fill-warning);
+    }
+
+    &.neutral .bar {
+      background-color: var(--wim-comp-progress-fill-neutral);
     }
   }
 }

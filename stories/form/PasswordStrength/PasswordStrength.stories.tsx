@@ -34,6 +34,17 @@ export const Default: Story = {
   },
 };
 
+/** 強さごとの棒。`Default` は 0 で、点いた棒が 1 本も無い */
+export const Levels: Story = {
+  render: () => (
+    <div style={{ width: 280, display: "grid", gap: "var(--wim-spacing-lg)" }}>
+      {([1, 2, 3, 4] as const).map((score) => (
+        <PasswordStrength key={score} score={score} />
+      ))}
+    </div>
+  ),
+};
+
 export const WithPasswordInput: Story = {
   render: function Render() {
     const { t } = useTranslation(ALL_NAMESPACES);
