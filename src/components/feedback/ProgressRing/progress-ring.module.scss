@@ -82,11 +82,11 @@
 
   /* Colors — Progress と同じ intent 語彙 */
   .primary .indicator {
-    stroke: var(--wim-color-primary);
+    stroke: var(--wim-comp-progress-fill);
   }
 
   .success .indicator {
-    stroke: var(--wim-color-success);
+    stroke: var(--wim-comp-progress-fill-success);
   }
 
   .warning .indicator {
@@ -98,7 +98,7 @@
   }
 
   .info .indicator {
-    stroke: var(--wim-color-info);
+    stroke: var(--wim-comp-progress-fill-info);
   }
 
   .neutral .indicator {

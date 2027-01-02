@@ -84,6 +84,12 @@
   --wim-comp-control-default-bg: var(--wim-color-surface);
   --wim-comp-control-default-border: var(--wim-color-primary);
 
+  /* 進み具合を示す塗り（Progress / ProgressRing / Slider / RangeSlider / UsageMeter / ScrollProgress）。
+     dark の primary は、残りの部分（surface-variant）と明るさがほぼ同じ（1.14:1）なので、明るい色に替える（T493）。 */
+  --wim-comp-progress-fill: var(--wim-color-primary);
+  --wim-comp-progress-fill-success: var(--wim-color-success);
+  --wim-comp-progress-fill-info: var(--wim-color-info);
+
   /* Tooltip の面と文字。light は surface-inverse（暗い面に白い文字）。 */
   --wim-comp-tooltip-bg: var(--wim-color-surface-inverse);
   --wim-comp-tooltip-fg: var(--wim-color-text-on-inverse);
@@ -156,6 +162,9 @@
   --wim-comp-control-default-fg: var(--wim-color-text-primary);
   --wim-comp-control-default-bg: var(--wim-color-surface-variant);
   --wim-comp-control-default-border: var(--wim-color-border);
+  --wim-comp-progress-fill: var(--wim-color-text-accent);
+  --wim-comp-progress-fill-success: var(--wim-color-text-success);
+  --wim-comp-progress-fill-info: var(--wim-color-text-info);
 
   /* dark の Tooltip は明るい面に暗い文字（反転）。surface-inverse は dark でも #262626 のままで、
      ページの地（surface-app #262626）と同じ色になり、吹き出しが影と文字だけで浮いていた。
@@ -233,6 +242,9 @@
   --wim-comp-control-default-fg: var(--wim-color-text-primary);
   --wim-comp-control-default-bg: var(--wim-color-surface-variant);
   --wim-comp-control-default-border: var(--wim-color-border);
+  --wim-comp-progress-fill: var(--wim-color-text-accent);
+  --wim-comp-progress-fill-success: var(--wim-color-text-success);
+  --wim-comp-progress-fill-info: var(--wim-color-text-info);
 
   /* dark の Tooltip は明るい面に暗い文字（反転）。surface-inverse は dark でも #262626 のままで、
      ページの地（surface-app #262626）と同じ色になり、吹き出しが影と文字だけで浮いていた。

@@ -41,6 +41,7 @@
   --wim-comp-chat-bubble-sent: #9ad47f;
   --wim-comp-control-default-border: var(--wim-color-primary);
   --wim-comp-control-default-fg: oklch(from var(--wim-color-primary) min(l, 0.47) c h);
+  --wim-comp-progress-fill: var(--wim-color-primary);
   --wim-indicator-active-color: var(--wim-color-primary);
   --wim-shadow-color: oklch(0% 0 0deg / 0.1);
   --wim-shadow-field-focus: 0 0 0 2px oklch(from var(--wim-color-primary) l c h / 0.2);
@@ -67,6 +68,7 @@
   --wim-comp-chat-bubble-sent: color-mix(in oklch, var(--wim-color-primary) 10%, var(--wim-color-surface-variant));
   --wim-comp-control-default-border: var(--wim-color-border);
   --wim-comp-control-default-fg: var(--wim-color-text-primary);
+  --wim-comp-progress-fill: var(--wim-color-text-accent);
   --wim-indicator-active-color: var(--wim-color-primary);
   --wim-shadow-color: oklch(from var(--wim-color-primary) calc(l * 0.2) c h / 0.4);
   --wim-shadow-field-focus: 0 0 0 2px oklch(from var(--wim-color-primary) l c h / 0.2);
@@ -94,6 +96,7 @@
     --wim-comp-chat-bubble-sent: color-mix(in oklch, var(--wim-color-primary) 10%, var(--wim-color-surface-variant));
     --wim-comp-control-default-border: var(--wim-color-border);
     --wim-comp-control-default-fg: var(--wim-color-text-primary);
+    --wim-comp-progress-fill: var(--wim-color-text-accent);
     --wim-indicator-active-color: var(--wim-color-primary);
     --wim-shadow-color: oklch(from var(--wim-color-primary) calc(l * 0.2) c h / 0.4);
     --wim-shadow-field-focus: 0 0 0 2px oklch(from var(--wim-color-primary) l c h / 0.2);

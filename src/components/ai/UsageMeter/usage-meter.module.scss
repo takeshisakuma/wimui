@@ -15,7 +15,7 @@
 
     // Default (ok) accent。バーの塗りとテキストで別トークン
     // （塗り色はテキストとしては AA を満たさないため）
-    --usage-meter-accent: var(--wim-color-primary);
+    --usage-meter-accent: var(--wim-comp-progress-fill);
     --usage-meter-text: var(--wim-color-text-accent);
 
     &.warn {

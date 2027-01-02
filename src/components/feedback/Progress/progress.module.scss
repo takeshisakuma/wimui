@@ -50,11 +50,11 @@
 
   // Colors
   .primary .bar {
-    background-color: var(--wim-color-primary);
+    background-color: var(--wim-comp-progress-fill);
   }
 
   .success .bar {
-    background-color: var(--wim-color-success);
+    background-color: var(--wim-comp-progress-fill-success);
   }
 
   .warning .bar {
@@ -70,7 +70,7 @@
   }
 
   .info .bar {
-    background-color: var(--wim-color-info);
+    background-color: var(--wim-comp-progress-fill-info);
   }
 
   // Indeterminate animation

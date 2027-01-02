@@ -250,6 +250,30 @@ for (const [theme, vars, preset] of themes) {
 }
 
 console.log('--- check:contrast (intent × variant × surface × preset) ---');
+/**
+ * 進み具合の塗り（Progress / ProgressRing / Slider / RangeSlider / UsageMeter / ScrollProgress）と、残りの部分の差。
+ * 図形なので 3:1（WCAG 1.4.11）。dark の primary は 1.14 のまま出荷されていた（T493）。
+ */
+const GRAPHIC_MIN = 3;
+const COMPONENT_SCSS = 'src/styles/_component-colors.scss';
+const componentSrc = fs.readFileSync(COMPONENT_SCSS, 'utf8');
+for (const [theme, vars] of themes) {
+  const selector = theme.startsWith('dark') ? '[data-theme="dark"]' : ':root';
+  const block = [...componentSrc.matchAll(/^([:[][^{}]*)\{([^{}]*)\}/gm)].find((m) =>
+    m[1].split(',').some((s) => s.trim() === selector),
+  );
+  const fills = [...(block?.[2] ?? '').matchAll(/--wim-comp-(progress-fill[\w-]*):\s*([^;]+);/g)];
+  if (fills.length !== 3) unresolved.push(`${theme} の進み具合の塗り（${fills.length} 個。3 個のはず）`);
+  for (const [, name, value] of fills) {
+    const fill = resolve({ ...vars, [`--wim-color-${name}`]: value }, name);
+    for (const track of ['surface-variant', 'surface-app']) {
+      checked += 1;
+      const cr = fill ? contrastRatio(fill, resolve(vars, track)) : 0;
+      if (cr < GRAPHIC_MIN) failures.push(`${theme} ${name} と ${track}: 図形のコントラスト ${fmt(cr)} < ${GRAPHIC_MIN}`);
+    }
+  }
+}
+
 console.log(
   `\n${checked} 組を検査 / 最小: 文字 ${fmt(minText)}（基準 ${TEXT_MIN}）・塗り ${minFill.toFixed(4)}（基準 ${FILL_MIN}）`,
 );

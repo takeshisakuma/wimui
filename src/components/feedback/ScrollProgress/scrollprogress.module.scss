@@ -13,7 +13,7 @@
 
     .bar {
       height: 100%;
-      background-color: var(--wim-color-primary);
+      background-color: var(--wim-comp-progress-fill);
       transition: width var(--wim-duration-extra-fast) var(--wim-easing-standard);
     }
 
@@ -24,6 +24,19 @@
       &.#{$name} .bar {
         background-color: #{map.get($pairs, "base")};
       }
+    }
+
+    /* dark で地に沈む 3 色は、ほかの進み具合の部品と同じ塗りにする（T493）。 */
+    &.primary .bar {
+      background-color: var(--wim-comp-progress-fill);
+    }
+
+    &.success .bar {
+      background-color: var(--wim-comp-progress-fill-success);
+    }
+
+    &.info .bar {
+      background-color: var(--wim-comp-progress-fill-info);
     }
   }
 }
