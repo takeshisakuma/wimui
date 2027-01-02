@@ -1,5 +1,23 @@
 # wimui
 
+## 0.100.0
+
+### Minor Changes
+
+- 32a2349: Accent text and icons now follow `--wim-color-primary`. `--wim-color-text-accent` used to be a fixed blue, so the active tab, spinners, step icons, subtle badges and other accents stayed blue with the `soft` and `bold` presets, or when you set your own primary color. It is now derived from the primary color: darker in the light theme and lighter in the dark theme, so it stays readable. `--wim-color-primary-fill` (the light theme's line chart dots) and `--wim-color-primary-muted` follow the primary color too.
+
+  With the default theme, accent text changes very slightly in light and becomes a little lighter in dark. To keep the previous blue, set `--wim-color-text-accent` to `#04436e` (light) and `#97cbe0` (dark).
+
+- 6c04073: Progress colors are easier to see in the dark theme. In `Progress`, `ProgressRing`, `Slider`, `RangeSlider`, `UsageMeter` and `ScrollProgress`, the filled part used the primary color, whose contrast against the rest of the track was only 1.14:1. It is now a light tint of the primary color (5:1), and the `success` and `info` colors are lighter too. The light theme does not change.
+
+  To change these colors, set `--wim-comp-progress-fill`, `--wim-comp-progress-fill-success` or `--wim-comp-progress-fill-info`.
+
+### Patch Changes
+
+- d59b04a: Ghost and outline `Button` text stays readable with a bright primary color. With the `bold` preset in the light theme, this red text on the page background had a contrast of 4.23:1, below the WCAG AA minimum of 4.5:1. The text color now has a brightness limit, which brings it to 5.23:1. The default theme does not change. The `soft` preset's button text becomes slightly darker.
+- d5ecd3f: Labels that stayed in English now follow the display language (English, Japanese and Brazilian Portuguese): the zoom, fit and minimap labels and the keyboard help in `NodeGraph` and `InteractiveGraph`, the default name of `GanttChart`, and the screen reader label of the time section in `ScheduleView`. In English, a few graph labels are reworded, for example "Zoom In" is now "Zoom in".
+- cca0bd4: The check mark next to the selected model in `ModelSelector` is visible again in the dark theme. It used the primary fill color, which had a contrast of only 1.14:1 against the selected row. It now uses the accent text color, so it also follows presets and a custom primary color.
+
 ## 0.99.2
 
 ### Patch Changes
