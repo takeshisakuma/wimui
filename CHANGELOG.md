@@ -1,5 +1,29 @@
 # wimui
 
+## 0.100.1
+
+### Patch Changes
+
+- 975215f: - `NodeGraph` and `InteractiveGraph` no longer tell screen reader users about keys that do nothing. A read-only `NodeGraph` used to say that the arrow keys move a node and that Delete removes it. The description now follows `nodesDraggable` and `deleteKeyCode`. `InteractiveGraph`, which only displays a graph, has no key description.
+  - In `NodeGraph` and `InteractiveGraph`, the background behind a connection's label fits the text when a web font arrives late.
+  - `Label` follows a `text-align` that you pass in `style` or `className`.
+- 306a9a7: Screen readers can now tell the nodes and connections of `NodeGraph` and `InteractiveGraph` apart. Before, a node had no name and was read only as "node".
+
+  - A node is named after its `data.label`, or after the text inside it when the label is not text.
+  - A connection is named after its label and the nodes it joins, such as "trigger: Start to Process". Before, it used the ids, such as "Edge from 1 to 2".
+  - The words "node" and "connection" follow the current language.
+  - A name that you set yourself with `ariaLabel` is kept.
+
+- e5b7028: Text no longer spills out of a component, or collapses to one letter per line, in narrow places.
+
+  - `Badge`, `Checkbox`, `Radio` and the `CommandPalette` trigger no longer shrink below their text when they sit in a row with other content.
+  - `ToggleGroup` options keep their full text. When they do not fit, the group scrolls sideways, as `SegmentedControl` does.
+  - In `Gallery`, the action buttons move to the next row when they do not fit beside the number of selected items.
+  - In a `Table` with `mobileCard`, a `<caption>` uses the full width.
+  - In a `Banner` narrower than 640px, the title and the description are on separate lines. They used to run together.
+
+- e78db87: A disabled `Switch` is easier to see. Its track was dimmed twice, down to 25% opacity; it is now dimmed once, to 60%, the same as `Checkbox` and `Radio`. Inside a disabled `Fieldset`, the switch is no longer dimmed on top of the fieldset.
+
 ## 0.100.0
 
 ### Minor Changes
