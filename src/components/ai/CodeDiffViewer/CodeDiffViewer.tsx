@@ -5,6 +5,7 @@ import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { aiNs } from "@/i18n/generated/ai";
 import { Icon } from "../../media/Icon/Icon";
+import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import { BREAKPOINTS } from "@/hooks/useBreakpoint";
 import { AlignJustifyIcon, CheckIcon, CloseIcon, ColumnsIcon, CopyIcon, SpinnerIcon } from "@/icon";
 import { useCopyFeedback } from "../../_internal/useCopyFeedback";
@@ -118,27 +119,43 @@ function LineNum({ num }: { num?: number }) {
   );
 }
 
-function UnifiedRow({ line }: { line: UnifiedLine }) {
-  const prefix = line.type === "added" ? "+" : line.type === "removed" ? "−" : " ";
+/** 変わった行の印と、その読み上げ用の文字 */
+interface ChangeLabels {
+  added: string;
+  removed: string;
+}
+
+/**
+ * 行の頭の印。＋ と − は読み上げから隠し、代わりに「追加」「削除」を読ませる。印を隠すだけだったころは、
+ * どの行が足されて、どの行が消えたのかが伝わらなかった（T502）。文字を印と同じ升に置くのは、升が選択できない
+ * （user-select: none）ので、コードを選んでコピーしても混ざらないため。
+ */
+function ChangeMark({ type, labels }: { type: LineType; labels: ChangeLabels }) {
+  const changed = type === "added" || type === "removed";
+  return (
+    <span className={styles.prefix}>
+      <span aria-hidden="true">{type === "added" ? "+" : type === "removed" ? "−" : " "}</span>
+      {changed && <VisuallyHidden>{labels[type]}</VisuallyHidden>}
+    </span>
+  );
+}
+
+function UnifiedRow({ line, labels }: { line: UnifiedLine; labels: ChangeLabels }) {
   return (
     <div className={classNames(styles.row, styles[line.type])}>
       <LineNum num={line.oldNum} />
       <LineNum num={line.newNum} />
-      <span className={styles.prefix} aria-hidden="true">{prefix}</span>
+      <ChangeMark type={line.type} labels={labels} />
       <span className={styles.lineContent}>{line.content}</span>
     </div>
   );
 }
 
-function SplitRow({ line }: { line: SplitLine }) {
+function SplitRow({ line, labels }: { line: SplitLine; labels: ChangeLabels }) {
   return (
     <div className={classNames(styles.splitCell, styles[line.type])}>
       <LineNum num={line.num} />
-      {line.type !== "empty" && (
-        <span className={styles.prefix} aria-hidden="true">
-          {line.type === "added" ? "+" : line.type === "removed" ? "−" : " "}
-        </span>
-      )}
+      {line.type !== "empty" && <ChangeMark type={line.type} labels={labels} />}
       <span className={styles.lineContent}>{line.content}</span>
     </div>
   );
@@ -217,6 +234,7 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
     const splitLines = useMemo(() => buildSplit(changes), [changes]);
 
     const headerLabel = filename ?? language;
+    const changeLabels = { added: t("code_diff_viewer.added"), removed: t("code_diff_viewer.removed") };
 
     const handleCopy = useCallback(() => {
       void copy(after);
@@ -306,20 +324,20 @@ export const CodeDiffViewer = React.forwardRef<HTMLDivElement, CodeDiffViewerPro
           {currentView === "unified" ? (
             <div className={styles.unified}>
               {unifiedLines.map((line, i) => (
-                <UnifiedRow key={i} line={line} />
+                <UnifiedRow key={i} line={line} labels={changeLabels} />
               ))}
             </div>
           ) : (
             <div className={styles.split}>
               <ScrollPane className={styles.splitPane} label={t("code_diff_viewer.before")}>
                 {splitLines.left.map((line, i) => (
-                  <SplitRow key={i} line={line} />
+                  <SplitRow key={i} line={line} labels={changeLabels} />
                 ))}
               </ScrollPane>
               <div className={styles.splitDivider} aria-hidden="true" />
               <ScrollPane className={styles.splitPane} label={t("code_diff_viewer.after")}>
                 {splitLines.right.map((line, i) => (
-                  <SplitRow key={i} line={line} />
+                  <SplitRow key={i} line={line} labels={changeLabels} />
                 ))}
               </ScrollPane>
             </div>

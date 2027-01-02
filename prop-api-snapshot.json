@@ -2104,6 +2104,12 @@
         }
       }
     },
+    "ChangeMark.labels": {
+      "type": "ChangeLabels"
+    },
+    "ChangeMark.type": {
+      "type": "\"added\" | \"removed\" | \"unchanged\" | \"empty\""
+    },
     "ChatAvatar.alt": {
       "type": "string"
     },
@@ -10676,6 +10682,9 @@
         "solid"
       ]
     },
+    "SplitRow.labels": {
+      "type": "ChangeLabels"
+    },
     "SplitRow.line": {
       "type": "SplitLine"
     },
@@ -13149,6 +13158,9 @@
     "Treemap.width": {
       "required": false,
       "type": "string | number"
+    },
+    "UnifiedRow.labels": {
+      "type": "ChangeLabels"
     },
     "UnifiedRow.line": {
       "type": "UnifiedLine"

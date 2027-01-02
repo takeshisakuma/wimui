@@ -323,6 +323,8 @@
   }
 
   .prefix {
+    /* 見えない「追加」「削除」は絶対配置なので、ここを基準にする。無いと、スクロールする器の外が基準になり、ページの高さが伸びる */
+    position: relative;
     display: table-cell;
     flex-shrink: 0;
     width: 1.5em;

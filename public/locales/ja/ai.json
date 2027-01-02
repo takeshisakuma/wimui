@@ -17,7 +17,9 @@
   "code_diff_viewer": {
     "before": "変更前のコード",
     "after": "変更後のコード",
-    "unified": "コードの差分"
+    "unified": "コードの差分",
+    "added": "追加",
+    "removed": "削除"
   },
   "code_block": {
     "label": "コード"
