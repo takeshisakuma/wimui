@@ -62,7 +62,8 @@ const radiusDecls = (radius) =>
 // derive from it via color-mix. hover/active + primary-rgb-based tints auto-follow.
 // Accents are chosen (see scripts/verify — PCCS mid-tones) to keep both the
 // white-on-fill and the mixed link text AA in either theme, so no per-theme split
-// or text-accent override is needed.
+// is needed. `text-accent` is also derived from primary (T486), so it lands in the
+// derived block below; check:contrast covers it for every preset.
 const accentDecls = (accent) => {
   if (!accent) return [];
   const hex = resolve(accent);

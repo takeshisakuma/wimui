@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-import { parseColor } from './color.js';
+import { parseColor, fromOklch, toOklch } from './color.js';
 
 /**
  * 生成済み CSS 変数の読み出しと解決。
@@ -41,9 +41,11 @@ export function readVars(file) {
 
 /**
  * `oklch(from var(--wim-color-X) <channels>)` の相対色。
- * モデル化できるのは**アルファを差し替えるだけ**の `l c h / <a>`（および `l c h`）に限る。
+ * モデル化できるのは、**アルファの差し替え**（`l c h / <a>`）と、**明るさと彩度の簡単な式**
+ * （`min(l, 0.37)` / `max(l, 0.84)` / `calc(l * 0.9)` / `calc(c * 0.6)`。T486 の text-accent）に限る。
+ * 色相は `h` のまま。式の値は Chromium の計算と突き合わせてある（prove:contrast）。
  *
- * `calc(c * 0.85)` のような**チャンネル自体をいじる式は扱えない**。そこは
+ * それ以外の式は扱えない。そこは
  * 推測せず投げる ── 黙って null を返すと `composite(null, surface)` が
  * サーフェスをそのまま返し、**「解決できなかった」が「サーフェスと同じ色」に化ける**。
  * 実際 2026-08-09 に `neutral-fill-subtle` を足したとき、この経路で
@@ -55,17 +57,31 @@ export function readVars(file) {
 // 気付かなかった（2026-08-09）。
 const RELATIVE = /^oklch\(\s*from\s+var\(\s*--wim-color-([a-z0-9-]+)\s*\)\s*(.*)\)\s*$/i;
 
+/** `l` / `min(l, n)` / `max(l, n)` / `calc(l * n)` を、元の値から計算する。 */
+function channel(expr, value) {
+  const n = Number(expr.match(/[0-9.]+/)?.[0]);
+  if (expr.startsWith('min')) return Math.min(value, n);
+  if (expr.startsWith('max')) return Math.max(value, n);
+  if (expr.startsWith('calc')) return value * n;
+  return value;
+}
+
 function applyRelative(baseColor, channels, token) {
   const spec = channels.trim();
-  const m = spec.match(/^l\s+c\s+h(?:\s*\/\s*([0-9.]+))?$/i);
+  const m = spec.match(
+    /^(l|(?:min|max)\(\s*l\s*,\s*[0-9.]+\s*\)|calc\(\s*l\s*\*\s*[0-9.]+\s*\))\s+(c|calc\(\s*c\s*\*\s*[0-9.]+\s*\))\s+h(?:\s*\/\s*([0-9.]+))?$/i,
+  );
   if (!m) {
     throw new Error(
       `--wim-color-${token} の相対色 "oklch(from … ${spec})" は解釈できません。` +
-        ' アルファ差し替え（l c h / <a>）以外はモデル化していないので、' +
+        ' アルファの差し替えと、明るさ・彩度の min / max / 掛け算以外はモデル化していないので、' +
         ' scripts/lib/design-tokens.js を追随させてください。',
     );
   }
-  return m[1] === undefined ? baseColor : { ...baseColor, a: Number(m[1]) };
+  const a = m[3] === undefined ? baseColor.a : Number(m[3]);
+  if (m[1] === 'l' && m[2] === 'c') return { ...baseColor, a };
+  const base = toOklch(baseColor);
+  return fromOklch({ L: channel(m[1], base.L), C: channel(m[2], base.C), H: base.H }, a);
 }
 
 /**

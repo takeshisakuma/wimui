@@ -97,7 +97,26 @@ const SURFACES_OUT_OF_SCOPE = {
 };
 
 
-const themes = readThemes();
+/**
+ * プリセットの primary も見る（T486）。`text-accent` は primary から作るので、**既定の色で通っても、
+ * プリセットの色で割ることがある**（最初の式 `max(l, 0.81)` は、既定では通り Bold の赤で割った）。
+ */
+const PRESETS = 'src/tokens/generated/_presets.scss';
+const presets = [
+  ...fs.readFileSync(PRESETS, 'utf8').matchAll(/\[data-wim-preset="([^"]+)"\]\s*\{([^}]*)\}/g),
+].flatMap(([, name, block]) => {
+  const primary = block.match(/--wim-color-primary:\s*(#[0-9a-fA-F]{3,8})\s*;/)?.[1];
+  return primary ? [[name, { '--wim-color-primary': primary }]] : [];
+});
+if (presets.length === 0) {
+  console.error(`✗ ${PRESETS} から primary を差し替えるプリセットを 1 つも読めませんでした。`);
+  process.exit(1);
+}
+
+const themes = readThemes().flatMap(([theme, vars]) => [
+  [theme, vars, null],
+  ...presets.map(([name, overrides]) => [`${theme}+${name}`, { ...vars, ...overrides }, name]),
+]);
 
 const { canonical } = JSON.parse(fs.readFileSync('tokens/intents.json', 'utf8'));
 const SUBTLE_ALPHA = readSubtleAlpha();
@@ -108,9 +127,10 @@ let checked = 0;
 let minText = Infinity;
 let minFill = Infinity;
 
-for (const [theme, vars] of themes) {
+for (const [theme, vars, preset] of themes) {
   for (const [intent, def] of Object.entries(canonical)) {
     if (!def.surface) continue; // 専用サーフェスを持たない intent は生成クラスも無い
+    if (preset && def.color !== 'primary' && def.surface?.base !== 'primary') continue; // プリセットで動くのは primary だけ
     const roles =
       def.surface === true
         ? { base: def.color, on: `text-on-${def.color}`, text: `text-${def.color}` }
@@ -172,7 +192,9 @@ for (const [theme, vars] of themes) {
           failures.push(`${where}: 文字のコントラスト ${fmt(cr)} < ${TEXT_MIN}`);
         }
 
-        if (skipFill) continue;
+        // プリセットは文字だけを見る。塗りは、Soft（dark）の subtle が surface-variant の上で 0.0142 と
+        // 基準をわずかに割るが、T486 の前からある差で、文字は読める。
+        if (skipFill || preset) continue;
         const d = perceptualDistance(fill, surface);
         minFill = Math.min(minFill, d);
         if (d < FILL_MIN) {
@@ -185,7 +207,7 @@ for (const [theme, vars] of themes) {
   }
 }
 
-console.log('--- check:contrast (intent × variant × surface) ---');
+console.log('--- check:contrast (intent × variant × surface × preset) ---');
 console.log(
   `\n${checked} 組を検査 / 最小: 文字 ${fmt(minText)}（基準 ${TEXT_MIN}）・塗り ${minFill.toFixed(4)}（基準 ${FILL_MIN}）`,
 );

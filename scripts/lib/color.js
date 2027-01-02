@@ -53,6 +53,11 @@ function parseOklch(str) {
   const H = parseFloat(parts[2]);
   const a = alphaPart === undefined ? 1 : num(alphaPart.trim());
   if ([L, C, H, a].some((v) => Number.isNaN(v))) return null;
+  return fromOklch({ L, C, H }, a);
+}
+
+/** OKLCH の 3 値（H は deg）を {r,g,b,a} へ。 */
+export function fromOklch({ L, C, H }, a = 1) {
   const rad = (H * Math.PI) / 180;
   const [lr, lg, lb] = oklabToLinearSrgb(L, C * Math.cos(rad), C * Math.sin(rad));
   return {
@@ -146,6 +151,12 @@ function srgbToOklab({ r, g, b }) {
     a: 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
     b: 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
   };
+}
+
+/** {r,g,b} を OKLCH の 3 値（H は deg）へ。 */
+export function toOklch(color) {
+  const { L, a, b } = srgbToOklab(color);
+  return { L, C: Math.hypot(a, b), H: (Math.atan2(b, a) * 180) / Math.PI };
 }
 
 /** OKLab 上のユークリッド距離。0.02 前後が「かろうじて分かる」目安。 */

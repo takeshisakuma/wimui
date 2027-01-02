@@ -56,7 +56,7 @@
         "value": "oklch(from var(--wim-color-primary) calc(l * 1.1) c h)"
       },
       "primary-muted": {
-        "value": "rgba(var(--wim-color-primary-rgb), 0.2)"
+        "value": "oklch(from var(--wim-color-primary) l c h / 0.2)"
       },
       "overlay": {
         "value": "rgba(0, 0, 0, 0.7)"
@@ -95,8 +95,8 @@
         "value": "{pccs.p18}"
       },
       "text-accent": {
-        "$comment": "lt16 (#67b1ca) は primary-soft 上 4.46:1 で AA をわずかに割るため 1 段明るいカスタム値",
-        "value": "#97cbe0"
+        "$comment": "light と同じく primary から作る（T486。以前は #97cbe0 の固定）。明るさの下限は、全プリセットの subtle 塗りと surface-variant の上で AA を満たす値（check:contrast が見る）。彩度は、明るくしたぶん落とす。",
+        "value": "oklch(from var(--wim-color-primary) max(l, 0.84) calc(c * 0.55) h)"
       },
       "focus-outline": {
         "$comment": "T270: light と同じ primary (#055d87) は dark の surface (#393939) 上で 1.61:1 しかなく、フォーカス表示がほぼ見えなかった。primary と同じ系統で明るい text-accent を使う（surface 6.56 / surface-variant 4.66 / surface-app 8.60。フォーカス表示に求める 3:1 を超える）",

@@ -475,6 +475,7 @@
     "prove:focus-indicator": "node scripts/prove-focus-indicator.mjs",
     "prove:breakpoints": "node scripts/prove-breakpoints.mjs",
     "prove:radius-tokens": "node scripts/prove-radius-tokens.mjs",
+    "prove:contrast": "node scripts/prove-contrast.mjs",
     "prove:preset-accents": "node scripts/prove-preset-accents.mjs",
     "prove:key-echo": "node scripts/prove-key-echo.mjs",
     "prove:opacity-forwards": "node scripts/prove-opacity-forwards.mjs",
