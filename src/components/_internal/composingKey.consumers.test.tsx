@@ -39,8 +39,7 @@ vi.mock("react-i18next", async () => ({
 vi.mock("@xyflow/react", async () => {
   const actual = await vi.importActual<typeof import("@xyflow/react")>("@xyflow/react");
   return {
-    NodeChangeset: actual.NodeChangeset,
-    EdgeChangeset: actual.EdgeChangeset,
+    ...actual,
     ReactFlow: () => null,
     Background: () => null,
     Controls: () => null,

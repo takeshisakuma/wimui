@@ -8,7 +8,9 @@ import type { Node, Edge } from "@xyflow/react";
 // test-setup の代わりのフックは言語の変更を購読しないので、本物を使う
 vi.unmock("@/i18n/useWimTranslation");
 
-vi.mock("@xyflow/react", () => ({
+vi.mock("@xyflow/react", async () => ({
+  // 線の部品など、ここで差し替えないものは本物を使う
+  ...(await vi.importActual<typeof import("@xyflow/react")>("@xyflow/react")),
   ReactFlow: ({
     children,
     ariaLabelConfig,

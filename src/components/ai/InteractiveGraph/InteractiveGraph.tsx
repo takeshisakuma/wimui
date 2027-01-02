@@ -11,7 +11,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import classNames from "classnames";
 import { useGraphLabels } from "../../_internal/useGraphLabels";
-import { useEdgesMeasuredWithFonts } from "../../_internal/useEdgesMeasuredWithFonts";
+import { useGraphEdgeTypes } from "../../_internal/graphEdgeTypes";
 import styles from "./interactive-graph.module.scss";
 
 export interface InteractiveGraphProps {
@@ -52,7 +52,7 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
   showControls = true,
 }) => {
   const graphLabels = useGraphLabels(KEYBOARD);
-  const measuredEdges = useEdgesMeasuredWithFonts(edges);
+  const graphEdgeTypes = useGraphEdgeTypes();
   const containerStyle = useMemo(
     () => ({
       height,
@@ -71,7 +71,8 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
           `WimProvider` の `root` を別の要素にしたときは外れていた） */}
       <ReactFlow
         nodes={nodes}
-        edges={measuredEdges}
+        edges={edges}
+        edgeTypes={graphEdgeTypes}
         fitView
         ariaLabelConfig={graphLabels}
       >
