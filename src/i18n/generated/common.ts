@@ -124,7 +124,6 @@ export type CommonKey =
   | "common.usage"
   | "common.vertical"
   | "common.warning"
-  | "context_menu.how_to_open"
   | "copied"
   | "copy.to_clipboard"
   | "dashboard.intro"
@@ -707,9 +706,6 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_fill": "Fill",
         "fit_scale_down": "Scale Down",
         "track": "Track {{number}}"
-      },
-      "context_menu": {
-        "how_to_open": "Press Shift+F10 or Enter to open the menu"
       }
     },
     "ja": {
@@ -919,9 +915,6 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_fill": "引き伸ばす",
         "fit_scale_down": "縮小のみ",
         "track": "トラック {{number}}"
-      },
-      "context_menu": {
-        "how_to_open": "Shift+F10 か Enter で、メニューが開きます"
       }
     },
     "pt": {
@@ -1131,9 +1124,6 @@ export const commonNs: WimNamespace<"common", CommonKey> = {
         "fit_fill": "Preencher",
         "fit_scale_down": "Reduzir",
         "track": "Faixa {{number}}"
-      },
-      "context_menu": {
-        "how_to_open": "Pressione Shift+F10 ou Enter para abrir o menu"
       }
     }
   },

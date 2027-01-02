@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// T499: 実機のナレーターで見つけた 3 件。単体テストのイベントは座標も button も手で決めるので、
+// T499: 実機のナレーターで見つけた 3 件と、同じ形だった CodeDiffViewer。単体テストのイベントは座標も button も手で決めるので、
 // Chrome が実際に届けるものは、ここでしか見えない。
 const STORY_URL = (id: string) => `/iframe.html?id=${id}&viewMode=story&globals=locale:en`;
 
@@ -51,4 +51,28 @@ test("HoverCard content describes its trigger once focus opens it", async ({ pag
 
   await page.keyboard.press("Escape");
   await expect(trigger).not.toHaveAttribute("aria-describedby", /.*/);
+});
+
+for (const { width, name } of [
+  { width: 1280, name: "Code after" },
+  { width: 390, name: "Code changes" },
+]) {
+  test(`CodeDiffViewer names the frame that scrolls at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto(STORY_URL("components-ai-codediffviewer--large-diff"));
+    const frame = page.getByRole("group", { name });
+    await expect(frame).toHaveAttribute("tabindex", "0");
+
+    await page.getByRole("button", { name: "Apply" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(frame).toBeFocused();
+  });
+}
+
+test("CodeDiffViewer adds no group or tab stop when everything fits", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.goto(STORY_URL("components-ai-codediffviewer--large-diff"));
+  await expect(page.getByRole("button", { name: "Apply" })).toBeVisible();
+  await expect(page.locator(".wim-code-diff-viewer [tabindex]")).toHaveCount(0);
+  await expect(page.getByRole("group", { name: /^Code / })).toHaveCount(0);
 });

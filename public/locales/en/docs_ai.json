@@ -89,6 +89,7 @@
   "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output.",
   "doc.codediff_a11y_3": "The copy button label changes to Copied! after activation and reverts after 2s.",
   "doc.codediff_a11y_4": "View-toggle buttons use aria-pressed to reflect the active view for assistive technology.",
+  "doc.codediff_a11y_5": "When the code is wider than its frame, the frame becomes a tab stop and a role=\"group\" named \"Code before\", \"Code after\" or, in the unified view, \"Code changes\".",
   "doc.codediff_choice_ai": "AI-proposed code change with approve/reject",
   "doc.codediff_choice_codeblock": "Display code without changes",
   "doc.codediff_choice_json": "Compare two JSON payloads",

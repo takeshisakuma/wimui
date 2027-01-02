@@ -89,6 +89,7 @@
   "doc.codediff_a11y_2": "行番号列は aria-hidden によりスクリーンリーダーの読み上げから除外されます。",
   "doc.codediff_a11y_3": "コピーボタンのラベルはコピー後に「コピーしました！」に変わり、2秒後に元に戻ります。",
   "doc.codediff_a11y_4": "ビュー切り替えボタンは aria-pressed で現在の状態を支援技術に伝えます。",
+  "doc.codediff_a11y_5": "コードが枠より長いときだけ、枠は Tab で止まり、role=\"group\" と名前（「変更前のコード」「変更後のコード」、統合ビューでは「コードの差分」）を持ちます。",
   "doc.codediff_choice_ai": "AI提案のコード変更を承認・却下する",
   "doc.codediff_choice_codeblock": "変更のないコードを表示する",
   "doc.codediff_choice_json": "2つのJSONペイロードを比較する",

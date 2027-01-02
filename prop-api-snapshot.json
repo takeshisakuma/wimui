@@ -9564,6 +9564,9 @@
     "ScrollPane.className": {
       "type": "string"
     },
+    "ScrollPane.label": {
+      "type": "string"
+    },
     "ScrollProgress.intent": {
       "required": false,
       "values": [

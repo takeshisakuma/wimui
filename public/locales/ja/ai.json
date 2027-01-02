@@ -13,5 +13,10 @@
     "label": "トークン",
     "unit": "トークン",
     "used_of_max": "{{label}}: {{max}} 中 {{used}}"
+  },
+  "code_diff_viewer": {
+    "before": "変更前のコード",
+    "after": "変更後のコード",
+    "unified": "コードの差分"
   }
 }

@@ -556,8 +556,5 @@
     "fit_fill": "Fill",
     "fit_scale_down": "Scale Down",
     "track": "Track {{number}}"
-  },
-  "context_menu": {
-    "how_to_open": "Press Shift+F10 or Enter to open the menu"
   }
 }

@@ -26,7 +26,7 @@ import { findTypeaheadIndex, isTypeaheadKey, useTypeahead } from "../../_interna
 import { useEscapeLayer } from "../../_internal/escapeStack";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
-import { commonNs } from "@/i18n/generated/common";
+import { overlayNs } from "@/i18n/generated/overlay";
 import styles from "./context-menu.module.scss";
 
 export type ContextMenuProps = {
@@ -68,7 +68,7 @@ const ContextMenuInner = ({
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-  const { t } = useWimTranslation(commonNs);
+  const { t } = useWimTranslation(overlayNs);
   // 直前の操作が、メニューを開くキー（Shift+F10・メニューキー）だったか（T499）
   const menuKeyRef = useRef(false);
 
@@ -204,6 +204,7 @@ const ContextMenuInner = ({
         menuKeyRef.current = false;
       }}
       // 見た目にも役割にも「メニューがある」手がかりが無いので、開き方を説明として読ませる（T499）。
+      // Enter は案内しない ── ナレーターは Enter を自分の操作に使い、ここまで届かない（2027-01-02 に実機で確認）。
       // asChild で `<tr>` などに載ることがあり、隠した文字の要素は足せないので、属性で渡す
       aria-description={disabled ? undefined : t("context_menu.how_to_open")}
       // role="button" を付けると内包する任意の children（Button 等）で

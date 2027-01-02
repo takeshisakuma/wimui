@@ -556,8 +556,5 @@
     "fit_fill": "引き伸ばす",
     "fit_scale_down": "縮小のみ",
     "track": "トラック {{number}}"
-  },
-  "context_menu": {
-    "how_to_open": "Shift+F10 か Enter で、メニューが開きます"
   }
 }
