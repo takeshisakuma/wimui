@@ -179,7 +179,9 @@
     justify-content: center;
     width: var(--wim-spacing-lg);
     padding-top: var(--wim-spacing-3xs);
-    color: var(--wim-color-primary);
+
+    /* primary のままだと、dark の選択中の行の上で 1.14:1 になり、印が見えない（T491）。 */
+    color: var(--wim-color-text-accent);
   }
 
   .optionBody {
