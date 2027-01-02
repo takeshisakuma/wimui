@@ -86,7 +86,7 @@
   "doc.codeblock_scenario_3_desc": "Usando o modo colapsável para mostrar stack traces ou logs truncados.",
   "doc.codeblock_scenario_3_title": "Visualizador de Log",
   "doc.codediff_a11y_1": "Os botões Aplicar e Rejeitar têm rótulos visíveis e são acessíveis por teclado.",
-  "doc.codediff_a11y_2": "Colunas de número de linha são aria-hidden para evitar leitura repetitiva.",
+  "doc.codediff_a11y_2": "Colunas de número de linha são aria-hidden para evitar leitura repetitiva. As linhas adicionadas e removidas começam com \"Adicionada\" e \"Removida\" para leitores de tela.",
   "doc.codediff_a11y_3": "O rótulo do botão copiar muda para Copiado! após ativação e reverte após 2s.",
   "doc.codediff_a11y_4": "Os botões de alternância de visualização usam aria-pressed para indicar o estado ativo.",
   "doc.codediff_a11y_5": "Quando o código é mais largo que o quadro, o quadro vira uma parada de tabulação e um role=\"group\" com o nome \"Código antes\", \"Código depois\" ou, na visão unificada, \"Alterações de código\".",

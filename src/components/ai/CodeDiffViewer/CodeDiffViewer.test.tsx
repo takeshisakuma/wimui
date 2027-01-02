@@ -140,6 +140,18 @@ describe("CodeDiffViewer", () => {
     expect(screen.getByLabelText(label)).toHaveAttribute("aria-pressed", "true");
   });
 
+  // T502: ＋ と − は aria-hidden で、代わりの文字が無かった
+  it.each(["split", "unified"] as const)("says which lines were added and removed (%s)", (view) => {
+    render(<CodeDiffViewer before={"same\nold"} after={"same\nnew\nextra"} view={view} />);
+    const rowOf = (text: string) => screen.getByText(text).parentElement!;
+    expect(rowOf("old")).toHaveTextContent("Removed");
+    expect(rowOf("new")).toHaveTextContent("Added");
+    expect(rowOf("extra")).toHaveTextContent("Added");
+    expect(screen.getAllByText("Added")).toHaveLength(2);
+    expect(screen.getAllByText("Removed")).toHaveLength(1);
+    expect(screen.getAllByText("Added")[0].closest('[aria-hidden="true"]')).toBeNull();
+  });
+
   it("follows the view prop when it changes", () => {
     const { rerender } = renderAtWidth(1200, <CodeDiffViewer before={before} after={after} view="split" />);
     rerender(<CodeDiffViewer before={before} after={after} view="unified" />);

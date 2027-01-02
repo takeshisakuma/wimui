@@ -2138,7 +2138,7 @@
     "doc.codeblock_scenario_3_desc": "Using the collapsible mode to show truncated stack traces or logs.",
     "doc.codeblock_scenario_3_title": "Log Viewer",
     "doc.codediff_a11y_1": "Apply and Reject buttons carry descriptive visible labels and are keyboard-reachable.",
-    "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output.",
+    "doc.codediff_a11y_2": "Line number columns are aria-hidden to avoid repetitive screen-reader output. Added and removed lines start with the words \"Added\" and \"Removed\" for screen readers.",
     "doc.codediff_a11y_3": "The copy button label changes to Copied! after activation and reverts after 2s.",
     "doc.codediff_a11y_4": "View-toggle buttons use aria-pressed to reflect the active view for assistive technology.",
     "doc.codediff_a11y_5": "When the code is wider than its frame, the frame becomes a tab stop and a role=\"group\" named \"Code before\", \"Code after\" or, in the unified view, \"Code changes\".",
@@ -14648,7 +14648,9 @@
     "code_diff_viewer": {
       "before": "Code before",
       "after": "Code after",
-      "unified": "Code changes"
+      "unified": "Code changes",
+      "added": "Added",
+      "removed": "Removed"
     },
     "code_block": {
       "label": "Code"
