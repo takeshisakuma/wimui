@@ -15,6 +15,7 @@ import {
   CheckIcon,
   ChevronRightIcon,
   HourglassIcon,
+  SquareIcon,
 } from "@/icon";
 import { useAutoResize } from "../../../hooks/useAutoResize";
 import { useMergedRef } from "../../../hooks/useMergedRef";
@@ -204,8 +205,9 @@ export const ChatMessage = ({
  * `Extract<AgentStatusValue, …>` と書くと、docgen と prop の API スナップショットが型の式を
  * そのまま記録して、値の一覧が出ない。同じファイルに値を書き、部分集合であることは下の型で保つ。
  */
-export type ChatToolCallStatus = "waiting" | "running" | "done" | "error";
-type ToolStatusIsAgentStatus = ChatToolCallStatus extends AgentStatusValue ? true : never;
+export type ChatToolCallStatus = "waiting" | "running" | "done" | "error" | "cancelled";
+// "cancelled" は 1 回の呼び出しだけの状態。止めたあとのエージェントは、次の依頼を待つ idle に戻る
+type ToolStatusIsAgentStatus = Exclude<ChatToolCallStatus, "cancelled"> extends AgentStatusValue ? true : never;
 const toolStatusIsAgentStatus: ToolStatusIsAgentStatus = true;
 void toolStatusIsAgentStatus;
 
@@ -216,6 +218,7 @@ const TOOL_STATUS_ICONS: Record<
   waiting: HourglassIcon,
   done: CheckIcon,
   error: AlertCircleIcon,
+  cancelled: SquareIcon,
 };
 
 export interface ChatToolCallProps extends Omit<React.ComponentPropsWithoutRef<"div">, "children"> {
@@ -224,6 +227,8 @@ export interface ChatToolCallProps extends Omit<React.ComponentPropsWithoutRef<"
   /**
    * State of the call. Uses the same words as `AgentStatus`; `waiting` is a call
    * that is waiting on something before it runs, such as the user's approval.
+   * `cancelled` is a call the user stopped before it finished: it did not fail,
+   * and it did not complete.
    * @default "done"
    */
   status?: ChatToolCallStatus;
@@ -288,7 +293,7 @@ export const ChatToolCall = ({
   className,
   ...props
 }: ChatToolCallProps): React.ReactElement => {
-  const { t } = useWimTranslation([commonNs, formNs]);
+  const { t } = useWimTranslation([commonNs, formNs, aiNs]);
   const [expanded, setExpanded] = React.useState(defaultExpanded);
   const bodyId = useId();
   const hasBody = input != null || output != null;
@@ -312,7 +317,7 @@ export const ChatToolCall = ({
         ) : (
           <span className={styles.toolSpinner} aria-hidden="true" />
         )}
-        {t(`agent_status.${status}`)}
+        {status === "cancelled" ? t("chat_tool_call.cancelled") : t(`agent_status.${status}`)}
       </span>
     </>
   );

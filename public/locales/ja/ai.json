@@ -29,5 +29,8 @@
   },
   "chat_message_list": {
     "label": "会話"
+  },
+  "chat_tool_call": {
+    "cancelled": "中止"
   }
 }

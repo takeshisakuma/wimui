@@ -193,7 +193,29 @@ import { Docgen } from "../../Docgen";
 <ul>
   <li><T k="doc.chatui_bp_avatars_desc" /></li>
   <li><T k="doc.chatui_bp_grouping_desc" /></li>
+  <li><T k="doc.chatui_bp_focus_desc" /></li>
 </ul>
+
+```tsx
+import { useRef } from "react";
+import { Button, ChatInput } from "wimui";
+
+function Composer({ busy, onStop }: { busy: boolean; onStop: () => void }) {
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const stop = () => {
+    onStop(); // busy becomes false, and the Stop button that had focus is removed
+    inputRef.current?.focus();
+  };
+
+  return (
+    <>
+      <ChatInput ref={inputRef} />
+      {busy && <Button onClick={stop}>Stop</Button>}
+    </>
+  );
+}
+```
 
 <Docgen componentName="ChatContainer" section="props" />
 

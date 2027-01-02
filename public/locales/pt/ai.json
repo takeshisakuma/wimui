@@ -29,5 +29,8 @@
   },
   "chat_message_list": {
     "label": "Conversa"
+  },
+  "chat_tool_call": {
+    "cancelled": "Cancelado"
   }
 }

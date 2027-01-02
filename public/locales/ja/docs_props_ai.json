@@ -33,7 +33,7 @@
     "codeDiffViewer_prop_isApplying": "変更が現在適用中かどうか",
     "codeDiffViewer_prop_language": "ヘッダーに表示される言語ラベル",
     "codeDiffViewer_prop_onApply": "ユーザーが Apply をクリックした時に呼び出されます",
-    "codeDiffViewer_prop_onReject": "ユーザーが Reject をクリックした時に呼び出されます",
+    "codeDiffViewer_prop_onReject": "ユーザーが Reject をクリックした時に呼び出されます。そのあとボタンを消すときは、メッセージの入力欄など、次に使う場所へフォーカスを移してください",
     "codeDiffViewer_prop_view": "表示モード",
     "interactiveGraphContent_prop_className": "追加の CSS クラス",
     "interactiveGraphContent_prop_edges": "初期エッジ",

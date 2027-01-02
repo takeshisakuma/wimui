@@ -2234,7 +2234,7 @@
       "type": "React.ReactNode"
     },
     "ChatToolCall.status": {
-      "type": "\"waiting\" | \"running\" | \"done\" | \"error\""
+      "type": "\"waiting\" | \"running\" | \"done\" | \"error\" | \"cancelled\""
     },
     "ChatToolCall.summary": {
       "type": "React.ReactNode"
