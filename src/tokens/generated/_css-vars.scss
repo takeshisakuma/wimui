@@ -27,7 +27,7 @@
   --wim-color-text-success: #355935;
   --wim-color-text-warning: #6b4919;
   --wim-color-text-info: #0f218b;
-  --wim-color-text-accent: #04436e;
+  --wim-color-text-accent: oklch(from var(--wim-color-primary) min(l, 0.37) c h);
   --wim-color-border: #d0d0d0;
   --wim-color-border-secondary: oklch(from var(--wim-color-surface-void) l c h / 0.1);
   --wim-color-focus-outline: var(--wim-color-primary);
@@ -74,7 +74,7 @@
   --wim-color-surface-void: #000;
   --wim-color-white: #fff;
   --wim-color-surface-tertiary: #b6b6b6;
-  --wim-color-primary-fill: #055d87;
+  --wim-color-primary-fill: var(--wim-color-primary);
   --wim-color-chart-primary: #1aa28e;
   --wim-color-chart-info: #396bb0;
   --wim-color-chart-success: #307a25;
@@ -90,7 +90,7 @@
   --wim-color-border-inverse: #393939;
   --wim-color-text-on-inverse: #fff;
   --wim-color-text-muted-on-inverse: #b6b6b6;
-  --wim-color-primary-muted: rgba(var(--wim-color-primary-rgb), 0.1);
+  --wim-color-primary-muted: oklch(from var(--wim-color-primary) l c h / 0.1);
   --wim-color-primary-soft: oklch(from var(--wim-color-primary) l c h / 0.08);
   --wim-color-overlay: oklch(from var(--wim-color-surface-void) l c h / 0.5);
   --wim-color-overlay-soft: oklch(from var(--wim-color-white) l c h / 0.8);
