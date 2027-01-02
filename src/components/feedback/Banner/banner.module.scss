@@ -78,6 +78,16 @@
     color: inherit;
   }
 
+  /* 狭い幅では区切りを出さないので、題と説明を段で分ける。以前は「tonightSettlements」とくっついた（T487） */
+  .title,
+  .description {
+    display: block;
+
+    @container (width >= 640px) {
+      display: inline;
+    }
+  }
+
   .title {
     font-weight: var(--wim-font-weight-semibold);
   }

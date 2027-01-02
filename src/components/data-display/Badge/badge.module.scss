@@ -4,6 +4,8 @@
   .root {
     @include token-base;
 
+    /* 下の `min-width` を自分で持つので、横並びの「中身より縮まない」が外れ、文字が面の外へ出ていた（T487） */
+    flex-shrink: 0;
     gap: 0.5em;
 
     /* Tag / Chip と同じ `medium`（T163）。ここだけ生の `normal`（400）で、

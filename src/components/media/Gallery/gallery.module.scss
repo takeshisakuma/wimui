@@ -22,8 +22,8 @@
   // CSS のチャンクの順番で決まる（T445）
   .root > .toolbar {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 0;
+    flex-wrap: wrap;
+    gap: var(--wim-spacing-sm);
     align-items: center;
     justify-content: space-between;
     padding: var(--wim-spacing-sm) var(--wim-spacing-md);
@@ -54,10 +54,14 @@
     color: var(--wim-color-text-accent);
   }
 
+  /* 件数と並びきらなければ次の段へ落ちて、右に寄る。以前は件数のほうが 1 文字幅まで潰れた（T487） */
   .toolbarActions {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--wim-spacing-sm);
     align-items: center;
+    justify-content: flex-end;
+    margin-inline-start: auto;
   }
 
   .toolbarClear {

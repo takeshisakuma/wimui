@@ -159,3 +159,33 @@ export const WithCaptions: Story = {
     aspect: "landscape",
   },
 };
+
+/** 狭い幅で操作が多いとき。件数は 1 行のまま、操作が次の段へ落ちる */
+export const SelectedNarrow: Story = {
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    const items: GalleryItem[] = [
+      { id: "1", src: galleryMountain, alt: t("story.gallery_alt_mountain"), title: t("story.gallery_title_mountain") },
+      { id: "2", src: galleryOcean, alt: t("story.gallery_alt_ocean"), title: t("story.gallery_title_ocean") },
+    ];
+
+    return (
+      <div style={{ maxWidth: 358 }}>
+        <Gallery
+          {...args}
+          items={items}
+          defaultSelected={["1"]}
+          renderActions={() => (
+            <>
+              <Button size="sm" variant="outline">{t("action.copy")}</Button>
+              <Button size="sm" variant="outline">{t("action.edit")}</Button>
+              <Button size="sm" variant="outline">{t("action.save")}</Button>
+              <Button size="sm" variant="outline" intent="danger">{t("story.gallery_delete_btn")}</Button>
+            </>
+          )}
+        />
+      </div>
+    );
+  },
+  args: { columns: 2, gap: "md", aspect: "square", selectable: true },
+};
