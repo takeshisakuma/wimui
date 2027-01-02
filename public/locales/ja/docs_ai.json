@@ -1,6 +1,6 @@
 {
   "doc.agentStatus_desc": "リアルタイムエージェント状態インジケーター（思考中 / 実行中 / 待機中）",
-  "doc.agentstatus_a11y_1": "ルート要素は status の領域です。ラベルが変わると、新しいラベルが読み上げられます。",
+  "doc.agentstatus_a11y_1": "部品の中に status の領域があります。ラベルが変わると、新しいラベルが少し遅れて読み上げられます。同時に足された発言の読み上げに、消されないためです。",
   "doc.agentstatus_a11y_2": "アイコンと点は読み上げから隠してあり、意味はラベルの文字が伝えます。showLabel を false にしても、ラベルは見えない文字として領域に残ります。",
   "doc.agentstatus_choice_self": "AIエージェントのリアルタイム状態（thinking/running）を表示する",
   "doc.agentstatus_choice_streaming": "モデルが生成するテキストをストリーミング表示する",

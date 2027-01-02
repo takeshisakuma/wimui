@@ -27,8 +27,5 @@
   },
   "chat_message_list": {
     "label": "Conversation"
-  },
-  "chat_message": {
-    "typing": "Typing…"
   }
 }

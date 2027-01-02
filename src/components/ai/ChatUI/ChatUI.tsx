@@ -6,7 +6,6 @@ import { aiNs } from "@/i18n/generated/ai";
 import { formNs } from "@/i18n/generated/form";
 import { ComponentSizeBasic, FeedbackIntent } from "../../../types/tokens";
 import { Icon } from "../../media/Icon/Icon";
-import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import type { AgentStatusValue } from "../AgentStatus/AgentStatus";
 import {
   SendIcon,
@@ -107,7 +106,11 @@ export interface ChatMessageProps extends React.ComponentPropsWithoutRef<"div"> 
   metadata?: React.ReactNode;
   /** Sender name shown above the message */
   senderName?: string;
-  /** Whether to show the typing indicator instead of content */
+  /**
+   * Whether to show the typing indicator instead of content. The dots are
+   * decorative; pair them with `AgentStatus`, which tells screen readers what
+   * the assistant is doing.
+   */
   isTyping?: boolean;
   /** Action elements shown below the message */
   actions?: React.ReactNode;
@@ -144,7 +147,6 @@ export const ChatMessage = ({
   className,
   ...props
 }: ChatMessageProps): React.ReactElement => {
-  const { t } = useWimTranslation(aiNs);
   return (
     <div
       className={classNames(
@@ -169,8 +171,9 @@ export const ChatMessage = ({
               <span className={styles.typingDot} aria-hidden="true" />
               <span className={styles.typingDot} aria-hidden="true" />
               <span className={styles.typingDot} aria-hidden="true" />
-              {/* 点のあとに置く（点の動きは nth-child でずらしている） */}
-              <VisuallyHidden>{t("chat_message.typing")}</VisuallyHidden>
+              {/* 見えない文字（「入力中…」）を足さない。この吹き出しの前に返事が差し込まれると、後ろに文字が
+                  在るだけで、ナレーターがその返事を読まなかった（T501。aria-live="off" でも同じ）。
+                  考え中であることは AgentStatus が告げる */}
             </>
           ) : (
             children
@@ -267,8 +270,9 @@ const ToolCode = ({ label, children }: { label: string; children: string }) => {
  * came back. Place it inside a `ChatMessage` or directly in `ChatMessageList`.
  *
  * The status is part of the toggle's name ("search_incidents … Done"). A change
- * of status is not announced: it is not something the user did, and a run of
- * tool calls would keep talking over the conversation.
+ * of status is not announced on its own: it is not something the user did, and a
+ * run of tool calls would keep talking over the conversation. A screen reader may
+ * read the calls together with the next message.
  *
  * Composition Contract:
  * - Managed by: App consumption

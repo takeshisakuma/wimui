@@ -27,8 +27,5 @@
   },
   "chat_message_list": {
     "label": "会話"
-  },
-  "chat_message": {
-    "typing": "入力中…"
   }
 }

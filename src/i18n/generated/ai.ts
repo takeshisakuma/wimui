@@ -6,7 +6,6 @@ export type AiKey =
   | "ai_label.name"
   | "ai_label.text"
   | "chat_input.placeholder"
-  | "chat_message.typing"
   | "chat_message_list.label"
   | "code_block.label"
   | "code_diff_viewer.after"
@@ -50,9 +49,6 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "Conversation"
-      },
-      "chat_message": {
-        "typing": "Typing…"
       }
     },
     "ja": {
@@ -84,9 +80,6 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "会話"
-      },
-      "chat_message": {
-        "typing": "入力中…"
       }
     },
     "pt": {
@@ -118,9 +111,6 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "chat_message_list": {
         "label": "Conversa"
-      },
-      "chat_message": {
-        "typing": "Digitando…"
       }
     }
   },

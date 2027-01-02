@@ -85,9 +85,10 @@ describe("ChatMessageList", () => {
 });
 
 describe("ChatMessage typing", () => {
-  it("has text for the dots", () => {
+  // T501: 点の後ろに見えない文字が在ると、その前に差し込まれた返事をナレーターが読まなかった
+  it("adds no hidden text after the dots", () => {
     render(<ChatMessage isTyping />);
-    expect(screen.getByText("Typing…")).toBeInTheDocument();
+    expect(document.body).toHaveTextContent(/^$/);
   });
 });
 
