@@ -252,7 +252,7 @@ for (const [theme, vars, preset] of themes) {
 console.log('--- check:contrast (intent × variant × surface × preset) ---');
 /**
  * 進み具合の塗り（Progress / ProgressRing / Slider / RangeSlider / UsageMeter / ScrollProgress）と、残りの部分の差。
- * 図形なので 3:1（WCAG 1.4.11）。dark の primary は 1.14 のまま出荷されていた（T493）。
+ * 図形なので 3:1（WCAG 1.4.11）。dark の primary は 1.14、neutral は両テーマで 1.00 のまま出荷されていた（T493・T495）。
  */
 const GRAPHIC_MIN = 3;
 const COMPONENT_SCSS = 'src/styles/_component-colors.scss';
@@ -263,7 +263,7 @@ for (const [theme, vars] of themes) {
     m[1].split(',').some((s) => s.trim() === selector),
   );
   const fills = [...(block?.[2] ?? '').matchAll(/--wim-comp-(progress-fill[\w-]*):\s*([^;]+);/g)];
-  if (fills.length !== 3) unresolved.push(`${theme} の進み具合の塗り（${fills.length} 個。3 個のはず）`);
+  if (fills.length !== 5) unresolved.push(`${theme} の進み具合の塗り（${fills.length} 個。5 個のはず）`);
   for (const [, name, value] of fills) {
     const fill = resolve({ ...vars, [`--wim-color-${name}`]: value }, name);
     for (const track of ['surface-variant', 'surface-app']) {

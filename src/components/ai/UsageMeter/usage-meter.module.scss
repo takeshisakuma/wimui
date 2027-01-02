@@ -19,7 +19,7 @@
     --usage-meter-text: var(--wim-color-text-accent);
 
     &.warn {
-      --usage-meter-accent: var(--wim-color-warning);
+      --usage-meter-accent: var(--wim-comp-progress-fill-warning);
       --usage-meter-text: var(--wim-color-text-warning);
     }
 
