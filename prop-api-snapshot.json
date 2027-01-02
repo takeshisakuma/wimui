@@ -11385,6 +11385,10 @@
       "required": false,
       "type": "boolean"
     },
+    "Tabs.containerClassName": {
+      "required": false,
+      "type": "string"
+    },
     "Tabs.defaultValue": {
       "required": false,
       "type": "string"

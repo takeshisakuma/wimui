@@ -268,6 +268,7 @@ const SplitterPanel = ({
   const mergedRef = useMergedRef(ref, panelRef);
   const tabStop = useScrollTabStop(panelRef, { watchChildren: true });
   const { t } = useWimTranslation(layoutNs);
+  const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
   return (
     <div
       className={classNames(styles.panel, className)}
@@ -279,7 +280,8 @@ const SplitterPanel = ({
       tabIndex={tabStop}
       // 止まるときは名前も付ける。無いと、中身がまるごと名前の代わりに読まれる（T499）。
       // 中身は利用者の画面なので、何の枠かは aria-label で渡してもらう
-      role={tabStop === 0 ? "group" : undefined}
+      // 名前を渡されたときは、止まらないあいだも group にする。役割の無い div に付けた名前は無効になる（T505）
+      role={tabStop === 0 || named ? "group" : undefined}
       aria-label={tabStop === 0 && !props["aria-labelledby"] ? t("scroll_area.label") : undefined}
       {...props}
       ref={mergedRef}
