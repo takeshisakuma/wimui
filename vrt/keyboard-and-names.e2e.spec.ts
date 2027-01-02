@@ -53,19 +53,22 @@ test("HoverCard announces its content once focus opens it", async ({ page }) => 
   await expect(region).toBeEmpty();
 });
 
+// 左右のどちらがはみ出すかは、書体の幅で変わる（CI の Linux では左も、手元の Windows では右だけ）。
+// 止まった枠に役割と名前があることを見る
 for (const { width, name } of [
-  { width: 1280, name: "Code after" },
-  { width: 390, name: "Code changes" },
+  { width: 1280, name: /^Code (before|after)$/ },
+  { width: 390, name: /^Code changes$/ },
 ]) {
   test(`CodeDiffViewer names the frame that scrolls at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 720 });
     await page.goto(STORY_URL("components-ai-codediffviewer--large-diff"));
-    const frame = page.getByRole("group", { name });
-    await expect(frame).toHaveAttribute("tabindex", "0");
+    await expect(page.locator('.wim-code-diff-viewer [tabindex="0"]').first()).toBeVisible();
 
     await page.getByRole("button", { name: "Apply" }).focus();
     await page.keyboard.press("Tab");
-    await expect(frame).toBeFocused();
+    const stop = page.locator(":focus");
+    await expect(stop).toHaveRole("group");
+    await expect(stop).toHaveAccessibleName(name);
   });
 }
 
