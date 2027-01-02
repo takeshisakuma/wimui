@@ -77,7 +77,8 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         {(headerLabel || showCopy || isCollapsible) && (
           <div className={styles.header}>
             {headerLabel && (
-              <span className={styles.lang}>{headerLabel}</span>
+              // 小文字にするのは言語名のときだけ。ファイル名は大文字と小文字を区別する（T504。CodeDiffViewer の T360 と同じ）
+              <span className={classNames(styles.lang, !filename && styles.language)}>{headerLabel}</span>
             )}
             <div className={styles.headerActions}>
               {showCopy && region}
