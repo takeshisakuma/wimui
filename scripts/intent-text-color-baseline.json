@@ -9,7 +9,6 @@
     "src/components/ai/CodeBlock/code-block.module.scss :: @layer component > .copied > &:hover :: success",
     "src/components/ai/CodeDiffViewer/code-diff-viewer.module.scss :: @layer component > .copied :: success",
     "src/components/ai/CodeDiffViewer/code-diff-viewer.module.scss :: @layer component > .copied > &:hover :: success",
-    "src/components/ai/ModelSelector/model-selector.module.scss :: @layer component > .check :: primary",
     "src/components/ai/Terminal/terminal.module.scss :: @layer component > .copied :: success",
     "src/components/ai/Terminal/terminal.module.scss :: @layer component > .copied > &:hover :: success",
     "src/components/ai/Terminal/terminal.module.scss :: @layer component > .prompt :: success",
