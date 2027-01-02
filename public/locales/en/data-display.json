@@ -51,5 +51,8 @@
     "items": "{{count}} items",
     "keys": "{{count}} keys",
     "add_item_to": "Add item to {{name}}"
+  },
+  "schedule_view": {
+    "timed": "Timed"
   }
 }

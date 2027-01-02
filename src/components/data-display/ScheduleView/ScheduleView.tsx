@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { getWimFormatLocale, getWimLocale, subscribeWimLocale } from "@/i18n/instance";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { commonNs } from "@/i18n/generated/common";
+import { dataDisplayNs } from "@/i18n/generated/data-display";
 import classNames from "classnames";
 import FullCalendar from "@fullcalendar/react";
 import type {
@@ -148,10 +149,14 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
     },
     ref
   ) => {
-    const { t } = useWimTranslation(commonNs);
+    const { t, i18n } = useWimTranslation([commonNs, dataDisplayNs]);
     const defaultLocale = useDefaultLocale();
     const locale = localeProp ?? defaultLocale;
     const ariaLabel = ariaLabelProp ?? t("scheduleView.label");
+    // 時刻の欄の読み上げ。FullCalendar の訳は en にしか無く、ほかの言語でも「Timed」と読まれる（T489）。
+    // カレンダーだけ別の言語にしたときは、表示言語の訳を混ぜない
+    const sameLanguage = locale.split("-")[0].toLowerCase() === i18n.language.split("-")[0].toLowerCase();
+    const timed = sameLanguage ? { timedText: t("schedule_view.timed") } : undefined;
     const calendarRef = useRef<CalendarRef>(null);
     const rootRef = useRef<HTMLDivElement>(null);
     const mergedRef = useMergedRef(ref, rootRef);
@@ -224,6 +229,7 @@ export const ScheduleView = React.forwardRef<HTMLDivElement, ScheduleViewProps>(
           eventColor="var(--wim-color-primary)"
           eventContrastColor="var(--wim-color-text-on-primary)"
           todayHint={() => todayTextFor(locale)}
+          {...timed}
           className={styles.calendar}
           toolbarClass={styles.toolbar}
           toolbarSectionClass={styles.toolbarSection}

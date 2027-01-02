@@ -10,6 +10,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import classNames from "classnames";
+import { useGraphLabels } from "../../_internal/useGraphLabels";
 import styles from "./interactive-graph.module.scss";
 
 export interface InteractiveGraphProps {
@@ -46,6 +47,7 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
   showMiniMap = true,
   showControls = true,
 }) => {
+  const graphLabels = useGraphLabels();
   const containerStyle = useMemo(
     () => ({
       height,
@@ -66,6 +68,7 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
         nodes={nodes}
         edges={edges}
         fitView
+        ariaLabelConfig={graphLabels}
       >
         {showGrid && <Background />}
         {showMiniMap && <MiniMap className={styles.minimap} />}

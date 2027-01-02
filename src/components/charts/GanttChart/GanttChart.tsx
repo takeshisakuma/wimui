@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import classNames from "classnames";
 import { getWimFormatLocale, getWimLocale, subscribeWimLocale } from "@/i18n/instance";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { chartsNs } from "@/i18n/generated/charts";
 import { toIntlLocale } from "../../_internal/weekStart";
 import styles from "./gantt-chart.module.scss";
 
@@ -60,10 +62,7 @@ export type GanttChartProps = {
   labels?: GanttChartLabels;
 };
 
-const DEFAULT_LABELS: Required<GanttChartLabels> = {
-  ariaChart: "Gantt Chart",
-  ariaTaskBar: (label, start, end) => `${label}: ${start} - ${end}`,
-};
+const defaultTaskBarLabel = (label: string, start: string, end: string) => `${label}: ${start} - ${end}`;
 
 function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -161,11 +160,13 @@ export const GanttChart = ({
   className,
   labels,
 }: GanttChartProps): React.ReactElement => {
-  const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+  const { t } = useWimTranslation(chartsNs);
+  const ariaChart = labels?.ariaChart ?? t("gantt_chart.label");
+  const taskBarLabel = labels?.ariaTaskBar ?? defaultTaskBarLabel;
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // 日付はブラウザの言語ではなく WIM UI の表示言語で書く。翻訳の束は読まない（charts に入れると約 9 kB 増える）
+  // 日付はブラウザの言語ではなく WIM UI の表示言語で書く
   const requestedLocale = useSyncExternalStore(subscribeWimLocale, getWimFormatLocale, getWimFormatLocale);
   const locale = toIntlLocale(requestedLocale, getWimLocale());
   const dateFormat = useMemo(() => new Intl.DateTimeFormat(locale), [locale]);
@@ -224,7 +225,7 @@ export const GanttChart = ({
       ref={rootRef}
       className={classNames("wim-gantt-chart", styles.root, className)}
       role="grid"
-      aria-label={mergedLabels.ariaChart}
+      aria-label={ariaChart}
     >
       <div className={styles.layout}>
         {/* Left: task label panel */}
@@ -302,7 +303,7 @@ export const GanttChart = ({
                       "--gantt-bar-bg": task.color ?? "var(--wim-color-primary)",
                     } as React.CSSProperties}
                     tabIndex={0}
-                    aria-label={mergedLabels.ariaTaskBar(
+                    aria-label={taskBarLabel(
                       task.label,
                       startStr,
                       endStr,

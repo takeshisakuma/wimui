@@ -51,5 +51,8 @@
     "items": "{{count}} itens",
     "keys": "{{count}} chaves",
     "add_item_to": "Adicionar item a {{name}}"
+  },
+  "schedule_view": {
+    "timed": "Com horário"
   }
 }

@@ -34,5 +34,8 @@
     "change": "増減",
     "running_total": "累計",
     "step": "項目"
+  },
+  "gantt_chart": {
+    "label": "ガントチャート"
   }
 }
