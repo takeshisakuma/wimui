@@ -2222,7 +2222,7 @@
     "doc.sourcecitation_scenario_rag": "RAG responses: Attach retrieved document chunks as citations below the answer.",
     "doc.sourcecitation_scenario_wiki": "Internal knowledge base: Surface internal wiki pages as non-link citation cards (no URL).",
     "doc.streamingtext_practice_1": "Provide a \"Stop\" button in the parent component to let users cancel long streams.",
-    "doc.terminal_a11y_1": "The output body has role=log and aria-live=polite so screen readers announce new lines.",
+    "doc.terminal_a11y_1": "The output body has role=log and aria-live=polite so screen readers announce new lines. It is named by aria-label, then title, then \"Terminal\".",
     "doc.terminal_a11y_2": "When `showWindowControls` is on, the decorative dots in the title bar are aria-hidden.",
     "doc.terminal_a11y_3": "Copy and Clear buttons carry descriptive aria-label attributes.",
     "doc.terminal_choice_agent": "Agent command execution and live output",
@@ -14652,6 +14652,9 @@
     },
     "code_block": {
       "label": "Code"
+    },
+    "terminal": {
+      "label": "Terminal"
     }
   },
   "charts": {

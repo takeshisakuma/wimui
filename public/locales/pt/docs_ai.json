@@ -170,7 +170,7 @@
   "doc.sourcecitation_scenario_rag": "Respostas de RAG: Anexe trechos de documentos recuperados como citações abaixo da resposta.",
   "doc.sourcecitation_scenario_wiki": "Base de conhecimento interna: Apresente páginas de wiki interna como cartões de citação sem link (sem URL).",
   "doc.streamingtext_practice_1": "Forneça um botão \"Parar\" no componente pai para permitir que os usuários cancelem transmissões longas.",
-  "doc.terminal_a11y_1": "A área de saída tem role=log e aria-live=polite para leitores de tela.",
+  "doc.terminal_a11y_1": "A área de saída tem role=log e aria-live=polite para leitores de tela. Seu nome vem de aria-label, depois de title e, por fim, de \"Terminal\".",
   "doc.terminal_a11y_2": "Quando `showWindowControls` está ativado, os pontos decorativos da barra de título são aria-hidden.",
   "doc.terminal_a11y_3": "Botões Copiar e Limpar têm atributos aria-label descritivos.",
   "doc.terminal_choice_agent": "Execução de comandos do agente e saída ao vivo",

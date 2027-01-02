@@ -10,6 +10,7 @@ export type AiKey =
   | "code_diff_viewer.after"
   | "code_diff_viewer.before"
   | "code_diff_viewer.unified"
+  | "terminal.label"
   | "thought_process.title"
   | "usage_meter.label"
   | "usage_meter.unit"
@@ -41,6 +42,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "code_block": {
         "label": "Code"
+      },
+      "terminal": {
+        "label": "Terminal"
       }
     },
     "ja": {
@@ -66,6 +70,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "code_block": {
         "label": "コード"
+      },
+      "terminal": {
+        "label": "ターミナル"
       }
     },
     "pt": {
@@ -91,6 +98,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
       },
       "code_block": {
         "label": "Código"
+      },
+      "terminal": {
+        "label": "Terminal"
       }
     }
   },
