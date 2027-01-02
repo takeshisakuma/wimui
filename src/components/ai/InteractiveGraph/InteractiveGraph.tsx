@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import {
   ReactFlow,
   Background,
@@ -11,6 +11,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import classNames from "classnames";
 import { useGraphLabels } from "../../_internal/useGraphLabels";
+import { useGraphNames } from "../../_internal/useGraphNames";
 import { useGraphEdgeTypes } from "../../_internal/graphEdgeTypes";
 import styles from "./interactive-graph.module.scss";
 
@@ -52,6 +53,8 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
   showControls = true,
 }) => {
   const graphLabels = useGraphLabels(KEYBOARD);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useGraphNames(rootRef, nodes, edges);
   const graphEdgeTypes = useGraphEdgeTypes();
   const containerStyle = useMemo(
     () => ({
@@ -63,6 +66,7 @@ const InteractiveGraphContent: React.FC<InteractiveGraphProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className={classNames("wim-interactive-graph", styles.root, className)}
       style={containerStyle}
     >

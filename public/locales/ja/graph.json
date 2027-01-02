@@ -16,6 +16,10 @@
     "moved_up": "選択したノードを上に動かしました。位置: x {{x}}、y {{y}}",
     "moved_down": "選択したノードを下に動かしました。位置: x {{x}}、y {{y}}",
     "moved_left": "選択したノードを左に動かしました。位置: x {{x}}、y {{y}}",
-    "moved_right": "選択したノードを右に動かしました。位置: x {{x}}、y {{y}}"
+    "moved_right": "選択したノードを右に動かしました。位置: x {{x}}、y {{y}}",
+    "node": "ノード",
+    "edge": "接続線",
+    "edge_name": "{{source}}から{{target}}",
+    "edge_name_labeled": "{{label}}、{{source}}から{{target}}"
   }
 }

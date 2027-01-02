@@ -16,6 +16,10 @@
     "moved_up": "Nó selecionado movido para cima. Posição: x {{x}}, y {{y}}",
     "moved_down": "Nó selecionado movido para baixo. Posição: x {{x}}, y {{y}}",
     "moved_left": "Nó selecionado movido para a esquerda. Posição: x {{x}}, y {{y}}",
-    "moved_right": "Nó selecionado movido para a direita. Posição: x {{x}}, y {{y}}"
+    "moved_right": "Nó selecionado movido para a direita. Posição: x {{x}}, y {{y}}",
+    "node": "nó",
+    "edge": "conexão",
+    "edge_name": "{{source}} para {{target}}",
+    "edge_name_labeled": "{{label}}: {{source}} para {{target}}"
   }
 }
