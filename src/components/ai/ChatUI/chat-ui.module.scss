@@ -333,8 +333,10 @@
   .toolSpinner {
     width: 12px; /* Exception: Geometric Harmony — status icon square（ThoughtStep の spinner と同じ） */
     height: 12px; /* Exception: Geometric Harmony — status icon square（ThoughtStep の spinner と同じ） */
-    border: var(--wim-border-width-thick) solid oklch(from var(--wim-color-primary) l c h / 0.3);
-    border-top-color: var(--wim-color-primary);
+
+    // 塗りの青（primary）は、ダークの地との比が 1.61 で見えない。文字用の青を使う（T506。AgentStatus と同じ）
+    border: var(--wim-border-width-thick) solid oklch(from var(--wim-color-text-accent) l c h / 0.3);
+    border-top-color: var(--wim-color-text-accent);
     border-radius: 50%;
     animation: chat-tool-spin 0.8s linear infinite;
 
