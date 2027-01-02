@@ -1,5 +1,7 @@
 import React from "react";
 import classNames from "classnames";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { layoutNs } from "@/i18n/generated/layout";
 import styles from "./scroll-area.module.scss";
 
 type ScrollAreaProps = React.ComponentPropsWithoutRef<"div"> & {
@@ -22,6 +24,7 @@ export const ScrollArea = ({
   className,
   ...props
 }: ScrollAreaProps) => {
+  const { t } = useWimTranslation(layoutNs);
   const combinedStyle: React.CSSProperties = {
     maxHeight,
     overflowX: scrollAxis === "x" || scrollAxis === "both" ? "auto" : "hidden",
@@ -34,6 +37,10 @@ export const ScrollArea = ({
       className={classNames("wim-scroll-area", styles.root, className)}
       style={combinedStyle}
       tabIndex={0}
+      // Tab で止まるのに役割も名前も無いと、中身の文がまるごと名前の代わりに読まれる（T499）。
+      // ランドマーク（region）にはしない ── 1 ページに何個も置かれる
+      role="group"
+      aria-label={props["aria-labelledby"] ? undefined : t("scroll_area.label")}
       {...props}
     >
       {children || text}

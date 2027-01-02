@@ -120,7 +120,7 @@
     "qrcode_var_logo": "With Logo Image",
     "qrcode_var_logo_desc": "Use imageSettings to place a logo image in the center of the QR code.",
     "qrcode_var_size_desc": "You can specify the width and height of the QR code with the size prop.",
-    "scrollarea_a11y_desc": "The scrolling region is tabIndex 0, so it is reachable by keyboard and can be scrolled with the arrow keys and Page Up / Page Down. This matters because a region that scrolls but cannot receive focus is unreachable for anyone not using a pointer. Note that the region becomes a tab stop even when its content is entirely static, so do not wrap content that already fits.",
+    "scrollarea_a11y_desc": "The scrolling region is tabIndex 0, so it is reachable by keyboard and can be scrolled with the arrow keys and Page Up / Page Down. This matters because a region that scrolls but cannot receive focus is unreachable for anyone not using a pointer. Note that the region becomes a tab stop even when its content is entirely static, so do not wrap content that already fits. The region is a role=\"group\" named \"Scrollable area\"; pass aria-label (or aria-labelledby) to say what it holds, such as \"Terms of use\".",
     "scrollarea_best_practice_1": "Use ScrollArea for internal regions with high content density, like file explorers or sidebar navigation menus.",
     "scrollarea_best_practice_2": "Set a fixed height or max-height on the ScrollArea to trigger the custom scrollbar behavior.",
     "scrollarea_choice_alt_when": "When browser-native scrollbars are sufficient or preferred for specific accessibility reasons (use a standard Box with overflow: auto instead).",

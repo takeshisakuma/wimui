@@ -1,4 +1,4 @@
-import React, { useState, ReactNode } from "react";
+import React, { useId, useLayoutEffect, useState, ReactNode } from "react";
 import {
   useFloating,
   useHover,
@@ -35,11 +35,16 @@ import styles from "./hover-card.module.scss";
 const HoverCardContext = React.createContext<{
   isOpen: boolean;
   refs: ReturnType<typeof useFloating>["refs"] | null;
+  /** 開いているカードの id（閉じている間は undefined）。引き金の説明になる */
+  contentId: string | undefined;
+  setContentId: (id: string | undefined) => void;
   getReferenceProps: (props?: React.HTMLProps<Element>) => Record<string, unknown>;
   getFloatingProps: (props?: React.HTMLProps<HTMLElement>) => Record<string, unknown>;
 }>({
   isOpen: false,
   refs: null,
+  contentId: undefined,
+  setContentId: () => {},
   getReferenceProps: () => ({}),
   getFloatingProps: () => ({}),
 });
@@ -80,6 +85,7 @@ const HoverCardInner = ({
   onOpenChange,
 }: HoverCardProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [contentId, setContentId] = useState<string>();
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
 
@@ -110,7 +116,7 @@ const HoverCardInner = ({
 
   return (
     <HoverCardContext.Provider
-      value={{ isOpen, refs, getReferenceProps, getFloatingProps }}
+      value={{ isOpen, refs, contentId, setContentId, getReferenceProps, getFloatingProps }}
     >
       <div className={classNames("wim-hover-card", styles.root, className)}>{children}</div>
     </HoverCardContext.Provider>
@@ -128,7 +134,7 @@ export const HoverCardTrigger = ({
   className,
   asChild,
 }: HoverCardTriggerProps) => {
-  const { refs, getReferenceProps } = React.useContext(HoverCardContext);
+  const { refs, contentId, getReferenceProps } = React.useContext(HoverCardContext);
   // React 19 では ref は子の props に入る（`element.ref` は非推奨で、読むと警告が出る）。
   const childrenRef = React.isValidElement(children)
     ? ((children.props as { ref?: React.Ref<unknown> }).ref ??
@@ -147,6 +153,9 @@ export const HoverCardTrigger = ({
       // （Popover の T416・Tooltip と同じ形）。子の ref は上の useMergeRefs で束ねてある。
       ref,
       className: classNames(className, childProps.className as string | undefined),
+      // 子が元から持っている説明は残し、うしろにカードを足す
+      "aria-describedby":
+        classNames(childProps["aria-describedby"] as string | undefined, contentId) || undefined,
     }) as React.HTMLAttributes<Element>;
     return React.cloneElement(children, referenceProps);
   }
@@ -156,6 +165,7 @@ export const HoverCardTrigger = ({
       ref={ref as React.Ref<HTMLDivElement>}
       className={classNames(styles.trigger, className)}
       tabIndex={0}
+      aria-describedby={contentId}
       {...(getReferenceProps() as React.HTMLAttributes<HTMLDivElement>)}
     >
       {children}
@@ -180,7 +190,17 @@ export const HoverCardContent = ({
   sideOffset,
   ...props
 }: HoverCardContentProps & React.HTMLAttributes<HTMLDivElement>) => {
-  const { isOpen, refs, getFloatingProps } = React.useContext(HoverCardContext);
+  const { isOpen, refs, setContentId, getFloatingProps } = React.useContext(HoverCardContext);
+
+  // カードが出ている間だけ、引き金の説明として結び付ける。結び付けないと、キーボードで開いても
+  // 中身が読み上げに届かない（T499）
+  const generatedId = useId();
+  const id = props.id ?? generatedId;
+  useLayoutEffect(() => {
+    if (!isOpen) return undefined;
+    setContentId(id);
+    return () => setContentId(undefined);
+  }, [isOpen, id, setContentId]);
 
   // 画面の端からはみ出す分だけ、内側へ寄せる（T342）。向きは、利用者が `side` で決めるので変えない ──
   // 使うのは横のずれだけ（基準と面の両方に、このカードを渡す）。
@@ -206,6 +226,7 @@ export const HoverCardContent = ({
       data-side={side}
       data-align={align}
       {...(getFloatingProps(props) as React.HTMLAttributes<HTMLDivElement>)}
+      id={id}
       style={{
         ...(sideOffset !== undefined && ({ "--wim-hover-card-offset": `${sideOffset}px` } as React.CSSProperties)),
         ...props.style,

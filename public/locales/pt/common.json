@@ -556,5 +556,8 @@
     "fit_fill": "Preencher",
     "fit_scale_down": "Reduzir",
     "track": "Faixa {{number}}"
+  },
+  "context_menu": {
+    "how_to_open": "Pressione Shift+F10 ou Enter para abrir o menu"
   }
 }

@@ -319,4 +319,38 @@ describe("HoverCard", () => {
     // 渡さなければ、CSS の既定（--wim-spacing-md）のまま
     expect(screen.getByText("Card").style.getPropertyValue("--wim-hover-card-offset")).toBe("");
   });
+
+  // 結び付けないと、開いたカードの中身が読み上げに届かない（T499）
+  it("describes the trigger with the card only while it is open", () => {
+    const card = (open: boolean) => (
+      <HoverCard open={open}>
+        <HoverCardTrigger>Trigger</HoverCardTrigger>
+        <HoverCardContent>Card</HoverCardContent>
+      </HoverCard>
+    );
+    const { rerender } = render(card(false));
+    expect(screen.getByText("Trigger")).not.toHaveAttribute("aria-describedby");
+
+    rerender(card(true));
+    expect(screen.getByText("Trigger")).toHaveAccessibleDescription("Card");
+
+    rerender(card(false));
+    expect(screen.getByText("Trigger")).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("keeps the child's own description and the caller's id", () => {
+    render(
+      <>
+        <p id="hint">Hint</p>
+        <HoverCard open>
+          <HoverCardTrigger asChild>
+            <button type="button" aria-describedby="hint">Trigger</button>
+          </HoverCardTrigger>
+          <HoverCardContent id="card">Card</HoverCardContent>
+        </HoverCard>
+      </>,
+    );
+    expect(screen.getByRole("button")).toHaveAttribute("aria-describedby", "hint card");
+    expect(screen.getByRole("button")).toHaveAccessibleDescription("Hint Card");
+  });
 });

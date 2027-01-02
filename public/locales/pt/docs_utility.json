@@ -125,7 +125,7 @@
     "qrcode_var_logo": "Com Imagem de Logotipo",
     "qrcode_var_logo_desc": "Use imageSettings para colocar uma imagem de logotipo no centro do código QR.",
     "qrcode_var_size_desc": "Você pode especificar a largura e a altura do código QR com a propriedade size.",
-    "scrollarea_a11y_desc": "A região de rolagem tem tabIndex 0, então é alcançável pelo teclado e pode ser rolada com as setas e Page Up / Page Down. Isso importa porque uma região que rola mas não pode receber foco fica inalcançável para quem não usa ponteiro. Observe que a região vira uma parada de tabulação mesmo quando seu conteúdo é totalmente estático, então não envolva conteúdo que já cabe.",
+    "scrollarea_a11y_desc": "A região de rolagem tem tabIndex 0, então é alcançável pelo teclado e pode ser rolada com as setas e Page Up / Page Down. Isso importa porque uma região que rola mas não pode receber foco fica inalcançável para quem não usa ponteiro. Observe que a região vira uma parada de tabulação mesmo quando seu conteúdo é totalmente estático, então não envolva conteúdo que já cabe. A região é um role=\"group\" com o nome \"Área rolável\"; passe aria-label (ou aria-labelledby) para dizer o que ela contém, como \"Termos de uso\".",
     "scrollarea_best_practice_1": "Use o ScrollArea para áreas internas densas em conteúdo, como exploradores de arquivos ou menus de navegação da barra lateral.",
     "scrollarea_best_practice_2": "Defina uma altura fixa ou altura máxima para o ScrollArea para disparar o comportamento da barra de rolagem personalizada.",
     "scrollarea_choice_alt_when": "Quando as barras de rolagem padrão do navegador são suficientes ou preferidas por razões específicas de acessibilidade (use Box padrão com overflow: auto).",

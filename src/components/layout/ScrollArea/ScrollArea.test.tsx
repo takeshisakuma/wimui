@@ -40,4 +40,16 @@ describe("ScrollArea", () => {
     expect(element.style.overflowX).toBe("auto");
     expect(element.style.overflowY).toBe("auto");
   });
+
+  // 役割も名前も無いと、中身の文がまるごと名前の代わりに読まれる（T499）
+  it("is a group with a default name that the caller can replace", () => {
+    const { rerender } = render(<ScrollArea>Content</ScrollArea>);
+    expect(screen.getByRole("group")).toHaveAttribute("aria-label", "Scrollable area");
+
+    rerender(<ScrollArea aria-label="Terms of use">Content</ScrollArea>);
+    expect(screen.getByRole("group", { name: "Terms of use" })).toBeInTheDocument();
+
+    rerender(<ScrollArea aria-labelledby="heading">Content</ScrollArea>);
+    expect(screen.getByRole("group")).not.toHaveAttribute("aria-label");
+  });
 });
