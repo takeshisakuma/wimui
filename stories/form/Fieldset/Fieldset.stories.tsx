@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_NAMESPACES } from "../../i18nConstants";
-import { CheckboxGroup, Fieldset, Input, Label, Legend } from "wimui";
+import { Checkbox, CheckboxGroup, Fieldset, Input, Label, Legend, Radio, Switch } from "wimui";
 
 
 const meta: Meta<typeof Fieldset> = {
@@ -91,6 +91,22 @@ export const Disabled: Story = {
             { label: t("story.fieldset_opt2"), value: "2" },
           ]}
         />
+      </Fieldset>
+    );
+  },
+};
+
+/** 無効のとき、薄くなるのは全体で 1 回だけ。中の部品がさらに薄くならない */
+export const DisabledControls: Story = {
+  args: { disabled: true },
+  render: function Render(args) {
+    const { t } = useTranslation(ALL_NAMESPACES);
+    return (
+      <Fieldset {...args}>
+        <Legend label={t("story.fieldset_disabled_sec")} />
+        <Checkbox defaultChecked>{t("story.checkbox_newsletter")}</Checkbox>
+        <Radio defaultChecked>{t("story.fieldset_opt1")}</Radio>
+        <Switch defaultChecked>{t("story.switch_bluetooth")}</Switch>
       </Fieldset>
     );
   },

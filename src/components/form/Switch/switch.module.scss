@@ -19,9 +19,17 @@
       margin-right: 0;
     }
 
-    &.disabled {
+    /* 薄くするのはここだけ。以前は中の input にも掛かり、軌道が 0.25 まで薄くなっていた（T488）。
+       `:has` は、素の `<fieldset disabled>` の中（`disabled` を受け取らない）でも無効に見せるため。 */
+    &.disabled,
+    &:has(.input:disabled) {
       cursor: not-allowed;
-      opacity: var(--wim-opacity-ghost);
+      opacity: var(--wim-opacity-disabled);
+    }
+
+    /* 無効の `Fieldset` は自分で全体を薄くするので、重ねない（T488） */
+    :global(.wim-fieldset):disabled &:has(.input:disabled) {
+      opacity: 1;
     }
   }
 
@@ -116,7 +124,6 @@
 
     &:disabled {
       cursor: not-allowed;
-      opacity: var(--wim-opacity-ghost);
     }
 
     /* 強制カラー（T391）。軌道もつまみも背景の色だけで描いているので、そのままでは部品ごと地に溶け、
@@ -152,7 +159,6 @@
       &:disabled {
         background-color: ButtonFace;
         box-shadow: inset 0 0 0 var(--wim-border-width-thin) GrayText;
-        opacity: 1;
 
         &::after {
           background-color: GrayText;
