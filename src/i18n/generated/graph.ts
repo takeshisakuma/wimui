@@ -5,6 +5,7 @@ import type { WimNamespace } from "../instance";
 export type GraphKey =
   | "graph.controls"
   | "graph.edge_help"
+  | "graph.edge_help_select_only"
   | "graph.fit_view"
   | "graph.handle"
   | "graph.minimap"
@@ -13,7 +14,9 @@ export type GraphKey =
   | "graph.moved_right"
   | "graph.moved_up"
   | "graph.node_help"
+  | "graph.node_help_no_delete"
   | "graph.node_help_no_move"
+  | "graph.node_help_select_only"
   | "graph.toggle_interactivity"
   | "graph.zoom_in"
   | "graph.zoom_out";
@@ -32,7 +35,10 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "handle": "Connection point",
         "node_help": "Press Enter or Space to select a node, then use the arrow keys to move it. Press Delete to remove it, or Escape to cancel.",
         "node_help_no_move": "Press Enter or Space to select a node. Press Delete to remove it, or Escape to cancel.",
+        "node_help_no_delete": "Press Enter or Space to select a node, then use the arrow keys to move it. Press Escape to cancel.",
+        "node_help_select_only": "Press Enter or Space to select a node, or Escape to cancel.",
         "edge_help": "Press Enter or Space to select a connection. Press Delete to remove it, or Escape to cancel.",
+        "edge_help_select_only": "Press Enter or Space to select a connection, or Escape to cancel.",
         "moved_up": "Moved the selected node up. Position: x {{x}}, y {{y}}",
         "moved_down": "Moved the selected node down. Position: x {{x}}, y {{y}}",
         "moved_left": "Moved the selected node left. Position: x {{x}}, y {{y}}",
@@ -50,7 +56,10 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "handle": "接続点",
         "node_help": "Enter または Space でノードを選択し、矢印キーで動かします。Delete で削除、Escape で取り消します。",
         "node_help_no_move": "Enter または Space でノードを選択します。Delete で削除、Escape で取り消します。",
+        "node_help_no_delete": "Enter または Space でノードを選択し、矢印キーで動かします。Escape で取り消します。",
+        "node_help_select_only": "Enter または Space でノードを選択し、Escape で取り消します。",
         "edge_help": "Enter または Space で接続線を選択します。Delete で削除、Escape で取り消します。",
+        "edge_help_select_only": "Enter または Space で接続線を選択し、Escape で取り消します。",
         "moved_up": "選択したノードを上に動かしました。位置: x {{x}}、y {{y}}",
         "moved_down": "選択したノードを下に動かしました。位置: x {{x}}、y {{y}}",
         "moved_left": "選択したノードを左に動かしました。位置: x {{x}}、y {{y}}",
@@ -68,7 +77,10 @@ export const graphNs: WimNamespace<"graph", GraphKey> = {
         "handle": "Ponto de conexão",
         "node_help": "Pressione Enter ou Espaço para selecionar um nó e use as setas para movê-lo. Pressione Delete para remover ou Escape para cancelar.",
         "node_help_no_move": "Pressione Enter ou Espaço para selecionar um nó. Pressione Delete para remover ou Escape para cancelar.",
+        "node_help_no_delete": "Pressione Enter ou Espaço para selecionar um nó e use as setas para movê-lo. Pressione Escape para cancelar.",
+        "node_help_select_only": "Pressione Enter ou Espaço para selecionar um nó ou Escape para cancelar.",
         "edge_help": "Pressione Enter ou Espaço para selecionar uma conexão. Pressione Delete para remover ou Escape para cancelar.",
+        "edge_help_select_only": "Pressione Enter ou Espaço para selecionar uma conexão ou Escape para cancelar.",
         "moved_up": "Nó selecionado movido para cima. Posição: x {{x}}, y {{y}}",
         "moved_down": "Nó selecionado movido para baixo. Posição: x {{x}}, y {{y}}",
         "moved_left": "Nó selecionado movido para a esquerda. Posição: x {{x}}, y {{y}}",
