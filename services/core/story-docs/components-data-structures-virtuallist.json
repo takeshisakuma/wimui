@@ -1,0 +1,106 @@
+{
+  "components": {
+    "components-data-structures-virtuallist": {
+      "id": "components-data-structures-virtuallist",
+      "name": "VirtualList",
+      "path": "./stories/data-display/VirtualList/VirtualList.stories.tsx",
+      "import": "import { VirtualList } from 'wimui';",
+      "stories": {
+        "components-data-structures-virtuallist--default": {
+          "id": "components-data-structures-virtuallist--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(1000);\n  return (\n    <VirtualList\n      items={items}\n      itemHeight={48}\n      height={300}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(1000);\n  return (\n    <VirtualList",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "itemHeight",
+                "height",
+                "aria-label",
+                "renderItem"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={items}\n      itemHeight={48}\n      height={300}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-virtuallist--large-dataset": {
+          "id": "components-data-structures-virtuallist--large-dataset",
+          "name": "Large Dataset",
+          "snippet": "const LargeDataset = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(10000);\n  return (\n    <VirtualList\n      items={items}\n      itemHeight={40}\n      height={400}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};",
+          "template": [
+            "const LargeDataset = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(10000);\n  return (\n    <VirtualList",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "itemHeight",
+                "height",
+                "aria-label",
+                "renderItem"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={items}\n      itemHeight={40}\n      height={400}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-virtuallist--with-custom-item-height": {
+          "id": "components-data-structures-virtuallist--with-custom-item-height",
+          "name": "With Custom Item Height",
+          "snippet": "const WithCustomItemHeight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(500);\n  return (\n    <VirtualList\n      items={items}\n      itemHeight={64}\n      height={320}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div\n          style={{\n            padding: \"8px 16px\",\n            width: \"100%\",\n            borderBottom: \"1px solid var(--wim-color-border)\",\n          }}\n        >\n          <div style={{ fontWeight: \"bold\", color: \"var(--wim-color-text-primary)\" }}>\n            {t(\"story.virtuallist_ticket\", { id: item.id })}\n          </div>\n          <div style={{ fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-secondary)\" }}>\n            {t(\"story.virtuallist_item_sublabel\")}\n          </div>\n        </div>\n      )}\n    />\n  );\n};",
+          "template": [
+            "const WithCustomItemHeight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(500);\n  return (\n    <VirtualList",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "itemHeight",
+                "height",
+                "aria-label",
+                "renderItem"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={items}\n      itemHeight={64}\n      height={320}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div\n          style={{\n            padding: \"8px 16px\",\n            width: \"100%\",\n            borderBottom: \"1px solid var(--wim-color-border)\",\n          }}\n        >\n          <div style={{ fontWeight: \"bold\", color: \"var(--wim-color-text-primary)\" }}>\n            {t(\"story.virtuallist_ticket\", { id: item.id })}\n          </div>\n          <div style={{ fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-secondary)\" }}>\n            {t(\"story.virtuallist_item_sublabel\")}\n          </div>\n        </div>\n      )}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-virtuallist--with-overscan": {
+          "id": "components-data-structures-virtuallist--with-overscan",
+          "name": "With Overscan",
+          "snippet": "const WithOverscan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(1000);\n  return (\n    <VirtualList\n      items={items}\n      itemHeight={48}\n      height={300}\n      overscan={10}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};",
+          "template": [
+            "const WithOverscan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const items = generateItems(1000);\n  return (\n    <VirtualList",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "itemHeight",
+                "height",
+                "overscan",
+                "aria-label",
+                "renderItem"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={items}\n      itemHeight={48}\n      height={300}\n      overscan={10}\n      aria-label={t(\"story.virtuallist_aria_label\")}\n      renderItem={(item) => (\n        <div>\n          {t(\"story.virtuallist_ticket\", { id: item.id })}\n        </div>\n      )}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

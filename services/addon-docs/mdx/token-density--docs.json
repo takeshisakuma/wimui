@@ -1,0 +1,18 @@
+{
+  "components": {
+    "token-density--docs": {
+      "id": "token-density--docs",
+      "name": "token-density--docs",
+      "docs": {
+        "token-density--docs": {
+          "id": "token-density--docs",
+          "name": "Docs",
+          "path": "./docs/Density.mdx",
+          "title": "Token/Density",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\nimport { Command } from \"../stories/Command\";\n\n<Meta title=\"Token/Density\" />\n\n<h1><T k=\"guide.density_title\" /></h1>\n<p><T k=\"guide.density_desc\" /></p>\n\n<hr />\n\n<h2><T k=\"guide.density_modes_title\" /></h2>\n<p><T k=\"guide.density_modes_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"guide.density_mode\" /></th>\n      <th><T k=\"guide.density_when\" /></th>\n      <th><T k=\"guide.density_effect\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><code>comfortable</code> (<T k=\"guide.density_default\" />)</td>\n      <td><T k=\"guide.density_comfortable_when\" /></td>\n      <td><T k=\"guide.density_comfortable_effect\" /></td>\n    </tr>\n    <tr>\n      <td><code>compact</code></td>\n      <td><T k=\"guide.density_compact_when\" /></td>\n      <td><T k=\"guide.density_compact_effect\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<hr />\n\n<h2><T k=\"guide.density_usage_title\" /></h2>\n<p><T k=\"guide.density_usage_desc\" /></p>\n\n<Command>{`import { WimProvider, setWimDensity } from \"wimui\";\n\n<WimProvider density=\"compact\">{/* app */}</WimProvider>\n\nsetWimDensity(\"compact\");\n// or on a subtree:\nsetWimDensity(\"compact\", document.getElementById(\"app-shell\"));`}</Command>\n\n<p><T k=\"guide.density_attr_desc\" /></p>\n\n<Command>{`<html data-density=\"compact\">`}</Command>\n\n<hr />\n\n<h2><T k=\"guide.density_tokens_title\" /></h2>\n<p><T k=\"guide.density_tokens_desc\" /></p>\n\n<ul>\n  <li><code>--wim-height-xs|sm|md|lg</code></li>\n  <li><code>--wim-control-padding-x|y-sm|md|lg</code></li>\n  <li><code>--wim-field-padding-x|y</code> / <code>--wim-field-padding-y-tight</code></li>\n  <li><code>--wim-control-item-padding-x-sm|md|lg</code></li>\n  <li><code>--wim-list-item-padding-x|y</code></li>\n  <li><code>--wim-table-cell-padding-x|y</code></li>\n  <li><code>--wim-checkbox-size</code> / <code>--wim-radio-size</code></li>\n  <li><code>{\"--wim-switch-*-sm|md|lg\"}</code></li>\n  <li><code>{\"--wim-segmented-control-item-size-*\"}</code></li>\n</ul>\n\n<p><T k=\"guide.density_stable_desc\" /></p>\n\n<ul>\n  <li><code>{\"--wim-spacing-*\"}</code></li>\n  <li><code>{\"--wim-avatar-size-*\"}</code></li>\n</ul>\n\n<hr />\n\n<p><T k=\"guide.density_storybook_hint\" /></p>\n",
+          "summary": "comfortable () compact --wim-height-xs|sm|md|lg --wim-control-padding-x|y-sm|md|lg --wim-f..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ir as t}from"./iframe-D8bTw1uu.js";import{n as e,r}from"./useAnnounce-DNYmxvVf.js";function i(n){let{announce:t,clear:e,region:i}=r(),[s,c]=a.useState(0);a.useEffect(()=>{if(s===0)return;let n=setTimeout(()=>{c(0),e()},o);return()=>clearTimeout(n)},[s,e]);let l=a.useCallback(async e=>{try{await navigator.clipboard.writeText(e)}catch{return}c(n=>n+1),t(n)},[t,n]);return{copied:s>0,copy:l,region:i}}var a,o;function s(){return(s=n((()=>{a=t(),e(),o=2e3})))()}export{i as n,s as t};

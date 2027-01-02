@@ -1,0 +1,508 @@
+{
+  "components": {
+    "components-basic-inputs-countertextarea": {
+      "id": "components-basic-inputs-countertextarea",
+      "path": "./stories/form/CounterTextarea/CounterTextarea.stories.tsx",
+      "name": "CounterTextarea",
+      "description": "CounterTextarea component adds character counting to the standard Textarea.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CounterTextarea",
+        "exportName": "CounterTextarea",
+        "filePath": "src/index.ts",
+        "props": {
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextareaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the textarea element will be rendered as its child, merging its props onto that child.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "fieldSizing": {
+            "name": "fieldSizing",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"content\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"content\""
+                }
+              ]
+            },
+            "description": "Sizing behavior: \"fixed\" keeps the height, \"content\" grows with the text",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "showCount": {
+            "name": "showCount",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the character count.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CounterTextareaProps",
+              "fileName": "src/components/form/CounterTextarea/CounterTextarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CounterTextarea/CounterTextarea.tsx"
+              }
+            ]
+          },
+          "counterPosition": {
+            "name": "counterPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"overlay\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"overlay\""
+                }
+              ]
+            },
+            "description": "Position of the counter.\n\"bottom\" (default) shows it below the textarea.\n\"overlay\" shows it inside the textarea (bottom-right).",
+            "defaultValue": {
+              "value": "\"bottom\""
+            },
+            "parent": {
+              "name": "CounterTextareaProps",
+              "fileName": "src/components/form/CounterTextarea/CounterTextarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/CounterTextarea/CounterTextarea.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "TextareaHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 293
+          }
+        ]
+      },
+      "argTypes": {
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the textarea element will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the field",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fieldSizing": {
+          "name": "fieldSizing",
+          "description": "Sizing behavior: \"fixed\" keeps the height, \"content\" grows with the text",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"content\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "content"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"content\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "showCount": {
+          "name": "showCount",
+          "description": "Whether to show the character count.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "counterPosition": {
+          "name": "counterPosition",
+          "description": "Position of the counter.\n\"bottom\" (default) shows it below the textarea.\n\"overlay\" shows it inside the textarea (bottom-right).",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"overlay\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "overlay"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"overlay\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

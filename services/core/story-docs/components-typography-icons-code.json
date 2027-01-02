@@ -1,0 +1,125 @@
+{
+  "components": {
+    "components-typography-icons-code": {
+      "id": "components-typography-icons-code",
+      "name": "Code",
+      "path": "./stories/typography/Code/Code.stories.tsx",
+      "import": "import { Code } from 'wimui';",
+      "stories": {
+        "components-typography-icons-code--inline": {
+          "id": "components-typography-icons-code--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => <Code block={false}>const x = 10;</Code>;",
+          "template": [
+            "const Inline = () => <Code",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "text": " block={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "block",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "const x = 10;"
+            },
+            "</Code>;"
+          ]
+        },
+        "components-typography-icons-code--block": {
+          "id": "components-typography-icons-code--block",
+          "name": "Block",
+          "snippet": "const Block = () => (\n  <Code block language=\"javascript\">\n    {`function helloWorld() {\n  console.log(\"Hello, world!\");\n}`}\n  </Code>\n);",
+          "template": [
+            "const Block = () => (\n  <Code",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "text": " block",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"javascript\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "block",
+                "language",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`function helloWorld() {\n  console.log(\"Hello, world!\");\n}`}",
+              "space": "\n    "
+            },
+            "\n  </Code>\n);"
+          ]
+        },
+        "components-typography-icons-code--long-content": {
+          "id": "components-typography-icons-code--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => (\n  <Code block language=\"tsx\">\n    {`import React from \"react\";\n\n// export を含む文字列が Indexing エラーの原因になる可能性があるため、コメントアウトなどで回避\n// export const Example = () => {\nconst Example = () => {\n    return (\n        <div>\n            <h1>Hello World</h1>\n            <p>This is a long code block to test scrolling behavior.</p>\n        </div>\n    );\n};`}\n  </Code>\n);",
+          "template": [
+            "const LongContent = () => (\n  <Code",
+            {
+              "kind": "attr",
+              "arg": "block",
+              "text": " block",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": " language=\"tsx\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "block",
+                "language",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`import React from \"react\";\n\n// export を含む文字列が Indexing エラーの原因になる可能性があるため、コメントアウトなどで回避\n// export const Example = () => {\nconst Example = () => {\n    return (\n        <div>\n            <h1>Hello World</h1>\n            <p>This is a long code block to test scrolling behavior.</p>\n        </div>\n    );\n};`}",
+              "space": "\n    "
+            },
+            "\n  </Code>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

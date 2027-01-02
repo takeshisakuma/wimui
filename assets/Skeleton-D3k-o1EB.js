@@ -1,0 +1,46 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as f}from"./iframe-D8bTw1uu.js";import{L as e,R as y,d,h,m,n as b,u}from"./blocks-DauLqfvo.js";import{n as g,t as v}from"./T-BXLsDS-i.js";import{n as p,t}from"./Docgen-BTjC-PyZ.js";import{a,c,i,l,n as _,o,r,s,t as x}from"./Skeleton.stories-LdIeFGks.js";function S(n){let f={h2:`h2`,h3:`h3`,...y(),...n.components};return w.jsxs(w.Fragment,{children:[w.jsx(u,{of:o}),`
+`,w.jsx(m,{}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_long_desc`})}),`
+`,w.jsx(f.h2,{id:``,children:w.jsx(v,{k:`guide.progress_std_pattern_skeleton_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`guide.progress_pattern_skeleton_desc`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`guide.progress_pattern_skeleton_benefit`})}),`
+`,w.jsxs(`p`,{children:[w.jsx(v,{k:`doc.see_more`}),w.jsx(`a`,{href:`./?path=/docs/standardization-progress-indicator-standardization--docs`,target:`_top`,children:w.jsx(v,{k:`guide.std_doc_progress_indicator`})})]}),`
+`,w.jsx(f.h2,{id:`-1`,children:w.jsx(v,{k:`doc.features`})}),`
+`,w.jsxs(`ul`,{children:[w.jsx(`li`,{children:w.jsx(v,{k:`doc.skeleton_features_1`})}),w.jsx(`li`,{children:w.jsx(v,{k:`doc.skeleton_features_2`})}),w.jsx(`li`,{children:w.jsx(v,{k:`doc.skeleton_features_3`})})]}),`
+`,w.jsx(f.h2,{id:`-2`,children:w.jsx(v,{k:`doc.usage_examples`})}),`
+`,w.jsx(b,{of:r}),`
+`,w.jsx(f.h2,{id:`-3`,children:w.jsx(v,{k:`doc.design_intent_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_design_intent`})}),`
+`,w.jsx(f.h2,{id:`-4`,children:w.jsx(v,{k:`doc.choice_matrix_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_choice_matrix_desc`})}),`
+`,w.jsxs(`table`,{children:[w.jsx(`thead`,{children:w.jsxs(`tr`,{children:[w.jsx(`th`,{children:w.jsx(v,{k:`doc.component`})}),w.jsx(`th`,{children:w.jsx(v,{k:`doc.usage_scenario`})})]})}),w.jsxs(`tbody`,{children:[w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:`Skeleton`})}),w.jsx(`td`,{children:w.jsx(v,{k:`doc.skeleton_choice_self_when`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:`Spinner`})}),w.jsx(`td`,{children:w.jsx(v,{k:`doc.skeleton_choice_alt_when`})})]})]})]}),`
+`,w.jsx(t,{componentName:`Skeleton`,section:`anatomy`}),`
+`,w.jsx(f.h2,{id:`-5`,children:w.jsx(v,{k:`doc.a11y_spec_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_a11y_desc`})}),`
+`,w.jsx(f.h2,{id:`-6`,children:w.jsx(v,{k:`doc.real_world_scenarios_title`})}),`
+`,w.jsxs(`table`,{children:[w.jsx(`thead`,{children:w.jsxs(`tr`,{children:[w.jsx(`th`,{children:w.jsx(v,{k:`doc.usage_scenario`})}),w.jsx(`th`,{children:w.jsx(v,{k:`doc.table_header_description`})})]})}),w.jsxs(`tbody`,{children:[w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`strong`,{children:w.jsx(v,{k:`doc.scenario_dashboard_title`})})}),w.jsx(`td`,{children:w.jsx(v,{k:`doc.skeleton_scenario_1`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`strong`,{children:w.jsx(v,{k:`doc.scenario_ec_title`})})}),w.jsx(`td`,{children:w.jsx(v,{k:`doc.skeleton_scenario_2`})})]})]})]}),`
+`,w.jsx(f.h2,{id:`-7`,children:w.jsx(v,{k:`doc.best_practices_title`})}),`
+`,w.jsxs(`ul`,{children:[w.jsx(`li`,{children:w.jsx(v,{k:`doc.skeleton_best_practice_1`})}),w.jsx(`li`,{children:w.jsx(v,{k:`doc.skeleton_best_practice_2`})})]}),`
+`,w.jsx(d,{}),`
+`,w.jsx(t,{componentName:`Skeleton`,section:`props`}),`
+`,w.jsx(f.h2,{id:`-8`,children:w.jsx(v,{k:`doc.variations`})}),`
+`,w.jsx(f.h3,{id:`-9`,children:w.jsx(v,{k:`doc.skeleton_shape`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_shape_desc`})}),`
+`,w.jsx(b,{of:s}),`
+`,w.jsx(b,{of:_}),`
+`,w.jsx(b,{of:a}),`
+`,w.jsx(f.h3,{id:`-10`,children:w.jsx(v,{k:`doc.skeleton_animation`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_animation_desc`})}),`
+`,w.jsx(b,{of:c}),`
+`,w.jsx(f.h3,{id:`-11`,children:w.jsx(v,{k:`doc.skeleton_usage_example`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_usage_example_desc`})}),`
+`,w.jsx(b,{of:x}),`
+`,w.jsx(f.h3,{id:`-12`,children:w.jsx(v,{k:`doc.skeleton_loading_state`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_loading_state_desc`})}),`
+`,w.jsx(b,{of:i}),`
+`,w.jsx(t,{componentName:`Skeleton`,section:`tokens`}),`
+`,w.jsx(f.h2,{id:`-13`,children:w.jsx(v,{k:`doc.keyboard_nav_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(v,{k:`doc.skeleton_keyboard_desc`})}),`
+`,w.jsx(t,{componentName:`Skeleton`,section:`i18n`}),`
+`,w.jsx(t,{componentName:`Skeleton`,section:`test`})]})}function C(n={}){let{wrapper:f}={...y(),...n.components};return f?w.jsx(f,{...n,children:w.jsx(S,{...n})}):S(n)}var w;function T(){return(T=n((()=>{w=f(),e(),h(),l(),g(),p()})))()}T();export{C as default};

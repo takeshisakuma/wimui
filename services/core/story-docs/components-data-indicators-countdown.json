@@ -1,0 +1,214 @@
+{
+  "components": {
+    "components-data-indicators-countdown": {
+      "id": "components-data-indicators-countdown",
+      "name": "Countdown",
+      "path": "./stories/data-display/Countdown/Countdown.stories.tsx",
+      "import": "import { Countdown } from 'wimui';",
+      "stories": {
+        "components-data-indicators-countdown--default": {
+          "id": "components-data-indicators-countdown--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Countdown target={secondsLater(4 * HOUR + 12 * 60 + 33)} />\n);",
+          "template": [
+            "const Default = () => (\n  <Countdown",
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": " target={secondsLater(4 * HOUR + 12 * 60 + 33)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...vrtBase()`, `secondsLater`, `HOUR` could not be resolved statically."
+        },
+        "components-data-indicators-countdown--units-variant": {
+          "id": "components-data-indicators-countdown--units-variant",
+          "name": "Units variant",
+          "snippet": "const UnitsVariant = () => (\n  <Countdown\n    target={secondsLater(2 * DAY + 4 * HOUR + 12 * 60 + 33)}\n    variant=\"units\"\n  />\n);",
+          "template": [
+            "const UnitsVariant = () => (\n  <Countdown",
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n    target={secondsLater(2 * DAY + 4 * HOUR + 12 * 60 + 33)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"units\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...vrtBase()`, `secondsLater`, `DAY`, `HOUR` could not be resolved statically."
+        },
+        "components-data-indicators-countdown--sizes": {
+          "id": "components-data-indicators-countdown--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-md)\",\n      alignItems: \"flex-start\",\n    }}\n  >\n    <Countdown target={secondsLater(4 * HOUR)} size=\"sm\" {...vrtBase()} />\n    <Countdown target={secondsLater(4 * HOUR)} size=\"md\" {...vrtBase()} />\n    <Countdown target={secondsLater(4 * HOUR)} size=\"lg\" {...vrtBase()} />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-md)\",\n      alignItems: \"flex-start\",\n    }}\n  >\n    <Countdown target={secondsLater(4 * HOUR)} size=\"sm\" {...vrtBase()} />\n    <Countdown target={secondsLater(4 * HOUR)} size=\"md\" {...vrtBase()} />\n    <Countdown target={secondsLater(4 * HOUR)} size=\"lg\" {...vrtBase()} />\n  </div>\n);"
+          ]
+        },
+        "components-data-indicators-countdown--otp-resend": {
+          "id": "components-data-indicators-countdown--otp-resend",
+          "name": "OTP resend wait",
+          "snippet": "const OtpResend = () => (\n  <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n    Resend code in <Countdown target={secondsLater(45)} size=\"sm\" {...vrtBase()} />\n  </p>\n);",
+          "template": [
+            "const OtpResend = () => (\n  <p style={{ margin: 0, color: \"var(--wim-color-text-secondary)\" }}>\n    Resend code in <Countdown target={secondsLater(45)} size=\"sm\" {...vrtBase()} />\n  </p>\n);"
+          ]
+        },
+        "components-data-indicators-countdown--completed": {
+          "id": "components-data-indicators-countdown--completed",
+          "name": "Completed",
+          "snippet": "const Completed = () => (\n  <Countdown\n    target={new Date(\"2026-01-01T00:00:00Z\")}\n    baseDate={new Date(\"2026-01-01T00:00:10Z\")}\n    completedContent=\"Sale ended\"\n    variant=\"units\"\n  />\n);",
+          "template": [
+            "const Completed = () => (\n  <Countdown",
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n    target={new Date(\"2026-01-01T00:00:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "baseDate",
+              "text": "\n    baseDate={new Date(\"2026-01-01T00:00:10Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "completedContent",
+              "text": "\n    completedContent=\"Sale ended\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"units\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target",
+                "baseDate",
+                "completedContent",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-countdown--locale-override": {
+          "id": "components-data-indicators-countdown--locale-override",
+          "name": "Locale Override",
+          "snippet": "const LocaleOverride = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-md)\",\n    }}\n  >\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"en\"\n      {...vrtBase()}\n    />\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"ja\"\n      {...vrtBase()}\n    />\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"pt-BR\"\n      {...vrtBase()}\n    />\n  </div>\n);",
+          "template": [
+            "const LocaleOverride = () => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--wim-spacing-md)\",\n    }}\n  >\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"en\"\n      {...vrtBase()}\n    />\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"ja\"\n      {...vrtBase()}\n    />\n    <Countdown\n      target={secondsLater(2 * DAY + 4 * HOUR)}\n      variant=\"units\"\n      locale=\"pt-BR\"\n      {...vrtBase()}\n    />\n  </div>\n);"
+          ]
+        },
+        "components-data-indicators-countdown--static-snapshot": {
+          "id": "components-data-indicators-countdown--static-snapshot",
+          "name": "Static (baseDate)",
+          "snippet": "const StaticSnapshot = () => (\n  <Countdown\n    target={new Date(\"2026-07-14T09:00:00Z\")}\n    baseDate={new Date(\"2026-07-12T04:47:27Z\")}\n    variant=\"units\"\n  />\n);",
+          "template": [
+            "const StaticSnapshot = () => (\n  <Countdown",
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": "\n    target={new Date(\"2026-07-14T09:00:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "baseDate",
+              "text": "\n    baseDate={new Date(\"2026-07-12T04:47:27Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"units\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target",
+                "baseDate",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-indicators-countdown--paused": {
+          "id": "components-data-indicators-countdown--paused",
+          "name": "Paused",
+          "snippet": "const Paused = () => <Countdown target={secondsLater(15 * 60)} paused />;",
+          "template": [
+            "const Paused = () => <Countdown",
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": " target={secondsLater(15 * 60)}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "paused",
+              "text": " paused",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "target",
+                "paused"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `...(isVrt() ? { baseDate: VRT_NOW } : {})`, `secondsLater` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,165 @@
+{
+  "components": {
+    "components-overlays-tooltip": {
+      "id": "components-overlays-tooltip",
+      "name": "Tooltip",
+      "path": "./stories/overlay/Tooltip/Tooltip.stories.tsx",
+      "import": "import { Button, Tooltip, TooltipContent, TooltipTrigger } from 'wimui';",
+      "stories": {
+        "components-overlays-tooltip--default": {
+          "id": "components-overlays-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tooltip>\n      <TooltipTrigger asChild>\n        <Button >{t(\"story.tooltip_hover\")}</Button>\n      </TooltipTrigger>\n      <TooltipContent>{t(\"story.tooltip_text\")}</TooltipContent>\n    </Tooltip>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TooltipTrigger asChild>\n        <Button >{t(\"story.tooltip_hover\")}</Button>\n      </TooltipTrigger>\n      <TooltipContent>{t(\"story.tooltip_text\")}</TooltipContent>\n    </Tooltip>\n  );\n};"
+          ]
+        },
+        "components-overlays-tooltip--variants": {
+          "id": "components-overlays-tooltip--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"calc(var(--wim-spacing-5xl) * 2)\", padding: \"var(--wim-spacing-5xl) var(--wim-spacing-xl) var(--wim-spacing-xl)\" }}>\n      {([\"default\", \"glass\"] as const).map((variant) => (\n        <Tooltip key={variant} open variant={variant} placement=\"top\">\n          <TooltipTrigger asChild>\n            <Button variant=\"outline\">{t(variant === \"glass\" ? \"story.overlay_variant_glass\" : \"common.default\")}</Button>\n          </TooltipTrigger>\n          <TooltipContent>{t(\"story.tooltip_text\")}</TooltipContent>\n        </Tooltip>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"calc(var(--wim-spacing-5xl) * 2)\", padding: \"var(--wim-spacing-5xl) var(--wim-spacing-xl) var(--wim-spacing-xl)\" }}>\n      {([\"default\", \"glass\"] as const).map((variant) => (\n        <Tooltip key={variant} open variant={variant} placement=\"top\">\n          <TooltipTrigger asChild>\n            <Button variant=\"outline\">{t(variant === \"glass\" ? \"story.overlay_variant_glass\" : \"common.default\")}</Button>\n          </TooltipTrigger>\n          <TooltipContent>{t(\"story.tooltip_text\")}</TooltipContent>\n        </Tooltip>\n      ))}\n    </div>\n  );\n};"
+          ],
+          "description": "開いた状態で既定と glass を並べる（T280: 面そのものがどのストーリーにも写っていなかった）。"
+        },
+        "components-overlays-tooltip--top": {
+          "id": "components-overlays-tooltip--top",
+          "name": "Top",
+          "snippet": "const Top = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip placement=\"top\">\n        <TooltipTrigger asChild>\n          <Button >{t(\"top\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_top_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};",
+          "template": [
+            "const Top = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"top\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <TooltipTrigger asChild>\n          <Button >{t(\"top\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_top_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-tooltip--bottom": {
+          "id": "components-overlays-tooltip--bottom",
+          "name": "Bottom",
+          "snippet": "const Bottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip placement=\"bottom\">\n        <TooltipTrigger asChild>\n          <Button >{t(\"bottom\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_bottom_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};",
+          "template": [
+            "const Bottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <TooltipTrigger asChild>\n          <Button >{t(\"bottom\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_bottom_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-tooltip--left": {
+          "id": "components-overlays-tooltip--left",
+          "name": "Left",
+          "snippet": "const Left = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip placement=\"left\">\n        <TooltipTrigger asChild>\n          <Button >{t(\"left\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_left_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};",
+          "template": [
+            "const Left = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <TooltipTrigger asChild>\n          <Button >{t(\"left\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_left_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-tooltip--right": {
+          "id": "components-overlays-tooltip--right",
+          "name": "Right",
+          "snippet": "const Right = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip placement=\"right\">\n        <TooltipTrigger asChild>\n          <Button >{t(\"right\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_right_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};",
+          "template": [
+            "const Right = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"50px\" }}>\n      <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <TooltipTrigger asChild>\n          <Button >{t(\"right\")}</Button>\n        </TooltipTrigger>\n        <TooltipContent>{t(\"story.tooltip_right_text\")}</TooltipContent>\n      </Tooltip>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-tooltip--with-delay": {
+          "id": "components-overlays-tooltip--with-delay",
+          "name": "With Delay",
+          "snippet": "const WithDelay = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tooltip delay={args.delay ?? 1000}>\n      <TooltipTrigger asChild>\n        <Button >{t(\"story.tooltip_hover_1s\")}</Button>\n      </TooltipTrigger>\n      <TooltipContent>{t(\"story.tooltip_delayed\")}</TooltipContent>\n    </Tooltip>\n  );\n};",
+          "template": [
+            "const WithDelay = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "delay",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " delay={args.delay ?? 1000}>\n      <TooltipTrigger asChild>\n        <Button >{t(\"story.tooltip_hover_1s\")}</Button>\n      </TooltipTrigger>\n      <TooltipContent>{t(\"story.tooltip_delayed\")}</TooltipContent>\n    </Tooltip>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

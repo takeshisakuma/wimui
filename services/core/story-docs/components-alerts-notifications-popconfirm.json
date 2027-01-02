@@ -1,0 +1,124 @@
+{
+  "components": {
+    "components-alerts-notifications-popconfirm": {
+      "id": "components-alerts-notifications-popconfirm",
+      "name": "Popconfirm",
+      "path": "./stories/overlay/Popconfirm/Popconfirm.stories.tsx",
+      "import": "import { Button, Popconfirm } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-popconfirm--default": {
+          "id": "components-alerts-notifications-popconfirm--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button variant=\"solid\">{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "okText",
+                "cancelText",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button variant=\"solid\">{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-popconfirm--danger": {
+          "id": "components-alerts-notifications-popconfirm--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n      okType=\"danger\"\n    >\n      <Button variant=\"solid\" intent=\"danger\">\n        {t(\"story.popconfirm_delete_btn\")}\n      </Button>\n    </Popconfirm>\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "okText",
+                "cancelText",
+                "okType",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n      okType=\"danger\"\n    >\n      <Button variant=\"solid\" intent=\"danger\">\n        {t(\"story.popconfirm_delete_btn\")}\n      </Button>\n    </Popconfirm>\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-popconfirm--with-description": {
+          "id": "components-alerts-notifications-popconfirm--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm\n      title={t(\"story.popconfirm_delete_btn\")}\n      description={t(\"story.popconfirm_delete_desc\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button>{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};",
+          "template": [
+            "const WithDescription = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "okText",
+                "cancelText",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.popconfirm_delete_btn\")}\n      description={t(\"story.popconfirm_delete_desc\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button>{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-popconfirm--disabled": {
+          "id": "components-alerts-notifications-popconfirm--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm title={t(\"story.popconfirm_yes\")} disabled>\n      <Button >{t(\"story.popconfirm_disabled_btn\")}</Button>\n    </Popconfirm>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " title={t(\"story.popconfirm_yes\")} disabled>\n      <Button >{t(\"story.popconfirm_disabled_btn\")}</Button>\n    </Popconfirm>\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-popconfirm--open": {
+          "id": "components-alerts-notifications-popconfirm--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button variant=\"solid\">{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Popconfirm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "okText",
+                "cancelText",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.popconfirm_delete_title\")}\n      okText={t(\"story.popconfirm_yes\")}\n      cancelText={t(\"story.popconfirm_no\")}\n    >\n      <Button variant=\"solid\">{t(\"story.popconfirm_delete_btn\")}</Button>\n    </Popconfirm>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

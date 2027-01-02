@@ -1,0 +1,40 @@
+{
+  "components": {
+    "components-internal-visuallyhidden": {
+      "id": "components-internal-visuallyhidden",
+      "name": "VisuallyHidden",
+      "path": "./stories/layout/VisuallyHidden/VisuallyHidden.stories.tsx",
+      "import": "import { Button, VisuallyHidden } from 'wimui';",
+      "stories": {
+        "components-internal-visuallyhidden--primary": {
+          "id": "components-internal-visuallyhidden--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <VisuallyHidden>\n      {t(\"story.visuallyhidden_accessible\")}\n    </VisuallyHidden>\n  );\n};",
+          "template": [
+            "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <VisuallyHidden",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {t(\"story.visuallyhidden_accessible\")}\n    </VisuallyHidden>\n  );\n};"
+          ]
+        },
+        "components-internal-visuallyhidden--within-button": {
+          "id": "components-internal-visuallyhidden--within-button",
+          "name": "Within Button",
+          "snippet": "const WithinButton = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // T108: 以前は素の `<button>` で、ライブラリの色が当たらず**ダークで黒文字が\n    // `#262626` の面に載っていた**（実測 1.38、基準 4.5）。`×` が 1 文字なので\n    // axe は `too short` として測っておらず、a11y は緑のままだった。\n    // 素の要素をストーリーで使うのは T12 が記録している型（「ストーリー直書き」）。\n    // **`aria-label` は付けない。** 以前は付いていたが、アクセシブル名の計算では\n    // `aria-label` が内容より優先されるため、**`VisuallyHidden` は無視されていた** ──\n    // つまり `VisuallyHidden` を紹介するストーリーが、その効果を示せていなかった。\n    // 実測: `aria-label` を外しても名前は `button \"Close\"` のままで、\n    // 供給しているのが `VisuallyHidden` であることが確かめられる。\n    <Button>\n      <span aria-hidden=\"true\">×</span>\n      <VisuallyHidden>{t(\"story.visuallyhidden_close\")}</VisuallyHidden>\n    </Button>\n  );\n};",
+          "template": [
+            "const WithinButton = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // T108: 以前は素の `<button>` で、ライブラリの色が当たらず**ダークで黒文字が\n    // `#262626` の面に載っていた**（実測 1.38、基準 4.5）。`×` が 1 文字なので\n    // axe は `too short` として測っておらず、a11y は緑のままだった。\n    // 素の要素をストーリーで使うのは T12 が記録している型（「ストーリー直書き」）。\n    // **`aria-label` は付けない。** 以前は付いていたが、アクセシブル名の計算では\n    // `aria-label` が内容より優先されるため、**`VisuallyHidden` は無視されていた** ──\n    // つまり `VisuallyHidden` を紹介するストーリーが、その効果を示せていなかった。\n    // 実測: `aria-label` を外しても名前は `button \"Close\"` のままで、\n    // 供給しているのが `VisuallyHidden` であることが確かめられる。\n    <Button>\n      <span aria-hidden=\"true\">×</span>\n      <VisuallyHidden>{t(\"story.visuallyhidden_close\")}</VisuallyHidden>\n    </Button>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

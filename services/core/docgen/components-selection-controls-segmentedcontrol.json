@@ -1,0 +1,733 @@
+{
+  "components": {
+    "components-selection-controls-segmentedcontrol": {
+      "id": "components-selection-controls-segmentedcontrol",
+      "path": "./stories/form/SegmentedControl/SegmentedControl.stories.tsx",
+      "name": "SegmentedControl",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SegmentedControl",
+        "exportName": "SegmentedControl",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "Option[]",
+              "element": {
+                "name": "Option"
+              }
+            },
+            "description": "List of segment options",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Selected value",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback when the selected value changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the control",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with a native `<form>`. The selected value is sent as a hidden input. The component is controlled, so a form reset leaves the value to you.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the control is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, merge radiogroup props onto the child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional children used when asChild is true",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the radio group when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the radio group when no visible `label` is provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the radio group. Announced together with the error message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; item?: string | undefined; slider?: string | undefined; label?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "List of segment options",
+          "type": {
+            "required": true,
+            "raw": "Option[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Option"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Option[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected value",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the selected value changes",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the control",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with a native `<form>`. The selected value is sent as a hidden input. The component is controlled, so a form reset leaves the value to you.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the control is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, merge radiogroup props onto the child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Optional children used when asChild is true",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the radio group when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the radio group when no visible `label` is provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the radio group. Announced together with the error message.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; item?: string | undefined; slider?: string | undefined; label?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; item?: string | undefined; slider?: string | undefined; label?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

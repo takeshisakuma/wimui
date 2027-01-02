@@ -1,0 +1,259 @@
+{
+  "components": {
+    "components-data-indicators-barcode": {
+      "id": "components-data-indicators-barcode",
+      "path": "./stories/data-display/Barcode/Barcode.stories.tsx",
+      "name": "Barcode",
+      "description": "Draws a scannable 1D barcode — Code 128 for logistics, tickets and internal\nSKUs, EAN-13 for retail product codes.\n\nTwo things are deliberate. **The symbol keeps dark bars on a light background\nin both themes**: laser and CCD scanners are built for that polarity and read\nan inverted symbol unreliably, so following the theme here would produce a\nbarcode that looks right and does not scan. And **a value that cannot be\nencoded is never drawn** — an approximate barcode scans to the wrong thing,\nwhich is worse than one that is visibly missing. For the same reason the\nsymbol is never scaled down to fit a narrow container: it scrolls instead,\nbecause a squeezed symbol looks identical and stops being read.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Barcode",
+        "exportName": "Barcode",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value to encode. For `ean13`, 12 digits (the check digit is calculated) or\n13 digits (the check digit is verified).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"code128\" | \"ean13\"",
+              "value": [
+                {
+                  "value": "\"code128\""
+                },
+                {
+                  "value": "\"ean13\""
+                }
+              ]
+            },
+            "description": "Symbology to encode `value` in.",
+            "defaultValue": {
+              "value": "\"code128\""
+            },
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of the bars, in px.",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          },
+          "moduleWidth": {
+            "name": "moduleWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of the narrowest bar, in px. Below 2 most phone cameras stop reading\nthe symbol on screen.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          },
+          "showValue": {
+            "name": "showValue",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the value is printed under the bars.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name. Defaults to the value, so that a screen reader can read out\nwhat a scanner would read.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarcodeProps",
+              "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Barcode/Barcode.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Value to encode. For `ean13`, 12 digits (the check digit is calculated) or\n13 digits (the check digit is verified).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Symbology to encode `value` in.",
+          "type": {
+            "required": false,
+            "raw": "\"code128\" | \"ean13\"",
+            "name": "enum",
+            "value": [
+              "code128",
+              "ean13"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"code128\" | \"ean13\""
+            },
+            "defaultValue": {
+              "summary": "\"code128\""
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the bars, in px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "moduleWidth": {
+          "name": "moduleWidth",
+          "description": "Width of the narrowest bar, in px. Below 2 most phone cameras stop reading\nthe symbol on screen.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "showValue": {
+          "name": "showValue",
+          "description": "Whether the value is printed under the bars.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible name. Defaults to the value, so that a screen reader can read out\nwhat a scanner would read.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

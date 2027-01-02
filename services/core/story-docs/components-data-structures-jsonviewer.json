@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-data-structures-jsonviewer": {
+      "id": "components-data-structures-jsonviewer",
+      "name": "JsonViewer",
+      "path": "./stories/data-display/JsonViewer/JsonViewer.stories.tsx",
+      "import": "import { JsonViewer } from 'wimui';",
+      "stories": {
+        "components-data-structures-jsonviewer--default": {
+          "id": "components-data-structures-jsonviewer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <JsonViewer\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}\n    expandDepth={2}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <JsonViewer",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "expandDepth",
+              "text": "\n    expandDepth={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "expandDepth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-structures-jsonviewer--fully-collapsed": {
+          "id": "components-data-structures-jsonviewer--fully-collapsed",
+          "name": "Fully Collapsed",
+          "snippet": "const FullyCollapsed = () => (\n  <JsonViewer\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}\n    expandDepth={0}\n  />\n);",
+          "template": [
+            "const FullyCollapsed = () => (\n  <JsonViewer",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "expandDepth",
+              "text": "\n    expandDepth={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "expandDepth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-structures-jsonviewer--no-toolbar": {
+          "id": "components-data-structures-jsonviewer--no-toolbar",
+          "name": "No Toolbar",
+          "snippet": "const NoToolbar = () => (\n  <JsonViewer\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}\n    showToolbar={false}\n  />\n);",
+          "template": [
+            "const NoToolbar = () => (\n  <JsonViewer",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{\n      id: \"wim-001\",\n      name: \"WIM UI Component\",\n      version: 1.0,\n      active: true,\n      metadata: {\n        author: \"Antigravity\",\n        tags: [\"react\", \"ui\", \"library\"],\n        config: {\n          theme: \"dark\",\n          compact: false,\n          retries: 3\n        }\n      },\n      items: [\n        { id: 1, label: \"First\" },\n        { id: 2, label: \"Second\", extra: null }\n      ]\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showToolbar",
+              "text": "\n    showToolbar={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "showToolbar"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-structures-jsonviewer--editable": {
+          "id": "components-data-structures-jsonviewer--editable",
+          "name": "Editable",
+          "snippet": "const Editable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [data, setData] = React.useState(mockData);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <JsonViewer\n        data={data}\n        editable\n        onChange={(newData) => setData(newData as typeof mockData)}\n      />\n      <div style={{ padding: \"10px\", background: \"var(--wim-color-surface-subtle)\", borderRadius: \"4px\" }}>\n        <h4 style={{ margin: \"0 0 10px 0\", fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>{t(\"story.jsonviewer_parent_state\")}</h4>\n        <pre style={{ margin: 0, fontSize: \"12px\" }}>{JSON.stringify(data, null, 2)}</pre>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Editable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [data, setData] = React.useState(mockData);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      <JsonViewer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "editable",
+                "onChange"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        data={data}\n        editable\n        onChange={(newData) => setData(newData as typeof mockData)}\n      />\n      <div style={{ padding: \"10px\", background: \"var(--wim-color-surface-subtle)\", borderRadius: \"4px\" }}>\n        <h4 style={{ margin: \"0 0 10px 0\", fontSize: \"12px\", color: \"var(--wim-color-text-secondary)\" }}>{t(\"story.jsonviewer_parent_state\")}</h4>\n        <pre style={{ margin: 0, fontSize: \"12px\" }}>{JSON.stringify(data, null, 2)}</pre>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

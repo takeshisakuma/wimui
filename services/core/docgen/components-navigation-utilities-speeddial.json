@@ -1,0 +1,1074 @@
+{
+  "components": {
+    "components-navigation-utilities-speeddial": {
+      "id": "components-navigation-utilities-speeddial",
+      "path": "./stories/navigation/SpeedDial/SpeedDial.stories.tsx",
+      "name": "SpeedDial",
+      "description": "SpeedDial component displays a floating action button that expands to show multiple actions.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SpeedDial",
+        "exportName": "SpeedDial",
+        "filePath": "src/components/navigation/SpeedDial/SpeedDial.tsx",
+        "props": {
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.\nAccessible name for the trigger button.\nLands on the inner `FloatButton`, not on the wrapper `div`.\nDefaults to a translated \"Open menu\" / \"Close menu\" (en / ja / pt), following the open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": true,
+            "type": {
+              "name": "SpeedDialAction[]",
+              "element": {
+                "name": "SpeedDialAction"
+              }
+            },
+            "description": "Actions to display when SpeedDial is open",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Icon name for the main button when closed",
+            "defaultValue": {
+              "value": "\"PlusIcon\""
+            },
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "activeIcon": {
+            "name": "activeIcon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Icon name for the main button when open",
+            "defaultValue": {
+              "value": "\"CloseIcon\""
+            },
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"up\" | \"down\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"up\""
+                },
+                {
+                  "value": "\"down\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Direction in which actions expand.\n\n**The caller picks a direction that has room.** Actions are placed with\nplain CSS (`left: 100%` and friends) and are never measured, so this\ncomponent does not flip when the viewport runs out — a `right` dial placed\nnear the right edge pushes the page into a horizontal scroll. Anchor a\n`right` dial to the leading edge (and a `left` one to the trailing edge);\n`up` / `down` already grow inward from the trailing corner (T175).",
+            "defaultValue": {
+              "value": "\"up\""
+            },
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hover\" | \"click\"",
+              "value": [
+                {
+                  "value": "\"hover\""
+                },
+                {
+                  "value": "\"click\""
+                }
+              ]
+            },
+            "description": "Trigger mode to open the SpeedDial",
+            "defaultValue": {
+              "value": "\"hover\""
+            },
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled open state",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback when open state changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "SpeedDialProps",
+              "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SpeedDial/SpeedDial.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.\nAccessible name for the trigger button.\nLands on the inner `FloatButton`, not on the wrapper `div`.\nDefaults to a translated \"Open menu\" / \"Close menu\" (en / ja / pt), following the open state.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Actions to display when SpeedDial is open",
+          "type": {
+            "required": true,
+            "raw": "SpeedDialAction[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SpeedDialAction"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SpeedDialAction[]"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon name for the main button when closed",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            },
+            "defaultValue": {
+              "summary": "\"PlusIcon\""
+            }
+          }
+        },
+        "activeIcon": {
+          "name": "activeIcon",
+          "description": "Icon name for the main button when open",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            },
+            "defaultValue": {
+              "summary": "\"CloseIcon\""
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Direction in which actions expand.\n\n**The caller picks a direction that has room.** Actions are placed with\nplain CSS (`left: 100%` and friends) and are never measured, so this\ncomponent does not flip when the viewport runs out — a `right` dial placed\nnear the right edge pushes the page into a horizontal scroll. Anchor a\n`right` dial to the leading edge (and a `left` one to the trailing edge);\n`up` / `down` already grow inward from the trailing corner (T175).",
+          "type": {
+            "required": false,
+            "raw": "\"up\" | \"down\" | \"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "up",
+              "down",
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"up\" | \"down\" | \"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"up\""
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Trigger mode to open the SpeedDial",
+          "type": {
+            "required": false,
+            "raw": "\"hover\" | \"click\"",
+            "name": "enum",
+            "value": [
+              "hover",
+              "click"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hover\" | \"click\""
+            },
+            "defaultValue": {
+              "summary": "\"hover\""
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Controlled open state",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback when open state changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

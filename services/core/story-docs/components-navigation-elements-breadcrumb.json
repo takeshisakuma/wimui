@@ -1,0 +1,138 @@
+{
+  "components": {
+    "components-navigation-elements-breadcrumb": {
+      "id": "components-navigation-elements-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./stories/navigation/Breadcrumb/Breadcrumb.stories.tsx",
+      "import": "import { Breadcrumb } from 'wimui';",
+      "stories": {
+        "components-navigation-elements-breadcrumb--default": {
+          "id": "components-navigation-elements-breadcrumb--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-breadcrumb--with-icons": {
+          "id": "components-navigation-elements-breadcrumb--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb\n      items={[\n        {\n          label: t(\"story.breadcrumb_home\"),\n          href: \"/\",\n          iconName: \"CircleIcon\",\n        },\n        {\n          label: t(\"story.breadcrumb_category\"),\n          href: \"/category\",\n          iconName: \"SquareIcon\",\n        },\n        { label: t(\"story.breadcrumb_current\"), iconName: \"EyeIcon\" },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={[\n        {\n          label: t(\"story.breadcrumb_home\"),\n          href: \"/\",\n          iconName: \"CircleIcon\",\n        },\n        {\n          label: t(\"story.breadcrumb_category\"),\n          href: \"/category\",\n          iconName: \"SquareIcon\",\n        },\n        { label: t(\"story.breadcrumb_current\"), iconName: \"EyeIcon\" },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-breadcrumb--small": {
+          "id": "components-navigation-elements-breadcrumb--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb\n      size=\"sm\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"sm\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-breadcrumb--large": {
+          "id": "components-navigation-elements-breadcrumb--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb\n      size=\"lg\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"lg\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-breadcrumb--custom-separator": {
+          "id": "components-navigation-elements-breadcrumb--custom-separator",
+          "name": "Custom Separator",
+          "snippet": "const CustomSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb\n      separator=\">\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const CustomSeparator = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "separator",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      separator=\">\"\n      items={[\n        { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n        { label: t(\"story.breadcrumb_category\"), href: \"/category\" },\n        { label: t(\"story.breadcrumb_current\") },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-elements-breadcrumb--collapsed": {
+          "id": "components-navigation-elements-breadcrumb--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 狭い画面では器を画面に収める（100% は、中身で幅が決まる親に対して循環する）\n    <div style={{ width: \"min(var(--wim-width-md), 100vw - 2rem)\" }}>\n      <Breadcrumb\n        overflow=\"collapse\"\n        items={[\n          { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n          { label: t(\"story.breadcrumb_shop_women\"), href: \"/women\" },\n          { label: t(\"story.breadcrumb_shop_shoes\"), href: \"/women/shoes\" },\n          { label: t(\"story.breadcrumb_shop_running\"), href: \"/women/shoes/running\" },\n          { label: t(\"story.breadcrumb_shop_trail\") },\n        ]}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Collapsed = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    // 狭い画面では器を画面に収める（100% は、中身で幅が決まる親に対して循環する）\n    <div style={{ width: \"min(var(--wim-width-md), 100vw - 2rem)\" }}>\n      <Breadcrumb",
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "text": "\n        overflow=\"collapse\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "overflow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        items={[\n          { label: t(\"story.breadcrumb_home\"), href: \"/\" },\n          { label: t(\"story.breadcrumb_shop_women\"), href: \"/women\" },\n          { label: t(\"story.breadcrumb_shop_shoes\"), href: \"/women/shoes\" },\n          { label: t(\"story.breadcrumb_shop_running\"), href: \"/women/shoes/running\" },\n          { label: t(\"story.breadcrumb_shop_trail\") },\n        ]}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "1 行に入らないパス。先頭と現在のページを残し、間の階層を「…」にまとめる（器は 320px）"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

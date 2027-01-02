@@ -1,0 +1,571 @@
+{
+  "components": {
+    "components-buttons-linkbutton": {
+      "id": "components-buttons-linkbutton",
+      "path": "./stories/form/LinkButton/LinkButton.stories.tsx",
+      "name": "LinkButton",
+      "description": "Anchor (link) component that looks like a button.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LinkButton",
+        "exportName": "LinkButton",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the button will be rendered as its child, merging its props onto that child.\nUseful for using the button styles with Link components (e.g. from React Router or Next.js).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          },
+          "backgroundColor": {
+            "name": "backgroundColor",
+            "required": false,
+            "type": {
+              "name": "WimColor | undefined"
+            },
+            "description": "Overrides the button background color with a design token. Usually the `variant` prop is enough; use this prop only as a last resort.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the button",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the button",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "Design intent of the button (visual / semantic state). Unrelated to the ARIA role attribute.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon name or custom icon element. An icon-only button (no children) needs `aria-label` or `aria-labelledby`: the icon name is not used as the accessible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconPosition": {
+            "name": "iconPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Position of the icon relative to the label",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a loading indicator and block presses. The button stays focusable and is marked\n`aria-disabled` instead of `disabled`, so keyboard focus is not lost when loading starts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                }
+              ]
+            },
+            "description": "Horizontal alignment of the button content",
+            "defaultValue": {
+              "value": "\"center\""
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "animateWidth": {
+            "name": "animateWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to animate the width change when label changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the button should take up the full width of its container",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/LinkButton/LinkButton.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; loader?: string | undefined; icon?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/form/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Button/Button.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes",
+              "AnchorHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 297
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the button will be rendered as its child, merging its props onto that child.\nUseful for using the button styles with Link components (e.g. from React Router or Next.js).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "backgroundColor": {
+          "name": "backgroundColor",
+          "description": "Overrides the button background color with a design token. Usually the `variant` prop is enough; use this prop only as a last resort.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the button",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the button",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Design intent of the button (visual / semantic state). Unrelated to the ARIA role attribute.",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon name or custom icon element. An icon-only button (no children) needs `aria-label` or `aria-labelledby`: the icon name is not used as the accessible name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconPosition": {
+          "name": "iconPosition",
+          "description": "Position of the icon relative to the label",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Whether to show a loading indicator and block presses. The button stays focusable and is marked\n`aria-disabled` instead of `disabled`, so keyboard focus is not lost when loading starts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Horizontal alignment of the button content",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\""
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            }
+          }
+        },
+        "animateWidth": {
+          "name": "animateWidth",
+          "description": "Whether to animate the width change when label changes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether the button should take up the full width of its container",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; loader?: string | undefined; icon?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; loader?: string | undefined; icon?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

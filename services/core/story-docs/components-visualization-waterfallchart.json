@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-visualization-waterfallchart": {
+      "id": "components-visualization-waterfallchart",
+      "name": "WaterfallChart",
+      "path": "./stories/charts/WaterfallChart/WaterfallChart.stories.tsx",
+      "import": "import { WaterfallChart } from 'wimui';",
+      "stories": {
+        "components-visualization-waterfallchart--default": {
+          "id": "components-visualization-waterfallchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart\n      title={t(\"story.waterfall_title_revenue\")}\n      data={[\n        { name: t(\"story.waterfall_step_revenue\"), value: 1840, total: false },\n        { name: t(\"story.waterfall_step_cogs\"), value: -620 },\n        { name: t(\"story.waterfall_step_salaries\"), value: -540 },\n        { name: t(\"story.waterfall_step_marketing\"), value: -180 },\n        { name: t(\"story.waterfall_step_other\"), value: -95 },\n        { name: t(\"story.waterfall_step_profit\"), value: 0, total: true },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.waterfall_title_revenue\")}\n      data={[\n        { name: t(\"story.waterfall_step_revenue\"), value: 1840, total: false },\n        { name: t(\"story.waterfall_step_cogs\"), value: -620 },\n        { name: t(\"story.waterfall_step_salaries\"), value: -540 },\n        { name: t(\"story.waterfall_step_marketing\"), value: -180 },\n        { name: t(\"story.waterfall_step_other\"), value: -95 },\n        { name: t(\"story.waterfall_step_profit\"), value: 0, total: true },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-visualization-waterfallchart--with-subtotal": {
+          "id": "components-visualization-waterfallchart--with-subtotal",
+          "name": "With Subtotal",
+          "snippet": "const WithSubtotal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart\n      title={t(\"story.waterfall_title_headcount\")}\n      height={340}\n      data={[\n        { name: t(\"story.waterfall_step_opening\"), value: 128 },\n        { name: t(\"story.waterfall_step_hired\"), value: 21 },\n        { name: t(\"story.waterfall_step_left\"), value: -9 },\n        { name: t(\"story.waterfall_step_midyear\"), value: 0, total: true },\n        { name: t(\"story.waterfall_step_transferred\"), value: 6 },\n        { name: t(\"story.waterfall_step_ended\"), value: -4 },\n        { name: t(\"story.waterfall_step_closing\"), value: 0, total: true },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const WithSubtotal = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "height",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.waterfall_title_headcount\")}\n      height={340}\n      data={[\n        { name: t(\"story.waterfall_step_opening\"), value: 128 },\n        { name: t(\"story.waterfall_step_hired\"), value: 21 },\n        { name: t(\"story.waterfall_step_left\"), value: -9 },\n        { name: t(\"story.waterfall_step_midyear\"), value: 0, total: true },\n        { name: t(\"story.waterfall_step_transferred\"), value: 6 },\n        { name: t(\"story.waterfall_step_ended\"), value: -4 },\n        { name: t(\"story.waterfall_step_closing\"), value: 0, total: true },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "途中で小計を挟む形。**`total` の段は running total まで引く**ので、\nそこまでの積み上げが 1 本で読める。"
+        },
+        "components-visualization-waterfallchart--goes-negative": {
+          "id": "components-visualization-waterfallchart--goes-negative",
+          "name": "Goes Negative",
+          "snippet": "const GoesNegative = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart\n      aria-label={t(\"story.waterfall_title_cash\")}\n      height={280}\n      data={[\n        { name: t(\"story.waterfall_step_opening\"), value: 240 },\n        { name: t(\"story.waterfall_step_refunds\"), value: -410 },\n        { name: t(\"story.waterfall_step_topup\"), value: 120 },\n        { name: t(\"story.waterfall_step_closing\"), value: 0, total: true },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const GoesNegative = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <WaterfallChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "height",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      aria-label={t(\"story.waterfall_title_cash\")}\n      height={280}\n      data={[\n        { name: t(\"story.waterfall_step_opening\"), value: 240 },\n        { name: t(\"story.waterfall_step_refunds\"), value: -410 },\n        { name: t(\"story.waterfall_step_topup\"), value: 120 },\n        { name: t(\"story.waterfall_step_closing\"), value: 0, total: true },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "合計が下に振れる場合。running total が 0 を割っても、棒は 0 をまたいで\n正しい向きに描かれる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

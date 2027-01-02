@@ -1,0 +1,2 @@
+"use client";
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ir as r}from"./iframe-D8bTw1uu.js";import{t}from"./mergeRefs-DzHpCO1V.js";function i(...a){let n=e.useRef(a),r=e.useRef([]);return e.useLayoutEffect(()=>{n.current=a}),e.useCallback(a=>{n.current.forEach((n,i)=>{r.current[i]=t(n,a,r.current[i])})},[])}var e;function o(){return(o=n((()=>{e=a(r(),1)})))()}export{i as n,o as t};

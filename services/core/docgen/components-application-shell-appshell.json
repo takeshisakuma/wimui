@@ -1,0 +1,303 @@
+{
+  "components": {
+    "components-application-shell-appshell": {
+      "id": "components-application-shell-appshell",
+      "path": "./stories/layout/AppShell/AppShell.stories.tsx",
+      "name": "AppShell",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppShell",
+        "exportName": "AppShell",
+        "filePath": "src/index.ts",
+        "props": {
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Header component",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "sidebar": {
+            "name": "sidebar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Sidebar component",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Footer component",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "navbar": {
+            "name": "navbar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Navbar component (mobile bottom navigation)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add padding to main content",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "centered": {
+            "name": "centered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Center main content horizontally",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "maxWidth": {
+            "name": "maxWidth",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Maximum width for centered content",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          },
+          "skipLink": {
+            "name": "skipLink",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render a \"Skip to main content\" link as the first focusable element. It stays hidden until it receives focus and moves focus to the main region (WCAG 2.4.1). Set to `false` only when the page already renders its own skip link.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/layout/AppShell/AppShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppShellProps",
+                "fileName": "src/components/layout/AppShell/AppShell.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "header": {
+          "name": "header",
+          "description": "Header component",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sidebar": {
+          "name": "sidebar",
+          "description": "Sidebar component",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Footer component",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "navbar": {
+          "name": "navbar",
+          "description": "Navbar component (mobile bottom navigation)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Add padding to main content",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "centered": {
+          "name": "centered",
+          "description": "Center main content horizontally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "Maximum width for centered content",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "skipLink": {
+          "name": "skipLink",
+          "description": "Render a \"Skip to main content\" link as the first focusable element. It stays hidden until it receives focus and moves focus to the main region (WCAG 2.4.1). Set to `false` only when the page already renders its own skip link.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

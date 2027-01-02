@@ -1,0 +1,306 @@
+{
+  "components": {
+    "components-data-containers-faqsection": {
+      "id": "components-data-containers-faqsection",
+      "path": "./stories/data-display/FAQSection/FAQSection.stories.tsx",
+      "name": "FAQSection",
+      "description": "Section component for displaying frequently asked questions (FAQ).\nBuilt on top of the existing Accordion component.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FAQSection",
+        "exportName": "FAQSection",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "FAQItem[]",
+              "element": {
+                "name": "FAQItem"
+              }
+            },
+            "description": "FAQ items.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Main title of the section.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Supplementary description shown below the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"left\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"left\""
+                }
+              ]
+            },
+            "description": "Layout.\n- top: title and description above the accordion.\n- left: title and description on the left, accordion on the right (desktop and up).",
+            "defaultValue": {
+              "value": "\"top\""
+            },
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "accordionProps": {
+            "name": "accordionProps",
+            "required": false,
+            "type": {
+              "name": "Omit<AccordionProps, \"children\">"
+            },
+            "description": "Props passed to the inner Accordion component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the section. A named section is exposed as a region landmark.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the section. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FAQSectionProps",
+              "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FAQSectionProps",
+                "fileName": "src/components/data-display/FAQSection/FAQSection.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "FAQ items.",
+          "type": {
+            "required": true,
+            "raw": "FAQItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FAQItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "FAQItem[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Main title of the section.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Supplementary description shown below the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout.\n- top: title and description above the accordion.\n- left: title and description on the left, accordion on the right (desktop and up).",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"left\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"left\""
+            },
+            "defaultValue": {
+              "summary": "\"top\""
+            }
+          }
+        },
+        "accordionProps": {
+          "name": "accordionProps",
+          "description": "Props passed to the inner Accordion component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Omit<AccordionProps, \"children\">"
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<AccordionProps, \"children\">"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the section. A named section is exposed as a region landmark.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the section. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

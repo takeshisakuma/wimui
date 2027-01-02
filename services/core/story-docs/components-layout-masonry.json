@@ -1,0 +1,109 @@
+{
+  "components": {
+    "components-layout-masonry": {
+      "id": "components-layout-masonry",
+      "name": "Masonry",
+      "path": "./stories/layout/Masonry/Masonry.stories.tsx",
+      "import": "import { DemoCell, Masonry } from 'wimui';",
+      "stories": {
+        "components-layout-masonry--default": {
+          "id": "components-layout-masonry--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MasonryDemo columns={3} spacing={16} />;",
+          "template": [
+            "const Default = () => <MasonryDemo",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "spacing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-layout-masonry--many-columns": {
+          "id": "components-layout-masonry--many-columns",
+          "name": "Many Columns",
+          "snippet": "const ManyColumns = () => <MasonryDemo columns={5} spacing={10} />;",
+          "template": [
+            "const ManyColumns = () => <MasonryDemo",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "spacing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-layout-masonry--large-spacing": {
+          "id": "components-layout-masonry--large-spacing",
+          "name": "Large Spacing",
+          "snippet": "const LargeSpacing = () => <MasonryDemo columns={3} spacing={40} />;",
+          "template": [
+            "const LargeSpacing = () => <MasonryDemo",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing={40}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "spacing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

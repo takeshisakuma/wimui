@@ -1,0 +1,284 @@
+{
+  "components": {
+    "components-overlays-menu": {
+      "id": "components-overlays-menu",
+      "path": "./stories/overlay/Menu/Menu.stories.tsx",
+      "name": "Menu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Menu items (MenuItem, MenuItemGroup, SubMenu, MenuDivider).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the menu root will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "mode": {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "Mode of the menu",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "defaultOpenKeys": {
+            "name": "defaultOpenKeys",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Default opened submenu keys",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the menu.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the menu. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/overlay/Menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/Menu/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Menu items (MenuItem, MenuItemGroup, SubMenu, MenuDivider).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the menu root will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "Mode of the menu",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "defaultOpenKeys": {
+          "name": "defaultOpenKeys",
+          "description": "Default opened submenu keys",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the menu.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the menu. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

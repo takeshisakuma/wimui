@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-form-layout-errorsummary": {
+      "id": "components-form-layout-errorsummary",
+      "name": "ErrorSummary",
+      "path": "./stories/form/ErrorSummary/ErrorSummary.stories.tsx",
+      "import": "import {\n  Alert,\n  Button,\n  Checkbox,\n  DatePicker,\n  ErrorSummary,\n  Input,\n  RadioGroup,\n  Select,\n  Stack,\n  Title,\n} from 'wimui';",
+      "stories": {
+        "components-form-layout-errorsummary--default": {
+          "id": "components-form-layout-errorsummary--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ApplicationForm />;",
+          "template": [
+            "const Default = () => <ApplicationForm />;"
+          ]
+        },
+        "components-form-layout-errorsummary--submitted": {
+          "id": "components-form-layout-errorsummary--submitted",
+          "name": "Submitted",
+          "snippet": "const Submitted = () => <ApplicationForm />;",
+          "template": [
+            "const Submitted = () => <ApplicationForm />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

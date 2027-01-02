@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ir as t}from"./iframe-D8bTw1uu.js";function e(n,t,e){let i=r.useRef(e);r.useEffect(()=>{i.current=e}),r.useEffect(()=>{if(!n||typeof ResizeObserver>`u`||!(t instanceof Element))return;let e=new ResizeObserver(()=>{t.isConnected&&t.getClientRects().length!==0||i.current()});return e.observe(t),()=>e.disconnect()},[n,t])}var r;function i(){return(i=n((()=>{r=t()})))()}export{e as n,i as t};

@@ -1,0 +1,51 @@
+{
+  "components": {
+    "components-form-layout-fielderror": {
+      "id": "components-form-layout-fielderror",
+      "name": "FieldError",
+      "path": "./stories/form/FieldError/FieldError.stories.tsx",
+      "import": "import { FieldError } from 'wimui';",
+      "stories": {
+        "components-form-layout-fielderror--default": {
+          "id": "components-form-layout-fielderror--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FieldError content={t(\"story.fielderror_error\")} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FieldError",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.fielderror_error\")} />;\n};"
+          ]
+        },
+        "components-form-layout-fielderror--short-message": {
+          "id": "components-form-layout-fielderror--short-message",
+          "name": "Short Message",
+          "snippet": "const ShortMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FieldError content={t(\"story.fielderror_required\")} />;\n};",
+          "template": [
+            "const ShortMessage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FieldError",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.fielderror_required\")} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

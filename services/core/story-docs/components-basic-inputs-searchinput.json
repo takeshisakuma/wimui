@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-basic-inputs-searchinput": {
+      "id": "components-basic-inputs-searchinput",
+      "name": "SearchInput",
+      "path": "./stories/form/SearchInput/SearchInput.stories.tsx",
+      "import": "import { Label, SearchInput } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-searchinput--default": {
+          "id": "components-basic-inputs-searchinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"doc.search\")}>\n      <SearchInput\n        disabled={false}\n        placeholder={t(\"story.searchinput_placeholder\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"doc.search\")}>\n      <SearchInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.searchinput_placeholder\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-searchinput--smart-search-with-ai-example": {
+          "id": "components-basic-inputs-searchinput--smart-search-with-ai-example",
+          "name": "Smart Search With AI Example",
+          "snippet": "const SmartSearchWithAI_Example = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [query, setQuery] = React.useState(\"\");\n  const [suggestions, setSuggestions] = React.useState<string[]>([]);\n  const [isSearching, setIsSearching] = React.useState(false);\n\n  // Simulated AI semantic search\n  const handleSearch = async (val: string) => {\n    setQuery(val);\n    if (!val.trim()) {\n      setSuggestions([]);\n      return;\n    }\n    setIsSearching(true);\n    // Simulate API call to Google Generative AI or embeddings search\n    await new Promise((resolve) => setTimeout(resolve, 800));\n    setSuggestions([\n      t(\"components:smart.search_result_1\", { val }),\n      t(\"components:smart.search_result_2\", { val }),\n      t(\"components:smart.search_match\", { val }),\n    ]);\n    setIsSearching(false);\n  };\n\n  return (\n    <div style={{ width: \"min(400px, 100%)\" }}>\n      <Label label={t(\"components:smart.search_ai_title\")}>\n        <div style={{ position: \"relative\" }}>\n          <SearchInput\n            disabled={false}\n            width={400}\n            value={query}\n            onChange={(e) => handleSearch(e.target.value)}\n            placeholder={t(\"components:smart.search_placeholder\")}\n          />\n          {isSearching && (\n            <div style={{ position: \"absolute\", right: 40, top: \"50%\", transform: \"translateY(-50%)\", fontSize: 12, color: \"var(--wim-color-text-secondary)\" }}>\n              {t(\"components:smart.search_thinking\")}\n            </div>\n          )}\n        </div>\n      </Label>\n      {suggestions.length > 0 && (\n        <div style={{ marginTop: 8, padding: 12, border: \"1px solid var(--wim-color-border)\", borderRadius: 8, background: \"var(--wim-color-surface-variant)\" }}>\n          <div style={{ fontSize: 12, fontWeight: \"bold\", marginBottom: 8, color: \"var(--wim-color-text-accent)\" }}>\n            {t(\"components:smart.search_suggestions\")}\n          </div>\n          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14 }}>\n            {suggestions.map((s, i) => (\n              <li key={i} style={{ padding: \"4px 0\" }}>{s}</li>\n            ))}\n          </ul>\n        </div>\n      )}\n    </div>\n  );\n};",
+          "template": [
+            "const SmartSearchWithAI_Example = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [query, setQuery] = React.useState(\"\");\n  const [suggestions, setSuggestions] = React.useState<string[]>([]);\n  const [isSearching, setIsSearching] = React.useState(false);\n\n  // Simulated AI semantic search\n  const handleSearch = async (val: string) => {\n    setQuery(val);\n    if (!val.trim()) {\n      setSuggestions([]);\n      return;\n    }\n    setIsSearching(true);\n    // Simulate API call to Google Generative AI or embeddings search\n    await new Promise((resolve) => setTimeout(resolve, 800));\n    setSuggestions([\n      t(\"components:smart.search_result_1\", { val }),\n      t(\"components:smart.search_result_2\", { val }),\n      t(\"components:smart.search_match\", { val }),\n    ]);\n    setIsSearching(false);\n  };\n\n  return (\n    <div style={{ width: \"min(400px, 100%)\" }}>\n      <Label label={t(\"components:smart.search_ai_title\")}>\n        <div style={{ position: \"relative\" }}>\n          <SearchInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n            disabled={false}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "value",
+                "onChange",
+                "placeholder",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            width={400}\n            value={query}\n            onChange={(e) => handleSearch(e.target.value)}\n            placeholder={t(\"components:smart.search_placeholder\")}\n          />\n          {isSearching && (\n            <div style={{ position: \"absolute\", right: 40, top: \"50%\", transform: \"translateY(-50%)\", fontSize: 12, color: \"var(--wim-color-text-secondary)\" }}>\n              {t(\"components:smart.search_thinking\")}\n            </div>\n          )}\n        </div>\n      </Label>\n      {suggestions.length > 0 && (\n        <div style={{ marginTop: 8, padding: 12, border: \"1px solid var(--wim-color-border)\", borderRadius: 8, background: \"var(--wim-color-surface-variant)\" }}>\n          <div style={{ fontSize: 12, fontWeight: \"bold\", marginBottom: 8, color: \"var(--wim-color-text-accent)\" }}>\n            {t(\"components:smart.search_suggestions\")}\n          </div>\n          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14 }}>\n            {suggestions.map((s, i) => (\n              <li key={i} style={{ padding: \"4px 0\" }}>{s}</li>\n            ))}\n          </ul>\n        </div>\n      )}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-searchinput--ghost": {
+          "id": "components-basic-inputs-searchinput--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"doc.search\")}>\n      <SearchInput\n        disabled={false}\n        variant=\"ghost\"\n        placeholder={t(\"story.searchinput_placeholder\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"doc.search\")}>\n      <SearchInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"ghost\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "disabled",
+                "variant"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        placeholder={t(\"story.searchinput_placeholder\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

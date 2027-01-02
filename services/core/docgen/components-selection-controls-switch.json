@@ -1,0 +1,236 @@
+{
+  "components": {
+    "components-selection-controls-switch": {
+      "id": "components-selection-controls-switch",
+      "path": "./stories/form/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "Switch component for toggling a single setting on or off.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label content rendered next to the switch",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/form/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the switch",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/form/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to display as an error state (aria-invalid is applied)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/form/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Switch/Switch.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 308
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Label content rendered next to the switch",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the switch",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Whether to display as an error state (aria-invalid is applied)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

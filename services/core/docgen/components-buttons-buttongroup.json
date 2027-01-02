@@ -1,0 +1,304 @@
+{
+  "components": {
+    "components-buttons-buttongroup": {
+      "id": "components-buttons-buttongroup",
+      "path": "./stories/form/ButtonGroup/ButtonGroup.stories.tsx",
+      "name": "ButtonGroup",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "ButtonGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Buttons to group",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Gap between buttons (ignored when joined)",
+            "defaultValue": {
+              "value": "\"8px\""
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "joined": {
+            "name": "joined",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to join the buttons into a single connected unit",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Variant applied to all child buttons",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "Where the buttons sit on the row. `start` keeps the group as wide as its buttons, so it lines up with other content; `center` / `end` / `stretch` take the full row (`stretch` grows every button to share it).",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Buttons to group",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between buttons (ignored when joined)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"8px\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "joined": {
+          "name": "joined",
+          "description": "Whether to join the buttons into a single connected unit",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Variant applied to all child buttons",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"outline\" | \"ghost\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Where the buttons sit on the row. `start` keeps the group as wide as its buttons, so it lines up with other content; `center` / `end` / `stretch` take the full row (`stretch` grows every button to share it).",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

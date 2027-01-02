@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-utilities-pulltorefresh": {
+      "id": "components-utilities-pulltorefresh",
+      "name": "components-utilities-pulltorefresh",
+      "docs": {
+        "components-utilities-pulltorefresh--docs": {
+          "id": "components-utilities-pulltorefresh--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/PullToRefresh/PullToRefresh.mdx",
+          "title": "Components/Utilities/PullToRefresh",
+          "content": "import { Meta, Canvas, Controls, Title, Primary, Stories } from \"@storybook/blocks\";\nimport * as PullToRefreshStories from \"./PullToRefresh.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={PullToRefreshStories} />\n\n<Title />\n\n<T k=\"doc.pull_to_refresh_desc\" />\n\n<Canvas of={PullToRefreshStories.Default} />\n<Controls of={PullToRefreshStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"doc.pull_to_refresh_design_intent\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"doc.pull_to_refresh_choice_matrix_desc\" />\n\n<Docgen componentName=\"PullToRefresh\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<T k=\"doc.pull_to_refresh_a11y_desc\" />\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"doc.pull_to_refresh_scenario_1\" /></li>\n  <li><T k=\"doc.pull_to_refresh_scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.pull_to_refresh_best_practice_1\" /></li>\n  <li><T k=\"doc.pull_to_refresh_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"PullToRefresh\" section=\"props\" />\n\n<Docgen componentName=\"PullToRefresh\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"doc.pull_to_refresh_keyboard_desc\" />\n\n<Docgen componentName=\"PullToRefresh\" section=\"i18n\" />\n\n<Docgen componentName=\"PullToRefresh\" section=\"test\" />\n\n<Primary />\n",
+          "summary": "## ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{et as t,ot as e}from"./Util-92OecKnA.js";function r(n){if(n.length<20||n[0]!==0)return;let[e,r,i,a]=[4,8,12,16].map(e=>t.get(n,e)/2**32);return{top:e,bottom:r,left:i,right:a}}var i;function a(){return(a=n((()=>{e(),i=[`rectangular`,`equirectangular`,`cubemap`,`mesh`]})))()}export{i as n,r,a as t};

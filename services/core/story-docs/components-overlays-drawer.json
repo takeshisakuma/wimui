@@ -1,0 +1,247 @@
+{
+  "components": {
+    "components-overlays-drawer": {
+      "id": "components-overlays-drawer",
+      "name": "Drawer",
+      "path": "./stories/overlay/Drawer/Drawer.stories.tsx",
+      "import": "import {\n  Button,\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from 'wimui';",
+      "stories": {
+        "components-overlays-drawer--default": {
+          "id": "components-overlays-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"right\">\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_right\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"right\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_body1\")}</p>\n          <p>{t(\"story.drawer_body2\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n          <Button variant=\"solid\">{t(\"story.drawer_confirm\")}</Button>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_right\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_body1\")}</p>\n          <p>{t(\"story.drawer_body2\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n          <Button variant=\"solid\">{t(\"story.drawer_confirm\")}</Button>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--open": {
+          "id": "components-overlays-drawer--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"right\" defaultOpen>\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_right\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"right\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_body1\")}</p>\n          <p>{t(\"story.drawer_body2\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n          <Button variant=\"solid\">{t(\"story.drawer_confirm\")}</Button>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_right\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_body1\")}</p>\n          <p>{t(\"story.drawer_body2\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n          <Button variant=\"solid\">{t(\"story.drawer_confirm\")}</Button>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--left": {
+          "id": "components-overlays-drawer--left",
+          "name": "Left",
+          "snippet": "const Left = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"left\">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_left\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"left\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_left_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_left_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_left_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const Left = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_left\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"left\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_left_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_left_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_left_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--top": {
+          "id": "components-overlays-drawer--top",
+          "name": "Top",
+          "snippet": "const Top = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"top\">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_top\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"top\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_top_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_top_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_top_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const Top = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"top\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_top\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"top\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_top_title\")}</DrawerTitle>\n          <DrawerDescription>{t(\"story.drawer_top_desc\")}</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_top_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--bottom": {
+          "id": "components-overlays-drawer--bottom",
+          "name": "Bottom",
+          "snippet": "const Bottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"bottom\">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_bottom\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"bottom\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_bottom_title\")}</DrawerTitle>\n          <DrawerDescription>\n            {t(\"story.drawer_bottom_desc\")}\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_bottom_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const Bottom = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.drawer_open_bottom\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"bottom\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_bottom_title\")}</DrawerTitle>\n          <DrawerDescription>\n            {t(\"story.drawer_bottom_desc\")}\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_bottom_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--controlled": {
+          "id": "components-overlays-drawer--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"1rem\",\n        alignItems: \"center\",\n      }}\n    >\n      <p>\n        {t(\"story.dialog_curr_state\")}: {open ? \"Open\" : \"Closed\"}\n      </p>\n      <Button variant=\"solid\" onClick={() => setOpen(true)}>\n        {t(\"story.dialog_state_open\")}\n      </Button>\n\n      <Drawer open={open} onOpenChange={setOpen}>\n        <DrawerContent side={args.side}>\n          <DrawerHeader>\n            <DrawerTitle>{t(\"story.drawer_controlled_title\")}</DrawerTitle>\n            <DrawerDescription>\n              {t(\"story.dialog_controlled_desc\")}\n            </DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody>\n            <p>{t(\"story.dialog_controlled_body\")}</p>\n          </DrawerBody>\n          <DrawerFooter>\n            <Button variant=\"outline\" onClick={() => setOpen(false)}>\n              {t(\"story.dialog_cancel\")}\n            </Button>\n            <Button variant=\"solid\" onClick={() => setOpen(false)}>\n              {t(\"story.dialog_state_close\")}\n            </Button>\n          </DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"1rem\",\n        alignItems: \"center\",\n      }}\n    >\n      <p>\n        {t(\"story.dialog_curr_state\")}: {open ? \"Open\" : \"Closed\"}\n      </p>\n      <Button variant=\"solid\" onClick={() => setOpen(true)}>\n        {t(\"story.dialog_state_open\")}\n      </Button>\n\n      <Drawer open={open} onOpenChange={setOpen}>\n        <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side={args.side}",
+              "space": " "
+            },
+            ">\n          <DrawerHeader>\n            <DrawerTitle>{t(\"story.drawer_controlled_title\")}</DrawerTitle>\n            <DrawerDescription>\n              {t(\"story.dialog_controlled_desc\")}\n            </DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody>\n            <p>{t(\"story.dialog_controlled_body\")}</p>\n          </DrawerBody>\n          <DrawerFooter>\n            <Button variant=\"outline\" onClick={() => setOpen(false)}>\n              {t(\"story.dialog_cancel\")}\n            </Button>\n            <Button variant=\"solid\" onClick={() => setOpen(false)}>\n              {t(\"story.dialog_state_close\")}\n            </Button>\n          </DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-drawer--without-slide": {
+          "id": "components-overlays-drawer--without-slide",
+          "name": "Without Slide",
+          "snippet": "const WithoutSlide = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer side=\"right\" slideIn={false} slideOut={false}>\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_no_slide\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent side=\"right\">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_no_slide_title\")}</DrawerTitle>\n          <DrawerDescription>\n            {t(\"story.drawer_no_slide_desc\")}\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_no_slide_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};",
+          "template": [
+            "const WithoutSlide = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Drawer",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "slideIn",
+              "text": " slideIn={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "slideOut",
+              "text": " slideOut={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "slideIn",
+                "slideOut",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DrawerTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.drawer_open_no_slide\")}</Button>\n      </DrawerTrigger>\n      <DrawerContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"right\"",
+              "space": " "
+            },
+            ">\n        <DrawerHeader>\n          <DrawerTitle>{t(\"story.drawer_no_slide_title\")}</DrawerTitle>\n          <DrawerDescription>\n            {t(\"story.drawer_no_slide_desc\")}\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p>{t(\"story.drawer_no_slide_body\")}</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

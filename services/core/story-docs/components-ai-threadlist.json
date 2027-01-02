@@ -1,0 +1,37 @@
+{
+  "components": {
+    "components-ai-threadlist": {
+      "id": "components-ai-threadlist",
+      "name": "ThreadList",
+      "path": "./stories/ai/ThreadList/ThreadList.stories.tsx",
+      "import": "import { ThreadList } from 'wimui';",
+      "stories": {
+        "components-ai-threadlist--default": {
+          "id": "components-ai-threadlist--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const threads = useThreads();\n  const [active, setActive] = useState(\"1\");\n  return (\n    <Frame>\n      <ThreadList threads={threads} activeId={active} onSelect={setActive} />\n    </Frame>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const threads = useThreads();\n  const [active, setActive] = useState(\"1\");\n  return (\n    <Frame>\n      <ThreadList threads={threads} activeId={active} onSelect={setActive} />\n    </Frame>\n  );\n};"
+          ]
+        },
+        "components-ai-threadlist--with-actions": {
+          "id": "components-ai-threadlist--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => {\n  const initial = useThreads();\n  const [threads, setThreads] = useState(initial);\n  const [active, setActive] = useState(\"1\");\n  return (\n    <Frame>\n      <ThreadList\n        threads={threads}\n        activeId={active}\n        onSelect={setActive}\n        onNewThread={() => undefined}\n        onDelete={(id) => setThreads((prev) => prev.filter((tItem) => tItem.id !== id))}\n      />\n    </Frame>\n  );\n};",
+          "template": [
+            "const WithActions = () => {\n  const initial = useThreads();\n  const [threads, setThreads] = useState(initial);\n  const [active, setActive] = useState(\"1\");\n  return (\n    <Frame>\n      <ThreadList\n        threads={threads}\n        activeId={active}\n        onSelect={setActive}\n        onNewThread={() => undefined}\n        onDelete={(id) => setThreads((prev) => prev.filter((tItem) => tItem.id !== id))}\n      />\n    </Frame>\n  );\n};"
+          ]
+        },
+        "components-ai-threadlist--empty": {
+          "id": "components-ai-threadlist--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <Frame>\n    <ThreadList threads={[]} onNewThread={() => undefined} />\n  </Frame>\n);",
+          "template": [
+            "const Empty = () => (\n  <Frame>\n    <ThreadList threads={[]} onNewThread={() => undefined} />\n  </Frame>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

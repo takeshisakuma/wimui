@@ -1,0 +1,47 @@
+{
+  "components": {
+    "components-visualization-radarchart": {
+      "id": "components-visualization-radarchart",
+      "name": "RadarChart",
+      "path": "./stories/charts/RadarChart/RadarChart.stories.tsx",
+      "import": "import { RadarChart } from 'wimui';",
+      "stories": {
+        "components-visualization-radarchart--default": {
+          "id": "components-visualization-radarchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 軸は「何を比べているのか」が読める実在の評価軸にする（DESIGN.md realism）。\n  const data = [\n    { subject: t(\"story.radar_subject_system_design\"), A: 120, B: 110 },\n    { subject: t(\"story.radar_subject_debugging\"), A: 98, B: 130 },\n    { subject: t(\"story.radar_subject_testing\"), A: 86, B: 130 },\n    { subject: t(\"story.radar_subject_review\"), A: 99, B: 100 },\n    { subject: t(\"story.radar_subject_docs\"), A: 85, B: 90 },\n    { subject: t(\"story.radar_subject_mentoring\"), A: 65, B: 85 },\n  ];\n  return <RadarChart\n    indexKey=\"subject\"\n    keys={[\"A\", \"B\"]}\n    data={data}\n    title={t(\"story.chart_user_skills\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 軸は「何を比べているのか」が読める実在の評価軸にする（DESIGN.md realism）。\n  const data = [\n    { subject: t(\"story.radar_subject_system_design\"), A: 120, B: 110 },\n    { subject: t(\"story.radar_subject_debugging\"), A: 98, B: 130 },\n    { subject: t(\"story.radar_subject_testing\"), A: 86, B: 130 },\n    { subject: t(\"story.radar_subject_review\"), A: 99, B: 100 },\n    { subject: t(\"story.radar_subject_docs\"), A: 85, B: 90 },\n    { subject: t(\"story.radar_subject_mentoring\"), A: 65, B: 85 },\n  ];\n  return <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "indexKey",
+              "text": "\n    indexKey=\"subject\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"A\", \"B\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "title",
+                "indexKey",
+                "keys"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    data={data}\n    title={t(\"story.chart_user_skills\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

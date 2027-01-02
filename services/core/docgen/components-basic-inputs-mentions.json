@@ -1,0 +1,534 @@
+{
+  "components": {
+    "components-basic-inputs-mentions": {
+      "id": "components-basic-inputs-mentions",
+      "path": "./stories/form/Mentions/Mentions.stories.tsx",
+      "name": "Mentions",
+      "description": "Component that shows selectable suggestions while typing, triggered by a specific character (e.g.",
+      "jsDocTags": {
+        "": [
+          ")."
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Mentions",
+        "exportName": "Mentions",
+        "filePath": "src/index.ts",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "MentionOption[]",
+              "element": {
+                "name": "MentionOption"
+              }
+            },
+            "description": "Mention candidates to suggest",
+            "defaultValue": null,
+            "parent": {
+              "name": "MentionsProps",
+              "fileName": "src/components/form/Mentions/Mentions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MentionsProps",
+                "fileName": "src/components/form/Mentions/Mentions.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Character that triggers the suggestion list",
+            "defaultValue": {
+              "value": "\"@\""
+            },
+            "parent": {
+              "name": "MentionsProps",
+              "fileName": "src/components/form/Mentions/Mentions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MentionsProps",
+                "fileName": "src/components/form/Mentions/Mentions.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(option: MentionOption) => void"
+            },
+            "description": "Callback when a suggestion is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "MentionsProps",
+              "fileName": "src/components/form/Mentions/Mentions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MentionsProps",
+                "fileName": "src/components/form/Mentions/Mentions.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MentionsProps",
+              "fileName": "src/components/form/Mentions/Mentions.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MentionsProps",
+                "fileName": "src/components/form/Mentions/Mentions.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextareaHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "fieldSizing": {
+            "name": "fieldSizing",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"content\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"content\""
+                }
+              ]
+            },
+            "description": "Sizing behavior: \"fixed\" keeps the height, \"content\" grows with the text",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/form/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/Textarea/Textarea.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "TextareaHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 292
+          }
+        ]
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "Mention candidates to suggest",
+          "type": {
+            "required": true,
+            "raw": "MentionOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MentionOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MentionOption[]"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Character that triggers the suggestion list",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"@\""
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Callback when a suggestion is selected",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: MentionOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: MentionOption) => void"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the field",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "fieldSizing": {
+          "name": "fieldSizing",
+          "description": "Sizing behavior: \"fixed\" keeps the height, \"content\" grows with the text",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"content\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "content"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"content\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

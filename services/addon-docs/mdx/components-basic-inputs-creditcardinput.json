@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-basic-inputs-creditcardinput": {
+      "id": "components-basic-inputs-creditcardinput",
+      "name": "components-basic-inputs-creditcardinput",
+      "docs": {
+        "components-basic-inputs-creditcardinput--docs": {
+          "id": "components-basic-inputs-creditcardinput--docs",
+          "name": "Docs",
+          "path": "./stories/form/CreditCardInput/CreditCardInput.mdx",
+          "title": "Components/Basic Inputs/CreditCardInput",
+          "content": "import { Meta, Title, Primary, Stories, Canvas } from \"@storybook/blocks\";\nimport * as CreditCardInputStories from \"./CreditCardInput.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={CreditCardInputStories} />\n\n<Title />\n<p style={{ margin: \"0 0 16px 0\", fontSize: \"var(--wim-font-size-lg)\", lineHeight: \"var(--wim-line-height-loose)\", color: \"var(--wim-color-text-secondary)\" }}>\n  <T k=\"doc.creditCardInput_desc\" />\n</p>\n\n<p><T k=\"doc.creditCardInput_long_desc\" /></p>\n\n<Primary />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.creditCardInput_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>CreditCardInput</b></td>\n      <td><T k=\"doc.creditCardInput_desc\" /></td>\n    </tr>\n    <tr>\n      <td><b>InputMask</b></td>\n      <td><T k=\"doc.input_basic_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"CreditCardInput\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.creditCardInput_a11y_spec\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_ec_title\" /></strong></td>\n      <td><T k=\"doc.creditCardInput_scenario_checkout\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_subscription_title\" /></strong></td>\n      <td><T k=\"doc.creditCardInput_scenario_subscription\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.creditCardInput_best_practice_1\" /></li>\n  <li><T k=\"doc.creditCardInput_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"CreditCardInput\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.creditCardInput_keyboard_desc\" /></p>\n\n<Docgen componentName=\"CreditCardInput\" section=\"test\" />\n\n<Docgen componentName=\"CreditCardInput\" section=\"i18n\" />\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={CreditCardInputStories.Visa} />\n<Canvas of={CreditCardInputStories.Amex} />\n\n### <T k=\"doc.variants\" />\n\n<Canvas of={CreditCardInputStories.Ghost} />\n\n<Docgen componentName=\"CreditCardInput\" section=\"props\" />\n",
+          "summary": "## ## CreditCardInput InputMask ## ## ## ## ## ###"
+        }
+      }
+    }
+  }
+}

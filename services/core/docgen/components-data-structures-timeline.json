@@ -1,0 +1,209 @@
+{
+  "components": {
+    "components-data-structures-timeline": {
+      "id": "components-data-structures-timeline",
+      "path": "./stories/data-display/Timeline/Timeline.stories.tsx",
+      "name": "Timeline",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Timeline",
+        "exportName": "Timeline",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Timeline items",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\" | \"alternate\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"alternate\""
+                }
+              ]
+            },
+            "description": "Alignment of the items relative to the line",
+            "defaultValue": {
+              "value": "\"left\""
+            },
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/components/data-display/Timeline/Timeline.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Timeline items",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alignment of the items relative to the line",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\" | \"alternate\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "alternate"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\" | \"alternate\""
+            },
+            "defaultValue": {
+              "summary": "\"left\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

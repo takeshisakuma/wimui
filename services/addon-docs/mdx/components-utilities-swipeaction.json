@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-utilities-swipeaction": {
+      "id": "components-utilities-swipeaction",
+      "name": "components-utilities-swipeaction",
+      "docs": {
+        "components-utilities-swipeaction--docs": {
+          "id": "components-utilities-swipeaction--docs",
+          "name": "Docs",
+          "path": "./stories/data-display/SwipeAction/SwipeAction.mdx",
+          "title": "Components/Utilities/SwipeAction",
+          "content": "import { Meta, Canvas, Controls, Title, Primary, Stories } from \"@storybook/blocks\";\nimport * as SwipeActionStories from \"./SwipeAction.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SwipeActionStories} />\n\n<Title />\n\n<T k=\"doc.swipe_action_desc\" />\n\n<Canvas of={SwipeActionStories.Default} />\n<Controls of={SwipeActionStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"doc.swipe_action_design_intent\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"doc.swipe_action_choice_matrix_desc\" />\n\n<Docgen componentName=\"SwipeAction\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<T k=\"doc.swipe_action_a11y_desc\" />\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"doc.swipe_action_scenario_1\" /></li>\n  <li><T k=\"doc.swipe_action_scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.swipe_action_best_practice_1\" /></li>\n  <li><T k=\"doc.swipe_action_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"SwipeAction\" section=\"props\" />\n\n## <T k=\"doc.swipe_action_full_swipe_title\" />\n\n<T k=\"doc.swipe_action_full_swipe_usage\" />\n\n<Canvas of={SwipeActionStories.FullSwipe} />\n\n## SwipeableList\n\n<T k=\"doc.swipeable_list_usage\" />\n\n<Canvas of={SwipeActionStories.ExclusiveList} />\n\n<Docgen componentName=\"SwipeableList\" section=\"props\" />\n\n<Docgen componentName=\"SwipeAction\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"doc.swipe_action_keyboard_desc\" />\n\n<Docgen componentName=\"SwipeAction\" section=\"i18n\" />\n\n<Docgen componentName=\"SwipeAction\" section=\"test\" />\n\n<Primary />\n",
+          "summary": "## ## ## ## ## ## ## SwipeableList ##"
+        }
+      }
+    }
+  }
+}

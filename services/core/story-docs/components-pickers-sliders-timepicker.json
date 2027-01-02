@@ -1,0 +1,126 @@
+{
+  "components": {
+    "components-pickers-sliders-timepicker": {
+      "id": "components-pickers-sliders-timepicker",
+      "name": "TimePicker",
+      "path": "./stories/form/TimePicker/TimePicker.stories.tsx",
+      "import": "import { Label, TimePicker } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-timepicker--default": {
+          "id": "components-pickers-sliders-timepicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_select\")}>\n      <TimePicker />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_select\")}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-timepicker--outline": {
+          "id": "components-pickers-sliders-timepicker--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_outline\")}>\n      <TimePicker variant=\"outline\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Outline = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_outline\")}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-timepicker--ghost": {
+          "id": "components-pickers-sliders-timepicker--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_ghost\")}>\n      <TimePicker variant=\"ghost\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.timepicker_ghost\")}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"ghost\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-timepicker--danger": {
+          "id": "components-pickers-sliders-timepicker--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_error\")}>\n      <TimePicker intent=\"danger\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_error\")}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-timepicker--disabled": {
+          "id": "components-pickers-sliders-timepicker--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_disabled\")}>\n      <TimePicker disabled defaultValue=\"14:30\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_disabled\")}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled defaultValue=\"14:30\" />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-pickers-sliders-timepicker--full-width": {
+          "id": "components-pickers-sliders-timepicker--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_fullwidth\")} style={{ width: \"100%\" }}>\n      <TimePicker fullWidth />\n    </Label>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.picker_fullwidth\")} style={{ width: \"100%\" }}>\n      <TimePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fullWidth />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

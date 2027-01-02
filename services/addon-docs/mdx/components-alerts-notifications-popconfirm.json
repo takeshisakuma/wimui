@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-alerts-notifications-popconfirm": {
+      "id": "components-alerts-notifications-popconfirm",
+      "name": "components-alerts-notifications-popconfirm",
+      "docs": {
+        "components-alerts-notifications-popconfirm--docs": {
+          "id": "components-alerts-notifications-popconfirm--docs",
+          "name": "Docs",
+          "path": "./stories/overlay/Popconfirm/Popconfirm.mdx",
+          "title": "Components/Alerts & Notifications/Popconfirm",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as PopconfirmStories from \"./Popconfirm.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={PopconfirmStories} />\n\n<Title />\n\n<p><T k=\"doc.popconfirm_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.popconfirm_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.popconfirm_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Popconfirm</b></td>\n      <td><T k=\"doc.popconfirm_choice_popconfirm_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Dialog</b></td>\n      <td><T k=\"doc.popconfirm_choice_dialog_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Popconfirm\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.popconfirm_a11y_focus\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_delete_title\" /></b></td>\n      <td><T k=\"doc.popconfirm_scenario_delete\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_status_title\" /></b></td>\n      <td><T k=\"doc.popconfirm_scenario_state\" /></td>\n    </tr>\n  </tbody>\n</table>\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.popconfirm_best_practice_1\" /></li>\n  <li><T k=\"doc.popconfirm_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.usage\" />\n\n<p><T k=\"doc.popconfirm_usage_desc\" /></p>\n\n<Canvas of={PopconfirmStories.Default} />\n\n<Docgen componentName=\"Popconfirm\" section=\"props\" />\n\n## <T k=\"doc.example\" />\n\n### <T k=\"doc.popconfirm_ex_title\" />\n\n<p><T k=\"doc.popconfirm_ex_desc\" /></p>\n\n<Canvas of={PopconfirmStories.Danger} />\n\n<Canvas of={PopconfirmStories.WithDescription} />\n\n### <T k=\"doc.disabled\" />\n\n<p><T k=\"doc.popconfirm_ex_disabled\" /></p>\n\n<Canvas of={PopconfirmStories.Disabled} />\n\n<Docgen componentName=\"Popconfirm\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.popconfirm_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Popconfirm\" section=\"i18n\" />\n\n<Docgen componentName=\"Popconfirm\" section=\"test\" />\n",
+          "summary": "## ## Popconfirm Dialog ## ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

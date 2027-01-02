@@ -1,0 +1,313 @@
+{
+  "components": {
+    "components-visualization-calendarheatmap": {
+      "id": "components-visualization-calendarheatmap",
+      "path": "./stories/data-display/CalendarHeatmap/CalendarHeatmap.stories.tsx",
+      "name": "CalendarHeatmap",
+      "description": "CalendarHeatmap component (GitHub-style contribution graph).\nVisualizes activity levels over a year.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CalendarHeatmap",
+        "exportName": "CalendarHeatmap",
+        "filePath": "src/index.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "CalendarHeatmapData[]",
+              "element": {
+                "name": "CalendarHeatmapData"
+              }
+            },
+            "description": "Activity data array.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The year to display.",
+            "defaultValue": {
+              "value": "new Date().getFullYear()"
+            },
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "getColorLevel": {
+            "name": "getColorLevel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => 0 | 1 | 2 | 3 | 4"
+            },
+            "description": "Function to map count to a level (0-4).",
+            "defaultValue": {
+              "value": "(count: number) => {\n  if (count === 0) return 0;\n  if (count < 3) return 1;\n  if (count < 6) return 2;\n  if (count < 9) return 3;\n  return 4;\n}"
+            },
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "tooltipFormatter": {
+            "name": "tooltipFormatter",
+            "required": false,
+            "type": {
+              "name": "(date: string, count: number) => ReactNode"
+            },
+            "description": "Custom tooltip formatter.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child component.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to render inside.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarHeatmapProps",
+              "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/CalendarHeatmap/CalendarHeatmap.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Activity data array.",
+          "type": {
+            "required": true,
+            "raw": "CalendarHeatmapData[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CalendarHeatmapData"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarHeatmapData[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "The year to display.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "new Date().getFullYear()"
+            }
+          }
+        },
+        "getColorLevel": {
+          "name": "getColorLevel",
+          "description": "Function to map count to a level (0-4).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => 0 | 1 | 2 | 3 | 4"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => 0 | 1 | 2 | 3 | 4"
+            },
+            "defaultValue": {
+              "summary": "(count: number) => {\n  if (count === 0) return 0;\n  if (count < 3) return 1;\n  if (count < 6) return 2;\n  if (count < 9) return 3;\n  return 4;\n}"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Custom class name for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tooltipFormatter": {
+          "name": "tooltipFormatter",
+          "description": "Custom tooltip formatter.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: string, count: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string, count: number) => ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child component.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Content to render inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-ai-markdownrenderer": {
+      "id": "components-ai-markdownrenderer",
+      "name": "MarkdownRenderer",
+      "path": "./stories/ai/MarkdownRenderer/MarkdownRenderer.stories.tsx",
+      "import": "import { MarkdownRenderer } from 'wimui';",
+      "stories": {
+        "components-ai-markdownrenderer--default": {
+          "id": "components-ai-markdownrenderer--default",
+          "name": "Default",
+          "snippet": "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <MarkdownRenderer content={t(\"story.markdown_renderer_content\")} />\n    </div>\n  );\n};",
+          "template": [
+            "const Default = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"800px\", margin: \"0 auto\" }}>\n      <MarkdownRenderer content={t(\"story.markdown_renderer_content\")} />\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

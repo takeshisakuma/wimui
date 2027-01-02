@@ -1,0 +1,41 @@
+{
+  "box_plot": {
+    "group": "Grupo",
+    "max": "Máximo",
+    "median": "Mediana",
+    "min": "Mínimo",
+    "q1": "1º quartil",
+    "q3": "3º quartil"
+  },
+  "candlestick_chart": {
+    "close": "Fechamento",
+    "high": "Máxima",
+    "low": "Mínima",
+    "open": "Abertura",
+    "period": "Período"
+  },
+  "pie_chart": {
+    "name": "Nome",
+    "value": "Valor"
+  },
+  "sankey_chart": {
+    "from": "Origem",
+    "to": "Destino",
+    "value": "Valor"
+  },
+  "scatter_chart": {
+    "data_points": "Pontos de dados",
+    "name": "Nome"
+  },
+  "treemap": {
+    "name": "Nome"
+  },
+  "waterfall_chart": {
+    "change": "Variação",
+    "running_total": "Total acumulado",
+    "step": "Etapa"
+  },
+  "gantt_chart": {
+    "label": "Gráfico de Gantt"
+  }
+}

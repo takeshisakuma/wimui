@@ -1,0 +1,159 @@
+{
+  "components": {
+    "components-ai-markdownrenderer": {
+      "id": "components-ai-markdownrenderer",
+      "path": "./stories/ai/MarkdownRenderer/MarkdownRenderer.stories.tsx",
+      "name": "MarkdownRenderer",
+      "description": "MarkdownRenderer converts a markdown string into WIM UI components.\nIt uses react-markdown under the hood and applies WIM's typography system.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MarkdownRenderer",
+        "exportName": "MarkdownRenderer",
+        "filePath": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The markdown string to render",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownRendererProps",
+              "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownRendererProps",
+                "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+              }
+            ]
+          },
+          "baseLevel": {
+            "name": "baseLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"2xl\" | \"3xl\" | \"4xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"3xl\""
+                },
+                {
+                  "value": "\"4xl\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Visual size of markdown `h1`. `h2`–`h4` step one Title size down from this,\nclamped at `xs`. Does not change the HTML heading tag — that stays as\nwritten in the markdown. Default `\"2xl\"` keeps the historical mapping\n(`h1` 2xl / `h2` xl / `h3` lg / `h4` md).",
+            "defaultValue": {
+              "value": "\"2xl\""
+            },
+            "parent": {
+              "name": "MarkdownRendererProps",
+              "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownRendererProps",
+                "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class for the root element",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarkdownRendererProps",
+              "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarkdownRendererProps",
+                "fileName": "src/components/ai/MarkdownRenderer/MarkdownRenderer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "The markdown string to render",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "baseLevel": {
+          "name": "baseLevel",
+          "description": "Visual size of markdown `h1`. `h2`–`h4` step one Title size down from this,\nclamped at `xs`. Does not change the HTML heading tag — that stays as\nwritten in the markdown. Default `\"2xl\"` keeps the historical mapping\n(`h1` 2xl / `h2` xl / `h3` lg / `h4` md).",
+          "type": {
+            "required": false,
+            "raw": "\"2xl\" | \"3xl\" | \"4xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "2xl",
+              "3xl",
+              "4xl",
+              "lg",
+              "md",
+              "sm",
+              "xl",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"2xl\" | \"3xl\" | \"4xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "\"2xl\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class for the root element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

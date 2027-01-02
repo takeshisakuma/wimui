@@ -1,0 +1,96 @@
+{
+  "components": {
+    "components-layout-stack": {
+      "id": "components-layout-stack",
+      "name": "Stack",
+      "path": "./stories/layout/Stack/Stack.stories.tsx",
+      "import": "import { DemoCell, Stack } from 'wimui';",
+      "stories": {
+        "components-layout-stack--default": {
+          "id": "components-layout-stack--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack direction=\"column\" gap=\"md\">\n      <DemoCell intent=\"primary\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n    </Stack>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"column\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n    </Stack>\n  );\n};"
+          ]
+        },
+        "components-layout-stack--row": {
+          "id": "components-layout-stack--row",
+          "name": "Row",
+          "snippet": "const Row = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack direction=\"row\" gap=\"lg\">\n      <DemoCell intent=\"primary\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n    </Stack>\n  );\n};",
+          "template": [
+            "const Row = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"row\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DemoCell intent=\"primary\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n      <DemoCell intent=\"success\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n      <DemoCell intent=\"warning\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n    </Stack>\n  );\n};"
+          ]
+        },
+        "components-layout-stack--alignment": {
+          "id": "components-layout-stack--alignment",
+          "name": "Alignment",
+          "snippet": "const Alignment = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      {([\"start\", \"center\", \"end\"] as const).map((align) => (\n        <Stack key={align} gap=\"xs\">\n          <span>\n            {t(\"story.stack_align\", \"Align: \")}\n            <code>{align}</code>\n          </span>\n          <Stack direction=\"row\" gap=\"sm\" align={align}>\n            <DemoCell intent=\"primary\" p=\"xs\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n            <DemoCell intent=\"success\" p=\"lg\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n            <DemoCell intent=\"warning\" p=\"sm\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n          </Stack>\n        </Stack>\n      ))}\n    </Stack>\n  );\n};",
+          "template": [
+            "const Alignment = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"lg\">\n      {([\"start\", \"center\", \"end\"] as const).map((align) => (\n        <Stack key={align} gap=\"xs\">\n          <span>\n            {t(\"story.stack_align\", \"Align: \")}\n            <code>{align}</code>\n          </span>\n          <Stack direction=\"row\" gap=\"sm\" align={align}>\n            <DemoCell intent=\"primary\" p=\"xs\">{t(\"story.stack_item_1\", \"Build\")}</DemoCell>\n            <DemoCell intent=\"success\" p=\"lg\">{t(\"story.stack_item_2\", \"Tests\")}</DemoCell>\n            <DemoCell intent=\"warning\" p=\"sm\">{t(\"story.stack_item_3\", \"Publish\")}</DemoCell>\n          </Stack>\n        </Stack>\n      ))}\n    </Stack>\n  );\n};"
+          ],
+          "description": "`align` は交差軸の揃え。高さの違うセルを横に並べると差が見える。\n`end` はどのストーリーにも写っておらず、変えても VRT が鳴らなかった（2026-12-14 の点検 6）。"
+        },
+        "components-layout-stack--spacing-tokens": {
+          "id": "components-layout-stack--spacing-tokens",
+          "name": "Spacing Tokens",
+          "snippet": "const SpacingTokens = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      <DemoCell intent=\"neutral\" p=\"sm\">\n        {t(\"story.stack_gap\", \"Gap: \")}xl\n      </DemoCell>\n      <Stack direction=\"row\" gap=\"xs\">\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n      </Stack>\n      <Stack direction=\"row\" gap=\"lg\">\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n      </Stack>\n    </Stack>\n  );\n};",
+          "template": [
+            "const SpacingTokens = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Stack gap=\"xl\">\n      <DemoCell intent=\"neutral\" p=\"sm\">\n        {t(\"story.stack_gap\", \"Gap: \")}xl\n      </DemoCell>\n      <Stack direction=\"row\" gap=\"xs\">\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n        <DemoCell intent=\"primary\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}xs</DemoCell>\n      </Stack>\n      <Stack direction=\"row\" gap=\"lg\">\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n        <DemoCell intent=\"success\" p=\"sm\">{t(\"story.stack_gap\", \"Gap: \")}lg</DemoCell>\n      </Stack>\n    </Stack>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

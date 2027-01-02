@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-alerts-notifications-snackbar": {
+      "id": "components-alerts-notifications-snackbar",
+      "name": "components-alerts-notifications-snackbar",
+      "docs": {
+        "components-alerts-notifications-snackbar--docs": {
+          "id": "components-alerts-notifications-snackbar--docs",
+          "name": "Docs",
+          "path": "./stories/feedback/Snackbar/Snackbar.mdx",
+          "title": "Components/Alerts & Notifications/Snackbar",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as SnackbarStories from \"./Snackbar.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SnackbarStories} />\n\n<Title />\n\n<p><T k=\"doc.snackbar_long_desc\" /></p>\n\n<Primary />\n\n<Docgen componentName=\"Snackbar\" section=\"props\" />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.snackbar_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.snackbar_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Snackbar</b></td>\n      <td><T k=\"doc.snackbar_choice_snackbar_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Toast</b></td>\n      <td><T k=\"doc.snackbar_choice_toast_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Dialog</b></td>\n      <td><T k=\"doc.snackbar_choice_dialog_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Snackbar\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.snackbar_a11y_polite\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b><T k=\"doc.scenario_undo_title\" /></b></td>\n      <td><T k=\"doc.snackbar_scenario_undo\" /></td>\n    </tr>\n    <tr>\n      <td><b><T k=\"doc.scenario_refresh_title\" /></b></td>\n      <td><T k=\"doc.snackbar_scenario_refresh\" /></td>\n    </tr>\n  </tbody>\n</table>\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.snackbar_best_practice_1\" /></li>\n  <li><T k=\"doc.snackbar_best_practice_2\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n<p><T k=\"doc.snackbar_var_desc\" /></p>\n\n### <T k=\"doc.success\" />\n<Canvas of={SnackbarStories.Success} />\n\n### <T k=\"doc.error\" />\n<Canvas of={SnackbarStories.Danger} />\n\n### <T k=\"doc.warning\" />\n<Canvas of={SnackbarStories.Warning} />\n\n### <T k=\"doc.info\" />\n<Canvas of={SnackbarStories.Info} />\n\n## <T k=\"doc.snackbar_adv_title\" />\n\n<p><T k=\"doc.snackbar_adv_desc\" /></p>\n\n```tsx\nimport { SnackbarProvider, useSnackbar } from \"wimui\";\n\nconst MyComponent = () => {\n  const { showMessage } = useSnackbar();\n\n  return (\n    <button\n      onClick={() =>\n        showMessage({\n          message: \"Data saved\",\n          intent: \"success\",\n          actionLabel: \"Undo\",\n        })\n      }\n    >\n      Show Snackbar\n    </button>\n  );\n};\n```\n\n<Docgen componentName=\"Snackbar\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.snackbar_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Snackbar\" section=\"i18n\" />\n\n<Docgen componentName=\"Snackbar\" section=\"test\" />\n",
+          "summary": "## ## Snackbar Toast Dialog ## ## ## ## ### ### ### ### ## ```tsx const MyComponent = () =..."
+        }
+      }
+    }
+  }
+}

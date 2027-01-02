@@ -1,0 +1,179 @@
+{
+  "components": {
+    "components-buttons-buttongroup": {
+      "id": "components-buttons-buttongroup",
+      "name": "ButtonGroup",
+      "path": "./stories/form/ButtonGroup/ButtonGroup.stories.tsx",
+      "import": "import { Button, ButtonGroup } from 'wimui';",
+      "stories": {
+        "components-buttons-buttongroup--large-group": {
+          "id": "components-buttons-buttongroup--large-group",
+          "name": "Large Group",
+          "snippet": "const LargeGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup>\n      <Button size=\"lg\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"lg\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"lg\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const LargeGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"lg\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"lg\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"lg\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--medium-group": {
+          "id": "components-buttons-buttongroup--medium-group",
+          "name": "Medium Group",
+          "snippet": "const MediumGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup>\n      <Button size=\"md\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const MediumGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"md\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--small-group": {
+          "id": "components-buttons-buttongroup--small-group",
+          "name": "Small Group",
+          "snippet": "const SmallGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup>\n      <Button size=\"sm\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"sm\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"sm\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const SmallGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"sm\" variant=\"solid\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"sm\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"sm\" variant=\"ghost\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--joined-group": {
+          "id": "components-buttons-buttongroup--joined-group",
+          "name": "Joined Group",
+          "snippet": "const JoinedGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup joined>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const JoinedGroup = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "joined",
+              "text": " joined",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "joined",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--joined-group-primary": {
+          "id": "components-buttons-buttongroup--joined-group-primary",
+          "name": "Joined Group Primary",
+          "snippet": "const JoinedGroupPrimary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup joined variant=\"solid\">\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const JoinedGroupPrimary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "joined",
+              "text": " joined",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "joined",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.button_click_me\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--priority-override": {
+          "id": "components-buttons-buttongroup--priority-override",
+          "name": "Priority Override",
+          "snippet": "const PriorityOverride = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup variant=\"ghost\" gap=\"10px\">\n      <Button size=\"md\" variant=\"solid\">{t(\"story.buttongroup_primary\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.buttongroup_secondary\")}</Button>\n      <Button size=\"md\" variant=\"ghost\">{t(\"story.buttongroup_tertiary\")}</Button>\n    </ButtonGroup>\n  );\n};",
+          "template": [
+            "const PriorityOverride = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"10px\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Button size=\"md\" variant=\"solid\">{t(\"story.buttongroup_primary\")}</Button>\n      <Button size=\"md\" variant=\"outline\">{t(\"story.buttongroup_secondary\")}</Button>\n      <Button size=\"md\" variant=\"ghost\">{t(\"story.buttongroup_tertiary\")}</Button>\n    </ButtonGroup>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--variants": {
+          "id": "components-buttons-buttongroup--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\", alignItems: \"flex-start\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <ButtonGroup key={variant} {...args} variant={variant}>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n        </ButtonGroup>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-md)\", alignItems: \"flex-start\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <ButtonGroup key={variant} {...args} variant={variant}>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n          <Button size=\"md\">{t(\"story.button_click_me\")}</Button>\n        </ButtonGroup>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-buttons-buttongroup--justify": {
+          "id": "components-buttons-buttongroup--justify",
+          "name": "Justify",
+          "snippet": "const Justify = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\" }}>\n      {([\"start\", \"center\", \"end\", \"stretch\"] as const).map((justify) => (\n        <div key={justify} style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xs)\" }}>\n          <code>{`justify=\"${justify}\"`}</code>\n          <ButtonGroup {...args} justify={justify}>\n            <Button size=\"md\" variant=\"outline\">{t(\"action.back\")}</Button>\n            <Button size=\"md\" variant=\"solid\">{t(\"action.next\")}</Button>\n          </ButtonGroup>\n        </div>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Justify = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-lg)\" }}>\n      {([\"start\", \"center\", \"end\", \"stretch\"] as const).map((justify) => (\n        <div key={justify} style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-xs)\" }}>\n          <code>{`justify=\"${justify}\"`}</code>\n          <ButtonGroup {...args} justify={justify}>\n            <Button size=\"md\" variant=\"outline\">{t(\"action.back\")}</Button>\n            <Button size=\"md\" variant=\"solid\">{t(\"action.next\")}</Button>\n          </ButtonGroup>\n        </div>\n      ))}\n    </div>\n  );\n};"
+          ],
+          "description": "揃えの 4 値を同じ幅の行に並べる（T286）。既定の start は内容の幅で左に寄り、\ncenter / end / stretch は行を丸ごと取って寄せる（stretch はボタンを均等に伸ばす）。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

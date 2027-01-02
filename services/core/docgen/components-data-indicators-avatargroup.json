@@ -1,0 +1,255 @@
+{
+  "components": {
+    "components-data-indicators-avatargroup": {
+      "id": "components-data-indicators-avatargroup",
+      "path": "./stories/data-display/AvatarGroup/AvatarGroup.stories.tsx",
+      "name": "AvatarGroup",
+      "description": "Component for displaying multiple avatars bundled together.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AvatarGroup",
+        "exportName": "AvatarGroup",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Avatar elements to group",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of avatars to show before collapsing into a count. Ignored with `overflow=\"collapse\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size applied to the avatars",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "total": {
+            "name": "total",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total number of avatars (used to compute the overflow count). Ignored with `overflow=\"collapse\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "overflow": {
+            "name": "overflow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"count\" | \"collapse\"",
+              "value": [
+                {
+                  "value": "\"count\""
+                },
+                {
+                  "value": "\"collapse\""
+                }
+              ]
+            },
+            "description": "How the avatars that do not fit are handled. `\"count\"` cuts them by `max` / `total` and shows\n\"+N\" as text; `\"collapse\"` shows as many as fit the width and turns \"+N\" into a button that\nlists the hidden people by name.",
+            "defaultValue": {
+              "value": "\"count\""
+            },
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Avatar elements to group",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum number of avatars to show before collapsing into a count. Ignored with `overflow=\"collapse\"`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size applied to the avatars",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "Total number of avatars (used to compute the overflow count). Ignored with `overflow=\"collapse\"`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "overflow": {
+          "name": "overflow",
+          "description": "How the avatars that do not fit are handled. `\"count\"` cuts them by `max` / `total` and shows\n\"+N\" as text; `\"collapse\"` shows as many as fit the width and turns \"+N\" into a button that\nlists the hidden people by name.",
+          "type": {
+            "required": false,
+            "raw": "\"count\" | \"collapse\"",
+            "name": "enum",
+            "value": [
+              "count",
+              "collapse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"count\" | \"collapse\""
+            },
+            "defaultValue": {
+              "summary": "\"count\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

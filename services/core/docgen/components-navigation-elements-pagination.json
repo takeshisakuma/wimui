@@ -1,0 +1,690 @@
+{
+  "components": {
+    "components-navigation-elements-pagination": {
+      "id": "components-navigation-elements-pagination",
+      "path": "./stories/navigation/Pagination/Pagination.stories.tsx",
+      "name": "Pagination",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Pagination",
+        "exportName": "Pagination",
+        "filePath": "src/index.ts",
+        "props": {
+          "total": {
+            "name": "total",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total number of items",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pageSize": {
+            "name": "pageSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of items per page",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current page number (1-indexed)",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(page: number, pageSize: number) => void"
+            },
+            "description": "Callback function when page changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "onPageSizeChange": {
+            "name": "onPageSizeChange",
+            "required": false,
+            "type": {
+              "name": "(pageSize: number) => void"
+            },
+            "description": "Callback function when page size changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "siblingCount": {
+            "name": "siblingCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of sibling pages to show around the current page",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, merge nav props onto the child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional child used when asChild is true",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "renderPage": {
+            "name": "renderPage",
+            "required": false,
+            "type": {
+              "name": "(page: number, props: PaginationPageRenderProps) => ReactNode"
+            },
+            "description": "Custom renderer for page number controls. Defaults to PaginationPage.\nUseful for URL-based pagination (e.g. wrap with a Link via PaginationPage asChild).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "simple": {
+            "name": "simple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a simplified version",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "hideOnSinglePage": {
+            "name": "hideOnSinglePage",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to hide the pagination if there is only one page",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "showSizeChanger": {
+            "name": "showSizeChanger",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the page size changer",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pageSizeOptions": {
+            "name": "pageSizeOptions",
+            "required": false,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Page size options for the page size changer",
+            "defaultValue": {
+              "value": "[10, 20, 50, 100]"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "showTotal": {
+            "name": "showTotal",
+            "required": false,
+            "type": {
+              "name": "(total: number, range: [number, number]) => ReactNode"
+            },
+            "description": "Function to display the total count",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "showQuickJumper": {
+            "name": "showQuickJumper",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show quick jumper",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "{ prevPage?: string | undefined; nextPage?: string | undefined; pageAriaLabel?: ((page: number) => string) | undefined; itemsPerPage?: string | undefined; goTo?: string | undefined; ... 5 more ...; pageStatus?: ((current: number, totalPages: number) => string) | undefined; }"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the navigation landmark. Takes precedence over `labels.navAriaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the navigation landmark. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/components/navigation/Pagination/Pagination.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "total": {
+          "name": "total",
+          "description": "Total number of items",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": "Number of items per page",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "Current page number (1-indexed)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback function when page changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number, pageSize: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number, pageSize: number) => void"
+            }
+          }
+        },
+        "onPageSizeChange": {
+          "name": "onPageSizeChange",
+          "description": "Callback function when page size changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(pageSize: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(pageSize: number) => void"
+            }
+          }
+        },
+        "siblingCount": {
+          "name": "siblingCount",
+          "description": "Number of sibling pages to show around the current page",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, merge nav props onto the child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Optional child used when asChild is true",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "renderPage": {
+          "name": "renderPage",
+          "description": "Custom renderer for page number controls. Defaults to PaginationPage.\nUseful for URL-based pagination (e.g. wrap with a Link via PaginationPage asChild).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number, props: PaginationPageRenderProps) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number, props: PaginationPageRenderProps) => ReactNode"
+            }
+          }
+        },
+        "simple": {
+          "name": "simple",
+          "description": "Whether to show a simplified version",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideOnSinglePage": {
+          "name": "hideOnSinglePage",
+          "description": "Whether to hide the pagination if there is only one page",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showSizeChanger": {
+          "name": "showSizeChanger",
+          "description": "Whether to show the page size changer",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "pageSizeOptions": {
+          "name": "pageSizeOptions",
+          "description": "Page size options for the page size changer",
+          "type": {
+            "required": false,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {
+              "summary": "[10, 20, 50, 100]"
+            }
+          }
+        },
+        "showTotal": {
+          "name": "showTotal",
+          "description": "Function to display the total count",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(total: number, range: [number, number]) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(total: number, range: [number, number]) => ReactNode"
+            }
+          }
+        },
+        "showQuickJumper": {
+          "name": "showQuickJumper",
+          "description": "Whether to show quick jumper",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ prevPage?: string | undefined; nextPage?: string | undefined; pageAriaLabel?: ((page: number) => string) | undefined; itemsPerPage?: string | undefined; goTo?: string | undefined; ... 5 more ...; pageStatus?: ((current: number, totalPages: number) => string) | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ prevPage?: string | undefined; nextPage?: string | undefined; pageAriaLabel?: ((page: number) => string) | undefined; itemsPerPage?: string | undefined; goTo?: string | undefined; ... 5 more ...; pageStatus?: ((current: number, totalPages: number) => string) | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the navigation landmark. Takes precedence over `labels.navAriaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the navigation landmark. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

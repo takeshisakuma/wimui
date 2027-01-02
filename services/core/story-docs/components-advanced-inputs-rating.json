@@ -1,0 +1,286 @@
+{
+  "components": {
+    "components-advanced-inputs-rating": {
+      "id": "components-advanced-inputs-rating",
+      "name": "Rating",
+      "path": "./stories/form/Rating/Rating.stories.tsx",
+      "import": "import { Fieldset, Legend, Rating } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-rating--default": {
+          "id": "components-advanced-inputs-rating--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const labels = {\n    star: (count: number) => t(\"components:rating.stars\", { count }),\n    readonly: (count: number, max: number) => t(\"components:rating.readonly_label\", { count, max }),\n  };\n  return (\n    <Rating\n      defaultValue={3}\n      label={t(\"story.rating_default\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const labels = {\n    star: (count: number) => t(\"components:rating.stars\", { count }),\n    readonly: (count: number, max: number) => t(\"components:rating.readonly_label\", { count, max }),\n  };\n  return (\n    <Rating",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n      defaultValue={3}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "labels",
+                "defaultValue"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      label={t(\"story.rating_default\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--allow-half": {
+          "id": "components-advanced-inputs-rating--allow-half",
+          "name": "Allow Half",
+          "snippet": "const AllowHalf = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating defaultValue={2.5} allowHalf label={t(\"story.rating_half\")} />\n  );\n};",
+          "template": [
+            "const AllowHalf = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={2.5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowHalf",
+              "text": " allowHalf",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "allowHalf"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.rating_half\")} />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--custom-count": {
+          "id": "components-advanced-inputs-rating--custom-count",
+          "name": "Custom Count",
+          "snippet": "const CustomCount = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating defaultValue={7} count={10} label={t(\"story.rating_custom\")} />\n  );\n};",
+          "template": [
+            "const CustomCount = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={7}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "count"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.rating_custom\")} />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--sizes": {
+          "id": "components-advanced-inputs-rating--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset variant=\"plain\">\n      <Legend label={t(\"story.rating_sizes\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n        <Rating size=\"sm\" defaultValue={3} />\n        <Rating size=\"md\" defaultValue={3} />\n        <Rating size=\"lg\" defaultValue={3} />\n      </div>\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset variant=\"plain\">\n      <Legend label={t(\"story.rating_sizes\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" defaultValue={3} />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" defaultValue={3} />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" defaultValue={3} />\n      </div>\n    </Fieldset>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--disabled": {
+          "id": "components-advanced-inputs-rating--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating defaultValue={4} label={t(\"story.rating_disabled\")} disabled />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Rating",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.rating_disabled\")} disabled />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--read-only": {
+          "id": "components-advanced-inputs-rating--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset variant=\"plain\">\n      <Legend label={t(\"story.rating_readonly\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Rating value={5} readOnly />\n        <Rating value={4} readOnly />\n        <Rating value={3} readOnly />\n        <Rating value={2} readOnly />\n        <Rating value={1} readOnly />\n      </div>\n    </Fieldset>\n  );\n};",
+          "template": [
+            "const ReadOnly = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Fieldset variant=\"plain\">\n      <Legend label={t(\"story.rating_readonly\")} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={5} readOnly />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={4} readOnly />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={3} readOnly />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={2} readOnly />\n        <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={1} readOnly />\n      </div>\n    </Fieldset>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--controlled": {
+          "id": "components-advanced-inputs-rating--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(args.value ?? 3);\n\n  // Controls で `value` を変えたときだけ合わせる（`useEffect` だと、最初の描画の直後の操作を打ち消す）\n  const [prevValue, setPrevValue] = useState(args.value);\n  if (prevValue !== args.value) {\n    setPrevValue(args.value);\n    setValue(args.value ?? 3);\n  }\n\n  const handleChange = (newVal: number) => {\n    setValue(newVal);\n    args.onChange?.(newVal);\n  };\n\n  return (\n    <Rating\n      label={t(\"story.rating_controlled\")}\n      value={value}\n      onChange={handleChange}\n    />\n  );\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(args.value ?? 3);\n\n  // Controls で `value` を変えたときだけ合わせる（`useEffect` だと、最初の描画の直後の操作を打ち消す）\n  const [prevValue, setPrevValue] = useState(args.value);\n  if (prevValue !== args.value) {\n    setPrevValue(args.value);\n    setValue(args.value ?? 3);\n  }\n\n  const handleChange = (newVal: number) => {\n    setValue(newVal);\n    args.onChange?.(newVal);\n  };\n\n  return (\n    <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      label={t(\"story.rating_controlled\")}\n      value={value}\n      onChange={handleChange}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-rating--in-wide-field": {
+          "id": "components-advanced-inputs-rating--in-wide-field",
+          "name": "In Wide Field",
+          "snippet": "const InWideField = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"var(--wim-spacing-lg)\", width: \"100%\" }}>\n      <Rating label={t(\"story.rating_wide_field\")} />\n    </div>\n  );\n};",
+          "template": [
+            "const InWideField = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"var(--wim-spacing-lg)\", width: \"100%\" }}>\n      <Rating",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.rating_wide_field\")} />\n    </div>\n  );\n};"
+          ],
+          "description": "T125 と同じ機構（同族は `Rating` のこの 1 件だけ）。`FieldTemplate` の\n`.content` に stretch されて根が親いっぱいに伸びるため、星の右側に\n押せる空白が広がる。他のストーリーは `layout: \"centered\"` なので出ない。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

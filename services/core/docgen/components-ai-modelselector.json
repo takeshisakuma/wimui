@@ -1,0 +1,438 @@
+{
+  "components": {
+    "components-ai-modelselector": {
+      "id": "components-ai-modelselector",
+      "path": "./stories/ai/ModelSelector/ModelSelector.stories.tsx",
+      "name": "ModelSelector",
+      "description": "ModelSelector is a dropdown for switching between AI models, surfacing the\nmetadata that matters when choosing one — context window and per-token pricing.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ModelSelector",
+        "exportName": "ModelSelector",
+        "filePath": "src/components/ai/ModelSelector/ModelSelector.tsx",
+        "props": {
+          "models": {
+            "name": "models",
+            "required": true,
+            "type": {
+              "name": "ModelOption[]",
+              "element": {
+                "name": "ModelOption"
+              }
+            },
+            "description": "List of selectable models",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Selected model id (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initially selected model id (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(id: string, model: ModelOption) => void"
+            },
+            "description": "Callback when the selected model changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the trigger",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the selector is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "showPricing": {
+            "name": "showPricing",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show pricing metadata in the dropdown",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "showContext": {
+            "name": "showContext",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the context-length metadata in the dropdown",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "ModelSelectorLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModelSelectorProps",
+              "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModelSelectorProps",
+                "fileName": "src/components/ai/ModelSelector/ModelSelector.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "models": {
+          "name": "models",
+          "description": "List of selectable models",
+          "type": {
+            "required": true,
+            "raw": "ModelOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ModelOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ModelOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected model id (controlled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Initially selected model id (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the selected model changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string, model: ModelOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string, model: ModelOption) => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the trigger",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the selector is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showPricing": {
+          "name": "showPricing",
+          "description": "Whether to show pricing metadata in the dropdown",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showContext": {
+          "name": "showContext",
+          "description": "Whether to show the context-length metadata in the dropdown",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ModelSelectorLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "ModelSelectorLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

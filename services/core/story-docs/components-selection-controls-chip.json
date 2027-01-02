@@ -1,0 +1,210 @@
+{
+  "components": {
+    "components-selection-controls-chip": {
+      "id": "components-selection-controls-chip",
+      "name": "Chip",
+      "path": "./stories/data-display/Chip/Chip.stories.tsx",
+      "import": "import {\n  Avatar,\n  Button,\n  Chip,\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  Icon,\n} from 'wimui';",
+      "stories": {
+        "components-selection-controls-chip--default": {
+          "id": "components-selection-controls-chip--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip>{t(\"docs_stories_display:story.chip_default\")}</Chip>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"docs_stories_display:story.chip_default\")}</Chip>;\n};"
+          ]
+        },
+        "components-selection-controls-chip--clickable": {
+          "id": "components-selection-controls-chip--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Chip\n      onClick={(e: React.MouseEvent) => console.log(\"Chip clicked\", e)}\n    >\n      {t(\"docs_stories_display:story.chip_clickable\")}\n    </Chip>\n  );\n};",
+          "template": [
+            "const Clickable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      onClick={(e: React.MouseEvent) => console.log(\"Chip clicked\", e)}\n    >\n      {t(\"docs_stories_display:story.chip_clickable\")}\n    </Chip>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-chip--deletable": {
+          "id": "components-selection-controls-chip--deletable",
+          "name": "Deletable",
+          "snippet": "const Deletable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Chip\n        onDelete={() => setOpen(true)}\n      >\n        {t(\"docs_stories_display:story.chip_deletable\")}\n      </Chip>\n\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"docs_stories_display:story.dialog_confirm_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"docs_stories_display:story.dialog_confirm_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <DialogFooter style={{ flexDirection: \"row\", justifyContent: \"flex-end\", gap: \"8px\" }}>\n            <DialogClose asChild>\n              <Button variant=\"outline\">{t(\"docs_stories_display:story.dialog_cancel\")}</Button>\n            </DialogClose>\n            <Button variant=\"solid\" intent=\"danger\" onClick={() => setOpen(false)}>\n              {t(\"docs_stories_display:story.dialog_confirm\")}\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </>\n  );\n};",
+          "template": [
+            "const Deletable = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDelete",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        onDelete={() => setOpen(true)}\n      >\n        {t(\"docs_stories_display:story.chip_deletable\")}\n      </Chip>\n\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"docs_stories_display:story.dialog_confirm_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"docs_stories_display:story.dialog_confirm_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <DialogFooter style={{ flexDirection: \"row\", justifyContent: \"flex-end\", gap: \"8px\" }}>\n            <DialogClose asChild>\n              <Button variant=\"outline\">{t(\"docs_stories_display:story.dialog_cancel\")}</Button>\n            </DialogClose>\n            <Button variant=\"solid\" intent=\"danger\" onClick={() => setOpen(false)}>\n              {t(\"docs_stories_display:story.dialog_confirm\")}\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-chip--clickable-and-deletable": {
+          "id": "components-selection-controls-chip--clickable-and-deletable",
+          "name": "Clickable And Deletable",
+          "snippet": "const ClickableAndDeletable = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Chip key={size} {...args} size={size} onClick={() => {}} onDelete={() => {}}>\n          {t(\"docs_stories_display:story.chip_clickable\")}\n        </Chip>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const ClickableAndDeletable = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Chip key={size} {...args} size={size} onClick={() => {}} onDelete={() => {}}>\n          {t(\"docs_stories_display:story.chip_clickable\")}\n        </Chip>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-chip--with-avatar": {
+          "id": "components-selection-controls-chip--with-avatar",
+          "name": "With Avatar",
+          "snippet": "const WithAvatar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip avatar={<Avatar initials=\"HI\" size=\"sm\" />}>{t(\"story.chip_sample_name\")}</Chip>;\n};",
+          "template": [
+            "const WithAvatar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "avatar",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " avatar={<Avatar initials=\"HI\" size=\"sm\" />}>{t(\"story.chip_sample_name\")}</Chip>;\n};"
+          ]
+        },
+        "components-selection-controls-chip--with-icon": {
+          "id": "components-selection-controls-chip--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Chip\n      icon={<Icon name=\"CircleIcon\" size=\"sm\" />}\n    >\n      {t(\"docs_stories_inputs:story.select_opt4\")}\n    </Chip>\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      icon={<Icon name=\"CircleIcon\" size=\"sm\" />}\n    >\n      {t(\"docs_stories_inputs:story.select_opt4\")}\n    </Chip>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-chip--selected": {
+          "id": "components-selection-controls-chip--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip selected={true} onClick={() => {}}>{t(\"docs_stories_display:story.chip_selected\")}</Chip>;\n};",
+          "template": [
+            "const Selected = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " selected={true} onClick={() => {}}>{t(\"docs_stories_display:story.chip_selected\")}</Chip>;\n};"
+          ]
+        },
+        "components-selection-controls-chip--variants": {
+          "id": "components-selection-controls-chip--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"10px\" }}>\n      <Chip variant=\"solid\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_solid\")}</Chip>\n      <Chip variant=\"outline\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_outline\")}</Chip>\n      {/* subtle は 3 つの variant のうちここだけ**どのストーリーにも出ていなかった**。\n          Badge と Tag は写っているので、subtle を変えたとき Chip だけ VRT が\n          何も言わない状態だった。 */}\n      <Chip variant=\"subtle\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_subtle\")}</Chip>\n      <Chip\n        variant=\"outline\"\n        selected\n        onClick={() => {}}\n      >\n        {t(\"docs_stories_display:story.chip_selected_label\")}\n      </Chip>\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"10px\" }}>\n      <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"solid\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_solid\")}</Chip>\n      <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_outline\")}</Chip>\n      {/* subtle は 3 つの variant のうちここだけ**どのストーリーにも出ていなかった**。\n          Badge と Tag は写っているので、subtle を変えたとき Chip だけ VRT が\n          何も言わない状態だった。 */}\n      <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"subtle\" onClick={() => {}}>{t(\"docs_stories_display:story.chip_subtle\")}</Chip>\n      <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "selected",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        variant=\"outline\"\n        selected\n        onClick={() => {}}\n      >\n        {t(\"docs_stories_display:story.chip_selected_label\")}\n      </Chip>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-chip--sizes": {
+          "id": "components-selection-controls-chip--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Chip key={size} {...args} size={size}>{t(\"docs_stories_display:story.chip_default\")}</Chip>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Chip key={size} {...args} size={size}>{t(\"docs_stories_display:story.chip_default\")}</Chip>\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,205 @@
+{
+  "components": {
+    "components-loading-states-progress": {
+      "id": "components-loading-states-progress",
+      "name": "Progress",
+      "path": "./stories/feedback/Progress/Progress.stories.tsx",
+      "import": "import { Progress } from 'wimui';",
+      "stories": {
+        "components-loading-states-progress--default": {
+          "id": "components-loading-states-progress--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Progress\n    value={50}\n    showValue\n    label={t(\"story.progress_label_processing\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Progress",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={50}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValue",
+              "text": "\n    showValue",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "showValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.progress_label_processing\")}\n  />;\n};"
+          ]
+        },
+        "components-loading-states-progress--colors": {
+          "id": "components-loading-states-progress--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"16px\",\n      width: \"100%\",\n    }}\n  >\n    <Progress intent=\"primary\" value={20} label={t(\"common.primary\")} />\n    <Progress intent=\"neutral\" value={40} label={t(\"common.secondary\")} />\n    <Progress intent=\"success\" value={60} label={t(\"common.success\")} />\n    <Progress intent=\"warning\" value={80} label={t(\"common.warning\")} />\n    <Progress intent=\"danger\" value={90} label={t(\"common.error\")} />\n    <Progress intent=\"neutral\" value={50} label={t(\"common.neutral\")} />\n  </div>\n  );\n};",
+          "template": [
+            "const Colors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"16px\",\n      width: \"100%\",\n    }}\n  >\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"primary\" value={20} label={t(\"common.primary\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"neutral\" value={40} label={t(\"common.secondary\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"success\" value={60} label={t(\"common.success\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"warning\" value={80} label={t(\"common.warning\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" value={90} label={t(\"common.error\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"neutral\" value={50} label={t(\"common.neutral\")} />\n  </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-progress--sizes": {
+          "id": "components-loading-states-progress--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"16px\",\n      width: \"100%\",\n    }}\n  >\n    <Progress size=\"sm\" value={50} label={t(\"common.small\")} />\n    <Progress size=\"md\" value={50} label={t(\"common.medium\")} />\n    <Progress size=\"lg\" value={50} label={t(\"common.large\")} />\n  </div>\n  );\n};",
+          "template": [
+            "const Sizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"16px\",\n      width: \"100%\",\n    }}\n  >\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" value={50} label={t(\"common.small\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" value={50} label={t(\"common.medium\")} />\n    <Progress",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" value={50} label={t(\"common.large\")} />\n  </div>\n  );\n};"
+          ]
+        },
+        "components-loading-states-progress--indeterminate": {
+          "id": "components-loading-states-progress--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Progress indeterminate label={t(\"story.progress_label_uploading\")} />;\n};",
+          "template": [
+            "const Indeterminate = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Progress",
+            {
+              "kind": "attr",
+              "arg": "indeterminate",
+              "text": " indeterminate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "indeterminate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.progress_label_uploading\")} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-buttons-themetoggle": {
+      "id": "components-buttons-themetoggle",
+      "name": "components-buttons-themetoggle",
+      "docs": {
+        "components-buttons-themetoggle--docs": {
+          "id": "components-buttons-themetoggle--docs",
+          "name": "Docs",
+          "path": "./stories/form/ThemeToggle/ThemeToggle.mdx",
+          "title": "Components/Buttons/ThemeToggle",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport * as ThemeToggleStories from \"./ThemeToggle.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ThemeToggleStories} />\n\n<Title />\n\n<p><T k=\"doc.themetoggle_long_desc\" /></p>\n\n<Canvas of={ThemeToggleStories.WithSystem} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.themetoggle_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.themetoggle_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>ThemeToggle</b></td>\n      <td><T k=\"doc.themetoggle_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>SegmentedControl</b></td>\n      <td><T k=\"doc.themetoggle_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"ThemeToggle\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.themetoggle_a11y_1\" /></li>\n  <li><T k=\"doc.themetoggle_a11y_2\" /></li>\n  <li><T k=\"doc.themetoggle_a11y_3\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.summary\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.themetoggle_scenario_1_title\" /></strong></td>\n      <td><T k=\"doc.themetoggle_scenario_1_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.themetoggle_scenario_2_title\" /></strong></td>\n      <td><T k=\"doc.themetoggle_scenario_2_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.themetoggle_practice_1\" /></li>\n  <li><T k=\"doc.themetoggle_practice_2\" /></li>\n  <li><T k=\"doc.themetoggle_practice_3\" /></li>\n</ul>\n\n## <T k=\"doc.variations\" />\n\n<Canvas of={ThemeToggleStories.Segmented} />\n<Canvas of={ThemeToggleStories.LivePreview} />\n\n<Primary />\n\n<Docgen componentName=\"ThemeToggle\" section=\"props\" />\n\n<Stories />\n\n<Docgen componentName=\"ThemeToggle\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.themetoggle_keyboard_desc\" /></p>\n\n<Docgen componentName=\"ThemeToggle\" section=\"i18n\" />\n\n<Docgen componentName=\"ThemeToggle\" section=\"test\" />\n",
+          "summary": "## ## ThemeToggle SegmentedControl ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

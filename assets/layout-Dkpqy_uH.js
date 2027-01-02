@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t;function e(){return(e=n((()=>{t={name:`layout`,resources:{en:{a11y:{toolbar_more:`Show hidden tools ({{count}})`,sidebar_drawer:`Navigation`},scroll_area:{label:`Scrollable area`}},ja:{a11y:{toolbar_more:`省略したツールを表示（{{count}} 件）`,sidebar_drawer:`ナビゲーション`},scroll_area:{label:`スクロールできる領域`}},pt:{a11y:{toolbar_more:`Mostrar ferramentas ocultas ({{count}})`,sidebar_drawer:`Navegação`},scroll_area:{label:`Área rolável`}}}}})))()}export{t as n,e as t};

@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-typography-icons-spoiler": {
+      "id": "components-typography-icons-spoiler",
+      "name": "Spoiler",
+      "path": "./stories/typography/Spoiler/Spoiler.stories.tsx",
+      "import": "import { Spoiler } from 'wimui';",
+      "stories": {
+        "components-typography-icons-spoiler--default": {
+          "id": "components-typography-icons-spoiler--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler>{copy.review}</Spoiler>;\n};",
+          "template": [
+            "const Default = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{copy.review}</Spoiler>;\n};"
+          ]
+        },
+        "components-typography-icons-spoiler--custom-lines": {
+          "id": "components-typography-icons-spoiler--custom-lines",
+          "name": "Custom Lines",
+          "snippet": "const CustomLines = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler lines={5}>{copy.review}</Spoiler>;\n};",
+          "template": [
+            "const CustomLines = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler",
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": " lines={5}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lines",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{copy.review}</Spoiler>;\n};"
+          ]
+        },
+        "components-typography-icons-spoiler--default-expanded": {
+          "id": "components-typography-icons-spoiler--default-expanded",
+          "name": "Default Expanded",
+          "snippet": "const DefaultExpanded = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler defaultExpanded>{copy.review}</Spoiler>;\n};",
+          "template": [
+            "const DefaultExpanded = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler",
+            {
+              "kind": "attr",
+              "arg": "defaultExpanded",
+              "text": " defaultExpanded",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultExpanded",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{copy.review}</Spoiler>;\n};"
+          ]
+        },
+        "components-typography-icons-spoiler--custom-labels": {
+          "id": "components-typography-icons-spoiler--custom-labels",
+          "name": "Custom Labels",
+          "snippet": "const CustomLabels = () => {\n  const copy = useSpoilerCopy();\n  return (\n    <Spoiler showLabel={copy.showLabel} hideLabel={copy.hideLabel}>\n      {copy.review}\n    </Spoiler>\n  );\n};",
+          "template": [
+            "const CustomLabels = () => {\n  const copy = useSpoilerCopy();\n  return (\n    <Spoiler",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showLabel",
+                "hideLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " showLabel={copy.showLabel} hideLabel={copy.hideLabel}>\n      {copy.review}\n    </Spoiler>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-spoiler--short-content": {
+          "id": "components-typography-icons-spoiler--short-content",
+          "name": "Short Content",
+          "snippet": "const ShortContent = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler>{copy.short}</Spoiler>;\n};",
+          "template": [
+            "const ShortContent = () => {\n  const copy = useSpoilerCopy();\n  return <Spoiler",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{copy.short}</Spoiler>;\n};"
+          ]
+        },
+        "components-typography-icons-spoiler--rich-content": {
+          "id": "components-typography-icons-spoiler--rich-content",
+          "name": "Rich Content",
+          "snippet": "const RichContent = () => {\n  const copy = useSpoilerCopy();\n  return (\n    <Spoiler lines={4}>\n      <p style={{ margin: \"0 0 0.5em\" }}>\n        <strong>{copy.prosLabel}</strong> {copy.pros}\n      </p>\n      <p style={{ margin: 0 }}>\n        <strong>{copy.consLabel}</strong> {copy.cons}\n      </p>\n    </Spoiler>\n  );\n};",
+          "template": [
+            "const RichContent = () => {\n  const copy = useSpoilerCopy();\n  return (\n    <Spoiler lines={4}>\n      <p style={{ margin: \"0 0 0.5em\" }}>\n        <strong>{copy.prosLabel}</strong> {copy.pros}\n      </p>\n      <p style={{ margin: 0 }}>\n        <strong>{copy.consLabel}</strong> {copy.cons}\n      </p>\n    </Spoiler>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

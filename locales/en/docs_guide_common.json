@@ -1,0 +1,68 @@
+{
+  "cat": {
+    "ai": "AI",
+    "ai_desc": "Components for building AI-powered chat interfaces and visualizing generative AI output.",
+    "advanced_inputs": "Advanced Inputs",
+    "alerts": "Alerts & Notifications",
+    "app_shell": "Application Shell",
+    "basic_inputs": "Basic Inputs",
+    "buttons": "Buttons",
+    "data_containers": "Data Containers",
+    "data_indicators": "Data Indicators",
+    "data_structures": "Data Structures",
+    "docs_only": "Documentation Helpers",
+    "form_layout": "Form Layout",
+    "internal": "Internal",
+    "layout": "Layout",
+    "loading": "Loading States",
+    "media": "Media",
+    "nav_elements": "Navigation Elements",
+    "nav_utilities": "Navigation Utilities",
+    "navigation": "Navigation",
+    "overlays": "Overlays",
+    "pickers": "Pickers & Sliders",
+    "selection": "Selection Controls",
+    "typography": "Typography & Icons",
+    "utilities": "Utilities",
+    "visualization": "Visualization"
+  },
+  "doc": {
+    "best_practices_title": "Best Practices",
+    "usage_guidelines_title": "Usage Guidelines",
+    "scenario_nav_title": "Navigation",
+    "scenario_faq_title": "FAQ",
+    "scenario_icon_title": "Icon Usage",
+    "scenario_notif_title": "Notifications",
+    "scenario_pagination_title": "Pagination",
+    "component": "Component",
+    "variant": "Variant",
+    "state": "State",
+    "tokens_title": "Design Tokens",
+    "keyboard_nav_title": "Keyboard Navigation",
+    "std_summary_title": "Standardization Summary",
+    "std_summary_item": "Item",
+    "std_summary_desc": "Specification / Reference",
+    "table_header_category": "Category",
+    "table_header_description": "Description",
+    "choice_self_title": "This Component",
+    "choice_alt_title": "Alternative",
+    "usage_context": "Usage Context",
+    "choice_alt_desc": "Use a simpler native element or a different component when the full feature set is not needed.",
+    "examples_title": "Examples",
+    "guideline_best_practices": "Best Practices",
+    "global_standards_title": "Global Standards",
+    "global_standards_desc": "For core principles, design philosophy, and base accessibility specs, refer to <a href=\"./?path=/docs/foundation-philosophy--docs\" target=\"_top\">Philosophy</a>."
+  },
+  "guide": {
+    "do": "Do",
+    "dont": "Don't"
+  },
+  "table": {
+    "header_component": "Component",
+    "header_item": "Item",
+    "header_tier": "Tier"
+  },
+  "a11y": {
+    "guideline_desc": "Design for accessibility to ensure all users can effectively use the interface."
+  }
+}

@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as r}from"./iframe-D8bTw1uu.js";import{n as e,t}from"./VisuallyHidden-4rw00l4j.js";var i,a;function o(){return(o=n((()=>{i=`_root_1b673_2`,a={root:i}})))()}var s,c;function l(){return(l=n((()=>{e(),o(),s=r(),c=({children:n})=>typeof n!=`string`&&typeof n!=`number`?s.jsx(`span`,{className:a.root,children:n}):s.jsxs(s.Fragment,{children:[s.jsx(`span`,{"aria-hidden":`true`,className:a.root,children:n}),s.jsx(t,{children:n})]})})))()}export{l as n,c as t};

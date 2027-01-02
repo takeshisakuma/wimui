@@ -1,0 +1,208 @@
+{
+  "components": {
+    "components-alerts-notifications-result": {
+      "id": "components-alerts-notifications-result",
+      "name": "Result",
+      "path": "./stories/feedback/Result/Result.stories.tsx",
+      "import": "import { Button, Result } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-result--default": {
+          "id": "components-alerts-notifications-result--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"default\"\n      title={t(\"story.result_info_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "title",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"default\"\n      title={t(\"story.result_info_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--success": {
+          "id": "components-alerts-notifications-result--success",
+          "name": "Success",
+          "snippet": "const Success = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"success\"\n      title={t(\"story.result_success_title\")}\n      description={t(\"story.result_success_desc\")}\n      extra={[\n        <Button variant=\"solid\" key=\"console\">{t(\"story.result_go_console\")}</Button>,\n        <Button key=\"buy\">{t(\"story.result_buy_again\")}</Button>,\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Success = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "title",
+                "description",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"success\"\n      title={t(\"story.result_success_title\")}\n      description={t(\"story.result_success_desc\")}\n      extra={[\n        <Button variant=\"solid\" key=\"console\">{t(\"story.result_go_console\")}</Button>,\n        <Button key=\"buy\">{t(\"story.result_buy_again\")}</Button>,\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--info": {
+          "id": "components-alerts-notifications-result--info",
+          "name": "Info",
+          "snippet": "const Info = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"info\"\n      title={t(\"story.result_info_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Info = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "title",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"info\"\n      title={t(\"story.result_info_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--warning": {
+          "id": "components-alerts-notifications-result--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"warning\"\n      title={t(\"story.result_warning_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Warning = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "title",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"warning\"\n      title={t(\"story.result_warning_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--danger": {
+          "id": "components-alerts-notifications-result--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"danger\"\n      title={t(\"story.result_error_title\")}\n      description={t(\"story.result_error_desc\")}\n      extra={[\n        <Button variant=\"solid\" key=\"console\">{t(\"story.result_go_console\")}</Button>,\n        <Button key=\"buy\">{t(\"story.result_buy_again\")}</Button>,\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "title",
+                "description",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"danger\"\n      title={t(\"story.result_error_title\")}\n      description={t(\"story.result_error_desc\")}\n      extra={[\n        <Button variant=\"solid\" key=\"console\">{t(\"story.result_go_console\")}</Button>,\n        <Button key=\"buy\">{t(\"story.result_buy_again\")}</Button>,\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--status-404": {
+          "id": "components-alerts-notifications-result--status-404",
+          "name": "Status 404",
+          "snippet": "const Status404 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      status=\"404\"\n      title=\"404\"\n      description={t(\"story.result_404_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Status404 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "description",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      status=\"404\"\n      title=\"404\"\n      description={t(\"story.result_404_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--status-403": {
+          "id": "components-alerts-notifications-result--status-403",
+          "name": "Status 403",
+          "snippet": "const Status403 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      status=\"403\"\n      title=\"403\"\n      description={t(\"story.result_403_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Status403 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "description",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      status=\"403\"\n      title=\"403\"\n      description={t(\"story.result_403_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--status-500": {
+          "id": "components-alerts-notifications-result--status-500",
+          "name": "Status 500",
+          "snippet": "const Status500 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      status=\"500\"\n      title=\"500\"\n      description={t(\"story.result_500_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Status500 = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status",
+                "title",
+                "description",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      status=\"500\"\n      title=\"500\"\n      description={t(\"story.result_500_desc\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_back_home\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-alerts-notifications-result--icon-surface": {
+          "id": "components-alerts-notifications-result--icon-surface",
+          "name": "Icon Surface",
+          "snippet": "const IconSurface = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result\n      intent=\"warning\"\n      iconSurface\n      title={t(\"story.result_warning_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const IconSurface = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Result",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "iconSurface",
+                "title",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      intent=\"warning\"\n      iconSurface\n      title={t(\"story.result_warning_title\")}\n      extra={<Button variant=\"solid\">{t(\"story.result_go_console\")}</Button>}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

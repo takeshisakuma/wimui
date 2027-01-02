@@ -1,0 +1,159 @@
+{
+  "components": {
+    "components-data-structures-datagrid": {
+      "id": "components-data-structures-datagrid",
+      "name": "DataGrid",
+      "path": "./stories/data-display/DataGrid/DataGrid.stories.tsx",
+      "import": "import { Badge, Button, DataGrid, Icon, Input, Stack, Text } from 'wimui';",
+      "stories": {
+        "components-data-structures-datagrid--default": {
+          "id": "components-data-structures-datagrid--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};",
+          "template": [
+            "const Default = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-selection": {
+          "id": "components-data-structures-datagrid--with-selection",
+          "name": "With Selection",
+          "snippet": "const WithSelection = () => {\n  const { t, tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  return (\n    <div>\n      <p style={{ marginBottom: \"16px\" }}>\n        {t('story.datagrid_selected')}{selectedRowKeys.join(\", \")}\n      </p>\n      <DataGrid\n        columns={tColumns.map((col) => (col.key === \"name\" ? { ...col, rowHeader: true } : col))}\n        data={tSampleData}\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        bordered\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithSelection = () => {\n  const { t, tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  return (\n    <div>\n      <p style={{ marginBottom: \"16px\" }}>\n        {t('story.datagrid_selected')}{selectedRowKeys.join(\", \")}\n      </p>\n      <DataGrid\n        columns={tColumns.map((col) => (col.key === \"name\" ? { ...col, rowHeader: true } : col))}\n        data={tSampleData}\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        bordered\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-radio-selection": {
+          "id": "components-data-structures-datagrid--with-radio-selection",
+          "name": "With Radio Selection",
+          "snippet": "const WithRadioSelection = () => {\n  const { t, tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  return (\n    <div>\n      <p style={{ marginBottom: \"16px\" }}>\n        {t('story.datagrid_selected')}{selectedRowKeys.join(\", \")}\n      </p>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        selection={{\n          type: \"radio\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        bordered\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithRadioSelection = () => {\n  const { t, tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  return (\n    <div>\n      <p style={{ marginBottom: \"16px\" }}>\n        {t('story.datagrid_selected')}{selectedRowKeys.join(\", \")}\n      </p>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        selection={{\n          type: \"radio\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        bordered\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "1 行だけを選ぶ表。全選択は出ず、矢印キーは選択を変えずにセルを移動する。"
+        },
+        "components-data-structures-datagrid--with-sorting": {
+          "id": "components-data-structures-datagrid--with-sorting",
+          "name": "With Sorting",
+          "snippet": "const WithSorting = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({\n    key: \"id\",\n    direction: \"none\",\n  });\n  const [data, setData] = React.useState(sampleData);\n\n  const handleSort = (key: string, direction: \"asc\" | \"desc\" | \"none\") => {\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(sampleData);\n    } else {\n      const sortedData = [...data].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={data as unknown as Record<string, unknown>[]}\n      sortConfig={sortConfig}\n      onSortChange={handleSort}\n      bordered\n    />\n  );\n};",
+          "template": [
+            "const WithSorting = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({\n    key: \"id\",\n    direction: \"none\",\n  });\n  const [data, setData] = React.useState(sampleData);\n\n  const handleSort = (key: string, direction: \"asc\" | \"desc\" | \"none\") => {\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(sampleData);\n    } else {\n      const sortedData = [...data].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={data as unknown as Record<string, unknown>[]}\n      sortConfig={sortConfig}\n      onSortChange={handleSort}\n      bordered\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-pagination": {
+          "id": "components-data-structures-datagrid--with-pagination",
+          "name": "With Pagination",
+          "snippet": "const WithPagination = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [currentPage, setCurrentPage] = React.useState(1);\n  const pageSize = 10;\n  const startIndex = (currentPage - 1) * pageSize;\n  const endIndex = startIndex + pageSize;\n  const currentData = manyRows.slice(startIndex, endIndex);\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={currentData as unknown as Record<string, unknown>[]}\n      pagination={{\n        total: manyRows.length,\n        pageSize,\n        current: currentPage,\n        onChange: (page) => setCurrentPage(page),\n      }}\n      bordered\n    />\n  );\n};",
+          "template": [
+            "const WithPagination = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [currentPage, setCurrentPage] = React.useState(1);\n  const pageSize = 10;\n  const startIndex = (currentPage - 1) * pageSize;\n  const endIndex = startIndex + pageSize;\n  const currentData = manyRows.slice(startIndex, endIndex);\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={currentData as unknown as Record<string, unknown>[]}\n      pagination={{\n        total: manyRows.length,\n        pageSize,\n        current: currentPage,\n        onChange: (page) => setCurrentPage(page),\n      }}\n      bordered\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-actions": {
+          "id": "components-data-structures-datagrid--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    {\n      key: \"id\",\n      title: t(\"story.datagrid_col_id\"),\n      width: 55,\n      fixed: \"left\" as const,\n    },\n    {\n      key: \"name\",\n      title: t(\"story.datagrid_col_name\"),\n      width: 150,\n    },\n    {\n      key: \"email\",\n      title: t(\"story.datagrid_col_email\"),\n      width: 200,\n    },\n    {\n      key: \"actions\",\n      title: t(\"story.datagrid_col_actions\"),\n      width: 100,\n      render: (_: unknown, row: Record<string, unknown>) => (\n        <div style={{ display: \"flex\", gap: \"8px\", flexWrap: \"nowrap\" }}>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            aria-label={t(\"story.datagrid_action_edit\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_edit\", { name: row.name }))\n            }\n          >\n            <Icon name=\"EditIcon\" size=\"sm\" />\n          </Button>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            intent=\"danger\"\n            aria-label={t(\"story.datagrid_action_delete\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_delete\", { name: row.name }))\n            }\n          >\n            <Icon name=\"TrashIcon\" size=\"sm\" />\n          </Button>\n        </div>\n      ),\n    },\n  ];\n  return <DataGrid columns={columns} data={sampleData as unknown as Record<string, unknown>[]} bordered />;\n};",
+          "template": [
+            "const WithActions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    {\n      key: \"id\",\n      title: t(\"story.datagrid_col_id\"),\n      width: 55,\n      fixed: \"left\" as const,\n    },\n    {\n      key: \"name\",\n      title: t(\"story.datagrid_col_name\"),\n      width: 150,\n    },\n    {\n      key: \"email\",\n      title: t(\"story.datagrid_col_email\"),\n      width: 200,\n    },\n    {\n      key: \"actions\",\n      title: t(\"story.datagrid_col_actions\"),\n      width: 100,\n      render: (_: unknown, row: Record<string, unknown>) => (\n        <div style={{ display: \"flex\", gap: \"8px\", flexWrap: \"nowrap\" }}>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            aria-label={t(\"story.datagrid_action_edit\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_edit\", { name: row.name }))\n            }\n          >\n            <Icon name=\"EditIcon\" size=\"sm\" />\n          </Button>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            intent=\"danger\"\n            aria-label={t(\"story.datagrid_action_delete\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_delete\", { name: row.name }))\n            }\n          >\n            <Icon name=\"TrashIcon\" size=\"sm\" />\n          </Button>\n        </div>\n      ),\n    },\n  ];\n  return <DataGrid columns={columns} data={sampleData as unknown as Record<string, unknown>[]} bordered />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--loading": {
+          "id": "components-data-structures-datagrid--loading",
+          "name": "Loading",
+          "snippet": "const Loading = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};",
+          "template": [
+            "const Loading = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--empty": {
+          "id": "components-data-structures-datagrid--empty",
+          "name": "Empty",
+          "snippet": "const Empty = (args) => {\n  const { tColumns } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={[]} />;\n};",
+          "template": [
+            "const Empty = (args) => {\n  const { tColumns } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={[]} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--striped": {
+          "id": "components-data-structures-datagrid--striped",
+          "name": "Striped",
+          "snippet": "const Striped = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};",
+          "template": [
+            "const Striped = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--bordered": {
+          "id": "components-data-structures-datagrid--bordered",
+          "name": "Bordered",
+          "snippet": "const Bordered = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};",
+          "template": [
+            "const Bordered = (args) => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={tSampleData} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--sticky-header": {
+          "id": "components-data-structures-datagrid--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "const StickyHeader = (args) => {\n  const { tColumns } = useDataGridTranslations();\n  const rows = manyRows as unknown as Record<string, unknown>[];\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={rows} />;\n};",
+          "template": [
+            "const StickyHeader = (args) => {\n  const { tColumns } = useDataGridTranslations();\n  const rows = manyRows as unknown as Record<string, unknown>[];\n  return <DataGrid {...(args as DataGridProps<Record<string, unknown>>)} columns={tColumns} data={rows} />;\n};"
+          ]
+        },
+        "components-data-structures-datagrid--full-featured": {
+          "id": "components-data-structures-datagrid--full-featured",
+          "name": "Full Featured",
+          "snippet": "const FullFeatured = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  const [currentPage, setCurrentPage] = React.useState(1);\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({\n    key: \"id\",\n    direction: \"none\",\n  });\n  const [data, setData] = React.useState(manyRows);\n\n  const handleSort = (key: string, direction: \"asc\" | \"desc\" | \"none\") => {\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(manyRows);\n    } else {\n      const sortedData = [...data].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  const pageSize = 10;\n  const startIndex = (currentPage - 1) * pageSize;\n  const endIndex = startIndex + pageSize;\n  const currentData = data.slice(startIndex, endIndex);\n\n  return (\n    <div>\n      <DataGrid\n        columns={tColumns}\n        data={currentData as unknown as Record<string, unknown>[]}\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        sortConfig={sortConfig}\n        onSortChange={handleSort}\n        pagination={{\n          total: data.length,\n          pageSize,\n          current: currentPage,\n          onChange: (page) => setCurrentPage(page),\n        }}\n        striped\n        hoverable\n        bordered\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const FullFeatured = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([]);\n  const [currentPage, setCurrentPage] = React.useState(1);\n  const [sortConfig, setSortConfig] = React.useState<{\n    key: string;\n    direction: \"asc\" | \"desc\" | \"none\";\n  }>({\n    key: \"id\",\n    direction: \"none\",\n  });\n  const [data, setData] = React.useState(manyRows);\n\n  const handleSort = (key: string, direction: \"asc\" | \"desc\" | \"none\") => {\n    setSortConfig({ key, direction });\n\n    if (direction === \"none\") {\n      setData(manyRows);\n    } else {\n      const sortedData = [...data].sort((a, b) => {\n        const aValue = (a as unknown as Record<string, unknown>)[key];\n        const bValue = (b as unknown as Record<string, unknown>)[key];\n        if (String(aValue) < String(bValue)) return direction === \"asc\" ? -1 : 1;\n        if (String(aValue) > String(bValue)) return direction === \"asc\" ? 1 : -1;\n        return 0;\n      });\n      setData(sortedData);\n    }\n  };\n\n  const pageSize = 10;\n  const startIndex = (currentPage - 1) * pageSize;\n  const endIndex = startIndex + pageSize;\n  const currentData = data.slice(startIndex, endIndex);\n\n  return (\n    <div>\n      <DataGrid\n        columns={tColumns}\n        data={currentData as unknown as Record<string, unknown>[]}\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        sortConfig={sortConfig}\n        onSortChange={handleSort}\n        pagination={{\n          total: data.length,\n          pageSize,\n          current: currentPage,\n          onChange: (page) => setCurrentPage(page),\n        }}\n        striped\n        hoverable\n        bordered\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--infinite-scroll": {
+          "id": "components-data-structures-datagrid--infinite-scroll",
+          "name": "Infinite Scroll",
+          "snippet": "const InfiniteScroll = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [data, setData] = React.useState(manyRows.slice(0, 15));\n  const [loading, setLoading] = React.useState(false);\n  const [hasMore, setHasMore] = React.useState(true);\n\n  const loadMoreData = () => {\n    if (loading) return;\n    setLoading(true);\n    \n    // Simulate network request\n    setTimeout(() => {\n      const nextData = manyRows.slice(data.length, data.length + 15);\n      setData((prev) => [...prev, ...nextData]);\n      \n      if (data.length + nextData.length >= manyRows.length) {\n        setHasMore(false);\n      }\n      setLoading(false);\n    }, 1000);\n  };\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={data as unknown as Record<string, unknown>[]}\n      bordered\n      stickyHeader\n      maxHeight=\"400px\"\n      infiniteScroll={{\n        onLoadMore: loadMoreData,\n        hasMore,\n      }}\n    />\n  );\n};",
+          "template": [
+            "const InfiniteScroll = () => {\n  const { tColumns } = useDataGridTranslations();\n  const [data, setData] = React.useState(manyRows.slice(0, 15));\n  const [loading, setLoading] = React.useState(false);\n  const [hasMore, setHasMore] = React.useState(true);\n\n  const loadMoreData = () => {\n    if (loading) return;\n    setLoading(true);\n    \n    // Simulate network request\n    setTimeout(() => {\n      const nextData = manyRows.slice(data.length, data.length + 15);\n      setData((prev) => [...prev, ...nextData]);\n      \n      if (data.length + nextData.length >= manyRows.length) {\n        setHasMore(false);\n      }\n      setLoading(false);\n    }, 1000);\n  };\n\n  return (\n    <DataGrid\n      columns={tColumns}\n      data={data as unknown as Record<string, unknown>[]}\n      bordered\n      stickyHeader\n      maxHeight=\"400px\"\n      infiniteScroll={{\n        onLoadMore: loadMoreData,\n        hasMore,\n      }}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-fixed-column": {
+          "id": "components-data-structures-datagrid--with-fixed-column",
+          "name": "With Fixed Column",
+          "snippet": "const WithFixedColumn = () => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return (\n    <div style={{ maxWidth: \"400px\" }}>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        bordered\n        stickyHeader\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithFixedColumn = () => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  return (\n    <div style={{ maxWidth: \"400px\" }}>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        bordered\n        stickyHeader\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--truncated-column": {
+          "id": "components-data-structures-datagrid--truncated-column",
+          "name": "Truncated Column",
+          "snippet": "const TruncatedColumn = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    { key: \"id\", title: t(\"story.datagrid_col_id\"), width: 55 },\n    { key: \"name\", title: t(\"story.datagrid_col_name\"), width: 150 },\n    {\n      key: \"note\",\n      title: t(\"story.datagrid_col_note\"),\n      maxWidth: 200,\n      render: () => <Text truncate>{t(\"story.datagrid_truncate_note\")}</Text>,\n    },\n    { key: \"role\", title: t(\"story.datagrid_col_role\"), width: 100 },\n  ];\n  return (\n    <div style={{ maxWidth: \"560px\" }}>\n      <DataGrid\n        columns={columns}\n        data={sampleData as unknown as Record<string, unknown>[]}\n        bordered\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const TruncatedColumn = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    { key: \"id\", title: t(\"story.datagrid_col_id\"), width: 55 },\n    { key: \"name\", title: t(\"story.datagrid_col_name\"), width: 150 },\n    {\n      key: \"note\",\n      title: t(\"story.datagrid_col_note\"),\n      maxWidth: 200,\n      render: () => <Text truncate>{t(\"story.datagrid_truncate_note\")}</Text>,\n    },\n    { key: \"role\", title: t(\"story.datagrid_col_role\"), width: 100 },\n  ];\n  return (\n    <div style={{ maxWidth: \"560px\" }}>\n      <DataGrid\n        columns={columns}\n        data={sampleData as unknown as Record<string, unknown>[]}\n        bordered\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--with-right-fixed-column": {
+          "id": "components-data-structures-datagrid--with-right-fixed-column",
+          "name": "With Right Fixed Column",
+          "snippet": "const WithRightFixedColumn = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    {\n      key: \"id\",\n      title: t(\"story.datagrid_col_id\"),\n      width: 55,\n      fixed: \"left\" as const,\n    },\n    {\n      key: \"name\",\n      title: t(\"story.datagrid_col_name\"),\n      width: 150,\n    },\n    {\n      key: \"email\",\n      title: t(\"story.datagrid_col_email\"),\n      width: 250,\n    },\n    {\n      key: \"role\",\n      title: t(\"story.datagrid_col_role\"),\n      width: 100,\n    },\n    {\n      key: \"actions\",\n      title: t(\"story.datagrid_col_actions\"),\n      width: 100,\n      fixed: \"right\" as const,\n      render: (_: unknown, row: Record<string, unknown>) => (\n        <div style={{ display: \"flex\", gap: \"8px\", flexWrap: \"nowrap\" }}>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            aria-label={t(\"story.datagrid_action_edit\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_edit\", { name: row.name }))\n            }\n          >\n            <Icon name=\"EditIcon\" size=\"sm\" />\n          </Button>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            intent=\"danger\"\n            aria-label={t(\"story.datagrid_action_delete\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_delete\", { name: row.name }))\n            }\n          >\n            <Icon name=\"TrashIcon\" size=\"sm\" />\n          </Button>\n        </div>\n      ),\n    },\n  ];\n  return (\n    <div style={{ maxWidth: \"500px\" }}>\n      <DataGrid\n        columns={columns}\n        data={sampleData as unknown as Record<string, unknown>[]}\n        bordered\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const WithRightFixedColumn = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const columns = [\n    {\n      key: \"id\",\n      title: t(\"story.datagrid_col_id\"),\n      width: 55,\n      fixed: \"left\" as const,\n    },\n    {\n      key: \"name\",\n      title: t(\"story.datagrid_col_name\"),\n      width: 150,\n    },\n    {\n      key: \"email\",\n      title: t(\"story.datagrid_col_email\"),\n      width: 250,\n    },\n    {\n      key: \"role\",\n      title: t(\"story.datagrid_col_role\"),\n      width: 100,\n    },\n    {\n      key: \"actions\",\n      title: t(\"story.datagrid_col_actions\"),\n      width: 100,\n      fixed: \"right\" as const,\n      render: (_: unknown, row: Record<string, unknown>) => (\n        <div style={{ display: \"flex\", gap: \"8px\", flexWrap: \"nowrap\" }}>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            aria-label={t(\"story.datagrid_action_edit\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_edit\", { name: row.name }))\n            }\n          >\n            <Icon name=\"EditIcon\" size=\"sm\" />\n          </Button>\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            intent=\"danger\"\n            aria-label={t(\"story.datagrid_action_delete\", { name: row.name })}\n            onClick={() =>\n              alert(t(\"story.datagrid_action_delete\", { name: row.name }))\n            }\n          >\n            <Icon name=\"TrashIcon\" size=\"sm\" />\n          </Button>\n        </div>\n      ),\n    },\n  ];\n  return (\n    <div style={{ maxWidth: \"500px\" }}>\n      <DataGrid\n        columns={columns}\n        data={sampleData as unknown as Record<string, unknown>[]}\n        bordered\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-data-structures-datagrid--mobile-card": {
+          "id": "components-data-structures-datagrid--mobile-card",
+          "name": "Mobile Card",
+          "snippet": "const MobileCard = () => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([\"2\"]);\n  return (\n    <div style={{ maxWidth: \"380px\" }}>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        mobileCard\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        pagination={{\n          current: 1,\n          pageSize: 5,\n          total: tSampleData.length,\n          onChange: () => undefined,\n        }}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const MobileCard = () => {\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  const [selectedRowKeys, setSelectedRowKeys] = React.useState<string[]>([\"2\"]);\n  return (\n    <div style={{ maxWidth: \"380px\" }}>\n      <DataGrid\n        columns={tColumns}\n        data={tSampleData}\n        mobileCard\n        selection={{\n          type: \"checkbox\",\n          selectedRowKeys,\n          onChange: (keys) => setSelectedRowKeys(keys),\n        }}\n        pagination={{\n          current: 1,\n          pageSize: 5,\n          total: tSampleData.length,\n          onChange: () => undefined,\n        }}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "狭い幅ではカード表示に切り替わる（`mobileCard`）。切替は DataGrid 自身のコンテナ幅で\n判定されるため、狭いラッパーに入れればビューポート幅によらず再現でき、VRT / axe の\n対象にできる。この表示形態はストーリーが 1 つも無く、外枠の二重フレームと選択列の\nレイアウト崩れが誰にも見えていなかった。"
+        },
+        "components-data-structures-datagrid--filter-to-empty": {
+          "id": "components-data-structures-datagrid--filter-to-empty",
+          "name": "Filter To Empty",
+          "snippet": "const FilterToEmpty = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  const [query, setQuery] = React.useState(\"\");\n  const rows = tSampleData.filter((row) => String(row.name).toLowerCase().includes(query.toLowerCase()));\n  return (\n    <Stack gap=\"md\">\n      <Input label={t(\"story.datagrid_filter_label\")} value={query} onChange={(e) => setQuery(e.target.value)} />\n      <DataGrid\n        {...(args as DataGridProps<Record<string, unknown>>)}\n        columns={tColumns}\n        data={rows}\n        emptyMessage={t(\"story.datagrid_empty\")}\n      />\n    </Stack>\n  );\n};",
+          "template": [
+            "const FilterToEmpty = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const { tColumns, tSampleData } = useDataGridTranslations();\n  const [query, setQuery] = React.useState(\"\");\n  const rows = tSampleData.filter((row) => String(row.name).toLowerCase().includes(query.toLowerCase()));\n  return (\n    <Stack gap=\"md\">\n      <Input label={t(\"story.datagrid_filter_label\")} value={query} onChange={(e) => setQuery(e.target.value)} />\n      <DataGrid\n        {...(args as DataGridProps<Record<string, unknown>>)}\n        columns={tColumns}\n        data={rows}\n        emptyMessage={t(\"story.datagrid_empty\")}\n      />\n    </Stack>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

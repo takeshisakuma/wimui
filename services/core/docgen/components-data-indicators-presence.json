@@ -1,0 +1,303 @@
+{
+  "components": {
+    "components-data-indicators-presence": {
+      "id": "components-data-indicators-presence",
+      "path": "./stories/data-display/Presence/Presence.stories.tsx",
+      "name": "Presence",
+      "description": "Shows whether a person is online, away, busy, or offline.\n\nThe dot is the same one `Indicator` draws; what this component adds is the\nvocabulary (which state maps to which color and shape) and a name for that\nstate. Each state has its own shape — a filled dot (online), a half-filled\ndot (away), a dot with a bar (busy), and a ring (offline) — so the states\nstay distinguishable without color, and the name is always exposed to\nassistive technology even when `showLabel` is false.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Presence",
+        "exportName": "Presence",
+        "filePath": "src/index.ts",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"online\" | \"away\" | \"busy\" | \"offline\"",
+              "value": [
+                {
+                  "value": "\"online\""
+                },
+                {
+                  "value": "\"away\""
+                },
+                {
+                  "value": "\"busy\""
+                },
+                {
+                  "value": "\"offline\""
+                }
+              ]
+            },
+            "description": "Availability of the person or resource.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text for the status. Defaults to the localized name of `status`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the label is shown next to the dot. The label is always exposed to\nassistive technology; this only controls whether it is also visible.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the dot.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\"",
+              "value": [
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"bottom-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                }
+              ]
+            },
+            "description": "Corner the dot is placed at. Only applies when `children` is given.",
+            "defaultValue": {
+              "value": "\"bottom-right\""
+            },
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element the dot is attached to, typically an `Avatar`. Without it the dot\nrenders inline, next to whatever follows it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresenceProps",
+              "fileName": "src/components/data-display/Presence/Presence.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Presence/Presence.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "Availability of the person or resource.",
+          "type": {
+            "required": true,
+            "raw": "\"online\" | \"away\" | \"busy\" | \"offline\"",
+            "name": "enum",
+            "value": [
+              "online",
+              "away",
+              "busy",
+              "offline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"online\" | \"away\" | \"busy\" | \"offline\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text for the status. Defaults to the localized name of `status`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "Whether the label is shown next to the dot. The label is always exposed to\nassistive technology; this only controls whether it is also visible.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the dot.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Corner the dot is placed at. Only applies when `children` is given.",
+          "type": {
+            "required": false,
+            "raw": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\"",
+            "name": "enum",
+            "value": [
+              "top-right",
+              "top-left",
+              "bottom-right",
+              "bottom-left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-right\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Element the dot is attached to, typically an `Avatar`. Without it the dot\nrenders inline, next to whatever follows it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

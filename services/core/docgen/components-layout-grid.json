@@ -1,0 +1,445 @@
+{
+  "components": {
+    "components-layout-grid": {
+      "id": "components-layout-grid",
+      "path": "./stories/layout/Grid/Grid.stories.tsx",
+      "name": "Grid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Grid",
+        "exportName": "Grid",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the grid will be rendered as its child, merging its props onto that child.\nThe container-query wrapper div is preserved to maintain responsive column behaviour.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "cols": {
+            "name": "cols",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Number of columns (or a responsive object per breakpoint)",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Number of rows or an explicit grid-template-rows value",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Gap between cells (or a responsive object per breakpoint)",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "columnGap": {
+            "name": "columnGap",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Gap between columns (or a responsive object per breakpoint)",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "rowGap": {
+            "name": "rowGap",
+            "required": false,
+            "type": {
+              "name": "ResponsiveProp<string | number> | undefined"
+            },
+            "description": "Gap between rows (or a responsive object per breakpoint)",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "Alignment of items along the block (vertical) axis",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                },
+                {
+                  "value": "\"around\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "Justification of items along the inline (horizontal) axis",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "flow": {
+            "name": "flow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"column\" | \"dense\" | \"row dense\" | \"column dense\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"column\""
+                },
+                {
+                  "value": "\"dense\""
+                },
+                {
+                  "value": "\"row dense\""
+                },
+                {
+                  "value": "\"column dense\""
+                }
+              ]
+            },
+            "description": "Grid auto-flow direction",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as an inline grid",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/layout/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Grid/Grid.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the grid will be rendered as its child, merging its props onto that child.\nThe container-query wrapper div is preserved to maintain responsive column behaviour.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "cols": {
+          "name": "cols",
+          "description": "Number of columns (or a responsive object per breakpoint)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Number of rows or an explicit grid-template-rows value",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between cells (or a responsive object per breakpoint)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "columnGap": {
+          "name": "columnGap",
+          "description": "Gap between columns (or a responsive object per breakpoint)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "rowGap": {
+          "name": "rowGap",
+          "description": "Gap between rows (or a responsive object per breakpoint)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveProp<string | number> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveProp<string | number> | undefined"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alignment of items along the block (vertical) axis",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Justification of items along the inline (horizontal) axis",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between",
+              "around",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"stretch\""
+            }
+          }
+        },
+        "flow": {
+          "name": "flow",
+          "description": "Grid auto-flow direction",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"column\" | \"dense\" | \"row dense\" | \"column dense\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "column",
+              "dense",
+              "row dense",
+              "column dense"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"column\" | \"dense\" | \"row dense\" | \"column dense\""
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Whether to render as an inline grid",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

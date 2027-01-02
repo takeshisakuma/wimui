@@ -1,0 +1,183 @@
+{
+  "components": {
+    "components-data-containers-faqsection": {
+      "id": "components-data-containers-faqsection",
+      "name": "FAQSection",
+      "path": "./stories/data-display/FAQSection/FAQSection.stories.tsx",
+      "import": "import { FAQSection, T } from 'wimui';",
+      "stories": {
+        "components-data-containers-faqsection--default": {
+          "id": "components-data-containers-faqsection--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FAQSection\n    title={<T k=\"docs_layout:faq.section_default_title\" />}\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}\n    layout=\"top\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FAQSection",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title={<T k=\"docs_layout:faq.section_default_title\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": "\n    layout=\"top\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "items",
+                "layout"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-containers-faqsection--layout-left": {
+          "id": "components-data-containers-faqsection--layout-left",
+          "name": "Layout Left",
+          "snippet": "const LayoutLeft = () => (\n  <FAQSection\n    title={<T k=\"docs_layout:faq.section_default_title\" />}\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}\n    layout=\"left\"\n  />\n);",
+          "template": [
+            "const LayoutLeft = () => (\n  <FAQSection",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title={<T k=\"docs_layout:faq.section_default_title\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": "\n    layout=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "items",
+                "layout"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-containers-faqsection--without-header": {
+          "id": "components-data-containers-faqsection--without-header",
+          "name": "Without Header",
+          "snippet": "const WithoutHeader = () => (\n  <FAQSection\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const WithoutHeader = () => (\n  <FAQSection",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-data-containers-faqsection--custom-accordion-props": {
+          "id": "components-data-containers-faqsection--custom-accordion-props",
+          "name": "Custom Accordion Props",
+          "snippet": "const CustomAccordionProps = () => (\n  <FAQSection\n    title={<T k=\"docs_layout:faq.section_default_title\" />}\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}\n    layout=\"top\"\n    accordionProps={{\n      type: \"single\",\n    }}\n  />\n);",
+          "template": [
+            "const CustomAccordionProps = () => (\n  <FAQSection",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title={<T k=\"docs_layout:faq.section_default_title\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={<T k=\"docs_layout:faq.section_default_desc\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        question: <T k=\"docs_layout:faq.q1\" />,\n        answer: <T k=\"docs_layout:faq.a1\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q2\" />,\n        answer: <T k=\"docs_layout:faq.a2\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q3\" />,\n        answer: <T k=\"docs_layout:faq.a3\" />,\n      },\n      {\n        question: <T k=\"docs_layout:faq.q4\" />,\n        answer: <T k=\"docs_layout:faq.a4\" />,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": "\n    layout=\"top\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accordionProps",
+              "text": "\n    accordionProps={{\n      type: \"single\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "items",
+                "layout",
+                "accordionProps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

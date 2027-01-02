@@ -1,0 +1,509 @@
+{
+  "components": {
+    "components-typography-icons-text": {
+      "id": "components-typography-icons-text",
+      "path": "./stories/typography/Text/Text.stories.tsx",
+      "name": "Text",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/index.ts",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text color. Accepts a design token color name or any CSS color value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the text will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"xs\""
+                }
+              ]
+            },
+            "description": "Font size of the text.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "weight": {
+            "name": "weight",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bold\" | \"medium\" | \"normal\" | \"semibold\"",
+              "value": [
+                {
+                  "value": "\"bold\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"semibold\""
+                }
+              ]
+            },
+            "description": "Font weight.",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "lineHeight": {
+            "name": "lineHeight",
+            "required": false,
+            "type": {
+              "name": "WimLineHeight | undefined"
+            },
+            "description": "Line height. Accepts a design token name or any CSS line-height value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "fontStyle": {
+            "name": "fontStyle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"normal\" | \"italic\"",
+              "value": [
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"italic\""
+                }
+              ]
+            },
+            "description": "Font style.",
+            "defaultValue": {
+              "value": "\"normal\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "decoration": {
+            "name": "decoration",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"line-through\" | \"underline\" | \"highlight\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"line-through\""
+                },
+                {
+                  "value": "\"underline\""
+                },
+                {
+                  "value": "\"highlight\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Visual decoration applied to the text.",
+            "defaultValue": {
+              "value": "\"none\""
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "nowrap": {
+            "name": "nowrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the text on one line instead of wrapping. Overflow is left visible —\nuse `truncate` to clip it with an ellipsis.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "truncate": {
+            "name": "truncate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keep the text on one line and clip the overflow with an ellipsis.\nImplies `nowrap`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "lineClamp": {
+            "name": "lineClamp",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Clip the text after this many lines and end it with an ellipsis.\n\n`truncate` is the one-line case; this is the multi-line one. Use it when the\ntext simply has to stop — a card blurb, a table cell, a list subtitle. If the\nreader needs a way to see the rest, use `Spoiler` instead: it always renders\na toggle, which is the point of that component and the reason it cannot be\nused for \"just stop at three lines\".\n\nIgnored when `truncate` is set (one line wins; they cannot both apply).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the text. Alternative to children (children take precedence only with asChild).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/typography/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/typography/Text/Text.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Text color. Accepts a design token color name or any CSS color value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the text will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Font size of the text.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              "xl",
+              "xs"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "weight": {
+          "name": "weight",
+          "description": "Font weight.",
+          "type": {
+            "required": false,
+            "raw": "\"bold\" | \"medium\" | \"normal\" | \"semibold\"",
+            "name": "enum",
+            "value": [
+              "bold",
+              "medium",
+              "normal",
+              "semibold"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bold\" | \"medium\" | \"normal\" | \"semibold\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "lineHeight": {
+          "name": "lineHeight",
+          "description": "Line height. Accepts a design token name or any CSS line-height value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimLineHeight | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimLineHeight | undefined"
+            }
+          }
+        },
+        "fontStyle": {
+          "name": "fontStyle",
+          "description": "Font style.",
+          "type": {
+            "required": false,
+            "raw": "\"normal\" | \"italic\"",
+            "name": "enum",
+            "value": [
+              "normal",
+              "italic"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"normal\" | \"italic\""
+            },
+            "defaultValue": {
+              "summary": "\"normal\""
+            }
+          }
+        },
+        "decoration": {
+          "name": "decoration",
+          "description": "Visual decoration applied to the text.",
+          "type": {
+            "required": false,
+            "raw": "\"line-through\" | \"underline\" | \"highlight\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "line-through",
+              "underline",
+              "highlight",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"line-through\" | \"underline\" | \"highlight\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"none\""
+            }
+          }
+        },
+        "nowrap": {
+          "name": "nowrap",
+          "description": "Keep the text on one line instead of wrapping. Overflow is left visible —\nuse `truncate` to clip it with an ellipsis.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "truncate": {
+          "name": "truncate",
+          "description": "Keep the text on one line and clip the overflow with an ellipsis.\nImplies `nowrap`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "lineClamp": {
+          "name": "lineClamp",
+          "description": "Clip the text after this many lines and end it with an ellipsis.\n\n`truncate` is the one-line case; this is the multi-line one. Use it when the\ntext simply has to stop — a card blurb, a table cell, a list subtitle. If the\nreader needs a way to see the rest, use `Spoiler` instead: it always renders\na toggle, which is the point of that component and the reason it cannot be\nused for \"just stop at three lines\".\n\nIgnored when `truncate` is set (one line wins; they cannot both apply).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Content of the text. Alternative to children (children take precedence only with asChild).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

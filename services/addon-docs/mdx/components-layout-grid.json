@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-layout-grid": {
+      "id": "components-layout-grid",
+      "name": "components-layout-grid",
+      "docs": {
+        "components-layout-grid--docs": {
+          "id": "components-layout-grid--docs",
+          "name": "Docs",
+          "path": "./stories/layout/Grid/Grid.mdx",
+          "title": "Components/Layout/Grid",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as GridStories from \"./Grid.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={GridStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.grid_subtitle\" />\n</p>\n\n<p><T k=\"doc.grid_long_desc\" /></p>\n\n## <T k=\"doc.features\" />\n<table>\n  <tr>\n    <td><T k=\"doc.grid_feat_flex\" /></td>\n    <td><T k=\"doc.grid_feat_flex_desc\" /></td>\n  </tr>\n  <tr>\n    <td><T k=\"doc.grid_feat_semantic\" /></td>\n    <td><T k=\"doc.grid_feat_semantic_desc\" /></td>\n  </tr>\n</table>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.grid_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Grid</b></td>\n      <td><T k=\"doc.grid_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Flex</b></td>\n      <td><T k=\"doc.grid_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Grid\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.grid_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.grid_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_admin_title\" /></strong></td>\n      <td><T k=\"doc.grid_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.grid_best_practice_1\" /></li>\n  <li><T k=\"doc.grid_best_practice_2\" /></li>\n</ul>\n\n<Primary />\n\n<Docgen componentName=\"Grid\" section=\"props\" />\n\n## <T k=\"doc.basic_usage\" />\n<Canvas of={GridStories.Basic} />\n\n## <T k=\"doc.grid_custom_columns\" />\n<p><T k=\"doc.grid_custom_columns_desc\" /></p>\n<Canvas of={GridStories.CustomColumns} />\n\n## <T k=\"doc.grid_responsive\" />\n<p><T k=\"doc.grid_responsive_desc\" /></p>\n<Canvas of={GridStories.Responsive} />\n\n<Docgen componentName=\"Grid\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.grid_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Grid\" section=\"i18n\" />\n\n<Docgen componentName=\"Grid\" section=\"test\" />\n",
+          "summary": "## ## ## Grid Flex ## ## ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

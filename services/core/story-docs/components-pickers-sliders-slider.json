@@ -1,0 +1,167 @@
+{
+  "components": {
+    "components-pickers-sliders-slider": {
+      "id": "components-pickers-sliders-slider",
+      "name": "Slider",
+      "path": "./stories/form/Slider/Slider.stories.tsx",
+      "import": "import { Slider } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-slider--default": {
+          "id": "components-pickers-sliders-slider--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider defaultValue={50} label={t(\"story.slider_default\")} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.slider_default\")} />;\n};"
+          ]
+        },
+        "components-pickers-sliders-slider--disabled": {
+          "id": "components-pickers-sliders-slider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider\n    defaultValue={30}\n    disabled\n    label={t(\"story.slider_disabled\")}\n  />;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={30}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.slider_disabled\")}\n  />;\n};"
+          ]
+        },
+        "components-pickers-sliders-slider--min-max": {
+          "id": "components-pickers-sliders-slider--min-max",
+          "name": "Min Max",
+          "snippet": "const MinMax = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider\n    min={-50}\n    max={50}\n    defaultValue={0}\n    label={t(\"story.slider_minmax\")}\n  />;\n};",
+          "template": [
+            "const MinMax = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={-50}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={50}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.slider_minmax\")}\n  />;\n};"
+          ]
+        },
+        "components-pickers-sliders-slider--step": {
+          "id": "components-pickers-sliders-slider--step",
+          "name": "Step",
+          "snippet": "const Step = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider\n    min={0}\n    max={100}\n    step={10}\n    defaultValue={20}\n    label={t(\"story.slider_step\")}\n  />;\n};",
+          "template": [
+            "const Step = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Slider",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": "\n    step={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={20}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "step",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.slider_step\")}\n  />;\n};"
+          ]
+        },
+        "components-pickers-sliders-slider--controlled": {
+          "id": "components-pickers-sliders-slider--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [val, setVal] = useState(25);\n  return (\n    <Slider\n      label={`${t(\"story.slider_default\")} (${t(\"story.dialog_curr_state\")}: ${val})`}\n      value={val}\n      onChange={setVal}\n    />\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [val, setVal] = useState(25);\n  return (\n    <Slider\n      label={`${t(\"story.slider_default\")} (${t(\"story.dialog_curr_state\")}: ${val})`}\n      value={val}\n      onChange={setVal}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

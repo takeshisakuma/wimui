@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-application-shell-overview--docs": {
+      "id": "components-application-shell-overview--docs",
+      "name": "components-application-shell-overview--docs",
+      "docs": {
+        "components-application-shell-overview--docs": {
+          "id": "components-application-shell-overview--docs",
+          "name": "Docs",
+          "path": "./docs/AppShellSelection.mdx",
+          "title": "Components/Application Shell/Overview",
+          "content": "import { Command } from \"../stories/Command\";\nimport { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\n\n<Meta title=\"Components/Application Shell/Overview\" />\n\n# <T k=\"appshell.guide_title\" />\n\n<p><T k=\"appshell.guide_desc\" /></p>\n\n## <T k=\"appshell.roles_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"table.header_component\" /></th>\n      <th><T k=\"table.header_placement\" /></th>\n      <th><T k=\"table.header_role\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>\n        <strong>AppShell</strong>\n      </td>\n      <td><T k=\"appshell.full_screen\" /></td>\n      <td><T k=\"appshell.shell_usage\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>Header</strong>\n      </td>\n      <td><T k=\"appshell.top_screen\" /></td>\n      <td>\n        <T k=\"appshell.header_usage\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>Navbar</strong>\n      </td>\n      <td><T k=\"appshell.top_screen\" /></td>\n      <td><T k=\"appshell.navbar_usage\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>Sidebar</strong>\n      </td>\n      <td><T k=\"appshell.screen_sides\" /></td>\n      <td><T k=\"appshell.sidebar_usage\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>Footer</strong>\n      </td>\n      <td><T k=\"appshell.bottom_screen\" /></td>\n      <td><T k=\"appshell.footer_usage\" /></td>\n    </tr>\n    <tr>\n      <td>\n        <strong>TabBar</strong>\n      </td>\n      <td><T k=\"appshell.bottom_screen\" /></td>\n      <td><T k=\"appshell.tabbar_usage\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"appshell.selection_points\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"appshell.scenario\" /></th>\n      <th><T k=\"appshell.recommended_comp\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>\n        <strong><T k=\"appshell.few_features\" /></strong>\n      </td>\n      <td>\n        <T k=\"appshell.sidebar_desktop\" />{' '}\n        <T k=\"appshell.mobile\" />\n\n      </td>\n    </tr>\n    <tr>\n      <td>\n        <strong><T k=\"appshell.many_features\" /></strong>\n      </td>\n      <td>\n        <strong>Sidebar</strong>\n      </td>\n    </tr>\n    <tr>\n      <td>\n        <strong><T k=\"appshell.focus_content\" /></strong>\n      </td>\n      <td>\n        <T k=\"appshell.simple_header\" />\n\n      </td>\n    </tr>\n  </tbody>\n</table>\n\n---\n\n## <T k=\"doc.std_summary_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th style={{ width: '30%' }}><T k=\"doc.std_summary_item\" /></th>\n      <th><T k=\"doc.std_summary_desc\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.global_standards_title\" /></strong></td>\n      <td><T k=\"doc.global_standards_desc\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.test_title\" /></strong></td>\n      <td><Command>npm run i18n:check</Command></td>\n    </tr>\n  </tbody>\n</table>\n\n",
+          "summary": "# ## AppShell Header Navbar Sidebar Footer TabBar --- ## Sidebar --- ## npm run i18n:check"
+        }
+      }
+    }
+  }
+}

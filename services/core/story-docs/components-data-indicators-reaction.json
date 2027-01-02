@@ -1,0 +1,122 @@
+{
+  "components": {
+    "components-data-indicators-reaction": {
+      "id": "components-data-indicators-reaction",
+      "name": "Reaction",
+      "path": "./stories/data-display/Reaction/Reaction.stories.tsx",
+      "import": "import { CheckCircleIcon, Reaction, StarIcon, ThumbDownIcon, ThumbUpIcon } from 'wimui';",
+      "stories": {
+        "components-data-indicators-reaction--default": {
+          "id": "components-data-indicators-reaction--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return <Reaction reactions={useReactions()} size=\"md\" />;\n};",
+          "template": [
+            "const Default = () => {\n  return <Reaction",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reactions",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " reactions={useReactions()} size=\"md\" />;\n};"
+          ]
+        },
+        "components-data-indicators-reaction--with-add-button": {
+          "id": "components-data-indicators-reaction--with-add-button",
+          "name": "With Add Button",
+          "snippet": "const WithAddButton = () => {\n  return <Reaction reactions={useReactions()} showAddButton size=\"md\" />;\n};",
+          "template": [
+            "const WithAddButton = () => {\n  return <Reaction",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reactions",
+                "showAddButton",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " reactions={useReactions()} showAddButton size=\"md\" />;\n};"
+          ]
+        },
+        "components-data-indicators-reaction--small": {
+          "id": "components-data-indicators-reaction--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  return <Reaction reactions={useReactions()} size=\"sm\" />;\n};",
+          "template": [
+            "const Small = () => {\n  return <Reaction",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reactions",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " reactions={useReactions()} size=\"sm\" />;\n};"
+          ]
+        },
+        "components-data-indicators-reaction--large": {
+          "id": "components-data-indicators-reaction--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  return <Reaction reactions={useReactions()} size=\"lg\" />;\n};",
+          "template": [
+            "const Large = () => {\n  return <Reaction",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reactions",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " reactions={useReactions()} size=\"lg\" />;\n};"
+          ]
+        },
+        "components-data-indicators-reaction--disabled": {
+          "id": "components-data-indicators-reaction--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  return <Reaction reactions={useReactions()} disabled />;\n};",
+          "template": [
+            "const Disabled = () => {\n  return <Reaction",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reactions",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " reactions={useReactions()} disabled />;\n};"
+          ]
+        },
+        "components-data-indicators-reaction--interactive": {
+          "id": "components-data-indicators-reaction--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = function Render() {\n  const initial = useReactions();\n  const [reactions, setReactions] = useState<ReactionItem[]>(initial);\n  const handleReact = (id: string, active: boolean) => {\n    setReactions((prev) =>\n      prev.map((r) =>\n        r.id === id\n          ? { ...r, active, count: active ? r.count + 1 : r.count - 1 }\n          : r,\n      ),\n    );\n  };\n  return (\n    <Reaction\n      reactions={reactions}\n      onReact={handleReact}\n      showAddButton\n    />\n  );\n};",
+          "template": [
+            "const Interactive = function Render() {\n  const initial = useReactions();\n  const [reactions, setReactions] = useState<ReactionItem[]>(initial);\n  const handleReact = (id: string, active: boolean) => {\n    setReactions((prev) =>\n      prev.map((r) =>\n        r.id === id\n          ? { ...r, active, count: active ? r.count + 1 : r.count - 1 }\n          : r,\n      ),\n    );\n  };\n  return (\n    <Reaction\n      reactions={reactions}\n      onReact={handleReact}\n      showAddButton\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

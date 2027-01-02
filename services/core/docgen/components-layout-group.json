@@ -1,0 +1,325 @@
+{
+  "components": {
+    "components-layout-group": {
+      "id": "components-layout-group",
+      "path": "./stories/layout/Group/Group.stories.tsx",
+      "name": "Group",
+      "description": "Group component for horizontal layouts with spacing.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Group",
+        "exportName": "Group",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the group will be rendered as its child, merging its props onto that child.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"baseline\""
+                }
+              ]
+            },
+            "description": "Vertical alignment",
+            "defaultValue": {
+              "value": "\"center\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                },
+                {
+                  "value": "\"around\""
+                },
+                {
+                  "value": "\"evenly\""
+                }
+              ]
+            },
+            "description": "Horizontal alignment",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Gap between elements: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw\nnumber of pixels. Prefer the token so the gap follows the theme.",
+            "defaultValue": {
+              "value": "\"2xl\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+              "value": [
+                {
+                  "value": "\"nowrap\""
+                },
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"wrap-reverse\""
+                }
+              ]
+            },
+            "description": "Whether to wrap children",
+            "defaultValue": {
+              "value": "\"wrap\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          },
+          "grow": {
+            "name": "grow",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether items should grow to fill available space",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/layout/Group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/layout/Group/Group.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the group will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Vertical alignment",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\""
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Horizontal alignment",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between",
+              "around",
+              "evenly"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Gap between elements: a spacing token name (`\"md\"`, `\"2xl\"`, …) or a raw\nnumber of pixels. Prefer the token so the gap follows the theme.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"2xl\""
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Whether to wrap children",
+          "type": {
+            "required": false,
+            "raw": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+            "name": "enum",
+            "value": [
+              "nowrap",
+              "wrap",
+              "wrap-reverse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"nowrap\" | \"wrap\" | \"wrap-reverse\""
+            },
+            "defaultValue": {
+              "summary": "\"wrap\""
+            }
+          }
+        },
+        "grow": {
+          "name": "grow",
+          "description": "Whether items should grow to fill available space",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

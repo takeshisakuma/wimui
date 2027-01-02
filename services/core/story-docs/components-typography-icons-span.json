@@ -1,0 +1,598 @@
+{
+  "components": {
+    "components-typography-icons-span": {
+      "id": "components-typography-icons-span",
+      "name": "Span",
+      "path": "./stories/typography/Span/Span.stories.tsx",
+      "import": "import { Span } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-typography-icons-span--ex-large-span": {
+          "id": "components-typography-icons-span--ex-large-span",
+          "name": "Ex Large Span",
+          "snippet": "const ExLargeSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"xl\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const ExLargeSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"xl\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--large-span": {
+          "id": "components-typography-icons-span--large-span",
+          "name": "Large Span",
+          "snippet": "const LargeSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"lg\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const LargeSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--medium-span": {
+          "id": "components-typography-icons-span--medium-span",
+          "name": "Medium Span",
+          "snippet": "const MediumSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"md\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const MediumSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--small-span": {
+          "id": "components-typography-icons-span--small-span",
+          "name": "Small Span",
+          "snippet": "const SmallSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"sm\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const SmallSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--ex-small-span": {
+          "id": "components-typography-icons-span--ex-small-span",
+          "name": "Ex Small Span",
+          "snippet": "const ExSmallSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"xs\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const ExSmallSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"xs\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--small-span-with-icon": {
+          "id": "components-typography-icons-span--small-span-with-icon",
+          "name": "Small Span With Icon",
+          "snippet": "const SmallSpanWithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"sm\"\n    weight={`normal`}\n    color={`deepgray`}\n    fontStyle={`normal`}\n    iconName=\"SquareIcon\"\n    iconPosition=\"left\"\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const SmallSpanWithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color={`deepgray`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"SquareIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": "\n    iconPosition=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "color",
+                "fontStyle",
+                "iconName",
+                "iconPosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--large-span-with-icon-on-right": {
+          "id": "components-typography-icons-span--large-span-with-icon-on-right",
+          "name": "Large Span With Icon On Right",
+          "snippet": "const LargeSpanWithIconOnRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"lg\"\n    weight=\"bold\"\n    fontStyle=\"italic\"\n    iconName=\"CircleIcon\"\n    iconPosition=\"right\"\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const LargeSpanWithIconOnRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight=\"bold\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle=\"italic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": "\n    iconPosition=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "fontStyle",
+                "iconName",
+                "iconPosition"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--icon-only-span": {
+          "id": "components-typography-icons-span--icon-only-span",
+          "name": "Icon Only Span",
+          "snippet": "const IconOnlySpan = () => (\n  <Span onClick={fn()} size=\"md\" content=\"\" iconName=\"CircleIcon\" />\n);",
+          "template": [
+            "const IconOnlySpan = () => (\n  <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": " iconName=\"CircleIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "size",
+                "content",
+                "iconName"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-span--bold-span": {
+          "id": "components-typography-icons-span--bold-span",
+          "name": "Bold Span",
+          "snippet": "const BoldSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"md\"\n    weight=\"bold\"\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const BoldSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight=\"bold\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--strikethrough-span": {
+          "id": "components-typography-icons-span--strikethrough-span",
+          "name": "Strikethrough Span",
+          "snippet": "const StrikethroughSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    size=\"md\"\n    decoration=\"line-through\"\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const StrikethroughSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": "\n    decoration=\"line-through\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "decoration"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--highlight-span": {
+          "id": "components-typography-icons-span--highlight-span",
+          "name": "Highlight Span",
+          "snippet": "const HighlightSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span\n    onClick={fn()}\n    decoration=\"highlight\"\n    content={t('story.span_medium')}\n  />;\n};",
+          "template": [
+            "const HighlightSpan = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": "\n    decoration=\"highlight\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "decoration"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.span_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-span--as-child": {
+          "id": "components-typography-icons-span--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Span onClick={fn()} asChild>\n      <a href=\"/\" style={{ color: \"var(--wim-color-text-accent)\", fontWeight: \"bold\" }}>\n        {t('story.span_medium')}\n      </a>\n    </Span>\n  );\n};",
+          "template": [
+            "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Span",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asChild",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " asChild>\n      <a href=\"/\" style={{ color: \"var(--wim-color-text-accent)\", fontWeight: \"bold\" }}>\n        {t('story.span_medium')}\n      </a>\n    </Span>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

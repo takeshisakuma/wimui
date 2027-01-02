@@ -1,0 +1,21 @@
+{
+  "components": {
+    "token-presets": {
+      "id": "token-presets",
+      "name": "Presets",
+      "path": "./stories/Token/Presets.stories.tsx",
+      "import": "import { PresetShowcase } from 'wimui';",
+      "stories": {
+        "token-presets--overview": {
+          "id": "token-presets--overview",
+          "name": "Overview",
+          "snippet": "const Overview = () => <PresetShowcase />;",
+          "template": [
+            "const Overview = () => <PresetShowcase />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

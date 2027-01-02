@@ -1,0 +1,2 @@
+"use client";
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as i,Ir as r}from"./iframe-D8bTw1uu.js";import{t}from"./classnames-CNnCuON2.js";import{n as e,t as o}from"./Button-DQ0ARmtm.js";var s,c,l,u;function d(){return(d=n((()=>{s=a(r(),1),c=a(t(),1),e(),l=i(),u=s.forwardRef(({iconName:a,className:n,asChild:i=!1,...r},t)=>l.jsx(o,{ref:t,asChild:i,...r,className:(0,c.default)(`wim-icon-button`,n),icon:a})),u.displayName=`IconButton`})))()}export{d as n,u as t};

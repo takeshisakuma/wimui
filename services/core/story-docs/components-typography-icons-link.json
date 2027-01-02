@@ -1,0 +1,338 @@
+{
+  "components": {
+    "components-typography-icons-link": {
+      "id": "components-typography-icons-link",
+      "name": "Link",
+      "path": "./stories/navigation/Link/Link.stories.tsx",
+      "import": "import { Link } from 'wimui';",
+      "stories": {
+        "components-typography-icons-link--primary": {
+          "id": "components-typography-icons-link--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link priority=\"primary\" href=\"#\" label={t(\"story.link_primary\")} />;\n};",
+          "template": [
+            "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "priority",
+              "text": " priority=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "priority",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.link_primary\")} />;\n};"
+          ]
+        },
+        "components-typography-icons-link--external": {
+          "id": "components-typography-icons-link--external",
+          "name": "External",
+          "snippet": "const External = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link\n    external\n    href=\"https://storybook.js.org/\"\n    label={t(\"story.link_external\")}\n  />;\n};",
+          "template": [
+            "const External = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "external",
+              "text": "\n    external",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"https://storybook.js.org/\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "external",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.link_external\")}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-link--secondary": {
+          "id": "components-typography-icons-link--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link\n    priority=\"secondary\"\n    href=\"#\"\n    label={t(\"story.link_secondary\")}\n  />;\n};",
+          "template": [
+            "const Secondary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "priority",
+              "text": "\n    priority=\"secondary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "priority",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.link_secondary\")}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-link--tertiary": {
+          "id": "components-typography-icons-link--tertiary",
+          "name": "Tertiary",
+          "snippet": "const Tertiary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link priority=\"tertiary\" href=\"#\" label={t(\"story.link_tertiary\")} />;\n};",
+          "template": [
+            "const Tertiary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "priority",
+              "text": " priority=\"tertiary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "priority",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.link_tertiary\")} />;\n};"
+          ]
+        },
+        "components-typography-icons-link--with-icon-left": {
+          "id": "components-typography-icons-link--with-icon-left",
+          "name": "With Icon Left",
+          "snippet": "const WithIconLeft = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link\n    iconName=\"CircleIcon\"\n    iconPosition=\"left\"\n    href=\"#\"\n    label={t(\"story.link_with_icon\")}\n  />;\n};",
+          "template": [
+            "const WithIconLeft = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": "\n    iconPosition=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "iconPosition",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.link_with_icon\")}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-link--with-icon-right": {
+          "id": "components-typography-icons-link--with-icon-right",
+          "name": "With Icon Right",
+          "snippet": "const WithIconRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link\n    iconName=\"SquareIcon\"\n    iconPosition=\"right\"\n    href=\"#\"\n    label={t(\"story.link_with_icon\")}\n  />;\n};",
+          "template": [
+            "const WithIconRight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"SquareIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": "\n    iconPosition=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "iconPosition",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.link_with_icon\")}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-link--as-child": {
+          "id": "components-typography-icons-link--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Link asChild iconName=\"CircleIcon\" iconPosition=\"left\" external>\n      <a href=\"https://storybook.js.org/\">{t(\"story.link_as_child\")}</a>\n    </Link>\n  );\n};",
+          "template": [
+            "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Link",
+            {
+              "kind": "attr",
+              "arg": "asChild",
+              "text": " asChild",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": " iconName=\"CircleIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconPosition",
+              "text": " iconPosition=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "external",
+              "text": " external",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asChild",
+                "iconName",
+                "iconPosition",
+                "external",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <a href=\"https://storybook.js.org/\">{t(\"story.link_as_child\")}</a>\n    </Link>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-link--small": {
+          "id": "components-typography-icons-link--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link size=\"sm\" href=\"#\" label={t(\"story.link_small\")} />;\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "size",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.link_small\")} />;\n};"
+          ]
+        },
+        "components-typography-icons-link--large": {
+          "id": "components-typography-icons-link--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link size=\"lg\" href=\"#\" label={t(\"story.link_large\")} />;\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Link",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "size",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " label={t(\"story.link_large\")} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

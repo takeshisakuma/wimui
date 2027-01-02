@@ -1,0 +1,157 @@
+{
+  "components": {
+    "components-overlays-tour": {
+      "id": "components-overlays-tour",
+      "path": "./stories/feedback/Tour/Tour.stories.tsx",
+      "name": "Tour",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tour",
+        "exportName": "Tour",
+        "filePath": "src/index.ts",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "TourStep[]",
+              "element": {
+                "name": "TourStep"
+              }
+            },
+            "description": "Steps of the tour. Each step targets an element via a CSS selector.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TourProps",
+              "fileName": "src/components/feedback/Tour/Tour.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Tour/Tour.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the tour is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TourProps",
+              "fileName": "src/components/feedback/Tour/Tour.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Tour/Tour.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the tour is dismissed before completion.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TourProps",
+              "fileName": "src/components/feedback/Tour/Tour.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Tour/Tour.tsx"
+              }
+            ]
+          },
+          "onFinish": {
+            "name": "onFinish",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the last step is completed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TourProps",
+              "fileName": "src/components/feedback/Tour/Tour.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Tour/Tour.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "Steps of the tour. Each step targets an element via a CSS selector.",
+          "type": {
+            "required": true,
+            "raw": "TourStep[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TourStep"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TourStep[]"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the tour is shown.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called when the tour is dismissed before completion.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onFinish": {
+          "name": "onFinish",
+          "description": "Called when the last step is completed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

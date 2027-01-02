@@ -1,0 +1,39 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as d}from"./iframe-D8bTw1uu.js";import{L as e,R as v,h,m,n as _,u}from"./blocks-DauLqfvo.js";import{n as p,t as f}from"./T-BXLsDS-i.js";import{n as y,t}from"./Docgen-BTjC-PyZ.js";import{a,c,i,l,n as g,o,r,s,t as b,u as x}from"./Result.stories-ByHdAhrx.js";function S(n){let d={h2:`h2`,h3:`h3`,...v(),...n.components};return w.jsxs(w.Fragment,{children:[w.jsx(u,{of:i}),`
+`,w.jsx(m,{}),`
+`,w.jsx(`p`,{children:w.jsx(f,{k:`doc.result_long_desc`})}),`
+`,w.jsx(d.h2,{id:``,children:w.jsx(f,{k:`doc.design_intent_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(f,{k:`doc.result_design_intent`})}),`
+`,w.jsx(d.h2,{id:`-1`,children:w.jsx(f,{k:`doc.choice_matrix_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(f,{k:`doc.result_choice_matrix_desc`})}),`
+`,w.jsxs(`table`,{children:[w.jsx(`thead`,{children:w.jsxs(`tr`,{children:[w.jsx(`th`,{children:w.jsx(f,{k:`doc.component`})}),w.jsx(`th`,{children:w.jsx(f,{k:`doc.usage_scenario`})})]})}),w.jsxs(`tbody`,{children:[w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:`Result`})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_choice_result_when`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:`Alert`})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_choice_alert_when`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:`Notification`})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_choice_notification_when`})})]})]})]}),`
+`,w.jsx(t,{componentName:`Result`,section:`anatomy`}),`
+`,w.jsx(d.h2,{id:`-2`,children:w.jsx(f,{k:`doc.a11y_spec_title`})}),`
+`,w.jsx(`ul`,{children:w.jsx(`li`,{children:w.jsx(f,{k:`doc.result_a11y_spec`})})}),`
+`,w.jsx(d.h2,{id:`-3`,children:w.jsx(f,{k:`doc.real_world_scenarios_title`})}),`
+`,w.jsxs(`table`,{children:[w.jsx(`thead`,{children:w.jsxs(`tr`,{children:[w.jsx(`th`,{children:w.jsx(f,{k:`doc.usage_scenario`})}),w.jsx(`th`,{children:w.jsx(f,{k:`doc.description`})})]})}),w.jsxs(`tbody`,{children:[w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:w.jsx(f,{k:`doc.scenario_payment_title`})})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_scenario_payment`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:w.jsx(f,{k:`doc.scenario_404_title`})})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_scenario_404`})})]}),w.jsxs(`tr`,{children:[w.jsx(`td`,{children:w.jsx(`b`,{children:w.jsx(f,{k:`doc.scenario_fail_title`})})}),w.jsx(`td`,{children:w.jsx(f,{k:`doc.result_scenario_fail`})})]})]})]}),`
+`,w.jsx(d.h2,{id:`-4`,children:w.jsx(f,{k:`doc.best_practices_title`})}),`
+`,w.jsxs(`ul`,{children:[w.jsx(`li`,{children:w.jsx(f,{k:`doc.result_best_practice_1`})}),w.jsx(`li`,{children:w.jsx(f,{k:`doc.result_best_practice_2`})})]}),`
+`,w.jsx(d.h2,{id:`-5`,children:w.jsx(f,{k:`doc.usage`})}),`
+`,w.jsx(`p`,{children:w.jsx(f,{k:`doc.result_usage_desc`})}),`
+`,w.jsx(_,{of:g}),`
+`,w.jsx(_,{of:c}),`
+`,w.jsx(t,{componentName:`Result`,section:`props`}),`
+`,w.jsx(d.h2,{id:`-6`,children:w.jsx(f,{k:`doc.example`})}),`
+`,w.jsx(d.h3,{id:`-7`,children:w.jsx(f,{k:`doc.info`})}),`
+`,w.jsx(_,{of:r}),`
+`,w.jsx(d.h3,{id:`-8`,children:w.jsx(f,{k:`doc.warning`})}),`
+`,w.jsx(_,{of:l}),`
+`,w.jsx(d.h3,{id:`-9`,children:w.jsx(f,{k:`doc.error`})}),`
+`,w.jsx(_,{of:b}),`
+`,w.jsx(d.h3,{id:`404`,children:`404`}),`
+`,w.jsx(_,{of:o}),`
+`,w.jsx(d.h3,{id:`403`,children:`403`}),`
+`,w.jsx(_,{of:a}),`
+`,w.jsx(d.h3,{id:`500`,children:`500`}),`
+`,w.jsx(_,{of:s}),`
+`,w.jsx(t,{componentName:`Result`,section:`tokens`}),`
+`,w.jsx(d.h2,{id:`-10`,children:w.jsx(f,{k:`doc.keyboard_nav_title`})}),`
+`,w.jsx(`p`,{children:w.jsx(f,{k:`doc.result_keyboard_desc`})}),`
+`,w.jsx(t,{componentName:`Result`,section:`i18n`}),`
+`,w.jsx(t,{componentName:`Result`,section:`test`})]})}function C(n={}){let{wrapper:d}={...v(),...n.components};return d?w.jsx(d,{...n,children:w.jsx(S,{...n})}):S(n)}var w;function T(){return(T=n((()=>{w=d(),e(),h(),x(),p(),y()})))()}T();export{C as default};

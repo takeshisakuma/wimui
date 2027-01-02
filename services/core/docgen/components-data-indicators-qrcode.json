@@ -1,0 +1,406 @@
+{
+  "components": {
+    "components-data-indicators-qrcode": {
+      "id": "components-data-indicators-qrcode",
+      "path": "./stories/data-display/QRCode/QRCode.stories.tsx",
+      "name": "QRCode",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "QRCode",
+        "exportName": "QRCode",
+        "filePath": "src/data-display/qr-code.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value encoded in the QR code",
+            "defaultValue": null,
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Size of the QR code in px",
+            "defaultValue": {
+              "value": "128"
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "level": {
+            "name": "level",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"L\" | \"M\" | \"Q\" | \"H\"",
+              "value": [
+                {
+                  "value": "\"L\""
+                },
+                {
+                  "value": "\"M\""
+                },
+                {
+                  "value": "\"Q\""
+                },
+                {
+                  "value": "\"H\""
+                }
+              ]
+            },
+            "description": "Error correction level",
+            "defaultValue": {
+              "value": "\"M\""
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "bgColor": {
+            "name": "bgColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Background color",
+            "defaultValue": {
+              "value": "\"var(--wim-color-surface)\""
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "fgColor": {
+            "name": "fgColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Foreground (module) color",
+            "defaultValue": {
+              "value": "\"var(--wim-color-text-primary)\""
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "marginSize": {
+            "name": "marginSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Size of the quiet-zone margin, in modules",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "renderAs": {
+            "name": "renderAs",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"svg\" | \"canvas\"",
+              "value": [
+                {
+                  "value": "\"svg\""
+                },
+                {
+                  "value": "\"canvas\""
+                }
+              ]
+            },
+            "description": "Whether to render as an SVG or a canvas",
+            "defaultValue": {
+              "value": "\"svg\""
+            },
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "imageSettings": {
+            "name": "imageSettings",
+            "required": false,
+            "type": {
+              "name": "ImageSettings"
+            },
+            "description": "Settings for an image embedded in the center of the QR code",
+            "defaultValue": null,
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label describing what the QR code represents",
+            "defaultValue": null,
+            "parent": {
+              "name": "QRCodeProps",
+              "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/QRCode/QRCode.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Value encoded in the QR code",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the QR code in px",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "128"
+            }
+          }
+        },
+        "level": {
+          "name": "level",
+          "description": "Error correction level",
+          "type": {
+            "required": false,
+            "raw": "\"L\" | \"M\" | \"Q\" | \"H\"",
+            "name": "enum",
+            "value": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"L\" | \"M\" | \"Q\" | \"H\""
+            },
+            "defaultValue": {
+              "summary": "\"M\""
+            }
+          }
+        },
+        "bgColor": {
+          "name": "bgColor",
+          "description": "Background color",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"var(--wim-color-surface)\""
+            }
+          }
+        },
+        "fgColor": {
+          "name": "fgColor",
+          "description": "Foreground (module) color",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"var(--wim-color-text-primary)\""
+            }
+          }
+        },
+        "marginSize": {
+          "name": "marginSize",
+          "description": "Size of the quiet-zone margin, in modules",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "renderAs": {
+          "name": "renderAs",
+          "description": "Whether to render as an SVG or a canvas",
+          "type": {
+            "required": false,
+            "raw": "\"svg\" | \"canvas\"",
+            "name": "enum",
+            "value": [
+              "svg",
+              "canvas"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"svg\" | \"canvas\""
+            },
+            "defaultValue": {
+              "summary": "\"svg\""
+            }
+          }
+        },
+        "imageSettings": {
+          "name": "imageSettings",
+          "description": "Settings for an image embedded in the center of the QR code",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageSettings"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageSettings"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label describing what the QR code represents",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

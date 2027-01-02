@@ -1,0 +1,441 @@
+{
+  "components": {
+    "components-navigation-utilities-floatbutton": {
+      "id": "components-navigation-utilities-floatbutton",
+      "name": "FloatButton",
+      "path": "./stories/form/FloatButton/FloatButton.stories.tsx",
+      "import": "import { Box, FloatButton, Text } from 'wimui';",
+      "stories": {
+        "components-navigation-utilities-floatbutton--basic": {
+          "id": "components-navigation-utilities-floatbutton--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"CircleIcon\"\n    shape=\"circle\"\n    size=\"md\"\n    position=\"inline\"\n    aria-label={t(\"story.floatbutton_create\")}\n  />;\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"circle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "iconName",
+                "shape",
+                "size",
+                "position"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    aria-label={t(\"story.floatbutton_create\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--extended": {
+          "id": "components-navigation-utilities-floatbutton--extended",
+          "name": "Extended",
+          "snippet": "const Extended = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"CircleIcon\"\n    size=\"md\"\n    position=\"inline\"\n    shrink={false}\n    label={t(\"story.floatbutton_send\")}\n  />;\n};",
+          "template": [
+            "const Extended = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shrink",
+              "text": "\n    shrink={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "size",
+                "position",
+                "shrink"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.floatbutton_send\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--long-label": {
+          "id": "components-navigation-utilities-floatbutton--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"AlertTriangleIcon\"\n    size=\"md\"\n    position=\"inline\"\n    label={t(\"story.floatbutton_long_label\")}\n  />;\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"AlertTriangleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "size",
+                "position"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.floatbutton_long_label\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--sizes": {
+          "id": "components-navigation-utilities-floatbutton--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const name = t(\"story.floatbutton_create\");\n  return (\n    <div style={{ display: \"flex\", gap: \"16px\", alignItems: \"center\" }}>\n      <FloatButton iconName=\"CircleIcon\" size=\"sm\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" size=\"md\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" size=\"lg\" position=\"inline\" aria-label={name} />\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const name = t(\"story.floatbutton_create\");\n  return (\n    <div style={{ display: \"flex\", gap: \"16px\", alignItems: \"center\" }}>\n      <FloatButton iconName=\"CircleIcon\" size=\"sm\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" size=\"md\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" size=\"lg\" position=\"inline\" aria-label={name} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--variants": {
+          "id": "components-navigation-utilities-floatbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const name = t(\"story.floatbutton_create\");\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-lg)\", alignItems: \"center\" }}>\n      <FloatButton iconName=\"CircleIcon\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" variant=\"outline\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" variant=\"glass\" position=\"inline\" aria-label={name} />\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const name = t(\"story.floatbutton_create\");\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--wim-spacing-lg)\", alignItems: \"center\" }}>\n      <FloatButton iconName=\"CircleIcon\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" variant=\"outline\" position=\"inline\" aria-label={name} />\n      <FloatButton iconName=\"CircleIcon\" variant=\"glass\" position=\"inline\" aria-label={name} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--extended-sizes": {
+          "id": "components-navigation-utilities-floatbutton--extended-sizes",
+          "name": "Extended Sizes",
+          "snippet": "const ExtendedSizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"16px\",\n        alignItems: \"flex-start\",\n      }}\n    >\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_small\")}\n        size=\"sm\"\n        position=\"inline\"\n      />\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_medium\")}\n        size=\"md\"\n        position=\"inline\"\n      />\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_large\")}\n        size=\"lg\"\n        position=\"inline\"\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const ExtendedSizes = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"16px\",\n        alignItems: \"flex-start\",\n      }}\n    >\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_small\")}\n        size=\"sm\"\n        position=\"inline\"\n      />\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_medium\")}\n        size=\"md\"\n        position=\"inline\"\n      />\n      <FloatButton\n        iconName=\"CircleIcon\"\n        label={t(\"story.floatbutton_large\")}\n        size=\"lg\"\n        position=\"inline\"\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--auto-shrink": {
+          "id": "components-navigation-utilities-floatbutton--auto-shrink",
+          "name": "Auto Shrink",
+          "snippet": "const AutoShrink = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AutoShrinkDemo\n    iconName=\"CircleIcon\"\n    size=\"md\"\n    position=\"inline\"\n    shrink={false}\n    label={t(\"story.floatbutton_shrink\")}\n  />;\n};",
+          "template": [
+            "const AutoShrink = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AutoShrinkDemo",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shrink",
+              "text": "\n    shrink={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "iconName",
+                "size",
+                "position",
+                "shrink"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.floatbutton_shrink\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--primary": {
+          "id": "components-navigation-utilities-floatbutton--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"LoadingIcon\"\n    shape=\"circle\"\n    size=\"md\"\n    position=\"inline\"\n    aria-label={t(\"story.floatbutton_refresh\")}\n  />;\n};",
+          "template": [
+            "const Primary = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"LoadingIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"circle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "iconName",
+                "shape",
+                "size",
+                "position"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    aria-label={t(\"story.floatbutton_refresh\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--square": {
+          "id": "components-navigation-utilities-floatbutton--square",
+          "name": "Square",
+          "snippet": "const Square = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"SquareIcon\"\n    variant=\"outline\"\n    shape=\"square\"\n    size=\"md\"\n    position=\"inline\"\n    aria-label={t(\"story.floatbutton_stop\")}\n  />;\n};",
+          "template": [
+            "const Square = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"SquareIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"outline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"square\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "iconName",
+                "variant",
+                "shape",
+                "size",
+                "position"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    aria-label={t(\"story.floatbutton_stop\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--with-badge": {
+          "id": "components-navigation-utilities-floatbutton--with-badge",
+          "name": "With Badge",
+          "snippet": "const WithBadge = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton\n    iconName=\"CircleIcon\"\n    badge={3}\n    size=\"md\"\n    position=\"inline\"\n    aria-label={t(\"story.floatbutton_notifications\")}\n  />;\n};",
+          "template": [
+            "const WithBadge = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <FloatButton",
+            {
+              "kind": "attr",
+              "arg": "iconName",
+              "text": "\n    iconName=\"CircleIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badge",
+              "text": "\n    badge={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n    position=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "iconName",
+                "badge",
+                "size",
+                "position"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    aria-label={t(\"story.floatbutton_notifications\")}\n  />;\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--fixed-position": {
+          "id": "components-navigation-utilities-floatbutton--fixed-position",
+          "name": "Fixed Position",
+          "snippet": "const FixedPosition = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"150vh\", padding: \"20px\" }}>\n      <p>{t(\"story.floatbutton_look_bottom\")}</p>\n      <FloatButton\n        iconName=\"ChevronUpIcon\"\n        shape=\"circle\"\n        size=\"md\"\n        position=\"bottom-right\"\n        aria-label={t(\"story.floatbutton_back_to_top\")}\n        description={t(\"story.floatbutton_click_me\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const FixedPosition = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"150vh\", padding: \"20px\" }}>\n      <p>{t(\"story.floatbutton_look_bottom\")}</p>\n      <FloatButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "iconName",
+                "shape",
+                "size",
+                "position",
+                "aria-label",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        iconName=\"ChevronUpIcon\"\n        shape=\"circle\"\n        size=\"md\"\n        position=\"bottom-right\"\n        aria-label={t(\"story.floatbutton_back_to_top\")}\n        description={t(\"story.floatbutton_click_me\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--corner-fab": {
+          "id": "components-navigation-utilities-floatbutton--corner-fab",
+          "name": "Corner Fab",
+          "snippet": "const CornerFab = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div className={styles.page}>\n      <Box p=\"xl\">\n        <Text>{t(\"story.floatbutton_corner_page\")}</Text>\n      </Box>\n      <FloatButton\n        iconName=\"PlusIcon\"\n        position=\"bottom-right\"\n        label={t(\"story.floatbutton_corner_label\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const CornerFab = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div className={styles.page}>\n      <Box p=\"xl\">\n        <Text>{t(\"story.floatbutton_corner_page\")}</Text>\n      </Box>\n      <FloatButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "iconName",
+                "position",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        iconName=\"PlusIcon\"\n        position=\"bottom-right\"\n        label={t(\"story.floatbutton_corner_label\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--back-top": {
+          "id": "components-navigation-utilities-floatbutton--back-top",
+          "name": "Back Top",
+          "snippet": "const BackTop = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.floatbutton_scroll_top_desc\")}</p>\n      <FloatButton\n        backTop\n        visibilityHeight={100}\n        size=\"md\"\n        aria-label={t(\"story.floatbutton_back_to_top\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const BackTop = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.floatbutton_scroll_top_desc\")}</p>\n      <FloatButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "backTop",
+                "visibilityHeight",
+                "size",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        backTop\n        visibilityHeight={100}\n        size=\"md\"\n        aria-label={t(\"story.floatbutton_back_to_top\")}\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-floatbutton--positions": {
+          "id": "components-navigation-utilities-floatbutton--positions",
+          "name": "Positions",
+          "snippet": "const Positions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <FloatButton iconName=\"PlusIcon\" position=\"top-left\" aria-label={t(\"story.floatbutton_create\")} />\n      <FloatButton iconName=\"BellIcon\" position=\"top-right\" aria-label={t(\"story.floatbutton_notifications\")} />\n      <FloatButton iconName=\"SquareIcon\" position=\"bottom-left\" aria-label={t(\"story.floatbutton_stop\")} />\n      <FloatButton iconName=\"ChevronUpIcon\" position=\"bottom-center\" aria-label={t(\"story.floatbutton_back_to_top\")} />\n    </>\n  );\n};",
+          "template": [
+            "const Positions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <FloatButton iconName=\"PlusIcon\" position=\"top-left\" aria-label={t(\"story.floatbutton_create\")} />\n      <FloatButton iconName=\"BellIcon\" position=\"top-right\" aria-label={t(\"story.floatbutton_notifications\")} />\n      <FloatButton iconName=\"SquareIcon\" position=\"bottom-left\" aria-label={t(\"story.floatbutton_stop\")} />\n      <FloatButton iconName=\"ChevronUpIcon\" position=\"bottom-center\" aria-label={t(\"story.floatbutton_back_to_top\")} />\n    </>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

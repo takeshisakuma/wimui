@@ -1,0 +1,178 @@
+{
+  "components": {
+    "components-data-structures-baselistitem": {
+      "id": "components-data-structures-baselistitem",
+      "name": "BaseListItem",
+      "path": "./stories/BaseListItem/BaseListItem.stories.tsx",
+      "import": "import { BaseListItem, Chip, Icon } from 'wimui';",
+      "stories": {
+        "components-data-structures-baselistitem--default": {
+          "id": "components-data-structures-baselistitem--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BaseListItem style={{ width: \"240px\" }}>{args.children || t(\"standard_list_item\")}</BaseListItem>;\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BaseListItem",
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ width: \"240px\" }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{args.children || t(\"standard_list_item\")}</BaseListItem>;\n};"
+          ]
+        },
+        "components-data-structures-baselistitem--with-icon": {
+          "id": "components-data-structures-baselistitem--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BaseListItem\n    style={{ width: \"240px\" }}\n    icon={<Icon name=\"EditIcon\" />}\n  >{t(\"home\")}</BaseListItem>;\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <BaseListItem",
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style={{ width: \"240px\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "style",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    icon={<Icon name=\"EditIcon\" />}\n  >{t(\"home\")}</BaseListItem>;\n};"
+          ]
+        },
+        "components-data-structures-baselistitem--with-right-section": {
+          "id": "components-data-structures-baselistitem--with-right-section",
+          "name": "With Right Section",
+          "snippet": "const WithRightSection = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BaseListItem \n      style={{ width: \"240px\" }} \n      icon={<Icon name=\"SettingsIcon\" />} \n      rightSection={<Icon name=\"ChevronRightIcon\" size=\"sm\" />}\n    >\n      {t(\"a11y.settings\")}\n    </BaseListItem>\n  );\n};",
+          "template": [
+            "const WithRightSection = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BaseListItem",
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " \n      style={{ width: \"240px\" }}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "rightSection",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      icon={<Icon name=\"SettingsIcon\" />} \n      rightSection={<Icon name=\"ChevronRightIcon\" size=\"sm\" />}\n    >\n      {t(\"a11y.settings\")}\n    </BaseListItem>\n  );\n};"
+          ]
+        },
+        "components-data-structures-baselistitem--with-badge": {
+          "id": "components-data-structures-baselistitem--with-badge",
+          "name": "With Badge",
+          "snippet": "const WithBadge = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BaseListItem \n      style={{ width: \"240px\" }} \n      icon={<Icon name=\"BellIcon\" />} \n      rightSection={<Chip size=\"sm\">{t(\"new\")}</Chip>}\n    >\n      {t(\"notifications\")}\n    </BaseListItem>\n  );\n};",
+          "template": [
+            "const WithBadge = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BaseListItem",
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " \n      style={{ width: \"240px\" }}",
+              "space": " \n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "rightSection",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      icon={<Icon name=\"BellIcon\" />} \n      rightSection={<Chip size=\"sm\">{t(\"new\")}</Chip>}\n    >\n      {t(\"notifications\")}\n    </BaseListItem>\n  );\n};"
+          ]
+        },
+        "components-data-structures-baselistitem--states": {
+          "id": "components-data-structures-baselistitem--states",
+          "name": "States",
+          "snippet": "const States = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n      <div style={{ width: \"240px\", display: \"flex\", flexDirection: \"column\", gap: \"4px\" }}>\n          <BaseListItem>{t(\"home\")}</BaseListItem>\n          <BaseListItem active>{t(\"profile\")}</BaseListItem>\n          <BaseListItem disabled>{t(\"a11y.settings\")}</BaseListItem>\n          <BaseListItem danger icon={<Icon name=\"TrashIcon\" />}>{t(\"a11y.delete\")}</BaseListItem>\n      </div>\n  );\n};",
+          "template": [
+            "const States = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n      <div style={{ width: \"240px\", display: \"flex\", flexDirection: \"column\", gap: \"4px\" }}>\n          <BaseListItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"home\")}</BaseListItem>\n          <BaseListItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " active>{t(\"profile\")}</BaseListItem>\n          <BaseListItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled>{t(\"a11y.settings\")}</BaseListItem>\n          <BaseListItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "danger",
+                "icon",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " danger icon={<Icon name=\"TrashIcon\" />}>{t(\"a11y.delete\")}</BaseListItem>\n      </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

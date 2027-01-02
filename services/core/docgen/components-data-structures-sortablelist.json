@@ -1,0 +1,139 @@
+{
+  "components": {
+    "components-data-structures-sortablelist": {
+      "id": "components-data-structures-sortablelist",
+      "path": "./stories/data-display/SortableList/SortableList.stories.tsx",
+      "name": "SortableList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SortableList",
+        "exportName": "SortableList",
+        "filePath": "src/components/data-display/SortableList/SortableList.tsx",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "onSortEnd": {
+            "name": "onSortEnd",
+            "required": false,
+            "type": {
+              "name": "(oldIndex: number, newIndex: number) => void"
+            },
+            "description": "Callback called when reordering is completed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the entire list is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SortableListProps",
+              "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SortableListProps",
+                "fileName": "src/components/data-display/SortableList/SortableList.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSortEnd": {
+          "name": "onSortEnd",
+          "description": "Callback called when reordering is completed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(oldIndex: number, newIndex: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(oldIndex: number, newIndex: number) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the entire list is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

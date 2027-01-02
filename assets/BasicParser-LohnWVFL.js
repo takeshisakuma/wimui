@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{D as t,S as e,k as r}from"./Util-92OecKnA.js";var i;function a(){return(a=n((()=>{t(),i=class{metadata;tokenizer;options;constructor(n,t,r){e(r),this.metadata=n,this.tokenizer=t,this.options=r}readToken(n,t){return r(this.tokenizer,n,this.options,t)}}})))()}export{a as n,i as t};

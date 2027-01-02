@@ -1,0 +1,135 @@
+{
+  "components": {
+    "components-ai-airesponsefeedback": {
+      "id": "components-ai-airesponsefeedback",
+      "name": "AIResponseFeedback",
+      "path": "./stories/ai/AIResponseFeedback/AIResponseFeedback.stories.tsx",
+      "import": "import { AIResponseFeedback } from 'wimui';",
+      "stories": {
+        "components-ai-airesponsefeedback--default": {
+          "id": "components-ai-airesponsefeedback--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AIResponseFeedback showRegenerate={false} />;",
+          "template": [
+            "const Default = () => <AIResponseFeedback",
+            {
+              "kind": "attr",
+              "arg": "showRegenerate",
+              "text": " showRegenerate={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showRegenerate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-ai-airesponsefeedback--with-regenerate": {
+          "id": "components-ai-airesponsefeedback--with-regenerate",
+          "name": "With Regenerate",
+          "snippet": "const WithRegenerate = () => <AIResponseFeedback showRegenerate />;",
+          "template": [
+            "const WithRegenerate = () => <AIResponseFeedback",
+            {
+              "kind": "attr",
+              "arg": "showRegenerate",
+              "text": " showRegenerate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showRegenerate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-ai-airesponsefeedback--preselected-positive": {
+          "id": "components-ai-airesponsefeedback--preselected-positive",
+          "name": "Preselected Positive",
+          "snippet": "const PreselectedPositive = () => (\n  <AIResponseFeedback defaultFeedback=\"positive\" showRegenerate />\n);",
+          "template": [
+            "const PreselectedPositive = () => (\n  <AIResponseFeedback",
+            {
+              "kind": "attr",
+              "arg": "defaultFeedback",
+              "text": " defaultFeedback=\"positive\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showRegenerate",
+              "text": " showRegenerate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultFeedback",
+                "showRegenerate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-ai-airesponsefeedback--disabled": {
+          "id": "components-ai-airesponsefeedback--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <AIResponseFeedback disabled showRegenerate />;",
+          "template": [
+            "const Disabled = () => <AIResponseFeedback",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showRegenerate",
+              "text": " showRegenerate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "showRegenerate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-ai-airesponsefeedback--in-context": {
+          "id": "components-ai-airesponsefeedback--in-context",
+          "name": "In Context",
+          "snippet": "const InContext = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [feedback, setFeedback] = React.useState<\"positive\" | \"negative\" | null>(null);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-sm)\", maxWidth: 480 }}>\n      <p style={{ margin: 0, fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-primary)\" }}>\n        {t(\"story.aifeedback_sample_response\")}\n      </p>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: \"var(--wim-spacing-sm)\" }}>\n        <AIResponseFeedback\n          feedback={feedback}\n          onFeedback={setFeedback}\n          showRegenerate\n          onRegenerate={() => alert(\"Regenerate triggered\")}\n        />\n        {feedback && (\n          <span style={{ fontSize: \"var(--wim-font-size-xs)\", color: \"var(--wim-color-text-secondary)\" }}>\n            {feedback === \"positive\" ? t(\"story.aifeedback_thanks_positive\") : t(\"story.aifeedback_thanks_negative\")}\n          </span>\n        )}\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const InContext = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [feedback, setFeedback] = React.useState<\"positive\" | \"negative\" | null>(null);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"var(--wim-spacing-sm)\", maxWidth: 480 }}>\n      <p style={{ margin: 0, fontSize: \"var(--wim-font-size-sm)\", color: \"var(--wim-color-text-primary)\" }}>\n        {t(\"story.aifeedback_sample_response\")}\n      </p>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: \"var(--wim-spacing-sm)\" }}>\n        <AIResponseFeedback\n          feedback={feedback}\n          onFeedback={setFeedback}\n          showRegenerate\n          onRegenerate={() => alert(\"Regenerate triggered\")}\n        />\n        {feedback && (\n          <span style={{ fontSize: \"var(--wim-font-size-xs)\", color: \"var(--wim-color-text-secondary)\" }}>\n            {feedback === \"positive\" ? t(\"story.aifeedback_thanks_positive\") : t(\"story.aifeedback_thanks_negative\")}\n          </span>\n        )}\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

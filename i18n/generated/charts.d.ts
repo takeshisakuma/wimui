@@ -1,0 +1,3 @@
+import { WimNamespace } from '../instance';
+export type ChartsKey = "box_plot.group" | "box_plot.max" | "box_plot.median" | "box_plot.min" | "box_plot.q1" | "box_plot.q3" | "candlestick_chart.close" | "candlestick_chart.high" | "candlestick_chart.low" | "candlestick_chart.open" | "candlestick_chart.period" | "gantt_chart.label" | "pie_chart.name" | "pie_chart.value" | "sankey_chart.from" | "sankey_chart.to" | "sankey_chart.value" | "scatter_chart.data_points" | "scatter_chart.name" | "treemap.name" | "waterfall_chart.change" | "waterfall_chart.running_total" | "waterfall_chart.step";
+export declare const chartsNs: WimNamespace<"charts", ChartsKey>;

@@ -1,0 +1,235 @@
+{
+  "components": {
+    "components-visualization-scheduleview": {
+      "id": "components-visualization-scheduleview",
+      "name": "ScheduleView",
+      "path": "./stories/data-display/ScheduleView/ScheduleView.stories.tsx",
+      "import": "import { Button, Dialog, Input, ScheduleView } from 'wimui';",
+      "stories": {
+        "components-visualization-scheduleview--default": {
+          "id": "components-visualization-scheduleview--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView\n        initialView=\"timeGridWeek\" editable selectable\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView",
+            {
+              "kind": "attr",
+              "arg": "initialView",
+              "text": "\n        initialView=\"timeGridWeek\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "editable",
+              "text": " editable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "locale",
+                "onDateSelect",
+                "onEventClick",
+                "onEventChange",
+                "onEventDrop",
+                "initialView",
+                "editable",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-scheduleview--day-view": {
+          "id": "components-visualization-scheduleview--day-view",
+          "name": "Day View",
+          "snippet": "const DayView = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView\n        initialView=\"timeGridDay\" editable selectable\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const DayView = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView",
+            {
+              "kind": "attr",
+              "arg": "initialView",
+              "text": "\n        initialView=\"timeGridDay\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "editable",
+              "text": " editable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "locale",
+                "onDateSelect",
+                "onEventClick",
+                "onEventChange",
+                "onEventDrop",
+                "initialView",
+                "editable",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-scheduleview--month-view": {
+          "id": "components-visualization-scheduleview--month-view",
+          "name": "Month View",
+          "snippet": "const MonthView = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView\n        initialView=\"dayGridMonth\" editable selectable\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const MonthView = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView",
+            {
+              "kind": "attr",
+              "arg": "initialView",
+              "text": "\n        initialView=\"dayGridMonth\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "editable",
+              "text": " editable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "locale",
+                "onDateSelect",
+                "onEventClick",
+                "onEventChange",
+                "onEventDrop",
+                "initialView",
+                "editable",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-scheduleview--interactive": {
+          "id": "components-visualization-scheduleview--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView\n        initialView=\"timeGridWeek\" editable selectable\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const Interactive = () => {\n  const sampleEvents = useSampleEvents();\n  const [events, setEvents] = React.useState<ScheduleViewEvent[]>(sampleEvents);\n  const [isDialogOpen, setIsDialogOpen] = React.useState(false);\n  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);\n  const [newTitle, setNewTitle] = React.useState(\"\");\n  const [draftEvent, setDraftEvent] = React.useState<{ start: string; end: string; allDay: boolean } | null>(null);\n  const [eventToDelete, setEventToDelete] = React.useState<EventApi | null>(null);\n  \n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n\n  const handleDateSelect = (selectInfo: DateSelectArg) => {\n    const calendarApi = selectInfo.view.calendar;\n    calendarApi.unselect(); // clear date selection\n\n    setDraftEvent({\n      start: selectInfo.startStr,\n      end: selectInfo.endStr,\n      allDay: selectInfo.allDay,\n    });\n    setNewTitle(\"\");\n    setIsDialogOpen(true);\n  };\n\n  const handleConfirmAdd = () => {\n    if (draftEvent) {\n      const newEvent: ScheduleViewEvent = {\n        id: String(Date.now()),\n        title: newTitle.trim() || t(\"common:new\"),\n        start: draftEvent.start,\n        end: draftEvent.end,\n        allDay: draftEvent.allDay,\n        color: \"#3b82f6\",\n      };\n      setEvents((prev) => [...prev, newEvent]);\n      setIsDialogOpen(false);\n      setDraftEvent(null);\n    }\n  };\n\n  const handleEventClick = (clickInfo: EventClickArg) => {\n    setEventToDelete(clickInfo.event);\n    setIsDeleteDialogOpen(true);\n  };\n\n  const handleConfirmDelete = () => {\n    if (eventToDelete) {\n      eventToDelete.remove();\n      setEvents((prev) => prev.filter((e) => e.id !== eventToDelete.id));\n      setIsDeleteDialogOpen(false);\n      setEventToDelete(null);\n    }\n  };\n\n  const handleEventChange = (changeInfo: EventChangeArg) => {\n    setEvents((prev) =>\n      prev.map((e) =>\n        e.id === changeInfo.event.id\n          ? {\n              ...e,\n              start: changeInfo.event.startStr,\n              end: changeInfo.event.endStr,\n              allDay: changeInfo.event.allDay,\n            }\n          : e\n      )\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", height: \"600px\", padding: \"16px\" }}>\n      <ScheduleView",
+            {
+              "kind": "attr",
+              "arg": "initialView",
+              "text": "\n        initialView=\"timeGridWeek\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "editable",
+              "text": " editable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "locale",
+                "onDateSelect",
+                "onEventClick",
+                "onEventChange",
+                "onEventDrop",
+                "initialView",
+                "editable",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        events={events}\n        locale={i18n.language}\n        onDateSelect={handleDateSelect}\n        onEventClick={handleEventClick}\n        onEventChange={handleEventChange}\n        onEventDrop={handleEventChange}\n      />\n\n      {/* Add Event Dialog */}\n      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.add\")}</Dialog.Title>\n          </Dialog.Header>\n          <div style={{ padding: \"16px 0\" }}>\n            <Input\n              label={t(\"common:common.title\")}\n              value={newTitle}\n              onChange={(e) => setNewTitle(e.target.value)}\n              placeholder={t(\"story.schedule_event_placeholder\")}\n              autoFocus\n              fullWidth\n            />\n          </div>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmAdd} variant=\"solid\">\n              {t(\"common:action.add\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n\n      {/* Delete Confirmation Dialog */}\n      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>\n        <Dialog.Content style={{ width: \"min(320px, 90vw)\" }}>\n          <Dialog.Header>\n            <Dialog.Title>{t(\"common:action.delete\")}</Dialog.Title>\n            <Dialog.Description>\n              <strong>{eventToDelete?.title}</strong>\n            </Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Footer>\n            <Dialog.Close asChild>\n              <Button variant=\"ghost\">{t(\"common:action.cancel\")}</Button>\n            </Dialog.Close>\n            <Button onClick={handleConfirmDelete} variant=\"solid\" intent=\"danger\">\n              {t(\"common:action.delete\")}\n            </Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-scheduleview--in-flow": {
+          "id": "components-visualization-scheduleview--in-flow",
+          "name": "In Flow",
+          "snippet": "const InFlow = () => {\n  const events = useSampleEvents();\n  const { i18n } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScheduleView\n      initialView=\"timeGridDay\" editable={false} selectable={false}\n      events={events}\n      locale={i18n.language}\n    />\n  );\n};",
+          "template": [
+            "const InFlow = () => {\n  const events = useSampleEvents();\n  const { i18n } = useTranslation(ALL_NAMESPACES);\n  return (\n    <ScheduleView",
+            {
+              "kind": "attr",
+              "arg": "initialView",
+              "text": "\n      initialView=\"timeGridDay\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "editable",
+              "text": " editable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectable",
+              "text": " selectable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "locale",
+                "initialView",
+                "editable",
+                "selectable"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      events={events}\n      locale={i18n.language}\n    />\n  );\n};"
+          ],
+          "description": "T189: 親に px の高さを渡さない。流れに置く既定経路。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

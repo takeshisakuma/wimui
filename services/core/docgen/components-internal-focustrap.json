@@ -1,0 +1,159 @@
+{
+  "components": {
+    "components-internal-focustrap": {
+      "id": "components-internal-focustrap",
+      "path": "./stories/overlay/FocusTrap/FocusTrap.stories.tsx",
+      "name": "FocusTrap",
+      "description": "Utility component that keeps focus inside a region.\nUsed by dialogs, modals, and similar overlays.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FocusTrap",
+        "exportName": "FocusTrap",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to trap focus within.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusTrapProps",
+              "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the trap is active.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "FocusTrapProps",
+              "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+              }
+            ]
+          },
+          "initialFocus": {
+            "name": "initialFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to move focus into the trap when it becomes active. Focus goes to\nthe element marked with `data-autofocus` (e.g. the cancel button of a\ndestructive confirmation), or to the first focusable element when nothing\nis marked.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "FocusTrapProps",
+              "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusTrapProps",
+              "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/FocusTrap/FocusTrap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content to trap focus within.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "Whether the trap is active.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "initialFocus": {
+          "name": "initialFocus",
+          "description": "Whether to move focus into the trap when it becomes active. Focus goes to\nthe element marked with `data-autofocus` (e.g. the cancel button of a\ndestructive confirmation), or to the first focusable element when nothing\nis marked.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

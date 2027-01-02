@@ -1,0 +1,428 @@
+{
+  "components": {
+    "components-visualization-sparkline": {
+      "id": "components-visualization-sparkline",
+      "path": "./stories/charts/Sparkline/Sparkline.stories.tsx",
+      "name": "Sparkline",
+      "description": "Sparkline is a tiny, axis-free chart for embedding a trend inline — inside a\ntable cell, a Stats tile, or a Leaderboard row — where the shape matters more\nthan exact values.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Sparkline",
+        "exportName": "Sparkline",
+        "filePath": "src/components/charts/Sparkline/Sparkline.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "Sequence of values to plot, in order",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"line\" | \"area\" | \"bar\"",
+              "value": [
+                {
+                  "value": "\"line\""
+                },
+                {
+                  "value": "\"area\""
+                },
+                {
+                  "value": "\"bar\""
+                }
+              ]
+            },
+            "description": "Visual form of the sparkline",
+            "defaultValue": {
+              "value": "\"line\""
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the sparkline (number in px, or a CSS value such as \"100%\")",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of the sparkline in px",
+            "defaultValue": {
+              "value": "24"
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Stroke/fill color (defaults to the primary chart color)",
+            "defaultValue": {
+              "value": "\"var(--wim-color-chart-primary)\""
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "strokeWidth": {
+            "name": "strokeWidth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Stroke width for line and area types",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "showLastDot": {
+            "name": "showLastDot",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to emphasize the last data point with a dot (line and area only)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Lower bound of the y-axis domain (defaults to the data minimum)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Upper bound of the y-axis domain (defaults to the data maximum)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label describing the trend; when omitted the sparkline is hidden from assistive tech",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "SparklineProps",
+              "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SparklineProps",
+                "fileName": "src/components/charts/Sparkline/Sparkline.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Sequence of values to plot, in order",
+          "type": {
+            "required": true,
+            "raw": "number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Visual form of the sparkline",
+          "type": {
+            "required": false,
+            "raw": "\"line\" | \"area\" | \"bar\"",
+            "name": "enum",
+            "value": [
+              "line",
+              "area",
+              "bar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"line\" | \"area\" | \"bar\""
+            },
+            "defaultValue": {
+              "summary": "\"line\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the sparkline (number in px, or a CSS value such as \"100%\")",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the sparkline in px",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "24"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Stroke/fill color (defaults to the primary chart color)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"var(--wim-color-chart-primary)\""
+            }
+          }
+        },
+        "strokeWidth": {
+          "name": "strokeWidth",
+          "description": "Stroke width for line and area types",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "showLastDot": {
+          "name": "showLastDot",
+          "description": "Whether to emphasize the last data point with a dot (line and area only)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Lower bound of the y-axis domain (defaults to the data minimum)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Upper bound of the y-axis domain (defaults to the data maximum)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible label describing the trend; when omitted the sparkline is hidden from assistive tech",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

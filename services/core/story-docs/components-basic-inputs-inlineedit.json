@@ -1,0 +1,113 @@
+{
+  "components": {
+    "components-basic-inputs-inlineedit": {
+      "id": "components-basic-inputs-inlineedit",
+      "name": "InlineEdit",
+      "path": "./stories/form/InlineEdit/InlineEdit.stories.tsx",
+      "import": "import { InlineEdit } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-inlineedit--default": {
+          "id": "components-basic-inputs-inlineedit--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InlineEdit\n      defaultValue={t(\"story.inlineedit_default_value\")}\n      placeholder={t(\"story.inlineedit_placeholder_edit\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InlineEdit",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      defaultValue={t(\"story.inlineedit_default_value\")}\n      placeholder={t(\"story.inlineedit_placeholder_edit\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-inlineedit--empty": {
+          "id": "components-basic-inputs-inlineedit--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit placeholder={t(\"story.inlineedit_placeholder_enter\")} />;\n};",
+          "template": [
+            "const Empty = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placeholder={t(\"story.inlineedit_placeholder_enter\")} />;\n};"
+          ]
+        },
+        "components-basic-inputs-inlineedit--disabled": {
+          "id": "components-basic-inputs-inlineedit--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit\n    defaultValue={t(\"story.inlineedit_disabled_value\")}\n    disabled\n  />;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    defaultValue={t(\"story.inlineedit_disabled_value\")}\n    disabled\n  />;\n};"
+          ]
+        },
+        "components-basic-inputs-inlineedit--full-width": {
+          "id": "components-basic-inputs-inlineedit--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit\n    defaultValue={t(\"story.inlineedit_fullwidth_value\")}\n    fullWidth\n  />;\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InlineEdit",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    defaultValue={t(\"story.inlineedit_fullwidth_value\")}\n    fullWidth\n  />;\n};"
+          ]
+        },
+        "components-basic-inputs-inlineedit--controlled": {
+          "id": "components-basic-inputs-inlineedit--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(t(\"story.inlineedit_controlled_value\"));\n  return (\n    <InlineEdit\n      value={value}\n      onChange={setValue}\n      onSave={(val) => console.log(\"Saved:\", val)}\n    />\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(t(\"story.inlineedit_controlled_value\"));\n  return (\n    <InlineEdit",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "onSave"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={setValue}\n      onSave={(val) => console.log(\"Saved:\", val)}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

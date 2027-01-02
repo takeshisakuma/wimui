@@ -1,0 +1,174 @@
+{
+  "components": {
+    "components-basic-inputs-otpinput": {
+      "id": "components-basic-inputs-otpinput",
+      "name": "OtpInput",
+      "path": "./stories/form/OtpInput/OtpInput.stories.tsx",
+      "import": "import { OtpInput } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-otpinput--default": {
+          "id": "components-basic-inputs-otpinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput disabled={false} length={4} labels={labels} />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "length",
+              "text": " length={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "labels",
+                "disabled",
+                "length"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " labels={labels} />;\n};"
+          ]
+        },
+        "components-basic-inputs-otpinput--length-6": {
+          "id": "components-basic-inputs-otpinput--length-6",
+          "name": "Length 6",
+          "snippet": "const Length6 = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput disabled={false} length={6} labels={labels} />;\n};",
+          "template": [
+            "const Length6 = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "length",
+              "text": " length={6}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "labels",
+                "disabled",
+                "length"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " labels={labels} />;\n};"
+          ]
+        },
+        "components-basic-inputs-otpinput--disabled": {
+          "id": "components-basic-inputs-otpinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput disabled length={4} value=\"1234\" labels={labels} />;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "length",
+              "text": " length={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"1234\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "labels",
+                "disabled",
+                "length",
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " labels={labels} />;\n};"
+          ]
+        },
+        "components-basic-inputs-otpinput--danger": {
+          "id": "components-basic-inputs-otpinput--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput\n    disabled={false}\n    length={6}\n    error=\"Invalid code\"\n    value=\"123456\"\n    labels={labels}\n  />;\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(\"form\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return <OtpInput",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "length",
+              "text": "\n    length={6}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Invalid code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"123456\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "labels",
+                "disabled",
+                "length",
+                "error",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    labels={labels}\n  />;\n};"
+          ]
+        },
+        "components-basic-inputs-otpinput--controlled": {
+          "id": "components-basic-inputs-otpinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return (\n    <div>\n      <OtpInput value={value} onChange={setValue} length={6} labels={labels} />\n      <p style={{ marginTop: \"1rem\" }}>\n        {t(\"story.otp_current_value\")}: {value}\n      </p>\n      <button onClick={() => setValue(\"\")} style={{ marginTop: \"0.5rem\", color: \"var(--wim-color-text-primary)\", backgroundColor: \"var(--wim-color-surface)\", border: \"1px solid var(--wim-color-border)\" }}>\n        {t(\"story.otp_clear\")}\n      </button>\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"\");\n  const labels = {\n    digitAriaLabel: (index: number) => t(\"form:otp.digit\", { index }),\n  };\n  return (\n    <div>\n      <OtpInput value={value} onChange={setValue} length={6} labels={labels} />\n      <p style={{ marginTop: \"1rem\" }}>\n        {t(\"story.otp_current_value\")}: {value}\n      </p>\n      <button onClick={() => setValue(\"\")} style={{ marginTop: \"0.5rem\", color: \"var(--wim-color-text-primary)\", backgroundColor: \"var(--wim-color-surface)\", border: \"1px solid var(--wim-color-border)\" }}>\n        {t(\"story.otp_clear\")}\n      </button>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

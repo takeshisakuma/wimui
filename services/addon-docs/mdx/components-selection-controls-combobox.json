@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-selection-controls-combobox": {
+      "id": "components-selection-controls-combobox",
+      "name": "components-selection-controls-combobox",
+      "docs": {
+        "components-selection-controls-combobox--docs": {
+          "id": "components-selection-controls-combobox--docs",
+          "name": "Docs",
+          "path": "./stories/form/Combobox/Combobox.mdx",
+          "title": "Components/Selection Controls/Combobox",
+          "content": "import {\n  Meta,\n  Title,\n  Primary,\n  Stories,\n  Canvas,\n} from \"@storybook/addon-docs/blocks\";\nimport * as ComboboxStories from \"./Combobox.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={ComboboxStories} />\n\n<Title />\n<p\n  style={{\n    margin: \"0 0 16px 0\",\n    fontSize: \"var(--wim-font-size-lg)\",\n    lineHeight: \"var(--wim-line-height-loose)\",\n    color: \"var(--wim-color-text-secondary)\",\n  }}\n>\n  <T k=\"doc.combobox_title\" />\n</p>\n\n<p><T k=\"doc.combobox_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.combobox_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.combobox_choice_matrix_desc\" /></p>\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>Combobox</b></td>\n      <td><T k=\"doc.combobox_choice_combobox_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Select</b></td>\n      <td><T k=\"doc.combobox_choice_select_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"Combobox\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.combobox_a11y_autocomplete\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_form_title\" /></strong></td>\n      <td><T k=\"doc.combobox_scenario_tag\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_ec_title\" /></strong></td>\n      <td><T k=\"doc.combobox_scenario_address\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.combobox_best_practice_1\" /></li>\n  <li><T k=\"doc.combobox_best_practice_2\" /></li>\n  <li><T k=\"doc.combobox_best_practice_3\" /></li>\n</ul>\n\n<Primary />\n\n<Docgen componentName=\"Combobox\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.combobox_keyboard_desc\" /></p>\n\n<Docgen componentName=\"Combobox\" section=\"i18n\" />\n\n<Docgen componentName=\"Combobox\" section=\"test\" />\n\n<Docgen componentName=\"Combobox\" section=\"props\" />\n\n<Stories />\n",
+          "summary": "## ## Combobox Select ## ## ## ##"
+        }
+      }
+    }
+  }
+}

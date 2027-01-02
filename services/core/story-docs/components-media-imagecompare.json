@@ -1,0 +1,175 @@
+{
+  "components": {
+    "components-media-imagecompare": {
+      "id": "components-media-imagecompare",
+      "name": "ImageCompare",
+      "path": "./stories/media/ImageCompare/ImageCompare.stories.tsx",
+      "import": "import { ImageCompare } from 'wimui';",
+      "stories": {
+        "components-media-imagecompare--default": {
+          "id": "components-media-imagecompare--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { before, beforeAlt, afterAlt } = useDemo();\n  return <ImageCompare\n    after=\"./demo/lightbox_1.png\"\n    width=\"min(480px, 100vw - 2rem)\"\n    height={300}\n    before={before}\n    beforeAlt={beforeAlt}\n    afterAlt={afterAlt}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { before, beforeAlt, afterAlt } = useDemo();\n  return <ImageCompare",
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after=\"./demo/lightbox_1.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"min(480px, 100vw - 2rem)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={300}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "beforeAlt",
+                "afterAlt",
+                "after",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    before={before}\n    beforeAlt={beforeAlt}\n    afterAlt={afterAlt}\n  />;\n};"
+          ]
+        },
+        "components-media-imagecompare--with-labels": {
+          "id": "components-media-imagecompare--with-labels",
+          "name": "With Labels",
+          "snippet": "const WithLabels = () => {\n  const demo = useDemo();\n  return <ImageCompare\n    after=\"./demo/lightbox_1.png\"\n    width=\"min(480px, 100vw - 2rem)\"\n    height={300}\n    {...demo}\n  />;\n};",
+          "template": [
+            "const WithLabels = () => {\n  const demo = useDemo();\n  return <ImageCompare",
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after=\"./demo/lightbox_1.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"min(480px, 100vw - 2rem)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={300}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "after",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    {...demo}\n  />;\n};"
+          ]
+        },
+        "components-media-imagecompare--vertical": {
+          "id": "components-media-imagecompare--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n  const demo = useDemo();\n  return <ImageCompare\n    after=\"./demo/lightbox_1.png\"\n    width=\"min(480px, 100vw - 2rem)\"\n    height={300}\n    {...demo}\n    orientation=\"vertical\"\n  />;\n};",
+          "template": [
+            "const Vertical = () => {\n  const demo = useDemo();\n  return <ImageCompare",
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after=\"./demo/lightbox_1.png\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"min(480px, 100vw - 2rem)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={300}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "after",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    {...demo}\n    orientation=\"vertical\"\n  />;\n};"
+          ]
+        },
+        "components-media-imagecompare--controlled": {
+          "id": "components-media-imagecompare--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const demo = useDemo();\n  const [pos, setPos] = useState(30);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\", alignItems: \"center\" }}>\n      <ImageCompare\n        after=\"./demo/lightbox_1.png\"\n        width=\"min(480px, 100vw - 2rem)\"\n        height={300}\n        {...demo}\n        position={pos}\n        onPositionChange={setPos}\n      />\n      <input\n        type=\"range\"\n        min={0}\n        max={100}\n        value={pos}\n        onChange={(e) => setPos(Number(e.target.value))}\n        aria-label={t(\"story.imagecompare_position_label\")}\n        // `input[type=range]` は既定で `margin: 2px` を持つので、幅を目一杯に\n        // するとその 4px だけページがはみ出す（T218・実測 +4px）。\n        // **margin を消すと 1280px の描画も変わる**（VRT が 2 枚落ちた）ので、\n        // 消さずに**その 4px を幅から引く**。1280px では 480px のまま。\n        style={{ width: \"min(480px, 100vw - 2rem - 4px)\" }}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const demo = useDemo();\n  const [pos, setPos] = useState(30);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"12px\", alignItems: \"center\" }}>\n      <ImageCompare",
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n        after=\"./demo/lightbox_1.png\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width=\"min(480px, 100vw - 2rem)\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n        height={300}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "onPositionChange",
+                "after",
+                "width",
+                "height"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        {...demo}\n        position={pos}\n        onPositionChange={setPos}\n      />\n      <input\n        type=\"range\"\n        min={0}\n        max={100}\n        value={pos}\n        onChange={(e) => setPos(Number(e.target.value))}\n        aria-label={t(\"story.imagecompare_position_label\")}\n        // `input[type=range]` は既定で `margin: 2px` を持つので、幅を目一杯に\n        // するとその 4px だけページがはみ出す（T218・実測 +4px）。\n        // **margin を消すと 1280px の描画も変わる**（VRT が 2 枚落ちた）ので、\n        // 消さずに**その 4px を幅から引く**。1280px では 480px のまま。\n        style={{ width: \"min(480px, 100vw - 2rem - 4px)\" }}\n      />\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

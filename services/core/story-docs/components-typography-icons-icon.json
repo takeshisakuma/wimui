@@ -1,0 +1,389 @@
+{
+  "components": {
+    "components-typography-icons-icon": {
+      "id": "components-typography-icons-icon",
+      "name": "Icon",
+      "path": "./stories/media/Icon/Icon.stories.tsx",
+      "import": "import { Icon } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-typography-icons-icon--sizes": {
+          "id": "components-typography-icons-icon--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div style={{ display: \"flex\", alignItems: \"end\", gap: \"var(--wim-spacing-lg)\" }}>\n    {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"2xl\", \"3xl\", \"4xl\", \"5xl\"] as const).map((size) => (\n      <Icon key={size} name=\"SquareIcon\" size={size} color=\"primary\" />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div style={{ display: \"flex\", alignItems: \"end\", gap: \"var(--wim-spacing-lg)\" }}>\n    {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\", \"2xl\", \"3xl\", \"4xl\", \"5xl\"] as const).map((size) => (\n      <Icon key={size} name=\"SquareIcon\" size={size} color=\"primary\" />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-square-icon": {
+          "id": "components-typography-icons-icon--medium-square-icon",
+          "name": "Medium Square Icon",
+          "snippet": "const MediumSquareIcon = () => (\n  <Icon onClick={fn()} name=\"SquareIcon\" size=\"md\" color=\"primary\" />\n);",
+          "template": [
+            "const MediumSquareIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"SquareIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-circle-icon": {
+          "id": "components-typography-icons-icon--medium-circle-icon",
+          "name": "Medium Circle Icon",
+          "snippet": "const MediumCircleIcon = () => (\n  <Icon onClick={fn()} name=\"CircleIcon\" size=\"lg\" color=\"danger\" />\n);",
+          "template": [
+            "const MediumCircleIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"CircleIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-loading-icon": {
+          "id": "components-typography-icons-icon--medium-loading-icon",
+          "name": "Medium Loading Icon",
+          "snippet": "const MediumLoadingIcon = () => (\n  <Icon onClick={fn()} name=\"LoadingIcon\" size=\"lg\" color=\"primary\" />\n);",
+          "template": [
+            "const MediumLoadingIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"LoadingIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-external-link-icon": {
+          "id": "components-typography-icons-icon--medium-external-link-icon",
+          "name": "Medium External Link Icon",
+          "snippet": "const MediumExternalLinkIcon = () => (\n  <Icon onClick={fn()} name=\"ExternalLinkIcon\" size=\"md\" color=\"primary\" />\n);",
+          "template": [
+            "const MediumExternalLinkIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"ExternalLinkIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-spinner-icon": {
+          "id": "components-typography-icons-icon--medium-spinner-icon",
+          "name": "Medium Spinner Icon",
+          "snippet": "const MediumSpinnerIcon = () => (\n  <Icon onClick={fn()} name=\"SpinnerIcon\" size=\"lg\" color=\"primary\" />\n);",
+          "template": [
+            "const MediumSpinnerIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"SpinnerIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-more-horizontal-icon": {
+          "id": "components-typography-icons-icon--medium-more-horizontal-icon",
+          "name": "Medium More Horizontal Icon",
+          "snippet": "const MediumMoreHorizontalIcon = () => (\n  <Icon onClick={fn()} name=\"MoreHorizontalIcon\" size=\"md\" color=\"primary\" />\n);",
+          "template": [
+            "const MediumMoreHorizontalIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"MoreHorizontalIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-thumb-up-icon": {
+          "id": "components-typography-icons-icon--medium-thumb-up-icon",
+          "name": "Medium Thumb Up Icon",
+          "snippet": "const MediumThumbUpIcon = () => (\n  <Icon onClick={fn()} name=\"ThumbUpIcon\" size=\"md\" color=\"success\" />\n);",
+          "template": [
+            "const MediumThumbUpIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"ThumbUpIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-typography-icons-icon--medium-thumb-down-icon": {
+          "id": "components-typography-icons-icon--medium-thumb-down-icon",
+          "name": "Medium Thumb Down Icon",
+          "snippet": "const MediumThumbDownIcon = () => (\n  <Icon onClick={fn()} name=\"ThumbDownIcon\" size=\"md\" color=\"danger\" />\n);",
+          "template": [
+            "const MediumThumbDownIcon = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"ThumbDownIcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "name",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

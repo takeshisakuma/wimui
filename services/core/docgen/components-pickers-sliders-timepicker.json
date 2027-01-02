@@ -1,0 +1,1281 @@
+{
+  "components": {
+    "components-pickers-sliders-timepicker": {
+      "id": "components-pickers-sliders-timepicker",
+      "path": "./stories/form/TimePicker/TimePicker.stories.tsx",
+      "name": "TimePicker",
+      "description": "Component for selecting a time.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimePicker",
+        "exportName": "TimePicker",
+        "filePath": "src/index.ts",
+        "props": {
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Semantic intent of the field (e.g. error state)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outline\" | \"ghost\"",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                }
+              ]
+            },
+            "description": "Visual style variant of the field",
+            "defaultValue": {
+              "value": "\"outline\""
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to take full width of parent",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "leftIcon": {
+            "name": "leftIcon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+              "value": [
+                {
+                  "value": "\"AlertCircleIcon\""
+                },
+                {
+                  "value": "\"AlertTriangleIcon\""
+                },
+                {
+                  "value": "\"AlignJustifyIcon\""
+                },
+                {
+                  "value": "\"ArrowDownIcon\""
+                },
+                {
+                  "value": "\"ArrowLeftIcon\""
+                },
+                {
+                  "value": "\"ArrowRightIcon\""
+                },
+                {
+                  "value": "\"ArrowUpIcon\""
+                },
+                {
+                  "value": "\"BellIcon\""
+                },
+                {
+                  "value": "\"BoldIcon\""
+                },
+                {
+                  "value": "\"CalendarIcon\""
+                },
+                {
+                  "value": "\"ChartIcon\""
+                },
+                {
+                  "value": "\"CheckCircleIcon\""
+                },
+                {
+                  "value": "\"CheckIcon\""
+                },
+                {
+                  "value": "\"ChevronDownIcon\""
+                },
+                {
+                  "value": "\"ChevronLeftIcon\""
+                },
+                {
+                  "value": "\"ChevronRightIcon\""
+                },
+                {
+                  "value": "\"ChevronUpIcon\""
+                },
+                {
+                  "value": "\"CircleIcon\""
+                },
+                {
+                  "value": "\"ClockIcon\""
+                },
+                {
+                  "value": "\"CloseIcon\""
+                },
+                {
+                  "value": "\"CloseSmallIcon\""
+                },
+                {
+                  "value": "\"ColumnsIcon\""
+                },
+                {
+                  "value": "\"CopyIcon\""
+                },
+                {
+                  "value": "\"CreditCardIcon\""
+                },
+                {
+                  "value": "\"DocumentIcon\""
+                },
+                {
+                  "value": "\"DownloadIcon\""
+                },
+                {
+                  "value": "\"EditIcon\""
+                },
+                {
+                  "value": "\"EmailIcon\""
+                },
+                {
+                  "value": "\"EraserIcon\""
+                },
+                {
+                  "value": "\"ExternalLinkIcon\""
+                },
+                {
+                  "value": "\"EyeIcon\""
+                },
+                {
+                  "value": "\"EyeOffIcon\""
+                },
+                {
+                  "value": "\"FilterIcon\""
+                },
+                {
+                  "value": "\"GridIcon\""
+                },
+                {
+                  "value": "\"GripVerticalIcon\""
+                },
+                {
+                  "value": "\"HelpCircleIcon\""
+                },
+                {
+                  "value": "\"HomeIcon\""
+                },
+                {
+                  "value": "\"HourglassIcon\""
+                },
+                {
+                  "value": "\"ImageIcon\""
+                },
+                {
+                  "value": "\"InfoCircleIcon\""
+                },
+                {
+                  "value": "\"ItalicIcon\""
+                },
+                {
+                  "value": "\"LinkIcon\""
+                },
+                {
+                  "value": "\"ListIcon\""
+                },
+                {
+                  "value": "\"ListOrderedIcon\""
+                },
+                {
+                  "value": "\"LoadingIcon\""
+                },
+                {
+                  "value": "\"LogInIcon\""
+                },
+                {
+                  "value": "\"LogOutIcon\""
+                },
+                {
+                  "value": "\"MaximizeIcon\""
+                },
+                {
+                  "value": "\"MenuIcon\""
+                },
+                {
+                  "value": "\"MinimizeIcon\""
+                },
+                {
+                  "value": "\"MinusIcon\""
+                },
+                {
+                  "value": "\"MonitorIcon\""
+                },
+                {
+                  "value": "\"MoonIcon\""
+                },
+                {
+                  "value": "\"MoreHorizontalIcon\""
+                },
+                {
+                  "value": "\"MoreVerticalIcon\""
+                },
+                {
+                  "value": "\"MuteIcon\""
+                },
+                {
+                  "value": "\"PaperclipIcon\""
+                },
+                {
+                  "value": "\"PauseIcon\""
+                },
+                {
+                  "value": "\"PdfIcon\""
+                },
+                {
+                  "value": "\"PhoneIcon\""
+                },
+                {
+                  "value": "\"PipIcon\""
+                },
+                {
+                  "value": "\"PlayIcon\""
+                },
+                {
+                  "value": "\"PlusIcon\""
+                },
+                {
+                  "value": "\"ProjectIcon\""
+                },
+                {
+                  "value": "\"RefreshIcon\""
+                },
+                {
+                  "value": "\"RepeatIcon\""
+                },
+                {
+                  "value": "\"SearchIcon\""
+                },
+                {
+                  "value": "\"SendIcon\""
+                },
+                {
+                  "value": "\"SettingsIcon\""
+                },
+                {
+                  "value": "\"ShareIcon\""
+                },
+                {
+                  "value": "\"ShuffleIcon\""
+                },
+                {
+                  "value": "\"SkipBackIcon\""
+                },
+                {
+                  "value": "\"SkipForwardIcon\""
+                },
+                {
+                  "value": "\"SmartphoneIcon\""
+                },
+                {
+                  "value": "\"SpinnerIcon\""
+                },
+                {
+                  "value": "\"SquareIcon\""
+                },
+                {
+                  "value": "\"StarIcon\""
+                },
+                {
+                  "value": "\"StrikethroughIcon\""
+                },
+                {
+                  "value": "\"SunIcon\""
+                },
+                {
+                  "value": "\"ThumbDownIcon\""
+                },
+                {
+                  "value": "\"ThumbUpIcon\""
+                },
+                {
+                  "value": "\"TrashIcon\""
+                },
+                {
+                  "value": "\"UnderlineIcon\""
+                },
+                {
+                  "value": "\"UnlinkIcon\""
+                },
+                {
+                  "value": "\"UploadIcon\""
+                },
+                {
+                  "value": "\"UserIcon\""
+                },
+                {
+                  "value": "\"VideoIcon\""
+                },
+                {
+                  "value": "\"VolumeIcon\""
+                }
+              ]
+            },
+            "description": "Icon name to display on the left side",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "leftIconColor": {
+            "name": "leftIconColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the left icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "rightIconColor": {
+            "name": "rightIconColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the right icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "onLeftIconClick": {
+            "name": "onLeftIconClick",
+            "required": false,
+            "type": {
+              "name": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            },
+            "description": "Callback when the left icon is clicked (renders the icon as a button)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "onRightIconClick": {
+            "name": "onRightIconClick",
+            "required": false,
+            "type": {
+              "name": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            },
+            "description": "Callback when the right icon is clicked (renders the icon as a button)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "allowClear": {
+            "name": "allowClear",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a clear button when value is present",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/TimePicker/TimePicker.tsx"
+              }
+            ]
+          },
+          "showPasswordToggle": {
+            "name": "showPasswordToggle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the visibility toggle when type is \"password\"",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "rightIconClassName": {
+            "name": "rightIconClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class name for the right icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "rightIconRotated": {
+            "name": "rightIconRotated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to rotate the right icon 180 degrees (e.g. for an open state)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Fixed width of the field (width token, CSS value, or number in px)",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field label",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the required indicator",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Layout direction of label and field",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "inputClassName": {
+            "name": "inputClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class name for the inner input element",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "showPasswordAriaLabel": {
+            "name": "showPasswordAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aria label for the show-password toggle",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "hidePasswordAriaLabel": {
+            "name": "hidePasswordAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aria label for the hide-password toggle",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "rightIconAriaLabel": {
+            "name": "rightIconAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aria label for the right icon button",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "rightIconDecorative": {
+            "name": "rightIconDecorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Treats the clickable right icon as a pointer-only affordance: it stays\nclickable but leaves the tab order and is hidden from assistive technology.\nUse it when the field already does the same thing from the keyboard.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "suffix": {
+            "name": "suffix",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Static text shown after the field, inside the same shell — a unit such as\n`kg`, `%` or `円`. It is announced with the field via `aria-describedby`,\nso the unit does not have to be repeated in the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "styles": {
+            "name": "styles",
+            "required": false,
+            "type": {
+              "name": "{ root?: string | undefined; inner?: string | undefined; icon?: string | undefined; icons?: string | undefined; iconItem?: string | undefined; iconButton?: string | undefined; }"
+            },
+            "description": "Custom styles for internal parts",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/form/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/form/Input/Input.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 307
+          }
+        ]
+      },
+      "argTypes": {
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent of the field (e.g. error state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style variant of the field",
+          "type": {
+            "required": false,
+            "raw": "\"outline\" | \"ghost\"",
+            "name": "enum",
+            "value": [
+              "outline",
+              "ghost"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"ghost\""
+            },
+            "defaultValue": {
+              "summary": "\"outline\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "Whether to take full width of parent",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "leftIcon": {
+          "name": "leftIcon",
+          "description": "Icon name to display on the left side",
+          "type": {
+            "required": false,
+            "raw": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\"",
+            "name": "enum",
+            "value": [
+              "AlertCircleIcon",
+              "AlertTriangleIcon",
+              "AlignJustifyIcon",
+              "ArrowDownIcon",
+              "ArrowLeftIcon",
+              "ArrowRightIcon",
+              "ArrowUpIcon",
+              "BellIcon",
+              "BoldIcon",
+              "CalendarIcon",
+              "ChartIcon",
+              "CheckCircleIcon",
+              "CheckIcon",
+              "ChevronDownIcon",
+              "ChevronLeftIcon",
+              "ChevronRightIcon",
+              "ChevronUpIcon",
+              "CircleIcon",
+              "ClockIcon",
+              "CloseIcon",
+              "CloseSmallIcon",
+              "ColumnsIcon",
+              "CopyIcon",
+              "CreditCardIcon",
+              "DocumentIcon",
+              "DownloadIcon",
+              "EditIcon",
+              "EmailIcon",
+              "EraserIcon",
+              "ExternalLinkIcon",
+              "EyeIcon",
+              "EyeOffIcon",
+              "FilterIcon",
+              "GridIcon",
+              "GripVerticalIcon",
+              "HelpCircleIcon",
+              "HomeIcon",
+              "HourglassIcon",
+              "ImageIcon",
+              "InfoCircleIcon",
+              "ItalicIcon",
+              "LinkIcon",
+              "ListIcon",
+              "ListOrderedIcon",
+              "LoadingIcon",
+              "LogInIcon",
+              "LogOutIcon",
+              "MaximizeIcon",
+              "MenuIcon",
+              "MinimizeIcon",
+              "MinusIcon",
+              "MonitorIcon",
+              "MoonIcon",
+              "MoreHorizontalIcon",
+              "MoreVerticalIcon",
+              "MuteIcon",
+              "PaperclipIcon",
+              "PauseIcon",
+              "PdfIcon",
+              "PhoneIcon",
+              "PipIcon",
+              "PlayIcon",
+              "PlusIcon",
+              "ProjectIcon",
+              "RefreshIcon",
+              "RepeatIcon",
+              "SearchIcon",
+              "SendIcon",
+              "SettingsIcon",
+              "ShareIcon",
+              "ShuffleIcon",
+              "SkipBackIcon",
+              "SkipForwardIcon",
+              "SmartphoneIcon",
+              "SpinnerIcon",
+              "SquareIcon",
+              "StarIcon",
+              "StrikethroughIcon",
+              "SunIcon",
+              "ThumbDownIcon",
+              "ThumbUpIcon",
+              "TrashIcon",
+              "UnderlineIcon",
+              "UnlinkIcon",
+              "UploadIcon",
+              "UserIcon",
+              "VideoIcon",
+              "VolumeIcon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"AlertCircleIcon\" | \"AlertTriangleIcon\" | \"AlignJustifyIcon\" | \"ArrowDownIcon\" | \"ArrowLeftIcon\" | \"ArrowRightIcon\" | \"ArrowUpIcon\" | \"BellIcon\" | \"BoldIcon\" | \"CalendarIcon\" | \"ChartIcon\" | \"CheckCircleIcon\" | \"CheckIcon\" | \"ChevronDownIcon\" | \"ChevronLeftIcon\" | \"ChevronRightIcon\" | \"ChevronUpIcon\" | \"CircleIcon\" | \"ClockIcon\" | \"CloseIcon\" | \"CloseSmallIcon\" | \"ColumnsIcon\" | \"CopyIcon\" | \"CreditCardIcon\" | \"DocumentIcon\" | \"DownloadIcon\" | \"EditIcon\" | \"EmailIcon\" | \"EraserIcon\" | \"ExternalLinkIcon\" | \"EyeIcon\" | \"EyeOffIcon\" | \"FilterIcon\" | \"GridIcon\" | \"GripVerticalIcon\" | \"HelpCircleIcon\" | \"HomeIcon\" | \"HourglassIcon\" | \"ImageIcon\" | \"InfoCircleIcon\" | \"ItalicIcon\" | \"LinkIcon\" | \"ListIcon\" | \"ListOrderedIcon\" | \"LoadingIcon\" | \"LogInIcon\" | \"LogOutIcon\" | \"MaximizeIcon\" | \"MenuIcon\" | \"MinimizeIcon\" | \"MinusIcon\" | \"MonitorIcon\" | \"MoonIcon\" | \"MoreHorizontalIcon\" | \"MoreVerticalIcon\" | \"MuteIcon\" | \"PaperclipIcon\" | \"PauseIcon\" | \"PdfIcon\" | \"PhoneIcon\" | \"PipIcon\" | \"PlayIcon\" | \"PlusIcon\" | \"ProjectIcon\" | \"RefreshIcon\" | \"RepeatIcon\" | \"SearchIcon\" | \"SendIcon\" | \"SettingsIcon\" | \"ShareIcon\" | \"ShuffleIcon\" | \"SkipBackIcon\" | \"SkipForwardIcon\" | \"SmartphoneIcon\" | \"SpinnerIcon\" | \"SquareIcon\" | \"StarIcon\" | \"StrikethroughIcon\" | \"SunIcon\" | \"ThumbDownIcon\" | \"ThumbUpIcon\" | \"TrashIcon\" | \"UnderlineIcon\" | \"UnlinkIcon\" | \"UploadIcon\" | \"UserIcon\" | \"VideoIcon\" | \"VolumeIcon\""
+            }
+          }
+        },
+        "leftIconColor": {
+          "name": "leftIconColor",
+          "description": "Color of the left icon",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rightIconColor": {
+          "name": "rightIconColor",
+          "description": "Color of the right icon",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onLeftIconClick": {
+          "name": "onLeftIconClick",
+          "description": "Callback when the left icon is clicked (renders the icon as a button)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "onRightIconClick": {
+          "name": "onRightIconClick",
+          "description": "Callback when the right icon is clicked (renders the icon as a button)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "allowClear": {
+          "name": "allowClear",
+          "description": "Whether to show a clear button when value is present",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showPasswordToggle": {
+          "name": "showPasswordToggle",
+          "description": "Whether to show the visibility toggle when type is \"password\"",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "rightIconClassName": {
+          "name": "rightIconClassName",
+          "description": "Additional class name for the right icon",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rightIconRotated": {
+          "name": "rightIconRotated",
+          "description": "Whether to rotate the right icon 180 degrees (e.g. for an open state)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Fixed width of the field (width token, CSS value, or number in px)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Field label",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether to show the required indicator",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Layout direction of label and field",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            }
+          }
+        },
+        "inputClassName": {
+          "name": "inputClassName",
+          "description": "Additional class name for the inner input element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showPasswordAriaLabel": {
+          "name": "showPasswordAriaLabel",
+          "description": "Aria label for the show-password toggle",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hidePasswordAriaLabel": {
+          "name": "hidePasswordAriaLabel",
+          "description": "Aria label for the hide-password toggle",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rightIconAriaLabel": {
+          "name": "rightIconAriaLabel",
+          "description": "Aria label for the right icon button",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rightIconDecorative": {
+          "name": "rightIconDecorative",
+          "description": "Treats the clickable right icon as a pointer-only affordance: it stays\nclickable but leaves the tab order and is hidden from assistive technology.\nUse it when the field already does the same thing from the keyboard.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "suffix": {
+          "name": "suffix",
+          "description": "Static text shown after the field, inside the same shell — a unit such as\n`kg`, `%` or `円`. It is announced with the field via `aria-describedby`,\nso the unit does not have to be repeated in the label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "styles": {
+          "name": "styles",
+          "description": "Custom styles for internal parts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: string | undefined; inner?: string | undefined; icon?: string | undefined; icons?: string | undefined; iconItem?: string | undefined; iconButton?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: string | undefined; inner?: string | undefined; icon?: string | undefined; icons?: string | undefined; iconItem?: string | undefined; iconButton?: string | undefined; }"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

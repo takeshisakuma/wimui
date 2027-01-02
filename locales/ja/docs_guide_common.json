@@ -1,0 +1,68 @@
+{
+  "a11y": {
+    "guideline_desc": "すべてのユーザーが快適に利用できるように、支援技術や多様な閲覧環境に配慮した設計を行います。"
+  },
+  "cat": {
+    "advanced_inputs": "高度な入力",
+    "ai": "AI",
+    "ai_desc": "AI チャット UI の構築や生成AIの出力を可視化するためのコンポーネント群です。",
+    "alerts": "アラートと通知",
+    "app_shell": "アプリケーションシェル",
+    "basic_inputs": "基本入力",
+    "buttons": "ボタン",
+    "data_containers": "データコンテナ",
+    "data_indicators": "データインジケーター",
+    "data_structures": "データ構造",
+    "docs_only": "ドキュメント補助 (開発者向け)",
+    "form_layout": "フォームレイアウト",
+    "internal": "内部コンポーネント",
+    "layout": "レイアウト",
+    "loading": "ローディング状態",
+    "media": "メディア",
+    "nav_elements": "ナビゲーション要素",
+    "nav_utilities": "ナビゲーションユーティリティ",
+    "navigation": "ナビゲーション",
+    "overlays": "オーバーレイ",
+    "pickers": "ピッカー & スライダー",
+    "selection": "選択コントロール",
+    "typography": "タイポグラフィ & アイコン",
+    "utilities": "ユーティリティ",
+    "visualization": "可視化"
+  },
+  "doc": {
+    "best_practices_title": "ベストプラクティス",
+    "choice_alt_desc": "フル機能が不要な場合は、よりシンプルなネイティブ要素や別のコンポーネントを使用してください。",
+    "choice_alt_title": "代替手段",
+    "choice_self_title": "このコンポーネント",
+    "component": "コンポーネント",
+    "examples_title": "使用例",
+    "global_standards_desc": "WIM UIの基本原則、デザイン哲学、アクセシビリティの基盤仕様については、<a href=\"./?path=/docs/foundation-philosophy--docs\" target=\"_top\">Philosophy</a> を参照してください。",
+    "global_standards_title": "共通設計原則",
+    "guideline_best_practices": "ベストプラクティス",
+    "keyboard_nav_title": "キーボードナビゲーション",
+    "scenario_faq_title": "FAQ",
+    "scenario_icon_title": "アイコン活用",
+    "scenario_nav_title": "ナビゲーション",
+    "scenario_notif_title": "通知",
+    "scenario_pagination_title": "ページネーション",
+    "state": "状態 (State)",
+    "std_summary_desc": "仕様・参照先",
+    "std_summary_item": "項目",
+    "std_summary_title": "標準化サマリー",
+    "table_header_category": "カテゴリ",
+    "table_header_description": "説明",
+    "tokens_title": "デザイン・トークン",
+    "usage_context": "利用シーン",
+    "usage_guidelines_title": "利用ガイドライン",
+    "variant": "バリエーション (Variant)"
+  },
+  "guide": {
+    "do": "よい例 (Do)",
+    "dont": "悪い例 (Don't)"
+  },
+  "table": {
+    "header_component": "コンポーネント",
+    "header_item": "項目",
+    "header_tier": "ティア"
+  }
+}

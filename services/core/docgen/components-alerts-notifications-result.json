@@ -1,0 +1,366 @@
+{
+  "components": {
+    "components-alerts-notifications-result": {
+      "id": "components-alerts-notifications-result",
+      "path": "./stories/feedback/Result/Result.stories.tsx",
+      "name": "Result",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Result",
+        "exportName": "Result",
+        "filePath": "src/index.ts",
+        "props": {
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"danger\" | \"default\" | \"info\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "Semantic intent — determines the icon and color. `default` draws no icon unless `icon` is passed.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"404\" | \"403\" | \"500\"",
+              "value": [
+                {
+                  "value": "\"404\""
+                },
+                {
+                  "value": "\"403\""
+                },
+                {
+                  "value": "\"500\""
+                }
+              ]
+            },
+            "description": "HTTP error status — adds a status-specific CSS class and shows a neutral icon.\nUse for error pages (404, 403, 500).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The description",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "extra": {
+            "name": "extra",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Operating area",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Custom icon",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "iconSurface": {
+            "name": "iconSurface",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Sit the icon on a tinted circle in the intent's colour, instead of drawing it bare.\n\nOff by default so existing pages keep their look. Turn it on when the icon is\nthe page's main visual — a maintenance or error page, where a bare glyph reads\nas an afterthought. The tint comes from `--wim-color-<intent>-subtle`, so it\nfollows the theme and never needs a hand-mixed colour.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The children",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultProps",
+              "fileName": "src/components/feedback/Result/Result.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Result/Result.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "intent": {
+          "name": "intent",
+          "description": "Semantic intent — determines the icon and color. `default` draws no icon unless `icon` is passed.",
+          "type": {
+            "required": false,
+            "raw": "\"danger\" | \"default\" | \"info\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "danger",
+              "default",
+              "info",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"danger\" | \"default\" | \"info\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "HTTP error status — adds a status-specific CSS class and shows a neutral icon.\nUse for error pages (404, 403, 500).",
+          "type": {
+            "required": false,
+            "raw": "\"404\" | \"403\" | \"500\"",
+            "name": "enum",
+            "value": [
+              "404",
+              "403",
+              "500"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"404\" | \"403\" | \"500\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The title",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "The description",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "extra": {
+          "name": "extra",
+          "description": "Operating area",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Custom icon",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "iconSurface": {
+          "name": "iconSurface",
+          "description": "Sit the icon on a tinted circle in the intent's colour, instead of drawing it bare.\n\nOff by default so existing pages keep their look. Turn it on when the icon is\nthe page's main visual — a maintenance or error page, where a bare glyph reads\nas an afterthought. The tint comes from `--wim-color-<intent>-subtle`, so it\nfollows the theme and never needs a hand-mixed colour.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Custom class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The children",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

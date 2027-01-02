@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-data-containers-accordion": {
+      "id": "components-data-containers-accordion",
+      "name": "Accordion",
+      "path": "./stories/data-display/Accordion/Accordion.stories.tsx",
+      "import": "import { Accordion } from 'wimui';",
+      "stories": {
+        "components-data-containers-accordion--single": {
+          "id": "components-data-containers-accordion--single",
+          "name": "Single",
+          "snippet": "const Single = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion type=\"single\" collapsible defaultValue=\"item-1\">\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_1\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_1\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_2\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_2\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-3\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_3\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_3\")}\n        </Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};",
+          "template": [
+            "const Single = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"single\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": " collapsible",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "type",
+                "collapsible",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultValue=\"item-1\">\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_1\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_1\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_2\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_2\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-3\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_3\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_3\")}\n        </Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};"
+          ]
+        },
+        "components-data-containers-accordion--multiple": {
+          "id": "components-data-containers-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion type=\"multiple\">\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_1\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_multiple_1\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_2\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_multiple_2\")}</Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-3\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_3\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_multiple_3\")}</Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};",
+          "template": [
+            "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"multiple\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_1\")}</Accordion.Trigger>\n        <Accordion.Content>\n          {t(\"story.accordion_content_multiple_1\")}\n        </Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_2\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_multiple_2\")}</Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-3\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_3\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_multiple_3\")}</Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};"
+          ]
+        },
+        "components-data-containers-accordion--disabled": {
+          "id": "components-data-containers-accordion--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion>\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_enabled\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_enabled\")}</Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\" disabled>\n        <Accordion.Trigger>{t(\"story.accordion_trigger_disabled\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_disabled\")}</Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Accordion",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Accordion.Item value=\"item-1\">\n        <Accordion.Trigger>{t(\"story.accordion_trigger_enabled\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_enabled\")}</Accordion.Content>\n      </Accordion.Item>\n      <Accordion.Item value=\"item-2\" disabled>\n        <Accordion.Trigger>{t(\"story.accordion_trigger_disabled\")}</Accordion.Trigger>\n        <Accordion.Content>{t(\"story.accordion_content_disabled\")}</Accordion.Content>\n      </Accordion.Item>\n    </Accordion>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

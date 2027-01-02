@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-application-shell-navbar": {
+      "id": "components-application-shell-navbar",
+      "name": "Navbar",
+      "path": "./stories/layout/Navbar/Navbar.stories.tsx",
+      "import": "import { Button, Navbar } from 'wimui';",
+      "stories": {
+        "components-application-shell-navbar--default": {
+          "id": "components-application-shell-navbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_logo\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\" active>\n          {t(\"story.navbar_home\")}\n        </Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_features\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_pricing\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_about\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.navbar_login\")}\n        </Button>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem active>{t(\"story.navbar_home\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_features\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_pricing\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_about\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_login\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar",
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": " bordered",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_logo\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\" active>\n          {t(\"story.navbar_home\")}\n        </Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_features\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_pricing\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_about\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Button variant=\"outline\" size=\"sm\">\n          {t(\"story.navbar_login\")}\n        </Button>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem active>{t(\"story.navbar_home\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_features\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_pricing\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_about\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_login\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};"
+          ]
+        },
+        "components-application-shell-navbar--glass-effect": {
+          "id": "components-application-shell-navbar--glass-effect",
+          "name": "Glass Effect",
+          "snippet": "const GlassEffect = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"400px\",\n        background:\n          \"var(--wim-color-glass-bg)\",\n        position: \"relative\",\n      }}\n    >\n      <Navbar glass fixed fluid style={{ position: \"absolute\" }}>\n        <Navbar.Brand>\n          <span>{t(\"story.navbar_glass_ui\")}</span>\n        </Navbar.Brand>\n        <Navbar.Content justify=\"end\" hiddenOnMobile>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_design\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_components\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_docs\")}</Navbar.Link>\n        </Navbar.Content>\n        <Navbar.Toggle />\n        <Navbar.Menu>\n          <Navbar.MenuItem>{t(\"story.navbar_design\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_components\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_docs\")}</Navbar.MenuItem>\n        </Navbar.Menu>\n      </Navbar>\n      {/* fluid Navbar は左右パディング --wim-spacing-xl で全幅。hero も同じ\n          トークンで揃え、ナビ内容と main 内容の左端を一致させる。 */}\n      <div style={{ paddingTop: \"80px\", paddingLeft: \"var(--wim-spacing-xl)\", color: \"var(--wim-color-text-primary)\" }}>\n        <h1>{t(\"story.navbar_glass_title\")}</h1>\n        <p>{t(\"story.navbar_glass_desc\")}</p>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const GlassEffect = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"400px\",\n        background:\n          \"var(--wim-color-glass-bg)\",\n        position: \"relative\",\n      }}\n    >\n      <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "glass",
+                "fixed",
+                "fluid",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " glass fixed fluid style={{ position: \"absolute\" }}>\n        <Navbar.Brand>\n          <span>{t(\"story.navbar_glass_ui\")}</span>\n        </Navbar.Brand>\n        <Navbar.Content justify=\"end\" hiddenOnMobile>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_design\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_components\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_docs\")}</Navbar.Link>\n        </Navbar.Content>\n        <Navbar.Toggle />\n        <Navbar.Menu>\n          <Navbar.MenuItem>{t(\"story.navbar_design\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_components\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_docs\")}</Navbar.MenuItem>\n        </Navbar.Menu>\n      </Navbar>\n      {/* fluid Navbar は左右パディング --wim-spacing-xl で全幅。hero も同じ\n          トークンで揃え、ナビ内容と main 内容の左端を一致させる。 */}\n      <div style={{ paddingTop: \"80px\", paddingLeft: \"var(--wim-spacing-xl)\", color: \"var(--wim-color-text-primary)\" }}>\n        <h1>{t(\"story.navbar_glass_title\")}</h1>\n        <p>{t(\"story.navbar_glass_desc\")}</p>\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-application-shell-navbar--with-mobile-menu": {
+          "id": "components-application-shell-navbar--with-mobile-menu",
+          "name": "With Mobile Menu",
+          "snippet": "const WithMobileMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_mobile_app\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_overview\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_activity\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem>{t(\"story.navbar_overview\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_activity\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};",
+          "template": [
+            "const WithMobileMenu = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_mobile_app\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_overview\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_activity\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem>{t(\"story.navbar_overview\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_activity\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};"
+          ]
+        },
+        "components-application-shell-navbar--menu-from-left": {
+          "id": "components-application-shell-navbar--menu-from-left",
+          "name": "Menu From Left",
+          "snippet": "const MenuFromLeft = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_mobile_app\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_overview\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_activity\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu position=\"left\">\n        <Navbar.MenuItem>{t(\"story.navbar_overview\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_activity\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};",
+          "template": [
+            "const MenuFromLeft = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_mobile_app\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_overview\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_activity\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu position=\"left\">\n        <Navbar.MenuItem>{t(\"story.navbar_overview\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_activity\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};"
+          ],
+          "description": "左から出す面。引き金も左端へ寄る（composition.md の必須ルール 16）。狭い幅で確かめる。"
+        },
+        "components-application-shell-navbar--centered-links": {
+          "id": "components-application-shell-navbar--centered-links",
+          "name": "Centered Links",
+          "snippet": "const CenteredLinks = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_center\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"center\" hiddenOnMobile>\n        <Navbar.Link href=\"#\" active>\n          {t(\"story.navbar_product\")}\n        </Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_solutions\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_resources\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Button variant=\"ghost\" size=\"sm\">\n          {t(\"story.navbar_signin\")}\n        </Button>\n        <Button variant=\"solid\" size=\"sm\">\n          {t(\"story.navbar_signup\")}\n        </Button>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem active>{t(\"story.navbar_product\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_solutions\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_resources\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_signin\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_signup\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};",
+          "template": [
+            "const CenteredLinks = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bordered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " bordered>\n      <Navbar.Brand>\n        <span>{t(\"story.navbar_center\")}</span>\n      </Navbar.Brand>\n      <Navbar.Content justify=\"center\" hiddenOnMobile>\n        <Navbar.Link href=\"#\" active>\n          {t(\"story.navbar_product\")}\n        </Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_solutions\")}</Navbar.Link>\n        <Navbar.Link href=\"#\">{t(\"story.navbar_resources\")}</Navbar.Link>\n      </Navbar.Content>\n      <Navbar.Content justify=\"end\" hiddenOnMobile>\n        <Button variant=\"ghost\" size=\"sm\">\n          {t(\"story.navbar_signin\")}\n        </Button>\n        <Button variant=\"solid\" size=\"sm\">\n          {t(\"story.navbar_signup\")}\n        </Button>\n      </Navbar.Content>\n      <Navbar.Toggle />\n      <Navbar.Menu>\n        <Navbar.MenuItem active>{t(\"story.navbar_product\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_solutions\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_resources\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_signin\")}</Navbar.MenuItem>\n        <Navbar.MenuItem>{t(\"story.navbar_signup\")}</Navbar.MenuItem>\n      </Navbar.Menu>\n    </Navbar>\n  );\n};"
+          ]
+        },
+        "components-application-shell-navbar--built-in-responsive": {
+          "id": "components-application-shell-navbar--built-in-responsive",
+          "name": "Built In Responsive",
+          "snippet": "const BuiltInResponsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"400px\",\n        position: \"relative\",\n        overflow: \"hidden\",\n        border: \"1px solid var(--wim-color-border)\",\n      }}\n    >\n      <Navbar\n        bordered\n        style={{ position: \"absolute\", top: 0, left: 0, right: 0 }}\n      >\n        <Navbar.Brand>\n          <span>{t(\"story.navbar_responsive\")}</span>\n        </Navbar.Brand>\n        <Navbar.Content justify=\"end\" hiddenOnMobile>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_dashboard\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_settings\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_profile\")}</Navbar.Link>\n        </Navbar.Content>\n        <Navbar.Toggle />\n        <Navbar.Menu>\n          <Navbar.MenuItem>{t(\"story.navbar_dashboard\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_settings\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_profile\")}</Navbar.MenuItem>\n        </Navbar.Menu>\n      </Navbar>\n      <div style={{ padding: \"80px 20px\" }}>\n        <p>{t(\"story.navbar_responsive_info\")}</p>\n        <p>{t(\"story.navbar_responsive_desc\")}</p>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const BuiltInResponsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div\n      style={{\n        height: \"400px\",\n        position: \"relative\",\n        overflow: \"hidden\",\n        border: \"1px solid var(--wim-color-border)\",\n      }}\n    >\n      <Navbar\n        bordered\n        style={{ position: \"absolute\", top: 0, left: 0, right: 0 }}\n      >\n        <Navbar.Brand>\n          <span>{t(\"story.navbar_responsive\")}</span>\n        </Navbar.Brand>\n        <Navbar.Content justify=\"end\" hiddenOnMobile>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_dashboard\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_settings\")}</Navbar.Link>\n          <Navbar.Link href=\"#\">{t(\"story.navbar_profile\")}</Navbar.Link>\n        </Navbar.Content>\n        <Navbar.Toggle />\n        <Navbar.Menu>\n          <Navbar.MenuItem>{t(\"story.navbar_dashboard\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_settings\")}</Navbar.MenuItem>\n          <Navbar.MenuItem>{t(\"story.navbar_profile\")}</Navbar.MenuItem>\n        </Navbar.Menu>\n      </Navbar>\n      <div style={{ padding: \"80px 20px\" }}>\n        <p>{t(\"story.navbar_responsive_info\")}</p>\n        <p>{t(\"story.navbar_responsive_desc\")}</p>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

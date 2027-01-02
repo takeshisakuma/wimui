@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-ai-usagemeter": {
+      "id": "components-ai-usagemeter",
+      "name": "components-ai-usagemeter",
+      "docs": {
+        "components-ai-usagemeter--docs": {
+          "id": "components-ai-usagemeter--docs",
+          "name": "Docs",
+          "path": "./stories/ai/UsageMeter/UsageMeter.mdx",
+          "title": "Components/AI/UsageMeter",
+          "content": "import { Meta, Canvas, Title } from \"@storybook/blocks\";\nimport * as UsageMeterStories from \"./UsageMeter.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={UsageMeterStories} />\n\n<Title />\n\n<p><T k=\"docs_ai:doc.usagemeter_intro\" /></p>\n\n<Canvas of={UsageMeterStories.Default} />\n\n## <T k=\"common:doc.design_intent_title\" />\n\n<p><T k=\"docs_ai:doc.usagemeter_design_intent\" /></p>\n\n## <T k=\"common:doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.usage\" /></th><th><T k=\"common:doc.recommendation\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><T k=\"docs_ai:doc.usagemeter_choice_self\" /></td><td>UsageMeter</td></tr>\n    <tr><td><T k=\"docs_ai:doc.usagemeter_choice_progress\" /></td><td>Progress</td></tr>\n    <tr><td><T k=\"docs_ai:doc.usagemeter_choice_stats\" /></td><td>Stats</td></tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"UsageMeter\" section=\"anatomy\" />\n\n## <T k=\"common:doc.a11y_spec_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.usagemeter_a11y_1\" /></li>\n  <li><T k=\"docs_ai:doc.usagemeter_a11y_2\" /></li>\n  <li><T k=\"docs_ai:doc.usagemeter_a11y_3\" /></li>\n</ul>\n\n## <T k=\"common:doc.real_world_scenarios_title\" />\n\n<table>\n  <thead>\n    <tr><th><T k=\"common:doc.scenario\" /></th><th><T k=\"common:doc.summary\" /></th></tr>\n  </thead>\n  <tbody>\n    <tr><td><strong><T k=\"docs_ai:doc.usagemeter_scenario_1_title\" /></strong></td><td><T k=\"docs_ai:doc.usagemeter_scenario_1_desc\" /></td></tr>\n    <tr><td><strong><T k=\"docs_ai:doc.usagemeter_scenario_2_title\" /></strong></td><td><T k=\"docs_ai:doc.usagemeter_scenario_2_desc\" /></td></tr>\n  </tbody>\n</table>\n\n## <T k=\"common:doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"docs_ai:doc.usagemeter_practice_1\" /></li>\n  <li><T k=\"docs_ai:doc.usagemeter_practice_2\" /></li>\n  <li><T k=\"docs_ai:doc.usagemeter_practice_3\" /></li>\n</ul>\n\n## <T k=\"common:doc.variations\" />\n\n<Canvas of={UsageMeterStories.Thresholds} />\n<Canvas of={UsageMeterStories.Percentage} />\n<Canvas of={UsageMeterStories.CounterOnly} />\n<Canvas of={UsageMeterStories.Sizes} />\n\n<Docgen componentName=\"UsageMeter\" section=\"props\" />\n\n<Docgen componentName=\"UsageMeter\" section=\"tokens\" />\n\n## <T k=\"common:doc.keyboard_nav_title\" />\n\n<p><T k=\"docs_ai:doc.usagemeter_kb_desc\" /></p>\n\n<Docgen componentName=\"UsageMeter\" section=\"i18n\" />\n\n<Docgen componentName=\"UsageMeter\" section=\"test\" />\n",
+          "summary": "## ## UsageMeter Progress Stats ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

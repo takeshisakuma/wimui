@@ -1,0 +1,25 @@
+{
+  "graph": {
+    "controls": "Graph controls",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "fit_view": "Fit view",
+    "toggle_interactivity": "Toggle interactivity",
+    "minimap": "Minimap",
+    "handle": "Connection point",
+    "node_help": "Press Enter or Space to select a node, then use the arrow keys to move it. Press Delete to remove it, or Escape to cancel.",
+    "node_help_no_move": "Press Enter or Space to select a node. Press Delete to remove it, or Escape to cancel.",
+    "node_help_no_delete": "Press Enter or Space to select a node, then use the arrow keys to move it. Press Escape to cancel.",
+    "node_help_select_only": "Press Enter or Space to select a node, or Escape to cancel.",
+    "edge_help": "Press Enter or Space to select a connection. Press Delete to remove it, or Escape to cancel.",
+    "edge_help_select_only": "Press Enter or Space to select a connection, or Escape to cancel.",
+    "moved_up": "Moved the selected node up. Position: x {{x}}, y {{y}}",
+    "moved_down": "Moved the selected node down. Position: x {{x}}, y {{y}}",
+    "moved_left": "Moved the selected node left. Position: x {{x}}, y {{y}}",
+    "moved_right": "Moved the selected node right. Position: x {{x}}, y {{y}}",
+    "node": "node",
+    "edge": "connection",
+    "edge_name": "{{source}} to {{target}}",
+    "edge_name_labeled": "{{label}}: {{source}} to {{target}}"
+  }
+}

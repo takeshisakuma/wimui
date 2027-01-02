@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as i,Ir as e}from"./iframe-D8bTw1uu.js";import{n as r,t}from"./useWimTranslation-KoqX3-0w.js";import{n as a,t as o}from"./form-BrKkLDto.js";var s,c;function l(){return(l=n((()=>{e(),t(),a(),s=i(),c=(n,i)=>{let{t:e}=r(o);if(!n)return[void 0,null];let t=`${i}-required`;return[t,s.jsx(`span`,{id:t,hidden:!0,children:e(`form.required`)},t)]}})))()}export{c as n,l as t};

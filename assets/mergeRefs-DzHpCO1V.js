@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n,t,e){if(t===null&&e)e();else if(typeof n==`function`){let e=n(t);if(typeof e==`function`)return e}else n!=null&&(n.current=t)}function e(...n){let e=[];return r=>{n.forEach((n,i)=>{e[i]=t(n,r,e[i])})}}function r(){return(r=n((()=>{})))()}export{r as n,e as r,t};

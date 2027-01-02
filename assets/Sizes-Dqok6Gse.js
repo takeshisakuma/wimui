@@ -1,0 +1,20 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as t}from"./iframe-D8bTw1uu.js";import{L as e,R as r,h as i,u}from"./blocks-DauLqfvo.js";import{n as o,t as s}from"./T-BXLsDS-i.js";function c(n){let t={h1:`h1`,h2:`h2`,h3:`h3`,hr:`hr`,...r(),...n.components};return a.jsxs(a.Fragment,{children:[a.jsx(u,{title:`Foundation/Sizes`}),`
+`,a.jsx(t.h1,{id:``,children:a.jsx(s,{k:`sizes.title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`sizes.desc`})}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-1`,children:a.jsx(s,{k:`sizes.scale_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`sizes.scale_desc`})}),`
+`,a.jsx(t.h2,{id:`-2`,children:a.jsx(s,{k:`sizes.choose_title`})}),`
+`,a.jsxs(`table`,{children:[a.jsx(`thead`,{children:a.jsxs(`tr`,{children:[a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_size`})}),a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_when`})}),a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_not`})})]})}),a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`sm`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.sm_when`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.sm_not`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`md`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.md_when`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.md_not`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`lg`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.lg_when`})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.lg_not`})})]})]})]}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-3`,children:a.jsx(s,{k:`sizes.measured_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`sizes.measured_desc`})}),`
+`,a.jsxs(`table`,{children:[a.jsx(`thead`,{children:a.jsxs(`tr`,{children:[a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_token`})}),a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_default`})}),a.jsx(`th`,{children:a.jsx(s,{k:`sizes.col_compact`})})]})}),a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`--wim-height-xs`})}),a.jsx(`td`,{children:`24px`}),a.jsx(`td`,{children:`20px`})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`--wim-height-sm`})}),a.jsx(`td`,{children:`32px`}),a.jsx(`td`,{children:`28px`})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`--wim-height-md`})}),a.jsx(`td`,{children:`42px`}),a.jsx(`td`,{children:`36px`})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`--wim-height-lg`})}),a.jsx(`td`,{children:`48px`}),a.jsx(`td`,{children:`40px`})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`--wim-height-xl`})}),a.jsx(`td`,{children:`64px`}),a.jsx(`td`,{children:`56px`})]})]})]}),`
+`,a.jsx(t.h3,{id:`-4`,children:a.jsx(s,{k:`sizes.tap_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`sizes.tap_desc`})}),`
+`,a.jsx(`table`,{children:a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`strong`,{children:a.jsx(s,{k:`sizes.tap_1`})})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.tap_1_desc`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`strong`,{children:a.jsx(s,{k:`sizes.tap_2`})})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.tap_2_desc`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`strong`,{children:a.jsx(s,{k:`sizes.tap_3`})})}),a.jsx(`td`,{children:a.jsx(s,{k:`sizes.tap_3_desc`})})]})]})}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-5`,children:a.jsx(s,{k:`sizes.density_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`sizes.density_desc`})}),`
+`,a.jsxs(`p`,{children:[a.jsx(s,{k:`sizes.density_link`}),` `,a.jsx(`a`,{href:`./?path=/docs/token-density--docs`,target:`_top`,children:a.jsx(s,{k:`guide.density_title`})})]})]})}function l(n={}){let{wrapper:t}={...r(),...n.components};return t?a.jsx(t,{...n,children:a.jsx(c,{...n})}):c(n)}var a;function d(){return(d=n((()=>{a=t(),e(),i(),o()})))()}d();export{l as default};

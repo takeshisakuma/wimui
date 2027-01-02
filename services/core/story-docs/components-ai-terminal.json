@@ -1,0 +1,176 @@
+{
+  "components": {
+    "components-ai-terminal": {
+      "id": "components-ai-terminal",
+      "name": "Terminal",
+      "path": "./stories/ai/Terminal/Terminal.stories.tsx",
+      "import": "import { Terminal } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-ai-terminal--default": {
+          "id": "components-ai-terminal--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Terminal\n    lines={[\n      { id: \"1\", type: \"input\", content: \"npm run build\" },\n      { id: \"2\", type: \"output\", content: \"> wimui@1.0.0 build\" },\n      { id: \"3\", type: \"output\", content: \"> vite build\" },\n      { id: \"4\", type: \"output\", content: \"\" },\n      { id: \"5\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m 42 modules transformed.\" },\n      { id: \"6\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m built in 1.23s\" },\n    ]}\n    title=\"zsh\"\n    height={280}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[\n      { id: \"1\", type: \"input\", content: \"npm run build\" },\n      { id: \"2\", type: \"output\", content: \"> wimui@1.0.0 build\" },\n      { id: \"3\", type: \"output\", content: \"> vite build\" },\n      { id: \"4\", type: \"output\", content: \"\" },\n      { id: \"5\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m 42 modules transformed.\" },\n      { id: \"6\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m built in 1.23s\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"zsh\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={280}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lines",
+                "title",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-terminal--with-error": {
+          "id": "components-ai-terminal--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Terminal\n    lines={[\n      { id: \"1\", type: \"input\", content: \"node server.js\" },\n      { id: \"2\", type: \"output\", content: \"Starting server on port 3000...\" },\n      { id: \"3\", type: \"error\", content: \"Error: EADDRINUSE: address already in use :::3000\" },\n      { id: \"4\", type: \"info\", content: \"Tip: run `lsof -i :3000` to find the conflicting process\" },\n    ]}\n    title=\"node\"\n    height={200}\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[\n      { id: \"1\", type: \"input\", content: \"node server.js\" },\n      { id: \"2\", type: \"output\", content: \"Starting server on port 3000...\" },\n      { id: \"3\", type: \"error\", content: \"Error: EADDRINUSE: address already in use :::3000\" },\n      { id: \"4\", type: \"info\", content: \"Tip: run `lsof -i :3000` to find the conflicting process\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"node\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={200}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lines",
+                "title",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-terminal--agent-session": {
+          "id": "components-ai-terminal--agent-session",
+          "name": "Agent Session",
+          "snippet": "const AgentSession = () => (\n  <Terminal\n    lines={[\n      { id: \"1\", type: \"input\", content: \"cat src/App.tsx\" },\n      { id: \"2\", type: \"output\", content: \"import React from 'react';\" },\n      { id: \"3\", type: \"output\", content: \"export default function App() {\" },\n      { id: \"4\", type: \"output\", content: \"  return <div>Hello</div>;\" },\n      { id: \"5\", type: \"output\", content: \"}\" },\n      { id: \"6\", type: \"input\", content: \"npm test\" },\n      { id: \"7\", type: \"output\", content: \"\\x1b[33mRUNNING\\x1b[0m App.test.tsx\" },\n      { id: \"8\", type: \"output\", content: \"\\x1b[32mPASS\\x1b[0m  3 tests completed\" },\n    ]}\n    title=\"agent — bash\"\n    height={320}\n    onClear={fn()}\n  />\n);",
+          "template": [
+            "const AgentSession = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[\n      { id: \"1\", type: \"input\", content: \"cat src/App.tsx\" },\n      { id: \"2\", type: \"output\", content: \"import React from 'react';\" },\n      { id: \"3\", type: \"output\", content: \"export default function App() {\" },\n      { id: \"4\", type: \"output\", content: \"  return <div>Hello</div>;\" },\n      { id: \"5\", type: \"output\", content: \"}\" },\n      { id: \"6\", type: \"input\", content: \"npm test\" },\n      { id: \"7\", type: \"output\", content: \"\\x1b[33mRUNNING\\x1b[0m App.test.tsx\" },\n      { id: \"8\", type: \"output\", content: \"\\x1b[32mPASS\\x1b[0m  3 tests completed\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"agent — bash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={320}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n    onClear={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lines",
+                "title",
+                "height",
+                "onClear"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-terminal--grow-with-content": {
+          "id": "components-ai-terminal--grow-with-content",
+          "name": "Grow With Content",
+          "snippet": "const GrowWithContent = () => (\n  <Terminal\n    lines={[\n      { id: \"1\", type: \"input\", content: \"npm run build\" },\n      { id: \"2\", type: \"output\", content: \"> wimui@1.0.0 build\" },\n      { id: \"3\", type: \"output\", content: \"> vite build\" },\n      { id: \"4\", type: \"output\", content: \"\" },\n      { id: \"5\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m 42 modules transformed.\" },\n      { id: \"6\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m built in 1.23s\" },\n    ]}\n    title=\"zsh\"\n    height={undefined}\n  />\n);",
+          "template": [
+            "const GrowWithContent = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[\n      { id: \"1\", type: \"input\", content: \"npm run build\" },\n      { id: \"2\", type: \"output\", content: \"> wimui@1.0.0 build\" },\n      { id: \"3\", type: \"output\", content: \"> vite build\" },\n      { id: \"4\", type: \"output\", content: \"\" },\n      { id: \"5\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m 42 modules transformed.\" },\n      { id: \"6\", type: \"output\", content: \"\\x1b[32m✓\\x1b[0m built in 1.23s\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"zsh\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lines",
+                "title",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

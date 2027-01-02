@@ -1,0 +1,189 @@
+{
+  "components": {
+    "components-basic-inputs-numberinput": {
+      "id": "components-basic-inputs-numberinput",
+      "name": "NumberInput",
+      "path": "./stories/form/NumberInput/NumberInput.stories.tsx",
+      "import": "import { NumberInput } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-numberinput--default": {
+          "id": "components-basic-inputs-numberinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <NumberInput\n      label={t(\"story.numberinput_label\")}\n      placeholder={t(\"story.numberinput_placeholder\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <NumberInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.numberinput_label\")}\n      placeholder={t(\"story.numberinput_placeholder\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-numberinput--numeric-mode": {
+          "id": "components-basic-inputs-numberinput--numeric-mode",
+          "name": "Numeric Mode",
+          "snippet": "const NumericMode = () => (\n  <NumberInput mode=\"number\" hideSpinButton label=\"Quantity\" />\n);",
+          "template": [
+            "const NumericMode = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": " mode=\"number\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideSpinButton",
+              "text": " hideSpinButton",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Quantity\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "hideSpinButton",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "数量の入力など、数値の増減が必要な場合（デフォルト）"
+        },
+        "components-basic-inputs-numberinput--text-mode": {
+          "id": "components-basic-inputs-numberinput--text-mode",
+          "name": "Text Mode",
+          "snippet": "const TextMode = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput\n    mode=\"text\"\n    placeholder=\"XXXX-XXXX-XXXX-XXXX\"\n    label={t(\"story.numberinput_label_id\")}\n  />;\n};",
+          "template": [
+            "const TextMode = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"XXXX-XXXX-XXXX-XXXX\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "mode",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.numberinput_label_id\")}\n  />;\n};"
+          ],
+          "description": "クレジットカード番号やIDなど、「記号としての数字」を入力する場合"
+        },
+        "components-basic-inputs-numberinput--show-spin-button": {
+          "id": "components-basic-inputs-numberinput--show-spin-button",
+          "name": "Show Spin Button",
+          "snippet": "const ShowSpinButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput\n    mode=\"number\"\n    hideSpinButton={false}\n    label={t(\"story.numberinput_label_standard\")}\n  />;\n};",
+          "template": [
+            "const ShowSpinButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"number\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideSpinButton",
+              "text": "\n    hideSpinButton={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "mode",
+                "hideSpinButton"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.numberinput_label_standard\")}\n  />;\n};"
+          ],
+          "description": "ブラウザ標準のスピンボタンを表示したい場合"
+        },
+        "components-basic-inputs-numberinput--decimal-and-negative": {
+          "id": "components-basic-inputs-numberinput--decimal-and-negative",
+          "name": "Decimal And Negative",
+          "snippet": "const DecimalAndNegative = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput\n    mode=\"number\"\n    allowDecimal\n    allowNegative\n    placeholder=\"-123.45\"\n    label={t(\"story.numberinput_label_decimal\")}\n  />;\n};",
+          "template": [
+            "const DecimalAndNegative = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"number\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowDecimal",
+              "text": "\n    allowDecimal",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowNegative",
+              "text": "\n    allowNegative",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"-123.45\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "mode",
+                "allowDecimal",
+                "allowNegative",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    label={t(\"story.numberinput_label_decimal\")}\n  />;\n};"
+          ],
+          "description": "小数点や負の数を許可する場合"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

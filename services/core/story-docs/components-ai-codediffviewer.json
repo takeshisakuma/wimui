@@ -1,0 +1,419 @@
+{
+  "components": {
+    "components-ai-codediffviewer": {
+      "id": "components-ai-codediffviewer",
+      "name": "CodeDiffViewer",
+      "path": "./stories/ai/CodeDiffViewer/CodeDiffViewer.stories.tsx",
+      "import": "import { CodeDiffViewer } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-ai-codediffviewer--default": {
+          "id": "components-ai-codediffviewer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--with-filename": {
+          "id": "components-ai-codediffviewer--with-filename",
+          "name": "With Filename",
+          "snippet": "const WithFilename = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n    filename=\"greet.ts\"\n  />\n);",
+          "template": [
+            "const WithFilename = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"greet.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--with-actions": {
+          "id": "components-ai-codediffviewer--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n    filename=\"greet.ts\"\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"greet.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--unified-view": {
+          "id": "components-ai-codediffviewer--unified-view",
+          "name": "Unified View",
+          "snippet": "const UnifiedView = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n    filename=\"greet.ts\"\n    view=\"unified\"\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const UnifiedView = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"greet.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"unified\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename",
+                "view",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--large-diff": {
+          "id": "components-ai-codediffviewer--large-diff",
+          "name": "Large Diff",
+          "snippet": "const LargeDiff = () => (\n  <CodeDiffViewer\n    before={`import { useState } from \"react\";\n\nexport function useCounter(initial = 0) {\n  const [count, setCount] = useState(initial);\n  const increment = () => setCount(c => c + 1);\n  const decrement = () => setCount(c => c - 1);\n  return { count, increment, decrement };\n}\n\nexport function clamp(value: number, min: number, max: number) {\n  return Math.min(Math.max(value, min), max);\n}`}\n    after={`import { useState, useCallback } from \"react\";\n\nexport function useCounter(initial = 0, step = 1) {\n  const [count, setCount] = useState(initial);\n  const increment = useCallback(() => setCount(c => c + step), [step]);\n  const decrement = useCallback(() => setCount(c => c - step), [step]);\n  const reset = useCallback(() => setCount(initial), [initial]);\n  return { count, increment, decrement, reset };\n}\n\nexport function clamp(value: number, min: number, max: number): number {\n  if (min > max) throw new RangeError(\"min must be <= max\");\n  return Math.min(Math.max(value, min), max);\n}`}\n    language=\"ts\"\n    filename=\"utils.ts\"\n    onApply={fn()}\n    onReject={fn()}\n  />\n);",
+          "template": [
+            "const LargeDiff = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`import { useState } from \"react\";\n\nexport function useCounter(initial = 0) {\n  const [count, setCount] = useState(initial);\n  const increment = () => setCount(c => c + 1);\n  const decrement = () => setCount(c => c - 1);\n  return { count, increment, decrement };\n}\n\nexport function clamp(value: number, min: number, max: number) {\n  return Math.min(Math.max(value, min), max);\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`import { useState, useCallback } from \"react\";\n\nexport function useCounter(initial = 0, step = 1) {\n  const [count, setCount] = useState(initial);\n  const increment = useCallback(() => setCount(c => c + step), [step]);\n  const decrement = useCallback(() => setCount(c => c - step), [step]);\n  const reset = useCallback(() => setCount(initial), [initial]);\n  return { count, increment, decrement, reset };\n}\n\nexport function clamp(value: number, min: number, max: number): number {\n  if (min > max) throw new RangeError(\"min must be <= max\");\n  return Math.min(Math.max(value, min), max);\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"utils.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename",
+                "onApply",
+                "onReject"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--applying": {
+          "id": "components-ai-codediffviewer--applying",
+          "name": "Applying",
+          "snippet": "const Applying = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n    filename=\"greet.ts\"\n    onApply={fn()}\n    onReject={fn()}\n    isApplying\n  />\n);",
+          "template": [
+            "const Applying = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"greet.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isApplying",
+              "text": "\n    isApplying",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename",
+                "onApply",
+                "onReject",
+                "isApplying"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-ai-codediffviewer--applied": {
+          "id": "components-ai-codediffviewer--applied",
+          "name": "Applied",
+          "snippet": "const Applied = () => (\n  <CodeDiffViewer\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}\n    language=\"ts\"\n    filename=\"greet.ts\"\n    onApply={fn()}\n    onReject={fn()}\n    isApplied\n  />\n);",
+          "template": [
+            "const Applied = () => (\n  <CodeDiffViewer",
+            {
+              "kind": "attr",
+              "arg": "before",
+              "text": "\n    before={`function greet(name) {\n  console.log(\"Hello, \" + name);\n  return name;\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "after",
+              "text": "\n    after={`function greet(name: string): string {\n  console.log(\\`Hello, \\${name}!\\`);\n  return name.trim();\n}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "language",
+              "text": "\n    language=\"ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filename",
+              "text": "\n    filename=\"greet.ts\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onApply",
+              "text": "\n    onApply={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReject",
+              "text": "\n    onReject={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isApplied",
+              "text": "\n    isApplied",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "before",
+                "after",
+                "language",
+                "filename",
+                "onApply",
+                "onReject",
+                "isApplied"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

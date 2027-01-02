@@ -1,0 +1,139 @@
+{
+  "components": {
+    "components-data-indicators-leaderboard": {
+      "id": "components-data-indicators-leaderboard",
+      "name": "Leaderboard",
+      "path": "./stories/data-display/Leaderboard/Leaderboard.stories.tsx",
+      "import": "import { Leaderboard } from 'wimui';",
+      "stories": {
+        "components-data-indicators-leaderboard--default": {
+          "id": "components-data-indicators-leaderboard--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const entries = useEntries();\n  return <Leaderboard entries={entries} size=\"md\" />;\n};",
+          "template": [
+            "const Default = () => {\n  const entries = useEntries();\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " entries={entries} size=\"md\" />;\n};"
+          ]
+        },
+        "components-data-indicators-leaderboard--with-unit": {
+          "id": "components-data-indicators-leaderboard--with-unit",
+          "name": "With Unit",
+          "snippet": "const WithUnit = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n  />;\n};",
+          "template": [
+            "const WithUnit = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "unit",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-leaderboard--with-highlight": {
+          "id": "components-data-indicators-leaderboard--with-highlight",
+          "name": "With Highlight",
+          "snippet": "const WithHighlight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries: LeaderboardEntry[] = [\n    { id: \"1\", name: t(\"story.lb_alice\"), score: 2450 },\n    { id: \"2\", name: t(\"story.lb_bob\"), score: 2100 },\n    { id: \"3\", name: t(\"story.lb_charlie\"), score: 1900 },\n    { id: \"4\", name: t(\"story.lb_diana\"), score: 1650, highlight: true },\n    { id: \"5\", name: t(\"story.lb_eve\"), score: 1400 },\n  ];\n  return <Leaderboard\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n  />;\n};",
+          "template": [
+            "const WithHighlight = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries: LeaderboardEntry[] = [\n    { id: \"1\", name: t(\"story.lb_alice\"), score: 2450 },\n    { id: \"2\", name: t(\"story.lb_bob\"), score: 2100 },\n    { id: \"3\", name: t(\"story.lb_charlie\"), score: 1900 },\n    { id: \"4\", name: t(\"story.lb_diana\"), score: 1650, highlight: true },\n    { id: \"5\", name: t(\"story.lb_eve\"), score: 1400 },\n  ];\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "unit",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-leaderboard--with-medals": {
+          "id": "components-data-indicators-leaderboard--with-medals",
+          "name": "With Medals",
+          "snippet": "const WithMedals = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n    showMedals\n  />;\n};",
+          "template": [
+            "const WithMedals = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "unit",
+                "size",
+                "showMedals"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"md\"\n    showMedals\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-leaderboard--small": {
+          "id": "components-data-indicators-leaderboard--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"sm\"\n  />;\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "unit",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"sm\"\n  />;\n};"
+          ]
+        },
+        "components-data-indicators-leaderboard--large": {
+          "id": "components-data-indicators-leaderboard--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"lg\"\n  />;\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const entries = useEntries();\n  return <Leaderboard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "entries",
+                "unit",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    entries={entries}\n    unit={t(\"story.lb_unit_pts\")}\n    size=\"lg\"\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

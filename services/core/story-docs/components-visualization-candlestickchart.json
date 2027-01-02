@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-visualization-candlestickchart": {
+      "id": "components-visualization-candlestickchart",
+      "name": "CandlestickChart",
+      "path": "./stories/charts/CandlestickChart/CandlestickChart.stories.tsx",
+      "import": "import { CandlestickChart } from 'wimui';",
+      "stories": {
+        "components-visualization-candlestickchart--default": {
+          "id": "components-visualization-candlestickchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart\n      title={t(\"story.candlestick_title_price\")}\n      data={WEEK}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.candlestick_title_price\")}\n      data={WEEK}\n    />\n  );\n};"
+          ]
+        },
+        "components-visualization-candlestickchart--temperature-range": {
+          "id": "components-visualization-candlestickchart--temperature-range",
+          "name": "Temperature Range",
+          "snippet": "const TemperatureRange = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart\n      title={t(\"story.candlestick_title_temperature\")}\n      height={340}\n      data={[\n        { name: t(\"story.candlestick_day_mon\"), open: 14.2, high: 21.8, low: 12.9, close: 19.4 },\n        { name: t(\"story.candlestick_day_tue\"), open: 19.4, high: 23.1, low: 16.0, close: 17.2 },\n        { name: t(\"story.candlestick_day_wed\"), open: 17.2, high: 18.4, low: 11.6, close: 12.1 },\n        { name: t(\"story.candlestick_day_thu\"), open: 12.1, high: 16.9, low: 11.8, close: 16.3 },\n        { name: t(\"story.candlestick_day_fri\"), open: 16.3, high: 24.5, low: 16.1, close: 24.0 },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const TemperatureRange = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "height",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.candlestick_title_temperature\")}\n      height={340}\n      data={[\n        { name: t(\"story.candlestick_day_mon\"), open: 14.2, high: 21.8, low: 12.9, close: 19.4 },\n        { name: t(\"story.candlestick_day_tue\"), open: 19.4, high: 23.1, low: 16.0, close: 17.2 },\n        { name: t(\"story.candlestick_day_wed\"), open: 17.2, high: 18.4, low: 11.6, close: 12.1 },\n        { name: t(\"story.candlestick_day_thu\"), open: 12.1, high: 16.9, low: 11.8, close: 16.3 },\n        { name: t(\"story.candlestick_day_fri\"), open: 16.3, high: 24.5, low: 16.1, close: 24.0 },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "相場以外の四本値。**1 期間に 4 つの数がある**データなら同じ形で読める ──\nここは 1 日の気温（始値＝朝・終値＝夜・高値と安値がその日の幅）。"
+        },
+        "components-visualization-candlestickchart--flat-period": {
+          "id": "components-visualization-candlestickchart--flat-period",
+          "name": "Flat Period",
+          "snippet": "const FlatPeriod = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart\n      aria-label={t(\"story.candlestick_title_price\")}\n      height={260}\n      data={[\n        { name: \"Mon\", open: 182.4, high: 186.9, low: 181.2, close: 185.7 },\n        { name: \"Tue\", open: 185.7, high: 186.2, low: 184.9, close: 185.7 },\n        { name: \"Wed\", open: 185.7, high: 188.0, low: 183.1, close: 183.9 },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const FlatPeriod = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <CandlestickChart",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "height",
+                "data"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      aria-label={t(\"story.candlestick_title_price\")}\n      height={260}\n      data={[\n        { name: \"Mon\", open: 182.4, high: 186.9, low: 181.2, close: 185.7 },\n        { name: \"Tue\", open: 185.7, high: 186.2, low: 184.9, close: 185.7 },\n        { name: \"Wed\", open: 185.7, high: 188.0, low: 183.1, close: 183.9 },\n      ]}\n    />\n  );\n};"
+          ],
+          "description": "動かなかった期間（始値＝終値）。実体が潰れても線として残る ──\n何も描かないと「その期間のデータが無い」ように読まれる。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

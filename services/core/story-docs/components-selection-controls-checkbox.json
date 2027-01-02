@@ -1,0 +1,180 @@
+{
+  "components": {
+    "components-selection-controls-checkbox": {
+      "id": "components-selection-controls-checkbox",
+      "name": "Checkbox",
+      "path": "./stories/form/Checkbox/Checkbox.stories.tsx",
+      "import": "import { Checkbox } from 'wimui';",
+      "stories": {
+        "components-selection-controls-checkbox--default": {
+          "id": "components-selection-controls-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox>{t(\"story.checkbox_accept\")}</Checkbox>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.checkbox_accept\")}</Checkbox>;\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--checked": {
+          "id": "components-selection-controls-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox\n      checked\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_newsletter\")}\n    </Checkbox>\n  );\n};",
+          "template": [
+            "const Checked = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": "\n      checked",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_newsletter\")}\n    </Checkbox>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--disabled": {
+          "id": "components-selection-controls-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox disabled>{t(\"story.checkbox_disabled\")}</Checkbox>;\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.checkbox_disabled\")}</Checkbox>;\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--disabled-checked": {
+          "id": "components-selection-controls-checkbox--disabled-checked",
+          "name": "Disabled Checked",
+          "snippet": "const DisabledChecked = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox\n      disabled checked\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_dis_checked\")}\n    </Checkbox>\n  );\n};",
+          "template": [
+            "const DisabledChecked = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n      disabled",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": " checked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "disabled",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_dis_checked\")}\n    </Checkbox>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--indeterminate": {
+          "id": "components-selection-controls-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox\n      indeterminate checked\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_indeterminate\")}\n    </Checkbox>\n  );\n};",
+          "template": [
+            "const Indeterminate = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "indeterminate",
+              "text": "\n      indeterminate",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "checked",
+              "text": " checked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "indeterminate",
+                "checked",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      onChange={args.onChange ?? (() => {})}\n    >\n      {t(\"story.checkbox_indeterminate\")}\n    </Checkbox>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--controlled": {
+          "id": "components-selection-controls-checkbox--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [checked, setChecked] = useState(false);\n  return (\n    <Checkbox\n      checked={checked}\n      onChange={(e) => setChecked(e.target.checked)}\n    >\n      {`${t(\"story.checkbox_controlled\")}: ${\n        checked ? t(\"story.checkbox_on\") : t(\"story.checkbox_off\")\n      }`}\n    </Checkbox>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [checked, setChecked] = useState(false);\n  return (\n    <Checkbox\n      checked={checked}\n      onChange={(e) => setChecked(e.target.checked)}\n    >\n      {`${t(\"story.checkbox_controlled\")}: ${\n        checked ? t(\"story.checkbox_on\") : t(\"story.checkbox_off\")\n      }`}\n    </Checkbox>\n  );\n};"
+          ]
+        },
+        "components-selection-controls-checkbox--long-label": {
+          "id": "components-selection-controls-checkbox--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox>{t(\"story.checkbox_long_label\")}</Checkbox>;\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Checkbox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.checkbox_long_label\")}</Checkbox>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

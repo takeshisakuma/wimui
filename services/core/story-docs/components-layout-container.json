@@ -1,0 +1,74 @@
+{
+  "components": {
+    "components-layout-container": {
+      "id": "components-layout-container",
+      "name": "Container",
+      "path": "./stories/layout/Container/Container.stories.tsx",
+      "import": "import { Box, Container } from 'wimui';",
+      "stories": {
+        "components-layout-container--default": {
+          "id": "components-layout-container--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container bg=\"var(--wim-color-surface-variant)\">\n      <Box bg=\"var(--wim-color-surface)\" p={20} style={{ border: \"1px solid var(--wim-color-border)\" }}>\n        {t(\"story.container_content\")}\n      </Box>\n    </Container>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container",
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": " bg=\"var(--wim-color-surface-variant)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bg",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Box bg=\"var(--wim-color-surface)\" p={20} style={{ border: \"1px solid var(--wim-color-border)\" }}>\n        {t(\"story.container_content\")}\n      </Box>\n    </Container>\n  );\n};"
+          ]
+        },
+        "components-layout-container--sizes": {
+          "id": "components-layout-container--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\"] as const).map((size) => (\n        <Container key={size} size={size} bg=\"var(--wim-color-surface-variant)\" p={10}>\n          <Box\n            bg=\"var(--wim-color-surface)\"\n            p={10}\n            style={{ textAlign: \"center\", border: \"1px solid var(--wim-color-border)\" }}\n          >\n            {t(\"story.container_size\")}: {size}\n          </Box>\n        </Container>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"20px\" }}>\n      {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\"] as const).map((size) => (\n        <Container key={size} size={size} bg=\"var(--wim-color-surface-variant)\" p={10}>\n          <Box\n            bg=\"var(--wim-color-surface)\"\n            p={10}\n            style={{ textAlign: \"center\", border: \"1px solid var(--wim-color-border)\" }}\n          >\n            {t(\"story.container_size\")}: {size}\n          </Box>\n        </Container>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-layout-container--fluid": {
+          "id": "components-layout-container--fluid",
+          "name": "Fluid",
+          "snippet": "const Fluid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container bg=\"var(--wim-color-surface-variant)\" fluid>\n      <Box\n        bg=\"var(--wim-color-surface)\"\n        p={20}\n        style={{ textAlign: \"center\", border: \"1px solid var(--wim-color-border)\" }}\n      >\n        {t(\"story.container_fluid\")}\n      </Box>\n    </Container>\n  );\n};",
+          "template": [
+            "const Fluid = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Container",
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": " bg=\"var(--wim-color-surface-variant)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fluid",
+                "bg",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " fluid>\n      <Box\n        bg=\"var(--wim-color-surface)\"\n        p={20}\n        style={{ textAlign: \"center\", border: \"1px solid var(--wim-color-border)\" }}\n      >\n        {t(\"story.container_fluid\")}\n      </Box>\n    </Container>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

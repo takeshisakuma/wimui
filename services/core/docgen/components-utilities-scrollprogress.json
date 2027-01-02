@@ -1,0 +1,132 @@
+{
+  "components": {
+    "components-utilities-scrollprogress": {
+      "id": "components-utilities-scrollprogress",
+      "path": "./stories/feedback/ScrollProgress/ScrollProgress.stories.tsx",
+      "name": "ScrollProgress",
+      "description": "Visualizes reading progress or scroll position as a bar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollProgress",
+        "exportName": "ScrollProgress",
+        "filePath": "src/index.ts",
+        "props": {
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                }
+              ]
+            },
+            "description": "意味の軸。兄弟の `Progress` / `ProgressRing` と同じ語彙にそろえてある。\n\n以前は `color` という名前で、値も独自（`secondary` を含む）だった。\n塗っているものは `Progress.intent` と構造まで同一だったので、prop 名だけが\nずれていた（T114）。",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "ScrollProgressProps",
+              "fileName": "src/components/feedback/ScrollProgress/ScrollProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ScrollProgress/ScrollProgress.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "Element whose scroll position is tracked. Defaults to `window`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollProgressProps",
+              "fileName": "src/components/feedback/ScrollProgress/ScrollProgress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/ScrollProgress/ScrollProgress.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "intent": {
+          "name": "intent",
+          "description": "意味の軸。兄弟の `Progress` / `ProgressRing` と同じ語彙にそろえてある。\n\n以前は `color` という名前で、値も独自（`secondary` を含む）だった。\n塗っているものは `Progress.intent` と構造まで同一だったので、prop 名だけが\nずれていた（T114）。",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "neutral"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\""
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Element whose scroll position is tracked. Defaults to `window`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

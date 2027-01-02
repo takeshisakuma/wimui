@@ -1,0 +1,54 @@
+{
+  "components": {
+    "components-overlays-tour": {
+      "id": "components-overlays-tour",
+      "name": "Tour",
+      "path": "./stories/feedback/Tour/Tour.stories.tsx",
+      "import": "import { Box, Button, Group, SearchInput, Stack, Stats, Tour } from 'wimui';",
+      "stories": {
+        "components-overlays-tour--default": {
+          "id": "components-overlays-tour--default",
+          "name": "Default",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/feedback/Tour/Tour.stories.tsx: (101:10)\n> 101 |   render: renderTour(),\n      |           ^"
+          }
+        },
+        "components-overlays-tour--open": {
+          "id": "components-overlays-tour--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Tour />;",
+          "template": [
+            "const Open = () => <Tour",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-overlays-tour--open-left": {
+          "id": "components-overlays-tour--open-left",
+          "name": "Open Left",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/feedback/Tour/Tour.stories.tsx: (115:10)\n> 115 |   render: renderTour(\"left\"),\n      |           ^"
+          }
+        },
+        "components-overlays-tour--open-missing-target": {
+          "id": "components-overlays-tour--open-missing-target",
+          "name": "Open Missing Target",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nstories/feedback/Tour/Tour.stories.tsx: (122:10)\n> 122 |   render: renderTour(\"missing\"),\n      |           ^"
+          }
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

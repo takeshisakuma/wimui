@@ -1,0 +1,61 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as t}from"./iframe-D8bTw1uu.js";import{L as e,R as y,h,m,n as v,u}from"./blocks-DauLqfvo.js";import{n as p,t as g}from"./T-BXLsDS-i.js";import{n as b,t as f}from"./Docgen-BTjC-PyZ.js";import{a,c,d,i,l,n as _,o,r,s,t as x,u as S}from"./Input.stories-DeUTfoeR.js";function C(n){let t={h2:`h2`,h3:`h3`,...y(),...n.components};return T.jsxs(T.Fragment,{children:[T.jsx(u,{of:s}),`
+`,T.jsx(m,{}),`
+`,T.jsx(`p`,{style:{margin:`0 0 16px 0`,fontSize:`var(--wim-font-size-lg)`,lineHeight:`var(--wim-line-height-loose)`,color:`var(--wim-color-text-secondary)`},children:T.jsx(g,{k:`doc.input_title`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_long_desc`})}),`
+`,T.jsx(t.h2,{id:``,children:T.jsx(g,{k:`doc.design_intent_title`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_design_intent`})}),`
+`,T.jsx(t.h2,{id:`-1`,children:T.jsx(g,{k:`doc.choice_matrix_title`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_choice_matrix_desc`})}),`
+`,T.jsxs(`table`,{children:[T.jsx(`thead`,{children:T.jsxs(`tr`,{children:[T.jsx(`th`,{children:T.jsx(g,{k:`doc.component`})}),T.jsx(`th`,{children:T.jsx(g,{k:`doc.usage_scenario`})})]})}),T.jsxs(`tbody`,{children:[T.jsxs(`tr`,{children:[T.jsx(`td`,{children:T.jsx(`b`,{children:`Input`})}),T.jsx(`td`,{children:T.jsx(g,{k:`doc.input_choice_input_when`})})]}),T.jsxs(`tr`,{children:[T.jsx(`td`,{children:T.jsx(`b`,{children:`Textarea`})}),T.jsx(`td`,{children:T.jsx(g,{k:`doc.input_choice_textarea_when`})})]}),T.jsxs(`tr`,{children:[T.jsx(`td`,{children:T.jsx(`b`,{children:`NumberInput`})}),T.jsx(`td`,{children:T.jsx(g,{k:`doc.input_choice_number_when`})})]})]})]}),`
+`,T.jsx(f,{componentName:`Input`,section:`anatomy`}),`
+`,T.jsx(t.h2,{id:`-2`,children:T.jsx(g,{k:`doc.a11y_spec_title`})}),`
+`,T.jsxs(`ul`,{children:[T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_a11y_labels`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_a11y_aria`})})]}),`
+`,T.jsx(t.h2,{id:`-3`,children:T.jsx(g,{k:`doc.real_world_scenarios_title`})}),`
+`,T.jsxs(`table`,{children:[T.jsx(`thead`,{children:T.jsxs(`tr`,{children:[T.jsx(`th`,{children:T.jsx(g,{k:`doc.usage_scenario`})}),T.jsx(`th`,{children:T.jsx(g,{k:`doc.table_header_description`})})]})}),T.jsxs(`tbody`,{children:[T.jsxs(`tr`,{children:[T.jsx(`td`,{children:T.jsx(`strong`,{children:T.jsx(g,{k:`doc.scenario_form_title`})})}),T.jsx(`td`,{children:T.jsx(g,{k:`doc.input_scenario_form`})})]}),T.jsxs(`tr`,{children:[T.jsx(`td`,{children:T.jsx(`strong`,{children:T.jsx(g,{k:`doc.scenario_filter_title`})})}),T.jsx(`td`,{children:T.jsx(g,{k:`doc.input_scenario_search`})})]})]})]}),`
+`,T.jsx(t.h2,{id:`-4`,children:T.jsx(g,{k:`doc.best_practices_title`})}),`
+`,T.jsxs(`ul`,{children:[T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_best_practice_1`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_best_practice_2`})})]}),`
+`,T.jsx(f,{componentName:`Input`,section:`tokens`}),`
+`,T.jsx(t.h2,{id:`-5`,children:T.jsx(g,{k:`doc.keyboard_nav_title`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_keyboard_desc`})}),`
+`,T.jsx(f,{componentName:`Input`,section:`test`}),`
+`,T.jsx(f,{componentName:`Input`,section:`i18n`}),`
+`,T.jsx(f,{componentName:`Input`,section:`props`}),`
+`,T.jsx(t.h2,{id:`-6`,children:T.jsx(g,{k:`doc.variants`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_variant_desc`})}),`
+`,T.jsx(t.h3,{id:`-7`,children:T.jsx(g,{k:`doc.input_outline`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_outline_desc`})}),`
+`,T.jsx(v,{of:c}),`
+`,T.jsx(t.h3,{id:`-8`,children:T.jsx(g,{k:`doc.story_ghost`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_ghost_desc`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_ghost_usage`})}),`
+`,T.jsxs(`ul`,{children:[T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_u1`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_u2`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_u3`})})]}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_ghost_interaction`})}),`
+`,T.jsxs(`ul`,{children:[T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_i1`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_i2`})}),T.jsx(`li`,{children:T.jsx(g,{k:`doc.input_ghost_i3`})})]}),`
+`,T.jsx(v,{of:o}),`
+`,T.jsx(t.h2,{id:`-9`,children:T.jsx(g,{k:`doc.states`})}),`
+`,T.jsx(t.h3,{id:`-10`,children:T.jsx(g,{k:`doc.error`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_error_desc`})}),`
+`,T.jsx(v,{of:r}),`
+`,T.jsx(t.h3,{id:`-11`,children:T.jsx(g,{k:`doc.story_disabled`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_disabled_desc`})}),`
+`,T.jsx(v,{of:i}),`
+`,T.jsx(t.h3,{id:`-12`,children:T.jsx(g,{k:`doc.input_readonly`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_readonly_desc`})}),`
+`,T.jsx(v,{of:l}),`
+`,T.jsx(t.h2,{id:`-13`,children:T.jsx(g,{k:`doc.layout`})}),`
+`,T.jsx(t.h3,{id:`-14`,children:T.jsx(g,{k:`doc.input_full_width`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_fullwidth_desc`})}),`
+`,T.jsx(v,{of:a}),`
+`,T.jsx(t.h3,{id:`-15`,children:T.jsx(g,{k:`doc.input_width_title`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_width_desc`})}),`
+`,T.jsx(`p`,{style:{fontSize:`0.875rem`,color:`#6c757d`,borderLeft:`4px solid #dee2e6`,paddingLeft:`1rem`,margin:`16px 0`},children:T.jsx(g,{k:`doc.input_width_note`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_width_usage`})}),`
+`,T.jsx(v,{of:_}),`
+`,T.jsx(t.h2,{id:`-16`,children:T.jsx(g,{k:`doc.features`})}),`
+`,T.jsx(t.h3,{id:`-17`,children:T.jsx(g,{k:`doc.input_search`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_search_desc`})}),`
+`,T.jsx(v,{of:S}),`
+`,T.jsx(t.h3,{id:`-18`,children:T.jsx(g,{k:`doc.input_clearable`})}),`
+`,T.jsx(`p`,{children:T.jsx(g,{k:`doc.input_clearable_desc`})}),`
+`,T.jsx(v,{of:x})]})}function w(n={}){let{wrapper:t}={...y(),...n.components};return t?T.jsx(t,{...n,children:T.jsx(C,{...n})}):C(n)}var T;function E(){return(E=n((()=>{T=t(),e(),h(),d(),p(),b()})))()}E();export{w as default};

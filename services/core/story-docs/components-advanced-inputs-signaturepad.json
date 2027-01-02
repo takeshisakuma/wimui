@@ -1,0 +1,190 @@
+{
+  "components": {
+    "components-advanced-inputs-signaturepad": {
+      "id": "components-advanced-inputs-signaturepad",
+      "name": "SignaturePad",
+      "path": "./stories/form/SignaturePad/SignaturePad.stories.tsx",
+      "import": "import { Label, SignaturePad } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-signaturepad--default": {
+          "id": "components-advanced-inputs-signaturepad--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_default\")}>\n      <SignaturePad width={400} height={200} />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_default\")}>\n      <SignaturePad",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={400}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-signaturepad--custom-colors": {
+          "id": "components-advanced-inputs-signaturepad--custom-colors",
+          "name": "Custom Colors",
+          "snippet": "const CustomColors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_colors\")}>\n      <SignaturePad penColor=\"#ff4d4f\" penWidth={4} width={400} height={200} />\n    </Label>\n  );\n};",
+          "template": [
+            "const CustomColors = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_colors\")}>\n      <SignaturePad",
+            {
+              "kind": "attr",
+              "arg": "penColor",
+              "text": " penColor=\"#ff4d4f\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "penWidth",
+              "text": " penWidth={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={400}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "penColor",
+                "penWidth",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-signaturepad--disabled": {
+          "id": "components-advanced-inputs-signaturepad--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_disabled\")}>\n      <SignaturePad width={400} height={200} disabled={true} />\n    </Label>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_disabled\")}>\n      <SignaturePad",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={400}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled={true} />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-signaturepad--large": {
+          "id": "components-advanced-inputs-signaturepad--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_large\")}>\n      <SignaturePad width={600} height={300} />\n    </Label>\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.signaturepad_large\")}>\n      <SignaturePad",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={600}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={300}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-signaturepad--in-wide-field": {
+          "id": "components-advanced-inputs-signaturepad--in-wide-field",
+          "name": "In Wide Field",
+          "snippet": "const InWideField = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"var(--wim-spacing-lg)\", width: \"100%\" }}>\n      <SignaturePad\n        width={400}\n        height={200}\n        label={t(\"story.signaturepad_wide_field\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const InWideField = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ padding: \"var(--wim-spacing-lg)\", width: \"100%\" }}>\n      <SignaturePad",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n        width={400}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n        height={200}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "width",
+                "height"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        label={t(\"story.signaturepad_wide_field\")}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "T125: `SignaturePad` の根は `FieldTemplate` の `.content`（flex 縦並び・\n`align-items: stretch`）の子なので、**親いっぱいに引き伸ばされる**。\n`.root { display: inline-flex }`（＝内容幅に縮む意図）は flex アイテムでは\n`flex` へ blockify されて黙って捨てられるため効かない。\n\n他のストーリーは `layout: \"centered\"` で枠が 432px しかなく、canvas とほぼ\n同じ幅なので**この欠陥が永久に出ない**。広い親に置いて初めて、`Clear` が\ncanvas の右端から離れて座るのが見える。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

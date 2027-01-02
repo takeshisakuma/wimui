@@ -1,0 +1,18 @@
+{
+  "components": {
+    "guides-hooks--docs": {
+      "id": "guides-hooks--docs",
+      "name": "guides-hooks--docs",
+      "docs": {
+        "guides-hooks--docs": {
+          "id": "guides-hooks--docs",
+          "name": "Docs",
+          "path": "./docs/Hooks.mdx",
+          "title": "Guides/Hooks",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\nimport { HookDoc } from \"../stories/HookDoc\";\n\n{/*\n  公開している hooks の一覧（T380）。import・シグネチャ・例は HookDoc が JSDoc から描く。\n  公開している hooks がこのページに無いと check:hooks-docs が落ちる（入口から型チェッカーで数える）。\n*/}\n\n<Meta title=\"Guides/Hooks\" />\n\n<h1><T k=\"guide.hooks_title\" /></h1>\n<p><T k=\"guide.hooks_desc\" /></p>\n\n<h2><T k=\"guide.hooks_group_responsive\" /></h2>\n<p><T k=\"guide.hooks_group_responsive_desc\" /></p>\n\n<h3><code>useMediaQuery</code></h3>\n<p><T k=\"guide.hooks_use_media_query\" /></p>\n<HookDoc name=\"useMediaQuery\" />\n\n<h3><code>useBreakpoint</code></h3>\n<p><T k=\"guide.hooks_use_breakpoint\" /></p>\n<HookDoc name=\"useBreakpoint\" />\n\n<h3><code>useBreakpointUp</code></h3>\n<p><T k=\"guide.hooks_use_breakpoint_up\" /></p>\n<HookDoc name=\"useBreakpointUp\" />\n\n<h3><code>useBreakpointDown</code></h3>\n<p><T k=\"guide.hooks_use_breakpoint_down\" /></p>\n<HookDoc name=\"useBreakpointDown\" />\n\n<h2><T k=\"guide.hooks_group_feedback\" /></h2>\n<p><T k=\"guide.hooks_group_feedback_desc\" /></p>\n\n<h3><code>useToast</code></h3>\n<p><T k=\"guide.hooks_use_toast\" /></p>\n<HookDoc name=\"useToast\" />\n\n<h3><code>useSnackbar</code></h3>\n<p><T k=\"guide.hooks_use_snackbar\" /></p>\n<HookDoc name=\"useSnackbar\" />\n\n<h3><code>useNotification</code></h3>\n<p><T k=\"guide.hooks_use_notification\" /></p>\n<HookDoc name=\"useNotification\" />\n\n<h3><code>useConfirm</code></h3>\n<p><T k=\"guide.hooks_use_confirm\" /></p>\n<HookDoc name=\"useConfirm\" />\n\n<h2><T k=\"guide.hooks_group_a11y\" /></h2>\n\n<h3><code>useAnnounce</code></h3>\n<p><T k=\"guide.hooks_use_announce\" /></p>\n<HookDoc name=\"useAnnounce\" />\n\n<h2><T k=\"guide.hooks_group_data\" /></h2>\n\n<h3><code>useTableSort</code></h3>\n<p><T k=\"guide.hooks_use_table_sort\" /></p>\n<HookDoc name=\"useTableSort\" />\n\n<h2><T k=\"guide.hooks_group_input\" /></h2>\n\n<h3><code>useAutoResize</code></h3>\n<p><T k=\"guide.hooks_use_auto_resize\" /></p>\n<HookDoc name=\"useAutoResize\" />\n\n<h2><T k=\"guide.hooks_group_settings\" /></h2>\n\n<h3><code>useWim</code></h3>\n<p><T k=\"guide.hooks_use_wim\" /></p>\n<HookDoc name=\"useWim\" />\n",
+          "summary": "useMediaQuery useBreakpoint useBreakpointUp useBreakpointDown useToast useSnackbar useNoti..."
+        }
+      }
+    }
+  }
+}

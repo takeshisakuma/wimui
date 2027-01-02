@@ -1,0 +1,350 @@
+{
+  "components": {
+    "components-utilities-swipeaction": {
+      "id": "components-utilities-swipeaction",
+      "path": "./stories/data-display/SwipeAction/SwipeAction.stories.tsx",
+      "name": "SwipeAction",
+      "description": "SwipeAction component provides mobile-native swipe gestures to reveal actions behind a list item.\n\nComposition Contract:\n- Managed by: List container\n- Scroll lock: No (allows vertical scrolling)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SwipeAction",
+        "exportName": "SwipeAction",
+        "filePath": "src/components/data-display/SwipeAction/SwipeAction.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The element to render as the root container. Default is 'div'.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "leftActions": {
+            "name": "leftActions",
+            "required": false,
+            "type": {
+              "name": "SwipeActionItem[]",
+              "element": {
+                "name": "SwipeActionItem"
+              }
+            },
+            "description": "Actions revealed when swiping from left to right",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "rightActions": {
+            "name": "rightActions",
+            "required": false,
+            "type": {
+              "name": "SwipeActionItem[]",
+              "element": {
+                "name": "SwipeActionItem"
+              }
+            },
+            "description": "Actions revealed when swiping from right to left",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content to be wrapped and swiped",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the content div will be rendered as its child",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the item. Automatically generated if not provided.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "closeOnAction": {
+            "name": "closeOnAction",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically close the actions when an action is clicked. Default is true.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          },
+          "fullSwipe": {
+            "name": "fullSwipe",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Sides where swiping all the way across runs the outermost action without a tap\n(`leftActions[0]` / the last of `rightActions`), as in iOS Mail. Off by default so a\ndestructive action is never triggered by momentum; the action stays available as a button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwipeActionProps",
+              "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwipeActionProps",
+                "fileName": "src/components/data-display/SwipeAction/SwipeAction.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "The element to render as the root container. Default is 'div'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "leftActions": {
+          "name": "leftActions",
+          "description": "Actions revealed when swiping from left to right",
+          "type": {
+            "required": false,
+            "raw": "SwipeActionItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SwipeActionItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SwipeActionItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "rightActions": {
+          "name": "rightActions",
+          "description": "Actions revealed when swiping from right to left",
+          "type": {
+            "required": false,
+            "raw": "SwipeActionItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SwipeActionItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SwipeActionItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content to be wrapped and swiped",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the content div will be rendered as its child",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the item. Automatically generated if not provided.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeOnAction": {
+          "name": "closeOnAction",
+          "description": "Whether to automatically close the actions when an action is clicked. Default is true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "fullSwipe": {
+          "name": "fullSwipe",
+          "description": "Sides where swiping all the way across runs the outermost action without a tap\n(`leftActions[0]` / the last of `rightActions`), as in iOS Mail. Off by default so a\ndestructive action is never triggered by momentum; the action stays available as a button.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\" | \"both\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "components": {
+    "components-layout-simplegrid": {
+      "id": "components-layout-simplegrid",
+      "name": "SimpleGrid",
+      "path": "./stories/layout/SimpleGrid/SimpleGrid.stories.tsx",
+      "import": "import { DemoCell, SimpleGrid } from 'wimui';",
+      "stories": {
+        "components-layout-simplegrid--fixed-columns": {
+          "id": "components-layout-simplegrid--fixed-columns",
+          "name": "Fixed Columns",
+          "snippet": "const FixedColumns = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid cols={3} spacing=\"md\">\n      {Array.from({ length: 5 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_item\", String(i + 1))}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};",
+          "template": [
+            "const FixedColumns = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "spacing",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {Array.from({ length: 5 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_item\", String(i + 1))}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};"
+          ]
+        },
+        "components-layout-simplegrid--responsive-auto": {
+          "id": "components-layout-simplegrid--responsive-auto",
+          "name": "Responsive Auto",
+          "snippet": "const ResponsiveAuto = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid minChildWidth={200} spacing={16}>\n      {Array.from({ length: 5 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_min_width\")}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};",
+          "template": [
+            "const ResponsiveAuto = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid",
+            {
+              "kind": "attr",
+              "arg": "minChildWidth",
+              "text": " minChildWidth={200}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "minChildWidth",
+                "spacing",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {Array.from({ length: 5 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_min_width\")}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};"
+          ]
+        },
+        "components-layout-simplegrid--responsive-breakpoints": {
+          "id": "components-layout-simplegrid--responsive-breakpoints",
+          "name": "Responsive Breakpoints",
+          "snippet": "const ResponsiveBreakpoints = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing={16}>\n      {Array.from({ length: 8 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_item\", String(i + 1))}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};",
+          "template": [
+            "const ResponsiveBreakpoints = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <SimpleGrid",
+            {
+              "kind": "attr",
+              "arg": "cols",
+              "text": " cols={{ base: 1, sm: 2, md: 3, lg: 4 }}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing={16}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "cols",
+                "spacing",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {Array.from({ length: 8 }, (_, i) => (\n        <DemoCell key={i} intent={demoCellIntent(i)}>\n          {t(\"story.grid_item\", String(i + 1))}\n        </DemoCell>\n      ))}\n    </SimpleGrid>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

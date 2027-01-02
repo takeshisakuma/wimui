@@ -1,0 +1,237 @@
+{
+  "components": {
+    "components-layout-box": {
+      "id": "components-layout-box",
+      "name": "Box",
+      "path": "./stories/layout/Box/Box.stories.tsx",
+      "import": "import { Box, DemoCell } from 'wimui';",
+      "stories": {
+        "components-layout-box--default": {
+          "id": "components-layout-box--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box bg=\"var(--wim-color-surface-variant)\" p={20} radius={8}>{t(\"story.box_default\")}</Box>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box",
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": " bg=\"var(--wim-color-surface-variant)\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "p",
+              "text": " p={20}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius={8}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bg",
+                "p",
+                "radius",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{t(\"story.box_default\")}</Box>;\n};"
+          ]
+        },
+        "components-layout-box--with-custom-shadow": {
+          "id": "components-layout-box--with-custom-shadow",
+          "name": "With Custom Shadow",
+          "snippet": "const WithCustomShadow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box\n    bg=\"var(--wim-color-surface)\"\n    p={40}\n    radius={12}\n    shadow=\"var(--wim-shadow-md)\"\n  >{t(\"story.box_shadow\")}</Box>;\n};",
+          "template": [
+            "const WithCustomShadow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box",
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": "\n    bg=\"var(--wim-color-surface)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "p",
+              "text": "\n    p={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={12}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": "\n    shadow=\"var(--wim-shadow-md)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bg",
+                "p",
+                "radius",
+                "shadow",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >{t(\"story.box_shadow\")}</Box>;\n};"
+          ]
+        },
+        "components-layout-box--as-button": {
+          "id": "components-layout-box--as-button",
+          "name": "As Button",
+          "snippet": "const AsButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box\n    as=\"button\"\n    bg=\"color-mix(in srgb, var(--wim-color-primary) 12%, var(--wim-color-surface))\"\n    color=\"var(--wim-color-text-accent)\"\n    px=\"md\"\n    py=\"sm\"\n    radius=\"md\"\n    style={{ border: \"1px solid var(--wim-color-primary)\", cursor: \"pointer\", fontWeight: 600 }}\n  >{t(\"story.box_button\")}</Box>;\n};",
+          "template": [
+            "const AsButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": "\n    as=\"button\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": "\n    bg=\"color-mix(in srgb, var(--wim-color-primary) 12%, var(--wim-color-surface))\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"var(--wim-color-text-accent)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "px",
+              "text": "\n    px=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "py",
+              "text": "\n    py=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style={{ border: \"1px solid var(--wim-color-primary)\", cursor: \"pointer\", fontWeight: 600 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "bg",
+                "color",
+                "px",
+                "py",
+                "radius",
+                "style",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >{t(\"story.box_button\")}</Box>;\n};"
+          ]
+        },
+        "components-layout-box--spacing": {
+          "id": "components-layout-box--spacing",
+          "name": "Spacing",
+          "snippet": "const Spacing = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Box bg=\"var(--wim-color-surface-variant)\" p=\"md\" radius=\"md\" style={{ border: \"1px solid var(--wim-color-border)\" }}>\n      <DemoCell intent=\"primary\" p=\"sm\" mb=\"sm\">\n        {t(\"story.box_margin\")}\n      </DemoCell>\n      <DemoCell intent=\"success\" p=\"sm\">\n        {t(\"story.box_2\")}\n      </DemoCell>\n    </Box>\n  );\n};",
+          "template": [
+            "const Spacing = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Box bg=\"var(--wim-color-surface-variant)\" p=\"md\" radius=\"md\" style={{ border: \"1px solid var(--wim-color-border)\" }}>\n      <DemoCell intent=\"primary\" p=\"sm\" mb=\"sm\">\n        {t(\"story.box_margin\")}\n      </DemoCell>\n      <DemoCell intent=\"success\" p=\"sm\">\n        {t(\"story.box_2\")}\n      </DemoCell>\n    </Box>\n  );\n};"
+          ]
+        },
+        "components-layout-box--padding-props": {
+          "id": "components-layout-box--padding-props",
+          "name": "Padding Props",
+          "snippet": "const PaddingProps = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box\n    bg=\"color-mix(in srgb, var(--wim-color-danger) 12%, var(--wim-color-surface))\"\n    color=\"var(--wim-color-text-danger)\"\n    px={40}\n    py={10}\n    radius={8}\n    style={{ border: \"1px solid var(--wim-color-danger)\", display: \"inline-block\" }}\n  >{t(\"story.box_padding\")}</Box>;\n};",
+          "template": [
+            "const PaddingProps = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Box",
+            {
+              "kind": "attr",
+              "arg": "bg",
+              "text": "\n    bg=\"color-mix(in srgb, var(--wim-color-danger) 12%, var(--wim-color-surface))\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"var(--wim-color-text-danger)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "px",
+              "text": "\n    px={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "py",
+              "text": "\n    py={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius={8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style={{ border: \"1px solid var(--wim-color-danger)\", display: \"inline-block\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "bg",
+                "color",
+                "px",
+                "py",
+                "radius",
+                "style",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >{t(\"story.box_padding\")}</Box>;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

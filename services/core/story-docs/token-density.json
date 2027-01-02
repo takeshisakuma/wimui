@@ -1,0 +1,37 @@
+{
+  "components": {
+    "token-density": {
+      "id": "token-density",
+      "name": "Density",
+      "path": "./stories/Token/Density.stories.tsx",
+      "import": "import {\n  Accordion,\n  Button,\n  Checkbox,\n  Group,\n  Input,\n  OtpInput,\n  RangeSlider,\n  SegmentedControl,\n  Stack,\n  Switch,\n  Table,\n  Tabs,\n  Text,\n  Textarea,\n  ToggleGroup,\n  Transfer,\n} from 'wimui';",
+      "stories": {
+        "token-density--comfortable": {
+          "id": "token-density--comfortable",
+          "name": "Comfortable",
+          "snippet": "const Comfortable = () => <DensityDemo density=\"comfortable\" />;",
+          "template": [
+            "const Comfortable = () => <DensityDemo density=\"comfortable\" />;"
+          ]
+        },
+        "token-density--compact": {
+          "id": "token-density--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => <DensityDemo density=\"compact\" />;",
+          "template": [
+            "const Compact = () => <DensityDemo density=\"compact\" />;"
+          ]
+        },
+        "token-density--side-by-side": {
+          "id": "token-density--side-by-side",
+          "name": "Side By Side",
+          "snippet": "const SideBySide = () => (\n  <div\n    style={{\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(auto-fit, minmax(min(280px, 100%), 1fr))\",\n      gap: \"var(--wim-spacing-2xl)\",\n    }}\n  >\n    <DensityDemo density=\"comfortable\" />\n    <DensityDemo density=\"compact\" />\n  </div>\n);",
+          "template": [
+            "const SideBySide = () => (\n  <div\n    style={{\n      display: \"grid\",\n      gridTemplateColumns: \"repeat(auto-fit, minmax(min(280px, 100%), 1fr))\",\n      gap: \"var(--wim-spacing-2xl)\",\n    }}\n  >\n    <DensityDemo density=\"comfortable\" />\n    <DensityDemo density=\"compact\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

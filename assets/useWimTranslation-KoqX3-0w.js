@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Fn as t,In as e,Ir as r,Mn as i,Nn as a,Pn as o}from"./iframe-D8bTw1uu.js";function s(n){let r=c.useSyncExternalStore(t,i,i),a=n==null?l:Array.isArray(n)?n:[n],s=a.map(n=>n.name).join(`,`);return{t:c.useCallback((n,t)=>e(a,n,t),[s]),i18n:{language:r,changeLanguage:o}}}var c,l;function u(){return(u=n((()=>{c=r(),a(),l=[]})))()}export{s as n,u as t};

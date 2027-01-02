@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-layout-interactivearea": {
+      "id": "components-layout-interactivearea",
+      "name": "components-layout-interactivearea",
+      "docs": {
+        "components-layout-interactivearea--docs": {
+          "id": "components-layout-interactivearea--docs",
+          "name": "Docs",
+          "path": "./stories/layout/InteractiveArea/InteractiveArea.mdx",
+          "title": "Components/Layout/InteractiveArea",
+          "content": "import { Meta, Title, Primary, Stories, Canvas } from \"@storybook/addon-docs/blocks\";\nimport * as InteractiveAreaStories from \"./InteractiveArea.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={InteractiveAreaStories} />\n\n<Title />\n\n<p><T k=\"doc.interactiveArea_long_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n\n<p><T k=\"doc.interactiveArea_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.comparison_item\" /></th>\n      <th><T k=\"doc.choice_self_title\" /></th>\n      <th><T k=\"doc.choice_alt_title\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.usage_context\" /></strong></td>\n      <td><T k=\"doc.interactiveArea_choice_self_when\" /></td>\n      <td><T k=\"doc.interactiveArea_choice_alt_when\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.complexity_interaction\" /></strong></td>\n      <td><T k=\"doc.interactiveArea_choice_matrix_desc\" /></td>\n      <td><T k=\"doc.choice_alt_desc\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"InteractiveArea\" section=\"anatomy\" />\n\n## <T k=\"doc.best_practices_title\" />\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.best_practice_label\" /></th>\n      <th><T k=\"doc.description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.interactiveArea_best_practice_label_visual\" /></strong></td>\n      <td><T k=\"doc.interactiveArea_best_practice_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.interactiveArea_best_practice_label_clarity\" /></strong></td>\n      <td><T k=\"doc.interactiveArea_best_practice_2\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.interactiveArea_best_practice_label_alignment\" /></strong></td>\n      <td><T k=\"doc.interactiveArea_best_practice_3\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<p><T k=\"doc.interactiveArea_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<p><T k=\"doc.interactiveArea_scenario_desc\" /></p>\n\n<Primary />\n\n<Docgen componentName=\"InteractiveArea\" section=\"props\" />\n\n## <T k=\"doc.examples_title\" />\n\n### <T k=\"doc.story_clickable\" />\n\n<Canvas of={InteractiveAreaStories.Clickable} />\n\n### <T k=\"doc.story_with_actions\" />\n\n<Canvas of={InteractiveAreaStories.WithActions} />\n\n### <T k=\"doc.variants\" />\n\n<Canvas of={InteractiveAreaStories.Variants} />\n\n### <T k=\"doc.interactivearea_small_and_large\" />\n\n<Canvas of={InteractiveAreaStories.Small} />\n<Canvas of={InteractiveAreaStories.Large} />\n\n### <T k=\"doc.story_with_context_menu\" />\n\n<T k=\"doc.interactiveArea_with_context_menu_desc\" />\n\n<Canvas of={InteractiveAreaStories.WithContextMenu} />\n\n<Docgen componentName=\"InteractiveArea\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<p><T k=\"doc.interactiveArea_keyboard_desc\" /></p>\n\n<Docgen componentName=\"InteractiveArea\" section=\"test\" />\n\n<Docgen componentName=\"InteractiveArea\" section=\"i18n\" />\n",
+          "summary": "## ## ## ## ## ## ### ### ### ### ### ##"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "components": {
+    "components-pickers-sliders-rangeslider": {
+      "id": "components-pickers-sliders-rangeslider",
+      "name": "RangeSlider",
+      "path": "./stories/form/RangeSlider/RangeSlider.stories.tsx",
+      "import": "import { RangeSlider } from 'wimui';",
+      "stories": {
+        "components-pickers-sliders-rangeslider--default": {
+          "id": "components-pickers-sliders-rangeslider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RangeSlider defaultValue={[20, 80]} />;",
+          "template": [
+            "const Default = () => <RangeSlider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[20, 80]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-pickers-sliders-rangeslider--disabled": {
+          "id": "components-pickers-sliders-rangeslider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <RangeSlider defaultValue={[30, 70]} disabled />;",
+          "template": [
+            "const Disabled = () => <RangeSlider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[30, 70]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-pickers-sliders-rangeslider--min-max": {
+          "id": "components-pickers-sliders-rangeslider--min-max",
+          "name": "Min Max",
+          "snippet": "const MinMax = () => (\n  <RangeSlider min={-50} max={50} defaultValue={[-20, 20]} />\n);",
+          "template": [
+            "const MinMax = () => (\n  <RangeSlider",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={-50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[-20, 20]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "min",
+                "max",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-pickers-sliders-rangeslider--step": {
+          "id": "components-pickers-sliders-rangeslider--step",
+          "name": "Step",
+          "snippet": "const Step = () => (\n  <RangeSlider min={0} max={100} step={10} defaultValue={[20, 90]} />\n);",
+          "template": [
+            "const Step = () => (\n  <RangeSlider",
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": " step={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={[20, 90]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "min",
+                "max",
+                "step",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-pickers-sliders-rangeslider--controlled": {
+          "id": "components-pickers-sliders-rangeslider--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [val, setVal] = useState<[number, number]>([20, 50]);\n  return <RangeSlider value={val} onChange={setVal} />;\n};",
+          "template": [
+            "const Controlled = () => {\n  const [val, setVal] = useState<[number, number]>([20, 50]);\n  return <RangeSlider value={val} onChange={setVal} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

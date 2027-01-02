@@ -1,0 +1,268 @@
+{
+  "components": {
+    "components-data-indicators-reaction": {
+      "id": "components-data-indicators-reaction",
+      "path": "./stories/data-display/Reaction/Reaction.stories.tsx",
+      "name": "Reaction",
+      "description": "Component for displaying and interacting with emoji reactions.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Reaction",
+        "exportName": "Reaction",
+        "filePath": "src/components/data-display/Reaction/Reaction.tsx",
+        "props": {
+          "reactions": {
+            "name": "reactions",
+            "required": true,
+            "type": {
+              "name": "ReactionItem[]",
+              "element": {
+                "name": "ReactionItem"
+              }
+            },
+            "description": "List of reactions",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          },
+          "onReact": {
+            "name": "onReact",
+            "required": false,
+            "type": {
+              "name": "(emoji: string, active: boolean) => void"
+            },
+            "description": "Callback when a reaction is added or removed",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          },
+          "showAddButton": {
+            "name": "showAddButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the add button",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          },
+          "onAdd": {
+            "name": "onAdd",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the add button is clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component is disabled",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ReactionProps",
+              "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Reaction/Reaction.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "reactions": {
+          "name": "reactions",
+          "description": "List of reactions",
+          "type": {
+            "required": true,
+            "raw": "ReactionItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReactionItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReactionItem[]"
+            }
+          }
+        },
+        "onReact": {
+          "name": "onReact",
+          "description": "Callback when a reaction is added or removed",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(emoji: string, active: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(emoji: string, active: boolean) => void"
+            }
+          }
+        },
+        "showAddButton": {
+          "name": "showAddButton",
+          "description": "Whether to show the add button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onAdd": {
+          "name": "onAdd",
+          "description": "Callback when the add button is clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component is disabled",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

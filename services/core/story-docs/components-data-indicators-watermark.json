@@ -1,0 +1,147 @@
+{
+  "components": {
+    "components-data-indicators-watermark": {
+      "id": "components-data-indicators-watermark",
+      "name": "Watermark",
+      "path": "./stories/layout/Watermark/Watermark.stories.tsx",
+      "import": "import { Watermark } from 'wimui';",
+      "stories": {
+        "components-data-indicators-watermark--text": {
+          "id": "components-data-indicators-watermark--text",
+          "name": "Text",
+          "snippet": "const Text = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Watermark content={t(\"story.watermark_text\")}>\n      <div style={{ height: \"400px\", background: \"var(--wim-color-surface)\", padding: \"20px\" }}>\n        <div\n          style={{\n            height: \"200px\",\n            background: \"var(--wim-color-surface-variant)\",\n            display: \"flex\",\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            marginTop: \"24px\",\n          }}\n        >\n          {t(\"story.watermark_confidential_mark\")}\n        </div>\n      </div>\n    </Watermark>\n  );\n};",
+          "template": [
+            "const Text = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Watermark",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " content={t(\"story.watermark_text\")}>\n      <div style={{ height: \"400px\", background: \"var(--wim-color-surface)\", padding: \"20px\" }}>\n        <div\n          style={{\n            height: \"200px\",\n            background: \"var(--wim-color-surface-variant)\",\n            display: \"flex\",\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            marginTop: \"24px\",\n          }}\n        >\n          {t(\"story.watermark_confidential_mark\")}\n        </div>\n      </div>\n    </Watermark>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-watermark--multi-line": {
+          "id": "components-data-indicators-watermark--multi-line",
+          "name": "Multi Line",
+          "snippet": "const MultiLine = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Watermark\n      gap={[120, 120]}\n      content={[\n        t(\"story.watermark_wimui\"),\n        t(\"story.watermark_confidential_mark\"),\n        t(\"story.watermark_team\"),\n      ]}\n    >\n      <div style={{ height: \"400px\" }} />\n    </Watermark>\n  );\n};",
+          "template": [
+            "const MultiLine = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Watermark",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n      gap={[120, 120]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      content={[\n        t(\"story.watermark_wimui\"),\n        t(\"story.watermark_confidential_mark\"),\n        t(\"story.watermark_team\"),\n      ]}\n    >\n      <div style={{ height: \"400px\" }} />\n    </Watermark>\n  );\n};"
+          ]
+        },
+        "components-data-indicators-watermark--image": {
+          "id": "components-data-indicators-watermark--image",
+          "name": "Image",
+          "snippet": "const Image = () => (\n  <Watermark image=\"./wimlogo.svg\" width={80} opacity={0.1}>\n    <div style={{ height: \"400px\" }} />\n  </Watermark>\n);",
+          "template": [
+            "const Image = () => (\n  <Watermark",
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": " image=\"./wimlogo.svg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={80}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "opacity",
+              "text": " opacity={0.1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "image",
+                "width",
+                "opacity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ height: \"400px\" }} />",
+              "space": "\n    "
+            },
+            "\n  </Watermark>\n);"
+          ]
+        },
+        "components-data-indicators-watermark--auto-ratio": {
+          "id": "components-data-indicators-watermark--auto-ratio",
+          "name": "Auto Ratio",
+          "snippet": "const AutoRatio = () => (\n  <Watermark image=\"./wimlogo.svg\" opacity={0.1}>\n    <div style={{ height: \"400px\" }} />\n  </Watermark>\n);",
+          "template": [
+            "const AutoRatio = () => (\n  <Watermark",
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": " image=\"./wimlogo.svg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "opacity",
+              "text": " opacity={0.1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "image",
+                "opacity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ height: \"400px\" }} />",
+              "space": "\n    "
+            },
+            "\n  </Watermark>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

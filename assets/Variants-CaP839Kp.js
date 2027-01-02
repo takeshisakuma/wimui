@@ -1,0 +1,24 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as t}from"./iframe-D8bTw1uu.js";import{L as e,R as r,h as i,u}from"./blocks-DauLqfvo.js";import{n as o,t as s}from"./T-BXLsDS-i.js";function c(n){let t={h1:`h1`,h2:`h2`,h3:`h3`,hr:`hr`,...r(),...n.components};return a.jsxs(a.Fragment,{children:[a.jsx(u,{title:`Foundation/Variants`}),`
+`,a.jsx(t.h1,{id:``,children:a.jsx(s,{k:`variants.title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.desc`})}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-1`,children:a.jsx(s,{k:`variants.vocab_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.vocab_desc`})}),`
+`,a.jsxs(`table`,{children:[a.jsx(`thead`,{children:a.jsxs(`tr`,{children:[a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_variant`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_look`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_use`})})]})}),a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`solid`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.solid_look`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.solid_use`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`outline`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.outline_look`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.outline_use`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`subtle`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.subtle_look`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.subtle_use`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(`code`,{children:`ghost`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.ghost_look`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.ghost_use`})})]})]})]}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-2`,children:a.jsx(s,{k:`variants.families_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.families_desc`})}),`
+`,a.jsxs(`table`,{children:[a.jsx(`thead`,{children:a.jsxs(`tr`,{children:[a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_family`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_type`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_values`})})]})}),a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_button`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`ButtonVariant`})}),a.jsxs(`td`,{children:[a.jsx(`code`,{children:`solid`}),` · `,a.jsx(`code`,{children:`outline`}),` · `,a.jsx(`code`,{children:`ghost`})]})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_field`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`FieldVariant`})}),a.jsxs(`td`,{children:[a.jsx(`code`,{children:`outline`}),` · `,a.jsx(`code`,{children:`ghost`})]})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_indicator`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`IndicatorVariant`})}),a.jsxs(`td`,{children:[a.jsx(`code`,{children:`solid`}),` · `,a.jsx(`code`,{children:`outline`}),` · `,a.jsx(`code`,{children:`subtle`})]})]})]})]}),`
+`,a.jsx(t.h3,{id:`-3`,children:a.jsx(s,{k:`variants.why_title`})}),`
+`,a.jsxs(`ul`,{children:[a.jsx(`li`,{children:a.jsx(s,{k:`variants.why_no_subtle`})}),a.jsx(`li`,{children:a.jsx(s,{k:`variants.why_no_ghost`})})]}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-4`,children:a.jsx(s,{k:`variants.outline_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.outline_desc`})}),`
+`,a.jsxs(`table`,{children:[a.jsx(`thead`,{children:a.jsxs(`tr`,{children:[a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_family`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_background`})}),a.jsx(`th`,{children:a.jsx(s,{k:`variants.col_reason`})})]})}),a.jsxs(`tbody`,{children:[a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_field`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`surface`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.outline_field`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_indicator`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`transparent`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.outline_indicator`})})]}),a.jsxs(`tr`,{children:[a.jsx(`td`,{children:a.jsx(s,{k:`variants.family_button`})}),a.jsx(`td`,{children:a.jsx(`code`,{children:`surface`})}),a.jsx(`td`,{children:a.jsx(s,{k:`variants.outline_button`})})]})]})]}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.outline_note`})}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsx(t.h2,{id:`-5`,children:a.jsx(s,{k:`variants.measured_title`})}),`
+`,a.jsx(`p`,{children:a.jsx(s,{k:`variants.measured_desc`})}),`
+`,a.jsx(t.hr,{}),`
+`,a.jsxs(`p`,{children:[a.jsx(s,{k:`variants.intents_link`}),` `,a.jsx(`a`,{href:`./?path=/docs/foundation-intents--docs`,target:`_top`,children:a.jsx(s,{k:`intents.title`})})]})]})}function l(n={}){let{wrapper:t}={...r(),...n.components};return t?a.jsx(t,{...n,children:a.jsx(c,{...n})}):c(n)}var a;function d(){return(d=n((()=>{a=t(),e(),i(),o()})))()}d();export{l as default};

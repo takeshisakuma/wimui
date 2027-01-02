@@ -1,0 +1,181 @@
+{
+  "components": {
+    "components-overlays-contextmenu": {
+      "id": "components-overlays-contextmenu",
+      "path": "./stories/overlay/ContextMenu/ContextMenu.stories.tsx",
+      "name": "ContextMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ContextMenu",
+        "exportName": "ContextMenu",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element that opens the context menu on right-click.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "menu": {
+            "name": "menu",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Menu items to display in the context menu",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable the context menu",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, merge trigger props onto the child element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/overlay/ContextMenu/ContextMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Element that opens the context menu on right-click.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "menu": {
+          "name": "menu",
+          "description": "Menu items to display in the context menu",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disable the context menu",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, merge trigger props onto the child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

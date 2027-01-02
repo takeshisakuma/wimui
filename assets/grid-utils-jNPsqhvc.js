@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t;function e(){return(e=n((()=>{t=(n,t,e)=>{if(n===void 0)return{};let r=e||(n=>String(n));if(typeof n==`object`&&n&&!Array.isArray(n)){let e={};return n.base!==void 0&&(e[t]=r(n.base)),n.sm!==void 0&&(e[`${t}-sm`]=r(n.sm)),n.md!==void 0&&(e[`${t}-md`]=r(n.md)),n.lg!==void 0&&(e[`${t}-lg`]=r(n.lg)),n.xl!==void 0&&(e[`${t}-xl`]=r(n.xl)),e}return{[t]:r(n)}}})))()}export{e as n,t};

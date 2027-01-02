@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-navigation-utilities-keyboardshortcuts": {
+      "id": "components-navigation-utilities-keyboardshortcuts",
+      "name": "KeyboardShortcuts",
+      "path": "./stories/navigation/KeyboardShortcuts/KeyboardShortcuts.stories.tsx",
+      "import": "import { KeyboardShortcuts } from 'wimui';",
+      "stories": {
+        "components-navigation-utilities-keyboardshortcuts--default": {
+          "id": "components-navigation-utilities-keyboardshortcuts--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts\n      size=\"md\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "shortcuts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"md\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-keyboardshortcuts--with-title": {
+          "id": "components-navigation-utilities-keyboardshortcuts--with-title",
+          "name": "With Title",
+          "snippet": "const WithTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts\n      size=\"md\"\n      title={t(\"story.ks_general\")}\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const WithTitle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "title",
+                "shortcuts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"md\"\n      title={t(\"story.ks_general\")}\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-keyboardshortcuts--small": {
+          "id": "components-navigation-utilities-keyboardshortcuts--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts\n      size=\"sm\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "shortcuts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"sm\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-keyboardshortcuts--large": {
+          "id": "components-navigation-utilities-keyboardshortcuts--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts\n      size=\"lg\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "shortcuts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"lg\"\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"Ctrl\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"Ctrl\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"Ctrl\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"Ctrl\", \"Shift\", \"Z\"] },\n        { label: t(\"story.ks_find\"), keys: [\"Ctrl\", \"F\"] },\n      ]}\n    />\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-keyboardshortcuts--mac-style": {
+          "id": "components-navigation-utilities-keyboardshortcuts--mac-style",
+          "name": "Mac Style",
+          "snippet": "const MacStyle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts\n      size=\"md\"\n      title={t(\"story.ks_editing\")}\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"⌘\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"⌘\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"⌘\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"⌘\", \"⇧\", \"Z\"] },\n        { label: t(\"story.ks_select_all\"), keys: [\"⌘\", \"A\"] },\n      ]}\n    />\n  );\n};",
+          "template": [
+            "const MacStyle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <KeyboardShortcuts",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "title",
+                "shortcuts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      size=\"md\"\n      title={t(\"story.ks_editing\")}\n      shortcuts={[\n        { label: t(\"story.ks_open_cmd_palette\"), keys: [\"⌘\", \"K\"] },\n        { label: t(\"story.ks_save\"), keys: [\"⌘\", \"S\"] },\n        { label: t(\"story.ks_undo\"), keys: [\"⌘\", \"Z\"] },\n        { label: t(\"story.ks_redo\"), keys: [\"⌘\", \"⇧\", \"Z\"] },\n        { label: t(\"story.ks_select_all\"), keys: [\"⌘\", \"A\"] },\n      ]}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

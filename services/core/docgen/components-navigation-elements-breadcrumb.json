@@ -1,0 +1,398 @@
+{
+  "components": {
+    "components-navigation-elements-breadcrumb": {
+      "id": "components-navigation-elements-breadcrumb",
+      "path": "./stories/navigation/Breadcrumb/Breadcrumb.stories.tsx",
+      "name": "Breadcrumb",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Breadcrumb",
+        "exportName": "Breadcrumb",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "BreadcrumbItem[]",
+              "element": {
+                "name": "BreadcrumbItem"
+              }
+            },
+            "description": "Items to display, from the root to the current page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "separator": {
+            "name": "separator",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Separator displayed between items. Defaults to a chevron icon.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size of the breadcrumb.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "overflow": {
+            "name": "overflow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"wrap\" | \"collapse\"",
+              "value": [
+                {
+                  "value": "\"wrap\""
+                },
+                {
+                  "value": "\"collapse\""
+                }
+              ]
+            },
+            "description": "What happens when the items do not fit on one line. `\"wrap\"` moves them onto more lines;\n`\"collapse\"` keeps the first item and the current page and folds the levels in between\ninto a \"…\" button that lists them.",
+            "defaultValue": {
+              "value": "\"wrap\""
+            },
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "moreLabel": {
+            "name": "moreLabel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Accessible name of the \"…\" button, from the number of hidden levels. Defaults to a localized\n\"Show hidden levels (n)\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name for the container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "ariaLabel": {
+            "name": "ariaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label of the navigation landmark. Defaults to a localized \"breadcrumb\" label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the breadcrumb will be rendered as its child, merging its props onto that child.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The element that becomes the breadcrumb's root (in place of `nav`) when\n`asChild` is set. The list of items is rendered inside it. Ignored without `asChild`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbProps",
+              "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/Breadcrumb/Breadcrumb.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Items to display, from the root to the current page.",
+          "type": {
+            "required": true,
+            "raw": "BreadcrumbItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BreadcrumbItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "BreadcrumbItem[]"
+            }
+          }
+        },
+        "separator": {
+          "name": "separator",
+          "description": "Separator displayed between items. Defaults to a chevron icon.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the breadcrumb.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "overflow": {
+          "name": "overflow",
+          "description": "What happens when the items do not fit on one line. `\"wrap\"` moves them onto more lines;\n`\"collapse\"` keeps the first item and the current page and folds the levels in between\ninto a \"…\" button that lists them.",
+          "type": {
+            "required": false,
+            "raw": "\"wrap\" | \"collapse\"",
+            "name": "enum",
+            "value": [
+              "wrap",
+              "collapse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"wrap\" | \"collapse\""
+            },
+            "defaultValue": {
+              "summary": "\"wrap\""
+            }
+          }
+        },
+        "moreLabel": {
+          "name": "moreLabel",
+          "description": "Accessible name of the \"…\" button, from the number of hidden levels. Defaults to a localized\n\"Show hidden levels (n)\".",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name for the container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ariaLabel": {
+          "name": "ariaLabel",
+          "description": "Accessible label of the navigation landmark. Defaults to a localized \"breadcrumb\" label.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the breadcrumb will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element that becomes the breadcrumb's root (in place of `nav`) when\n`asChild` is set. The list of items is rendered inside it. Ignored without `asChild`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

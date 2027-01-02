@@ -1,0 +1,318 @@
+{
+  "components": {
+    "components-navigation-elements-anchor": {
+      "id": "components-navigation-elements-anchor",
+      "path": "./stories/navigation/Anchor/Anchor.stories.tsx",
+      "name": "Anchor",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Anchor",
+        "exportName": "Anchor",
+        "filePath": "src/index.ts",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "AnchorLinkItem[]",
+              "element": {
+                "name": "AnchorLinkItem"
+              }
+            },
+            "description": "Array of anchor link configurations",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "bounds": {
+            "name": "bounds",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Bounding distance (in pixels) for triggering active state",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Offset (in pixels) from top when clicking to scroll",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "Orientation of the anchor links",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Style attribute",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name. When set, the anchor is exposed as a navigation landmark with this name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the anchor. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorProps",
+              "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnchorProps",
+                "fileName": "src/components/navigation/Anchor/Anchor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Array of anchor link configurations",
+          "type": {
+            "required": true,
+            "raw": "AnchorLinkItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AnchorLinkItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AnchorLinkItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "bounds": {
+          "name": "bounds",
+          "description": "Bounding distance (in pixels) for triggering active state",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "Offset (in pixels) from top when clicking to scroll",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Orientation of the anchor links",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style attribute",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name. When set, the anchor is exposed as a navigation landmark with this name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the anchor. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

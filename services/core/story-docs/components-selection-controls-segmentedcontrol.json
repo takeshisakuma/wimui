@@ -1,0 +1,258 @@
+{
+  "components": {
+    "components-selection-controls-segmentedcontrol": {
+      "id": "components-selection-controls-segmentedcontrol",
+      "name": "SegmentedControl",
+      "path": "./stories/form/SegmentedControl/SegmentedControl.stories.tsx",
+      "import": "import { SegmentedControl } from 'wimui';",
+      "stories": {
+        "components-selection-controls-segmentedcontrol--small": {
+          "id": "components-selection-controls-segmentedcontrol--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"sm\" fullWidth\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"sm\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--medium": {
+          "id": "components-selection-controls-segmentedcontrol--medium",
+          "name": "Medium",
+          "snippet": "const Medium = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"md\" fullWidth\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const Medium = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--large": {
+          "id": "components-selection-controls-segmentedcontrol--large",
+          "name": "Large",
+          "snippet": "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"lg\" fullWidth\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const Large = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"day\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_day\"), value: \"day\" },\n      { label: t(\"story.segmented_week\"), value: \"week\" },\n      { label: t(\"story.segmented_month\"), value: \"month\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"lg\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--two-options": {
+          "id": "components-selection-controls-segmentedcontrol--two-options",
+          "name": "Two Options",
+          "snippet": "const TwoOptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"on\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_on\"), value: \"on\" },\n      { label: t(\"story.segmented_off\"), value: \"off\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"md\" fullWidth\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const TwoOptions = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"on\");\n  const options = useMemo(\n    () => [\n      { label: t(\"story.segmented_on\"), value: \"on\" },\n      { label: t(\"story.segmented_off\"), value: \"off\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--with-icons": {
+          "id": "components-selection-controls-segmentedcontrol--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"circle\");\n  const options = useMemo(\n    () =>\n      [\n        {\n          label: t(\"story.segmented_circle\"),\n          value: \"circle\",\n          iconName: \"CircleIcon\",\n        },\n        {\n          label: t(\"story.segmented_square\"),\n          value: \"square\",\n          iconName: \"SquareIcon\",\n        },\n        {\n          label: t(\"story.segmented_external\"),\n          value: \"external\",\n          iconName: \"ExternalLinkIcon\",\n        },\n      ] as const,\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"md\" fullWidth={false}\n      options={[...options] as Parameters<typeof SegmentedControl>[0][\"options\"]}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"circle\");\n  const options = useMemo(\n    () =>\n      [\n        {\n          label: t(\"story.segmented_circle\"),\n          value: \"circle\",\n          iconName: \"CircleIcon\",\n        },\n        {\n          label: t(\"story.segmented_square\"),\n          value: \"square\",\n          iconName: \"SquareIcon\",\n        },\n        {\n          label: t(\"story.segmented_external\"),\n          value: \"external\",\n          iconName: \"ExternalLinkIcon\",\n        },\n      ] as const,\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[...options] as Parameters<typeof SegmentedControl>[0][\"options\"]}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--icon-only": {
+          "id": "components-selection-controls-segmentedcontrol--icon-only",
+          "name": "Icon Only",
+          "snippet": "const IconOnly = () => {\n  const [value, setValue] = useState(\"circle\");\n  const iconOnlyOptions = [\n    { value: \"circle\", iconName: \"CircleIcon\" },\n    { value: \"square\", iconName: \"SquareIcon\" },\n    { value: \"external\", iconName: \"ExternalLinkIcon\" },\n  ] as const;\n  return (\n    <SegmentedControl\n      size=\"md\" fullWidth={false}\n      options={[...iconOnlyOptions] as Parameters<typeof SegmentedControl>[0][\"options\"]}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const IconOnly = () => {\n  const [value, setValue] = useState(\"circle\");\n  const iconOnlyOptions = [\n    { value: \"circle\", iconName: \"CircleIcon\" },\n    { value: \"square\", iconName: \"SquareIcon\" },\n    { value: \"external\", iconName: \"ExternalLinkIcon\" },\n  ] as const;\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={[...iconOnlyOptions] as Parameters<typeof SegmentedControl>[0][\"options\"]}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        },
+        "components-selection-controls-segmentedcontrol--long-label": {
+          "id": "components-selection-controls-segmentedcontrol--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"long1\");\n  const options = useMemo(\n    () => [\n      {\n        label: t(\"story.segmented_long_label\"),\n        value: \"long1\",\n      },\n      {\n        label: t(\"story.segmented_another_long\"),\n        value: \"long2\",\n      },\n      { label: t(\"story.segmented_short\"), value: \"short\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl\n      size=\"md\" fullWidth\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};",
+          "template": [
+            "const LongLabel = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = useState(\"long1\");\n  const options = useMemo(\n    () => [\n      {\n        label: t(\"story.segmented_long_label\"),\n        value: \"long1\",\n      },\n      {\n        label: t(\"story.segmented_another_long\"),\n        value: \"long2\",\n      },\n      { label: t(\"story.segmented_short\"), value: \"short\" },\n    ],\n    [t],\n  );\n  return (\n    <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"md\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "onChange",
+                "size",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      options={options}\n      value={value}\n      onChange={setValue}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-skiplink": {
+      "id": "components-navigation-utilities-skiplink",
+      "name": "components-navigation-utilities-skiplink",
+      "docs": {
+        "components-navigation-utilities-skiplink--docs": {
+          "id": "components-navigation-utilities-skiplink--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/SkipLink/SkipLink.mdx",
+          "title": "Components/Navigation Utilities/SkipLink",
+          "content": "import { Meta, Canvas, Title, Primary } from \"@storybook/addon-docs/blocks\";\nimport * as SkipLinkStories from \"./SkipLink.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SkipLinkStories} />\n\n<Title />\n\n<p><T k=\"doc.skipLink_desc\" /></p>\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.skiplink_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<p><T k=\"doc.skiplink_choice_matrix_desc\" /></p>\n\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>SkipLink</b></td>\n      <td><T k=\"doc.skiplink_choice_skiplink_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>AppShell</b></td>\n      <td><T k=\"doc.skiplink_choice_appshell_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Anchor</b></td>\n      <td><T k=\"doc.skiplink_choice_anchor_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"SkipLink\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<ul>\n  <li><T k=\"doc.skiplink_a11y_1\" /></li>\n  <li><T k=\"doc.skiplink_a11y_2\" /></li>\n  <li><T k=\"doc.skiplink_a11y_3\" /></li>\n</ul>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.skiplink_scenario_app\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_article_title\" /></strong></td>\n      <td><T k=\"doc.skiplink_scenario_site\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.skiplink_best_practice_1\" /></li>\n  <li><T k=\"doc.skiplink_best_practice_2\" /></li>\n  <li><T k=\"doc.skiplink_best_practice_3\" /></li>\n</ul>\n\n<Docgen componentName=\"SkipLink\" section=\"props\" />\n\n## <T k=\"doc.variations\" />\n\n### <T k=\"doc.basic\" />\n<p><T k=\"doc.skiplink_basic_desc\" /></p>\n<Canvas of={SkipLinkStories.Default} />\n\n### <T k=\"doc.skiplink_focused_title\" />\n<p><T k=\"doc.skiplink_focused_desc\" /></p>\n<Canvas of={SkipLinkStories.Focused} />\n\n<Docgen componentName=\"SkipLink\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.skiplink_keyboard_desc\" /></p>\n\n<Docgen componentName=\"SkipLink\" section=\"i18n\" />\n\n<Docgen componentName=\"SkipLink\" section=\"test\" />\n",
+          "summary": "## ## SkipLink AppShell Anchor ## ## ## ## ### ### ##"
+        }
+      }
+    }
+  }
+}

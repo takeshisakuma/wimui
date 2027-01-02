@@ -1,0 +1,557 @@
+{
+  "components": {
+    "components-media-carousel": {
+      "id": "components-media-carousel",
+      "path": "./stories/data-display/Carousel/Carousel.stories.tsx",
+      "name": "Carousel",
+      "description": "`Carousel` は複数のコンテンツをスライドさせて表示するコンポーネントです。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "Carousel",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the carousel",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "autoPlay": {
+            "name": "autoPlay",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to auto-play",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Auto-play interval (in milliseconds)",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "showIndicators": {
+            "name": "showIndicators",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the indicators",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "showControls": {
+            "name": "showControls",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the previous/next buttons",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "controlsPlacement": {
+            "name": "controlsPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"overlay\" | \"outside\"",
+              "value": [
+                {
+                  "value": "\"overlay\""
+                },
+                {
+                  "value": "\"outside\""
+                }
+              ]
+            },
+            "description": "Where the arrows and indicators sit. `overlay` (default) places them on top of the\nslide, which suits full-bleed images. `outside` moves the arrows beside the viewport\nand the indicators below it, so they never cover a slide made of text.",
+            "defaultValue": {
+              "value": "\"overlay\""
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "loop": {
+            "name": "loop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to loop infinitely (seamless transitions)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "slidesToShow": {
+            "name": "slidesToShow",
+            "required": false,
+            "type": {
+              "name": "number | Breakpoints | undefined"
+            },
+            "description": "Number of slides to show at once. A number or an object per breakpoint.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "aspectRatio": {
+            "name": "aspectRatio",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aspect ratio (e.g. '16/9', '4/3', '1/1').",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "objectFit": {
+            "name": "objectFit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fill\" | \"contain\" | \"cover\" | \"none\" | \"scale-down\"",
+              "value": [
+                {
+                  "value": "\"fill\""
+                },
+                {
+                  "value": "\"contain\""
+                },
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"scale-down\""
+                }
+              ]
+            },
+            "description": "How the image fits. Effective when aspectRatio is set. (default: 'cover')",
+            "defaultValue": {
+              "value": "\"cover\""
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "CarouselLabels"
+            },
+            "description": "Labels for manual translation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to use the Radix Slot pattern",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content of the carousel",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "autoPlay": {
+          "name": "autoPlay",
+          "description": "Whether to auto-play",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "interval": {
+          "name": "interval",
+          "description": "Auto-play interval (in milliseconds)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "showIndicators": {
+          "name": "showIndicators",
+          "description": "Whether to show the indicators",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showControls": {
+          "name": "showControls",
+          "description": "Whether to show the previous/next buttons",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "controlsPlacement": {
+          "name": "controlsPlacement",
+          "description": "Where the arrows and indicators sit. `overlay` (default) places them on top of the\nslide, which suits full-bleed images. `outside` moves the arrows beside the viewport\nand the indicators below it, so they never cover a slide made of text.",
+          "type": {
+            "required": false,
+            "raw": "\"overlay\" | \"outside\"",
+            "name": "enum",
+            "value": [
+              "overlay",
+              "outside"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"overlay\" | \"outside\""
+            },
+            "defaultValue": {
+              "summary": "\"overlay\""
+            }
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "Whether to loop infinitely (seamless transitions)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "slidesToShow": {
+          "name": "slidesToShow",
+          "description": "Number of slides to show at once. A number or an object per breakpoint.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | Breakpoints | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | Breakpoints | undefined"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "aspectRatio": {
+          "name": "aspectRatio",
+          "description": "Aspect ratio (e.g. '16/9', '4/3', '1/1').",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "objectFit": {
+          "name": "objectFit",
+          "description": "How the image fits. Effective when aspectRatio is set. (default: 'cover')",
+          "type": {
+            "required": false,
+            "raw": "\"fill\" | \"contain\" | \"cover\" | \"none\" | \"scale-down\"",
+            "name": "enum",
+            "value": [
+              "fill",
+              "contain",
+              "cover",
+              "none",
+              "scale-down"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fill\" | \"contain\" | \"cover\" | \"none\" | \"scale-down\""
+            },
+            "defaultValue": {
+              "summary": "\"cover\""
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for manual translation.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CarouselLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "CarouselLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to use the Radix Slot pattern",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

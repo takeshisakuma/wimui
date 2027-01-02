@@ -1,0 +1,24 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as f}from"./iframe-D8bTw1uu.js";import{L as e,R as o,h,i,m,n as s,u}from"./blocks-DauLqfvo.js";import{n as l,t as c}from"./T-BXLsDS-i.js";import{n as d,t}from"./Docgen-BTjC-PyZ.js";import{n as p,r,t as a}from"./NodeGraph.stories-7OzM8MNI.js";function g(n){let f={h2:`h2`,...o(),...n.components};return v.jsxs(v.Fragment,{children:[v.jsx(u,{of:p}),`
+`,v.jsx(m,{}),`
+`,v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_desc`}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`import`}),`
+`,v.jsx(s,{of:a}),`
+`,v.jsx(i,{of:a}),`
+`,v.jsx(f.h2,{id:``,children:v.jsx(c,{k:`common:doc.design_intent_title`})}),`
+`,v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_design_intent`}),`
+`,v.jsx(f.h2,{id:`-1`,children:v.jsx(c,{k:`common:doc.choice_matrix_title`})}),`
+`,v.jsxs(`table`,{children:[v.jsx(`thead`,{children:v.jsxs(`tr`,{children:[v.jsx(`th`,{children:v.jsx(c,{k:`common:doc.usage`})}),v.jsx(`th`,{children:v.jsx(c,{k:`common:doc.recommendation`})})]})}),v.jsxs(`tbody`,{children:[v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_choice_flow`})}),v.jsx(`td`,{children:`NodeGraph`})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_choice_viz`})}),v.jsxs(`td`,{children:[`NodeGraph + `,v.jsx(`code`,{children:`nodesDraggable={false}`})]})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_choice_stepper`})}),v.jsxs(`td`,{children:[`Stepper `,v.jsx(c,{k:`common.or`}),` Timeline`]})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_choice_tree`})}),v.jsx(`td`,{children:`TreeView`})]})]})]}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`anatomy`}),`
+`,v.jsx(f.h2,{id:`-2`,children:v.jsx(c,{k:`common:doc.a11y_spec_title`})}),`
+`,v.jsxs(`ul`,{children:[v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_a11y_wrap`})}),v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_a11y_keyboard`})}),v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_a11y_live`})})]}),`
+`,v.jsx(f.h2,{id:`-3`,children:v.jsx(c,{k:`common:doc.real_world_scenarios_title`})}),`
+`,v.jsxs(`table`,{children:[v.jsx(`thead`,{children:v.jsxs(`tr`,{children:[v.jsx(`th`,{children:v.jsx(c,{k:`common:doc.scenario`})}),v.jsx(`th`,{children:v.jsx(c,{k:`common:doc.summary`})})]})}),v.jsxs(`tbody`,{children:[v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(`strong`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_flow`})})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_flow_desc`})})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(`strong`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_ai`})})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_ai_desc`})})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(`strong`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_data`})})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_scenario_data_desc`})})]})]})]}),`
+`,v.jsx(f.h2,{id:`-4`,children:v.jsx(c,{k:`common:doc.best_practices_title`})}),`
+`,v.jsxs(`ul`,{children:[v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_best_init`})}),v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_best_readonly`})}),v.jsx(`li`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_best_height`})})]}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`props`}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`tokens`}),`
+`,v.jsx(f.h2,{id:`-5`,children:v.jsx(c,{k:`common:doc.keyboard_nav_title`})}),`
+`,v.jsxs(`table`,{children:[v.jsx(`thead`,{children:v.jsxs(`tr`,{children:[v.jsx(`th`,{children:v.jsx(c,{k:`common.name`})}),v.jsx(`th`,{children:v.jsx(c,{k:`common:doc.summary`})})]})}),v.jsxs(`tbody`,{children:[v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_guide_a11y_usability:table.key_tab`})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_keyboard_tab`})})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_guide_a11y_usability:table.key_delete`})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_keyboard_delete`})})]}),v.jsxs(`tr`,{children:[v.jsx(`td`,{children:v.jsx(c,{k:`docs_guide_a11y_usability:table.key_undo`})}),v.jsx(`td`,{children:v.jsx(c,{k:`docs_data_heavy:doc.nodegraph_keyboard_undo`})})]})]})]}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`i18n`}),`
+`,v.jsx(t,{componentName:`NodeGraph`,section:`test`})]})}function _(n={}){let{wrapper:f}={...o(),...n.components};return f?v.jsx(f,{...n,children:v.jsx(g,{...n})}):g(n)}var v;function y(){return(y=n((()=>{v=f(),e(),h(),r(),l(),d()})))()}y();export{_ as default};

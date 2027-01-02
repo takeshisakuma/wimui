@@ -1,0 +1,2 @@
+"use client";
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as i,Ir as r}from"./iframe-D8bTw1uu.js";import{t}from"./classnames-CNnCuON2.js";var e,o;function s(){return(s=n((()=>{e=`_root_1o1qv_3`,o={root:e}})))()}var c,l,u;function d(){return(d=n((()=>{r(),c=a(t(),1),s(),l=i(),u=({children:a,className:n,...i})=>l.jsx(`span`,{className:(0,c.default)(`wim-visually-hidden`,o.root,n),...i,children:a})})))()}export{d as n,u as t};

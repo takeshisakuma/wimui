@@ -1,0 +1,394 @@
+{
+  "components": {
+    "components-data-structures-querybuilder": {
+      "id": "components-data-structures-querybuilder",
+      "path": "./stories/form/QueryBuilder/QueryBuilder.stories.tsx",
+      "name": "QueryBuilder",
+      "description": "複雑な検索条件をネスト状に組み立てるためのクエリビルダーコンポーネント。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "QueryBuilder",
+        "exportName": "QueryBuilder",
+        "filePath": "src/components/form/QueryBuilder/QueryBuilder.tsx",
+        "props": {
+          "fields": {
+            "name": "fields",
+            "required": true,
+            "type": {
+              "name": "QueryField[]",
+              "element": {
+                "name": "QueryField"
+              }
+            },
+            "description": "Field definitions",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "query": {
+            "name": "query",
+            "required": false,
+            "type": {
+              "name": "QueryGroup"
+            },
+            "description": "Current query state (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "defaultQuery": {
+            "name": "defaultQuery",
+            "required": false,
+            "type": {
+              "name": "QueryGroup"
+            },
+            "description": "Default query state (uncontrolled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(query: QueryGroup) => void"
+            },
+            "description": "Callback when query changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "maxDepth": {
+            "name": "maxDepth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum nesting depth",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique ID for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "QueryBuilderLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the query builder region. Takes precedence over `labels.regionAriaLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the query builder region. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the query builder region.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QueryBuilderProps",
+              "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "QueryBuilderProps",
+                "fileName": "src/components/form/QueryBuilder/QueryBuilder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fields": {
+          "name": "fields",
+          "description": "Field definitions",
+          "type": {
+            "required": true,
+            "raw": "QueryField[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "QueryField"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "QueryField[]"
+            }
+          }
+        },
+        "query": {
+          "name": "query",
+          "description": "Current query state (controlled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "QueryGroup"
+          },
+          "table": {
+            "type": {
+              "summary": "QueryGroup"
+            }
+          }
+        },
+        "defaultQuery": {
+          "name": "defaultQuery",
+          "description": "Default query state (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "QueryGroup"
+          },
+          "table": {
+            "type": {
+              "summary": "QueryGroup"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when query changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(query: QueryGroup) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(query: QueryGroup) => void"
+            }
+          }
+        },
+        "maxDepth": {
+          "name": "maxDepth",
+          "description": "Maximum nesting depth",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique ID for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "QueryBuilderLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "QueryBuilderLabels"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the query builder region. Takes precedence over `labels.regionAriaLabel`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the query builder region. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the query builder region.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

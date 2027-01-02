@@ -1,0 +1,217 @@
+{
+  "components": {
+    "components-utilities-marquee": {
+      "id": "components-utilities-marquee",
+      "path": "./stories/data-display/Marquee/Marquee.stories.tsx",
+      "name": "Marquee",
+      "description": "Animation component that scrolls text or images horizontally or vertically.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Marquee",
+        "exportName": "Marquee",
+        "filePath": "src/index.ts",
+        "props": {
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Animation speed (in seconds). Defaults to `20`.",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "reverse": {
+            "name": "reverse",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to run the animation in reverse.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "pauseOnHover": {
+            "name": "pauseOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to pause the animation on hover. Keyboard focus inside the marquee\nalways pauses it, regardless of this option (WCAG 2.2.2).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "vertical": {
+            "name": "vertical",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to scroll vertically.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "repeat": {
+            "name": "repeat",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of times the content is repeated. May need adjusting for a seamless loop. Defaults to `2`.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Marquee/Marquee.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "duration": {
+          "name": "duration",
+          "description": "Animation speed (in seconds). Defaults to `20`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "reverse": {
+          "name": "reverse",
+          "description": "Whether to run the animation in reverse.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "pauseOnHover": {
+          "name": "pauseOnHover",
+          "description": "Whether to pause the animation on hover. Keyboard focus inside the marquee\nalways pauses it, regardless of this option (WCAG 2.2.2).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "vertical": {
+          "name": "vertical",
+          "description": "Whether to scroll vertically.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "repeat": {
+          "name": "repeat",
+          "description": "Number of times the content is repeated. May need adjusting for a seamless loop. Defaults to `2`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        }
+      }
+    }
+  }
+}

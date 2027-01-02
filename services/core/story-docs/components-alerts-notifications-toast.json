@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-alerts-notifications-toast": {
+      "id": "components-alerts-notifications-toast",
+      "name": "Toast",
+      "path": "./stories/feedback/Toast/Toast.stories.tsx",
+      "import": "import { Button, Toast, ToastProvider } from 'wimui';",
+      "stories": {
+        "components-alerts-notifications-toast--default": {
+          "id": "components-alerts-notifications-toast--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast\n      intent=\"default\"\n      title={args.title || t(\"story.toast_system_notif\")}\n      description={args.description || t(\"story.toast_update_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"default\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.toast_system_notif\")}\n      description={args.description || t(\"story.toast_update_desc\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--success": {
+          "id": "components-alerts-notifications-toast--success",
+          "name": "Success",
+          "snippet": "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast\n      intent=\"success\"\n      title={args.title || t(\"story.toast_success_title\")}\n      description={args.description || t(\"story.toast_success_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Success = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"success\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.toast_success_title\")}\n      description={args.description || t(\"story.toast_success_desc\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--info": {
+          "id": "components-alerts-notifications-toast--info",
+          "name": "Info",
+          "snippet": "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast\n      intent=\"info\"\n      title={args.title || t(\"story.toast_update_title\")}\n      description={args.description || t(\"story.toast_update_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Info = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"info\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.toast_update_title\")}\n      description={args.description || t(\"story.toast_update_desc\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--warning": {
+          "id": "components-alerts-notifications-toast--warning",
+          "name": "Warning",
+          "snippet": "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast\n      intent=\"warning\"\n      title={args.title || t(\"story.toast_connection_title\")}\n      description={args.description || t(\"story.toast_connection_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Warning = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"warning\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.toast_connection_title\")}\n      description={args.description || t(\"story.toast_connection_desc\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--long-content": {
+          "id": "components-alerts-notifications-toast--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"420px\" }}>\n      <Toast\n        intent=\"warning\"\n        title={args.title || t(\"story.toast_long_title\")}\n        description={args.description || t(\"story.toast_long_desc\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const LongContent = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"420px\" }}>\n      <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n        intent=\"warning\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        title={args.title || t(\"story.toast_long_title\")}\n        description={args.description || t(\"story.toast_long_desc\")}\n      />\n    </div>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--danger": {
+          "id": "components-alerts-notifications-toast--danger",
+          "name": "Danger",
+          "snippet": "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast\n      intent=\"danger\"\n      title={args.title || t(\"story.toast_upload_failed_title\")}\n      description={args.description || t(\"story.toast_upload_failed_desc\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Toast",
+            {
+              "kind": "attr",
+              "arg": "intent",
+              "text": "\n      intent=\"danger\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "intent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={args.title || t(\"story.toast_upload_failed_title\")}\n      description={args.description || t(\"story.toast_upload_failed_desc\")}\n    />\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--interactive": {
+          "id": "components-alerts-notifications-toast--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => (\n  <ToastProvider position=\"bottom-right\">\n    <ToastTrigger />\n  </ToastProvider>\n);",
+          "template": [
+            "const Interactive = () => (\n  <ToastProvider position=\"bottom-right\">\n    <ToastTrigger />\n  </ToastProvider>\n);"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        },
+        "components-alerts-notifications-toast--positions": {
+          "id": "components-alerts-notifications-toast--positions",
+          "name": "Positions",
+          "snippet": "const Positions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <ToastProvider position=\"top-left\">\n        <ShowToastOnMount title={t(\"story.toast_saved_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"top-center\">\n        <ShowToastOnMount title={t(\"story.toast_update_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"bottom-left\">\n        <ShowToastOnMount title={t(\"story.toast_connection_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"bottom-center\">\n        <ShowToastOnMount title={t(\"story.toast_upload_failed_title\")} />\n      </ToastProvider>\n    </>\n  );\n};",
+          "template": [
+            "const Positions = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <>\n      <ToastProvider position=\"top-left\">\n        <ShowToastOnMount title={t(\"story.toast_saved_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"top-center\">\n        <ShowToastOnMount title={t(\"story.toast_update_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"bottom-left\">\n        <ShowToastOnMount title={t(\"story.toast_connection_title\")} />\n      </ToastProvider>\n      <ToastProvider position=\"bottom-center\">\n        <ShowToastOnMount title={t(\"story.toast_upload_failed_title\")} />\n      </ToastProvider>\n    </>\n  );\n};"
+          ],
+          "warning": "Incomplete snippet: `...vrtStable()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

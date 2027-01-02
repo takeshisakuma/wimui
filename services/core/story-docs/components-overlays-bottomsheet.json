@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-overlays-bottomsheet": {
+      "id": "components-overlays-bottomsheet",
+      "name": "BottomSheet",
+      "path": "./stories/overlay/BottomSheet/BottomSheet.stories.tsx",
+      "import": "import {\n  BottomSheet,\n  BottomSheetBody,\n  BottomSheetClose,\n  BottomSheetContent,\n  BottomSheetDescription,\n  BottomSheetFooter,\n  BottomSheetHeader,\n  BottomSheetTitle,\n  BottomSheetTrigger,\n  Button,\n} from 'wimui';",
+      "stories": {
+        "components-overlays-bottomsheet--default": {
+          "id": "components-overlays-bottomsheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet>\n      <BottomSheetTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.bottomsheet_open\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_title\")}</BottomSheetTitle>\n          <BottomSheetDescription>\n            {t(\"story.bottomsheet_desc\")}\n          </BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            className=\"space-y-4\"\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}\n          >\n            <p>{t(\"story.bottomsheet_body\")}</p>\n            <div\n              style={{\n                padding: \"1rem\",\n                backgroundColor: \"var(--wim-color-surface-variant)\",\n                borderRadius: \"0.5rem\",\n              }}\n            >\n              <p style={{ fontSize: \"0.875rem\" }}>\n                {t(\"story.bottomsheet_hint\")}\n              </p>\n            </div>\n            {Array.from({ length: 10 }).map((_, i) => (\n              <p key={i}>\n                {t(\"story.bottomsheet_scroll_item\")} {i + 1}\n              </p>\n            ))}\n          </div>\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose asChild>\n            <Button variant=\"outline\">{t(\"story.bottomsheet_cancel\")}</Button>\n          </BottomSheetClose>\n          <Button variant=\"solid\">{t(\"story.bottomsheet_action\")}</Button>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <BottomSheetTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.bottomsheet_open\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_title\")}</BottomSheetTitle>\n          <BottomSheetDescription>\n            {t(\"story.bottomsheet_desc\")}\n          </BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            className=\"space-y-4\"\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}\n          >\n            <p>{t(\"story.bottomsheet_body\")}</p>\n            <div\n              style={{\n                padding: \"1rem\",\n                backgroundColor: \"var(--wim-color-surface-variant)\",\n                borderRadius: \"0.5rem\",\n              }}\n            >\n              <p style={{ fontSize: \"0.875rem\" }}>\n                {t(\"story.bottomsheet_hint\")}\n              </p>\n            </div>\n            {Array.from({ length: 10 }).map((_, i) => (\n              <p key={i}>\n                {t(\"story.bottomsheet_scroll_item\")} {i + 1}\n              </p>\n            ))}\n          </div>\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose asChild>\n            <Button variant=\"outline\">{t(\"story.bottomsheet_cancel\")}</Button>\n          </BottomSheetClose>\n          <Button variant=\"solid\">{t(\"story.bottomsheet_action\")}</Button>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};"
+          ]
+        },
+        "components-overlays-bottomsheet--single-action": {
+          "id": "components-overlays-bottomsheet--single-action",
+          "name": "Single Action",
+          "snippet": "const SingleAction = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet>\n      <BottomSheetTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.bottomsheet_quick_actions\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_select_option\")}</BottomSheetTitle>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_share\")}</span>\n            </button>\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_favorite\")}</span>\n            </button>\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n                color: \"var(--wim-color-danger)\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_delete\")}</span>\n            </button>\n          </div>\n        </BottomSheetBody>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};",
+          "template": [
+            "const SingleAction = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <BottomSheetTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.bottomsheet_quick_actions\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_select_option\")}</BottomSheetTitle>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_share\")}</span>\n            </button>\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_favorite\")}</span>\n            </button>\n            <button\n              style={{\n                width: \"100%\",\n                textAlign: \"left\",\n                padding: \"0.75rem\",\n                border: \"none\",\n                background: \"none\",\n                cursor: \"pointer\",\n                borderRadius: \"0.375rem\",\n                color: \"var(--wim-color-danger)\",\n              }}\n            >\n              <span>{t(\"story.bottomsheet_delete\")}</span>\n            </button>\n          </div>\n        </BottomSheetBody>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};"
+          ]
+        },
+        "components-overlays-bottomsheet--open": {
+          "id": "components-overlays-bottomsheet--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet defaultOpen>\n      <BottomSheetTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.bottomsheet_open\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_title\")}</BottomSheetTitle>\n          <BottomSheetDescription>\n            {t(\"story.bottomsheet_desc\")}\n          </BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            className=\"space-y-4\"\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}\n          >\n            <p>{t(\"story.bottomsheet_body\")}</p>\n            <div\n              style={{\n                padding: \"1rem\",\n                backgroundColor: \"var(--wim-color-surface-variant)\",\n                borderRadius: \"0.5rem\",\n              }}\n            >\n              <p style={{ fontSize: \"0.875rem\" }}>\n                {t(\"story.bottomsheet_hint\")}\n              </p>\n            </div>\n            {Array.from({ length: 10 }).map((_, i) => (\n              <p key={i}>\n                {t(\"story.bottomsheet_scroll_item\")} {i + 1}\n              </p>\n            ))}\n          </div>\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose asChild>\n            <Button variant=\"outline\">{t(\"story.bottomsheet_cancel\")}</Button>\n          </BottomSheetClose>\n          <Button variant=\"solid\">{t(\"story.bottomsheet_action\")}</Button>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <BottomSheet",
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <BottomSheetTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.bottomsheet_open\")}</Button>\n      </BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>{t(\"story.bottomsheet_title\")}</BottomSheetTitle>\n          <BottomSheetDescription>\n            {t(\"story.bottomsheet_desc\")}\n          </BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <div\n            className=\"space-y-4\"\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}\n          >\n            <p>{t(\"story.bottomsheet_body\")}</p>\n            <div\n              style={{\n                padding: \"1rem\",\n                backgroundColor: \"var(--wim-color-surface-variant)\",\n                borderRadius: \"0.5rem\",\n              }}\n            >\n              <p style={{ fontSize: \"0.875rem\" }}>\n                {t(\"story.bottomsheet_hint\")}\n              </p>\n            </div>\n            {Array.from({ length: 10 }).map((_, i) => (\n              <p key={i}>\n                {t(\"story.bottomsheet_scroll_item\")} {i + 1}\n              </p>\n            ))}\n          </div>\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose asChild>\n            <Button variant=\"outline\">{t(\"story.bottomsheet_cancel\")}</Button>\n          </BottomSheetClose>\n          <Button variant=\"solid\">{t(\"story.bottomsheet_action\")}</Button>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

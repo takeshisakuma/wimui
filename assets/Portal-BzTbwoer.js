@@ -1,0 +1,2 @@
+"use client";
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ir as r}from"./iframe-D8bTw1uu.js";import{t}from"./react-dom-B7JDJvnR.js";var i,e,o,s;function c(){return(c=n((()=>{i=a(r(),1),e=t(),o=()=>()=>{},s=({children:a,container:n})=>i.useSyncExternalStore(o,()=>!0,()=>!1)?e.createPortal(a,n||document.body):null})))()}export{c as n,s as t};

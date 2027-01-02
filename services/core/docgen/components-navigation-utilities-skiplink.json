@@ -1,0 +1,112 @@
+{
+  "components": {
+    "components-navigation-utilities-skiplink": {
+      "id": "components-navigation-utilities-skiplink",
+      "path": "./stories/navigation/SkipLink/SkipLink.stories.tsx",
+      "name": "SkipLink",
+      "description": "ページの先頭に置く「本文へ飛ぶ」リンク（T418。WCAG 2.4.1 Bypass Blocks）。\nフォーカスしたときだけ見え、押すと `href` の飛び先へフォーカスを移す。\n\n素のリンクの `#id` への移動は、スクロールはしても、飛び先がフォーカスできない要素だと\nフォーカスが動かず、次の Tab がヘッダーの続きから始まるブラウザがある。ここでは飛び先へ\n直接フォーカスを移し（フォーカスできない要素なら `tabIndex={-1}` を付ける）、URL の `#` は\n書き換えない（ルーターの持つ URL を壊さない）。\n\n`AppShell` は既定でこれを描き、自分の `<main>` へ飛ばす。`AppShell` を使わない画面では、\nページの最初の要素として置き、本文の要素に同じ `id` を付ける。\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SkipLink",
+        "exportName": "SkipLink",
+        "filePath": "src/components/navigation/SkipLink/SkipLink.tsx",
+        "props": {
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The `id` of the element to jump to, as a fragment (`#main`). Pressing the link moves keyboard focus to that element.",
+            "defaultValue": {
+              "value": "\"#main\""
+            },
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SkipLink/SkipLink.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SkipLinkProps",
+              "fileName": "src/components/navigation/SkipLink/SkipLink.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/navigation/SkipLink/SkipLink.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "AnchorHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 287
+          }
+        ]
+      },
+      "argTypes": {
+        "href": {
+          "name": "href",
+          "description": "The `id` of the element to jump to, as a fragment (`#main`). Pressing the link moves keyboard focus to that element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"#main\""
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the component will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

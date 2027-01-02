@@ -1,0 +1,137 @@
+{
+  "components": {
+    "components-internal-fieldcharactercount": {
+      "id": "components-internal-fieldcharactercount",
+      "name": "FieldCharacterCount",
+      "path": "./stories/internal/FieldCharacterCount/FieldCharacterCount.stories.tsx",
+      "import": "import { FieldCharacterCount } from 'wimui';",
+      "stories": {
+        "components-internal-fieldcharactercount--default": {
+          "id": "components-internal-fieldcharactercount--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FieldCharacterCount count={12} maxLength={100} alwaysShow />\n);",
+          "template": [
+            "const Default = () => (\n  <FieldCharacterCount",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={12}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": " maxLength={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alwaysShow",
+              "text": " alwaysShow",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "maxLength",
+                "alwaysShow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-internal-fieldcharactercount--near-limit": {
+          "id": "components-internal-fieldcharactercount--near-limit",
+          "name": "Near Limit",
+          "snippet": "const NearLimit = () => (\n  <FieldCharacterCount count={92} maxLength={100} alwaysShow />\n);",
+          "template": [
+            "const NearLimit = () => (\n  <FieldCharacterCount",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={92}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": " maxLength={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alwaysShow",
+              "text": " alwaysShow",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "maxLength",
+                "alwaysShow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-internal-fieldcharactercount--over-limit": {
+          "id": "components-internal-fieldcharactercount--over-limit",
+          "name": "Over Limit",
+          "snippet": "const OverLimit = () => (\n  <FieldCharacterCount count={108} maxLength={100} alwaysShow isError />\n);",
+          "template": [
+            "const OverLimit = () => (\n  <FieldCharacterCount",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={108}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": " maxLength={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alwaysShow",
+              "text": " alwaysShow",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isError",
+              "text": " isError",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "maxLength",
+                "alwaysShow",
+                "isError"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

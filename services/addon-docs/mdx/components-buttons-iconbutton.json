@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-buttons-iconbutton": {
+      "id": "components-buttons-iconbutton",
+      "name": "components-buttons-iconbutton",
+      "docs": {
+        "components-buttons-iconbutton--docs": {
+          "id": "components-buttons-iconbutton--docs",
+          "name": "Docs",
+          "path": "./stories/form/IconButton/IconButton.mdx",
+          "title": "Components/Buttons/IconButton",
+          "content": "import { Meta, Canvas, Title, Primary, Stories } from \"@storybook/addon-docs/blocks\";\nimport { T } from \"../../T\";\nimport * as IconButtonStories from \"./IconButton.stories\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={IconButtonStories} />\n\n<Title />\n\n<p><T k=\"doc.iconbutton_long_desc\" /></p>\n\n## <T k=\"doc.example\" />\n\n<Canvas of={IconButtonStories.Default} />\n\n### <T k=\"doc.variants\" />\n\n<Canvas of={IconButtonStories.Variants} />\n\n### <T k=\"doc.sizes\" />\n\n<Canvas of={IconButtonStories.Sizes} />\n\n## <T k=\"doc.design_intent_title\" />\n<p><T k=\"doc.iconbutton_design_intent\" /></p>\n\n## <T k=\"doc.choice_matrix_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.component\" /></th>\n      <th><T k=\"doc.usage_scenario\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><b>IconButton</b></td>\n      <td><T k=\"doc.iconbutton_choice_self_when\" /></td>\n    </tr>\n    <tr>\n      <td><b>Button</b></td>\n      <td><T k=\"doc.iconbutton_choice_alt_when\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n<Docgen componentName=\"IconButton\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n<p><T k=\"doc.iconbutton_a11y_desc\" /></p>\n\n## <T k=\"doc.real_world_scenarios_title\" />\n<table>\n  <thead>\n    <tr>\n      <th><T k=\"doc.usage_scenario\" /></th>\n      <th><T k=\"doc.table_header_description\" /></th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong><T k=\"doc.scenario_nav_title\" /></strong></td>\n      <td><T k=\"doc.iconbutton_scenario_1\" /></td>\n    </tr>\n    <tr>\n      <td><strong><T k=\"doc.scenario_dashboard_title\" /></strong></td>\n      <td><T k=\"doc.iconbutton_scenario_2\" /></td>\n    </tr>\n  </tbody>\n</table>\n\n## <T k=\"doc.best_practices_title\" />\n<ul>\n  <li><T k=\"doc.iconbutton_best_practice_1\" /></li>\n  <li><T k=\"doc.iconbutton_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"IconButton\" section=\"props\" />\n\n<Docgen componentName=\"IconButton\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n<p><T k=\"doc.iconbutton_keyboard_desc\" /></p>\n\n<Docgen componentName=\"IconButton\" section=\"i18n\" />\n\n<Docgen componentName=\"IconButton\" section=\"test\" />\n",
+          "summary": "## ### ### ## ## IconButton Button ## ## ## ##"
+        }
+      }
+    }
+  }
+}

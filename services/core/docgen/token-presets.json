@@ -1,0 +1,14 @@
+{
+  "components": {
+    "token-presets": {
+      "id": "token-presets",
+      "path": "./stories/Token/Presets.stories.tsx",
+      "name": "Presets",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/Token/Presets.stories.tsx: (4:0)\n> 4 | const meta: Meta = {\n    | ^\n\n./stories/Token/Presets.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { PresetShowcase } from \"../../sandbox/PresetShowcase\";\n\nconst meta: Meta = {\n  title: \"Token/Presets\",\n  parameters: {\n    layout: \"fullscreen\",\n  },\n};\n\nexport default meta;\n\nexport const Overview: StoryObj = {\n  render: () => <PresetShowcase />,\n};\n"
+      }
+    }
+  }
+}

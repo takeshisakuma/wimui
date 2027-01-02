@@ -1,0 +1,373 @@
+{
+  "components": {
+    "components-pickers-sliders-rangecalendar": {
+      "id": "components-pickers-sliders-rangecalendar",
+      "path": "./stories/data-display/Calendar/RangeCalendar.stories.tsx",
+      "name": "RangeCalendar",
+      "description": "ユーザーが日付の範囲を選択するためのカレンダーコンポーネント。",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RangeCalendar",
+        "exportName": "RangeCalendar",
+        "filePath": "src/index.ts",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "RangeCalendarValue"
+            },
+            "description": "現在選択されている範囲 [開始日, 終了日]。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: RangeCalendarValue) => void"
+            },
+            "description": "範囲が変更された時のコールバック。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "RangeCalendarValue"
+            },
+            "description": "初期値。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "追加のクラス名。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "無効化。",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "minDate": {
+            "name": "minDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "選択可能な最小日付。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "maxDate": {
+            "name": "maxDate",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "選択可能な最大日付。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "disabledDates": {
+            "name": "disabledDates",
+            "required": false,
+            "type": {
+              "name": "Date[]",
+              "element": {
+                "name": "Date"
+              }
+            },
+            "description": "無効化する日付の配列。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "isDateDisabled": {
+            "name": "isDateDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: Date) => boolean"
+            },
+            "description": "特定の日付を無効化する関数。",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "First day of the week (0 = Sunday, 1 = Monday). Defaults to the locale's\nfirst day, as in `Calendar`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeCalendarProps",
+              "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Calendar/RangeCalendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "現在選択されている範囲 [開始日, 終了日]。",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RangeCalendarValue"
+          },
+          "table": {
+            "type": {
+              "summary": "RangeCalendarValue"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "範囲が変更された時のコールバック。",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: RangeCalendarValue) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: RangeCalendarValue) => void"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "初期値。",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RangeCalendarValue"
+          },
+          "table": {
+            "type": {
+              "summary": "RangeCalendarValue"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "追加のクラス名。",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "無効化。",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "minDate": {
+          "name": "minDate",
+          "description": "選択可能な最小日付。",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "maxDate": {
+          "name": "maxDate",
+          "description": "選択可能な最大日付。",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "disabledDates": {
+          "name": "disabledDates",
+          "description": "無効化する日付の配列。",
+          "type": {
+            "required": false,
+            "raw": "Date[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Date"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Date[]"
+            }
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "特定の日付を無効化する関数。",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date) => boolean"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First day of the week (0 = Sunday, 1 = Monday). Defaults to the locale's\nfirst day, as in `Calendar`.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

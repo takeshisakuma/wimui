@@ -1,0 +1,52 @@
+{
+  "components": {
+    "components-buttons-linkbutton": {
+      "id": "components-buttons-linkbutton",
+      "name": "LinkButton",
+      "path": "./stories/form/LinkButton/LinkButton.stories.tsx",
+      "import": "import { LinkButton } from 'wimui';",
+      "stories": {
+        "components-buttons-linkbutton--default": {
+          "id": "components-buttons-linkbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <LinkButton href=\"https://google.com\"\n      target=\"_blank\"\n      icon=\"ExternalLinkIcon\"\n      iconPosition=\"right\">{t(\"story.linkbutton_google\")}</LinkButton>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <LinkButton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "target",
+                "icon",
+                "iconPosition",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " href=\"https://google.com\"\n      target=\"_blank\"\n      icon=\"ExternalLinkIcon\"\n      iconPosition=\"right\">{t(\"story.linkbutton_google\")}</LinkButton>\n  );\n};"
+          ]
+        },
+        "components-buttons-linkbutton--variants": {
+          "id": "components-buttons-linkbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <LinkButton key={variant} {...args} variant={variant} href=\"https://google.com\" target=\"_blank\" icon=\"ExternalLinkIcon\" iconPosition=\"right\">\n          {t(\"story.linkbutton_google\")}\n        </LinkButton>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"solid\", \"outline\", \"ghost\"] as const).map((variant) => (\n        <LinkButton key={variant} {...args} variant={variant} href=\"https://google.com\" target=\"_blank\" icon=\"ExternalLinkIcon\" iconPosition=\"right\">\n          {t(\"story.linkbutton_google\")}\n        </LinkButton>\n      ))}\n    </div>\n  );\n};"
+          ]
+        },
+        "components-buttons-linkbutton--sizes": {
+          "id": "components-buttons-linkbutton--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <LinkButton key={size} {...args} size={size} href=\"https://google.com\" target=\"_blank\" icon=\"ExternalLinkIcon\" iconPosition=\"right\">\n          {t(\"story.linkbutton_google\")}\n        </LinkButton>\n      ))}\n    </div>\n  );\n};",
+          "template": [
+            "const Sizes = function Render(args) {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"var(--wim-spacing-md)\", alignItems: \"center\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <LinkButton key={size} {...args} size={size} href=\"https://google.com\" target=\"_blank\" icon=\"ExternalLinkIcon\" iconPosition=\"right\">\n          {t(\"story.linkbutton_google\")}\n        </LinkButton>\n      ))}\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

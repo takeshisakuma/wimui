@@ -1,0 +1,218 @@
+{
+  "components": {
+    "components-form-layout-errorsummary": {
+      "id": "components-form-layout-errorsummary",
+      "path": "./stories/form/ErrorSummary/ErrorSummary.stories.tsx",
+      "name": "ErrorSummary",
+      "description": "送信に失敗したとき、直すところをフォームの先頭に一覧で出す。\n\n読み上げは、`role=\"alert\"` ではなくフォーカスの移動で伝える。欄ごとの `FieldError` がすでに\n`role=\"alert\"` なので、ここにも付けると同じ文を二重に告げる。\n\nComposition Contract:\n- Managed by: App consumption（検証と `errors` の並び順は使う側が持つ。フォームの DOM は調べない）\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorSummary",
+        "exportName": "ErrorSummary",
+        "filePath": "src/index.ts",
+        "props": {
+          "errors": {
+            "name": "errors",
+            "required": true,
+            "type": {
+              "name": "ErrorSummaryItem[]",
+              "element": {
+                "name": "ErrorSummaryItem"
+              }
+            },
+            "description": "Problems to list, in the order the fields appear on the page. Nothing is rendered while it is empty.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorSummaryProps",
+              "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+              }
+            ]
+          },
+          "attempt": {
+            "name": "attempt",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many times the form has been submitted. Each time it increases while there are errors, keyboard focus moves to the summary. Increase it in the same update that sets `errors`. With `0` or no value, focus never moves.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ErrorSummaryProps",
+              "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Title of the summary. Defaults to a built-in text in the current language.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorSummaryProps",
+              "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+              }
+            ]
+          },
+          "titleTag": {
+            "name": "titleTag",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                },
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"p\""
+                }
+              ]
+            },
+            "description": "HTML tag used for the title. Pass a heading only when the summary should appear in the heading outline of the page.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "ErrorSummaryProps",
+              "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/ErrorSummary/ErrorSummary.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "errors": {
+          "name": "errors",
+          "description": "Problems to list, in the order the fields appear on the page. Nothing is rendered while it is empty.",
+          "type": {
+            "required": true,
+            "raw": "ErrorSummaryItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ErrorSummaryItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ErrorSummaryItem[]"
+            }
+          }
+        },
+        "attempt": {
+          "name": "attempt",
+          "description": "How many times the form has been submitted. Each time it increases while there are errors, keyboard focus moves to the summary. Increase it in the same update that sets `errors`. With `0` or no value, focus never moves.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Title of the summary. Defaults to a built-in text in the current language.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "titleTag": {
+          "name": "titleTag",
+          "description": "HTML tag used for the title. Pass a heading only when the summary should appear in the heading outline of the page.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "div",
+              "p"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"div\" | \"p\""
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

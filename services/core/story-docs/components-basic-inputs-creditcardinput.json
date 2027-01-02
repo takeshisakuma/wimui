@@ -1,0 +1,108 @@
+{
+  "components": {
+    "components-basic-inputs-creditcardinput": {
+      "id": "components-basic-inputs-creditcardinput",
+      "name": "CreditCardInput",
+      "path": "./stories/form/CreditCardInput/CreditCardInput.stories.tsx",
+      "import": "import { CreditCardInput, Label } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-creditcardinput--default": {
+          "id": "components-basic-inputs-creditcardinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_label\")}>\n      <CreditCardInput\n        placeholder={t(\"story.credit_card_placeholder\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_label\")}>\n      <CreditCardInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        placeholder={t(\"story.credit_card_placeholder\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-creditcardinput--visa": {
+          "id": "components-basic-inputs-creditcardinput--visa",
+          "name": "Visa",
+          "snippet": "const Visa = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_visa_label\")}>\n      <CreditCardInput defaultValue=\"4111111111111111\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Visa = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_visa_label\")}>\n      <CreditCardInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"4111111111111111\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-creditcardinput--amex": {
+          "id": "components-basic-inputs-creditcardinput--amex",
+          "name": "Amex",
+          "snippet": "const Amex = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_amex_label\")}>\n      <CreditCardInput defaultValue=\"341234567890123\" />\n    </Label>\n  );\n};",
+          "template": [
+            "const Amex = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_amex_label\")}>\n      <CreditCardInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"341234567890123\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-creditcardinput--ghost": {
+          "id": "components-basic-inputs-creditcardinput--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_label\")}>\n      <CreditCardInput\n        variant=\"ghost\"\n        placeholder={t(\"story.credit_card_placeholder\")}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.credit_card_label\")}>\n      <CreditCardInput",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"ghost\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        placeholder={t(\"story.credit_card_placeholder\")}\n      />\n    </Label>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

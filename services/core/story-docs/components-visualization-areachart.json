@@ -1,0 +1,100 @@
+{
+  "components": {
+    "components-visualization-areachart": {
+      "id": "components-visualization-areachart",
+      "name": "AreaChart",
+      "path": "./stories/charts/AreaChart/AreaChart.stories.tsx",
+      "import": "import { AreaChart } from 'wimui';",
+      "stories": {
+        "components-visualization-areachart--default": {
+          "id": "components-visualization-areachart--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AreaChart\n    data={[\n      { name: \"Week 1\", value: 100, secondary: 50 },\n      { name: \"Week 2\", value: 300, secondary: 250 },\n      { name: \"Week 3\", value: 200, secondary: 150 },\n      { name: \"Week 4\", value: 450, secondary: 300 },\n      { name: \"Week 5\", value: 400, secondary: 350 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"value\", \"secondary\"]}\n    title={t(\"story.chart_performance_trends\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Week 1\", value: 100, secondary: 50 },\n      { name: \"Week 2\", value: 300, secondary: 250 },\n      { name: \"Week 3\", value: 200, secondary: 150 },\n      { name: \"Week 4\", value: 450, secondary: 300 },\n      { name: \"Week 5\", value: 400, secondary: 350 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"value\", \"secondary\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_performance_trends\")}\n  />;\n};"
+          ]
+        },
+        "components-visualization-areachart--stacked": {
+          "id": "components-visualization-areachart--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AreaChart\n    data={[\n      { name: \"Week 1\", value: 100, secondary: 50 },\n      { name: \"Week 2\", value: 300, secondary: 250 },\n      { name: \"Week 3\", value: 200, secondary: 150 },\n      { name: \"Week 4\", value: 450, secondary: 300 },\n      { name: \"Week 5\", value: 400, secondary: 350 },\n    ]}\n    xAxisKey=\"name\"\n    keys={[\"value\", \"secondary\"]}\n    stacked\n    title={t(\"story.chart_stacked_performance\")}\n  />;\n};",
+          "template": [
+            "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { name: \"Week 1\", value: 100, secondary: 50 },\n      { name: \"Week 2\", value: 300, secondary: 250 },\n      { name: \"Week 3\", value: 200, secondary: 150 },\n      { name: \"Week 4\", value: 450, secondary: 300 },\n      { name: \"Week 5\", value: 400, secondary: 350 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "xAxisKey",
+              "text": "\n    xAxisKey=\"name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keys",
+              "text": "\n    keys={[\"value\", \"secondary\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stacked",
+              "text": "\n    stacked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "data",
+                "xAxisKey",
+                "keys",
+                "stacked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    title={t(\"story.chart_stacked_performance\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

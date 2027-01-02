@@ -1,0 +1,41 @@
+{
+  "box_plot": {
+    "group": "グループ",
+    "max": "最大値",
+    "median": "中央値",
+    "min": "最小値",
+    "q1": "第1四分位数",
+    "q3": "第3四分位数"
+  },
+  "candlestick_chart": {
+    "close": "終値",
+    "high": "高値",
+    "low": "安値",
+    "open": "始値",
+    "period": "期間"
+  },
+  "pie_chart": {
+    "name": "名前",
+    "value": "値"
+  },
+  "sankey_chart": {
+    "from": "流れ元",
+    "to": "流れ先",
+    "value": "値"
+  },
+  "scatter_chart": {
+    "data_points": "データ点",
+    "name": "名前"
+  },
+  "treemap": {
+    "name": "名前"
+  },
+  "waterfall_chart": {
+    "change": "増減",
+    "running_total": "累計",
+    "step": "項目"
+  },
+  "gantt_chart": {
+    "label": "ガントチャート"
+  }
+}

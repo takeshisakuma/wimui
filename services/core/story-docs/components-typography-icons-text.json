@@ -1,0 +1,443 @@
+{
+  "components": {
+    "components-typography-icons-text": {
+      "id": "components-typography-icons-text",
+      "name": "Text",
+      "path": "./stories/typography/Text/Text.stories.tsx",
+      "import": "import { Text } from 'wimui';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-typography-icons-text--ex-large-text": {
+          "id": "components-typography-icons-text--ex-large-text",
+          "name": "Ex Large Text",
+          "snippet": "const ExLargeText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"xl\"\n    weight={`normal`}\n    lineHeight={`normal-latn`}\n    fontStyle={`normal`}\n    content={t('story.paragraph_exlarge')}\n  />;\n};",
+          "template": [
+            "const ExLargeText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"xl\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": "\n    lineHeight={`normal-latn`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "lineHeight",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_exlarge')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--large-text": {
+          "id": "components-typography-icons-text--large-text",
+          "name": "Large Text",
+          "snippet": "const LargeText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"lg\"\n    weight={`normal`}\n    lineHeight={`normal-latn`}\n    fontStyle={`normal`}\n    content={t('story.paragraph_large')}\n  />;\n};",
+          "template": [
+            "const LargeText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": "\n    lineHeight={`normal-latn`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "lineHeight",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_large')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--medium-text": {
+          "id": "components-typography-icons-text--medium-text",
+          "name": "Medium Text",
+          "snippet": "const MediumText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"md\"\n    weight={`normal`}\n    lineHeight={`normal-latn`}\n    fontStyle={`normal`}\n    content={t('story.paragraph_medium')}\n  />;\n};",
+          "template": [
+            "const MediumText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": "\n    lineHeight={`normal-latn`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "lineHeight",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_medium')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--small-text": {
+          "id": "components-typography-icons-text--small-text",
+          "name": "Small Text",
+          "snippet": "const SmallText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"sm\"\n    weight={`normal`}\n    lineHeight={`normal-latn`}\n    fontStyle={`normal`}\n    content={t('story.paragraph_small')}\n  />;\n};",
+          "template": [
+            "const SmallText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": "\n    lineHeight={`normal-latn`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "lineHeight",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_small')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--ex-small-text": {
+          "id": "components-typography-icons-text--ex-small-text",
+          "name": "Ex Small Text",
+          "snippet": "const ExSmallText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"xs\"\n    weight={`normal`}\n    lineHeight={`normal-latn`}\n    fontStyle={`normal`}\n    content={t('story.paragraph_exsmall')}\n  />;\n};",
+          "template": [
+            "const ExSmallText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"xs\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": "\n    lineHeight={`normal-latn`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fontStyle",
+              "text": "\n    fontStyle={`normal`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight",
+                "lineHeight",
+                "fontStyle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_exsmall')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--bold-text": {
+          "id": "components-typography-icons-text--bold-text",
+          "name": "Bold Text",
+          "snippet": "const BoldText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"md\"\n    weight=\"bold\"\n    content={t('story.paragraph_bold')}\n  />;\n};",
+          "template": [
+            "const BoldText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": "\n    weight=\"bold\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "weight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_bold')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--strikethrough-text": {
+          "id": "components-typography-icons-text--strikethrough-text",
+          "name": "Strikethrough Text",
+          "snippet": "const StrikethroughText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"md\"\n    decoration=\"line-through\"\n    content={t('story.paragraph_strikethrough')}\n  />;\n};",
+          "template": [
+            "const StrikethroughText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": "\n    decoration=\"line-through\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "decoration"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_strikethrough')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--highlight-text": {
+          "id": "components-typography-icons-text--highlight-text",
+          "name": "Highlight Text",
+          "snippet": "const HighlightText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text\n    onClick={fn()}\n    size=\"md\"\n    decoration=\"highlight\"\n    content={t('story.paragraph_highlight')}\n  />;\n};",
+          "template": [
+            "const HighlightText = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decoration",
+              "text": "\n    decoration=\"highlight\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "decoration"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    content={t('story.paragraph_highlight')}\n  />;\n};"
+          ]
+        },
+        "components-typography-icons-text--line-clamp": {
+          "id": "components-typography-icons-text--line-clamp",
+          "name": "Line Clamp",
+          "snippet": "const LineClamp = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"22rem\" }}>\n      <Text\n        onClick={fn()}\n        size=\"md\"\n        lineClamp={3}\n        content={t(\"story.paragraph_clamp_body\")}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const LineClamp = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ maxWidth: \"22rem\" }}>\n      <Text",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n        onClick={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n        size=\"md\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineClamp",
+              "text": "\n        lineClamp={3}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "onClick",
+                "size",
+                "lineClamp"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        content={t(\"story.paragraph_clamp_body\")}\n      />\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{br as t,wr as e,yr as r}from"./iframe-D8bTw1uu.js";import{B as i,z as a}from"./blocks-DauLqfvo.js";var o;function s(){return(s=n((()=>{a(),t(),o=(0,r(i(),1).default)(2)(async(n,t)=>n===!1?t:e(t))})))()}s();export{o as formatter};

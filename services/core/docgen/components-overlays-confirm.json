@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-overlays-confirm": {
+      "id": "components-overlays-confirm",
+      "path": "./stories/overlay/Confirm/Confirm.stories.tsx",
+      "name": "ConfirmProvider",
+      "description": "Renders the confirmation dialog that `useConfirm` opens. Calls made while a dialog is open\nwait in order and open one after another.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ConfirmProvider",
+        "exportName": "ConfirmProvider",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The part of the app that can call `useConfirm`. Place it once near the root, inside `WimProvider`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmProviderProps",
+              "fileName": "src/components/overlay/Confirm/Confirm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmProviderProps",
+                "fileName": "src/components/overlay/Confirm/Confirm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The part of the app that can call `useConfirm`. Place it once near the root, inside `WimProvider`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

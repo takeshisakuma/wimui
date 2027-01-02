@@ -1,0 +1,308 @@
+{
+  "components": {
+    "components-data-structures-pivottable": {
+      "id": "components-data-structures-pivottable",
+      "name": "PivotTable",
+      "path": "./stories/data-display/PivotTable/PivotTable.stories.tsx",
+      "import": "import { PivotTable } from 'wimui';",
+      "stories": {
+        "components-data-structures-pivottable--default": {
+          "id": "components-data-structures-pivottable--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-structures-pivottable--totals": {
+          "id": "components-data-structures-pivottable--totals",
+          "name": "Totals",
+          "snippet": "const Totals = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable\n      columnSubtotals totalRow totalColumn\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const Totals = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "columnSubtotals",
+              "text": "\n      columnSubtotals",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalRow",
+              "text": " totalRow",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalColumn",
+              "text": " totalColumn",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "columnSubtotals",
+                "totalRow",
+                "totalColumn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};"
+          ],
+          "description": "列グループごとの小計と、行・列の総計。`getValue` は小計でグループのキー、総計で `null` を受け取る。"
+        },
+        "components-data-structures-pivottable--collapsed": {
+          "id": "components-data-structures-pivottable--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable\n      totalRow\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n      defaultExpandedRowValues={[\"food\"]}\n    />\n  );\n};",
+          "template": [
+            "const Collapsed = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "totalRow",
+              "text": "\n      totalRow",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "defaultExpandedRowValues",
+                "totalRow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n      defaultExpandedRowValues={[\"food\"]}\n    />\n  );\n};"
+          ],
+          "description": "最初に開くグループを選ぶ。畳んだグループは自分の行（小計）だけを残す。"
+        },
+        "components-data-structures-pivottable--collapsed-columns": {
+          "id": "components-data-structures-pivottable--collapsed-columns",
+          "name": "Collapsed Columns",
+          "snippet": "const CollapsedColumns = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable\n      totalColumn\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n      defaultExpandedColumnValues={[\"q2\"]}\n    />\n  );\n};",
+          "template": [
+            "const CollapsedColumns = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "totalColumn",
+              "text": "\n      totalColumn",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "defaultExpandedColumnValues",
+                "totalColumn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n      defaultExpandedColumnValues={[\"q2\"]}\n    />\n  );\n};"
+          ],
+          "description": "列のグループも畳める。畳んだグループは、自分の値（`getValue` にグループのキーが渡る）の列を 1 本だけ残す。"
+        },
+        "components-data-structures-pivottable--sticky-headers": {
+          "id": "components-data-structures-pivottable--sticky-headers",
+          "name": "Sticky Headers",
+          "snippet": "const StickyHeaders = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable\n      maxHeight={320} stickyHeader stickyRowHeaders columnSubtotals totalColumn\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const StickyHeaders = () => {\n  const { t, rows, columns, getValue } = useStationPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n      maxHeight={320}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyHeader",
+              "text": " stickyHeader",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyRowHeaders",
+              "text": " stickyRowHeaders",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnSubtotals",
+              "text": " columnSubtotals",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalColumn",
+              "text": " totalColumn",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "maxHeight",
+                "stickyHeader",
+                "stickyRowHeaders",
+                "columnSubtotals",
+                "totalColumn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_product\")}\n      caption={t(\"story.pivottable_caption\")}\n    />\n  );\n};"
+          ],
+          "description": "高さを限り、列見出し（全段）と行見出しの列を残したままスクロールする。"
+        },
+        "components-data-structures-pivottable--virtualized": {
+          "id": "components-data-structures-pivottable--virtualized",
+          "name": "Virtualized",
+          "snippet": "const Virtualized = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const { rows, columns, getValue } = useDailyPivot();\n  return (\n    <PivotTable\n      virtualized maxHeight={480} stickyHeader stickyRowHeaders columnSubtotals totalColumn totalRow\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_shop_day\")}\n      caption={t(\"story.pivottable_caption_daily\")}\n    />\n  );\n};",
+          "template": [
+            "const Virtualized = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const { rows, columns, getValue } = useDailyPivot();\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "virtualized",
+              "text": "\n      virtualized",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": " maxHeight={480}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyHeader",
+              "text": " stickyHeader",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyRowHeaders",
+              "text": " stickyRowHeaders",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnSubtotals",
+              "text": " columnSubtotals",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalColumn",
+              "text": " totalColumn",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalRow",
+              "text": " totalRow",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "virtualized",
+                "maxHeight",
+                "stickyHeader",
+                "stickyRowHeaders",
+                "columnSubtotals",
+                "totalColumn",
+                "totalRow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_shop_day\")}\n      caption={t(\"story.pivottable_caption_daily\")}\n    />\n  );\n};"
+          ],
+          "description": "992 行 × 11 列（約 1 万セル）。`virtualized` で見えている行だけを描く。\n高さの制限（`maxHeight`）と組で使う。"
+        },
+        "components-data-structures-pivottable--nested-columns": {
+          "id": "components-data-structures-pivottable--nested-columns",
+          "name": "Nested Columns",
+          "snippet": "const NestedColumns = () => {\n  const { t, quarter, product, format } = useAxes();\n  const rows = [product(\"drinks\"), product(\"food\"), product(\"gift\")];\n  const columns: PivotTableAxisNode[] = [\n    {\n      key: \"station\",\n      label: t(\"story.pivottable_shop_station\"),\n      children: [quarter(\"q1\", \"station/\"), quarter(\"q2\", \"station/\")],\n    },\n    {\n      key: \"riverside\",\n      label: t(\"story.pivottable_shop_riverside\"),\n      children: [quarter(\"q2\", \"riverside/\")],\n    },\n  ];\n  const cell = (shop: string, row: string, m: Month) => {\n    const index = MONTHS.indexOf(m);\n    if (shop === \"riverside\") return RIVERSIDE[row][index];\n    return sum(PRODUCTS[row].map((p) => STATION[p][index]));\n  };\n  const getValue = (rowKey: string | null, columnKey: string | null) => {\n    if (rowKey === null) return null;\n    const shops = columnKey === null ? [\"station\", \"riverside\"] : [columnKey.split(\"/\")[0]];\n    const part = columnKey?.split(\"/\")[1];\n    const months = part === undefined ? MONTHS : (QUARTERS[part] ?? [part as Month]);\n    return format(sum(shops.flatMap((shop) => months.map((m) => cell(shop, rowKey, m)))));\n  };\n  return (\n    <PivotTable\n      totalColumn\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_category\")}\n      caption={t(\"story.pivottable_caption_shops\")}\n    />\n  );\n};",
+          "template": [
+            "const NestedColumns = () => {\n  const { t, quarter, product, format } = useAxes();\n  const rows = [product(\"drinks\"), product(\"food\"), product(\"gift\")];\n  const columns: PivotTableAxisNode[] = [\n    {\n      key: \"station\",\n      label: t(\"story.pivottable_shop_station\"),\n      children: [quarter(\"q1\", \"station/\"), quarter(\"q2\", \"station/\")],\n    },\n    {\n      key: \"riverside\",\n      label: t(\"story.pivottable_shop_riverside\"),\n      children: [quarter(\"q2\", \"riverside/\")],\n    },\n  ];\n  const cell = (shop: string, row: string, m: Month) => {\n    const index = MONTHS.indexOf(m);\n    if (shop === \"riverside\") return RIVERSIDE[row][index];\n    return sum(PRODUCTS[row].map((p) => STATION[p][index]));\n  };\n  const getValue = (rowKey: string | null, columnKey: string | null) => {\n    if (rowKey === null) return null;\n    const shops = columnKey === null ? [\"station\", \"riverside\"] : [columnKey.split(\"/\")[0]];\n    const part = columnKey?.split(\"/\")[1];\n    const months = part === undefined ? MONTHS : (QUARTERS[part] ?? [part as Month]);\n    return format(sum(shops.flatMap((shop) => months.map((m) => cell(shop, rowKey, m)))));\n  };\n  return (\n    <PivotTable",
+            {
+              "kind": "attr",
+              "arg": "totalColumn",
+              "text": "\n      totalColumn",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "columns",
+                "getValue",
+                "rowAxisLabel",
+                "caption",
+                "totalColumn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      rows={rows}\n      columns={columns}\n      getValue={getValue}\n      rowAxisLabel={t(\"story.pivottable_category\")}\n      caption={t(\"story.pivottable_caption_shops\")}\n    />\n  );\n};"
+          ],
+          "description": "列を 3 段にする（店舗 → 四半期 → 月）。枝ごとに深さも列の数も揃っていなくてよい。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

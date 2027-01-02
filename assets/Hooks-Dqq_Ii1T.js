@@ -1,0 +1,50 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./docgen-a11y-BWLOBzYp.js","./rolldown-runtime-Dxh6kD9_.js","./docgen-hooks-Dy0VBkTT.js"])))=>i.map(i=>d[i]);
+"use client";
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as e,Ir as i}from"./iframe-D8bTw1uu.js";import{r,t}from"./preload-helper-Bu_r3X4m.js";import{L as o,R as s,h,u}from"./blocks-DauLqfvo.js";import{n as l,t as d}from"./T-BXLsDS-i.js";import{n as f,t as p}from"./_rolldown_dynamic_import_helper-CM0pOLb4.js";import{n as m,t as c}from"./Command-CsvMMX5q.js";var g,_,v;function y(){return(y=n((()=>{f(),g=a(i(),1),l(),m(),_=e(),r(),v=({name:a})=>{let[n,e]=g.useState(void 0);return g.useEffect(()=>{let n=!1;return p(Object.assign({"../src/data/docgen-a11y.json":()=>t(()=>import(`./docgen-a11y-BWLOBzYp.js`),__vite__mapDeps([0,1]),import.meta.url),"../src/data/docgen-hooks.json":()=>t(()=>import(`./docgen-hooks-Dy0VBkTT.js`),__vite__mapDeps([2,1]),import.meta.url)}),`../src/data/docgen-hooks.json`,4).then(i=>{n||e(i.default[a]??null)}).catch(()=>{n||e(null)}),()=>{n=!0}},[a]),n===void 0?_.jsx(`div`,{className:`docgen-loading`,children:_.jsx(d,{k:`doc.docgen_loading`})}):n===null?_.jsxs(`div`,{className:`docgen-error`,children:[`No hook data for `,a]}):_.jsxs(_.Fragment,{children:[_.jsx(c,{children:`import { ${a} } from "${n.importPath}";`}),_.jsx(`h4`,{children:_.jsx(d,{k:`guide.hooks_signature`})}),_.jsx(c,{children:`${a}${n.signature}`}),n.example&&_.jsxs(_.Fragment,{children:[_.jsx(`h4`,{children:_.jsx(d,{k:`guide.hooks_example`})}),_.jsx(c,{children:n.example})]})]})}})))()}function b(a){return S.jsxs(S.Fragment,{children:[`
+`,S.jsx(u,{title:`Guides/Hooks`}),`
+`,S.jsx(`h1`,{children:S.jsx(d,{k:`guide.hooks_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_desc`})}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_responsive`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_group_responsive_desc`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useMediaQuery`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_media_query`})}),`
+`,S.jsx(v,{name:`useMediaQuery`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useBreakpoint`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_breakpoint`})}),`
+`,S.jsx(v,{name:`useBreakpoint`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useBreakpointUp`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_breakpoint_up`})}),`
+`,S.jsx(v,{name:`useBreakpointUp`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useBreakpointDown`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_breakpoint_down`})}),`
+`,S.jsx(v,{name:`useBreakpointDown`}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_feedback`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_group_feedback_desc`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useToast`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_toast`})}),`
+`,S.jsx(v,{name:`useToast`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useSnackbar`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_snackbar`})}),`
+`,S.jsx(v,{name:`useSnackbar`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useNotification`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_notification`})}),`
+`,S.jsx(v,{name:`useNotification`}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useConfirm`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_confirm`})}),`
+`,S.jsx(v,{name:`useConfirm`}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_a11y`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useAnnounce`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_announce`})}),`
+`,S.jsx(v,{name:`useAnnounce`}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_data`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useTableSort`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_table_sort`})}),`
+`,S.jsx(v,{name:`useTableSort`}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_input`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useAutoResize`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_auto_resize`})}),`
+`,S.jsx(v,{name:`useAutoResize`}),`
+`,S.jsx(`h2`,{children:S.jsx(d,{k:`guide.hooks_group_settings`})}),`
+`,S.jsx(`h3`,{children:S.jsx(`code`,{children:`useWim`})}),`
+`,S.jsx(`p`,{children:S.jsx(d,{k:`guide.hooks_use_wim`})}),`
+`,S.jsx(v,{name:`useWim`})]})}function x(a={}){let{wrapper:n}={...s(),...a.components};return n?S.jsx(n,{...a,children:S.jsx(b,{...a})}):b(a)}var S;function C(){return(C=n((()=>{S=e(),o(),h(),l(),y()})))()}C();export{x as default};

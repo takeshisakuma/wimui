@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-utilities-marquee": {
+      "id": "components-utilities-marquee",
+      "name": "Marquee",
+      "path": "./stories/data-display/Marquee/Marquee.stories.tsx",
+      "import": "import { Badge, Group, Marquee } from 'wimui';",
+      "stories": {
+        "components-utilities-marquee--default": {
+          "id": "components-utilities-marquee--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee>\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};"
+          ]
+        },
+        "components-utilities-marquee--fast": {
+          "id": "components-utilities-marquee--fast",
+          "name": "Fast",
+          "snippet": "const Fast = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee duration={5}>\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};",
+          "template": [
+            "const Fast = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee",
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": " duration={5}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "duration",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};"
+          ]
+        },
+        "components-utilities-marquee--slow": {
+          "id": "components-utilities-marquee--slow",
+          "name": "Slow",
+          "snippet": "const Slow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee duration={40}>\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};",
+          "template": [
+            "const Slow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee",
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": " duration={40}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "duration",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};"
+          ]
+        },
+        "components-utilities-marquee--reverse": {
+          "id": "components-utilities-marquee--reverse",
+          "name": "Reverse",
+          "snippet": "const Reverse = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee reverse>\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};",
+          "template": [
+            "const Reverse = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Marquee",
+            {
+              "kind": "attr",
+              "arg": "reverse",
+              "text": " reverse",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reverse",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Group gap=\"xl\">\n        <Badge intent=\"primary\" variant=\"subtle\">{t(\"story.marquee_new_feature\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_welcome\")}\n        </span>\n        <Badge intent=\"neutral\" variant=\"subtle\">{t(\"story.marquee_update\")}</Badge>\n        <span style={{ fontSize: \"1.2rem\", fontWeight: \"bold\" }}>\n          {t(\"story.marquee_check_out\")}\n        </span>\n      </Group>\n    </Marquee>\n  );\n};"
+          ]
+        },
+        "components-utilities-marquee--vertical": {
+          "id": "components-utilities-marquee--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200px\", border: \"1px solid var(--wim-color-border)\" }}>\n      <Marquee vertical duration={5}>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_lift\")}\n        </div>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_recycling\")}\n        </div>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_door\")}\n        </div>\n      </Marquee>\n    </div>\n  );\n};",
+          "template": [
+            "const Vertical = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200px\", border: \"1px solid var(--wim-color-border)\" }}>\n      <Marquee",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "vertical",
+                "duration",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " vertical duration={5}>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_lift\")}\n        </div>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_recycling\")}\n        </div>\n        <div\n          style={{ padding: \"10px\", textAlign: \"center\", fontWeight: \"bold\" }}\n        >\n          {t(\"story.marquee_notice_door\")}\n        </div>\n      </Marquee>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

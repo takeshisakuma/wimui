@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t;function e(){return(e=n((()=>{t=()=>window.matchMedia?.(`(prefers-reduced-motion: reduce)`)?.matches?`auto`:`smooth`})))()}export{t as n,e as t};

@@ -1,0 +1,276 @@
+{
+  "components": {
+    "components-ai-sourcecitation": {
+      "id": "components-ai-sourcecitation",
+      "path": "./stories/ai/SourceCitation/SourceCitation.stories.tsx",
+      "name": "SourceCitation",
+      "description": "SourceCitation displays a single cited source with optional link, index badge, and description.\nUse SourceCitationList to render multiple sources in a row.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SourceCitation",
+        "exportName": "SourceCitation",
+        "filePath": "src/components/ai/SourceCitation/SourceCitation.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Title of the source",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "url": {
+            "name": "url",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Source URL. When provided, renders as a clickable link.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Brief excerpt or description of the source",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "index": {
+            "name": "index",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Numeric citation index shown as a badge (e.g. 1, 2, 3)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "domain": {
+            "name": "domain",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Domain label shown below the title (auto-derived from url when omitted)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the citation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the citation. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SourceCitationProps",
+              "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SourceCitationProps",
+                "fileName": "src/components/ai/SourceCitation/SourceCitation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Title of the source",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "url": {
+          "name": "url",
+          "description": "Source URL. When provided, renders as a clickable link.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Brief excerpt or description of the source",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "index": {
+          "name": "index",
+          "description": "Numeric citation index shown as a badge (e.g. 1, 2, 3)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "domain": {
+          "name": "domain",
+          "description": "Domain label shown below the title (auto-derived from url when omitted)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the citation.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the citation. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

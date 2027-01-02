@@ -1,0 +1,249 @@
+{
+  "components": {
+    "components-basic-inputs-richtexteditor": {
+      "id": "components-basic-inputs-richtexteditor",
+      "name": "RichTextEditor",
+      "path": "./stories/form/RichTextEditor/RichTextEditor.stories.tsx",
+      "import": "import { RichTextEditor } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-richtexteditor--basic": {
+          "id": "components-basic-inputs-richtexteditor--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation([\"docs_stories_common\", \"components\"]);\n  const labels = {\n    bold: t(\"components:a11y.rte_bold\"),\n    italic: t(\"components:a11y.rte_italic\"),\n    underline: t(\"components:a11y.rte_underline\"),\n    strikethrough: t(\"components:a11y.rte_strikethrough\"),\n    h1: t(\"components:a11y.rte_h1\"),\n    h2: t(\"components:a11y.rte_h2\"),\n    h3: t(\"components:a11y.rte_h3\"),\n    ul: t(\"components:a11y.rte_ul\"),\n    ol: t(\"components:a11y.rte_ol\"),\n    link: t(\"components:a11y.rte_link\"),\n    unlink: t(\"components:a11y.rte_unlink\"),\n    removeFormat: t(\"components:a11y.rte_remove_format\"),\n    toolbar: t(\"components:a11y.rte_toolbar\"),\n    linkPrompt: t(\"components:a11y.rte_link_prompt\"),\n  };\n\n  return (\n    <RichTextEditor\n      label={t(\"docs_stories_common:story.rte_label_content\")}\n      placeholder={t(\"docs_stories_common:story.rte_placeholder_default\")}\n      labels={labels}\n    />\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation([\"docs_stories_common\", \"components\"]);\n  const labels = {\n    bold: t(\"components:a11y.rte_bold\"),\n    italic: t(\"components:a11y.rte_italic\"),\n    underline: t(\"components:a11y.rte_underline\"),\n    strikethrough: t(\"components:a11y.rte_strikethrough\"),\n    h1: t(\"components:a11y.rte_h1\"),\n    h2: t(\"components:a11y.rte_h2\"),\n    h3: t(\"components:a11y.rte_h3\"),\n    ul: t(\"components:a11y.rte_ul\"),\n    ol: t(\"components:a11y.rte_ol\"),\n    link: t(\"components:a11y.rte_link\"),\n    unlink: t(\"components:a11y.rte_unlink\"),\n    removeFormat: t(\"components:a11y.rte_remove_format\"),\n    toolbar: t(\"components:a11y.rte_toolbar\"),\n    linkPrompt: t(\"components:a11y.rte_link_prompt\"),\n  };\n\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "labels"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"docs_stories_common:story.rte_label_content\")}\n      placeholder={t(\"docs_stories_common:story.rte_placeholder_default\")}\n      labels={labels}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--with-default-value": {
+          "id": "components-basic-inputs-richtexteditor--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_article\")}\n      defaultValue={`<h2>${t(\"story.rte_default_heading\")}</h2><p>${t(\"story.rte_default_body\")}</p>`}\n    />\n  );\n};",
+          "template": [
+            "const WithDefaultValue = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_article\")}\n      defaultValue={`<h2>${t(\"story.rte_default_heading\")}</h2><p>${t(\"story.rte_default_body\")}</p>`}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--controlled": {
+          "id": "components-basic-inputs-richtexteditor--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = React.useState(`<p>${t(\"story.rte_controlled_initial\")}</p>`);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n      <RichTextEditor\n        label={t(\"story.rte_label_content\")}\n        value={value}\n        onChange={setValue}\n      />\n      <div>\n        <strong>{t(\"story.rte_output_label\")}</strong>\n        <pre style={{ fontSize: \"0.75rem\", whiteSpace: \"pre-wrap\", wordBreak: \"break-all\", padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"4px\" }}>\n          {value}\n        </pre>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = React.useState(`<p>${t(\"story.rte_controlled_initial\")}</p>`);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n      <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        label={t(\"story.rte_label_content\")}\n        value={value}\n        onChange={setValue}\n      />\n      <div>\n        <strong>{t(\"story.rte_output_label\")}</strong>\n        <pre style={{ fontSize: \"0.75rem\", whiteSpace: \"pre-wrap\", wordBreak: \"break-all\", padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"4px\" }}>\n          {value}\n        </pre>\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--danger": {
+          "id": "components-basic-inputs-richtexteditor--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_content\")}\n      intent=\"danger\"\n      error={t(\"story.rte_error_required\")}\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};",
+          "template": [
+            "const Danger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "intent",
+                "error",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_content\")}\n      intent=\"danger\"\n      error={t(\"story.rte_error_required\")}\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--disabled": {
+          "id": "components-basic-inputs-richtexteditor--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_content\")}\n      disabled\n      defaultValue={`<p>${t(\"story.rte_disabled_content\")}</p>`}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_content\")}\n      disabled\n      defaultValue={`<p>${t(\"story.rte_disabled_content\")}</p>`}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--ghost": {
+          "id": "components-basic-inputs-richtexteditor--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_note\")}\n      variant=\"ghost\"\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_note\")}\n      variant=\"ghost\"\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--full-width": {
+          "id": "components-basic-inputs-richtexteditor--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_article\")}\n      fullWidth\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "fullWidth",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_article\")}\n      fullWidth\n      placeholder={t(\"story.rte_placeholder_default\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--minimal-toolbar": {
+          "id": "components-basic-inputs-richtexteditor--minimal-toolbar",
+          "name": "Minimal Toolbar",
+          "snippet": "const MinimalToolbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_label_comment\")}\n      toolbar={[\"bold\", \"italic\", \"underline\", \"separator\", \"link\"]}\n      placeholder={t(\"story.rte_placeholder_comment\")}\n    />\n  );\n};",
+          "template": [
+            "const MinimalToolbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "toolbar",
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_label_comment\")}\n      toolbar={[\"bold\", \"italic\", \"underline\", \"separator\", \"link\"]}\n      placeholder={t(\"story.rte_placeholder_comment\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-richtexteditor--with-images": {
+          "id": "components-basic-inputs-richtexteditor--with-images",
+          "name": "With Images",
+          "snippet": "const WithImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const uploadDemo = React.useCallback(async () => sceneLandscape, []);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_image_label\")}\n      toolbar={[\"bold\", \"italic\", \"separator\", \"ul\", \"ol\", \"separator\", \"link\", \"image\"]}\n      defaultValue={`<p>${t(\"story.rte_image_body\")}</p><img src=\"${sceneLandscape}\" alt=\"${t(\"story.rte_image_alt\")}\">`}\n      onImageUpload={uploadDemo}\n    />\n  );\n};",
+          "template": [
+            "const WithImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const uploadDemo = React.useCallback(async () => sceneLandscape, []);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "toolbar",
+                "defaultValue",
+                "onImageUpload"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_image_label\")}\n      toolbar={[\"bold\", \"italic\", \"separator\", \"ul\", \"ol\", \"separator\", \"link\", \"image\"]}\n      defaultValue={`<p>${t(\"story.rte_image_body\")}</p><img src=\"${sceneLandscape}\" alt=\"${t(\"story.rte_image_alt\")}\">`}\n      onImageUpload={uploadDemo}\n    />\n  );\n};"
+          ],
+          "description": "画像（T278）。ツールバーに `image` を足した形。`onImageUpload` を渡すと、ダイアログに「ファイルを選ぶ」が出て、\n画像ファイルの貼り付け・ドロップもアップロードして入る。部品はアップロード先を持たず、返ってきた URL だけを入れる。\nここでは実際には送らず、手元の素材の URL を返してアップロード済みの形を見せる。"
+        },
+        "components-basic-inputs-richtexteditor--markdown-format": {
+          "id": "components-basic-inputs-richtexteditor--markdown-format",
+          "name": "Markdown Format",
+          "snippet": "const MarkdownFormat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = React.useState(\n    `## ${t(\"story.rte_markdown_heading\")}\\n\\n- ${t(\"story.rte_markdown_item1\")}\\n- **${t(\"story.rte_markdown_item2\")}**`,\n  );\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n      <RichTextEditor\n        format=\"markdown\"\n        label={t(\"story.rte_markdown_label\")}\n        value={value}\n        onChange={setValue}\n      />\n      <div>\n        <strong>{t(\"story.rte_markdown_output_label\")}</strong>\n        <pre style={{ fontSize: \"0.75rem\", whiteSpace: \"pre-wrap\", wordBreak: \"break-all\", padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"4px\" }}>\n          {value}\n        </pre>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const MarkdownFormat = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [value, setValue] = React.useState(\n    `## ${t(\"story.rte_markdown_heading\")}\\n\\n- ${t(\"story.rte_markdown_item1\")}\\n- **${t(\"story.rte_markdown_item2\")}**`,\n  );\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>\n      <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "format",
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        format=\"markdown\"\n        label={t(\"story.rte_markdown_label\")}\n        value={value}\n        onChange={setValue}\n      />\n      <div>\n        <strong>{t(\"story.rte_markdown_output_label\")}</strong>\n        <pre style={{ fontSize: \"0.75rem\", whiteSpace: \"pre-wrap\", wordBreak: \"break-all\", padding: \"8px\", background: \"var(--wim-color-surface-variant)\", borderRadius: \"4px\" }}>\n          {value}\n        </pre>\n      </div>\n    </div>\n  );\n};"
+          ],
+          "description": "Markdown（T278）。`format=\"markdown\"` で value / onChange が Markdown になる。エディタそのものは同じで、\n出力に出るのはツールバーで作れるものだけ（下線は `<u>…</u>`）。"
+        },
+        "components-basic-inputs-richtexteditor--image-upload-fails": {
+          "id": "components-basic-inputs-richtexteditor--image-upload-fails",
+          "name": "Image Upload Fails",
+          "snippet": "const ImageUploadFails = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 送り先が落ちている形。ファイルを選ぶと、部品が既定の失敗の文（role=\"alert\"）を差し込む\n  const failingUpload = React.useCallback(async (): Promise<string> => {\n    throw new Error(\"upload failed\");\n  }, []);\n  return (\n    <RichTextEditor\n      label={t(\"story.rte_image_label\")}\n      toolbar={[\"bold\", \"italic\", \"separator\", \"link\", \"image\"]}\n      defaultValue={`<p>${t(\"story.rte_image_body\")}</p>`}\n      onImageUpload={failingUpload}\n    />\n  );\n};",
+          "template": [
+            "const ImageUploadFails = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // 送り先が落ちている形。ファイルを選ぶと、部品が既定の失敗の文（role=\"alert\"）を差し込む\n  const failingUpload = React.useCallback(async (): Promise<string> => {\n    throw new Error(\"upload failed\");\n  }, []);\n  return (\n    <RichTextEditor",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "toolbar",
+                "defaultValue",
+                "onImageUpload"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.rte_image_label\")}\n      toolbar={[\"bold\", \"italic\", \"separator\", \"link\", \"image\"]}\n      defaultValue={`<p>${t(\"story.rte_image_body\")}</p>`}\n      onImageUpload={failingUpload}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

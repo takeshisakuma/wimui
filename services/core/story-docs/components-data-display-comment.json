@@ -1,0 +1,138 @@
+{
+  "components": {
+    "components-data-display-comment": {
+      "id": "components-data-display-comment",
+      "name": "Comment",
+      "path": "./stories/data-display/Comment/Comment.stories.tsx",
+      "import": "import { Button, Comment, RelativeTime, Stack, Tag, Textarea } from 'wimui';",
+      "stories": {
+        "components-data-display-comment--default": {
+          "id": "components-data-display-comment--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      onReply={() => {}}\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "author",
+                "timestamp",
+                "onReply",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      onReply={() => {}}\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};"
+          ]
+        },
+        "components-data-display-comment--thread": {
+          "id": "components-data-display-comment--thread",
+          "name": "Thread",
+          "snippet": "const Thread = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment\n      id=\"c1\"\n      author={{\n        name: t(\"story.comment_author_lead\"),\n        initials: \"NO\",\n        badge: <Tag size=\"sm\">{t(\"story.comment_badge_author\")}</Tag>,\n      }}\n      timestamp={<RelativeTime date={hoursAgo(26)} />}\n      onReply={() => {}}\n      replies={[\n        <Comment\n          key=\"c2\"\n          id=\"c2\"\n          author={{ name: t(\"story.comment_author_reviewer\"), initials: \"BS\" }}\n          timestamp={<RelativeTime date={hoursAgo(21)} />}\n          onReply={() => {}}\n          replies={[\n            <Comment\n              key=\"c3\"\n              id=\"c3\"\n              author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n              timestamp={<RelativeTime date={hoursAgo(19)} />}\n              edited\n              onReply={() => {}}\n            >\n              {t(\"story.comment_body_nested\")}\n            </Comment>,\n          ]}\n        >\n          {t(\"story.comment_body_reviewer\")}\n        </Comment>,\n        <Comment\n          key=\"c4\"\n          id=\"c4\"\n          author={{ name: t(\"story.comment_author_ops\"), initials: \"MT\" }}\n          timestamp={<RelativeTime date={hoursAgo(3)} />}\n          onReply={() => {}}\n        >\n          {t(\"story.comment_body_ops\")}\n        </Comment>,\n      ]}\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};",
+          "template": [
+            "const Thread = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "author",
+                "timestamp",
+                "onReply",
+                "replies",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      id=\"c1\"\n      author={{\n        name: t(\"story.comment_author_lead\"),\n        initials: \"NO\",\n        badge: <Tag size=\"sm\">{t(\"story.comment_badge_author\")}</Tag>,\n      }}\n      timestamp={<RelativeTime date={hoursAgo(26)} />}\n      onReply={() => {}}\n      replies={[\n        <Comment\n          key=\"c2\"\n          id=\"c2\"\n          author={{ name: t(\"story.comment_author_reviewer\"), initials: \"BS\" }}\n          timestamp={<RelativeTime date={hoursAgo(21)} />}\n          onReply={() => {}}\n          replies={[\n            <Comment\n              key=\"c3\"\n              id=\"c3\"\n              author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n              timestamp={<RelativeTime date={hoursAgo(19)} />}\n              edited\n              onReply={() => {}}\n            >\n              {t(\"story.comment_body_nested\")}\n            </Comment>,\n          ]}\n        >\n          {t(\"story.comment_body_reviewer\")}\n        </Comment>,\n        <Comment\n          key=\"c4\"\n          id=\"c4\"\n          author={{ name: t(\"story.comment_author_ops\"), initials: \"MT\" }}\n          timestamp={<RelativeTime date={hoursAgo(3)} />}\n          onReply={() => {}}\n        >\n          {t(\"story.comment_body_ops\")}\n        </Comment>,\n      ]}\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};"
+          ],
+          "description": "返信の入れ子。**字下げだけでなく list として組む**ので、支援技術にも\n深さが伝わる（読み上げは「リスト、項目 1 の 2」のように段を言う）。"
+        },
+        "components-data-display-comment--replying": {
+          "id": "components-data-display-comment--replying",
+          "name": "Replying",
+          "snippet": "const Replying = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      replyingTo=\"c1\"\n      onReply={() => {}}\n      composer={\n        <Stack gap=\"sm\" align=\"start\">\n          <Textarea\n            label={t(\"story.comment_composer_label\")}\n            placeholder={t(\"story.comment_composer_placeholder\")}\n            rows={3}\n          />\n          <Button size=\"sm\">{t(\"story.comment_composer_submit\")}</Button>\n        </Stack>\n      }\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};",
+          "template": [
+            "const Replying = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "author",
+                "timestamp",
+                "replyingTo",
+                "onReply",
+                "composer",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      replyingTo=\"c1\"\n      onReply={() => {}}\n      composer={\n        <Stack gap=\"sm\" align=\"start\">\n          <Textarea\n            label={t(\"story.comment_composer_label\")}\n            placeholder={t(\"story.comment_composer_placeholder\")}\n            rows={3}\n          />\n          <Button size=\"sm\">{t(\"story.comment_composer_submit\")}</Button>\n        </Stack>\n      }\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};"
+          ],
+          "description": "返信欄が開いている状態。**開いているかは `replyingTo` で外から渡す** ──\n下書きも送信もアプリの持ち物なので、ここは差し込み口だけ。"
+        },
+        "components-data-display-comment--editing": {
+          "id": "components-data-display-comment--editing",
+          "name": "Editing",
+          "snippet": "const Editing = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      editingId=\"c1\"\n      onEdit={() => {}}\n      onDelete={() => {}}\n      editor={\n        <Stack gap=\"sm\" align=\"start\">\n          <Textarea\n            label={t(\"story.comment_editor_label\")}\n            defaultValue={t(\"story.comment_body_lead\")}\n            rows={3}\n          />\n          <Button size=\"sm\">{t(\"story.comment_editor_submit\")}</Button>\n        </Stack>\n      }\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};",
+          "template": [
+            "const Editing = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "author",
+                "timestamp",
+                "editingId",
+                "onEdit",
+                "onDelete",
+                "editor",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_lead\"), initials: \"NO\" }}\n      timestamp={<RelativeTime date={hoursAgo(5)} />}\n      editingId=\"c1\"\n      onEdit={() => {}}\n      onDelete={() => {}}\n      editor={\n        <Stack gap=\"sm\" align=\"start\">\n          <Textarea\n            label={t(\"story.comment_editor_label\")}\n            defaultValue={t(\"story.comment_body_lead\")}\n            rows={3}\n          />\n          <Button size=\"sm\">{t(\"story.comment_editor_submit\")}</Button>\n        </Stack>\n      }\n    >\n      {t(\"story.comment_body_lead\")}\n    </Comment>\n  );\n};"
+          ],
+          "description": "編集中。**本文は差し替える** ── 本文と編集欄を並べると、どちらが今の内容か\n読み手に分からなくなる。"
+        },
+        "components-data-display-comment--read-only": {
+          "id": "components-data-display-comment--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_ops\"), initials: \"MT\" }}\n      timestamp={<RelativeTime date={hoursAgo(48)} />}\n      edited\n    >\n      {t(\"story.comment_body_ops\")}\n    </Comment>\n  );\n};",
+          "template": [
+            "const ReadOnly = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Comment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "author",
+                "timestamp",
+                "edited",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      id=\"c1\"\n      author={{ name: t(\"story.comment_author_ops\"), initials: \"MT\" }}\n      timestamp={<RelativeTime date={hoursAgo(48)} />}\n      edited\n    >\n      {t(\"story.comment_body_ops\")}\n    </Comment>\n  );\n};"
+          ],
+          "description": "読むだけの状態（コールバックを 1 つも渡さない）。操作の行そのものが出ない\nので、押せないボタンが並ぶことがない。"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

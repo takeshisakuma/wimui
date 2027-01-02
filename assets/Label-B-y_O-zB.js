@@ -1,0 +1,36 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as d}from"./iframe-D8bTw1uu.js";import{L as e,R as g,h,m,n as p,u}from"./blocks-DauLqfvo.js";import{n as c,t as l}from"./T-BXLsDS-i.js";import{n as s,t}from"./Docgen-BTjC-PyZ.js";import{a,i,n as f,o,r,t as _}from"./Label.stories-yu_sci4D.js";function v(n){let d={h2:`h2`,h3:`h3`,hr:`hr`,...g(),...n.components};return b.jsxs(b.Fragment,{children:[b.jsx(u,{of:r}),`
+`,b.jsx(m,{}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_long_desc`})}),`
+`,b.jsx(d.hr,{}),`
+`,b.jsx(d.h2,{id:``,children:b.jsx(l,{k:`doc.design_intent_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_design_intent`})}),`
+`,b.jsx(d.h2,{id:`-1`,children:b.jsx(l,{k:`doc.choice_matrix_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_choice_matrix_desc`})}),`
+`,b.jsxs(`table`,{children:[b.jsx(`thead`,{children:b.jsxs(`tr`,{children:[b.jsx(`th`,{children:b.jsx(l,{k:`doc.component`})}),b.jsx(`th`,{children:b.jsx(l,{k:`doc.usage_scenario`})})]})}),b.jsxs(`tbody`,{children:[b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`b`,{children:`Label`})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.label_choice_self_when`})})]}),b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`b`,{children:`FieldTemplate`})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.fieldTemplate_choice_use_when`})})]})]})]}),`
+`,b.jsx(t,{componentName:`Label`,section:`anatomy`}),`
+`,b.jsx(d.h2,{id:`-2`,children:b.jsx(l,{k:`doc.a11y_spec_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_a11y_desc`})}),`
+`,b.jsx(d.h2,{id:`-3`,children:b.jsx(l,{k:`doc.real_world_scenarios_title`})}),`
+`,b.jsxs(`ul`,{children:[b.jsxs(`li`,{children:[b.jsxs(`strong`,{children:[b.jsx(l,{k:`doc.scenario_form_title`}),`:`]}),b.jsx(l,{k:`doc.label_scenario_1`})]}),b.jsxs(`li`,{children:[b.jsxs(`strong`,{children:[b.jsx(l,{k:`doc.scenario_admin_title`}),`:`]}),b.jsx(l,{k:`doc.label_scenario_2`})]})]}),`
+`,b.jsx(d.h2,{id:`-4`,children:b.jsx(l,{k:`doc.best_practices_title`})}),`
+`,b.jsxs(`ul`,{children:[b.jsx(`li`,{children:b.jsx(l,{k:`doc.label_best_practice_1`})}),b.jsx(`li`,{children:b.jsx(l,{k:`doc.label_best_practice_2`})})]}),`
+`,b.jsx(t,{componentName:`Label`,section:`tokens`}),`
+`,b.jsx(d.h2,{id:`-5`,children:b.jsx(l,{k:`doc.keyboard_nav_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_keyboard_desc`})}),`
+`,b.jsx(t,{componentName:`Label`,section:`i18n`}),`
+`,b.jsx(t,{componentName:`Label`,section:`test`}),`
+`,b.jsx(d.hr,{}),`
+`,b.jsx(t,{componentName:`Label`,section:`props`}),`
+`,b.jsx(d.hr,{}),`
+`,b.jsx(d.h2,{id:`-6`,children:b.jsx(l,{k:`doc.stories`})}),`
+`,b.jsx(d.h3,{id:`-7`,children:b.jsx(l,{k:`doc.story_default`})}),`
+`,b.jsx(p,{of:f}),`
+`,b.jsx(d.h3,{id:`-8`,children:b.jsx(l,{k:`doc.required`})}),`
+`,b.jsx(p,{of:a}),`
+`,b.jsx(d.h3,{id:`-9`,children:b.jsx(l,{k:`doc.optional`})}),`
+`,b.jsx(p,{of:i}),`
+`,b.jsx(d.h3,{id:`-10`,children:b.jsx(l,{k:`doc.label_composite_fields`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.label_composite_fields_desc`})}),`
+`,b.jsx(p,{of:_}),`
+`,b.jsx(d.hr,{})]})}function y(n={}){let{wrapper:d}={...g(),...n.components};return d?b.jsx(d,{...n,children:b.jsx(v,{...n})}):v(n)}var b;function x(){return(x=n((()=>{b=d(),e(),h(),c(),o(),s()})))()}x();export{y as default};

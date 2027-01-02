@@ -1,0 +1,4 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as t,Bn as e,Ln as r,Rn as i,Un as a,Vn as o,zn as s}from"./iframe-D8bTw1uu.js";var c,l;function u(){return(u=n((()=>{o(),i(),e(),c=t(),l=({k:n})=>{let{t}=a(s,{i18n:r}),e=t(n);return c.jsx(`span`,{className:`wim-t`,dangerouslySetInnerHTML:{__html:(n=>typeof n==`string`?n.replace(/\\n/g,`
+`).replace(/\n\s+/g,`
+`).replace(/`([^`]+)`/g,(n,t)=>`<code>${t.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`).replace(/'/g,`&#039;`)}</code>`).replace(/\n/g,`<br />`):n==null?``:String(n))(e)}})}})))()}export{u as n,l as t};

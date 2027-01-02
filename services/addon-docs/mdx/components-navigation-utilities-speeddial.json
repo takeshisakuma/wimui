@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-navigation-utilities-speeddial": {
+      "id": "components-navigation-utilities-speeddial",
+      "name": "components-navigation-utilities-speeddial",
+      "docs": {
+        "components-navigation-utilities-speeddial--docs": {
+          "id": "components-navigation-utilities-speeddial--docs",
+          "name": "Docs",
+          "path": "./stories/navigation/SpeedDial/SpeedDial.mdx",
+          "title": "Components/Navigation Utilities/SpeedDial",
+          "content": "import { Meta, Canvas, Controls, Title, Primary, Stories } from \"@storybook/blocks\";\nimport * as SpeedDialStories from \"./SpeedDial.stories\";\nimport { T } from \"../../T\";\nimport { Docgen } from \"../../Docgen\";\n\n<Meta of={SpeedDialStories} />\n\n<Title />\n\n<T k=\"doc.speed_dial_desc\" />\n\n<Canvas of={SpeedDialStories.Default} />\n<Controls of={SpeedDialStories.Default} />\n\n## <T k=\"doc.design_intent_title\" />\n\n<T k=\"doc.speed_dial_design_intent\" />\n\n## <T k=\"doc.choice_matrix_title\" />\n\n<T k=\"doc.speed_dial_choice_matrix_desc\" />\n\n<Docgen componentName=\"SpeedDial\" section=\"anatomy\" />\n\n## <T k=\"doc.a11y_spec_title\" />\n\n<T k=\"doc.speed_dial_a11y_desc\" />\n\n## <T k=\"doc.real_world_scenarios_title\" />\n\n<ul>\n  <li><T k=\"doc.speed_dial_scenario_1\" /></li>\n  <li><T k=\"doc.speed_dial_scenario_2\" /></li>\n</ul>\n\n## <T k=\"doc.best_practices_title\" />\n\n<ul>\n  <li><T k=\"doc.speed_dial_best_practice_1\" /></li>\n  <li><T k=\"doc.speed_dial_best_practice_2\" /></li>\n</ul>\n\n<Docgen componentName=\"SpeedDial\" section=\"props\" />\n\n<Docgen componentName=\"SpeedDial\" section=\"tokens\" />\n\n## <T k=\"doc.keyboard_nav_title\" />\n\n<T k=\"doc.speed_dial_keyboard_desc\" />\n\n<Docgen componentName=\"SpeedDial\" section=\"i18n\" />\n\n<Docgen componentName=\"SpeedDial\" section=\"test\" />\n\n<Primary />\n",
+          "summary": "## ## ## ## ## ##"
+        }
+      }
+    }
+  }
+}

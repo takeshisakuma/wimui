@@ -1,0 +1,251 @@
+{
+  "components": {
+    "components-ai-artifactsoverlay": {
+      "id": "components-ai-artifactsoverlay",
+      "path": "./stories/ai/ArtifactsOverlay/ArtifactsOverlay.stories.tsx",
+      "name": "ArtifactsOverlay",
+      "description": "ArtifactsOverlay is a specialized side-panel for displaying large AI-generated content.\nIt provides a clean, focused environment for reading code, documents, or data visualizations\nwithout losing the context of the main conversation.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ArtifactsOverlay",
+        "exportName": "ArtifactsOverlay",
+        "filePath": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback when open state changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Title of the artifact",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Subtitle or version info",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Main content",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "showFullscreenToggle": {
+            "name": "showFullscreenToggle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a full-screen toggle (default: false)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class",
+            "defaultValue": null,
+            "parent": {
+              "name": "ArtifactsOverlayProps",
+              "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ArtifactsOverlayProps",
+                "fileName": "src/components/ai/ArtifactsOverlay/ArtifactsOverlay.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Whether the overlay is open",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback when open state changes",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Title of the artifact",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "Subtitle or version info",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Main content",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "showFullscreenToggle": {
+          "name": "showFullscreenToggle",
+          "description": "Whether to show a full-screen toggle (default: false)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

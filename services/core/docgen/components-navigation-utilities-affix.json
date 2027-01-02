@@ -1,0 +1,291 @@
+{
+  "components": {
+    "components-navigation-utilities-affix": {
+      "id": "components-navigation-utilities-affix",
+      "path": "./stories/navigation/Affix/Affix.stories.tsx",
+      "name": "Affix",
+      "description": "Pins children while scrolling.\n\n`ref` points at the in-flow placeholder (the outer element), not the\n`position: fixed` inner wrapper. After the inner content sticks, measure\nthis node for document position — the children's rect is the viewport edge.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Affix",
+        "exportName": "Affix",
+        "filePath": "src/index.ts",
+        "props": {
+          "offsetTop": {
+            "name": "offsetTop",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Offset distance from the top of the window (in pixels)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "offsetBottom": {
+            "name": "offsetBottom",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Offset distance from the bottom of the window (in pixels)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(lastAffixed: boolean) => void"
+            },
+            "description": "Callback when the affix state changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "() => HTMLElement | Window | null"
+            },
+            "description": "Target container that will be scrolled",
+            "defaultValue": {
+              "value": "() => window"
+            },
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Children to be rendered inside the affix",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Style attribute",
+            "defaultValue": null,
+            "parent": {
+              "name": "AffixProps",
+              "fileName": "src/components/navigation/Affix/Affix.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AffixProps",
+                "fileName": "src/components/navigation/Affix/Affix.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "offsetTop": {
+          "name": "offsetTop",
+          "description": "Offset distance from the top of the window (in pixels)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "offsetBottom": {
+          "name": "offsetBottom",
+          "description": "Offset distance from the bottom of the window (in pixels)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when the affix state changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(lastAffixed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(lastAffixed: boolean) => void"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Target container that will be scrolled",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => HTMLElement | Window | null"
+          },
+          "table": {
+            "type": {
+              "summary": "() => HTMLElement | Window | null"
+            },
+            "defaultValue": {
+              "summary": "() => window"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Children to be rendered inside the affix",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style attribute",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

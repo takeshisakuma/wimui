@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-basic-inputs-mentions": {
+      "id": "components-basic-inputs-mentions",
+      "name": "Mentions",
+      "path": "./stories/form/Mentions/Mentions.stories.tsx",
+      "import": "import { Label, Mentions } from 'wimui';",
+      "stories": {
+        "components-basic-inputs-mentions--default": {
+          "id": "components-basic-inputs-mentions--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.mentions_label_user\")}>\n      <Mentions\n        disabled={false}\n        options={mockUsers}\n        placeholder={t(\"story.mentions_placeholder_user\")}\n        fullWidth\n        rows={4}\n      />\n    </Label>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Label label={t(\"story.mentions_label_user\")}>\n      <Mentions",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n        disabled={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "placeholder",
+                "fullWidth",
+                "rows",
+                "disabled"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        options={mockUsers}\n        placeholder={t(\"story.mentions_placeholder_user\")}\n        fullWidth\n        rows={4}\n      />\n    </Label>\n  );\n};"
+          ]
+        },
+        "components-basic-inputs-mentions--custom-trigger": {
+          "id": "components-basic-inputs-mentions--custom-trigger",
+          "name": "Custom Trigger",
+          "snippet": "const CustomTrigger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n      <Label label={t(\"story.mentions_label_char\")}>\n        <Mentions\n          disabled={false}\n          fullWidth\n          rows={3}\n          trigger=\"#\"\n          placeholder={t(\"story.mentions_placeholder_char\")}\n          options={[\n            { id: 1, display: \"SuperMario\" },\n            { id: 2, display: \"Luigi\" },\n            { id: 3, display: \"Peach\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.mentions_label_cmd\")}>\n        <Mentions\n          disabled={false}\n          fullWidth\n          rows={3}\n          trigger=\"/\"\n          placeholder={t(\"story.mentions_placeholder_cmd\")}\n          options={[\n            { id: 1, display: \"help\" },\n            { id: 2, display: \"settings\" },\n            { id: 3, display: \"logout\" },\n          ]}\n        />\n      </Label>\n    </div>\n  );\n};",
+          "template": [
+            "const CustomTrigger = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"24px\" }}>\n      <Label label={t(\"story.mentions_label_char\")}>\n        <Mentions",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "rows",
+                "trigger",
+                "placeholder",
+                "options",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          fullWidth\n          rows={3}\n          trigger=\"#\"\n          placeholder={t(\"story.mentions_placeholder_char\")}\n          options={[\n            { id: 1, display: \"SuperMario\" },\n            { id: 2, display: \"Luigi\" },\n            { id: 3, display: \"Peach\" },\n          ]}\n        />\n      </Label>\n      <Label label={t(\"story.mentions_label_cmd\")}>\n        <Mentions",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n          disabled={false}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "rows",
+                "trigger",
+                "placeholder",
+                "options",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          fullWidth\n          rows={3}\n          trigger=\"/\"\n          placeholder={t(\"story.mentions_placeholder_cmd\")}\n          options={[\n            { id: 1, display: \"help\" },\n            { id: 2, display: \"settings\" },\n            { id: 3, display: \"logout\" },\n          ]}\n        />\n      </Label>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,134 @@
+{
+  "components": {
+    "components-form-layout-inputgroup": {
+      "id": "components-form-layout-inputgroup",
+      "name": "InputGroup",
+      "path": "./stories/form/InputGroup/InputGroup.stories.tsx",
+      "import": "import { Button, Input, InputGroup, InputGroupText } from 'wimui';",
+      "stories": {
+        "components-form-layout-inputgroup--basic": {
+          "id": "components-form-layout-inputgroup--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => <InputGroup>\n  <InputGroupText>@</InputGroupText>\n  <Input placeholder=\"username\" />\n</InputGroup>;",
+          "template": [
+            "const Basic = () => <InputGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <InputGroupText>@</InputGroupText>\n  <Input placeholder=\"username\" />\n</InputGroup>;"
+          ]
+        },
+        "components-form-layout-inputgroup--with-button": {
+          "id": "components-form-layout-inputgroup--with-button",
+          "name": "With Button",
+          "snippet": "const WithButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup>\n      <Input placeholder={t(\"story.inputgroup_placeholder_subject\")} />\n      <Button variant=\"solid\" icon=\"SearchIcon\">{t(\"action.search\")}</Button>\n    </InputGroup>\n  );\n};",
+          "template": [
+            "const WithButton = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Input placeholder={t(\"story.inputgroup_placeholder_subject\")} />\n      <Button variant=\"solid\" icon=\"SearchIcon\">{t(\"action.search\")}</Button>\n    </InputGroup>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputgroup--suffix": {
+          "id": "components-form-layout-inputgroup--suffix",
+          "name": "Suffix",
+          "snippet": "const Suffix = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup>\n      <Input placeholder={t(\"story.inputgroup_placeholder_username\")} />\n      <InputGroupText>@example.com</InputGroupText>\n    </InputGroup>\n  );\n};",
+          "template": [
+            "const Suffix = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <Input placeholder={t(\"story.inputgroup_placeholder_username\")} />\n      <InputGroupText>@example.com</InputGroupText>\n    </InputGroup>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputgroup--multiple-addons": {
+          "id": "components-form-layout-inputgroup--multiple-addons",
+          "name": "Multiple Addons",
+          "snippet": "const MultipleAddons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup>\n      <InputGroupText>$</InputGroupText>\n      <InputGroupText>0.00</InputGroupText>\n      <Input placeholder={t(\"story.inputgroup_placeholder_price\")} />\n      <InputGroupText>.00</InputGroupText>\n    </InputGroup>\n  );\n};",
+          "template": [
+            "const MultipleAddons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <InputGroupText>$</InputGroupText>\n      <InputGroupText>0.00</InputGroupText>\n      <Input placeholder={t(\"story.inputgroup_placeholder_price\")} />\n      <InputGroupText>.00</InputGroupText>\n    </InputGroup>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputgroup--disabled": {
+          "id": "components-form-layout-inputgroup--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup>\n      <InputGroupText>@</InputGroupText>\n      <Input\n        placeholder={t(\"story.inputgroup_placeholder_username\")}\n        defaultValue=\"johndoe\"\n        disabled\n      />\n    </InputGroup>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <InputGroupText>@</InputGroupText>\n      <Input\n        placeholder={t(\"story.inputgroup_placeholder_username\")}\n        defaultValue=\"johndoe\"\n        disabled\n      />\n    </InputGroup>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputgroup--full-width": {
+          "id": "components-form-layout-inputgroup--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"600px\" }}>\n      <InputGroup fullWidth>\n        <InputGroupText>{t(\"action.search\")}</InputGroupText>\n        <Input placeholder={t(\"story.inputgroup_placeholder_message\")} />\n        <Button variant=\"solid\">{t(\"story.inputgroup_go\")}</Button>\n      </InputGroup>\n    </div>\n  );\n};",
+          "template": [
+            "const FullWidth = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ width: \"100%\", maxWidth: \"600px\" }}>\n      <InputGroup",
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        <InputGroupText>{t(\"action.search\")}</InputGroupText>\n        <Input placeholder={t(\"story.inputgroup_placeholder_message\")} />\n        <Button variant=\"solid\">{t(\"story.inputgroup_go\")}</Button>\n      </InputGroup>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

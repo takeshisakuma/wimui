@@ -1,0 +1,137 @@
+{
+  "components": {
+    "components-typography-icons-highlight": {
+      "id": "components-typography-icons-highlight",
+      "name": "Highlight",
+      "path": "./stories/typography/Highlight/Highlight.stories.tsx",
+      "import": "import { Highlight } from 'wimui';",
+      "stories": {
+        "components-typography-icons-highlight--default": {
+          "id": "components-typography-icons-highlight--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight highlight={t(\"story.highlight_default_term\")}>\n      {t(\"story.highlight_default_text\")}\n    </Highlight>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " highlight={t(\"story.highlight_default_term\")}>\n      {t(\"story.highlight_default_text\")}\n    </Highlight>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-highlight--multiple-highlights": {
+          "id": "components-typography-icons-highlight--multiple-highlights",
+          "name": "Multiple Highlights",
+          "snippet": "const MultipleHighlights = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Framework names are brand identifiers, shared across locales.\n  return (\n    <Highlight highlight={[\"React\", \"Vue\", \"Angular\"]}>\n      {t(\"story.highlight_multi_text\")}\n    </Highlight>\n  );\n};",
+          "template": [
+            "const MultipleHighlights = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  // Framework names are brand identifiers, shared across locales.\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " highlight={[\"React\", \"Vue\", \"Angular\"]}>\n      {t(\"story.highlight_multi_text\")}\n    </Highlight>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-highlight--case-insensitive": {
+          "id": "components-typography-icons-highlight--case-insensitive",
+          "name": "Case Insensitive",
+          "snippet": "const CaseInsensitive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight highlight={t(\"story.highlight_case_term\")}>\n      {t(\"story.highlight_case_text\")}\n    </Highlight>\n  );\n};",
+          "template": [
+            "const CaseInsensitive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " highlight={t(\"story.highlight_case_term\")}>\n      {t(\"story.highlight_case_text\")}\n    </Highlight>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-highlight--custom-style": {
+          "id": "components-typography-icons-highlight--custom-style",
+          "name": "Custom Style",
+          "snippet": "const CustomStyle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight\n      highlight={t(\"story.highlight_custom_term\")}\n      highlightStyles={{\n        backgroundColor: \"var(--wim-color-primary)\",\n        color: \"var(--wim-color-text-on-primary)\",\n        borderRadius: \"4px\",\n        padding: \"0 4px\",\n      }}\n    >\n      {t(\"story.highlight_custom_text\")}\n    </Highlight>\n  );\n};",
+          "template": [
+            "const CustomStyle = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "highlightStyles",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      highlight={t(\"story.highlight_custom_term\")}\n      highlightStyles={{\n        backgroundColor: \"var(--wim-color-primary)\",\n        color: \"var(--wim-color-text-on-primary)\",\n        borderRadius: \"4px\",\n        padding: \"0 4px\",\n      }}\n    >\n      {t(\"story.highlight_custom_text\")}\n    </Highlight>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-highlight--custom-component": {
+          "id": "components-typography-icons-highlight--custom-component",
+          "name": "Custom Component",
+          "snippet": "const CustomComponent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight\n      highlight={t(\"story.highlight_para_term\")}\n      as=\"p\"\n      style={{ fontSize: \"20px\", color: \"var(--wim-color-text-secondary)\" }}\n    >\n      {t(\"story.highlight_para_text\")}\n    </Highlight>\n  );\n};",
+          "template": [
+            "const CustomComponent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "as",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      highlight={t(\"story.highlight_para_term\")}\n      as=\"p\"\n      style={{ fontSize: \"20px\", color: \"var(--wim-color-text-secondary)\" }}\n    >\n      {t(\"story.highlight_para_text\")}\n    </Highlight>\n  );\n};"
+          ]
+        },
+        "components-typography-icons-highlight--as-child": {
+          "id": "components-typography-icons-highlight--as-child",
+          "name": "As Child",
+          "snippet": "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight highlight={t(\"story.highlight_link_term\")} asChild>\n      <a href=\"/\" style={{ color: \"var(--wim-color-text-accent)\", textDecoration: \"underline\" }}>\n        {t(\"story.highlight_link_text\")}\n      </a>\n    </Highlight>\n  );\n};",
+          "template": [
+            "const AsChild = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Highlight",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "highlight",
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " highlight={t(\"story.highlight_link_term\")} asChild>\n      <a href=\"/\" style={{ color: \"var(--wim-color-text-accent)\", textDecoration: \"underline\" }}>\n        {t(\"story.highlight_link_text\")}\n      </a>\n    </Highlight>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

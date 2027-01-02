@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{Ir as t}from"./iframe-D8bTw1uu.js";function e(){let[n,t]=r.useState(0);return r.useEffect(()=>{let n=document.fonts;if(!n?.addEventListener)return;let e=()=>t(n=>n+1);return n.addEventListener(`loadingdone`,e),()=>n.removeEventListener(`loadingdone`,e)},[]),n}var r;function i(){return(i=n((()=>{r=t()})))()}export{e as n,i as t};

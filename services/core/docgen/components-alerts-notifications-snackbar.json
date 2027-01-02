@@ -1,0 +1,423 @@
+{
+  "components": {
+    "components-alerts-notifications-snackbar": {
+      "id": "components-alerts-notifications-snackbar",
+      "path": "./stories/feedback/Snackbar/Snackbar.stories.tsx",
+      "name": "Snackbar",
+      "description": "Snackbar for notifying the user with a short message.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Snackbar",
+        "exportName": "Snackbar",
+        "filePath": "src/index.ts",
+        "props": {
+          "message": {
+            "name": "message",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message displayed in the snackbar",
+            "defaultValue": null,
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the snackbar is shown",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "intent": {
+            "name": "intent",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "Intent (semantic state)",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+              "value": [
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"top-center\""
+                },
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"bottom-center\""
+                },
+                {
+                  "value": "\"bottom-right\""
+                }
+              ]
+            },
+            "description": "Position on the screen",
+            "defaultValue": {
+              "value": "\"bottom-center\""
+            },
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "autoHideDuration": {
+            "name": "autoHideDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Time in milliseconds before the snackbar closes automatically. Set 0 to disable auto-close.",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "showCloseButton": {
+            "name": "showCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a close button",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label of the action button",
+            "defaultValue": null,
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the action button is clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the snackbar is closed",
+            "defaultValue": null,
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS class name",
+            "defaultValue": null,
+            "parent": {
+              "name": "SnackbarProps",
+              "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SnackbarProps",
+                "fileName": "src/components/feedback/Snackbar/Snackbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "message": {
+          "name": "message",
+          "description": "Message displayed in the snackbar",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the snackbar is shown",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "intent": {
+          "name": "intent",
+          "description": "Intent (semantic state)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Position on the screen",
+          "type": {
+            "required": false,
+            "raw": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+            "name": "enum",
+            "value": [
+              "top-left",
+              "top-center",
+              "top-right",
+              "bottom-left",
+              "bottom-center",
+              "bottom-right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\""
+            },
+            "defaultValue": {
+              "summary": "\"bottom-center\""
+            }
+          }
+        },
+        "autoHideDuration": {
+          "name": "autoHideDuration",
+          "description": "Time in milliseconds before the snackbar closes automatically. Set 0 to disable auto-close.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "showCloseButton": {
+          "name": "showCloseButton",
+          "description": "Whether to show a close button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "Label of the action button",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Called when the action button is clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called when the snackbar is closed",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS class name",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

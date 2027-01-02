@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-advanced-inputs-fileupload": {
+      "id": "components-advanced-inputs-fileupload",
+      "name": "FileUpload",
+      "path": "./stories/form/FileUpload/FileUpload.stories.tsx",
+      "import": "import { FileUpload } from 'wimui';",
+      "stories": {
+        "components-advanced-inputs-fileupload--default": {
+          "id": "components-advanced-inputs-fileupload--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      label={t(\"story.fileupload_label_profile\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_profile\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-fileupload--small": {
+          "id": "components-advanced-inputs-fileupload--small",
+          "name": "Small",
+          "snippet": "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      size=\"sm\"\n      label={t(\"story.fileupload_label_profile\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n    />\n  );\n};",
+          "template": [
+            "const Small = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n      size=\"sm\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_profile\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-fileupload--multiple": {
+          "id": "components-advanced-inputs-fileupload--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      label={t(\"story.fileupload_label_doc\")}\n      buttonLabel={t(\"story.fileupload_btn_file\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      multiple={true}\n    />\n  );\n};",
+          "template": [
+            "const Multiple = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel",
+                "multiple"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_doc\")}\n      buttonLabel={t(\"story.fileupload_btn_file\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      multiple={true}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-fileupload--accept-images": {
+          "id": "components-advanced-inputs-fileupload--accept-images",
+          "name": "Accept Images",
+          "snippet": "const AcceptImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      label={t(\"story.fileupload_label_image_only\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      accept=\"image/*\"\n      iconName=\"ImageIcon\"\n      size=\"lg\"\n    />\n  );\n};",
+          "template": [
+            "const AcceptImages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel",
+                "accept",
+                "iconName",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_image_only\")}\n      buttonLabel={t(\"story.fileupload_btn_image\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      accept=\"image/*\"\n      iconName=\"ImageIcon\"\n      size=\"lg\"\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-fileupload--disabled": {
+          "id": "components-advanced-inputs-fileupload--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      label={t(\"story.fileupload_label_disabled\")}\n      buttonLabel={t(\"story.fileupload_btn_file\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      disabled={true}\n    />\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_disabled\")}\n      buttonLabel={t(\"story.fileupload_btn_file\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      disabled={true}\n    />\n  );\n};"
+          ]
+        },
+        "components-advanced-inputs-fileupload--with-icon": {
+          "id": "components-advanced-inputs-fileupload--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload\n      label={t(\"story.fileupload_label_icon\")}\n      buttonLabel={t(\"story.fileupload_btn_upload\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      iconName=\"UploadIcon\"\n      iconPosition=\"left\"\n      size=\"lg\"\n    />\n  );\n};",
+          "template": [
+            "const WithIcon = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "buttonLabel",
+                "noFileLabel",
+                "iconName",
+                "iconPosition",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      label={t(\"story.fileupload_label_icon\")}\n      buttonLabel={t(\"story.fileupload_btn_upload\")}\n      noFileLabel={t(\"story.fileupload_no_file\")}\n      iconName=\"UploadIcon\"\n      iconPosition=\"left\"\n      size=\"lg\"\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

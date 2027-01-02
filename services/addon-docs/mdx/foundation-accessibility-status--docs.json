@@ -1,0 +1,17 @@
+{
+  "components": {
+    "foundation-accessibility-status--docs": {
+      "id": "foundation-accessibility-status--docs",
+      "name": "foundation-accessibility-status--docs",
+      "docs": {
+        "foundation-accessibility-status--docs": {
+          "id": "foundation-accessibility-status--docs",
+          "name": "Docs",
+          "path": "./docs/A11yStatus.mdx",
+          "title": "Foundation/Accessibility Status",
+          "content": "import { Meta } from \"@storybook/blocks\";\nimport { T } from \"../stories/T\";\nimport { A11yStatusList } from \"../stories/A11yStatus\";\n\n{/*\n  部品ごとのアクセシビリティの確認状況の一覧（T400）。部品ページの「テスト」の節の表と同じ材料:\n  自動検査は全ストーリー、操作テストは vrt/*.e2e.spec.ts のストーリー ID、実機の読み上げは\n  src/data/a11y-screen-reader.json（人が書く正本）。未確認の部品も隠さずに並べる。\n*/}\n\n<Meta title=\"Foundation/Accessibility Status\" />\n\n<h1><T k=\"doc.a11y_list_title\" /></h1>\n<p><T k=\"doc.a11y_list_desc\" /></p>\n\n<A11yStatusList />\n\n<p><T k=\"doc.a11y_status_note\" /></p>\n"
+        }
+      }
+    }
+  }
+}

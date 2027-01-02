@@ -1,0 +1,36 @@
+{
+  "ai_label": {
+    "text": "IA",
+    "name": "Gerado por IA"
+  },
+  "chat_input": {
+    "placeholder": "Digite uma mensagem..."
+  },
+  "thought_process": {
+    "title": "Processo de raciocínio"
+  },
+  "usage_meter": {
+    "label": "Tokens",
+    "unit": "tokens",
+    "used_of_max": "{{label}}: {{used}} de {{max}}"
+  },
+  "code_diff_viewer": {
+    "before": "Código antes",
+    "after": "Código depois",
+    "unified": "Alterações de código",
+    "added": "Adicionada",
+    "removed": "Removida"
+  },
+  "code_block": {
+    "label": "Código"
+  },
+  "terminal": {
+    "label": "Terminal"
+  },
+  "chat_message_list": {
+    "label": "Conversa"
+  },
+  "chat_tool_call": {
+    "cancelled": "Cancelado"
+  }
+}

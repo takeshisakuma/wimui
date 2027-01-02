@@ -1,0 +1,170 @@
+{
+  "components": {
+    "components-data-indicators-emptystate": {
+      "id": "components-data-indicators-emptystate",
+      "name": "EmptyState",
+      "path": "./stories/data-display/EmptyState/EmptyState.stories.tsx",
+      "import": "import { Button, EmptyState, Icon } from 'wimui';",
+      "stories": {
+        "components-data-indicators-emptystate--default": {
+          "id": "components-data-indicators-emptystate--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_nodata_title\")}\n      description={t(\"story.emptystate_nodata_desc\")}\n      icon={<Icon name=\"SearchIcon\" size=\"lg\" />}\n      extra={<Button >{t(\"story.emptystate_clear_search\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_nodata_title\")}\n      description={t(\"story.emptystate_nodata_desc\")}\n      icon={<Icon name=\"SearchIcon\" size=\"lg\" />}\n      extra={<Button >{t(\"story.emptystate_clear_search\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--centered": {
+          "id": "components-data-indicators-emptystate--centered",
+          "name": "Centered",
+          "snippet": "const Centered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      align=\"center\"\n      title={t(\"story.emptystate_nodata_title\")}\n      description={t(\"story.emptystate_nodata_desc\")}\n      icon={<Icon name=\"SearchIcon\" size=\"lg\" />}\n      extra={<Button>{t(\"story.emptystate_clear_search\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const Centered = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n      align=\"center\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "extra",
+                "align"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_nodata_title\")}\n      description={t(\"story.emptystate_nodata_desc\")}\n      icon={<Icon name=\"SearchIcon\" size=\"lg\" />}\n      extra={<Button>{t(\"story.emptystate_clear_search\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--without-description": {
+          "id": "components-data-indicators-emptystate--without-description",
+          "name": "Without Description",
+          "snippet": "const WithoutDescription = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_empty_list\")}\n      icon={<Icon name=\"CircleIcon\" size=\"lg\" />}\n    />\n  );\n};",
+          "template": [
+            "const WithoutDescription = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "icon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_empty_list\")}\n      icon={<Icon name=\"CircleIcon\" size=\"lg\" />}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--custom-action": {
+          "id": "components-data-indicators-emptystate--custom-action",
+          "name": "Custom Action",
+          "snippet": "const CustomAction = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_ready_title\")}\n      description={t(\"story.emptystate_ready_desc\")}\n      icon={<Icon name=\"PlusIcon\" size=\"lg\" />}\n      extra={\n        <>\n          <Button variant=\"outline\">{t(\"story.emptystate_browse_templates\")}</Button>\n          <Button variant=\"solid\">{t(\"story.emptystate_create_project\")}</Button>\n        </>\n      }\n    />\n  );\n};",
+          "template": [
+            "const CustomAction = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_ready_title\")}\n      description={t(\"story.emptystate_ready_desc\")}\n      icon={<Icon name=\"PlusIcon\" size=\"lg\" />}\n      extra={\n        <>\n          <Button variant=\"outline\">{t(\"story.emptystate_browse_templates\")}</Button>\n          <Button variant=\"solid\">{t(\"story.emptystate_create_project\")}</Button>\n        </>\n      }\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--no-messages": {
+          "id": "components-data-indicators-emptystate--no-messages",
+          "name": "No Messages",
+          "snippet": "const NoMessages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_noemails_title\")}\n      description={t(\"story.emptystate_noemails_desc\")}\n      icon={<Icon name=\"EmailIcon\" size=\"lg\" />}\n    />\n  );\n};",
+          "template": [
+            "const NoMessages = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_noemails_title\")}\n      description={t(\"story.emptystate_noemails_desc\")}\n      icon={<Icon name=\"EmailIcon\" size=\"lg\" />}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--no-videos": {
+          "id": "components-data-indicators-emptystate--no-videos",
+          "name": "No Videos",
+          "snippet": "const NoVideos = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_novideos_title\")}\n      description={t(\"story.emptystate_novideos_desc\")}\n      icon={<Icon name=\"VideoIcon\" size=\"lg\" />}\n      extra={<Button variant=\"solid\">{t(\"story.emptystate_upload_video\")}</Button>}\n    />\n  );\n};",
+          "template": [
+            "const NoVideos = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon",
+                "extra"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_novideos_title\")}\n      description={t(\"story.emptystate_novideos_desc\")}\n      icon={<Icon name=\"VideoIcon\" size=\"lg\" />}\n      extra={<Button variant=\"solid\">{t(\"story.emptystate_upload_video\")}</Button>}\n    />\n  );\n};"
+          ]
+        },
+        "components-data-indicators-emptystate--no-files": {
+          "id": "components-data-indicators-emptystate--no-files",
+          "name": "No Files",
+          "snippet": "const NoFiles = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState\n      title={t(\"story.emptystate_nofiles_title\")}\n      description={t(\"story.emptystate_nofiles_desc\")}\n      icon={<Icon name=\"DocumentIcon\" size=\"lg\" />}\n    />\n  );\n};",
+          "template": [
+            "const NoFiles = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <EmptyState",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "icon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      title={t(\"story.emptystate_nofiles_title\")}\n      description={t(\"story.emptystate_nofiles_desc\")}\n      icon={<Icon name=\"DocumentIcon\" size=\"lg\" />}\n    />\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

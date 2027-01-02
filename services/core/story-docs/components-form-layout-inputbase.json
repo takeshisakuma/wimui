@@ -1,0 +1,178 @@
+{
+  "components": {
+    "components-form-layout-inputbase": {
+      "id": "components-form-layout-inputbase",
+      "name": "InputBase",
+      "path": "./stories/form/InputBase/InputBase.stories.tsx",
+      "import": "import { InputBase } from 'wimui';",
+      "stories": {
+        "components-form-layout-inputbase--default": {
+          "id": "components-form-layout-inputbase--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InputBase width=\"md\"><DummyInput placeholder={t(\"doc.inputBase_placeholder\")} /></InputBase>;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "><DummyInput placeholder={t(\"doc.inputBase_placeholder\")} /></InputBase>;\n};"
+          ]
+        },
+        "components-form-layout-inputbase--with-icons": {
+          "id": "components-form-layout-inputbase--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase \n      width=\"md\" \n      leftIcon=\"SearchIcon\" \n      rightIcons={[{ name: \"CloseIcon\", onClick: () => alert(t(\"button.clear\")) }]}\n    >\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};",
+          "template": [
+            "const WithIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " \n      width=\"md\"",
+              "space": " \n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "leftIcon",
+                "rightIcons",
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      leftIcon=\"SearchIcon\" \n      rightIcons={[{ name: \"CloseIcon\", onClick: () => alert(t(\"button.clear\")) }]}\n    >\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputbase--error": {
+          "id": "components-form-layout-inputbase--error",
+          "name": "Error",
+          "snippet": "const Error = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase width=\"md\" intent=\"danger\" leftIcon=\"AlertCircleIcon\">\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};",
+          "template": [
+            "const Error = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "intent",
+                "leftIcon",
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " intent=\"danger\" leftIcon=\"AlertCircleIcon\">\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputbase--disabled": {
+          "id": "components-form-layout-inputbase--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase width=\"md\" disabled leftIcon=\"ClockIcon\">\n      {/* placeholder が無い disabled デモでも名無しにしない（axe: label） */}\n      <DummyInput defaultValue={t(\"doc.inputBase_placeholder\")} aria-label={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};",
+          "template": [
+            "const Disabled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "leftIcon",
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled leftIcon=\"ClockIcon\">\n      {/* placeholder が無い disabled デモでも名無しにしない（axe: label） */}\n      <DummyInput defaultValue={t(\"doc.inputBase_placeholder\")} aria-label={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputbase--ghost": {
+          "id": "components-form-layout-inputbase--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase width=\"md\" variant=\"ghost\" leftIcon=\"SearchIcon\">\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};",
+          "template": [
+            "const Ghost = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "leftIcon",
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"ghost\" leftIcon=\"SearchIcon\">\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};"
+          ]
+        },
+        "components-form-layout-inputbase--multiple-right-icons": {
+          "id": "components-form-layout-inputbase--multiple-right-icons",
+          "name": "Multiple Right Icons",
+          "snippet": "const MultipleRightIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase \n      width=\"md\" \n      rightIcons={[\n        { name: \"EyeIcon\", onClick: () => alert(t(\"a11y.play\")) },\n        { name: \"SettingsIcon\", onClick: () => alert(t(\"settings\")) }\n      ]}\n    >\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};",
+          "template": [
+            "const MultipleRightIcons = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <InputBase",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " \n      width=\"md\"",
+              "space": " \n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rightIcons",
+                "width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " \n      rightIcons={[\n        { name: \"EyeIcon\", onClick: () => alert(t(\"a11y.play\")) },\n        { name: \"SettingsIcon\", onClick: () => alert(t(\"settings\")) }\n      ]}\n    >\n      <DummyInput placeholder={t(\"doc.inputBase_placeholder\")} />\n    </InputBase>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

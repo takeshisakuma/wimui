@@ -1,0 +1,198 @@
+{
+  "components": {
+    "components-data-indicators-leaderboard": {
+      "id": "components-data-indicators-leaderboard",
+      "path": "./stories/data-display/Leaderboard/Leaderboard.stories.tsx",
+      "name": "Leaderboard",
+      "description": "Component that displays a scored ranking. Pass `showMedals` to give the top 3 entries medal colors.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Leaderboard",
+        "exportName": "Leaderboard",
+        "filePath": "src/components/data-display/Leaderboard/Leaderboard.tsx",
+        "props": {
+          "entries": {
+            "name": "entries",
+            "required": true,
+            "type": {
+              "name": "LeaderboardEntry[]",
+              "element": {
+                "name": "LeaderboardEntry"
+              }
+            },
+            "description": "List of ranking entries",
+            "defaultValue": null,
+            "parent": {
+              "name": "LeaderboardProps",
+              "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+              }
+            ]
+          },
+          "unit": {
+            "name": "unit",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label for the score unit",
+            "defaultValue": null,
+            "parent": {
+              "name": "LeaderboardProps",
+              "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Size",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "LeaderboardProps",
+              "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+              }
+            ]
+          },
+          "showMedals": {
+            "name": "showMedals",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to paint the rank badges of the top three in gold, silver and bronze (off by default: the number and the order already say the rank)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LeaderboardProps",
+              "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/data-display/Leaderboard/Leaderboard.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "OlHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 283
+          }
+        ]
+      },
+      "argTypes": {
+        "entries": {
+          "name": "entries",
+          "description": "List of ranking entries",
+          "type": {
+            "required": true,
+            "raw": "LeaderboardEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "LeaderboardEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "LeaderboardEntry[]"
+            }
+          }
+        },
+        "unit": {
+          "name": "unit",
+          "description": "Label for the score unit",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "showMedals": {
+          "name": "showMedals",
+          "description": "Whether to paint the rank badges of the top three in gold, silver and bronze (off by default: the number and the order already say the rank)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

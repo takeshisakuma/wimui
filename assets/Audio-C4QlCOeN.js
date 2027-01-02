@@ -1,0 +1,44 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as _}from"./iframe-D8bTw1uu.js";import{L as e,R as f,h,m,n as g,u}from"./blocks-DauLqfvo.js";import{n as d,t as l}from"./T-BXLsDS-i.js";import{a,c,i,n as p,o,r,s,t}from"./Audio.stories-Co--xW4w.js";import{n as v,t as y}from"./Docgen-BTjC-PyZ.js";function b(n){let _={h2:`h2`,h3:`h3`,...f(),...n.components};return S.jsxs(S.Fragment,{children:[S.jsx(u,{of:t}),`
+`,S.jsx(m,{}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_long_desc`})}),`
+`,S.jsx(_.h2,{id:``,children:S.jsx(l,{k:`doc.basic_usage`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_basic_desc`})}),`
+`,S.jsx(g,{of:i}),`
+`,S.jsx(_.h2,{id:`-1`,children:S.jsx(l,{k:`doc.design_intent_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_design_intent`})}),`
+`,S.jsx(_.h2,{id:`-2`,children:S.jsx(l,{k:`doc.choice_matrix_title`})}),`
+`,S.jsxs(`table`,{children:[S.jsx(`thead`,{children:S.jsxs(`tr`,{children:[S.jsx(`th`,{children:S.jsx(l,{k:`doc.component`})}),S.jsx(`th`,{children:S.jsx(l,{k:`doc.usage_scenario`})})]})}),S.jsxs(`tbody`,{children:[S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`b`,{children:`Audio`})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.audio_choice_self_when`})})]}),S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`b`,{children:`Video`})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.audio_choice_alt_when`})})]})]})]}),`
+`,S.jsx(y,{componentName:`Audio`,section:`anatomy`}),`
+`,S.jsx(_.h2,{id:`-3`,children:S.jsx(l,{k:`doc.a11y_spec_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_a11y_desc`})}),`
+`,S.jsx(_.h2,{id:`-4`,children:S.jsx(l,{k:`doc.real_world_scenarios_title`})}),`
+`,S.jsxs(`table`,{children:[S.jsx(`thead`,{children:S.jsxs(`tr`,{children:[S.jsx(`th`,{children:S.jsx(l,{k:`doc.usage_scenario`})}),S.jsx(`th`,{children:S.jsx(l,{k:`doc.table_header_description`})})]})}),S.jsxs(`tbody`,{children:[S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`strong`,{children:S.jsx(l,{k:`doc.scenario_article_title`})})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.audio_scenario_1`})})]}),S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`strong`,{children:S.jsx(l,{k:`doc.scenario_chat_title`})})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.audio_scenario_2`})})]}),S.jsxs(`tr`,{children:[S.jsx(`td`,{children:S.jsx(`strong`,{children:S.jsx(l,{k:`doc.scenario_gallery_title`})})}),S.jsx(`td`,{children:S.jsx(l,{k:`doc.audio_scenario_3`})})]})]})]}),`
+`,S.jsx(_.h2,{id:`-5`,children:S.jsx(l,{k:`doc.best_practices_title`})}),`
+`,S.jsxs(`ul`,{children:[S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_best_practice_1`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_best_practice_2`})})]}),`
+`,S.jsx(_.h2,{id:`-6`,children:S.jsx(l,{k:`doc.audio_autoplay_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_autoplay_desc`})}),`
+`,S.jsx(g,{of:p}),`
+`,S.jsx(_.h2,{id:`-7`,children:S.jsx(l,{k:`doc.audio_custom_controls`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_custom_controls_desc`})}),`
+`,S.jsx(g,{of:r}),`
+`,S.jsx(_.h2,{id:`-8`,children:S.jsx(l,{k:`doc.audio_styling`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_styling_desc`})}),`
+`,S.jsx(g,{of:s}),`
+`,S.jsx(_.h3,{id:`-9`,children:S.jsx(l,{k:`doc.audio_important_notice`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_important_notice_desc`})}),`
+`,S.jsx(_.h2,{id:`-10`,children:S.jsx(l,{k:`doc.audio_customization`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_customization_desc`})}),`
+`,S.jsxs(`ul`,{children:[S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_feature_speed`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_feature_seek`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_feature_loop`})}),S.jsx(`li`,{children:S.jsx(l,{k:`doc.audio_feature_waveform`})})]}),`
+`,S.jsx(_.h2,{id:`-11`,children:S.jsx(l,{k:`doc.audio_full_featured_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_full_featured_desc`})}),`
+`,S.jsx(g,{of:a}),`
+`,S.jsx(_.h2,{id:`-12`,children:S.jsx(l,{k:`doc.audio_premium_features_mdx_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_premium_features_mdx_desc`})}),`
+`,S.jsx(g,{of:o}),`
+`,S.jsx(y,{componentName:`Audio`,section:`props`}),`
+`,S.jsx(y,{componentName:`Audio`,section:`tokens`}),`
+`,S.jsx(_.h2,{id:`-13`,children:S.jsx(l,{k:`doc.keyboard_nav_title`})}),`
+`,S.jsx(`p`,{children:S.jsx(l,{k:`doc.audio_keyboard_desc`})}),`
+`,S.jsx(y,{componentName:`Audio`,section:`i18n`}),`
+`,S.jsx(y,{componentName:`Audio`,section:`test`})]})}function x(n={}){let{wrapper:_}={...f(),...n.components};return _?S.jsx(_,{...n,children:S.jsx(b,{...n})}):b(n)}var S;function C(){return(C=n((()=>{S=_(),e(),h(),c(),d(),v()})))()}C();export{x as default};

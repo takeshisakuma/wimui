@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-form-layout-fielderror": {
+      "id": "components-form-layout-fielderror",
+      "path": "./stories/form/FieldError/FieldError.stories.tsx",
+      "name": "FieldError",
+      "description": "Component for the validation error message shown below an input field.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FieldError",
+        "exportName": "FieldError",
+        "filePath": "src/index.ts",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message text",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldErrorProps",
+              "fileName": "src/components/form/FieldError/FieldError.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/FieldError/FieldError.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldErrorProps",
+              "fileName": "src/components/form/FieldError/FieldError.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/FieldError/FieldError.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the error message element",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldErrorProps",
+              "fileName": "src/components/form/FieldError/FieldError.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/form/FieldError/FieldError.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "Error message text",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "ID of the error message element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

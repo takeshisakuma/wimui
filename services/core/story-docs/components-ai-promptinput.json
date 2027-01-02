@@ -1,0 +1,136 @@
+{
+  "components": {
+    "components-ai-promptinput": {
+      "id": "components-ai-promptinput",
+      "name": "PromptInput",
+      "path": "./stories/ai/PromptInput/PromptInput.stories.tsx",
+      "import": "import { PromptInput } from 'wimui';",
+      "stories": {
+        "components-ai-promptinput--default": {
+          "id": "components-ai-promptinput--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo placeholder={args.placeholder ?? t(\"story.promptinput_placeholder\")} />;\n};",
+          "template": [
+            "const Default = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placeholder={args.placeholder ?? t(\"story.promptinput_placeholder\")} />;\n};"
+          ]
+        },
+        "components-ai-promptinput--with-attachment": {
+          "id": "components-ai-promptinput--with-attachment",
+          "name": "With Attachment",
+          "snippet": "const WithAttachment = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo\n    showAttach\n    placeholder={args.placeholder ?? t(\"story.promptinput_placeholder_attach\")}\n  />;\n};",
+          "template": [
+            "const WithAttachment = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo",
+            {
+              "kind": "attr",
+              "arg": "showAttach",
+              "text": "\n    showAttach",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "showAttach"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    placeholder={args.placeholder ?? t(\"story.promptinput_placeholder_attach\")}\n  />;\n};"
+          ]
+        },
+        "components-ai-promptinput--with-char-count": {
+          "id": "components-ai-promptinput--with-char-count",
+          "name": "With Char Count",
+          "snippet": "const WithCharCount = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo\n    maxLength={500}\n    placeholder={args.placeholder ?? t(\"story.promptinput_placeholder_char\")}\n  />;\n};",
+          "template": [
+            "const WithCharCount = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo",
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": "\n    maxLength={500}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "maxLength"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    placeholder={args.placeholder ?? t(\"story.promptinput_placeholder_char\")}\n  />;\n};"
+          ]
+        },
+        "components-ai-promptinput--disabled": {
+          "id": "components-ai-promptinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo\n    disabled\n    defaultValue={args.defaultValue ?? t(\"story.promptinput_disabled_val\")}\n  />;\n};",
+          "template": [
+            "const Disabled = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    defaultValue={args.defaultValue ?? t(\"story.promptinput_disabled_val\")}\n  />;\n};"
+          ]
+        },
+        "components-ai-promptinput--loading": {
+          "id": "components-ai-promptinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo\n    loading\n    defaultValue={args.defaultValue ?? t(\"story.promptinput_loading_val\")}\n  />;\n};",
+          "template": [
+            "const Loading = (args) => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <InteractiveDemo",
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": "\n    loading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "loading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    defaultValue={args.defaultValue ?? t(\"story.promptinput_loading_val\")}\n  />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

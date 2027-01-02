@@ -1,0 +1,2 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e;function r(){return(r=n((()=>{t=/^(button|checkbox|radio|submit|reset|image|file|color)$/,e=n=>n.tagName===`TEXTAREA`||n.tagName===`SELECT`||n.isContentEditable||n.tagName===`INPUT`&&!t.test(n.type)})))()}export{e as n,r as t};

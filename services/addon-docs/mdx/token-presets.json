@@ -1,0 +1,17 @@
+{
+  "components": {
+    "token-presets": {
+      "id": "token-presets",
+      "name": "token-presets",
+      "docs": {
+        "token-presets--docs": {
+          "id": "token-presets--docs",
+          "name": "Docs",
+          "path": "./docs/Presets.mdx",
+          "title": "Token/Presets",
+          "content": "import { Meta, Canvas } from \"@storybook/blocks\";\nimport * as PresetStories from \"../stories/Token/Presets.stories\";\nimport { Command } from \"../stories/Command\";\nimport { T } from \"../stories/T\";\n\n<Meta of={PresetStories} />\n\n<div className=\"presets-doc\">\n  <h1><T k=\"presets.doc_title\" /></h1>\n  <p className=\"lead\"><T k=\"presets.doc_intro\" /></p>\n\n  <h2><T k=\"presets.usage_title\" /></h2>\n  <p><T k=\"presets.usage_desc\" /></p>\n  <Command>{`import { WimProvider } from \"wimui\";\n\n// Recommended — React\n<WimProvider theme=\"system\" preset=\"soft\">\n  <App />\n</WimProvider>\n\n// Or set the attribute directly (or a subtree)\n// <html data-wim-preset=\"bold\">\n// <section data-wim-preset=\"soft\"> … </section>\n\n// Imperative helpers\nimport { setWimPreset, WIM_PRESETS } from \"wimui\";\nsetWimPreset(\"bold\"); // \"minimal\" | \"soft\" | \"bold\" | \"none\"`}</Command>\n\n  <h2><T k=\"presets.list_title\" /></h2>\n  <p><T k=\"presets.list_desc\" /></p>\n</div>\n\n<Canvas of={PresetStories.Overview} />\n\n<div className=\"presets-doc\">\n  <h2><T k=\"presets.extend_title\" /></h2>\n  <p><T k=\"presets.extend_desc\" /></p>\n  <Command>{`// tokens/presets/ocean.json\n{\n  \"order\": 4,\n  \"label\": \"Ocean\",\n  \"description\": \"…\",\n  \"radius\": { \"component\": \"8px\", \"container\": \"12px\", \"overlay\": \"12px\" },\n  \"accent\": \"{pccs.s16}\"\n}`}</Command>\n</div>\n\n<style>\n  {`\n  /* No max-width here: Storybook already caps .sbdocs-content at 1000px and\n     centers it. Capping again (this was 80ch) made this page narrower than\n     every other MDX page. */\n  .presets-doc {\n    font-family: var(--wim-font-family-default, sans-serif);\n    color: var(--wim-color-text-primary);\n  }\n  .presets-doc h1 { font-size: var(--wim-font-size-3xl); font-weight: 700; margin: var(--wim-spacing-3xl) 0 var(--wim-spacing-2xl); }\n  .presets-doc .lead { font-size: 16px; line-height: 1.7; color: var(--wim-color-text-secondary); }\n  .presets-doc h2 { margin-top: var(--wim-spacing-4xl); margin-bottom: var(--wim-spacing-xl); font-size: var(--wim-font-size-xl); }\n  `}\n</style>\n"
+        }
+      }
+    }
+  }
+}

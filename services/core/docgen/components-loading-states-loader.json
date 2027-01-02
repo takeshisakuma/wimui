@@ -1,0 +1,187 @@
+{
+  "components": {
+    "components-loading-states-loader": {
+      "id": "components-loading-states-loader",
+      "path": "./stories/feedback/Loader/Loader.stories.tsx",
+      "name": "Loader",
+      "description": "Indicates that data is loading or being processed.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Loader",
+        "exportName": "Loader",
+        "filePath": "src/index.ts",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color of the loader. Accepts a design token color name or \"currentColor\".",
+            "defaultValue": {
+              "value": "\"primary\""
+            },
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Loader/Loader.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bars\" | \"dots\" | \"pulse\"",
+              "value": [
+                {
+                  "value": "\"bars\""
+                },
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"pulse\""
+                }
+              ]
+            },
+            "description": "Animation style of the loader.",
+            "defaultValue": {
+              "value": "\"bars\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "src/components/feedback/Loader/Loader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Loader/Loader.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Size of the loader.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "src/components/feedback/Loader/Loader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Loader/Loader.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "Color of the loader. Accepts a design token color name or \"currentColor\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"primary\""
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Animation style of the loader.",
+          "type": {
+            "required": false,
+            "raw": "\"bars\" | \"dots\" | \"pulse\"",
+            "name": "enum",
+            "value": [
+              "bars",
+              "dots",
+              "pulse"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bars\" | \"dots\" | \"pulse\""
+            },
+            "defaultValue": {
+              "summary": "\"bars\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the loader.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\" | \"xl\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

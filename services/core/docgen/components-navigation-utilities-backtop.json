@@ -1,0 +1,396 @@
+{
+  "components": {
+    "components-navigation-utilities-backtop": {
+      "id": "components-navigation-utilities-backtop",
+      "path": "./stories/navigation/BackTop/BackTop.stories.tsx",
+      "name": "BackTop",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BackTop",
+        "exportName": "BackTop",
+        "filePath": "src/components/navigation/BackTop/BackTop.tsx",
+        "props": {
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "() => HTMLElement | Window | Document | null"
+            },
+            "description": "Target container that will be scrolled",
+            "defaultValue": {
+              "value": "() => window"
+            },
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "visibilityHeight": {
+            "name": "visibilityHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Scroll height after which the button becomes visible",
+            "defaultValue": {
+              "value": "400"
+            },
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "(e: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+            },
+            "description": "Callback when clicked",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Children to be rendered inside the button",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "Style attribute",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for the button",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that labels the button. Takes precedence over `aria-label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "ID of the element that describes the button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to render as a child element.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BackTopProps",
+              "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackTopProps",
+                "fileName": "src/components/navigation/BackTop/BackTop.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "target": {
+          "name": "target",
+          "description": "Target container that will be scrolled",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => HTMLElement | Window | Document | null"
+          },
+          "table": {
+            "type": {
+              "summary": "() => HTMLElement | Window | Document | null"
+            },
+            "defaultValue": {
+              "summary": "() => window"
+            }
+          }
+        },
+        "visibilityHeight": {
+          "name": "visibilityHeight",
+          "description": "Scroll height after which the button becomes visible",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "400"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Callback when clicked",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Children to be rendered inside the button",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style attribute",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible label for the button",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "ID of the element that labels the button. Takes precedence over `aria-label`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "ID of the element that describes the button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Whether to render as a child element.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

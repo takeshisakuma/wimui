@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-navigation-utilities-backtop": {
+      "id": "components-navigation-utilities-backtop",
+      "name": "BackTop",
+      "path": "./stories/navigation/BackTop/BackTop.stories.tsx",
+      "import": "import { BackTop } from 'wimui';",
+      "stories": {
+        "components-navigation-utilities-backtop--basic": {
+          "id": "components-navigation-utilities-backtop--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.backtop_scroll\")}</p>\n      <p>{t(\"story.backtop_visible_400\")}</p>\n      <BackTop visibilityHeight={400} />\n    </div>\n  );\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.backtop_scroll\")}</p>\n      <p>{t(\"story.backtop_visible_400\")}</p>\n      <BackTop",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visibilityHeight"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " visibilityHeight={400} />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-backtop--custom-element": {
+          "id": "components-navigation-utilities-backtop--custom-element",
+          "name": "Custom Element",
+          "snippet": "const CustomElement = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.backtop_custom_scroll\")}</p>\n      <p>{t(\"story.backtop_visible_200\")}</p>\n      <BackTop visibilityHeight={200}>\n        <div\n          style={{\n            height: 40,\n            width: 40,\n            display: \"flex\",\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            borderRadius: 4,\n            backgroundColor: \"var(--wim-color-primary)\",\n            color: \"var(--wim-color-text-on-primary)\",\n            fontSize: 14,\n          }}\n        >\n          {t(\"story.backtop_up\")}\n        </div>\n      </BackTop>\n    </div>\n  );\n};",
+          "template": [
+            "const CustomElement = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ height: \"200vh\", padding: \"20px\" }}>\n      <p>{t(\"story.backtop_custom_scroll\")}</p>\n      <p>{t(\"story.backtop_visible_200\")}</p>\n      <BackTop",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "visibilityHeight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " visibilityHeight={200}>\n        <div\n          style={{\n            height: 40,\n            width: 40,\n            display: \"flex\",\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            borderRadius: 4,\n            backgroundColor: \"var(--wim-color-primary)\",\n            color: \"var(--wim-color-text-on-primary)\",\n            fontSize: 14,\n          }}\n        >\n          {t(\"story.backtop_up\")}\n        </div>\n      </BackTop>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-backtop--specific-target": {
+          "id": "components-navigation-utilities-backtop--specific-target",
+          "name": "Specific Target",
+          "snippet": "const SpecificTarget = () => <SpecificTargetStory />;",
+          "template": [
+            "const SpecificTarget = () => <SpecificTargetStory />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

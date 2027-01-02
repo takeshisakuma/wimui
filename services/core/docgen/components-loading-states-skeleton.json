@@ -1,0 +1,208 @@
+{
+  "components": {
+    "components-loading-states-skeleton": {
+      "id": "components-loading-states-skeleton",
+      "path": "./stories/feedback/Skeleton/Skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "Placeholder displayed while content is loading.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "src/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"rect\" | \"circle\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"rect\""
+                },
+                {
+                  "value": "\"circle\""
+                }
+              ]
+            },
+            "description": "Shape of the skeleton.\n- `text`: shaped like a line of text.\n- `rect`: rectangle.\n- `circle`: circle.",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "animation": {
+            "name": "animation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"pulse\" | \"wave\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"pulse\""
+                },
+                {
+                  "value": "\"wave\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Type of animation.\n- `pulse`: slow fade in and out.\n- `wave`: wave moving from left to right.\n- `none`: no animation.",
+            "defaultValue": {
+              "value": "\"pulse\""
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width, including a CSS unit (px, %, rem, etc.).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height, including a CSS unit (px, %, rem, etc.).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/feedback/Skeleton/Skeleton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Shape of the skeleton.\n- `text`: shaped like a line of text.\n- `rect`: rectangle.\n- `circle`: circle.",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"rect\" | \"circle\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "rect",
+              "circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"rect\" | \"circle\""
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "animation": {
+          "name": "animation",
+          "description": "Type of animation.\n- `pulse`: slow fade in and out.\n- `wave`: wave moving from left to right.\n- `none`: no animation.",
+          "type": {
+            "required": false,
+            "raw": "\"pulse\" | \"wave\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "pulse",
+              "wave",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"pulse\" | \"wave\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"pulse\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width, including a CSS unit (px, %, rem, etc.).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height, including a CSS unit (px, %, rem, etc.).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

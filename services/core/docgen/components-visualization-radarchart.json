@@ -1,0 +1,306 @@
+{
+  "components": {
+    "components-visualization-radarchart": {
+      "id": "components-visualization-radarchart",
+      "path": "./stories/charts/RadarChart/RadarChart.stories.tsx",
+      "name": "RadarChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadarChart",
+        "exportName": "RadarChart",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "ChartDataPoint[]",
+              "element": {
+                "name": "ChartDataPoint"
+              }
+            },
+            "description": "Data to display in the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "keys": {
+            "name": "keys",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Keys in the data objects to render as radar areas (series).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "indexKey": {
+            "name": "indexKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The key in the data objects used for the axis (category) labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, animates the chart on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadarChartProps",
+              "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/RadarChart/RadarChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Data to display in the chart.",
+          "type": {
+            "required": true,
+            "raw": "ChartDataPoint[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDataPoint"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ChartDataPoint[]"
+            }
+          }
+        },
+        "keys": {
+          "name": "keys",
+          "description": "Keys in the data objects to render as radar areas (series).",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "indexKey": {
+          "name": "indexKey",
+          "description": "The key in the data objects used for the axis (category) labels.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "If true, animates the chart on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

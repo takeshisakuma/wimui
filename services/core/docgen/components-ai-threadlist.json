@@ -1,0 +1,269 @@
+{
+  "components": {
+    "components-ai-threadlist": {
+      "id": "components-ai-threadlist",
+      "path": "./stories/ai/ThreadList/ThreadList.stories.tsx",
+      "name": "ThreadList",
+      "description": "ThreadList renders a conversation-history sidebar for AI chat apps — a\nscrollable list of past threads with an optional \"new conversation\" action\nand per-thread deletion. Pairs naturally with Sidebar and Drawer.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ThreadList",
+        "exportName": "ThreadList",
+        "filePath": "src/components/ai/ThreadList/ThreadList.tsx",
+        "props": {
+          "threads": {
+            "name": "threads",
+            "required": true,
+            "type": {
+              "name": "Thread[]",
+              "element": {
+                "name": "Thread"
+              }
+            },
+            "description": "Conversations to display, ordered newest first",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "activeId": {
+            "name": "activeId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the currently active thread",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Callback when a thread is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "onDelete": {
+            "name": "onDelete",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Callback when a thread's delete button is clicked (shows the button when set)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "onNewThread": {
+            "name": "onNewThread",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback when the new-conversation button is clicked (shows the button when set)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "ThreadListLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThreadListProps",
+              "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThreadListProps",
+                "fileName": "src/components/ai/ThreadList/ThreadList.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "threads": {
+          "name": "threads",
+          "description": "Conversations to display, ordered newest first",
+          "type": {
+            "required": true,
+            "raw": "Thread[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Thread"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Thread[]"
+            }
+          }
+        },
+        "activeId": {
+          "name": "activeId",
+          "description": "Id of the currently active thread",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Callback when a thread is selected",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onDelete": {
+          "name": "onDelete",
+          "description": "Callback when a thread's delete button is clicked (shows the button when set)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onNewThread": {
+          "name": "onNewThread",
+          "description": "Callback when the new-conversation button is clicked (shows the button when set)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThreadListLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "ThreadListLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

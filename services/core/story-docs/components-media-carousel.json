@@ -1,0 +1,222 @@
+{
+  "components": {
+    "components-media-carousel": {
+      "id": "components-media-carousel",
+      "name": "Carousel",
+      "path": "./stories/data-display/Carousel/Carousel.stories.tsx",
+      "import": "import { Carousel } from 'wimui';",
+      "stories": {
+        "components-media-carousel--basic": {
+          "id": "components-media-carousel--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 4 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return <Carousel loop>{slides}</Carousel>;\n};",
+          "template": [
+            "const Basic = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 4 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{slides}</Carousel>;\n};"
+          ]
+        },
+        "components-media-carousel--multiple-items": {
+          "id": "components-media-carousel--multiple-items",
+          "name": "Multiple Items",
+          "snippet": "const MultipleItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 6 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel loop slidesToShow={3}>\n      {slides}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const MultipleItems = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 6 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "slidesToShow",
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " slidesToShow={3}>\n      {slides}\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--responsive": {
+          "id": "components-media-carousel--responsive",
+          "name": "Responsive",
+          "snippet": "const Responsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 6 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel\n      loop\n      slidesToShow={{\n        base: 1,\n        sm: 2,\n        md: 3,\n        lg: 4,\n      }}\n    >\n      {slides}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const Responsive = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 6 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n      loop",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "slidesToShow",
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      slidesToShow={{\n        base: 1,\n        sm: 2,\n        md: 3,\n        lg: 4,\n      }}\n    >\n      {slides}\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--auto-play": {
+          "id": "components-media-carousel--auto-play",
+          "name": "Auto Play",
+          "snippet": "const AutoPlay = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 4 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel loop autoPlay={true} interval={3000}>\n      {slides}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const AutoPlay = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 4 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "autoPlay",
+                "interval",
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " autoPlay={true} interval={3000}>\n      {slides}\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--custom-content": {
+          "id": "components-media-carousel--custom-content",
+          "name": "Custom Content",
+          "snippet": "const CustomContent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel loop controlsPlacement=\"outside\">\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_rye\")}</h3>\n          <p>{t(\"story.carousel_bread_rye_desc\")}</p>\n        </div>\n      </div>\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_rolls\")}</h3>\n          <p>{t(\"story.carousel_bread_rolls_desc\")}</p>\n        </div>\n      </div>\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_dayold\")}</h3>\n          <p>{t(\"story.carousel_bread_dayold_desc\")}</p>\n        </div>\n      </div>\n    </Carousel>\n  );\n};",
+          "template": [
+            "const CustomContent = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "controlsPlacement",
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " controlsPlacement=\"outside\">\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_rye\")}</h3>\n          <p>{t(\"story.carousel_bread_rye_desc\")}</p>\n        </div>\n      </div>\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_rolls\")}</h3>\n          <p>{t(\"story.carousel_bread_rolls_desc\")}</p>\n        </div>\n      </div>\n      <div style={{ padding: \"0 10px\", width: \"100%\" }}>\n        <div\n          style={{\n            padding: \"20px\",\n            border: \"1px solid var(--wim-color-border)\",\n            borderRadius: \"8px\",\n            background: \"var(--wim-color-surface-variant)\",\n          }}\n        >\n          <h3>{t(\"story.carousel_bread_dayold\")}</h3>\n          <p>{t(\"story.carousel_bread_dayold_desc\")}</p>\n        </div>\n      </div>\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--no-loop": {
+          "id": "components-media-carousel--no-loop",
+          "name": "No Loop",
+          "snippet": "const NoLoop = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 3 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel loop={false}>\n      {slides}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const NoLoop = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const slides = Array.from({ length: 3 }).map((_, i) => (\n    <ImagePlaceholder key={i} index={i} label={t(\"story.carousel_slide\")} />\n  ));\n  return (\n    <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " loop={false}>\n      {slides}\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--with-image": {
+          "id": "components-media-carousel--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel loop>\n      {Array.from({ length: 4 }).map((_, i) => (\n        <div key={`img-${i}`} style={{ width: \"100%\", height: \"300px\" }}>\n          <img\n            src={SampleImage}\n            alt={`${t(\"story.carousel_sample_alt\")} ${i + 1}`}\n            style={{ width: \"100%\", height: \"100%\", objectFit: \"cover\" }}\n          />\n        </div>\n      ))}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const WithImage = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      {Array.from({ length: 4 }).map((_, i) => (\n        <div key={`img-${i}`} style={{ width: \"100%\", height: \"300px\" }}>\n          <img\n            src={SampleImage}\n            alt={`${t(\"story.carousel_sample_alt\")} ${i + 1}`}\n            style={{ width: \"100%\", height: \"100%\", objectFit: \"cover\" }}\n          />\n        </div>\n      ))}\n    </Carousel>\n  );\n};"
+          ]
+        },
+        "components-media-carousel--aspect-ratio-check": {
+          "id": "components-media-carousel--aspect-ratio-check",
+          "name": "Aspect Ratio Check",
+          "snippet": "const AspectRatioCheck = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel loop aspectRatio=\"16/9\" objectFit=\"cover\">\n      {Array.from({ length: 4 }).map((_, i) => (\n        <img key={`img-${i}`} src={SampleImage} alt={`${t(\"story.carousel_sample_alt\")} ${i + 1}`} />\n      ))}\n    </Carousel>\n  );\n};",
+          "template": [
+            "const AspectRatioCheck = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Carousel",
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aspectRatio",
+                "objectFit",
+                "loop",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aspectRatio=\"16/9\" objectFit=\"cover\">\n      {Array.from({ length: 4 }).map((_, i) => (\n        <img key={`img-${i}`} src={SampleImage} alt={`${t(\"story.carousel_sample_alt\")} ${i + 1}`} />\n      ))}\n    </Carousel>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,247 @@
+{
+  "components": {
+    "components-data-structures-jsonviewer": {
+      "id": "components-data-structures-jsonviewer",
+      "path": "./stories/data-display/JsonViewer/JsonViewer.stories.tsx",
+      "name": "JsonViewer",
+      "description": "JsonViewer component displays JSON data in a recursive, interactive tree format.\nSupports inline editing when `editable` is true.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "JsonViewer",
+        "exportName": "JsonViewer",
+        "filePath": "src/components/data-display/JsonViewer/JsonViewer.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The JSON data to display",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "expandDepth": {
+            "name": "expandDepth",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Initial depth to expand",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "showCopy": {
+            "name": "showCopy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, show copy button",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "showToolbar": {
+            "name": "showToolbar",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, show toolbar",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "editable": {
+            "name": "editable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the data can be edited inline",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(data: unknown) => void"
+            },
+            "description": "Callback when data changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonViewerProps",
+              "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonViewerProps",
+                "fileName": "src/components/data-display/JsonViewer/JsonViewer.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "The JSON data to display",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "expandDepth": {
+          "name": "expandDepth",
+          "description": "Initial depth to expand",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "showCopy": {
+          "name": "showCopy",
+          "description": "If true, show copy button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showToolbar": {
+          "name": "showToolbar",
+          "description": "If true, show toolbar",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "editable": {
+          "name": "editable",
+          "description": "If true, the data can be edited inline",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback when data changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(data: unknown) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: unknown) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

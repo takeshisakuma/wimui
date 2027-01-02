@@ -1,0 +1,247 @@
+{
+  "components": {
+    "components-visualization-nodegraph": {
+      "id": "components-visualization-nodegraph",
+      "name": "NodeGraph",
+      "path": "./stories/data-display/NodeGraph/NodeGraphComposed.stories.tsx",
+      "stories": {
+        "components-visualization-nodegraph--default": {
+          "id": "components-visualization-nodegraph--default",
+          "name": "Default",
+          "snippet": "import { NodeGraph } from 'wimui';\n\nconst Default = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState\n        key={lang}\n        initialNodes={nodes}\n        initialEdges={edges}\n        showControls showMiniMap={false}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "import { NodeGraph } from 'wimui';\n\nconst Default = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState",
+            {
+              "kind": "attr",
+              "arg": "key",
+              "text": "\n        key={lang}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialNodes",
+              "text": "\n        initialNodes={nodes}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialEdges",
+              "text": "\n        initialEdges={edges}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showControls",
+              "text": "\n        showControls",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMiniMap",
+              "text": " showMiniMap={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "initialNodes",
+                "initialEdges",
+                "showControls",
+                "showMiniMap"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-nodegraph--with-mini-map": {
+          "id": "components-visualization-nodegraph--with-mini-map",
+          "name": "With Mini Map",
+          "snippet": "import { NodeGraph } from 'wimui';\n\nconst WithMiniMap = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState\n        key={lang}\n        initialNodes={nodes}\n        initialEdges={edges}\n        showMiniMap showControls\n      />\n    </div>\n  );\n};",
+          "template": [
+            "import { NodeGraph } from 'wimui';\n\nconst WithMiniMap = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState",
+            {
+              "kind": "attr",
+              "arg": "key",
+              "text": "\n        key={lang}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialNodes",
+              "text": "\n        initialNodes={nodes}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialEdges",
+              "text": "\n        initialEdges={edges}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMiniMap",
+              "text": "\n        showMiniMap",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showControls",
+              "text": " showControls",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "initialNodes",
+                "initialEdges",
+                "showMiniMap",
+                "showControls"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-nodegraph--read-only": {
+          "id": "components-visualization-nodegraph--read-only",
+          "name": "Read Only",
+          "snippet": "import { NodeGraph } from 'wimui';\n\nconst ReadOnly = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState\n        key={lang}\n        initialNodes={nodes}\n        initialEdges={edges}\n        nodesDraggable={false} nodesConnectable={false} deleteKeyCode={null} showControls\n      />\n    </div>\n  );\n};",
+          "template": [
+            "import { NodeGraph } from 'wimui';\n\nconst ReadOnly = () => {\n  const { nodes, edges, lang } = useInitialData();\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState",
+            {
+              "kind": "attr",
+              "arg": "key",
+              "text": "\n        key={lang}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialNodes",
+              "text": "\n        initialNodes={nodes}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialEdges",
+              "text": "\n        initialEdges={edges}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "nodesDraggable",
+              "text": "\n        nodesDraggable={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "nodesConnectable",
+              "text": " nodesConnectable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "deleteKeyCode",
+              "text": " deleteKeyCode={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showControls",
+              "text": " showControls",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "initialNodes",
+                "initialEdges",
+                "nodesDraggable",
+                "nodesConnectable",
+                "deleteKeyCode",
+                "showControls"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n    </div>\n  );\n};"
+          ]
+        },
+        "components-visualization-nodegraph--selected": {
+          "id": "components-visualization-nodegraph--selected",
+          "name": "Selected",
+          "snippet": "import { NodeGraph } from 'wimui';\n\nconst Selected = () => {\n  const { nodes, edges, lang } = useInitialData();\n  const selectedNodes = nodes.map((node, index) =>\n    index === 1 ? { ...node, selected: true } : node,\n  );\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState\n        key={lang}\n        initialNodes={selectedNodes}\n        initialEdges={edges}\n        showControls showMiniMap={false}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "import { NodeGraph } from 'wimui';\n\nconst Selected = () => {\n  const { nodes, edges, lang } = useInitialData();\n  const selectedNodes = nodes.map((node, index) =>\n    index === 1 ? { ...node, selected: true } : node,\n  );\n  return (\n    <div style={{ width: \"100%\", height: \"500px\" }}>\n      <NodeGraphWithState",
+            {
+              "kind": "attr",
+              "arg": "key",
+              "text": "\n        key={lang}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialNodes",
+              "text": "\n        initialNodes={selectedNodes}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialEdges",
+              "text": "\n        initialEdges={edges}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showControls",
+              "text": "\n        showControls",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "showMiniMap",
+              "text": " showMiniMap={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "key",
+                "initialNodes",
+                "initialEdges",
+                "showControls",
+                "showMiniMap"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "T199: キャンバス上の追加と、選択があると押せる削除。"
+        },
+        "components-visualization-nodegraph--composed": {
+          "id": "components-visualization-nodegraph--composed",
+          "name": "Composed",
+          "snippet": "import { Badge, Button, NodeGraph, Stack, Text } from 'wimui';\nimport { Handle } from '@xyflow/react';\n\nconst Composed = function Render() {\n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n  const lang = i18n.language;\n  const nodes: Node[] = useMemo(\n    () => [\n      {\n        id: \"counter\",\n        type: \"counter\",\n        position: { x: 48, y: 120 },\n        data: {\n          title: t(\"story.nodegraph_composed_counter\"),\n          badge: t(\"story.nodegraph_composed_badge\"),\n        },\n      },\n      {\n        id: \"note\",\n        type: \"note\",\n        position: { x: 340, y: 40 },\n        data: { body: t(\"story.nodegraph_composed_note\") },\n      },\n      {\n        id: \"desk\",\n        type: \"desk\",\n        position: { x: 340, y: 240 },\n        data: {\n          line: t(\"story.nodegraph_composed_desk\"),\n          call: t(\"story.nodegraph_composed_call\"),\n        },\n      },\n    ],\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [lang],\n  );\n  const edges: Edge[] = useMemo(\n    () => [\n      {\n        id: \"e-counter-note\",\n        source: \"counter\",\n        target: \"note\",\n        label: t(\"story.nodegraph_composed_edge_note\"),\n      },\n      {\n        id: \"e-counter-desk\",\n        source: \"counter\",\n        target: \"desk\",\n        label: t(\"story.nodegraph_composed_edge_desk\"),\n      },\n    ],\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [lang],\n  );\n\n  return <Graph key={lang} initialNodes={nodes} initialEdges={edges} />;\n};",
+          "template": [
+            "import { Badge, Button, NodeGraph, Stack, Text } from 'wimui';\nimport { Handle } from '@xyflow/react';\n\nconst Composed = function Render() {\n  const { t, i18n } = useTranslation(ALL_NAMESPACES);\n  const lang = i18n.language;\n  const nodes: Node[] = useMemo(\n    () => [\n      {\n        id: \"counter\",\n        type: \"counter\",\n        position: { x: 48, y: 120 },\n        data: {\n          title: t(\"story.nodegraph_composed_counter\"),\n          badge: t(\"story.nodegraph_composed_badge\"),\n        },\n      },\n      {\n        id: \"note\",\n        type: \"note\",\n        position: { x: 340, y: 40 },\n        data: { body: t(\"story.nodegraph_composed_note\") },\n      },\n      {\n        id: \"desk\",\n        type: \"desk\",\n        position: { x: 340, y: 240 },\n        data: {\n          line: t(\"story.nodegraph_composed_desk\"),\n          call: t(\"story.nodegraph_composed_call\"),\n        },\n      },\n    ],\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [lang],\n  );\n  const edges: Edge[] = useMemo(\n    () => [\n      {\n        id: \"e-counter-note\",\n        source: \"counter\",\n        target: \"note\",\n        label: t(\"story.nodegraph_composed_edge_note\"),\n      },\n      {\n        id: \"e-counter-desk\",\n        source: \"counter\",\n        target: \"desk\",\n        label: t(\"story.nodegraph_composed_edge_desk\"),\n      },\n    ],\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [lang],\n  );\n\n  return <Graph key={lang} initialNodes={nodes} initialEdges={edges} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

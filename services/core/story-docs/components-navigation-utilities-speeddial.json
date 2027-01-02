@@ -1,0 +1,237 @@
+{
+  "components": {
+    "components-navigation-utilities-speeddial": {
+      "id": "components-navigation-utilities-speeddial",
+      "name": "SpeedDial",
+      "path": "./stories/navigation/SpeedDial/SpeedDial.stories.tsx",
+      "stories": {
+        "components-navigation-utilities-speeddial--long-labels": {
+          "id": "components-navigation-utilities-speeddial--long-labels",
+          "name": "Long Labels",
+          "snippet": "import { Box, SpeedDial, Text } from 'wimui';\n\nconst LongLabels = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div className={styles.page}>\n      <Box p=\"xl\">\n        <Text>{t(\"story.speeddial_long_page\")}</Text>\n      </Box>\n      <div className={styles.fabDock}>\n        <SpeedDial\n          open\n          trigger=\"click\"\n          direction=\"up\"\n          aria-label={t(\"story.speeddial_long_aria\")}\n          actions={[\n            {\n              icon: \"DownloadIcon\",\n              label: t(\"story.speeddial_long_print\"),\n              onClick: () => undefined,\n            },\n            {\n              icon: \"ShareIcon\",\n              label: t(\"story.speeddial_long_forward\"),\n              onClick: () => undefined,\n            },\n            {\n              icon: \"AlertTriangleIcon\",\n              label: t(\"story.speeddial_long_wrong\"),\n              intent: \"danger\",\n              onClick: () => undefined,\n            },\n          ]}\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "import { Box, SpeedDial, Text } from 'wimui';\n\nconst LongLabels = function Render() {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div className={styles.page}>\n      <Box p=\"xl\">\n        <Text>{t(\"story.speeddial_long_page\")}</Text>\n      </Box>\n      <div className={styles.fabDock}>\n        <SpeedDial\n          open\n          trigger=\"click\"\n          direction=\"up\"\n          aria-label={t(\"story.speeddial_long_aria\")}\n          actions={[\n            {\n              icon: \"DownloadIcon\",\n              label: t(\"story.speeddial_long_print\"),\n              onClick: () => undefined,\n            },\n            {\n              icon: \"ShareIcon\",\n              label: t(\"story.speeddial_long_forward\"),\n              onClick: () => undefined,\n            },\n            {\n              icon: \"AlertTriangleIcon\",\n              label: t(\"story.speeddial_long_wrong\"),\n              intent: \"danger\",\n              onClick: () => undefined,\n            },\n          ]}\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-navigation-utilities-speeddial--default": {
+          "id": "components-navigation-utilities-speeddial--default",
+          "name": "Default",
+          "snippet": "import { Flex, SpeedDial } from 'wimui';\n\nconst Default = () => (\n  <SpeedDial\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}\n    direction=\"up\"\n    trigger=\"hover\"\n  />\n);",
+          "template": [
+            "import { Flex, SpeedDial } from 'wimui';\n\nconst Default = () => (\n  <SpeedDial",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"up\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger=\"hover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "direction",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-navigation-utilities-speeddial--click-trigger": {
+          "id": "components-navigation-utilities-speeddial--click-trigger",
+          "name": "Click Trigger",
+          "snippet": "import { Flex, SpeedDial } from 'wimui';\n\nconst ClickTrigger = () => (\n  <SpeedDial\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}\n    direction=\"up\"\n    trigger=\"click\"\n  />\n);",
+          "template": [
+            "import { Flex, SpeedDial } from 'wimui';\n\nconst ClickTrigger = () => (\n  <SpeedDial",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"up\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger=\"click\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "direction",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-navigation-utilities-speeddial--right-direction": {
+          "id": "components-navigation-utilities-speeddial--right-direction",
+          "name": "Right Direction",
+          "snippet": "import { Flex, SpeedDial } from 'wimui';\n\nconst RightDirection = () => (\n  <SpeedDial\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}\n    direction=\"right\"\n    trigger=\"hover\"\n  />\n);",
+          "template": [
+            "import { Flex, SpeedDial } from 'wimui';\n\nconst RightDirection = () => (\n  <SpeedDial",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger=\"hover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "direction",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-navigation-utilities-speeddial--custom-icons": {
+          "id": "components-navigation-utilities-speeddial--custom-icons",
+          "name": "Custom Icons",
+          "snippet": "import { Flex, SpeedDial } from 'wimui';\n\nconst CustomIcons = () => (\n  <SpeedDial\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}\n    icon=\"SettingsIcon\"\n    activeIcon=\"CheckIcon\"\n    direction=\"up\"\n    trigger=\"hover\"\n  />\n);",
+          "template": [
+            "import { Flex, SpeedDial } from 'wimui';\n\nconst CustomIcons = () => (\n  <SpeedDial",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[\n      { icon: \"CopyIcon\", label: \"Copy\", onClick: () => console.log(\"Copy\") },\n      { icon: \"EditIcon\", label: \"Edit\", onClick: () => console.log(\"Edit\") },\n      { icon: \"ShareIcon\", label: \"Share\", onClick: () => console.log(\"Share\") },\n      { icon: \"TrashIcon\", label: \"Delete\", onClick: () => console.log(\"Delete\") },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"SettingsIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeIcon",
+              "text": "\n    activeIcon=\"CheckIcon\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"up\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger=\"hover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "icon",
+                "activeIcon",
+                "direction",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-navigation-utilities-speeddial--action-intents": {
+          "id": "components-navigation-utilities-speeddial--action-intents",
+          "name": "Action Intents",
+          "snippet": "import { Flex, SpeedDial } from 'wimui';\n\nconst ActionIntents = () => (\n  <SpeedDial\n    actions={[{ ...actions[0], intent: \"default\" }, { ...actions[1], intent: \"default\" }, { ...actions[2], intent: \"success\" }, { ...actions[3], intent: \"danger\" }]}\n    direction=\"up\"\n    trigger=\"click\"\n    open\n  />\n);",
+          "template": [
+            "import { Flex, SpeedDial } from 'wimui';\n\nconst ActionIntents = () => (\n  <SpeedDial",
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={[{ ...actions[0], intent: \"default\" }, { ...actions[1], intent: \"default\" }, { ...actions[2], intent: \"success\" }, { ...actions[3], intent: \"danger\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"up\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger=\"click\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "actions",
+                "direction",
+                "trigger",
+                "open"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...actions[0]`, `...actions[1]`, `...actions[2]`, `...actions[3]`, `actions` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

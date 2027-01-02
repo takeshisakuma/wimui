@@ -1,0 +1,260 @@
+{
+  "components": {
+    "components-typography-icons-blockquote": {
+      "id": "components-typography-icons-blockquote",
+      "path": "./stories/typography/Blockquote/Blockquote.stories.tsx",
+      "name": "Blockquote",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Blockquote",
+        "exportName": "Blockquote",
+        "filePath": "src/index.ts",
+        "props": {
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the blockquote will be rendered as its child, merging its props onto that child.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "Font size of the quote.",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "WimColor | undefined"
+            },
+            "description": "Text color. Accepts a design token color name or any CSS color value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Quoted content. Alternative to children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          },
+          "cite": {
+            "name": "cite",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Source of the quote, rendered in a `<cite>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          },
+          "border": {
+            "name": "border",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the left border.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BlockquoteProps",
+              "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BlockquoteProps",
+                "fileName": "src/components/typography/Blockquote/Blockquote.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "asChild": {
+          "name": "asChild",
+          "description": "If true, the blockquote will be rendered as its child, merging its props onto that child.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Font size of the quote.",
+          "type": {
+            "required": false,
+            "raw": "\"lg\" | \"md\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lg\" | \"md\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Text color. Accepts a design token color name or any CSS color value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WimColor | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WimColor | undefined"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "Quoted content. Alternative to children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "cite": {
+          "name": "cite",
+          "description": "Source of the quote, rendered in a `<cite>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "border": {
+          "name": "border",
+          "description": "Whether to show the left border.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

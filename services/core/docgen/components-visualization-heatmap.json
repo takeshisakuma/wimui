@@ -1,0 +1,352 @@
+{
+  "components": {
+    "components-visualization-heatmap": {
+      "id": "components-visualization-heatmap",
+      "path": "./stories/charts/Heatmap/Heatmap.stories.tsx",
+      "name": "Heatmap",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Heatmap",
+        "exportName": "Heatmap",
+        "filePath": "src/charts.ts",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "{ x: string; y: string; value: number; }[]",
+              "element": {
+                "name": "{ x: string; y: string; value: number; }"
+              }
+            },
+            "description": "Cells to display. Each entry maps an x/y category pair to a value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "xAxisKey": {
+            "name": "xAxisKey",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Ordered list of X axis category labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "yAxisKey": {
+            "name": "yAxisKey",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Ordered list of Y axis category labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the chart in pixels.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The width of the chart (e.g., \"100%\", 500).",
+            "defaultValue": {
+              "value": "\"100%\""
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional title displayed above the chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "colorRange": {
+            "name": "colorRange",
+            "required": false,
+            "type": {
+              "name": "[string, string]"
+            },
+            "description": "Colors used for the lowest and highest values.",
+            "defaultValue": {
+              "value": "[\"var(--wim-color-surface-variant)\", \"var(--wim-color-chart-primary)\"]"
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to animate the cells on mount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeatmapProps",
+              "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/Heatmap/Heatmap.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Cells to display. Each entry maps an x/y category pair to a value.",
+          "type": {
+            "required": true,
+            "raw": "{ x: string; y: string; value: number; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ x: string; y: string; value: number; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ x: string; y: string; value: number; }[]"
+            }
+          }
+        },
+        "xAxisKey": {
+          "name": "xAxisKey",
+          "description": "Ordered list of X axis category labels.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "yAxisKey": {
+          "name": "yAxisKey",
+          "description": "Ordered list of Y axis category labels.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the chart in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the chart (e.g., \"100%\", 500).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"100%\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional title displayed above the chart.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "colorRange": {
+          "name": "colorRange",
+          "description": "Colors used for the lowest and highest values.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "[string, string]"
+          },
+          "table": {
+            "type": {
+              "summary": "[string, string]"
+            },
+            "defaultValue": {
+              "summary": "array",
+              "detail": "[\n  'var(--wim-color-surface-variant)',\n  'var(--wim-color-chart-primary)'\n]"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "Whether to animate the cells on mount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name for the chart. Defaults to `title` when omitted; pass this\nwhen the chart has no visible title, or when the title is not descriptive\nenough on its own.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

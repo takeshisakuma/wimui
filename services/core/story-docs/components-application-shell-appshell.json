@@ -1,0 +1,214 @@
+{
+  "components": {
+    "components-application-shell-appshell": {
+      "id": "components-application-shell-appshell",
+      "name": "AppShell",
+      "path": "./stories/layout/AppShell/AppShell.stories.tsx",
+      "import": "import {\n  AppShell,\n  Button,\n  Footer,\n  HamburgerMenu,\n  Header,\n  Icon,\n  Input,\n  Sidebar,\n  TabBar,\n} from 'wimui';",
+      "stories": {
+        "components-application-shell-appshell--default": {
+          "id": "components-application-shell-appshell--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell\n      centered maxWidth={1200}\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n          <Header.Section align=\"end\" style={{ gap: \"8px\" }}>\n            <Button variant=\"ghost\" size=\"sm\">\n              {t(\"story.appshell_docs\")}\n            </Button>\n            <Button variant=\"solid\" size=\"sm\">\n              {t(\"story.appshell_signin\")}\n            </Button>\n          </Header.Section>\n        </Header>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_title\")}</h2>\n        <p>{t(\"story.appshell_main_content\")}</p>\n        <p>{t(\"story.appshell_flexible_layout\")}</p>\n      </div>\n    </AppShell>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell",
+            {
+              "kind": "attr",
+              "arg": "centered",
+              "text": "\n      centered",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={1200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "centered",
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n          <Header.Section align=\"end\" style={{ gap: \"8px\" }}>\n            <Button variant=\"ghost\" size=\"sm\">\n              {t(\"story.appshell_docs\")}\n            </Button>\n            <Button variant=\"solid\" size=\"sm\">\n              {t(\"story.appshell_signin\")}\n            </Button>\n          </Header.Section>\n        </Header>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_title\")}</h2>\n        <p>{t(\"story.appshell_main_content\")}</p>\n        <p>{t(\"story.appshell_flexible_layout\")}</p>\n      </div>\n    </AppShell>\n  );\n};"
+          ]
+        },
+        "components-application-shell-appshell--modern-app": {
+          "id": "components-application-shell-appshell--modern-app",
+          "name": "Modern App",
+          "snippet": "const ModernApp = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const searchField = (\n    <Input\n      placeholder={t(\"story.appshell_search_placeholder\")}\n      leftIcon=\"SearchIcon\"\n      fullWidth\n      aria-label={t(\"story.appshell_search_placeholder\")}\n    />\n  );\n  return (\n    <>\n      <style>{`\n          .appshell-modern-brand {\n            display: flex;\n            flex-shrink: 0;\n            gap: var(--wim-spacing-sm);\n            align-items: center;\n          }\n          .appshell-modern-brand__mark {\n            flex-shrink: 0;\n            width: var(--wim-spacing-4xl);\n            height: var(--wim-spacing-4xl);\n            background: var(--wim-color-primary);\n            border-radius: var(--wim-radius-md);\n          }\n          /* 背景だけの図形は、強制カラーで地に溶ける（T391）。docs/rules/css.md */\n          @media (forced-colors: active) {\n            .appshell-modern-brand__mark {\n              forced-color-adjust: none;\n              background: ButtonText;\n            }\n          }\n          .appshell-modern-brand__name {\n            font-size: var(--wim-font-size-lg);\n            font-weight: var(--wim-font-weight-bold);\n            white-space: nowrap;\n          }\n          .appshell-modern-search-desktop {\n            flex: 1;\n            justify-content: center;\n            min-width: 0;\n          }\n          .appshell-modern-search-desktop__field {\n            width: 100%;\n            max-width: 25rem;\n          }\n          .appshell-modern-meta {\n            display: inline-flex;\n            gap: var(--wim-spacing-md);\n            align-items: center;\n          }\n          .appshell-modern-icon-btn {\n            display: inline-flex;\n            align-items: center;\n            justify-content: center;\n            /* 当たり判定の下限。WCAG 2.5.8（AA）の 24×24。アイコンだけだと 16×16 になる。 T117 */\n            min-width: var(--wim-tap-target-min);\n            min-height: var(--wim-tap-target-min);\n            padding: 0;\n            cursor: pointer;\n            background: none;\n            border: none;\n            color: inherit;\n          }\n          .appshell-modern-search-mobile {\n            display: none;\n            margin-bottom: var(--wim-spacing-xl);\n          }\n          @media (max-width: 767px) {\n            .appshell-modern-search-desktop { display: none !important; }\n            .appshell-modern-meta { display: none !important; }\n            .appshell-modern-search-mobile { display: block; }\n          }\n        `}</style>\n      <AppShell\n        centered maxWidth={1200}\n        header={\n          <Header bordered>\n            <Header.Section align=\"start\" style={{ flexShrink: 0 }}>\n              <div className=\"appshell-modern-brand\">\n                <div className=\"appshell-modern-brand__mark\" aria-hidden />\n                <div className=\"appshell-modern-brand__name\">WimStore</div>\n              </div>\n            </Header.Section>\n            <Header.Section\n              align=\"center\"\n              className=\"appshell-modern-search-desktop\"\n            >\n              <div className=\"appshell-modern-search-desktop__field\">\n                {searchField}\n              </div>\n            </Header.Section>\n            <Header.Section\n              align=\"end\"\n              style={{ flexShrink: 0, gap: \"var(--wim-spacing-md)\" }}\n            >\n              <span className=\"appshell-modern-meta\">\n                <button\n                  type=\"button\"\n                  className=\"appshell-modern-icon-btn\"\n                  aria-label={t(\"story.appshell_notifications\")}\n                >\n                  <Icon name=\"BellIcon\" />\n                </button>\n                <button\n                  type=\"button\"\n                  className=\"appshell-modern-icon-btn\"\n                  aria-label={t(\"story.appshell_wishlist\")}\n                >\n                  <Icon name=\"StarIcon\" />\n                </button>\n              </span>\n              <Button variant=\"solid\" size=\"sm\">\n                {t(\"story.appshell_checkout\")}\n              </Button>\n            </Header.Section>\n          </Header>\n        }\n      >\n        <div className=\"appshell-modern-search-mobile\">{searchField}</div>\n        <div\n          style={{\n            display: \"grid\",\n            gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n            gap: \"20px\",\n          }}\n        >\n          {[1, 2, 3, 4, 5, 6].map((i) => (\n            <div\n              key={i}\n              style={{ border: \"1px solid var(--wim-color-border)\", borderRadius: 8, padding: 16 }}\n            >\n              <div\n                style={{\n                  width: \"100%\",\n                  aspectRatio: \"1\",\n                  background: \"var(--wim-color-surface-variant)\",\n                  borderRadius: 4,\n                  marginBottom: 8,\n                }}\n              />\n              <div style={{ fontWeight: \"bold\" }}>\n                {t(\"story.appshell_product\")} {i}\n              </div>\n              <div style={{ color: \"var(--wim-color-text-secondary)\", fontSize: \"0.9rem\" }}>$99.00</div>\n            </div>\n          ))}\n        </div>\n      </AppShell>\n    </>\n  );\n};",
+          "template": [
+            "const ModernApp = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const searchField = (\n    <Input\n      placeholder={t(\"story.appshell_search_placeholder\")}\n      leftIcon=\"SearchIcon\"\n      fullWidth\n      aria-label={t(\"story.appshell_search_placeholder\")}\n    />\n  );\n  return (\n    <>\n      <style>{`\n          .appshell-modern-brand {\n            display: flex;\n            flex-shrink: 0;\n            gap: var(--wim-spacing-sm);\n            align-items: center;\n          }\n          .appshell-modern-brand__mark {\n            flex-shrink: 0;\n            width: var(--wim-spacing-4xl);\n            height: var(--wim-spacing-4xl);\n            background: var(--wim-color-primary);\n            border-radius: var(--wim-radius-md);\n          }\n          /* 背景だけの図形は、強制カラーで地に溶ける（T391）。docs/rules/css.md */\n          @media (forced-colors: active) {\n            .appshell-modern-brand__mark {\n              forced-color-adjust: none;\n              background: ButtonText;\n            }\n          }\n          .appshell-modern-brand__name {\n            font-size: var(--wim-font-size-lg);\n            font-weight: var(--wim-font-weight-bold);\n            white-space: nowrap;\n          }\n          .appshell-modern-search-desktop {\n            flex: 1;\n            justify-content: center;\n            min-width: 0;\n          }\n          .appshell-modern-search-desktop__field {\n            width: 100%;\n            max-width: 25rem;\n          }\n          .appshell-modern-meta {\n            display: inline-flex;\n            gap: var(--wim-spacing-md);\n            align-items: center;\n          }\n          .appshell-modern-icon-btn {\n            display: inline-flex;\n            align-items: center;\n            justify-content: center;\n            /* 当たり判定の下限。WCAG 2.5.8（AA）の 24×24。アイコンだけだと 16×16 になる。 T117 */\n            min-width: var(--wim-tap-target-min);\n            min-height: var(--wim-tap-target-min);\n            padding: 0;\n            cursor: pointer;\n            background: none;\n            border: none;\n            color: inherit;\n          }\n          .appshell-modern-search-mobile {\n            display: none;\n            margin-bottom: var(--wim-spacing-xl);\n          }\n          @media (max-width: 767px) {\n            .appshell-modern-search-desktop { display: none !important; }\n            .appshell-modern-meta { display: none !important; }\n            .appshell-modern-search-mobile { display: block; }\n          }\n        `}</style>\n      <AppShell",
+            {
+              "kind": "attr",
+              "arg": "centered",
+              "text": "\n        centered",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={1200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "centered",
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        header={\n          <Header bordered>\n            <Header.Section align=\"start\" style={{ flexShrink: 0 }}>\n              <div className=\"appshell-modern-brand\">\n                <div className=\"appshell-modern-brand__mark\" aria-hidden />\n                <div className=\"appshell-modern-brand__name\">WimStore</div>\n              </div>\n            </Header.Section>\n            <Header.Section\n              align=\"center\"\n              className=\"appshell-modern-search-desktop\"\n            >\n              <div className=\"appshell-modern-search-desktop__field\">\n                {searchField}\n              </div>\n            </Header.Section>\n            <Header.Section\n              align=\"end\"\n              style={{ flexShrink: 0, gap: \"var(--wim-spacing-md)\" }}\n            >\n              <span className=\"appshell-modern-meta\">\n                <button\n                  type=\"button\"\n                  className=\"appshell-modern-icon-btn\"\n                  aria-label={t(\"story.appshell_notifications\")}\n                >\n                  <Icon name=\"BellIcon\" />\n                </button>\n                <button\n                  type=\"button\"\n                  className=\"appshell-modern-icon-btn\"\n                  aria-label={t(\"story.appshell_wishlist\")}\n                >\n                  <Icon name=\"StarIcon\" />\n                </button>\n              </span>\n              <Button variant=\"solid\" size=\"sm\">\n                {t(\"story.appshell_checkout\")}\n              </Button>\n            </Header.Section>\n          </Header>\n        }\n      >\n        <div className=\"appshell-modern-search-mobile\">{searchField}</div>\n        <div\n          style={{\n            display: \"grid\",\n            gridTemplateColumns: \"repeat(auto-fill, minmax(200px, 1fr))\",\n            gap: \"20px\",\n          }}\n        >\n          {[1, 2, 3, 4, 5, 6].map((i) => (\n            <div\n              key={i}\n              style={{ border: \"1px solid var(--wim-color-border)\", borderRadius: 8, padding: 16 }}\n            >\n              <div\n                style={{\n                  width: \"100%\",\n                  aspectRatio: \"1\",\n                  background: \"var(--wim-color-surface-variant)\",\n                  borderRadius: 4,\n                  marginBottom: 8,\n                }}\n              />\n              <div style={{ fontWeight: \"bold\" }}>\n                {t(\"story.appshell_product\")} {i}\n              </div>\n              <div style={{ color: \"var(--wim-color-text-secondary)\", fontSize: \"0.9rem\" }}>$99.00</div>\n            </div>\n          ))}\n        </div>\n      </AppShell>\n    </>\n  );\n};"
+          ]
+        },
+        "components-application-shell-appshell--with-sidebar": {
+          "id": "components-application-shell-appshell--with-sidebar",
+          "name": "With Sidebar",
+          "snippet": "const WithSidebar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mobileOpen, setMobileOpen] = React.useState(false);\n\n  return (\n    <AppShell\n      header={\n        // ダッシュボードはサイドバー + full-bleed main の構成。ヘッダーも fluid（全幅）に\n        // して、左内容をサイドバー帯・右内容を main 右端に揃える（1200 中央寄せだと\n        // ヘッダー内容だけサイドバーの上で中央に浮いて不自然になる）。\n        <Header bordered fluid>\n          <Header.Section\n            align=\"start\"\n            style={{ gap: \"10px\", alignItems: \"center\", display: \"flex\" }}\n          >\n            <HamburgerMenu\n              size=\"sm\"\n              visibleBelow=\"md\"\n              open={mobileOpen}\n              onOpenChange={setMobileOpen}\n            />\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              {t(\"story.appshell_dashboard\")}\n            </div>\n          </Header.Section>\n          <Header.Section align=\"end\">\n            <Icon name=\"BellIcon\" style={{ width: 24, height: 24 }} />\n            <Icon name=\"UserIcon\" style={{ width: 24, height: 24 }} />\n          </Header.Section>\n        </Header>\n      }\n      sidebar={\n        <Sidebar\n          bordered\n          width={260}\n          mobileOpen={mobileOpen}\n          onOverlayClick={() => setMobileOpen(false)}\n          onMobileClose={() => setMobileOpen(false)}\n          showMobileCloseButton={false}\n        >\n          <Sidebar.Header>\n            <div style={{ padding: \"16px\", fontWeight: \"bold\" }}>\n              {t(\"story.appshell_navigation\")}\n            </div>\n          </Sidebar.Header>\n          <Sidebar.Content>\n            <Sidebar.Item icon={<Icon name=\"HomeIcon\" />} active>\n              {t(\"story.appshell_dashboard\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"UserIcon\" />}>\n              {t(\"story.appshell_users\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"SettingsIcon\" />}>\n              {t(\"story.appshell_settings\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"FilterIcon\" />}>\n              {t(\"story.appshell_documents\")}\n            </Sidebar.Item>\n          </Sidebar.Content>\n        </Sidebar>\n      }\n      footer={\n        // ダッシュボードのシェルを full-bleed で統一するため、Footer も fluid（全幅）に\n        // する。fluid header + サイドバー + fluid footer で、上下バーの内容が\n        // サイドバー帯・main と横幅で揃う（Footer fluid の実使用デモ）。\n        <Footer bordered fluid background=\"surface-variant\">\n          <Footer.Section>\n            <p style={{ margin: 0 }}>{t(\"story.appshell_rights\")}</p>\n          </Footer.Section>\n        </Footer>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_dashboard\")}</h2>\n        <p>{t(\"story.appshell_dashboard_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};",
+          "template": [
+            "const WithSidebar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [mobileOpen, setMobileOpen] = React.useState(false);\n\n  return (\n    <AppShell",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "sidebar",
+                "footer",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      header={\n        // ダッシュボードはサイドバー + full-bleed main の構成。ヘッダーも fluid（全幅）に\n        // して、左内容をサイドバー帯・右内容を main 右端に揃える（1200 中央寄せだと\n        // ヘッダー内容だけサイドバーの上で中央に浮いて不自然になる）。\n        <Header bordered fluid>\n          <Header.Section\n            align=\"start\"\n            style={{ gap: \"10px\", alignItems: \"center\", display: \"flex\" }}\n          >\n            <HamburgerMenu\n              size=\"sm\"\n              visibleBelow=\"md\"\n              open={mobileOpen}\n              onOpenChange={setMobileOpen}\n            />\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              {t(\"story.appshell_dashboard\")}\n            </div>\n          </Header.Section>\n          <Header.Section align=\"end\">\n            <Icon name=\"BellIcon\" style={{ width: 24, height: 24 }} />\n            <Icon name=\"UserIcon\" style={{ width: 24, height: 24 }} />\n          </Header.Section>\n        </Header>\n      }\n      sidebar={\n        <Sidebar\n          bordered\n          width={260}\n          mobileOpen={mobileOpen}\n          onOverlayClick={() => setMobileOpen(false)}\n          onMobileClose={() => setMobileOpen(false)}\n          showMobileCloseButton={false}\n        >\n          <Sidebar.Header>\n            <div style={{ padding: \"16px\", fontWeight: \"bold\" }}>\n              {t(\"story.appshell_navigation\")}\n            </div>\n          </Sidebar.Header>\n          <Sidebar.Content>\n            <Sidebar.Item icon={<Icon name=\"HomeIcon\" />} active>\n              {t(\"story.appshell_dashboard\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"UserIcon\" />}>\n              {t(\"story.appshell_users\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"SettingsIcon\" />}>\n              {t(\"story.appshell_settings\")}\n            </Sidebar.Item>\n            <Sidebar.Item icon={<Icon name=\"FilterIcon\" />}>\n              {t(\"story.appshell_documents\")}\n            </Sidebar.Item>\n          </Sidebar.Content>\n        </Sidebar>\n      }\n      footer={\n        // ダッシュボードのシェルを full-bleed で統一するため、Footer も fluid（全幅）に\n        // する。fluid header + サイドバー + fluid footer で、上下バーの内容が\n        // サイドバー帯・main と横幅で揃う（Footer fluid の実使用デモ）。\n        <Footer bordered fluid background=\"surface-variant\">\n          <Footer.Section>\n            <p style={{ margin: 0 }}>{t(\"story.appshell_rights\")}</p>\n          </Footer.Section>\n        </Footer>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_dashboard\")}</h2>\n        <p>{t(\"story.appshell_dashboard_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};"
+          ]
+        },
+        "components-application-shell-appshell--with-footer": {
+          "id": "components-application-shell-appshell--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell\n      centered maxWidth={1200}\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n        </Header>\n      }\n      footer={\n        <Footer bordered>\n          <Footer.Section>\n            <p style={{ margin: 0, textAlign: \"center\" }}>\n              {t(\"story.appshell_rights\")}\n            </p>\n          </Footer.Section>\n        </Footer>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_footer_title\")}</h2>\n        <p>{t(\"story.appshell_footer_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};",
+          "template": [
+            "const WithFooter = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell",
+            {
+              "kind": "attr",
+              "arg": "centered",
+              "text": "\n      centered",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={1200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "footer",
+                "centered",
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n        </Header>\n      }\n      footer={\n        <Footer bordered>\n          <Footer.Section>\n            <p style={{ margin: 0, textAlign: \"center\" }}>\n              {t(\"story.appshell_rights\")}\n            </p>\n          </Footer.Section>\n        </Footer>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_footer_title\")}</h2>\n        <p>{t(\"story.appshell_footer_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};"
+          ]
+        },
+        "components-application-shell-appshell--with-navbar": {
+          "id": "components-application-shell-appshell--with-navbar",
+          "name": "With Navbar",
+          "snippet": "const WithNavbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell\n      centered maxWidth={1200}\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              {t(\"story.appshell_mobile_app\")}\n            </div>\n          </Header.Section>\n        </Header>\n      }\n      navbar={\n        <TabBar>\n          <TabBar.Item\n            icon={<Icon name=\"HomeIcon\" />}\n            label={t(\"story.common_home\")}\n            active\n          />\n          <TabBar.Item\n            icon={<Icon name=\"SearchIcon\" />}\n            label={t(\"story.common_search\")}\n          />\n          <TabBar.Item\n            icon={<Icon name=\"BellIcon\" />}\n            label={t(\"story.common_alerts\")}\n          />\n          <TabBar.Item\n            icon={<Icon name=\"UserIcon\" />}\n            label={t(\"story.common_profile\")}\n          />\n        </TabBar>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_mobile_layout\")}</h2>\n        <p>{t(\"story.appshell_mobile_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};",
+          "template": [
+            "const WithNavbar = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell",
+            {
+              "kind": "attr",
+              "arg": "centered",
+              "text": "\n      centered",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={1200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "navbar",
+                "centered",
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              {t(\"story.appshell_mobile_app\")}\n            </div>\n          </Header.Section>\n        </Header>\n      }\n      navbar={\n        <TabBar>\n          <TabBar.Item\n            icon={<Icon name=\"HomeIcon\" />}\n            label={t(\"story.common_home\")}\n            active\n          />\n          <TabBar.Item\n            icon={<Icon name=\"SearchIcon\" />}\n            label={t(\"story.common_search\")}\n          />\n          <TabBar.Item\n            icon={<Icon name=\"BellIcon\" />}\n            label={t(\"story.common_alerts\")}\n          />\n          <TabBar.Item\n            icon={<Icon name=\"UserIcon\" />}\n            label={t(\"story.common_profile\")}\n          />\n        </TabBar>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_mobile_layout\")}</h2>\n        <p>{t(\"story.appshell_mobile_desc\")}</p>\n      </div>\n    </AppShell>\n  );\n};"
+          ]
+        },
+        "components-application-shell-appshell--playground": {
+          "id": "components-application-shell-appshell--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell\n      padding centered maxWidth={1200}\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n        </Header>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_title\")}</h2>\n        <p>{t(\"story.appshell_main_content\")}</p>\n      </div>\n    </AppShell>\n  );\n};",
+          "template": [
+            "const Playground = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <AppShell",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n      padding",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "centered",
+              "text": " centered",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={1200}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "padding",
+                "centered",
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      header={\n        <Header bordered>\n          <Header.Section align=\"start\">\n            <div style={{ fontWeight: \"bold\", fontSize: \"1.2rem\" }}>\n              WIM UI\n            </div>\n          </Header.Section>\n        </Header>\n      }\n    >\n      <div>\n        <h2>{t(\"story.appshell_title\")}</h2>\n        <p>{t(\"story.appshell_main_content\")}</p>\n      </div>\n    </AppShell>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

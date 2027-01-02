@@ -1,0 +1,42 @@
+"use client";
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{An as d}from"./iframe-D8bTw1uu.js";import{L as e,R as g,h,m,n as p,u}from"./blocks-DauLqfvo.js";import{n as c,t as l}from"./T-BXLsDS-i.js";import{n as s,t}from"./Docgen-BTjC-PyZ.js";import{a,i,n as f,o,r,t as _}from"./Portal.stories-Ci04S_Ai.js";function v(n){let d={h2:`h2`,h3:`h3`,h4:`h4`,hr:`hr`,...g(),...n.components};return b.jsxs(b.Fragment,{children:[b.jsx(u,{of:i}),`
+`,b.jsx(m,{}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_long_desc`})}),`
+`,b.jsx(d.h2,{id:``,children:b.jsx(l,{k:`doc.portal_when_to_use`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_when_to_use_desc`})}),`
+`,b.jsxs(`table`,{children:[b.jsx(`thead`,{children:b.jsxs(`tr`,{children:[b.jsx(`th`,{children:b.jsx(l,{k:`doc.use_case`})}),b.jsx(`th`,{children:b.jsx(l,{k:`doc.description`})})]})}),b.jsxs(`tbody`,{children:[b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u1`})})}),b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u1_desc`})})})]}),b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u2`})})}),b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u2_desc`})})})]}),b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u3`})})}),b.jsx(`td`,{children:b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_u3_desc`})})})]})]})]}),`
+`,b.jsx(d.hr,{}),`
+`,b.jsx(d.h2,{id:`-1`,children:b.jsx(l,{k:`doc.example`})}),`
+`,b.jsx(p,{of:r}),`
+`,b.jsx(p,{of:_}),`
+`,b.jsx(p,{of:f}),`
+`,b.jsx(p,{of:a}),`
+`,b.jsx(d.h3,{id:`-2`,children:b.jsx(l,{k:`doc.portal_ex_overflow`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_overflow_desc`})}),`
+`,b.jsx(d.h2,{id:`-3`,children:b.jsx(l,{k:`doc.design_intent_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_design_intent`})}),`
+`,b.jsx(d.h2,{id:`-4`,children:b.jsx(l,{k:`doc.choice_matrix_title`})}),`
+`,b.jsxs(`table`,{children:[b.jsx(`thead`,{children:b.jsxs(`tr`,{children:[b.jsx(`th`,{children:b.jsx(l,{k:`doc.component`})}),b.jsx(`th`,{children:b.jsx(l,{k:`doc.usage_scenario`})})]})}),b.jsxs(`tbody`,{children:[b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`b`,{children:`Portal`})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.portal_choice_self_when`})})]}),b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`b`,{children:`Popover`})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.portal_choice_alt_when`})})]})]})]}),`
+`,b.jsx(t,{componentName:`Portal`,section:`anatomy`}),`
+`,b.jsx(d.h2,{id:`-5`,children:b.jsx(l,{k:`doc.a11y_spec_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_a11y_desc`})}),`
+`,b.jsx(d.h2,{id:`-6`,children:b.jsx(l,{k:`doc.real_world_scenarios_title`})}),`
+`,b.jsxs(`table`,{children:[b.jsx(`thead`,{children:b.jsxs(`tr`,{children:[b.jsx(`th`,{children:b.jsx(l,{k:`doc.usage_scenario`})}),b.jsx(`th`,{children:b.jsx(l,{k:`doc.table_header_description`})})]})}),b.jsxs(`tbody`,{children:[b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`strong`,{children:b.jsx(l,{k:`doc.scenario_form_title`})})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.portal_scenario_1`})})]}),b.jsxs(`tr`,{children:[b.jsx(`td`,{children:b.jsx(`strong`,{children:b.jsx(l,{k:`doc.scenario_admin_title`})})}),b.jsx(`td`,{children:b.jsx(l,{k:`doc.portal_scenario_2`})})]})]})]}),`
+`,b.jsx(d.h2,{id:`-7`,children:b.jsx(l,{k:`doc.best_practices_title`})}),`
+`,b.jsxs(`ul`,{children:[b.jsx(`li`,{children:b.jsx(l,{k:`doc.portal_best_practice_1`})}),b.jsx(`li`,{children:b.jsx(l,{k:`doc.portal_best_practice_2`})})]}),`
+`,b.jsx(d.h3,{id:`-8`,children:b.jsx(l,{k:`doc.portal_ex_target`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_target_desc`})}),`
+`,b.jsx(d.h4,{id:`-9`,children:b.jsx(l,{k:`doc.portal_ex_mechanism`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_mechanism_desc`})}),`
+`,b.jsx(d.h4,{id:`-10`,children:b.jsx(l,{k:`doc.portal_ex_u1_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_u1_desc`})}),`
+`,b.jsx(d.h4,{id:`-11`,children:b.jsx(l,{k:`doc.portal_ex_u2_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_u2_desc`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_ex_u2_desc_2`})}),`
+`,b.jsx(d.hr,{}),`
+`,b.jsx(t,{componentName:`Portal`,section:`props`}),`
+`,b.jsx(t,{componentName:`Portal`,section:`tokens`}),`
+`,b.jsx(d.h2,{id:`-12`,children:b.jsx(l,{k:`doc.keyboard_nav_title`})}),`
+`,b.jsx(`p`,{children:b.jsx(l,{k:`doc.portal_keyboard_desc`})}),`
+`,b.jsx(t,{componentName:`Portal`,section:`i18n`}),`
+`,b.jsx(t,{componentName:`Portal`,section:`test`})]})}function y(n={}){let{wrapper:d}={...g(),...n.components};return d?b.jsx(d,{...n,children:b.jsx(v,{...n})}):v(n)}var b;function x(){return(x=n((()=>{b=d(),e(),h(),o(),c(),s()})))()}x();export{y as default};

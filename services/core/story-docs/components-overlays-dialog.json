@@ -1,0 +1,290 @@
+{
+  "components": {
+    "components-overlays-dialog": {
+      "id": "components-overlays-dialog",
+      "name": "Dialog",
+      "path": "./stories/overlay/Dialog/Dialog.stories.tsx",
+      "import": "import {\n  Button,\n  Combobox,\n  DatePicker,\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n  Dropdown,\n  DropdownItem,\n  DropdownMenu,\n  DropdownTrigger,\n  Input,\n  Label,\n  Link,\n  MultiSelect,\n  Select,\n} from 'wimui';",
+      "stories": {
+        "components-overlays-dialog--default": {
+          "id": "components-overlays-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick>\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_edit_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_edit_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"1.5rem\", padding: \"1rem 0\" }}>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"name\" label={t(\"story.dialog_name\")} />\n            <Input id=\"name\" defaultValue=\"Pedro Duarte\" fullWidth />\n          </div>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"username\" label={t(\"story.dialog_username\")} />\n            <Input id=\"username\" defaultValue=\"@peduarte\" fullWidth />\n          </div>\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_edit_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_edit_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"1.5rem\", padding: \"1rem 0\" }}>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"name\" label={t(\"story.dialog_name\")} />\n            <Input id=\"name\" defaultValue=\"Pedro Duarte\" fullWidth />\n          </div>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"username\" label={t(\"story.dialog_username\")} />\n            <Input id=\"username\" defaultValue=\"@peduarte\" fullWidth />\n          </div>\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ]
+        },
+        "components-overlays-dialog--uncontrolled": {
+          "id": "components-overlays-dialog--uncontrolled",
+          "name": "Uncontrolled",
+          "snippet": "const Uncontrolled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick>\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_uncontrolled\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_uncontrolled_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_uncontrolled_desc\")}\n          </DialogDescription>\n        </DialogHeader>\n        <p>{t(\"story.dialog_uncontrolled_body\")}</p>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button\n            variant=\"solid\"\n            onClick={() => alert(t(\"story.dialog_confirmed_msg\"))}\n\n        >{t(\"story.dialog_confirm\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const Uncontrolled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_uncontrolled\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_uncontrolled_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_uncontrolled_desc\")}\n          </DialogDescription>\n        </DialogHeader>\n        <p>{t(\"story.dialog_uncontrolled_body\")}</p>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button\n            variant=\"solid\"\n            onClick={() => alert(t(\"story.dialog_confirmed_msg\"))}\n\n        >{t(\"story.dialog_confirm\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ]
+        },
+        "components-overlays-dialog--controlled": {
+          "id": "components-overlays-dialog--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"1rem\",\n        alignItems: \"center\",\n      }}\n    >\n      <p>\n        {t(\"story.dialog_curr_state\")}: {open ? t(\"story.dialog_open_state\") : t(\"story.dialog_closed_state\")}\n      </p>\n      <Button\n        variant=\"solid\"\n        onClick={() => setOpen(true)}\n\n      >{t(\"story.dialog_state_open\")}</Button>\n\n      <Dialog open={open} onOpenChange={setOpen} closeOnOverlayClick>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"story.dialog_controlled_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"story.dialog_controlled_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <p>{t(\"story.dialog_controlled_body\")}</p>\n          <DialogFooter>\n            <Button\n              variant=\"outline\"\n              onClick={() => setOpen(false)}\n\n            >{t(\"story.dialog_cancel\")}</Button>\n            <Button\n              variant=\"solid\"\n              onClick={() => setOpen(false)}\n\n            >{t(\"story.dialog_state_close\")}</Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </div>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [open, setOpen] = useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: \"1rem\",\n        alignItems: \"center\",\n      }}\n    >\n      <p>\n        {t(\"story.dialog_curr_state\")}: {open ? t(\"story.dialog_open_state\") : t(\"story.dialog_closed_state\")}\n      </p>\n      <Button\n        variant=\"solid\"\n        onClick={() => setOpen(true)}\n\n      >{t(\"story.dialog_state_open\")}</Button>\n\n      <Dialog open={open} onOpenChange={setOpen}",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            ">\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>{t(\"story.dialog_controlled_title\")}</DialogTitle>\n            <DialogDescription>\n              {t(\"story.dialog_controlled_desc\")}\n            </DialogDescription>\n          </DialogHeader>\n          <p>{t(\"story.dialog_controlled_body\")}</p>\n          <DialogFooter>\n            <Button\n              variant=\"outline\"\n              onClick={() => setOpen(false)}\n\n            >{t(\"story.dialog_cancel\")}</Button>\n            <Button\n              variant=\"solid\"\n              onClick={() => setOpen(false)}\n\n            >{t(\"story.dialog_state_close\")}</Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-overlays-dialog--stacked": {
+          "id": "components-overlays-dialog--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick>\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_stacked_trigger\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_stacked_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_stacked_desc\")}\n          </DialogDescription>\n        </DialogHeader>\n        <p style={{ padding: \"1rem 0\" }}>{t(\"story.dialog_stacked_body\")}</p>\n        <DialogFooter layout=\"column\">\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_confirm\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const Stacked = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_stacked_trigger\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_stacked_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_stacked_desc\")}\n          </DialogDescription>\n        </DialogHeader>\n        <p style={{ padding: \"1rem 0\" }}>{t(\"story.dialog_stacked_body\")}</p>\n        <DialogFooter layout=\"column\">\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_confirm\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ]
+        },
+        "components-overlays-dialog--with-popups-inside": {
+          "id": "components-overlays-dialog--with-popups-inside",
+          "name": "With Popups Inside",
+          "snippet": "const WithPopupsInside = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick>\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_event_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_event_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_event_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"var(--wim-spacing-lg)\", padding: \"var(--wim-spacing-md) 0\" }}>\n          <DatePicker label={t(\"story.dialog_event_date\")} defaultValue={new Date(2026, 10, 24)} fullWidth />\n          <Select\n            label={t(\"story.dialog_event_repeat\")}\n            defaultValue=\"weekly\"\n            fullWidth\n            options={[\n              { label: t(\"story.dialog_event_repeat_none\"), value: \"none\" },\n              { label: t(\"story.dialog_event_repeat_weekly\"), value: \"weekly\" },\n              { label: t(\"story.dialog_event_repeat_monthly\"), value: \"monthly\" },\n            ]}\n          />\n          <Combobox\n            label={t(\"story.dialog_event_room\")}\n            placeholder={t(\"story.dialog_event_room_placeholder\")}\n            fullWidth\n            options={[\n              { label: \"Atlas (6F)\", value: \"atlas\" },\n              { label: \"Borealis (6F)\", value: \"borealis\" },\n              { label: \"Cove (3F)\", value: \"cove\" },\n            ]}\n          />\n          <MultiSelect\n            label={t(\"story.dialog_event_guests\")}\n            defaultValue={[\"ana\", \"kenji\"]}\n            fullWidth\n            options={[\n              { label: \"Ana Souza\", value: \"ana\" },\n              { label: \"Kenji Mori\", value: \"kenji\" },\n              { label: \"Lucas Pereira\", value: \"lucas\" },\n              { label: \"Yui Tanaka\", value: \"yui\" },\n            ]}\n          />\n        </div>\n        <DialogFooter>\n          <Dropdown>\n            <DropdownTrigger asChild>\n              <Button variant=\"ghost\">{t(\"story.dialog_event_more\")}</Button>\n            </DropdownTrigger>\n            <DropdownMenu>\n              <DropdownItem>{t(\"story.dialog_event_duplicate\")}</DropdownItem>\n              <DropdownItem>{t(\"story.dialog_event_export\")}</DropdownItem>\n            </DropdownMenu>\n          </Dropdown>\n          <Dialog role=\"alertdialog\">\n            <DialogTrigger asChild>\n              <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_event_delete\")}</Button>\n            </DialogTrigger>\n            <DialogContent>\n              <DialogHeader>\n                <DialogTitle>{t(\"story.dialog_event_delete_title\")}</DialogTitle>\n                <DialogDescription>{t(\"story.dialog_event_delete_desc\")}</DialogDescription>\n              </DialogHeader>\n              <DialogFooter>\n                <DialogClose asChild>\n                  <Button variant=\"outline\" data-autofocus>{t(\"story.dialog_cancel\")}</Button>\n                </DialogClose>\n                <DialogClose asChild>\n                  <Button variant=\"solid\" intent=\"danger\">{t(\"story.dialog_event_delete_confirm\")}</Button>\n                </DialogClose>\n              </DialogFooter>\n            </DialogContent>\n          </Dialog>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const WithPopupsInside = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_event_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_event_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_event_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"var(--wim-spacing-lg)\", padding: \"var(--wim-spacing-md) 0\" }}>\n          <DatePicker label={t(\"story.dialog_event_date\")} defaultValue={new Date(2026, 10, 24)} fullWidth />\n          <Select\n            label={t(\"story.dialog_event_repeat\")}\n            defaultValue=\"weekly\"\n            fullWidth\n            options={[\n              { label: t(\"story.dialog_event_repeat_none\"), value: \"none\" },\n              { label: t(\"story.dialog_event_repeat_weekly\"), value: \"weekly\" },\n              { label: t(\"story.dialog_event_repeat_monthly\"), value: \"monthly\" },\n            ]}\n          />\n          <Combobox\n            label={t(\"story.dialog_event_room\")}\n            placeholder={t(\"story.dialog_event_room_placeholder\")}\n            fullWidth\n            options={[\n              { label: \"Atlas (6F)\", value: \"atlas\" },\n              { label: \"Borealis (6F)\", value: \"borealis\" },\n              { label: \"Cove (3F)\", value: \"cove\" },\n            ]}\n          />\n          <MultiSelect\n            label={t(\"story.dialog_event_guests\")}\n            defaultValue={[\"ana\", \"kenji\"]}\n            fullWidth\n            options={[\n              { label: \"Ana Souza\", value: \"ana\" },\n              { label: \"Kenji Mori\", value: \"kenji\" },\n              { label: \"Lucas Pereira\", value: \"lucas\" },\n              { label: \"Yui Tanaka\", value: \"yui\" },\n            ]}\n          />\n        </div>\n        <DialogFooter>\n          <Dropdown>\n            <DropdownTrigger asChild>\n              <Button variant=\"ghost\">{t(\"story.dialog_event_more\")}</Button>\n            </DropdownTrigger>\n            <DropdownMenu>\n              <DropdownItem>{t(\"story.dialog_event_duplicate\")}</DropdownItem>\n              <DropdownItem>{t(\"story.dialog_event_export\")}</DropdownItem>\n            </DropdownMenu>\n          </Dropdown>\n          <Dialog role=\"alertdialog\">\n            <DialogTrigger asChild>\n              <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_event_delete\")}</Button>\n            </DialogTrigger>\n            <DialogContent>\n              <DialogHeader>\n                <DialogTitle>{t(\"story.dialog_event_delete_title\")}</DialogTitle>\n                <DialogDescription>{t(\"story.dialog_event_delete_desc\")}</DialogDescription>\n              </DialogHeader>\n              <DialogFooter>\n                <DialogClose asChild>\n                  <Button variant=\"outline\" data-autofocus>{t(\"story.dialog_cancel\")}</Button>\n                </DialogClose>\n                <DialogClose asChild>\n                  <Button variant=\"solid\" intent=\"danger\">{t(\"story.dialog_event_delete_confirm\")}</Button>\n                </DialogClose>\n              </DialogFooter>\n            </DialogContent>\n          </Dialog>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ],
+          "description": "中で一覧や暦を開くダイアログ（T408）。Escape を押したとき閉じるのは一番上の面だけ ── 開いた\n一覧・暦・メニュー・削除の確認のダイアログが先に閉じ、外側のダイアログは残る。閉じた引き金に\nフォーカスがあるときの Escape は、外側のダイアログを閉じる。E2E（`vrt/escape-layers.e2e.spec.ts`）が\nこのストーリーを開いて確かめる。"
+        },
+        "components-overlays-dialog--alert-dialog": {
+          "id": "components-overlays-dialog--alert-dialog",
+          "name": "Alert Dialog",
+          "snippet": "const AlertDialog = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick={undefined} role=\"alertdialog\">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_alert_open\")}</Button>\n      </DialogTrigger>\n      <AlertDialogBody />\n    </Dialog>\n  );\n};",
+          "template": [
+            "const AlertDialog = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"alertdialog\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "role",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_alert_open\")}</Button>\n      </DialogTrigger>\n      <AlertDialogBody />\n    </Dialog>\n  );\n};"
+          ],
+          "description": "応答するまで先へ進めないダイアログ。`role=\"alertdialog\"` を渡すと、外側のクリックでは\n閉じなくなる（Escape と取り消しのボタンでは閉じる）。"
+        },
+        "components-overlays-dialog--alert-dialog-open": {
+          "id": "components-overlays-dialog--alert-dialog-open",
+          "name": "Alert Dialog Open",
+          "snippet": "const AlertDialogOpen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick={undefined} role=\"alertdialog\" defaultOpen>\n      <DialogTrigger asChild>\n        <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_alert_open\")}</Button>\n      </DialogTrigger>\n      <AlertDialogBody />\n    </Dialog>\n  );\n};",
+          "template": [
+            "const AlertDialogOpen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"alertdialog\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "role",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\" intent=\"danger\">{t(\"story.dialog_alert_open\")}</Button>\n      </DialogTrigger>\n      <AlertDialogBody />\n    </Dialog>\n  );\n};"
+          ],
+          "description": "開いた姿（自動検査用）。**引き金を中央に置かない**（`layout: \"padded\"`）── このダイアログは\n背が低く、中央に置いた引き金がちょうど説明文の真裏に来る。axe は背後の要素が重なると背景色を\n決められず、説明文のコントラストを「判定不能」にする（引き金を消すと判定でき、合格する。\n2026-10-10 に実測）。引き金そのものは消せない ── 検査は `#storybook-root` に中身が入るのを\n待つので、ポータルに出るダイアログだけだと、描画を待ち切れずに落ちる。"
+        },
+        "components-overlays-dialog--open": {
+          "id": "components-overlays-dialog--open",
+          "name": "Open",
+          "snippet": "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick defaultOpen>\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_edit_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_edit_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"1.5rem\", padding: \"1rem 0\" }}>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"name\" label={t(\"story.dialog_name\")} />\n            <Input id=\"name\" defaultValue=\"Pedro Duarte\" fullWidth />\n          </div>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"username\" label={t(\"story.dialog_username\")} />\n            <Input id=\"username\" defaultValue=\"@peduarte\" fullWidth />\n          </div>\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const Open = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"solid\">{t(\"story.dialog_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_edit_title\")}</DialogTitle>\n          <DialogDescription>{t(\"story.dialog_edit_desc\")}</DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"grid\", gap: \"1.5rem\", padding: \"1rem 0\" }}>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"name\" label={t(\"story.dialog_name\")} />\n            <Input id=\"name\" defaultValue=\"Pedro Duarte\" fullWidth />\n          </div>\n          <div\n            style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\" }}\n          >\n            <Label htmlFor=\"username\" label={t(\"story.dialog_username\")} />\n            <Input id=\"username\" defaultValue=\"@peduarte\" fullWidth />\n          </div>\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <Button variant=\"solid\">{t(\"story.dialog_save\")}</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ]
+        },
+        "components-overlays-dialog--initial-focus-target": {
+          "id": "components-overlays-dialog--initial-focus-target",
+          "name": "Initial Focus Target",
+          "snippet": "const InitialFocusTarget = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick>\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_rename_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_rename_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_rename_desc\")} <Link href=\"#naming-rules\">{t(\"story.dialog_rename_rules\")}</Link>\n          </DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\", padding: \"1rem 0\" }}>\n          <Label htmlFor=\"project-name\" label={t(\"story.dialog_rename_label\")} />\n          <Input id=\"project-name\" defaultValue={t(\"story.dialog_rename_value\")} fullWidth data-autofocus />\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_rename_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const InitialFocusTarget = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_rename_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_rename_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_rename_desc\")} <Link href=\"#naming-rules\">{t(\"story.dialog_rename_rules\")}</Link>\n          </DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\", padding: \"1rem 0\" }}>\n          <Label htmlFor=\"project-name\" label={t(\"story.dialog_rename_label\")} />\n          <Input id=\"project-name\" defaultValue={t(\"story.dialog_rename_value\")} fullWidth data-autofocus />\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_rename_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ],
+          "description": "最初のフォーカス先を選ぶ（T399）。説明文の中のリンクが DOM で先に来るが、開いたら名前の欄に\n置きたい ── 置きたい要素に `data-autofocus` を付ける。印が無ければ、DOM の最初の要素（ここでは\nリンク）へ置かれる。破壊的な操作の確認で、取り消しのボタンへ置くときも同じ書き方。"
+        },
+        "components-overlays-dialog--initial-focus-target-open": {
+          "id": "components-overlays-dialog--initial-focus-target-open",
+          "name": "Initial Focus Target Open",
+          "snippet": "const InitialFocusTargetOpen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog closeOnOverlayClick defaultOpen>\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_rename_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_rename_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_rename_desc\")} <Link href=\"#naming-rules\">{t(\"story.dialog_rename_rules\")}</Link>\n          </DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\", padding: \"1rem 0\" }}>\n          <Label htmlFor=\"project-name\" label={t(\"story.dialog_rename_label\")} />\n          <Input id=\"project-name\" defaultValue={t(\"story.dialog_rename_value\")} fullWidth data-autofocus />\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_rename_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};",
+          "template": [
+            "const InitialFocusTargetOpen = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Dialog",
+            {
+              "kind": "attr",
+              "arg": "closeOnOverlayClick",
+              "text": " closeOnOverlayClick",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "closeOnOverlayClick",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <DialogTrigger asChild>\n        <Button variant=\"outline\">{t(\"story.dialog_rename_open\")}</Button>\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{t(\"story.dialog_rename_title\")}</DialogTitle>\n          <DialogDescription>\n            {t(\"story.dialog_rename_desc\")} <Link href=\"#naming-rules\">{t(\"story.dialog_rename_rules\")}</Link>\n          </DialogDescription>\n        </DialogHeader>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"0.5rem\", padding: \"1rem 0\" }}>\n          <Label htmlFor=\"project-name\" label={t(\"story.dialog_rename_label\")} />\n          <Input id=\"project-name\" defaultValue={t(\"story.dialog_rename_value\")} fullWidth data-autofocus />\n        </div>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\">{t(\"story.dialog_cancel\")}</Button>\n          </DialogClose>\n          <DialogClose asChild>\n            <Button variant=\"solid\">{t(\"story.dialog_rename_save\")}</Button>\n          </DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,789 @@
+{
+  "components": {
+    "components-media-image": {
+      "id": "components-media-image",
+      "name": "Image",
+      "path": "./stories/media/Image/Image.stories.tsx",
+      "import": "import { Button, Image } from 'wimui';\nimport vibrantLandscape from '@/media/vibrant_landscape.png';",
+      "stories": {
+        "components-media-image--default": {
+          "id": "components-media-image--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image\n    src={vibrantLandscape}\n    width=\"min(400px, 100vw - 2rem)\"\n    alt={t(\"story.image_alt\")}\n  />;\n};",
+          "template": [
+            "const Default = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={vibrantLandscape}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width=\"min(400px, 100vw - 2rem)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "src",
+                "width"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    alt={t(\"story.image_alt\")}\n  />;\n};"
+          ]
+        },
+        "components-media-image--with-caption": {
+          "id": "components-media-image--with-caption",
+          "name": "With Caption",
+          "snippet": "const WithCaption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Image\n      src={vibrantLandscape} width={400}\n      alt={t(\"story.image_alt\")}\n      caption={t(\"story.image_caption\")}\n    />\n  );\n};",
+          "template": [
+            "const WithCaption = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n      src={vibrantLandscape}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={400}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "caption",
+                "src",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      alt={t(\"story.image_alt\")}\n      caption={t(\"story.image_caption\")}\n    />\n  );\n};"
+          ]
+        },
+        "components-media-image--rounded": {
+          "id": "components-media-image--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image\n    src={vibrantLandscape}\n    width={200}\n    height={200}\n    radius=\"lg\"\n    fit=\"cover\"\n    alt={t(\"story.image_alt\")}\n  />;\n};",
+          "template": [
+            "const Rounded = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={vibrantLandscape}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={200}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={200}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fit",
+              "text": "\n    fit=\"cover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "src",
+                "width",
+                "height",
+                "radius",
+                "fit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    alt={t(\"story.image_alt\")}\n  />;\n};"
+          ]
+        },
+        "components-media-image--circular": {
+          "id": "components-media-image--circular",
+          "name": "Circular",
+          "snippet": "const Circular = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image\n    src={vibrantLandscape}\n    width={150}\n    height={150}\n    radius=\"full\"\n    fit=\"cover\"\n    border\n    alt={t(\"story.image_alt\")}\n  />;\n};",
+          "template": [
+            "const Circular = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={vibrantLandscape}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={150}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={150}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fit",
+              "text": "\n    fit=\"cover\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "border",
+              "text": "\n    border",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "src",
+                "width",
+                "height",
+                "radius",
+                "fit",
+                "border"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    alt={t(\"story.image_alt\")}\n  />;\n};"
+          ]
+        },
+        "components-media-image--with-shadow": {
+          "id": "components-media-image--with-shadow",
+          "name": "With Shadow",
+          "snippet": "const WithShadow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image\n    src={vibrantLandscape}\n    width={400}\n    shadow\n    radius=\"md\"\n    alt={t(\"story.image_alt\")}\n  />;\n};",
+          "template": [
+            "const WithShadow = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src={vibrantLandscape}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={400}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shadow",
+              "text": "\n    shadow",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n    radius=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "src",
+                "width",
+                "shadow",
+                "radius"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    alt={t(\"story.image_alt\")}\n  />;\n};"
+          ]
+        },
+        "components-media-image--filters": {
+          "id": "components-media-image--filters",
+          "name": "Filters",
+          "snippet": "const Filters = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_grayscale\")}</p>\n        <Image\n          src={vibrantLandscape}\n          alt={t(\"story.image_alt\")}\n          filter={{ grayscale: \"lg\" }}\n          hoverFilter={{ grayscale: \"none\" }}\n          width={260}\n        />\n      </div>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_blur\")}</p>\n        <Image\n          src={vibrantLandscape}\n          alt={t(\"story.image_alt\")}\n          filter={{ blur: \"sm\" }}\n          hoverFilter={{ blur: \"none\" }}\n          width={260}\n        />\n      </div>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_sepia\")}</p>\n        <Image\n          src={vibrantLandscape}\n          alt={t(\"story.image_alt\")}\n          filter={{ sepia: \"md\" }}\n          width={260}\n        />\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Filters = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"2rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_grayscale\")}</p>\n        <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n          src={vibrantLandscape}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "filter",
+                "hoverFilter",
+                "width",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          alt={t(\"story.image_alt\")}\n          filter={{ grayscale: \"lg\" }}\n          hoverFilter={{ grayscale: \"none\" }}\n          width={260}\n        />\n      </div>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_blur\")}</p>\n        <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n          src={vibrantLandscape}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "filter",
+                "hoverFilter",
+                "width",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          alt={t(\"story.image_alt\")}\n          filter={{ blur: \"sm\" }}\n          hoverFilter={{ blur: \"none\" }}\n          width={260}\n        />\n      </div>\n      <div>\n        <p style={{ marginBottom: \"0.5rem\", fontSize: \"0.875rem\" }}>{t(\"story.image_filter_sepia\")}</p>\n        <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n          src={vibrantLandscape}",
+              "space": "\n          "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "filter",
+                "width",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n          alt={t(\"story.image_alt\")}\n          filter={{ sepia: \"md\" }}\n          width={260}\n        />\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-media-image--glassmorphism": {
+          "id": "components-media-image--glassmorphism",
+          "name": "Glassmorphism",
+          "snippet": "const Glassmorphism = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div>\n      <div\n        style={{\n          position: \"relative\",\n          width: \"min(600px, 100vw - 2rem)\",\n          height: \"300px\",\n          overflow: \"hidden\",\n          borderRadius: \"12px\",\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"center\",\n        }}\n      >\n        {/* 背景画像 */}\n        <div\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            backgroundImage: `url(${vibrantLandscape})`,\n            backgroundSize: \"cover\",\n            filter: \"saturate(1.5) brightness(0.8)\",\n          }}\n        />\n        {/* Backdrop Filterをかけた画像（透過素材を想定） */}\n        <div style={{ position: \"relative\", zIndex: 1, textAlign: \"center\" }}>\n          <Image\n            src={vibrantLandscape}\n            alt={t(\"story.image_alt\")}\n            backdropFilter={{ blur: \"md\" }}\n            hoverBackdropFilter={{ blur: \"none\" }}\n            style={{\n              backgroundColor: \"var(--wim-color-glass-bg)\",\n              padding: \"20px\",\n              color: \"var(--wim-color-text-primary)\",\n            }}\n            width={300}\n            radius=\"lg\"\n            border\n          />\n        </div>\n      </div>\n      {/* 説明文は枠の**外**（T213）。枠は `height: 300px` + `overflow: hidden` なので、\n          中に置くと 22px のうち 19px が切り落とされ、残りは白文字のままキャンバス地\n          （#e5e5e5）に乗って実測 1.25 だった。地は写真ではなくページなので、白ではなく\n          本文の色で書く。 */}\n      <p style={{ marginTop: \"1rem\", fontWeight: \"bold\" }}>\n        {t(\"story.image_backdrop_hover_clear\", { defaultValue: \"Hover to clear backdrop blur\" })}\n      </p>\n    </div>\n  );\n};",
+          "template": [
+            "const Glassmorphism = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div>\n      <div\n        style={{\n          position: \"relative\",\n          width: \"min(600px, 100vw - 2rem)\",\n          height: \"300px\",\n          overflow: \"hidden\",\n          borderRadius: \"12px\",\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"center\",\n        }}\n      >\n        {/* 背景画像 */}\n        <div\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            backgroundImage: `url(${vibrantLandscape})`,\n            backgroundSize: \"cover\",\n            filter: \"saturate(1.5) brightness(0.8)\",\n          }}\n        />\n        {/* Backdrop Filterをかけた画像（透過素材を想定） */}\n        <div style={{ position: \"relative\", zIndex: 1, textAlign: \"center\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "backdropFilter",
+                "hoverBackdropFilter",
+                "style",
+                "width",
+                "radius",
+                "border",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt\")}\n            backdropFilter={{ blur: \"md\" }}\n            hoverBackdropFilter={{ blur: \"none\" }}\n            style={{\n              backgroundColor: \"var(--wim-color-glass-bg)\",\n              padding: \"20px\",\n              color: \"var(--wim-color-text-primary)\",\n            }}\n            width={300}\n            radius=\"lg\"\n            border\n          />\n        </div>\n      </div>\n      {/* 説明文は枠の**外**（T213）。枠は `height: 300px` + `overflow: hidden` なので、\n          中に置くと 22px のうち 19px が切り落とされ、残りは白文字のままキャンバス地\n          （#e5e5e5）に乗って実測 1.25 だった。地は写真ではなくページなので、白ではなく\n          本文の色で書く。 */}\n      <p style={{ marginTop: \"1rem\", fontWeight: \"bold\" }}>\n        {t(\"story.image_backdrop_hover_clear\", { defaultValue: \"Hover to clear backdrop blur\" })}\n      </p>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-media-image--advanced-effects": {
+          "id": "components-media-image--advanced-effects",
+          "name": "Advanced Effects",
+          "snippet": "const AdvancedEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_noise\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image\n            src={vibrantLandscape}\n            radius=\"md\"\n            alt={t(\"story.image_alt_low_noise\")}\n            noise=\"sm\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: sm`}\n          />\n          <Image\n            src={vibrantLandscape}\n            radius=\"md\"\n            alt={t(\"story.image_alt_medium_noise\")}\n            noise=\"md\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: md`}\n          />\n          <Image\n            src={vibrantLandscape}\n            radius=\"md\"\n            alt={t(\"story.image_alt_high_noise\")}\n            noise=\"lg\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: lg`}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_duotone\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image\n            src={vibrantLandscape} radius=\"md\"\n            alt={t(\"story.image_alt_duotone_gold\")}\n            duotone={{ light: \"#f0dfaf\", dark: \"#3f3f3f\" }}\n            width={300}\n            caption={t(\"story.image_advanced_goldish\")}\n          />\n          <Image\n            src={vibrantLandscape} radius=\"md\"\n            alt={t(\"story.image_alt_duotone_cyber\")}\n            duotone={{ light: \"#00fff2\", dark: \"#6000ff\" }}\n            width={300}\n            caption={t(\"story.image_advanced_cyberpunk\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_overlay_vignette\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <div style={{ position: \"relative\" }}>\n            <Image\n              src={vibrantLandscape} radius=\"md\"\n              alt={t(\"story.image_alt_overlay\")}\n              overlay={{\n                color: \"linear-gradient(to top, rgba(0,0,0,0.8), transparent)\",\n                intensity: \"md\",\n              }}\n              width={300}\n            />\n            {/* 画像上のテキストはスクリム背景で実コントラストを担保する（axe: color-contrast） */}\n            <div style={{ position: \"absolute\", bottom: \"12px\", left: \"12px\", padding: \"8px 12px\", color: \"var(--wim-color-white)\", background: \"var(--wim-color-overlay-strong)\", borderRadius: \"var(--wim-radius-sm)\", zIndex: 2 }}>\n              <h4 style={{ margin: 0 }}>{t(\"story.image_advanced_text_over\")}</h4>\n              <p style={{ margin: 0, fontSize: \"0.8rem\" }}>{t(\"story.image_advanced_overlay_readability\")}</p>\n            </div>\n          </div>\n          \n          <Image\n            src={vibrantLandscape} radius=\"md\"\n            alt={t(\"story.image_alt_hover_overlay\")}\n            overlay={{\n              color: \"rgba(100, 108, 255, 0.4)\",\n              showOnHover: true,\n            }}\n            width={300}\n            caption={t(\"story.image_advanced_hover_brand\")}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const AdvancedEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_noise\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n            radius=\"md\"",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "noise",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": "\n            ",
+              "text": "",
+              "space": "\n            "
+            },
+            "\n            alt={t(\"story.image_alt_low_noise\")}\n            noise=\"sm\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: sm`}\n          />\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n            radius=\"md\"",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "noise",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": "\n            ",
+              "text": "",
+              "space": "\n            "
+            },
+            "\n            alt={t(\"story.image_alt_medium_noise\")}\n            noise=\"md\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: md`}\n          />\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n            radius=\"md\"",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "noise",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": "\n            ",
+              "text": "",
+              "space": "\n            "
+            },
+            "\n            alt={t(\"story.image_alt_high_noise\")}\n            noise=\"lg\"\n            width={200}\n            caption={`${t(\"common.intensity\", { defaultValue: \"Intensity\" })}: lg`}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_duotone\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "duotone",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_duotone_gold\")}\n            duotone={{ light: \"#f0dfaf\", dark: \"#3f3f3f\" }}\n            width={300}\n            caption={t(\"story.image_advanced_goldish\")}\n          />\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "duotone",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_duotone_cyber\")}\n            duotone={{ light: \"#00fff2\", dark: \"#6000ff\" }}\n            width={300}\n            caption={t(\"story.image_advanced_cyberpunk\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_advanced_overlay_vignette\")}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <div style={{ position: \"relative\" }}>\n            <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n              src={vibrantLandscape}",
+              "space": "\n              "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "overlay",
+                "width",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n              alt={t(\"story.image_alt_overlay\")}\n              overlay={{\n                color: \"linear-gradient(to top, rgba(0,0,0,0.8), transparent)\",\n                intensity: \"md\",\n              }}\n              width={300}\n            />\n            {/* 画像上のテキストはスクリム背景で実コントラストを担保する（axe: color-contrast） */}\n            <div style={{ position: \"absolute\", bottom: \"12px\", left: \"12px\", padding: \"8px 12px\", color: \"var(--wim-color-white)\", background: \"var(--wim-color-overlay-strong)\", borderRadius: \"var(--wim-radius-sm)\", zIndex: 2 }}>\n              <h4 style={{ margin: 0 }}>{t(\"story.image_advanced_text_over\")}</h4>\n              <p style={{ margin: 0, fontSize: \"0.8rem\" }}>{t(\"story.image_advanced_overlay_readability\")}</p>\n            </div>\n          </div>\n          \n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "overlay",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_hover_overlay\")}\n            overlay={{\n              color: \"rgba(100, 108, 255, 0.4)\",\n              showOnHover: true,\n            }}\n            width={300}\n            caption={t(\"story.image_advanced_hover_brand\")}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-media-image--motion-effects": {
+          "id": "components-media-image--motion-effects",
+          "name": "Motion Effects",
+          "snippet": "const MotionEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [imageKey, setImageKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"2rem\" }}>\n        <div>\n          <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_smooth_zoom\")}</p>\n          <Image\n            src={vibrantLandscape}\n            alt={t(\"story.image_alt_zoom\")}\n            zoom={1.1}\n            width={300}\n            radius=\"md\"\n            caption={t(\"story.image_motion_effects_zoom_caption\")}\n          />\n        </div>\n        <div>\n          <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_3d_tilt\")}</p>\n          <Image\n            src={vibrantLandscape}\n            alt={t(\"story.image_alt_tilt\")}\n            tilt\n            width={300}\n            radius=\"md\"\n            shadow\n            caption={t(\"story.image_motion_effects_tilt_caption\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_fade_in\")}</p>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}>\n          <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n            <Button\n              variant=\"solid\"\n              onClick={() => setImageKey((prev) => prev + 1)}\n              icon=\"RefreshIcon\"\n\n            >{t(\"story.image_motion_effects_reload\")}</Button>\n          </div>\n          <Image\n            alt={t(\"story.image_alt\")}\n            key={imageKey}\n            src={`${vibrantLandscape}?k=${imageKey}`}\n            fadeIn\n            demoDelay={2000}\n            width={400}\n            radius=\"md\"\n            shadow\n            caption={t(\"story.image_motion_effects_interactive_caption\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_filter_combo\")}</p>\n        <div style={{ maxWidth: \"500px\" }}>\n          <Image\n            src={vibrantLandscape}\n            alt={t(\"story.image_alt_combo\")}\n            zoom\n            tilt\n            noise=\"sm\"\n            overlay={{\n              color: \"linear-gradient(to top, rgba(100, 108, 255, 0.6), transparent)\",\n              showOnHover: true\n            }}\n            filter={{ grayscale: \"sm\" }}\n            hoverFilter={{ grayscale: \"none\" }}\n            width=\"100%\"\n            radius=\"lg\"\n            shadow\n            caption={t(\"story.image_caption_combo\")}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const MotionEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  const [imageKey, setImageKey] = React.useState(0);\n\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"2rem\" }}>\n        <div>\n          <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_smooth_zoom\")}</p>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "zoom",
+                "width",
+                "radius",
+                "caption",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_zoom\")}\n            zoom={1.1}\n            width={300}\n            radius=\"md\"\n            caption={t(\"story.image_motion_effects_zoom_caption\")}\n          />\n        </div>\n        <div>\n          <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_3d_tilt\")}</p>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "tilt",
+                "width",
+                "radius",
+                "shadow",
+                "caption",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_tilt\")}\n            tilt\n            width={300}\n            radius=\"md\"\n            shadow\n            caption={t(\"story.image_motion_effects_tilt_caption\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_motion_effects_fade_in\")}</p>\n        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"1rem\" }}>\n          <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n            <Button\n              variant=\"solid\"\n              onClick={() => setImageKey((prev) => prev + 1)}\n              icon=\"RefreshIcon\"\n\n            >{t(\"story.image_motion_effects_reload\")}</Button>\n          </div>\n          <Image",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "key",
+                "src",
+                "fadeIn",
+                "demoDelay",
+                "width",
+                "radius",
+                "shadow",
+                "caption"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt\")}\n            key={imageKey}\n            src={`${vibrantLandscape}?k=${imageKey}`}\n            fadeIn\n            demoDelay={2000}\n            width={400}\n            radius=\"md\"\n            shadow\n            caption={t(\"story.image_motion_effects_interactive_caption\")}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_filter_combo\")}</p>\n        <div style={{ maxWidth: \"500px\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "zoom",
+                "tilt",
+                "noise",
+                "overlay",
+                "filter",
+                "hoverFilter",
+                "width",
+                "radius",
+                "shadow",
+                "caption",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_combo\")}\n            zoom\n            tilt\n            noise=\"sm\"\n            overlay={{\n              color: \"linear-gradient(to top, rgba(100, 108, 255, 0.6), transparent)\",\n              showOnHover: true\n            }}\n            filter={{ grayscale: \"sm\" }}\n            hoverFilter={{ grayscale: \"none\" }}\n            width=\"100%\"\n            radius=\"lg\"\n            shadow\n            caption={t(\"story.image_caption_combo\")}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};"
+          ]
+        },
+        "components-media-image--blending-effects": {
+          "id": "components-media-image--blending-effects",
+          "name": "Blending Effects",
+          "snippet": "const BlendingEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_overlay\", { defaultValue: \"Overlay Blending\" })}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image\n            src={vibrantLandscape} radius=\"md\"\n            alt={t(\"story.image_alt_multiply\", { defaultValue: \"Multiply overlay\" })}\n            overlay={{\n              color: \"#3498db\",\n              intensity: \"md\",\n              blendMode: \"multiply\",\n            }}\n            width={300}\n            caption={t(\"story.image_caption_blue_multiply\", { defaultValue: \"Blue Multiply (Adds tint)\" })}\n          />\n          <Image\n            src={vibrantLandscape} radius=\"md\"\n            alt={t(\"story.image_alt_overlay\", { defaultValue: \"Overlay blend\" })}\n            overlay={{\n              color: \"#e74c3c\",\n              intensity: \"md\",\n              blendMode: \"overlay\",\n            }}\n            width={300}\n            caption={t(\"story.image_caption_red_overlay\", { defaultValue: \"Red Overlay (Increases contrast)\" })}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_image\", { defaultValue: \"Image Blending with Background\" })}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-variant)\" }}>\n            <Image\n              src={vibrantLandscape} radius=\"md\"\n              alt={t(\"story.image_alt_multiply_bg\", { defaultValue: \"Multiply image\" })}\n              blendMode=\"multiply\"\n              bgColor=\"#f1c40f\"\n              width={300}\n              caption={t(\"story.image_caption_yellow_multiply\", { defaultValue: \"Image Multiply with Yellow BG\" })}\n            />\n          </div>\n          <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-inverse)\", color: \"var(--wim-color-text-on-inverse)\" }}>\n            <Image\n              src={vibrantLandscape} radius=\"md\"\n              alt={t(\"story.image_alt_screen\", { defaultValue: \"Image Screen (Whitening effect)\" })}\n              blendMode=\"screen\"\n              width={300}\n              caption={t(\"story.image_caption_screen\", { defaultValue: \"Image Screen (Whitening effect)\" })}\n            />\n          </div>\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_difference\", { defaultValue: \"Creative: Difference Mode\" })}</p>\n        {/* このブロックだけ地の画像を差し替えている（T213）。\n            `difference` は「地の反転」を描くので、**地が中間調だと原理的に\n            コントラストが出ない**（地 128 なら文字も 127）。`vibrant_landscape` は\n            色の粗いバケットが 265 ある豊かな写真で、まさに中間調が多く、\n            ラベルが乗る中央の帯では**画素の 43.6% が 3:1 を割っていた**\n            （実測の中央値 3.35 / 下位 5% は 1.15）。\n            候補を全部測って選んだのが `gallery_city` ── 中央値 11.27 /\n            下位 5% 8.47 / 3 未満は 1.7%。`imagesanple` は数値だけなら最良だが\n            色バケットが 8 しかない実質フラットな画像で、ブレンドのデモにならない。\n            **文言と blend の指定は変えていない。** */}\n        {/* T218: 390px で収まるように上限だけ絞る（1280px では 400px のまま）。 */}\n        <div style={{ position: \"relative\", width: \"min(400px, 100vw - 2rem)\" }}>\n          <Image\n            radius=\"md\"\n            src={galleryCity}\n            alt={t(\"story.image_alt_difference\", { defaultValue: \"Difference\" })}\n            overlay={{\n              color: \"white\",\n              intensity: 1,\n              blendMode: \"difference\",\n            }}\n            width=\"100%\"\n          />\n          <div style={{\n            position: \"absolute\",\n            top: \"50%\",\n            left: \"50%\",\n            transform: \"translate(-50%, -50%)\",\n            color: \"white\",\n            fontSize: \"2rem\",\n            fontWeight: \"bold\",\n            mixBlendMode: \"difference\",\n            padding: \"0.5rem 1rem\",\n            borderRadius: \"4px\"\n          }}>\n            {t(\"story.image_inverted_text\", { defaultValue: \"INVERTED TEXT\" })}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const BlendingEffects = () => {\n  const { t } = useTranslation(ALL_NAMESPACES);\n  return (\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"3rem\" }}>\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_overlay\", { defaultValue: \"Overlay Blending\" })}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "overlay",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_multiply\", { defaultValue: \"Multiply overlay\" })}\n            overlay={{\n              color: \"#3498db\",\n              intensity: \"md\",\n              blendMode: \"multiply\",\n            }}\n            width={300}\n            caption={t(\"story.image_caption_blue_multiply\", { defaultValue: \"Blue Multiply (Adds tint)\" })}\n          />\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n            src={vibrantLandscape}",
+              "space": "\n            "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "overlay",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            alt={t(\"story.image_alt_overlay\", { defaultValue: \"Overlay blend\" })}\n            overlay={{\n              color: \"#e74c3c\",\n              intensity: \"md\",\n              blendMode: \"overlay\",\n            }}\n            width={300}\n            caption={t(\"story.image_caption_red_overlay\", { defaultValue: \"Red Overlay (Increases contrast)\" })}\n          />\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_image\", { defaultValue: \"Image Blending with Background\" })}</p>\n        <div style={{ display: \"flex\", gap: \"1rem\", flexWrap: \"wrap\" }}>\n          <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-variant)\" }}>\n            <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n              src={vibrantLandscape}",
+              "space": "\n              "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "blendMode",
+                "bgColor",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n              alt={t(\"story.image_alt_multiply_bg\", { defaultValue: \"Multiply image\" })}\n              blendMode=\"multiply\"\n              bgColor=\"#f1c40f\"\n              width={300}\n              caption={t(\"story.image_caption_yellow_multiply\", { defaultValue: \"Image Multiply with Yellow BG\" })}\n            />\n          </div>\n          <div style={{ padding: \"20px\", background: \"var(--wim-color-surface-inverse)\", color: \"var(--wim-color-text-on-inverse)\" }}>\n            <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n              src={vibrantLandscape}",
+              "space": "\n              "
+            },
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": " radius=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "alt",
+                "blendMode",
+                "width",
+                "caption",
+                "src",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n              alt={t(\"story.image_alt_screen\", { defaultValue: \"Image Screen (Whitening effect)\" })}\n              blendMode=\"screen\"\n              width={300}\n              caption={t(\"story.image_caption_screen\", { defaultValue: \"Image Screen (Whitening effect)\" })}\n            />\n          </div>\n        </div>\n      </div>\n\n      <div>\n        <p style={{ marginBottom: \"1rem\", fontWeight: \"bold\" }}>{t(\"story.image_blending_difference\", { defaultValue: \"Creative: Difference Mode\" })}</p>\n        {/* このブロックだけ地の画像を差し替えている（T213）。\n            `difference` は「地の反転」を描くので、**地が中間調だと原理的に\n            コントラストが出ない**（地 128 なら文字も 127）。`vibrant_landscape` は\n            色の粗いバケットが 265 ある豊かな写真で、まさに中間調が多く、\n            ラベルが乗る中央の帯では**画素の 43.6% が 3:1 を割っていた**\n            （実測の中央値 3.35 / 下位 5% は 1.15）。\n            候補を全部測って選んだのが `gallery_city` ── 中央値 11.27 /\n            下位 5% 8.47 / 3 未満は 1.7%。`imagesanple` は数値だけなら最良だが\n            色バケットが 8 しかない実質フラットな画像で、ブレンドのデモにならない。\n            **文言と blend の指定は変えていない。** */}\n        {/* T218: 390px で収まるように上限だけ絞る（1280px では 400px のまま）。 */}\n        <div style={{ position: \"relative\", width: \"min(400px, 100vw - 2rem)\" }}>\n          <Image",
+            {
+              "kind": "attr",
+              "arg": "radius",
+              "text": "\n            radius=\"md\"",
+              "space": "\n            "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "overlay",
+                "width",
+                "radius"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n            src={galleryCity}\n            alt={t(\"story.image_alt_difference\", { defaultValue: \"Difference\" })}\n            overlay={{\n              color: \"white\",\n              intensity: 1,\n              blendMode: \"difference\",\n            }}\n            width=\"100%\"\n          />\n          <div style={{\n            position: \"absolute\",\n            top: \"50%\",\n            left: \"50%\",\n            transform: \"translate(-50%, -50%)\",\n            color: \"white\",\n            fontSize: \"2rem\",\n            fontWeight: \"bold\",\n            mixBlendMode: \"difference\",\n            padding: \"0.5rem 1rem\",\n            borderRadius: \"4px\"\n          }}>\n            {t(\"story.image_inverted_text\", { defaultValue: \"INVERTED TEXT\" })}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

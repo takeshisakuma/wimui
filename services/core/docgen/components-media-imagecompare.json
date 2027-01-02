@@ -1,0 +1,584 @@
+{
+  "components": {
+    "components-media-imagecompare": {
+      "id": "components-media-imagecompare",
+      "path": "./stories/media/ImageCompare/ImageCompare.stories.tsx",
+      "name": "ImageCompare",
+      "description": "ImageCompare overlays two images and reveals them with a draggable divider —\na before/after slider for comparing edits, restorations, or AI-generated\nresults against their source.\n\nComposition Contract:\n- Managed by: App consumption\n- Scroll lock: No",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ImageCompare",
+        "exportName": "ImageCompare",
+        "filePath": "src/components/media/ImageCompare/ImageCompare.tsx",
+        "props": {
+          "before": {
+            "name": "before",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Source URL of the \"before\" image (revealed on the leading side)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "after": {
+            "name": "after",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Source URL of the \"after\" image (revealed on the trailing side)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "beforeAlt": {
+            "name": "beforeAlt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Alternative text for the before image",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "afterAlt": {
+            "name": "afterAlt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Alternative text for the after image",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "beforeLabel": {
+            "name": "beforeLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Badge label overlaid on the before side",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "afterLabel": {
+            "name": "afterLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Badge label overlaid on the after side",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "defaultPosition": {
+            "name": "defaultPosition",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Initial divider position as a percentage 0–100 (uncontrolled)",
+            "defaultValue": {
+              "value": "50"
+            },
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Divider position as a percentage 0–100 (controlled)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "onPositionChange": {
+            "name": "onPositionChange",
+            "required": false,
+            "type": {
+              "name": "(position: number) => void"
+            },
+            "description": "Callback when the divider position changes",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Direction the divider slides along",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Corner radius size",
+            "defaultValue": {
+              "value": "\"md\""
+            },
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "ImageCompareLabels"
+            },
+            "description": "Labels for internationalization",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional class names",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageCompareProps",
+              "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageCompareProps",
+                "fileName": "src/components/media/ImageCompare/ImageCompare.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 278
+          }
+        ]
+      },
+      "argTypes": {
+        "before": {
+          "name": "before",
+          "description": "Source URL of the \"before\" image (revealed on the leading side)",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "after": {
+          "name": "after",
+          "description": "Source URL of the \"after\" image (revealed on the trailing side)",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "beforeAlt": {
+          "name": "beforeAlt",
+          "description": "Alternative text for the before image",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "afterAlt": {
+          "name": "afterAlt",
+          "description": "Alternative text for the after image",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "beforeLabel": {
+          "name": "beforeLabel",
+          "description": "Badge label overlaid on the before side",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "afterLabel": {
+          "name": "afterLabel",
+          "description": "Badge label overlaid on the after side",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "defaultPosition": {
+          "name": "defaultPosition",
+          "description": "Initial divider position as a percentage 0–100 (uncontrolled)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Divider position as a percentage 0–100 (controlled)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onPositionChange": {
+          "name": "onPositionChange",
+          "description": "Callback when the divider position changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(position: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(position: number) => void"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Direction the divider slides along",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the component",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the component",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Corner radius size",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"md\""
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Labels for internationalization",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ImageCompareLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "ImageCompareLabels"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional class names",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ai_label": {
+    "text": "AI",
+    "name": "AI が作成"
+  },
+  "chat_input": {
+    "placeholder": "メッセージを入力..."
+  },
+  "thought_process": {
+    "title": "思考の過程"
+  },
+  "usage_meter": {
+    "label": "トークン",
+    "unit": "トークン",
+    "used_of_max": "{{label}}: {{max}} 中 {{used}}"
+  },
+  "code_diff_viewer": {
+    "before": "変更前のコード",
+    "after": "変更後のコード",
+    "unified": "コードの差分",
+    "added": "追加",
+    "removed": "削除"
+  },
+  "code_block": {
+    "label": "コード"
+  },
+  "terminal": {
+    "label": "ターミナル"
+  },
+  "chat_message_list": {
+    "label": "会話"
+  },
+  "chat_tool_call": {
+    "cancelled": "中止"
+  }
+}
