@@ -1,5 +1,33 @@
 # wimui
 
+## 0.100.2
+
+### Patch Changes
+
+- 604763c: `ContextMenu`, `HoverCard`, `ScrollArea` and the scrolling frames of `CodeDiffViewer`, `CodeBlock`, `ChatToolCall` and `Splitter` now work better with a keyboard and a screen reader.
+
+  - **`ContextMenu`**: opening the menu with Shift+F10 or the Menu key now moves focus to the first item. Before, the menu appeared but focus stayed on the region, so no item could be chosen. The region also describes how to open the menu.
+  - **`HoverCard`**: when keyboard focus opens the card, its content is announced. Before, a screen reader was told nothing.
+  - **`ScrollArea`**: the region is now a `role="group"` named "Scrollable area" (translated). Before, it had no role or name, so a screen reader read its whole content instead. Pass `aria-label` or `aria-labelledby` to name what it holds.
+  - **`CodeDiffViewer`**: when the code is wider than its frame and the frame becomes a tab stop, it is now a `role="group"` named "Code before", "Code after" or "Code changes" (translated).
+  - **`CodeBlock`, `ChatToolCall`, `Splitter.Panel`**: the same, for a frame that overflows. `CodeBlock` uses `filename` or "Code", `ChatToolCall` uses its "Input" and "Output" labels, and `Splitter.Panel` uses "Scrollable area" unless you pass `aria-label`.
+
+- d430f06: Progress colors are easier to see. This affects `Progress`, `ProgressRing`, `ScrollProgress`, `UsageMeter` and `PasswordStrength`.
+
+  - The `neutral` bar of `Progress` had the same color as the rest of the track, so the progress could not be seen at all. It is now a visible gray, in both themes. `neutral` in `ProgressRing` and `ScrollProgress` uses the same gray.
+  - In the light theme, `warning` is a darker orange (`#d15500`). Its contrast against the track goes from 2.32:1 to 3.85:1. Other warning colors do not change.
+  - `PasswordStrength` uses the same colors, for both the filled bars and the empty ones. The filled bars now stand out from the empty ones by at least 3:1. Before, "Strong" was 1.36:1 in the dark theme, and "Fair" was 1.47:1 in the light theme. The bars also stay visible in forced colors (Windows contrast themes), where they used to disappear.
+
+  To change these colors, set `--wim-comp-progress-fill-warning` or `--wim-comp-progress-fill-neutral`.
+
+- 36d4541: Fewer stops for the Tab key, and names for the stops that had none.
+
+  - `Tabs` and `TabNavigation`: Tab now goes straight to the selected tab. Before, it stopped first on the frame around the tabs, which had no name. When no tab is selected, Tab goes to the first tab that is not disabled.
+  - `Table` with `height` or `maxHeight`: the scrolling frame has the name of the table (`aria-label` or `aria-labelledby`), or "Scrollable table" if the table has none.
+  - `Carousel`: the carousel is named "Slides" by default. Pass `aria-label` to say what it shows.
+
+- b073b7e: `Terminal`: the output (`role="log"`) now has the default name "Terminal" (translated) when neither `title` nor `aria-label` is passed. Before, it had no name, although it is a tab stop while it scrolls.
+
 ## 0.100.1
 
 ### Patch Changes
