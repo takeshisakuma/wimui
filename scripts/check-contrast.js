@@ -118,6 +118,25 @@ const themes = readThemes().flatMap(([theme, vars]) => [
   ...presets.map(([name, overrides]) => [`${theme}+${name}`, { ...vars, ...overrides }, name]),
 ]);
 
+/**
+ * 地の無いボタン（ghost / outline）の文字。intents.json に無いので、上の組には出てこない。
+ * Bold の赤が、ページの地の上で 4.23 のまま出荷されていた。
+ */
+const COMPONENT_COLORS = 'src/styles/_component-colors.scss';
+const CONTROL_FG = Object.fromEntries(
+  [['light', ':root'], ['dark', '[data-theme="dark"]']].map(([theme, selector]) => {
+    const block = [...fs.readFileSync(COMPONENT_COLORS, 'utf8').matchAll(/^([:[][^{}]*)\{([^{}]*)\}/gm)].find(
+      (m) => m[1].split(',').some((s) => s.trim() === selector),
+    );
+    const value = block?.[2].match(/--wim-comp-control-default-fg:\s*([^;]+);/)?.[1];
+    if (!value) {
+      console.error(`✗ ${COMPONENT_COLORS} の ${selector} から --wim-comp-control-default-fg を読めませんでした。`);
+      process.exit(1);
+    }
+    return [theme, value];
+  }),
+);
+
 const { canonical } = JSON.parse(fs.readFileSync('tokens/intents.json', 'utf8'));
 const SUBTLE_ALPHA = readSubtleAlpha();
 
@@ -128,6 +147,29 @@ let minText = Infinity;
 let minFill = Infinity;
 
 for (const [theme, vars, preset] of themes) {
+  const control = resolve(
+    { ...vars, '--wim-color-control-default-fg': CONTROL_FG[theme.split('+')[0]] },
+    'control-default-fg',
+  );
+  const page = resolve(vars, 'surface');
+  const hover = resolve(vars, 'surface-hover');
+  if (!control || !page || !hover) unresolved.push(`${theme} control-default-fg`);
+  else {
+    for (const surfaceName of SURFACES) {
+      const raw = resolve(vars, surfaceName);
+      if (!raw) continue; // 読めない面は、下の intent の組が落とす
+      const surface = composite(raw, page);
+      for (const [state, fill] of [['静止', surface], ['hover', composite(hover, surface)]]) {
+        checked += 1;
+        const cr = contrastRatio(composite(control, fill), fill);
+        minText = Math.min(minText, cr);
+        if (cr < TEXT_MIN) {
+          failures.push(`${theme} ghost ボタンの文字（${state}） on ${surfaceName}: 文字のコントラスト ${fmt(cr)} < ${TEXT_MIN}`);
+        }
+      }
+    }
+  }
+
   for (const [intent, def] of Object.entries(canonical)) {
     if (!def.surface) continue; // 専用サーフェスを持たない intent は生成クラスも無い
     if (preset && def.color !== 'primary' && def.surface?.base !== 'primary') continue; // プリセットで動くのは primary だけ

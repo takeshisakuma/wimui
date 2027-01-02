@@ -18,7 +18,8 @@ import { resolveColorToken } from './lib/design-tokens.js';
 const LIGHT = 'src/tokens/generated/_css-vars.scss';
 const DARK = 'src/tokens/generated/_css-vars-dark.scss';
 const PRESETS = 'src/tokens/generated/_presets.scss';
-const original = Object.fromEntries([LIGHT, DARK, PRESETS].map((f) => [f, fs.readFileSync(f, 'utf8')]));
+const COMPONENT = 'src/styles/_component-colors.scss';
+const original = Object.fromEntries([LIGHT, DARK, PRESETS, COMPONENT].map((f) => [f, fs.readFileSync(f, 'utf8')]));
 const restore = () => Object.entries(original).forEach(([f, s]) => fs.writeFileSync(f, s));
 
 let failed = 0;
@@ -49,6 +50,8 @@ const CASES = [
   ['lint-staged の形（引数つき）でも通る', () => {}, 0, null, [LIGHT]],
   ['dark の明るさが足りないと、既定は通っても Bold で鳴る', () => edit(DARK, accent, '$1oklch(from var(--wim-color-primary) max(l, 0.81) calc(c * 0.62) h);'), 1, 'dark+bold'],
   ['light で primary をそのまま使うと鳴る（T45 の形）', () => edit(LIGHT, accent, '$1var(--wim-color-primary);'), 1, 'light'],
+  ['ghost の文字を primary そのままに戻すと、Bold で鳴る（4.23 で出荷していた形）', () => edit(COMPONENT, /(--wim-comp-control-default-fg: )oklch[^;]+;/, '$1var(--wim-color-primary);'), 1, 'light+bold ghost ボタンの文字（静止） on surface-app'],
+  ['ghost の文字の宣言を読めないと落とす', () => edit(COMPONENT, /--wim-comp-control-default-fg:/g, '--wim-comp-x:'), 1, '読めませんでした'],
   ['解釈できない式は、黙って通さずに落とす', () => edit(LIGHT, accent, '$1oklch(from var(--wim-color-primary) pow(l, 2) c h);'), 1, '解釈できません'],
   ['プリセットを読めないと落とす', () => edit(PRESETS, /data-wim-preset=/g, 'data-x='), 1, '読めませんでした'],
 ];
@@ -65,6 +68,7 @@ try {
 }
 
 const CHROMIUM = [
+  ['min(l, 0.47) c h', { '#055d87': '055d87', '#ca1028': 'b30012', '#5c5791': '57528c', '#ffd400': '7c5300' }],
   ['min(l, 0.37) c h', { '#055d87': '00456d', '#ca1028': '8f0000', '#5c5791': '3d366d', '#ffd400': '5f3600', '#111111': '111111' }],
   ['max(l, 0.84) calc(c * 0.55) h', { '#055d87': 'aad0eb', '#ca1028': 'ffaca6', '#5c5791': 'c7c6eb', '#ffd400': 'edd78a', '#111111': 'cacaca' }],
   ['calc(l * 0.9) c h', { '#ca1028': 'b70016', '#055d87': '005079' }],
