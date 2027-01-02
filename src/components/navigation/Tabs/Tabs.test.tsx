@@ -266,4 +266,22 @@ describe("Tabs keyboard and disabled tabs (T366)", () => {
     expect(c).toHaveFocus();
     expect(screen.getByRole("tab", { name: "B" })).toHaveAttribute("aria-selected", "false");
   });
+
+  // T505: 外側の箱に className も style も届かず、高さを渡せなかった
+  it("passes containerClassName to the outer container, and fills it only then", () => {
+    const tabs = (containerClassName?: string) => (
+      <Tabs defaultValue="a" className="inner" containerClassName={containerClassName}>
+        <Tabs.List>
+          <Tabs.Trigger value="a">A</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs>
+    );
+    const { container, rerender } = render(tabs());
+    const root = container.querySelector(".wim-tabs")!;
+    expect(root).not.toHaveClass("fill");
+    rerender(tabs("outer"));
+    expect(root).toHaveClass("inner", "fill");
+    expect(root).not.toHaveClass("outer");
+    expect(root.parentElement).toHaveClass("container", "outer");
+  });
 });
