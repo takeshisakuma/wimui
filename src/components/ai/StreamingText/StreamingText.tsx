@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -35,6 +35,10 @@ export const StreamingText = React.forwardRef<HTMLDivElement, StreamingTextProps
     const mergedRef = useMergedRef(ref, rootRef);
     const { announce, region } = useAnnounce();
     const wasStreaming = useRef(isStreaming);
+    // 一度でも流れたら、告げるのは下の領域だけにする。会話の一覧（role="log"）の中に置くと、
+    // 書き上がった本文が、一覧からも領域からも読まれる（T501）
+    const [hasStreamed, setHasStreamed] = useState(isStreaming);
+    if (isStreaming && !hasStreamed) setHasStreamed(true);
     useEffect(() => {
       if (wasStreaming.current && !isStreaming && rootRef.current) {
         // 領域そのもの（role="status"）を除いた、描かれた本文の文字
@@ -54,6 +58,7 @@ export const StreamingText = React.forwardRef<HTMLDivElement, StreamingTextProps
         ref={mergedRef}
         className={classNames("wim-streaming-text", styles.root, className)}
         aria-busy={isStreaming || undefined}
+        aria-live={hasStreamed ? "off" : undefined}
         {...props}
       >
         {region}

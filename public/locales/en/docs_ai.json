@@ -1,7 +1,7 @@
 {
   "doc.agentStatus_desc": "Real-time agent state indicator (thinking / running / waiting)",
-  "doc.agentstatus_a11y_1": "The root element has role=status and aria-live=polite, announcing state changes to screen readers.",
-  "doc.agentstatus_a11y_2": "The indicator icon/dot is aria-hidden; the text label (or aria-label) carries the meaning.",
+  "doc.agentstatus_a11y_1": "The root element is a status region. When the label changes, the new label is read out.",
+  "doc.agentstatus_a11y_2": "The icon and dot are hidden from screen readers; the text label carries the meaning. With showLabel set to false, the label stays in the region but is not visible.",
   "doc.agentstatus_choice_self": "Show real-time AI agent state (thinking/running)",
   "doc.agentstatus_choice_streaming": "Stream text output as the model generates it",
   "doc.agentstatus_choice_thought": "Show a structured log of past reasoning steps",

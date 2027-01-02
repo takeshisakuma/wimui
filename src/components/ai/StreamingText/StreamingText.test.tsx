@@ -31,8 +31,16 @@ describe("StreamingText", () => {
   it("is busy, not live, while streaming", () => {
     const { container } = render(<StreamingText content="Hel" isStreaming />);
     expect(container.firstChild).toHaveAttribute("aria-busy", "true");
-    expect(container.firstChild).not.toHaveAttribute("aria-live");
+    expect(container.firstChild).toHaveAttribute("aria-live", "off");
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("stays quiet outside its own region after streaming, so a surrounding log does not read it twice", () => {
+    const { container, rerender } = render(<StreamingText content="Hel" isStreaming />);
+    rerender(<StreamingText content="Hello" />);
+    expect(container.firstChild).toHaveAttribute("aria-live", "off");
+    rerender(<StreamingText key="placed" content="Placed whole" />);
+    expect(container.firstChild).not.toHaveAttribute("aria-live");
   });
 
   it("announces the finished text once when streaming ends", () => {

@@ -3599,7 +3599,7 @@ enough on its own.
     - `status: "idle" | "thinking" | "running" | "waiting" | "done" | "error"` (required) — Current state of the agent
     - `message: string` — Optional description of what the agent is doing; falls back to the localized status label
     - `size: "sm" | "md" | "lg"` = "md" — Size variant
-    - `showLabel: boolean` = true — Whether to show the text label next to the indicator
+    - `showLabel: boolean` = true — Whether to show the text label next to the indicator. When `false`, the label is still there for screen readers
     - `className: string` — Additional CSS class
 - **AILabel** — Marks a value or a block as produced by AI. Pressing the mark opens an explanation of what the AI did.
     - `children: ReactNode` (required) — What the AI did, shown when the label is pressed — for example which model

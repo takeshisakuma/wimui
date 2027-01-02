@@ -6,6 +6,7 @@ import { aiNs } from "@/i18n/generated/ai";
 import { formNs } from "@/i18n/generated/form";
 import { ComponentSizeBasic, FeedbackIntent } from "../../../types/tokens";
 import { Icon } from "../../media/Icon/Icon";
+import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import type { AgentStatusValue } from "../AgentStatus/AgentStatus";
 import {
   SendIcon,
@@ -17,6 +18,7 @@ import {
   HourglassIcon,
 } from "@/icon";
 import { useAutoResize } from "../../../hooks/useAutoResize";
+import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./chat-ui.module.scss";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { isComposingKey } from "../../_internal/composingKey";
@@ -48,10 +50,29 @@ export interface ChatMessageListProps extends React.ComponentPropsWithoutRef<"di
   className?: string;
 }
 
+/**
+ * The scrolling transcript. It is a `role="log"`: a message added to it is read
+ * out by screen readers, and the messages already there are not. Pass
+ * `aria-label` when the page holds more than one conversation, and
+ * `aria-live="off"` to keep it quiet.
+ */
 export const ChatMessageList = forwardRef<HTMLDivElement, ChatMessageListProps>(
   ({ children, className, ...props }, ref) => {
+    const { t } = useWimTranslation(aiNs);
+    const listRef = React.useRef<HTMLDivElement>(null);
+    const mergedRef = useMergedRef(ref, listRef);
+    const tabStop = useScrollTabStop(listRef, { watchChildren: true });
     return (
-      <div ref={ref} className={classNames(styles.messageList, className)} {...props}>
+      <div
+        ref={mergedRef}
+        className={classNames(styles.messageList, className)}
+        // 届いた返事を告げる。role が無いころは、何も読まれなかった（T501。ナレーター + Chrome）
+        role="log"
+        aria-label={props["aria-labelledby"] ? undefined : t("chat_message_list.label")}
+        // はみ出しているときだけ Tab で止まる。中に押せるものが無い会話も、キーボードで読み返せる
+        tabIndex={tabStop}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -123,6 +144,7 @@ export const ChatMessage = ({
   className,
   ...props
 }: ChatMessageProps): React.ReactElement => {
+  const { t } = useWimTranslation(aiNs);
   return (
     <div
       className={classNames(
@@ -144,9 +166,11 @@ export const ChatMessage = ({
         <div className={classNames(styles.bubble, { [styles.typing]: isTyping })}>
           {isTyping ? (
             <>
-              <span className={styles.typingDot} />
-              <span className={styles.typingDot} />
-              <span className={styles.typingDot} />
+              <span className={styles.typingDot} aria-hidden="true" />
+              <span className={styles.typingDot} aria-hidden="true" />
+              <span className={styles.typingDot} aria-hidden="true" />
+              {/* 点のあとに置く（点の動きは nth-child でずらしている） */}
+              <VisuallyHidden>{t("chat_message.typing")}</VisuallyHidden>
             </>
           ) : (
             children
@@ -293,6 +317,8 @@ export const ChatToolCall = ({
     <div
       className={classNames(styles.toolCall, className)}
       aria-busy={status === "running" || undefined}
+      // 会話の一覧（role="log"）の中でも告げない（上の説明のとおり）
+      aria-live="off"
       {...props}
     >
       {hasBody ? (
@@ -360,8 +386,8 @@ export interface ChatSystemMessageProps extends React.ComponentPropsWithoutRef<"
  * speech bubble with a sender, which is wrong for something nobody said.
  *
  * Place it in `ChatMessageList` between messages so it shares the list's
- * spacing. It does not announce itself; when the notice is the result of
- * something the user did, announce it from the app.
+ * spacing. Added to the list, it is read out like a message; outside the list it
+ * does not announce itself.
  *
  * Composition Contract:
  * - Managed by: App consumption

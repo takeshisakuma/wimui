@@ -28,6 +28,11 @@
     padding: var(--wim-spacing-md);
     overflow-y: auto;
     background-color: var(--wim-comp-chat-surface, var(--wim-color-surface-variant));
+
+    /* はみ出しているとき Tab の停止点になる。器の `overflow: hidden` が外側の輪を切るので内側に描く（T404） */
+    &:focus-visible {
+      @include focus.inset-outline;
+    }
   }
   
   .message {

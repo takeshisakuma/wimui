@@ -24,5 +24,11 @@
   },
   "terminal": {
     "label": "Terminal"
+  },
+  "chat_message_list": {
+    "label": "Conversa"
+  },
+  "chat_message": {
+    "typing": "Digitando…"
   }
 }

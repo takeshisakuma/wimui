@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { useWimTranslation } from "@/i18n/useWimTranslation";
 import { formNs } from "@/i18n/generated/form";
 import { Icon } from "../../media/Icon/Icon";
+import { VisuallyHidden } from "../../layout/VisuallyHidden/VisuallyHidden";
 import { CheckCircleIcon, AlertCircleIcon, HourglassIcon } from "@/icon";
 import { ComponentSizeBasic } from "../../../types/tokens";
 import styles from "./agent-status.module.scss";
@@ -16,7 +17,7 @@ export interface AgentStatusProps extends React.ComponentPropsWithoutRef<"div"> 
   message?: string;
   /** Size variant */
   size?: ComponentSizeBasic;
-  /** Whether to show the text label next to the indicator */
+  /** Whether to show the text label next to the indicator. When `false`, the label is still there for screen readers */
   showLabel?: boolean;
   /** Additional CSS class */
   className?: string;
@@ -48,7 +49,7 @@ export const AgentStatus = React.forwardRef<HTMLDivElement, AgentStatusProps>(
         ref={ref}
         role="status"
         aria-live="polite"
-        aria-label={label}
+        aria-atomic="true"
         className={classNames("wim-agent-status", styles.root, styles[status], styles[size], className)}
         {...props}
       >
@@ -59,9 +60,9 @@ export const AgentStatus = React.forwardRef<HTMLDivElement, AgentStatusProps>(
             <span className={styles.dot} />
           )}
         </span>
-        {showLabel && (
-          <span className={styles.label} aria-hidden="true">{label}</span>
-        )}
+        {/* 告げられるのは、領域の中の文字が変わったとき。文字を aria-hidden にして根の aria-label だけを
+            替えていたころは、状態が変わっても読まれなかった（T501。ナレーター + Chrome） */}
+        {showLabel ? <span className={styles.label}>{label}</span> : <VisuallyHidden>{label}</VisuallyHidden>}
       </div>
     );
   }
