@@ -151,7 +151,7 @@
     "hovercard_feat_interaction": "Interação",
     "hovercard_feat_interaction_desc": "HoverCards são projetados para pairar sobre o próprio conteúdo exibido ou clicar em links dentro dele.",
     "hovercard_feat_interaction_rich": "Interatividade avançada, incluindo links, mídia e botões aninhados.",
-    "hovercard_keyboard_desc": "Tab foca o elemento gatilho. O cartão de hover aparece quando o gatilho recebe foco. Enquanto está aberto, seu conteúdo é a descrição do gatilho (aria-describedby), então os leitores de tela também o leem. Escape fecha o cartão. O foco não fica preso dentro do cartão.",
+    "hovercard_keyboard_desc": "Tab foca o elemento gatilho. O cartão de hover aparece quando o gatilho recebe foco. Nesse momento, seu conteúdo é anunciado aos leitores de tela por uma região de status. Escape fecha o cartão. O foco não fica preso dentro do cartão.",
     "hovercard_long_desc": "Um componente para exibir informações adicionais quando focalizado com o mouse.",
     "hovercard_pc_only": "Apenas para PC",
     "hovercard_pc_only_desc": "Este componente foi projetado principalmente para PCs, pois assume operações de hover do ponteiro. Pode não funcionar como pretendido em dispositivos táteis.",

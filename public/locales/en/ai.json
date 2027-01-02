@@ -18,5 +18,8 @@
     "before": "Code before",
     "after": "Code after",
     "unified": "Code changes"
+  },
+  "code_block": {
+    "label": "Code"
   }
 }

@@ -65,7 +65,7 @@
   "doc.codeblock_a11y_1": "コピーボタンには説明的なaria-labelがあり、コンテンツが正常にコピーされると更新されます。",
   "doc.codeblock_a11y_2": "コードコンテンツは、セマンティックな正しさを保つために<pre>と<code>タグでラップされています。",
   "doc.codeblock_a11y_3": "行番号は、手動のテキスト選択に含まれないようにuser-select: noneになっています。",
-  "doc.codeblock_a11y_4": "すべてのボタンはフォーカス可能で、キーボード操作をサポートしています。",
+  "doc.codeblock_a11y_4": "すべてのボタンはフォーカス可能で、キーボード操作をサポートしています。コードがはみ出すと、枠は Tab で止まり、role=\"group\" と名前（filename。無ければ「コード」）を持ちます。",
   "doc.codeblock_choice_inline": "テキスト内のインラインコード",
   "doc.codeblock_choice_self_long": "長いファイルやログの表示",
   "doc.codeblock_choice_self_short": "コードの短いスニペットの表示",

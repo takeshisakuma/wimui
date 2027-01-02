@@ -6,6 +6,7 @@ export type AiKey =
   | "ai_label.name"
   | "ai_label.text"
   | "chat_input.placeholder"
+  | "code_block.label"
   | "code_diff_viewer.after"
   | "code_diff_viewer.before"
   | "code_diff_viewer.unified"
@@ -37,6 +38,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "before": "Code before",
         "after": "Code after",
         "unified": "Code changes"
+      },
+      "code_block": {
+        "label": "Code"
       }
     },
     "ja": {
@@ -59,6 +63,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "before": "変更前のコード",
         "after": "変更後のコード",
         "unified": "コードの差分"
+      },
+      "code_block": {
+        "label": "コード"
       }
     },
     "pt": {
@@ -81,6 +88,9 @@ export const aiNs: WimNamespace<"ai", AiKey> = {
         "before": "Código antes",
         "after": "Código depois",
         "unified": "Alterações de código"
+      },
+      "code_block": {
+        "label": "Código"
       }
     }
   },

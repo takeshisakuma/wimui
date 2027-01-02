@@ -65,7 +65,7 @@
   "doc.codeblock_a11y_1": "The copy button has a descriptive aria-label which updates when the content is successfully copied.",
   "doc.codeblock_a11y_2": "The code content is wrapped in a <pre> and <code> tag for semantic correctness.",
   "doc.codeblock_a11y_3": "Line numbers are user-select: none to prevent them from being included in manual text selections.",
-  "doc.codeblock_a11y_4": "All buttons are focusable and support keyboard activation.",
+  "doc.codeblock_a11y_4": "All buttons are focusable and support keyboard activation. When the code overflows, its frame becomes a tab stop and a role=\"group\" named after filename, or \"Code\" without one.",
   "doc.codeblock_choice_inline": "Inline code within text",
   "doc.codeblock_choice_self_long": "Displaying long files or logs",
   "doc.codeblock_choice_self_short": "Displaying short snippets of code",

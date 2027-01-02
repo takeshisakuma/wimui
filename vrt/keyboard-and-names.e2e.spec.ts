@@ -40,17 +40,17 @@ test("ScrollArea is a named group", async ({ page }) => {
   await expect(area).toBeFocused();
 });
 
-test("HoverCard content describes its trigger once focus opens it", async ({ page }) => {
+test("HoverCard announces its content once focus opens it", async ({ page }) => {
   await page.goto(STORY_URL("components-overlays-hovercard--instant"));
-  const trigger = page.locator('.wim-hover-card > [tabindex="0"]');
-  await expect(trigger).not.toHaveAttribute("aria-describedby", /.*/);
+  const region = page.locator(".wim-hover-card").getByRole("status");
+  await expect(region).toBeAttached();
+  await expect(region).toBeEmpty();
 
   await page.keyboard.press("Tab");
-  await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveAccessibleDescription(/instantly|immediately/i);
+  await expect(region).toHaveText(/immediately/);
 
   await page.keyboard.press("Escape");
-  await expect(trigger).not.toHaveAttribute("aria-describedby", /.*/);
+  await expect(region).toBeEmpty();
 });
 
 for (const { width, name } of [

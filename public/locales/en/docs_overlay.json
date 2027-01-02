@@ -150,7 +150,7 @@
     "hovercard_feat_interaction": "Interaction",
     "hovercard_feat_interaction_desc": "HoverCards are designed for hovering over the displayed content itself or clicking links within it.",
     "hovercard_feat_interaction_rich": "Enhanced interactivity including links, media, and nested buttons.",
-    "hovercard_keyboard_desc": "Tab focuses the trigger element. The hover card appears when the trigger receives focus. While it is open, its content is the trigger's description (aria-describedby), so screen readers read it too. Escape closes the card. Focus is not trapped inside the card.",
+    "hovercard_keyboard_desc": "Tab focuses the trigger element. The hover card appears when the trigger receives focus. Its content is then announced to screen readers through a status region. Escape closes the card. Focus is not trapped inside the card.",
     "hovercard_long_desc": "A component to display additional information when hovered.",
     "hovercard_pc_only": "PC Only",
     "hovercard_pc_only_desc": "This component is designed primarily for PCs as it assumes pointer hover operations. It may not work as intended on touch devices.",

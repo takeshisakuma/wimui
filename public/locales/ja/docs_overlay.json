@@ -151,7 +151,7 @@
     "hovercard_feat_interaction": "インタラクション",
     "hovercard_feat_interaction_desc": "HoverCardは表示されたコンテンツ自体をホバーしたり、その中のリンクをクリックしたりすることを想定しています。",
     "hovercard_feat_interaction_rich": "アイコン・画像・マルチアクションを含むリッチなコンテンツ",
-    "hovercard_keyboard_desc": "Tab キーでトリガー要素にフォーカスします。トリガーがフォーカスを受けるとホバーカードが表示されます。開いている間は、カードの中身がトリガーの説明（aria-describedby）になり、スクリーンリーダーでも読まれます。Escape キーでカードを閉じます。カード内にフォーカスはトラップされません。",
+    "hovercard_keyboard_desc": "Tab キーでトリガー要素にフォーカスします。トリガーがフォーカスを受けるとホバーカードが表示されます。そのとき、カードの中身は status 領域を通してスクリーンリーダーにも告げられます。Escape キーでカードを閉じます。カード内にフォーカスはトラップされません。",
     "hovercard_long_desc": "ホバーしたときに追加情報を表示するためのコンポーネントです。",
     "hovercard_pc_only": "PCのみ",
     "hovercard_pc_only_desc": "このコンポーネントはポインターのホバー（Hover）操作を前提としているため、主にPC向けに設計されています。タッチデバイスでは意図した通りに動作しない場合があります。",

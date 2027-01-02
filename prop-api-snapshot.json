@@ -12310,6 +12310,9 @@
     "ToolCode.children": {
       "type": "string"
     },
+    "ToolCode.label": {
+      "type": "string"
+    },
     "Toolbar.Group.asChild": {
       "required": false,
       "type": "boolean"

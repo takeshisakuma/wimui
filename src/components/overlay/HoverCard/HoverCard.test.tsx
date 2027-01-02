@@ -253,6 +253,8 @@ describe("HoverCard", () => {
 
   it("closes only the card, not the dialog around it, on the first Escape", () => {
     const onDialogChange = vi.fn();
+    // ダイアログが引き金へフォーカスを移すので、中身は告知の領域にも書かれる
+    const card = { ignore: "[role=status]" };
     render(
       <OverlayBase open onOpenChange={onDialogChange}>
         <HoverCard openDelay={0}>
@@ -263,10 +265,10 @@ describe("HoverCard", () => {
     );
     fireEvent.mouseEnter(screen.getByText("Trigger"));
     act(() => { vi.runAllTimers(); });
-    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(screen.getByText("Content", card)).toBeInTheDocument();
 
     fireEvent.keyDown(document.body, { key: "Escape" });
-    expect(screen.queryByText("Content")).not.toBeInTheDocument();
+    expect(screen.queryByText("Content", card)).not.toBeInTheDocument();
     expect(onDialogChange).not.toHaveBeenCalled();
 
     fireEvent.keyDown(document.body, { key: "Escape" });
@@ -320,37 +322,44 @@ describe("HoverCard", () => {
     expect(screen.getByText("Card").style.getPropertyValue("--wim-hover-card-offset")).toBe("");
   });
 
-  // 結び付けないと、開いたカードの中身が読み上げに届かない（T499）
-  it("describes the trigger with the card only while it is open", () => {
-    const card = (open: boolean) => (
-      <HoverCard open={open}>
+  // aria-describedby では届かなかった（ナレーターは、カードが現れる前に引き金を読み終える。T499）
+  it("announces the card when focus opens it, from a region that was there before", () => {
+    render(
+      <HoverCard>
         <HoverCardTrigger>Trigger</HoverCardTrigger>
         <HoverCardContent>Card</HoverCardContent>
-      </HoverCard>
+      </HoverCard>,
     );
-    const { rerender } = render(card(false));
-    expect(screen.getByText("Trigger")).not.toHaveAttribute("aria-describedby");
+    const region = screen.getByRole("status");
+    expect(region).toBeEmptyDOMElement();
 
-    rerender(card(true));
-    expect(screen.getByText("Trigger")).toHaveAccessibleDescription("Card");
+    act(() => screen.getByText("Trigger").focus());
+    expect(screen.getByText("Card")).toBeInTheDocument();
+    expect(region).toBeEmptyDOMElement();
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(region).toHaveTextContent("Card");
 
-    rerender(card(false));
-    expect(screen.getByText("Trigger")).not.toHaveAttribute("aria-describedby");
+    act(() => screen.getByText("Trigger").blur());
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(region).toBeEmptyDOMElement();
   });
 
-  it("keeps the child's own description and the caller's id", () => {
+  it("does not announce a card that the pointer opened", () => {
     render(
-      <>
-        <p id="hint">Hint</p>
-        <HoverCard open>
-          <HoverCardTrigger asChild>
-            <button type="button" aria-describedby="hint">Trigger</button>
-          </HoverCardTrigger>
-          <HoverCardContent id="card">Card</HoverCardContent>
-        </HoverCard>
-      </>,
+      <HoverCard openDelay={0}>
+        <HoverCardTrigger>Trigger</HoverCardTrigger>
+        <HoverCardContent>Card</HoverCardContent>
+      </HoverCard>,
     );
-    expect(screen.getByRole("button")).toHaveAttribute("aria-describedby", "hint card");
-    expect(screen.getByRole("button")).toHaveAccessibleDescription("Hint Card");
+    fireEvent.mouseEnter(screen.getByText("Trigger"));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByText("Card")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 });
