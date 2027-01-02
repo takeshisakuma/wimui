@@ -96,7 +96,7 @@
     "streamingText_prop_components": "Substitui os renderizadores de componentes markdown padrão",
     "streamingText_prop_content": "O conteúdo de texto markdown a renderizar",
     "streamingText_prop_isStreaming": "Quando verdadeiro, um cursor piscante é exibido no final do conteúdo",
-    "terminal_prop_autoScroll": "Rola até a parte inferior quando as linhas mudam",
+    "terminal_prop_autoScroll": "Rola até o fim quando as linhas mudam. Pausa enquanto o leitor rolou para cima e retoma quando ele volta ao fim",
     "terminal_prop_className": "Classe CSS adicional",
     "terminal_prop_height": "Altura explícita; omita para deixar o terminal crescer com o conteúdo",
     "terminal_prop_lines": "Linhas a exibir",
