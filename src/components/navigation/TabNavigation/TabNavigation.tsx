@@ -4,6 +4,7 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { useIndicator } from "../../_internal/useIndicator";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import { ComponentSizeBasic } from "../../../types/tokens";
+import { useTabEntry } from "../../_internal/useTabEntry";
 import { getRovingIndex, isRovingKey } from "../../_internal/rovingIndex";
 import styles from "./tab-navigation.module.scss";
 
@@ -39,6 +40,8 @@ const TabNavigation = React.forwardRef<HTMLElement, TabNavigationProps>(
         containerRef.current = node?.querySelector(`.${styles.list}`) || null;
       }
     });
+
+    useTabEntry(containerRef);
 
     const handleTablistKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (!isRovingKey(e.key)) return;
@@ -77,11 +80,11 @@ const TabNavigation = React.forwardRef<HTMLElement, TabNavigationProps>(
         )}
         {...props}
       >
-        { }
+        {/* 枠は Tab で止めない。中のタブのどれか 1 つが必ず止まる（useTabEntry・T498） */}
+        {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
         <div
           className={styles.list}
           role="tablist"
-          tabIndex={0}
           onKeyDown={handleTablistKeyDown}
         >
           <div

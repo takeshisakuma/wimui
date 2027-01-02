@@ -542,6 +542,7 @@
     "total": "Total"
   },
   "carousel": {
+    "label": "Slides",
     "slide": "Slide {{number}}",
     "prev_slide": "Previous slide",
     "next_slide": "Next slide",

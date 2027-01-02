@@ -5,6 +5,8 @@ import styles from "./table.module.scss";
 import { Icon } from "../../media/Icon/Icon";
 import { composeEventHandlers } from "../../_internal/composeEventHandlers";
 import { ChevronDownIcon } from "@/icon";
+import { useWimTranslation } from "@/i18n/useWimTranslation";
+import { dataDisplayNs } from "@/i18n/generated/data-display";
 
 export { useTableSort, getNextSortDirection } from "./useTableSort";
 export type { SortDirection, SortConfig, UseTableSortOptions, UseTableSortReturn } from "./useTableSort";
@@ -62,10 +64,12 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
     },
     ref,
   ) => {
+    const { t } = useWimTranslation(dataDisplayNs);
+    const scrolls = Boolean(height || maxHeight);
     const containerStyle: React.CSSProperties = {
       height,
       maxHeight,
-      overflow: height || maxHeight ? "auto" : undefined,
+      overflow: scrolls ? "auto" : undefined,
     };
 
     const Component = asChild ? Slot : "table";
@@ -84,8 +88,11 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
             containerClassName,
           )}
           style={containerStyle}
-          tabIndex={height || maxHeight ? 0 : undefined}
-          role="none"
+          // スクロールする枠は Tab で止まるので、表と同じ名前を付ける（T498）。ランドマークは増やさない
+          tabIndex={scrolls ? 0 : undefined}
+          role={scrolls ? "group" : "none"}
+          aria-label={scrolls ? (props["aria-label"] ?? t("table.scroll_area")) : undefined}
+          aria-labelledby={scrolls ? props["aria-labelledby"] : undefined}
           data-testid="table-container"
         >
           <Component

@@ -8,6 +8,7 @@ import React, {
 import classNames from "classnames";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { useIndicator } from "../../_internal/useIndicator";
+import { useTabEntry } from "../../_internal/useTabEntry";
 import { getRovingIndex } from "../../_internal/rovingIndex";
 import { useMergedRef } from "../../../hooks/useMergedRef";
 import styles from "./tabs.module.scss";
@@ -154,6 +155,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       dependence: value,
     });
     const mergedRef = useMergedRef(containerRef, ref);
+    useTabEntry(containerRef);
 
     const handleMouseDown = (e: React.MouseEvent) => {
       if (orientation === "vertical") return;
@@ -210,7 +212,6 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         ref={mergedRef}
         role="tablist"
         aria-orientation={orientation}
-        tabIndex={0}
         className={classNames(
           styles.list,
           isDragging && styles.dragging,

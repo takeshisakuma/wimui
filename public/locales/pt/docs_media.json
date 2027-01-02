@@ -46,7 +46,7 @@
     "audio_scenario_3": "BGM e Notificações: Use autoPlay + muted para música ambiente de fundo, ou acione sons curtos de notificação após ações do usuário.",
     "audio_styling": "Estilização",
     "audio_styling_desc": "Altere flexivelmente a aparência, incluindo raio de borda e esquemas de cores.",
-    "carousel_a11y_spec": "Suporta navegação com as teclas de seta e fornece rótulos apropriados (aria-label) para cada slide. Meios para os usuários pausarem durante a reprodução automática devem ser fornecidos. Os slides fora da área visível, incluindo as cópias usadas no loop, ficam inertes: não são anunciados e o Tab passa por eles sem parar. Se o foco estiver em um slide que sai da área visível, ele vai para a região do carrossel.",
+    "carousel_a11y_spec": "Suporta navegação com as teclas de seta e fornece rótulos apropriados (aria-label) para cada slide. Meios para os usuários pausarem durante a reprodução automática devem ser fornecidos. Os slides fora da área visível, incluindo as cópias usadas no loop, ficam inertes: não são anunciados e o Tab passa por eles sem parar. Se o foco estiver em um slide que sai da área visível, ele vai para a região do carrossel. Dê um nome ao próprio carrossel com aria-label, como \"Produtos em destaque\"; o nome padrão é \"Slides\".",
     "carousel_accessibility_desc": "Oferece navegação por teclado (teclas de seta). Os slides têm aria-label, e a reprodução automática pausa durante a interação.",
     "carousel_aspect_ratio": "Proporção fixa",
     "carousel_aspect_ratio_desc": "Combine com o componente AspectRatio para manter dimensões consistentes nos slides.",

@@ -13,6 +13,7 @@
     "remaining": "{{time}} restantes"
   },
   "table": {
+    "scroll_area": "Tabela rolável",
     "header_component": "Componente",
     "header_overview": "Visão Geral"
   },

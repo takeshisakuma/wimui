@@ -542,6 +542,7 @@
     "total": "合計"
   },
   "carousel": {
+    "label": "スライド",
     "slide": "スライド {{number}}",
     "prev_slide": "前のスライド",
     "next_slide": "次のスライド",

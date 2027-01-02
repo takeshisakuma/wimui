@@ -34,7 +34,8 @@ export type DataDisplayKey =
   | "sortable_list.move_up"
   | "sortable_list.moved"
   | "table.header_component"
-  | "table.header_overview";
+  | "table.header_overview"
+  | "table.scroll_area";
 
 export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
   name: "data-display",
@@ -52,6 +53,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       },
       "countdown": {
         "remaining": "{{time}} remaining"
+      },
+      "table": {
+        "scroll_area": "Scrollable table"
       },
       "avatar_group": {
         "show_everyone": "Show everyone"
@@ -107,6 +111,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       "countdown": {
         "remaining": "残り{{time}}"
       },
+      "table": {
+        "scroll_area": "スクロールできる表"
+      },
       "avatar_group": {
         "show_everyone": "全員を表示"
       },
@@ -160,6 +167,9 @@ export const dataDisplayNs: WimNamespace<"data-display", DataDisplayKey> = {
       },
       "countdown": {
         "remaining": "{{time}} restantes"
+      },
+      "table": {
+        "scroll_area": "Tabela rolável"
       },
       "avatar_group": {
         "show_everyone": "Mostrar todos"

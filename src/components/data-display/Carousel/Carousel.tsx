@@ -439,6 +439,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(({
       tabIndex={0}
       role="region"
       aria-roledescription={t("carousel.roledescription")}
+      aria-label={t("carousel.label")}
       {...props}
     >
       {/* asChild のときは、利用者の要素を根にして、その子をスライドとして扱う（T337）。以前は、Slot の子が
