@@ -704,6 +704,105 @@
         "#1596"
       ],
       "note": "ノードの名前（直す前は「ので」とだけ読まれた）"
+    },
+    {
+      "component": "Tabs",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "#1598"
+      ],
+      "note": "Tab を 1 回押すと「全般設定」と、タブであることが読まれる"
+    },
+    {
+      "component": "Carousel",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "#1598"
+      ],
+      "note": "「スライド」「カルーセル」"
+    },
+    {
+      "component": "Table",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "#1598"
+      ],
+      "note": "スクロールする枠が「スクロールできる表」"
+    },
+    {
+      "component": "ContextMenu",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1601"
+      ],
+      "note": "Shift+F10 で開くと「編集」、↓ で「コピー」。Enter はナレーターが先に受け取り、部品に届かない"
+    },
+    {
+      "component": "HoverCard",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1601"
+      ],
+      "note": "引き金の名前のあと、少し間をおいてカードの中身が読まれる"
+    },
+    {
+      "component": "ScrollArea",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1601"
+      ],
+      "note": "「スクロールできる領域」。直す前は、中身の文がそのまま読まれた"
+    },
+    {
+      "component": "CodeDiffViewer",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "fixed",
+      "sources": [
+        "#1601"
+      ],
+      "note": "1 つにまとめた表示の枠が「コードの差分」"
+    },
+    {
+      "component": "TreeView",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "T499"
+      ],
+      "note": "直していない"
+    },
+    {
+      "component": "Tooltip",
+      "date": "2027-01-02",
+      "reader": "narrator",
+      "browser": "chrome",
+      "result": "ok",
+      "sources": [
+        "T499"
+      ],
+      "note": "「ホバーしてね」のあとに「これはツールチップです」。直していない"
     }
   ]
 }
